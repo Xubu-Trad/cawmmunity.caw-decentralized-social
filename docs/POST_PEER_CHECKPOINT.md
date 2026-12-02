@@ -128,3 +128,5 @@ node test-caw-runtime.mjs --recaw-rollback --watch-following
 ```
 
 At the local tip, the watcher verifies the signed reCAW, original post, author transfer and individual staker transfers. In this disposable test the original post survives. Replacing the reCAW block with empty blocks at the same height removes the fee debit and credits. The browser retains an unresolved entry with no current payouts. Re-mining the identical transaction after changing stake restores the 2,000 CAW author credit and replaces the 500/1,500 CAW stake split with 1,000/1,000. The test checks the wallet balance changes across each single-action block and the unchanged original post receipt.
+
+The same command then replaces the original publication and reCAW blocks with empty blocks at the same heights. Both receipts disappear and the payer, original author and two stakers return to their balances immediately before publication. In browser feeds that previously saw the items, both appear as unresolved, with no quoted body or current payouts. A fresh browser omits both transactions while still displaying surviving activity. This is a local single-node branch replacement.

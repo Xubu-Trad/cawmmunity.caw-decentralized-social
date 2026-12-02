@@ -50,6 +50,18 @@ with sync_playwright() as pw:
         expect(card).to_contain_text(f'{first}.0 CAW · '+cfg['first'])
         expect(card).to_contain_text(f'{second}.0 CAW · '+cfg['second'])
 
+    def watch(context, username):
+        view = context.new_page()
+        view.goto(cfg['url'])
+        view.get_by_label('Your registered username').fill(username)
+        view.get_by_role('button', name='Watch feed').click()
+        return view
+
+    original_view = watch(browser, 'hunter01')
+    original_card = original_view.locator('article').filter(has_text=cfg['original'])
+    expect(original_card.locator('blockquote')).to_have_text('original survives the reCAW rollback', timeout=30000)
+    original_height = int(receipt(cfg['original'])['blockNumber'], 16)
+    baseline = balances(original_height - 1)
     original = receipt(cfg['hash'])
     height = int(original['blockNumber'], 16)
     paid(500, 1500)
@@ -91,4 +103,28 @@ with sync_playwright() as pw:
     expect(card).not_to_contain_text('1500.0 CAW')
     check_delta(height, [-4000, 2000, 1000, 1000])
     print(f"PASS reCAW {cfg['hash']} at {height}: {original['blockHash']} -> {replacement['blockHash']}; original post {cfg['original']} remained canonical", flush=True)
+    # Replace both publication blocks at their original heights with empty blocks.
+    assert rpc('evm_revert', [cfg['beforeOriginal']])
+    assert int(rpc('eth_blockNumber', []), 16) == original_height - 1
+    for _ in range(height - original_height + 1):
+        rpc('evm_mine', [])
+    for number, prior_hash in [(original_height, cfg['originalBlock']), (height, replacement['blockHash'])]:
+        block = rpc('eth_getBlockByNumber', [hex(number), False])
+        assert block['hash'] != prior_hash and block['transactions'] == [], block
+    for tx in [cfg['original'], cfg['hash']]:
+        assert rpc('eth_getTransactionReceipt', [tx]) is None
+    assert balances(height) == baseline
+    for missing in [original_card, card]:
+        expect(missing).to_contain_text('No current payout verified.', timeout=30000)
+        expect(missing.locator('blockquote')).to_have_count(0)
+        expect(missing).not_to_contain_text('CAW ·')
+    # A new browser session has no in-memory history of the removed transactions.
+    fresh = browser.new_context()
+    for username, tx in [('hunter01', cfg['original']), ('reader01', cfg['hash'])]:
+        view = watch(fresh, username)
+        expect(view.locator('#status')).to_contain_text('verified · 0 unresolved', timeout=30000)
+        expect(view.locator('article').filter(has_text=tx)).to_have_count(0)
+        expect(view.locator('article').first).to_be_visible()
+    fresh.close()
+    print('PASS both receipts absent, balances restored, both remembered cards unresolved, fresh feeds omit both', flush=True)
     browser.close()
