@@ -1,3 +1,4 @@
+import {verifiedRecaw,recawTopic} from './verified-recaw.mjs';
 import {completeFeedLogs} from './complete-feed-logs.mjs';
 import {readFileSync} from 'node:fs';
 import {Interface,id,toQuantity} from 'ethers';
@@ -48,6 +49,13 @@ export async function discoverFollowing(rpc,name,pin){
       const height=number==='0x'?0n:BigInt(number);
       if(log.blockNumber!==toQuantity(height))throw Error('Publication height disagrees with the verified post header.');
       items.push({post,height:Number(height),index:post.transactionIndex??0});
+      seen.add(post.hash);
+    }
+    for await(const log of completeFeedLogs(rpc,head,contracts.recaw.address,recawTopic,'reCAW',true)){
+      const post=await verifiedRecaw(rpc,log,contracts,targets);
+      if(!post)continue;
+      if(seen.has(post.hash)||items.length===32)throw Error('Duplicate activity or feed limit exceeded.');
+      items.push({post,height:Number(BigInt(log.blockNumber)),index:Number(BigInt(log.transactionIndex))});
       seen.add(post.hash);
     }
   }

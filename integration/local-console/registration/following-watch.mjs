@@ -29,16 +29,17 @@ function watch(name){
       const next=new Map(),cards=document.createDocumentFragment();
       for(const {post} of feed.items){
         const card=line(cards,'article',''),old=remembered.get(post.hash);
-        line(card,'h2',post.name);line(card,'blockquote',post.body);line(card,'p',post.hash);
+        line(card,'h2',post.kind==='recaw'?post.name+' reCAWed '+post.originalName:post.name);line(card,'blockquote',post.body);line(card,'p',post.hash);
         if(old && old.blockHash!==post.blockHash)line(card,'p','Re-mined in a different block');
         line(card,'h3','Current payouts');
+        if(post.kind==='recaw')line(card,'p','Original author · '+post.authorCredit+' CAW · '+post.author);
         for(const c of post.credits)line(card,'p',c.amount+' CAW · '+c.staker);
         next.set(post.hash,post);
       }
       let missing=0;
       for(const [hash,old] of remembered){
         if(next.has(hash)||!feed.targets.includes(old.name))continue;
-        const card=line(cards,'article','');line(card,'h2','Unresolved · '+old.name);
+        const card=line(cards,'article','');line(card,'h2','Unresolved · '+old.name+(old.kind==='recaw'?' reCAW':''));
         line(card,'p',hash);line(card,'p','No current payout verified.');
         next.set(hash,old);missing++;
       }

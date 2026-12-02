@@ -136,6 +136,10 @@ try {
     if(method==='eth_getBlockByNumber')return null;
     return rpc(method,params);
   },checkpoint),/Checkpoint changed/);
+  if(process.argv.includes('--recaw-rollback')){
+    const {testRecawRollback}=await import('./test-recaw-rollback.mjs');
+    await testRecawRollback({endpoint,rpc,provider,registry,token,pool,actions,staker,payer,mine});
+  }
   if(process.argv.includes('--watch-following')){
     const {testFollowingWatch}=await import('./test-following-watch.mjs');
     await testFollowingWatch({endpoint,rpc,provider,token,pool,staker,payer,stake,fee,mine,name});
