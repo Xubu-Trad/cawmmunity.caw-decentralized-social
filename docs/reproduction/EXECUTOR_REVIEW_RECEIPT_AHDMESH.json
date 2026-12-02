@@ -1,0 +1,154 @@
+{
+  "schema": "caw-independent-executor-review/1",
+  "status": "PASS_WITHIN_SCOPE",
+  "codeCommit": "d047704b19898dfa3f13e87bf8e7ac4a92c99f6c",
+  "reviewer": "ahdmesh (AI-assisted execution in ChatGPT Work)",
+  "sourceRetrieval": "Read-only fetch of both pinned commits from https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social.git; historical source retained with git archive.",
+  "sourceArchiveSha256": "865e60ae625e82e18f7beeb70aa65cf29798b2a1d814760a43e80f6ffae45f20",
+  "platform": "ChatGPT Work, Debian GNU/Linux 13 (trixie), Linux 6.18.64, x86_64",
+  "nodeVersion": "24.20.0",
+  "nodeSha256": "89af8424dd53e560b1933f87ba650d8bf57c83ca5a04600eefb31f416aabbae7",
+  "pnpmVersion": "11.25.0",
+  "sharedDependencies": [
+    "GitHub source distribution",
+    "npm registry runtime and package distribution",
+    "EthereumJS and repository executor implementation",
+    "Same Work environment and exact runtime across lanes"
+  ],
+  "independenceClaim": "Contributor-local acquisition, frozen installs in separate stores, repeated execution, and an independent fixture receipt and manifest comparison. No claim of distribution, implementation, or attested hardware independence.",
+  "commandsAndEvidence": [
+    {
+      "lane": "primary",
+      "command": "pnpm install --frozen-lockfile --ignore-scripts",
+      "exitCode": 0,
+      "evidence": "evidence/primary-install.sanitized.log",
+      "evidenceSha256": "0e6f40a5e83a2d93860c41d3f200766ec4c4ece799092a8dcf6b0a32ca2a0eba",
+      "rawStdoutSha256": "48d2f33b89992ea169adcb8e3f46f5ceffaf960a567ca2d0e5b022a977ec5acd",
+      "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "lane": "fresh",
+      "command": "pnpm install --frozen-lockfile --ignore-scripts",
+      "exitCode": 0,
+      "evidence": "evidence/fresh-install.sanitized.log",
+      "evidenceSha256": "f7701ab580d500b584780cb140b56a60368c446f2286ee4be284184e07149fc5",
+      "rawStdoutSha256": "fa0d2b98933094abeb453371fbd6e664851c4a7f653709364bd446517fe339be",
+      "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "lane": "primary",
+      "command": "node --max-old-space-size=256 selected-executor-check.mjs ../..",
+      "exitCode": 0,
+      "checks": 13,
+      "passed": 13,
+      "stdoutSha256": "fe2b06ccab1c8caf6d457b357ba109e5d388e8053d67f10ba46956c1402d66ab",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutEvidence": "evidence/primary-A.stdout",
+      "stderrBytes": 0
+    },
+    {
+      "lane": "primary",
+      "command": "node --max-old-space-size=256 executor-result-check.mjs ../..",
+      "exitCode": 0,
+      "checks": 28,
+      "passed": 28,
+      "stdoutSha256": "e39f6b8099d18608660487f6dcf5f9bacebc65687d3628b0129ad2b07212c445",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutEvidence": "evidence/primary-B.stdout",
+      "stderrBytes": 0
+    },
+    {
+      "lane": "primary",
+      "command": "node --max-old-space-size=256 owned-output-check.mjs ../..",
+      "exitCode": 0,
+      "checks": 9,
+      "passed": 9,
+      "stdoutSha256": "2721c0c9d03dc76848be62f4c6a5a2067649f75487d7583157f5889d2551cc82",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutEvidence": "evidence/primary-C.stdout",
+      "stderrBytes": 0
+    },
+    {
+      "lane": "fresh",
+      "command": "node --max-old-space-size=256 selected-executor-check.mjs ../..",
+      "exitCode": 0,
+      "checks": 13,
+      "passed": 13,
+      "stdoutSha256": "fe2b06ccab1c8caf6d457b357ba109e5d388e8053d67f10ba46956c1402d66ab",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutEvidence": "evidence/fresh-A.stdout",
+      "stderrBytes": 0
+    },
+    {
+      "lane": "fresh",
+      "command": "node --max-old-space-size=256 executor-result-check.mjs ../..",
+      "exitCode": 0,
+      "checks": 28,
+      "passed": 28,
+      "stdoutSha256": "e39f6b8099d18608660487f6dcf5f9bacebc65687d3628b0129ad2b07212c445",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutEvidence": "evidence/fresh-B.stdout",
+      "stderrBytes": 0
+    },
+    {
+      "lane": "fresh",
+      "command": "node --max-old-space-size=256 owned-output-check.mjs ../..",
+      "exitCode": 0,
+      "checks": 9,
+      "passed": 9,
+      "stdoutSha256": "2721c0c9d03dc76848be62f4c6a5a2067649f75487d7583157f5889d2551cc82",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutEvidence": "evidence/fresh-C.stdout",
+      "stderrBytes": 0
+    },
+    {
+      "lane": "offline",
+      "command": "node --max-old-space-size=256 selected-executor-check.mjs ../..",
+      "exitCode": 0,
+      "checks": 13,
+      "passed": 13,
+      "stdoutSha256": "fe2b06ccab1c8caf6d457b357ba109e5d388e8053d67f10ba46956c1402d66ab",
+      "stderrSha256": "30a44410f41449f587f94dd68180428340f2e656980e1292660803e450181e65",
+      "stdoutEvidence": "evidence/offline-A.stdout",
+      "stderrBytes": 313,
+      "stderrEvidence": "evidence/offline-A.stderr",
+      "processRestriction": "Linux x86_64 seccomp socket and socket I/O denial"
+    },
+    {
+      "lane": "offline",
+      "command": "node --max-old-space-size=256 executor-result-check.mjs ../..",
+      "exitCode": 0,
+      "checks": 28,
+      "passed": 28,
+      "stdoutSha256": "e39f6b8099d18608660487f6dcf5f9bacebc65687d3628b0129ad2b07212c445",
+      "stderrSha256": "30a44410f41449f587f94dd68180428340f2e656980e1292660803e450181e65",
+      "stdoutEvidence": "evidence/offline-B.stdout",
+      "stderrBytes": 313,
+      "stderrEvidence": "evidence/offline-B.stderr",
+      "processRestriction": "Linux x86_64 seccomp socket and socket I/O denial"
+    },
+    {
+      "lane": "offline",
+      "command": "node --max-old-space-size=256 owned-output-check.mjs ../..",
+      "exitCode": 0,
+      "checks": 9,
+      "passed": 9,
+      "stdoutSha256": "2721c0c9d03dc76848be62f4c6a5a2067649f75487d7583157f5889d2551cc82",
+      "stderrSha256": "30a44410f41449f587f94dd68180428340f2e656980e1292660803e450181e65",
+      "stdoutEvidence": "evidence/offline-C.stdout",
+      "stderrBytes": 313,
+      "stderrEvidence": "evidence/offline-C.stderr",
+      "processRestriction": "Linux x86_64 seccomp socket and socket I/O denial"
+    }
+  ],
+  "unexpectedResults": [
+    "The initial exact-version run selected the preinstalled pnpm launcher and used the Work workspace store. Its logs are outside the definitive result. Two clean checkouts replaced it and downloaded 17 packages each into separate fresh stores.",
+    "An intermediate run inherited a host NODE_PATH. Definitive runs cleared NODE_PATH and NODE_OPTIONS.",
+    "Network namespace creation returned Operation not permitted. The separate offline lane used verified process-local seccomp socket denial.",
+    "The template contains NOT_RUN as its only demonstrated status. PASS_WITHIN_SCOPE is the reviewer’s proposed classification for the finite result, pending acceptance of the completed-receipt vocabulary.",
+    "The historical retained Windows supervisor run was not repeated on Linux."
+  ],
+  "windowsSupervisorStatus": "NOT_RUN",
+  "executionAuthenticated": false,
+  "productionAccepted": false
+}
