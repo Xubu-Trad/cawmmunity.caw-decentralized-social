@@ -1,5 +1,7 @@
 ## Protocol delivery priorities
 
+At revision `49b1641`, the receiver reacquired block 40 after source shutdown. A fresh browser reconstructed both posts and their 10,000 CAW in credits. The independent reviewer reproduced the result four times and confirmed that a missing post or incorrect credit failed the check. Both nodes in each run shared an operator and a source-provided sync hint. The next acceptance step requires separate operators and an independently authenticated checkpoint. Public finality and reCAW rollback remain open. Cumulative integration remains on hold. [R-02 evidence and verdict](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/49#issuecomment-7334260281)
+
 The release target is a usable protocol that another community member can deploy, read and maintain. The #36 and #37 evidence remains available for independent reproduction. The next implementation priority is the combined protocol path.
 
 | Milestone | Current evidence and next acceptance test |
