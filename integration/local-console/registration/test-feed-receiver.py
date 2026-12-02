@@ -39,7 +39,15 @@ def check_receiver_feed(endpoint, pin, tx_hash, credits):
         expect(card.locator('h2')).to_have_text('hunter01')
         expect(card.locator('blockquote')).to_have_text('post before branch replacement')
         expect(card.locator('p')).to_have_text([tx_hash, *credits])
-        rendered = page.locator('#items article').all_inner_texts()
+        cards = page.locator('#items article')
+        expect(cards).to_have_count(2)
+        first_tx = '0x8d23485ddce0e5ac863c274bd098595e9bd961565ec129858bf068577995a39d'
+        earlier = cards.filter(has_text=first_tx)
+        expect(earlier.locator('h2')).to_have_text('hunter01')
+        expect(earlier.locator('p')).to_have_text([
+            first_tx, '5000.0 CAW · 0x70997970C51812dc3A010C7d01b50e0d17dc79C8',
+        ])
+        rendered = cards.all_inner_texts()
         field.fill('0x'+'00'*32)
         button.click()
         expect(page.locator('#status')).to_contain_text('Node disagrees with the supplied checkpoint')

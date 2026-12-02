@@ -229,7 +229,11 @@ def main():
         peer.stop(source.proc)
         demand(source.proc.poll() is not None, "Source must be offline before acquisition")
         if args.following_browser:
-            receiver_cards = check_feed(receiver_url, browser_pin, POST_TX, credits)
+            offline_pin = json.loads(subprocess.check_output([
+                "node", str(HERE / "read-feed-checkpoint.mjs"), receiver_url, hex(checkpoint_height)
+            ]))
+            demand(offline_pin == browser_pin, "Receiver checkpoint changed after source shutdown")
+            receiver_cards = check_feed(receiver_url, offline_pin, POST_TX, credits)
             demand(receiver_cards == source_cards, "Receiver-only browser feed differs after source shutdown")
         checkpoint = receiver.block(hex(checkpoint_height))
         demand(checkpoint["hash"] != head["hash"] and receiver.block()["parentHash"] == checkpoint["hash"],
@@ -275,6 +279,7 @@ def main():
         demand(browser_pin == {"height": checkpoint["number"], "hash": checkpoint["hash"]},
                "Browser pin differs from the final receiver checkpoint")
         result["followingBrowserCheckpoint"] = browser_pin
+        result["sourceOfflineBrowserCheckpoint"] = offline_pin
         result["sourceOfflineBrowserCards"] = receiver_cards
         result["followingBrowserSetupTransactions"] = browser_transactions
     (output / "result.json").write_text(json.dumps(result, indent=2) + "\n")
