@@ -118,3 +118,13 @@ python3 "$b/reproduce-peer-post.py" --following-browser --geth "$(command -v get
 ```
 
 The first portal uses the source RPC and a height and hash captured from the receiver. After the source process exits, the test starts a new portal backed solely by the receiver and opens a new Chromium session. It reads the checkpoint again from the receiver after shutdown and requires the same height and hash. Both sessions must show exactly two posts, including the earlier 5,000 CAW credit and the later 2,000 and 3,000 CAW credits. The rendered cards must match across sessions. Both sessions must clear the feed when given a conflicting pin. Inspect `followingBrowserCheckpoint`, `sourceOfflineBrowserCheckpoint` and `sourceOfflineBrowserCards` in `result.json`. The disposable nodes share an operator, genesis and a sync hint.
+
+### ReCAW rollback in the automatic following feed
+
+From the registration fixture directory, with its Solidity and browser dependencies installed and Anvil on PATH, run:
+
+```sh
+node test-caw-runtime.mjs --recaw-rollback --watch-following
+```
+
+At the local tip, the watcher verifies the signed reCAW, original post, author transfer and individual staker transfers. In this disposable test the original post survives. Replacing the reCAW block with empty blocks at the same height removes the fee debit and credits. The browser retains an unresolved entry with no current payouts. Re-mining the identical transaction after changing stake restores the 2,000 CAW author credit and replaces the 500/1,500 CAW stake split with 1,000/1,000. The test checks the wallet balance changes across each single-action block and the unchanged original post receipt.

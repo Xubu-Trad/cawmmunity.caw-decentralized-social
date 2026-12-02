@@ -8,7 +8,7 @@ function root(entries){
   return capsuleEnvelopeRoot(entries);
 }
 
-async function receiptEvents(rpc,block,address,topic){
+async function receiptEvents(rpc,block,address,topic,includeReceipt){
   if(!Array.isArray(block.transactions) || block.transactions.length<1 || block.transactions.length>32)
     throw Error('Cannot verify feed completeness in this candidate block (expected 1–32 transactions).');
   const transactions=[],receipts=[],events=[];
@@ -23,7 +23,8 @@ async function receiptEvents(rpc,block,address,topic){
     for(const [emitter,topics,data] of logs){
       if(emitter===address.toLowerCase() && topics[0]===topic)
         events.push({address:emitter,topics,data,blockHash:block.hash,blockNumber:block.number,
-          transactionHash:block.transactions[i],transactionIndex:toQuantity(i),logIndex:toQuantity(logIndex)});
+          transactionHash:block.transactions[i],transactionIndex:toQuantity(i),logIndex:toQuantity(logIndex),
+          ...(includeReceipt?{txBytes,receiptLogs:logs}:{})});
       logIndex++;
     }
   }
@@ -32,7 +33,7 @@ async function receiptEvents(rpc,block,address,topic){
   return events;
 }
 
-export async function* completeFeedLogs(rpc,head,address,topic,label){
+export async function* completeFeedLogs(rpc,head,address,topic,label,includeReceipt=false){
   const height=BigInt(head.number);
   if(height>4095n)throw Error('This disposable-chain reader supports heights through 4095.');
   const mask=computedBloom([[address,[topic],'0x']]);
@@ -46,7 +47,7 @@ export async function* completeFeedLogs(rpc,head,address,topic,label){
       encodeHeader(block);
       expectedHash=block.parentHash;
       if((BigInt(block.logsBloom)&mask)!==mask)continue;
-      for(const event of await receiptEvents(rpc,block,address,topic))
+      for(const event of await receiptEvents(rpc,block,address,topic,includeReceipt))
         expected.set(event.blockHash+':'+event.logIndex,event);
     }
     const logs=await rpc('eth_getLogs',[{address,topics:[topic],fromBlock:toQuantity(first),toBlock:toQuantity(last)}]);
