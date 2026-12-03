@@ -2,6 +2,7 @@ import {Interface,Transaction,getAddress} from 'ethers';
 import {capturePostCapsule} from './post-capsule.mjs';
 import {verifyPostCapsule} from './verify-post-capsule.mjs';
 import {verifyCredits} from './verify-action-credits.mjs';
+import {verifyPublicationBranch} from './publication-ancestor.mjs';
 
 const iface=new Interface([
   'event ReCAWed(bytes32 indexed post,address indexed payer,address indexed author,string name,uint256 eligible)',
@@ -23,7 +24,8 @@ export async function verifiedRecaw(rpc,log,contracts,targets){
   const events=logs.filter(l=>l.address===tx.to).map(l=>iface.parseLog(l));
   if(events.pop()?.name!=='ReCAWed'||events.length!==call.args[2].length)throw Error('Incomplete reCAW credits.');
   const receipt=await rpc('eth_getTransactionReceipt',[event.post]);
-  if(!receipt||BigInt(receipt.blockNumber)>BigInt(log.blockNumber))throw Error('Missing original publication.');
+  if(!receipt)throw Error('Missing original publication.');
+  await verifyPublicationBranch(rpc,log,receipt);
   const archive=await capturePostCapsule(rpc,receipt.blockHash,event.post);
   const original=verifyPostCapsule(archive,receipt.blockHash,event.post);
   if(original.author!==event.author)throw Error('Original author disagrees with reCAW.');
