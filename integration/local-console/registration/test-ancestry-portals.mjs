@@ -24,7 +24,7 @@ try {
   assert.equal(first.originalHeight,selected.originalHeight);
   assert.notEqual(first.originalBlock,selected.originalBlock);
   const peer=createLocalRpc(first.endpoint),local=createLocalRpc(selected.endpoint);
-  let mixed=false, substitutions=0;
+  let mixed=false, failedReceipt=false, substitutions=0;
   function portalRpc(){
     let selectedEventRead=false;
     return async(method,params)=>{
@@ -35,6 +35,11 @@ try {
       return receipt;
     }
     const result=await local(method,params);
+    if(failedReceipt && method==='eth_getTransactionReceipt' && params[0]===selected.hash){
+      assert.equal(result.status,'0x1');
+      assert.ok(result.logs.length);
+      return {...result,status:'0x0'};
+    }
     if(method==='eth_getLogs')selectedEventRead=result.some(log=>log.transactionHash===selected.hash);
     return result;
     };
@@ -49,8 +54,9 @@ try {
   browser.stdin.write(JSON.stringify({first,selected,url})+'\n');
   try {
     for await(const line of lines){
-      if(line==='MIX' || line==='RESTORE'){
+      if(line==='MIX' || line==='RESTORE' || line==='FAILED_RECEIPT'){
         mixed=line==='MIX';
+        failedReceipt=line==='FAILED_RECEIPT';
         // Advance the selected tip so a remembered feed refreshes automatically.
         await local('evm_mine',[]);
         browser.stdin.write('ready\n');
