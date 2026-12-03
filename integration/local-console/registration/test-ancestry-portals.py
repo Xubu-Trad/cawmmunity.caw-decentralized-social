@@ -32,6 +32,30 @@ with sync_playwright() as pw:
     paid(watch(src['url']), src)
     page = watch(cfg['url'])
     paid(page, selected)
+    # Re-submit the actual call after the first action consumed its allowance.
+    tx = rpc(selected, 'eth_getTransactionByHash', [selected['hash']])
+    failed_hash = rpc(selected, 'eth_sendTransaction', [{
+        'from': tx['from'], 'to': tx['to'], 'data': tx['input'], 'gas': tx['gas']
+    }])
+    failed = rpc(selected, 'eth_getTransactionReceipt', [failed_hash])
+    assert failed['status'] == '0x0' and failed['logs'] == [], failed
+    head = failed['blockHash']
+    expect(page.locator('#status')).to_contain_text(head, timeout=60000)
+    expect(page.locator('#items article').filter(has_text=failed_hash)).to_have_count(0)
+    paid(page, selected)
+    print('PASS mined failed reCAW has zero logs and no card at ' + failed_hash, flush=True)
+
+    # Negative control: a node retains the successful event data but reports failure.
+    print('FAILED_RECEIPT', flush=True)
+    assert input() == 'ready'
+    for view in (page, watch(cfg['url'])):
+        expect(view.locator('#status')).to_contain_text('Failed transaction receipt cannot contain payout or activity logs.', timeout=60000)
+        expect(view.locator('#items article')).to_have_count(0)
+        expect(view.locator('#items')).not_to_contain_text('CAW ·')
+    print('RESTORE', flush=True)
+    assert input() == 'ready'
+    paid(page, selected)
+    print('PASS failed receipt with retained logs clears the open feed and the fresh feed; valid payouts recover', flush=True)
     print('MIX', flush=True)
     assert input() == 'ready'
     for view in (page, watch(cfg['url'])):

@@ -19,7 +19,9 @@ async function receiptEvents(rpc,block,address,topic,includeReceipt){
     if(size>524288)throw Error('Feed completeness evidence exceeds the block size limit.');
     transactions.push(txBytes);receipts.push(receipt);
     const typed=parseInt(receipt.slice(2,4),16)<128;
-    const logs=decodeRlp(typed?'0x'+receipt.slice(4):receipt)[3];
+    const [status,,,logs]=decodeRlp(typed?'0x'+receipt.slice(4):receipt);
+    if(status!=='0x01' && status!=='0x')throw Error('Invalid execution status in feed receipt.');
+    if(status==='0x' && logs.length)throw Error('Failed transaction receipt cannot contain payout or activity logs.');
     for(const [emitter,topics,data] of logs){
       if(emitter===address.toLowerCase() && topics[0]===topic)
         events.push({address:emitter,topics,data,blockHash:block.hash,blockNumber:block.number,
