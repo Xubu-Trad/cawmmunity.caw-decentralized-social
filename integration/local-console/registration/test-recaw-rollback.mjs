@@ -26,7 +26,12 @@ export async function testRecawRollback({endpoint,rpc,provider,token,pool,action
     await mine(follows.follow('hunter01','reader01',originalAuthor.address,members));
     await mine(token.connect(originalAuthor).approve(pool.target,u(5000)));
     const beforeOriginal=await rpc('evm_snapshot',[]);
-    const post=await mine(pool.connect(originalAuthor).publish('reader01','original survives the reCAW rollback'));
+    if(process.send && process.env.CAW_ANCESTRY_TIMESTAMP){
+      await rpc('evm_setNextBlockTimestamp',[Number(process.env.CAW_ANCESTRY_TIMESTAMP)]);
+    }
+    const postOptions=process.send && process.env.CAW_ANCESTRY_TIMESTAMP
+      ? {type:0,gasLimit:1000000,gasPrice:2000000000n} : {};
+    const post=await mine(pool.connect(originalAuthor).publish('reader01','original survives the reCAW rollback',postOptions));
     const proof=await singlePostProof(rpc,{hash:post.hash,blockHash:post.blockHash,block:post.blockNumber},await rpc('eth_blockNumber',[]));
     const recaws=new Contract(actions.recaw,['function recaw(string,bytes32,address[],(uint256 height,bytes header,bytes txBytes,bytes receipt))'],payer);
     await mine(token.approve(recaws.target,u(4000)));
@@ -35,6 +40,13 @@ export async function testRecawRollback({endpoint,rpc,provider,token,pool,action
     const rc=await mine(recaws.recaw('hunter01',post.hash,members,proof,{gasLimit:1200000}));
     const raw=await rpc('eth_getRawTransactionByHash',[rc.hash]);
     const url='http://127.0.0.1:'+server.address().port+'/checkpoint/following';
+    if(process.send && process.env.CAW_ANCESTRY_TIMESTAMP){
+      const done=once(process,'message');
+      process.send({endpoint,url,beforeOriginal,original:post.hash,originalBlock:post.blockHash,
+        originalHeight:post.blockNumber,hash:rc.hash,height:rc.blockNumber,author:originalAuthor.address});
+      await done;
+      return;
+    }
     const child=spawn('python3',['test-recaw-rollback.py'],{cwd:fileURLToPath(new URL('.',import.meta.url)),stdio:['pipe','inherit','inherit']});
     child.stdin.end(JSON.stringify({url,endpoint,raw,parent,beforeOriginal,hash:rc.hash,original:post.hash,originalBlock:post.blockHash,
       token:token.target,pool:pool.target,payer:payer.address,author:originalAuthor.address,first:staker.address,second:second.address,
