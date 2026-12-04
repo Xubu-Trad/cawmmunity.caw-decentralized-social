@@ -113,6 +113,8 @@ the hash reader now verifies a post between two ordinary native self-transfers. 
 
 ## find your starting point
 
+To compare a green-portal checkpoint with another operator, follow the [signed checkpoint handoff](integration/local-console/registration/OPERATOR_CHECKPOINT.md).
+
 | what you want to do | where to begin |
 | --- | --- |
 | understand the requirements | [alignment review](docs/MANIFESTO_R2_ALIGNMENT_REVIEW.md), [mapped passages](sources/MANIFESTO_REQUIREMENTS.tsv), [unresolved conflicts](sources/SPEC_CONFLICTS.md) |
