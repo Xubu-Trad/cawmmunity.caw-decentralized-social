@@ -141,3 +141,5 @@ the [previous engineering overview](https://github.com/Xubu-Trad/cawmmunity.caw-
 the mission above stays unchanged during routine engineering updates. progress and limitations belong here and in the linked workflow; we do not rewrite the mission to fit the implementation.
 
 [security](SECURITY.md) · [licensing and third-party boundaries](LICENSE_STATUS.md) · [contributing](CONTRIBUTING.md)
+
+The [username custody reader](docs/ROADMAP.md#verify-a-username-deposit-through-transfer-and-withdrawal) follows a deposit across an NFT transfer and checks who received the withdrawal from a separately synced receiver.

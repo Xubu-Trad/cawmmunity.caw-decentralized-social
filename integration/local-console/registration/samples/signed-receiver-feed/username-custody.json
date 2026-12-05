@@ -1,0 +1,51 @@
+{
+  "name": "reader01",
+  "checkpoint": {
+    "domain": "caw-feed-checkpoint-v1",
+    "chainId": "0x539",
+    "genesis": "0x2979a2b737d5f51bccf24982d460f0ac84f368a7a2cf9cd87ef8468a6e05163f",
+    "height": "0x28",
+    "hash": "0xd399688dcfc6116c289558a32766217114ef0b54139ded6632e7b0815aaed3bc"
+  },
+  "owner": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+  "epoch": "2",
+  "credit": "0.0",
+  "history": [
+    {
+      "kind": "Transfer",
+      "height": "0xc",
+      "tx": "0x999acc36dde8f1556551c4c1bc06926bcca97755699fcb8e55257853c6129bbf",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "epoch": "1"
+    },
+    {
+      "kind": "Deposited",
+      "height": "0x1b",
+      "tx": "0x44d77a34e3cf5086a9add8678f4e87da20f397e87071cf5eeedb51b1770ec590",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "to": "0xA51c1fc2f0D1a1b8494Ed1FE312d7C3a78Ed91C0",
+      "epoch": "1",
+      "amount": "900.0",
+      "credit": "900.0"
+    },
+    {
+      "kind": "Transfer",
+      "height": "0x1c",
+      "tx": "0xb69528a2c30e056c6d841c47bba6b3e22fb0feca4532beed5e3fe6acb11043a5",
+      "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "to": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "epoch": "2"
+    },
+    {
+      "kind": "Withdrawn",
+      "height": "0x1d",
+      "tx": "0xf5b0270894b5928324da5f1ec93aa157aeade8f5753aeae86bd7e60ba31444c9",
+      "from": "0xA51c1fc2f0D1a1b8494Ed1FE312d7C3a78Ed91C0",
+      "to": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "epoch": "2",
+      "amount": "900.0",
+      "credit": "0.0"
+    }
+  ]
+}
