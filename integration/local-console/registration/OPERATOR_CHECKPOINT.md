@@ -67,3 +67,5 @@ node "$b/checkpoint-portal.mjs" "$RPC"
 Open `http://127.0.0.1:34742/checkpoint/following`, enter the registered reader name and choose **Watch feed**. Leave the manual height and hash empty. The status shows **signed receiver checkpoint** with the verified height and hash. The receiver checks the signature, chain ID, genesis and selected header before returning the feed and again on each head poll. Invalid signatures, missing settings and conflicting manual pins withhold the feed. A failed poll clears previously displayed payouts.
 
 To reproduce the source outage and signature failure in Chromium, run the [two-node browser workflow](../../../docs/POST_PEER_CHECKPOINT.md) with `--following-browser`. It uses a disposable signer and a peer-synced receiver on the same host. After the source stops, the browser checks both payout rows, observes their removal when the signature is corrupted, and recovers them when the signature is restored.
+
+For a clean-checkout comparison against your own receiver, follow the [signed paid-post handoff](samples/signed-receiver-feed/HANDOFF.md).
