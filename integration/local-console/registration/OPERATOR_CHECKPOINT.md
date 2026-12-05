@@ -52,3 +52,18 @@ Follow [Repeat the peer sync](../../../docs/POST_PEER_CHECKPOINT.md#repeat-the-p
 For the published input, the post at height 35 charges 5,000 test CAW. The re-mined receipt credits 2,000 and 3,000 to two stakers. The earlier archive of the same transaction credits 5,000 to one staker. The receiver checks the receipt on the branch covered by the signed checkpoint.
 
 The output includes the statement, detached signature, disposable public trust file, receiver packet and result. The test creates the key locally. For a real operator handoff, obtain the observer's public key independently. One operator running both clients and choosing the sync tip cannot establish independent operator agreement.
+
+## Open the signed receiver feed
+
+Start the portal on the receiver's machine with the expected height and signer identity, a locally trusted allowed-signers file, and the received statement. Put its detached signature next to the statement as `checkpoint.json.sig`. Use the receiver's loopback RPC.
+
+```sh
+b=integration/local-console/registration
+CAW_CHECKPOINT_HEIGHT="$height" CAW_CHECKPOINT_SIGNER="$identity" \
+CAW_CHECKPOINT_SIGNERS="$trusted/allowed_signers" CAW_CHECKPOINT_FILE="$incoming/checkpoint.json" \
+node "$b/checkpoint-portal.mjs" "$RPC"
+```
+
+Open `http://127.0.0.1:34742/checkpoint/following`, enter the registered reader name and choose **Watch feed**. Leave the manual height and hash empty. The status shows **signed receiver checkpoint** with the verified height and hash. The receiver checks the signature, chain ID, genesis and selected header before returning the feed and again on each head poll. Invalid signatures, missing settings and conflicting manual pins withhold the feed. A failed poll clears previously displayed payouts.
+
+To reproduce the source outage and signature failure in Chromium, run the [two-node browser workflow](../../../docs/POST_PEER_CHECKPOINT.md) with `--following-browser`. It uses a disposable signer and a peer-synced receiver on the same host. After the source stops, the browser checks both payout rows, observes their removal when the signature is corrupted, and recovers them when the signature is restored.

@@ -256,7 +256,7 @@ def main():
                 "node", str(HERE / "read-feed-checkpoint.mjs"), receiver_url, hex(checkpoint_height)
             ]))
             demand(offline_pin == browser_pin, "Receiver checkpoint changed after source shutdown")
-            receiver_cards = check_feed(receiver_url, offline_pin, POST_TX, credits)
+            receiver_cards = check_feed(receiver_url, offline_pin, POST_TX, credits, handoff)
             demand(receiver_cards == source_cards, "Receiver-only browser feed differs after source shutdown")
         checkpoint = receiver.block(hex(checkpoint_height))
         demand(checkpoint["hash"] != head["hash"] and receiver.block()["parentHash"] == checkpoint["hash"],

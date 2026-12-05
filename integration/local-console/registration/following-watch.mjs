@@ -44,7 +44,7 @@ function watch(name){
         next.set(hash,old);missing++;
       }
       items.replaceChildren(cards);remembered=next;head=feed.head;height=feed.height;
-      status.textContent=feed.items.length+' verified · '+missing+' unresolved · '+feed.targets.length+' followed · '+(query?'supplied checkpoint ':'local tip ')+height+' · '+head;
+      status.textContent=feed.items.length+' verified · '+missing+' unresolved · '+feed.targets.length+' followed · '+(feed.signed?'signed receiver checkpoint ':query?'supplied checkpoint ':'local tip ')+height+' · '+head;
     }catch(e){
       if(active===generation){head=null;items.replaceChildren();status.textContent=e.message+' Checking again in 5 seconds.';}
     }finally{

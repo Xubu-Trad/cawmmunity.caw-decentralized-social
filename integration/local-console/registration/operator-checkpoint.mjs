@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url';
 import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {createLocalRpc} from '../local-rpc.mjs';
@@ -11,9 +12,16 @@ async function run() {
         (mode === 'verify' && process.argv.length === 8))) {
     throw Error('Use capture RPC HEIGHT or verify RPC HEIGHT FILE ALLOWED_SIGNERS SIGNER_ID.');
   }
+  const pin = await operatorCheckpoint(createLocalRpc(endpoint), height,
+    mode === 'verify' ? {file, allowedSigners, signer} : null);
+  process.stdout.write(JSON.stringify(pin) + '\n');
+}
+
+export async function operatorCheckpoint(rpc, height, trust) {
   if (!/^0x(?:0|[1-9a-f][0-9a-f]{0,2})$/.test(height)) throw Error('Expected a portal height in hex (0x0–0xfff).');
   let statement;
-  if (mode === 'verify') {
+  if (trust) {
+    const {file, allowedSigners, signer} = trust;
     statement = readFileSync(file);
     const signature = spawnSync('ssh-keygen',
       ['-Y', 'verify', '-f', allowedSigners, '-I', signer, '-n', domain, '-s', file + '.sig'],
@@ -21,7 +29,6 @@ async function run() {
     if (signature.error) throw signature.error;
     if (signature.status !== 0) throw Error('Checkpoint signature did not verify for the selected identity.');
   }
-  const rpc = createLocalRpc(endpoint);
   async function header(number) {
     const block = await rpc('eth_getBlockByNumber', [number, false]);
     if (!block || block.number !== number || !/^0x[0-9a-f]{64}$/.test(block.hash)) {
@@ -36,7 +43,7 @@ async function run() {
   const hash = await header(height);
   const bytes = Buffer.from(JSON.stringify({domain, chainId, genesis, height, hash}) + '\n');
   if (statement && !bytes.equals(statement)) throw Error('Signed checkpoint disagrees with the selected local chain or height.');
-  process.stdout.write(bytes);
+  return JSON.parse(bytes);
 }
 
-run().catch(error => { console.error(error.message); process.exitCode = 1; });
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) run().catch(error => { console.error(error.message); process.exitCode = 1; });
