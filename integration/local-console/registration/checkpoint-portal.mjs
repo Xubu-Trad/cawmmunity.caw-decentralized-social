@@ -1,4 +1,5 @@
 import {discoverFollowing,readFeedHead} from './discover-following.mjs';
+import {operatorCheckpoint} from './operator-checkpoint.mjs';
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
@@ -29,13 +30,24 @@ export async function serveCheckpointPortal(req,res,rpc,expectedHost=addr){
     if(req.method==='GET' && (watch || path==='/checkpoint/head')){
       if(!rpc)throw Error('Connect the portal to a disposable node to watch a username.');
       const query=new URLSearchParams(req.url.split('?').slice(1).join('?'));
-      const pin=query.has('height') || query.has('hash')?{height:query.get('height'),hash:query.get('hash')}:null;
+      let pin=query.has('height') || query.has('hash')?{height:query.get('height'),hash:query.get('hash')}:null;
+      const {CAW_CHECKPOINT_FILE:file, CAW_CHECKPOINT_SIGNERS:allowedSigners,
+        CAW_CHECKPOINT_SIGNER:signer, CAW_CHECKPOINT_HEIGHT:height}=process.env;
+      const settings=[file,allowedSigners,signer,height];
+      const signed=settings.some(value=>value!==undefined);
+      if(signed){
+        if(!settings.every(Boolean))throw Error('Signed checkpoint configuration is incomplete.');
+        const checked=await operatorCheckpoint(rpc,height,{file,allowedSigners,signer});
+        if(pin && (pin.height!==checked.height || pin.hash!==checked.hash))
+          throw Error('Node disagrees with the supplied checkpoint.');
+        pin={height:checked.height,hash:checked.hash};
+      }
       if(!watch){
         const block=await readFeedHead(rpc,pin);
-        res.end(JSON.stringify({head:block.hash,height:block.number}));return;
+        res.end(JSON.stringify({head:block.hash,height:block.number,signed}));return;
       }
       const result=await discoverFollowing(rpc,watch[1],pin);
-      res.end(JSON.stringify(result));return;
+      res.end(JSON.stringify({...result,signed}));return;
     }
     if(req.method==='GET' && path==='/checkpoint/config'){res.end(JSON.stringify({live:!!rpc}));return;}
     if(req.method==='GET' && path==='/checkpoint/example'){
