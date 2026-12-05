@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import time
+import tempfile
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -160,6 +161,22 @@ def synchronize(source, receiver, tip):
     raise RuntimeError("Peer sync did not reach the hinted head. See receiver.log")
 
 
+def sign_checkpoint(source, height, output):
+    statement = output / "checkpoint.json"
+    identity = "disposable-observer"
+    cli = ["node", str(HERE / "operator-checkpoint.mjs")]
+    data = subprocess.check_output(cli + ["capture", f"http://127.0.0.1:{source.http}", height])
+    statement.write_bytes(data)
+    allowed = output / "fixture-allowed-signers"
+    with tempfile.TemporaryDirectory() as directory:
+        key = Path(directory) / "observer"
+        subprocess.run(["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-f", key], check=True)
+        allowed.write_text(identity + " " + key.with_suffix(".pub").read_text())
+        subprocess.run(["ssh-keygen", "-Y", "sign", "-f", key, "-n", "caw-feed-checkpoint-v1",
+                        statement], check=True)
+    return ["verify", height, str(statement), str(allowed), identity]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ("--geth", "--input", "--output"):
@@ -216,6 +233,7 @@ def main():
         for _ in range(3):
             head = mine(source, head, [])
         demand(int(head["number"], 16) == checkpoint_height + 1, "Wrong tip height")
+        handoff = sign_checkpoint(source, hex(checkpoint_height), output)
         connections = synchronize(source, receiver, head["hash"])
         browser_pin = None
         if args.following_browser:
@@ -228,6 +246,11 @@ def main():
             source_cards = check_feed(f"http://127.0.0.1:{source.http}", browser_pin, POST_TX, credits)
         peer.stop(source.proc)
         demand(source.proc.poll() is not None, "Source must be offline before acquisition")
+        receiver_url = f"http://127.0.0.1:{receiver.http}"
+        mode, height, *trust = handoff
+        verified = subprocess.check_output(["node", str(HERE / "operator-checkpoint.mjs"),
+                                            mode, receiver_url, height, *trust])
+        signed_pin = json.loads(verified)
         if args.following_browser:
             offline_pin = json.loads(subprocess.check_output([
                 "node", str(HERE / "read-feed-checkpoint.mjs"), receiver_url, hex(checkpoint_height)
@@ -254,9 +277,15 @@ def main():
                     reverted.append(dict(height=height, transactionHash=tx))
         endpoint = f"http://127.0.0.1:{receiver.http}"
         subprocess.run(cli + ["capture", endpoint, *bounds, hex(checkpoint_height), str(artifact)], check=True)
-        demand(json.loads(artifact.read_bytes())["checkpointHash"] == checkpoint["hash"],
+        demand(json.loads(artifact.read_bytes())["checkpointHash"] == signed_pin["hash"] == checkpoint["hash"],
                "Captured evidence selected a different receiver checkpoint")
-    replay = json.loads(subprocess.check_output(cli + ["verify", *bounds, checkpoint["hash"], str(artifact)]))
+    replay = json.loads(subprocess.check_output(cli + ["verify", *bounds, signed_pin["hash"], str(artifact)]))
+    # The transaction exists on both branches. A pin for its original block must
+    # never authorize this branch's two payouts.
+    wrong_branch = subprocess.run(cli + ["verify", *bounds, ORIGINAL, str(artifact)],
+                                  capture_output=True, text=True)
+    demand(wrong_branch.returncode != 0 and not wrong_branch.stdout,
+           "Different checkpoint authorized the receiver settlement")
     demand(replay["original"]["status"] == "different-block" and replay["located"]["status"] == "included",
            "Expected the same signed post on the new branch")
     demand(replay["post"]["body"] == "post before branch replacement" and replay["post"]["fee"] == "5000.0",
@@ -266,7 +295,7 @@ def main():
     original_post = json.loads(subprocess.check_output(["node", str(HERE / "post-capsule.mjs"), "verify", *bounds]))
     demand(original_post["credits"] == [dict(staker=STAKER, weight="100.0", amount="5000.0")],
            "Unexpected original post credits")
-    result = dict(originalBlockHash=ORIGINAL, txHash=POST_TX, genesisHash=genesis_hash, inputSha256=digest(args.input),
+    result = dict(signedCheckpoint=signed_pin, wrongCheckpointRejected=True, originalBlockHash=ORIGINAL, txHash=POST_TX, genesisHash=genesis_hash, inputSha256=digest(args.input),
                   receiverInitialHeight=0, receiverInitiallyHadTip=False, receiverPeerCount=connections,
                   syncHint=dict(number=head["number"], hash=head["hash"]),
                   receiverCheckpoint=dict(number=checkpoint["number"], hash=checkpoint["hash"]),

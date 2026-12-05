@@ -44,3 +44,11 @@ python3 integration/local-console/registration/test-checkpoint-peer-sync.py
 The observer seals block 3 and signs its checkpoint. A fresh, non-sealing receiver starts with the same genesis in a different data directory. Before connecting, it must reject the signed height and print no checkpoint. It then syncs over Geth's peer protocol. The test stops the observer and requires the receiver's verification output to match the signed statement byte for byte. Keys and genesis are generated for each run, so the printed hashes vary.
 
 Both processes and the disposable signer run on one machine. An independent operator can report this control separately from checking an actual handoff. For the latter, use the Receiver procedure above on your separately synced node, with an independently authenticated signer key. Record the source commit, client version, how the node obtained its chain, chain ID, genesis, selected height and hash, and the verification outcome. A successful control does not establish the ancestry or payouts of an earlier portal run.
+
+## Verify a paid post after the source shuts down
+
+Follow [Repeat the peer sync](../../../docs/POST_PEER_CHECKPOINT.md#repeat-the-peer-sync) with OpenSSH available. The replay signs the source checkpoint before peer sync, stops the source, and verifies the signature and selected block against the receiver's local RPC. The resulting hash is the input to offline post verification after both clients stop. A different checkpoint must reject the captured packet without printing payouts.
+
+For the published input, the post at height 35 charges 5,000 test CAW. The re-mined receipt credits 2,000 and 3,000 to two stakers. The earlier archive of the same transaction credits 5,000 to one staker. The receiver checks the receipt on the branch covered by the signed checkpoint.
+
+The output includes the statement, detached signature, disposable public trust file, receiver packet and result. The test creates the key locally. For a real operator handoff, obtain the observer's public key independently. One operator running both clients and choosing the sync tip cannot establish independent operator agreement.
