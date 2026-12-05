@@ -31,3 +31,16 @@ On success the command prints the agreed checkpoint. In the green portal's follo
 ## Reproduce the local controls
 
 With Anvil, Node.js and OpenSSH available, run `bash test-operator-checkpoint.sh` from the registration directory. This disposable local test covers the signing and verification workflow. Independent operator control, external checkpoint selection and public finality still require separate evidence.
+
+## Verify a block acquired from a peer
+
+Use Linux, Python 3, Node 20, OpenSSH with signature support and Geth 1.13.15 (commit `c5ba367e`) on PATH. This version supports the disposable Clique test chain. From the repository root run
+
+```sh
+npm ci --prefix integration/local-console
+python3 integration/local-console/registration/test-checkpoint-peer-sync.py
+```
+
+The observer seals block 3 and signs its checkpoint. A fresh, non-sealing receiver starts with the same genesis in a different data directory. Before connecting, it must reject the signed height and print no checkpoint. It then syncs over Geth's peer protocol. The test stops the observer and requires the receiver's verification output to match the signed statement byte for byte. Keys and genesis are generated for each run, so the printed hashes vary.
+
+Both processes and the disposable signer run on one machine. An independent operator can report this control separately from checking an actual handoff. For the latter, use the Receiver procedure above on your separately synced node, with an independently authenticated signer key. Record the source commit, client version, how the node obtained its chain, chain ID, genesis, selected height and hash, and the verification outcome. A successful control does not establish the ancestry or payouts of an earlier portal run.
