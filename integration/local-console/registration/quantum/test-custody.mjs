@@ -7,13 +7,19 @@ import {createInterface} from 'node:readline';
 import {resolve} from 'node:path';
 import {AbiCoder,Contract,ContractFactory,JsonRpcProvider,getBytes,id,keccak256,parseEther,toBeHex,zeroPadValue} from 'ethers';
 import solc from 'solc';
+import {testUsernames} from './test-usernames.mjs';
 
 const read = path => readFileSync(new URL(path,import.meta.url),'utf8');
 const capture = JSON.parse(read('../../../../reference/fixtures/caw-token-publicnode.json'));
 const runtime = capture.calls.find(c=>c.request.method==='eth_getCode').response.result;
 assert.equal(keccak256(runtime),'0x6ee560d3e6b1f881a8711e0be0b30a0e8e0cf8b915ce8f75ea05002126c94256');
-const source = 'CawPostQuantumCustody.sol';
-const input = {language:'Solidity',sources:{[source]:{content:read(source)}},settings:{
+const source = 'quantum/CawPostQuantumCustody.sol';
+const sources = {};
+for (const file of [source,'quantum/CawUsernameCustody.sol','CawUsernameRegistration.sol','UsernameRegistration.sol']) {
+  sources['registration/'+file] = {content:read('../'+file)};
+}
+sources['UsernameTerms.sol'] = {content:read('../../UsernameTerms.sol')};
+const input = {language:'Solidity',sources,settings:{
   viaIR:true,optimizer:{enabled:true,runs:200},evmVersion:'cancun',
   outputSelection:{'*':{'*':['abi','evm.bytecode.object']}}
 }};
@@ -31,7 +37,7 @@ const output = JSON.parse(solc.compile(JSON.stringify(input),{import(path){
   return {contents:read('../node_modules/'+path)};
 }}));
 assert.deepEqual((output.errors??[]).filter(x=>x.severity==='error'),[]);
-const artifact=output.contracts[source].CawPostQuantumCustody;
+const artifact=output.contracts['registration/'+source].CawPostQuantumCustody;
 const keys=generateKeyPairSync('ml-dsa-65');
 const spki=keys.publicKey.export({format:'der',type:'spki'});
 const prefix=Buffer.from('308207b2300b0609608648016503040312038207a100','hex');
@@ -52,9 +58,9 @@ try {
   const word=v=>zeroPadValue(toBeHex(v),32);
   await provider.send('anvil_setCode',[capture.token,runtime]);
   const slot=keccak256(abi.encode(['address','uint256'],[funder.address,0]));
-  await provider.send('anvil_setStorageAt',[capture.token,slot,word(amount)]);
-  await provider.send('anvil_setStorageAt',[capture.token,word(2),word(amount)]);
-  const token=new Contract(capture.token,['function transfer(address,uint256) returns(bool)','function balanceOf(address) view returns(uint256)'],funder);
+  await provider.send('anvil_setStorageAt',[capture.token,slot,word(amount+parseEther('1000000'))]);
+  await provider.send('anvil_setStorageAt',[capture.token,word(2),word(amount+parseEther('1000000'))]);
+  const token=new Contract(capture.token,['function allowance(address,address) view returns(uint256)','function transfer(address,uint256) returns(bool)','function balanceOf(address) view returns(uint256)'],funder);
   const custody=await new ContractFactory(artifact.abi,artifact.evm.bytecode.object,funder).deploy(pk);
   await custody.waitForDeployment();
   await (await token.transfer(custody.target,amount)).wait();
@@ -83,6 +89,7 @@ try {
   assert.equal(await custody.nonce(),1n);
   await deny(receiver.address,amount,signature);
   console.log('PASS: 1,000 test CAW released by ML-DSA-65. Recipient, amount, ECDSA and replay controls passed. Gas:',String(receipt.gasUsed));
+  await testUsernames({contracts:output.contracts,funder,relayer,token,keys,pk,otherKey});
 } finally {
   provider?.destroy();
   node.kill('SIGINT');
