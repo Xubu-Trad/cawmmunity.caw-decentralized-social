@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {testPaidPost} from './test-paid-post.mjs';
 import {sign} from 'node:crypto';
 import {AbiCoder,ContractFactory,getBytes,id,keccak256,parseEther,ZeroAddress} from 'ethers';
 
@@ -9,7 +10,8 @@ export async function testUsernames({contracts,funder,relayer,token,keys,pk,othe
     return contract.waitForDeployment();
   }
   const registry = await deploy('registration/CawUsernameRegistration.sol','CawUsernameRegistration',token.target);
-  const wallet = key => deploy('registration/quantum/CawUsernameCustody.sol','CawUsernameCustody',key,registry.target);
+  const posts = await deploy('registration/StakedNamePosts.sol','StakedNamePosts',registry.target);
+  const wallet = key => deploy('registration/quantum/CawUsernameCustody.sol','CawUsernameCustody',key,registry.target,posts.target);
   const nextKey = otherKey.publicKey.export({format:'der',type:'spki'}).subarray(-1952);
   const first = (await wallet(pk)).connect(relayer);
   const next = (await wallet(nextKey)).connect(relayer);
@@ -55,4 +57,5 @@ export async function testUsernames({contracts,funder,relayer,token,keys,pk,othe
   await authority('latest',next.target,2n);
   console.log(JSON.stringify({name,registry:registry.target,mint:mint.hash,firstOwner:first.target,
     transfer:transfer.hash,verifiedOwner:next.target,epoch:2,registrationGas:String(mint.gasUsed),transferGas:String(transfer.gasUsed)}));
+  await testPaidPost({funder,relayer,token,posts,first,next,name,tokenId,authorize,keys,otherKey,nextKey,pk,invalid});
 }

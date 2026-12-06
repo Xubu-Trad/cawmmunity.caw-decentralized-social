@@ -3,11 +3,16 @@ pragma solidity 0.8.30;
 
 import {CawPostQuantumCustody} from "./CawPostQuantumCustody.sol";
 import {CawUsernameRegistration} from "../CawUsernameRegistration.sol";
+import {StakedNamePosts} from "../StakedNamePosts.sol";
 import {IERC721Receiver} from "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol";
 
 /// Disposable candidate. Both ownership operations share the CAW transfer nonce.
 contract CawUsernameCustody is CawPostQuantumCustody, IERC721Receiver {
     CawUsernameRegistration public immutable registry;
+    StakedNamePosts public immutable posts;
+    bytes32 private constant POST = keccak256(
+        "CommunityCawPostV1(uint256 chainId,address custody,address registry,uint256 nonce,address posts,uint256 tokenId,uint256 epoch,bytes32 bodyHash,uint256 fee)"
+    );
     bytes32 private constant REGISTER = keccak256(
         "CommunityCawRegisterV1(uint256 chainId,address custody,address registry,uint256 nonce,bytes32 nameHash,uint256 fee)"
     );
@@ -15,9 +20,12 @@ contract CawUsernameCustody is CawPostQuantumCustody, IERC721Receiver {
         "CommunityCawMoveNameV1(uint256 chainId,address custody,address registry,uint256 nonce,uint256 tokenId,uint256 epoch,address recipient)"
     );
 
-    constructor(bytes memory publicKey, CawUsernameRegistration selected) CawPostQuantumCustody(publicKey) {
+    constructor(bytes memory publicKey, CawUsernameRegistration selected, StakedNamePosts publication) CawPostQuantumCustody(publicKey) {
         if (address(selected.paymentToken()) != address(CAW)) revert WrongFixture();
+        if (address(publication.registry()) != address(selected) || address(publication.token()) != address(CAW))
+            revert WrongFixture();
         registry = selected;
+        posts = publication;
     }
 
     function register(string calldata name, uint256 fee, bytes calldata key, bytes calldata sig) external {
@@ -34,6 +42,19 @@ contract CawUsernameCustody is CawPostQuantumCustody, IERC721Receiver {
         bytes32 digest = keccak256(abi.encode(MOVE,block.chainid,address(this),registry,nonce,tokenId,epoch,recipient));
         _authorize(digest,key,sig);
         registry.safeTransferFrom(address(this),recipient,tokenId);
+    }
+
+    function publish(string calldata name, string calldata body, bytes calldata key, bytes calldata sig) external {
+        uint256 tokenId = uint256(keccak256(bytes(name)));
+        (address owner,uint256 epoch) = registry.authority(tokenId);
+        if (owner != address(this)) revert InvalidAuthorization();
+        uint256 fee = posts.FEE();
+        bytes32 digest = keccak256(abi.encode(POST,block.chainid,address(this),registry,nonce,posts,
+            tokenId,epoch,keccak256(bytes(body)),fee));
+        _authorize(digest,key,sig);
+        if (!CAW.approve(address(posts),fee)) revert TransferFailed();
+        posts.publish(name,body);
+        if (CAW.allowance(address(this),address(posts)) != 0) revert TransferFailed();
     }
 
     function onERC721Received(address,address,uint256,bytes calldata) external view returns (bytes4) {
