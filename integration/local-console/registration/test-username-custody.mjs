@@ -19,3 +19,14 @@ await assert.rejects(read(async (method,params)=>{
 }), /omitted a withdrawn event/);
 await assert.rejects(readUsernameCustody(rpc,'reader01','0x28',{...trust,signer:'untrusted-test-identity'}), /signature did not verify/);
 console.log('PASS: custody timeline, new-owner payment, omitted withdrawal rejection, wrong identity rejection');
+let alteredProof = false;
+await assert.rejects(read(async (method,params)=>{
+  const response = await rpc(method,params);
+  if (method === 'eth_getProof' && params[1].length === 1) {
+    alteredProof = true;
+    response.storageProof[0].value = '0x1';
+  }
+  return response;
+}));
+assert.ok(alteredProof,'the receiver must request a checkpoint storage proof');
+console.log('PASS: rejected altered checkpoint storage value');

@@ -1,6 +1,8 @@
+import {inspectEthereumStateProof} from '../../../reference/ethereum-state-proof.mjs';
+import {encodeHeader} from './single-post-proof.mjs';
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
-import {formatEther, id, Interface, Transaction, ZeroAddress} from 'ethers';
+import {AbiCoder, keccak256, formatEther, id, Interface, Transaction, ZeroAddress} from 'ethers';
 import {completeFeedLogs} from './complete-feed-logs.mjs';
 import {operatorCheckpoint} from './operator-checkpoint.mjs';
 import {verifyRuntime} from './verify-runtime.mjs';
@@ -12,7 +14,6 @@ const token = new Interface(['event Transfer(address indexed from,address indexe
 const vault = new Interface([
   ...['Deposited','Withdrawn'].map(n => 'event '+n+'(uint256 indexed accountId,address indexed owner,uint256 amount,uint256 credit,uint256 epoch)'),
   'function deposit(uint256,uint256,uint256)', 'function withdraw(uint256,uint256,uint256)',
-  'function credits(uint256) view returns(uint256)'
 ]);
 
 export async function readUsernameCustody(rpc, name, height, trust) {
@@ -64,10 +65,19 @@ export async function readUsernameCustody(rpc, name, height, trust) {
     history.push({...entry,from,to,epoch:String(epoch),amount:formatEther(args.amount),credit:formatEther(credit)});
   }
   const current = runtime.authority.registry.username;
-  const value = await rpc('eth_call',[{to:contracts.vault.address,data:vault.encodeFunctionData('credits',[account])},
-    {blockHash:head.hash,requireCanonical:true}]);
-  if (current.owner !== owner || current.epoch !== String(epoch) || vault.decodeFunctionResult('credits',value)[0] !== credit)
-    throw Error('Receiver state disagrees with the reconstructed custody history.');
+  const header = await rpc('eth_getBlockByHash',[head.hash,false]);
+  if (header?.hash !== head.hash || header.number !== height) throw Error('Wrong proof header.');
+  encodeHeader(header);
+  // credits is the pinned custody contract's first storage variable.
+  const slot = keccak256(AbiCoder.defaultAbiCoder().encode(['uint256','uint256'],[account,0]));
+  const address = contracts.vault.address.toLowerCase();
+  const proof = await rpc('eth_getProof',[address,[slot],{blockHash:head.hash,requireCanonical:true}]);
+  const verified = inspectEthereumStateProof(proof,{stateRoot:header.stateRoot,address,storageKeys:[slot]});
+  if (!verified.accountExists || verified.codeHash !== contracts.vault.runtimeKeccak256 ||
+      BigInt(verified.storage[0].value) !== credit)
+    throw Error('Checkpoint storage proof disagrees with the reconstructed vault credit.');
+  if (current.owner !== owner || current.epoch !== String(epoch))
+    throw Error('Receiver ownership disagrees with the reconstructed custody history.');
   const last = await rpc('eth_getBlockByNumber',[height,false]);
   if (last?.hash !== head.hash || last.number !== height) throw Error('Checkpoint changed.');
   return {name,checkpoint,owner,epoch:String(epoch),credit:formatEther(credit),history};
