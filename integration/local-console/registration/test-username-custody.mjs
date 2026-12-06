@@ -30,3 +30,18 @@ await assert.rejects(read(async (method,params)=>{
 }));
 assert.ok(alteredProof,'the receiver must request a checkpoint storage proof');
 console.log('PASS: rejected altered checkpoint storage value');
+
+for (const index of [0,1]) {
+  let altered = false;
+  await assert.rejects(read(async (method,params)=>{
+    const response = await rpc(method,params);
+    if (method === 'eth_getProof' && params[1].length === 2) {
+      const slot = response.storageProof.find(entry => BigInt(entry.key) === BigInt(params[1][index]));
+      slot.value = '0x0';
+      altered = true;
+    }
+    return response;
+  }));
+  assert.ok(altered,'expected a registry storage proof');
+}
+console.log('PASS: altered owner and epoch rejected independently');

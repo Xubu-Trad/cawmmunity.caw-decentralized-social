@@ -68,14 +68,24 @@ export async function readUsernameCustody(rpc, name, height, trust) {
   const header = await rpc('eth_getBlockByHash',[head.hash,false]);
   if (header?.hash !== head.hash || header.number !== height) throw Error('Wrong proof header.');
   encodeHeader(header);
-  // credits is the pinned custody contract's first storage variable.
-  const slot = keccak256(AbiCoder.defaultAbiCoder().encode(['uint256','uint256'],[account,0]));
-  const address = contracts.vault.address.toLowerCase();
-  const proof = await rpc('eth_getProof',[address,[slot],{blockHash:head.hash,requireCanonical:true}]);
-  const verified = inspectEthereumStateProof(proof,{stateRoot:header.stateRoot,address,storageKeys:[slot]});
-  if (!verified.accountExists || verified.codeHash !== contracts.vault.runtimeKeccak256 ||
-      BigInt(verified.storage[0].value) !== credit)
-    throw Error('Checkpoint storage proof disagrees with the reconstructed vault credit.');
+  // Layout of the pinned runtimes (solc 0.8.30, OpenZeppelin 5.4.0):
+  // vault credits at 0; registry ERC721._owners at 2 and ownershipEpoch at 8.
+  async function mappingValues(contract, slots) {
+    const storageKeys = slots.map(slot => keccak256(
+      AbiCoder.defaultAbiCoder().encode(['uint256','uint256'],[account,slot])));
+    const address = contract.address.toLowerCase();
+    const proof = await rpc('eth_getProof',[address,storageKeys,{blockHash:head.hash,requireCanonical:true}]);
+    const verified = inspectEthereumStateProof(proof,{stateRoot:header.stateRoot,address,storageKeys});
+    if (!verified.accountExists || verified.codeHash !== contract.runtimeKeccak256)
+      throw Error('Checkpoint proof does not match pinned contract runtime.');
+    return verified.storage.map(entry => BigInt(entry.value));
+  }
+  const [[storedCredit],[storedOwner,storedEpoch]] = await Promise.all([
+    mappingValues(contracts.vault,[0]), mappingValues(contracts.registry,[2,8])
+  ]);
+  if (storedCredit !== credit) throw Error('Checkpoint proof disagrees with reconstructed vault credit.');
+  if (storedOwner !== BigInt(owner) || storedEpoch !== epoch)
+    throw Error('Checkpoint proof disagrees with reconstructed NFT ownership.');
   if (current.owner !== owner || current.epoch !== String(epoch))
     throw Error('Receiver ownership disagrees with the reconstructed custody history.');
   const last = await rpc('eth_getBlockByNumber',[height,false]);
