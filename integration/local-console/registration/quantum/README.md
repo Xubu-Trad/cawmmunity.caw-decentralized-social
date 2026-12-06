@@ -19,4 +19,10 @@ node integration/local-console/registration/quantum/test-custody.mjs "$verifier_
 
 The runner checks both imported verifier source hashes, generates a throwaway key, starts its own Anvil node, loads the hash-checked CAW runtime and initializes test balances. It transfers 1,000 test CAW into custody, uses Node crypto to sign independently encoded transfer bytes, and checks the recipient and custody balances after relay. Wrong recipient, amount, ECDSA signature, unrelated ML-DSA key and replay must fail. Gas varies with the signature.
 
-This covers future spends of the deposited balance. Prior EOA custody, other allowances, username NFTs, social actions, observer checkpoints and Ethereum consensus retain their own authorization and security assumptions. The green portal does not offer this custody mode. Production use needs verifier audit, key lifecycle design and a reviewed migration.
+This covers future spends of the deposited balance. Prior EOA custody, other allowances, social actions, observer checkpoints and Ethereum consensus retain their own authorization and security assumptions. The green portal does not offer this custody mode. Production use needs verifier audit, key lifecycle design and a reviewed migration.
+
+### Username registration and transfer
+
+The same command also deploys the community.caw username registry and two custody contracts with different ML-DSA-65 keys. The first wallet signs the name and exact fee, approves that amount and registers atomically. The test checks the sink balance and remaining allowance. NFT transfers bind the registry, token ID, current ownership epoch, recipient, wallet nonce and chain. The receiver accepts safe transfers only from its selected registry. Operators must authenticate that registry when constructing the wallet.
+
+The runner reads `ownerOf` and `authority` at both mined blocks, then simulates an onward transfer with the second key to check that the new owner can act. The NFT stays with the second wallet. Each run prints fresh local transaction hashes and both custody addresses. The relayer pays gas. No portal or public deployment is part of this test.

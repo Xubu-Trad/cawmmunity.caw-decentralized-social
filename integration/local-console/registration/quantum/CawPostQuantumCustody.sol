@@ -29,11 +29,15 @@ contract CawPostQuantumCustody {
         return keccak256(abi.encode(TRANSFER, block.chainid, address(this), address(CAW), nonce, recipient, amount));
     }
 
-    function transfer(address recipient, uint256 amount, bytes calldata publicKey, bytes calldata signature) external {
+    function _authorize(bytes32 digest, bytes calldata publicKey, bytes calldata signature) internal {
         if (keccak256(publicKey) != keyHash ||
-            !MLDSA.verify(ML_DSA_65, publicKey, abi.encodePacked(transferDigest(recipient, amount)), signature))
+            !MLDSA.verify(ML_DSA_65, publicKey, abi.encodePacked(digest), signature))
             revert InvalidAuthorization();
         ++nonce;
+    }
+
+    function transfer(address recipient, uint256 amount, bytes calldata publicKey, bytes calldata signature) external {
+        _authorize(transferDigest(recipient, amount), publicKey, signature);
         if (!CAW.transfer(recipient, amount)) revert TransferFailed();
     }
 }
