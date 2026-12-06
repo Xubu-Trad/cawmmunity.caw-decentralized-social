@@ -17,7 +17,14 @@
       "tx": "0x999acc36dde8f1556551c4c1bc06926bcca97755699fcb8e55257853c6129bbf",
       "from": "0x0000000000000000000000000000000000000000",
       "to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-      "epoch": "1"
+      "epoch": "1",
+      "outerSigner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "action": "register",
+      "payment": {
+        "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "to": "0xdEAD000000000000000042069420694206942069",
+        "caw": "1000000.0"
+      }
     },
     {
       "kind": "Deposited",
@@ -35,7 +42,9 @@
       "tx": "0xb69528a2c30e056c6d841c47bba6b3e22fb0feca4532beed5e3fe6acb11043a5",
       "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
       "to": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
-      "epoch": "2"
+      "epoch": "2",
+      "outerSigner": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "action": "transferFrom"
     },
     {
       "kind": "Withdrawn",

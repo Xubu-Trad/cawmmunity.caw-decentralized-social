@@ -143,3 +143,5 @@ the mission above stays unchanged during routine engineering updates. progress a
 [security](SECURITY.md) · [licensing and third-party boundaries](LICENSE_STATUS.md) · [contributing](CONTRIBUTING.md)
 
 The [username custody reader](docs/ROADMAP.md#verify-a-username-deposit-through-transfer-and-withdrawal) follows a deposit across an NFT transfer and checks who received the withdrawal from a separately synced receiver. It verifies the remaining vault credit, current NFT owner and ownership epoch against the signed checkpoint’s state root.
+
+The [receiver handoff](integration/local-console/registration/samples/signed-receiver-feed/HANDOFF.md) also verifies who signed the direct registration of `reader01`, its 1,000,000 test CAW payment to the candidate sink, and the subsequent signed username transfer. The sink decision remains under community review.
