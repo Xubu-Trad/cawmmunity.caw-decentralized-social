@@ -801,3 +801,5 @@ The reader reconstructs direct wallet calls to the pinned vault. It checks heade
 
 ### Post-quantum custody research
 Reproduce the [ML-DSA-65 token transfer](../integration/local-console/registration/quantum/README.md) and the ML-DSA username registration and ownership transfer independently. Portal signing remains open. No public deployment is proposed.
+
+The [ML-DSA custody runner](../integration/local-console/registration/quantum/README.md) now follows the transferred username through a paid post, including the old-key rejection and both staker payments in the new owner's transaction.

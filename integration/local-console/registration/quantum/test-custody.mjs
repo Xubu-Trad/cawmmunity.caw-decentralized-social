@@ -15,7 +15,7 @@ const runtime = capture.calls.find(c=>c.request.method==='eth_getCode').response
 assert.equal(keccak256(runtime),'0x6ee560d3e6b1f881a8711e0be0b30a0e8e0cf8b915ce8f75ea05002126c94256');
 const source = 'quantum/CawPostQuantumCustody.sol';
 const sources = {};
-for (const file of [source,'quantum/CawUsernameCustody.sol','CawUsernameRegistration.sol','UsernameRegistration.sol']) {
+for (const file of [source,'quantum/CawUsernameCustody.sol','CawUsernameRegistration.sol','UsernameRegistration.sol','StakedNamePosts.sol']) {
   sources['registration/'+file] = {content:read('../'+file)};
 }
 sources['UsernameTerms.sol'] = {content:read('../../UsernameTerms.sol')};
@@ -49,18 +49,19 @@ let provider;
 try {
   for await(const line of createInterface({input:node.stdout})) {
     const endpoint=/Listening on (127\.0\.0\.1:\d+)/.exec(line);
-    if(endpoint){provider=new JsonRpcProvider('http://'+endpoint[1]);break;}
+    if(endpoint){provider=new JsonRpcProvider('http://'+endpoint[1],undefined,{polling:true,cacheTimeout:-1});break;}
   }
   assert.ok(provider);
+  node.stdout.resume(); // Drain RPC logs after the startup reader releases the stream.
   provider.pollingInterval=50;
   const funder=await provider.getSigner(0), relayer=await provider.getSigner(1), receiver=await provider.getSigner(2);
   const abi=AbiCoder.defaultAbiCoder(), amount=parseEther('1000');
   const word=v=>zeroPadValue(toBeHex(v),32);
   await provider.send('anvil_setCode',[capture.token,runtime]);
   const slot=keccak256(abi.encode(['address','uint256'],[funder.address,0]));
-  await provider.send('anvil_setStorageAt',[capture.token,slot,word(amount+parseEther('1000000'))]);
-  await provider.send('anvil_setStorageAt',[capture.token,word(2),word(amount+parseEther('1000000'))]);
-  const token=new Contract(capture.token,['function allowance(address,address) view returns(uint256)','function transfer(address,uint256) returns(bool)','function balanceOf(address) view returns(uint256)'],funder);
+  await provider.send('anvil_setStorageAt',[capture.token,slot,word(amount+parseEther('1005004'))]);
+  await provider.send('anvil_setStorageAt',[capture.token,word(2),word(amount+parseEther('1005004'))]);
+  const token=new Contract(capture.token,['event Transfer(address indexed from,address indexed to,uint256 value)','function approve(address,uint256) returns(bool)','function allowance(address,address) view returns(uint256)','function transfer(address,uint256) returns(bool)','function balanceOf(address) view returns(uint256)'],funder);
   const custody=await new ContractFactory(artifact.abi,artifact.evm.bytecode.object,funder).deploy(pk);
   await custody.waitForDeployment();
   await (await token.transfer(custody.target,amount)).wait();
