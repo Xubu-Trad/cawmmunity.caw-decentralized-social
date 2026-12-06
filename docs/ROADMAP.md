@@ -783,3 +783,18 @@ The ownership-aware verifier now accepts the exact three-argument safe-transfer 
 ## Pinned ownership reproduction — November14
 
 A single launcher now validates64 selected inputs, creates an isolated locked dependency installation, runs the live console safe-transfer/post flow and preserves results. Same-operator clean-directory run passed10console+6safe-transfer checks;7preflight controls pass. Independent reproduction remains pending; the launcher does not substitute for it. [Instructions](CONSOLE_OWNERSHIP_REPRODUCTION.md). Next: reviewer execution of this exact package; further product work must retain account/custody verification boundaries.
+
+### Verify a username deposit through transfer and withdrawal
+
+A receiver with the block-40 disposable history can reconstruct which wallet deposited funds and which wallet withdrew after the username changed hands. Use the [signed receiver setup](../integration/local-console/registration/samples/signed-receiver-feed/HANDOFF.md) to install dependencies, authenticate the observer key and start your receiver. From the checkout root:
+
+```sh
+b=integration/local-console/registration
+s="$b/samples/signed-receiver-feed"
+node "$b/read-username-custody.mjs" "$RPC" reader01 0x28 "$s/checkpoint.json" "$s/fixture-allowed-signers" disposable-observer
+node "$b/test-username-custody.mjs" "$RPC"
+```
+
+For independently authenticated trust, supply your own allowed-signers file and observer identity. The fixture shows a mint at block 12, a 900 test CAW deposit at 27, a username transfer at 28 and a 900 test CAW withdrawal to the new owner at 29. Credit closes at zero. The report includes each transaction hash.
+
+The reader reconstructs direct wallet calls to the pinned vault. It checks header ancestry, transaction and receipt roots, signed calldata, ownership epoch, running credit and the CAW transfer inside each custody receipt. At the checkpoint it compares the reconstruction with the node's reported owner and credit. The receiver now verifies the vault credit against an Ethereum account and storage proof rooted in the signed checkpoint header. NFT owner and epoch remain RPC cross-checks against the receipt history. The custody regression also rejects a modified storage-proof value. Ahdmesh independently reproduced the earlier receipt-based result at 95532bb. This storage-proof extension awaits its own rerun. Contract-wallet-mediated calls are outside this reader's scope and fail verification. One machine operated the test nodes; external review remains open.
