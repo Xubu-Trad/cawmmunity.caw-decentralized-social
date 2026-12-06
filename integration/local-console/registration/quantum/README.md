@@ -1,0 +1,22 @@
+# ML-DSA-65 custody of disposable CAW
+
+The Ethereum CAW token at 0xf3b9569F82B18aEf890De263B84189bd33EBe452 transfers from the caller or spends an allowance. Its verified ABI contains no permit, action-signature verifier or upgrade function. It inherits the security of the account or spender controlling the balance. See the [verified StandardERC20 source](https://eth.blockscout.com/address/0xf3b9569F82B18aEf890De263B84189bd33EBe452?tab=contract).
+
+This experiment holds CAW in a contract that can only transfer it with a valid ML-DSA-65 signature. An unrelated account pays gas. The signed digest binds chain, custody address, token, recipient, amount and sequential nonce. The contract has one fixed key hash and no administrator, allowance setter, upgrade or recovery mechanism. Losing the key would strand its balance. The constructor restricts this candidate to chain 1337 and the captured CAW runtime. The full verifier runs inside the EVM. Security depends on the external verifier implementation, compiler and chain.
+
+### Reproduce
+
+Use Node 24.6+ with ML-DSA support (tested with Node 24), npm, Git and Anvil on PATH. From the repository root:
+
+~~~sh
+npm ci --prefix integration/local-console --ignore-scripts --no-audit --no-fund
+npm ci --prefix integration/local-console/registration --ignore-scripts --no-audit --no-fund
+verifier_dir=$(mktemp -d)
+git clone --quiet https://github.com/skalenetwork/mldsa-solidity.git "$verifier_dir"
+git -C "$verifier_dir" checkout --quiet 088fee22dcacfc788fbf79bcc1b62daf4f26a5cf
+node integration/local-console/registration/quantum/test-custody.mjs "$verifier_dir"
+~~~
+
+The runner checks both imported verifier source hashes, generates a throwaway key, starts its own Anvil node, loads the hash-checked CAW runtime and initializes test balances. It transfers 1,000 test CAW into custody, uses Node crypto to sign independently encoded transfer bytes, and checks the recipient and custody balances after relay. Wrong recipient, amount, ECDSA signature, unrelated ML-DSA key and replay must fail. Gas varies with the signature.
+
+This covers future spends of the deposited balance. Prior EOA custody, other allowances, username NFTs, social actions, observer checkpoints and Ethereum consensus retain their own authorization and security assumptions. The green portal does not offer this custody mode. Production use needs verifier audit, key lifecycle design and a reviewed migration.

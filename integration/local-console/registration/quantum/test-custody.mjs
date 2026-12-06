@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {readFileSync} from 'node:fs';
+import {createHash,generateKeyPairSync,sign} from 'node:crypto';
+import {createInterface} from 'node:readline';
+import {resolve} from 'node:path';
+import {AbiCoder,Contract,ContractFactory,JsonRpcProvider,getBytes,id,keccak256,parseEther,toBeHex,zeroPadValue} from 'ethers';
+import solc from 'solc';
+
+const read = path => readFileSync(new URL(path,import.meta.url),'utf8');
+const capture = JSON.parse(read('../../../../reference/fixtures/caw-token-publicnode.json'));
+const runtime = capture.calls.find(c=>c.request.method==='eth_getCode').response.result;
+assert.equal(keccak256(runtime),'0x6ee560d3e6b1f881a8711e0be0b30a0e8e0cf8b915ce8f75ea05002126c94256');
+const source = 'CawPostQuantumCustody.sol';
+const input = {language:'Solidity',sources:{[source]:{content:read(source)}},settings:{
+  viaIR:true,optimizer:{enabled:true,runs:200},evmVersion:'cancun',
+  outputSelection:{'*':{'*':['abi','evm.bytecode.object']}}
+}};
+const checkout = resolve(process.argv[2]);
+const pinned = {
+  'mldsa-solidity/src/MLDSA.sol':'7aa95db2f05088da253aea7e255e673129cb0a675542032135fc81edfd0fdc31',
+  'mldsa-solidity/src/IMLDSAVerifier.sol':'3287a2be876246ddb69fea3eb4e6be1464d59cfa345c948daa23393c7eda251c'
+};
+const output = JSON.parse(solc.compile(JSON.stringify(input),{import(path){
+  if (Object.hasOwn(pinned,path)) {
+    const bytes=readFileSync(resolve(checkout,path.slice('mldsa-solidity/'.length)));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),pinned[path],path);
+    return {contents:bytes.toString('utf8')};
+  }
+  return {contents:read('../node_modules/'+path)};
+}}));
+assert.deepEqual((output.errors??[]).filter(x=>x.severity==='error'),[]);
+const artifact=output.contracts[source].CawPostQuantumCustody;
+const keys=generateKeyPairSync('ml-dsa-65');
+const spki=keys.publicKey.export({format:'der',type:'spki'});
+const prefix=Buffer.from('308207b2300b0609608648016503040312038207a100','hex');
+assert.deepEqual(spki.subarray(0,-1952),prefix);
+const pk=spki.subarray(-1952);
+const node=spawn('anvil',['--host','127.0.0.1','--port','0','--chain-id','1337','--hardfork','cancun'],{stdio:['ignore','pipe','inherit']});
+const stopped=once(node,'exit');
+let provider;
+try {
+  for await(const line of createInterface({input:node.stdout})) {
+    const endpoint=/Listening on (127\.0\.0\.1:\d+)/.exec(line);
+    if(endpoint){provider=new JsonRpcProvider('http://'+endpoint[1]);break;}
+  }
+  assert.ok(provider);
+  provider.pollingInterval=50;
+  const funder=await provider.getSigner(0), relayer=await provider.getSigner(1), receiver=await provider.getSigner(2);
+  const abi=AbiCoder.defaultAbiCoder(), amount=parseEther('1000');
+  const word=v=>zeroPadValue(toBeHex(v),32);
+  await provider.send('anvil_setCode',[capture.token,runtime]);
+  const slot=keccak256(abi.encode(['address','uint256'],[funder.address,0]));
+  await provider.send('anvil_setStorageAt',[capture.token,slot,word(amount)]);
+  await provider.send('anvil_setStorageAt',[capture.token,word(2),word(amount)]);
+  const token=new Contract(capture.token,['function transfer(address,uint256) returns(bool)','function balanceOf(address) view returns(uint256)'],funder);
+  const custody=await new ContractFactory(artifact.abi,artifact.evm.bytecode.object,funder).deploy(pk);
+  await custody.waitForDeployment();
+  await (await token.transfer(custody.target,amount)).wait();
+  const initial=await token.balanceOf(receiver.address);
+  assert.equal(initial,0n);
+  assert.equal(await token.balanceOf(custody.target),amount);
+  const domain=id('CommunityCawTransferV1(uint256 chainId,address custody,address token,uint256 nonce,address recipient,uint256 amount)');
+  const digest=keccak256(abi.encode(['bytes32','uint256','address','address','uint256','address','uint256'],
+    [domain,1337,custody.target,capture.token,0,receiver.address,amount]));
+  assert.equal(digest,await custody.transferDigest(receiver.address,amount));
+  const signature=sign(null,getBytes(digest),keys.privateKey);
+  assert.equal(signature.length,3309);
+  const spend=custody.connect(relayer).transfer;
+  const deny=async (to,value,sig)=>assert.rejects(spend.staticCall(to,value,pk,sig),e=>e.data===id('InvalidAuthorization()').slice(0,10));
+  await deny(funder.address,amount,signature);
+  await deny(receiver.address,amount-1n,signature);
+  await deny(receiver.address,amount,await funder.signMessage(getBytes(digest)));
+  const otherKey=generateKeyPairSync('ml-dsa-65');
+  await deny(receiver.address,amount,sign(null,getBytes(digest),otherKey.privateKey));
+  assert.equal(await custody.nonce(),0n);
+  assert.equal(await token.balanceOf(custody.target),amount);
+  const receipt=await (await spend(receiver.address,amount,pk,signature)).wait();
+  assert.equal(receipt.status,1);
+  assert.equal(await token.balanceOf(receiver.address),initial+amount);
+  assert.equal(await token.balanceOf(custody.target),0n);
+  assert.equal(await custody.nonce(),1n);
+  await deny(receiver.address,amount,signature);
+  console.log('PASS: 1,000 test CAW released by ML-DSA-65. Recipient, amount, ECDSA and replay controls passed. Gas:',String(receipt.gasUsed));
+} finally {
+  provider?.destroy();
+  node.kill('SIGINT');
+  await stopped;
+}
