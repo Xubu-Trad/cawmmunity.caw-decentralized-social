@@ -26,7 +26,7 @@ Expected checkpoint: height 40 (`0x28`), hash `0xd399688dcfc6116c289558a32766217
 
 If you need to build the disposable history on your machine, use the [two-node browser replay](../../../../../docs/POST_PEER_CHECKPOINT.md#recover-the-followed-feed-after-source-shutdown). It generates a new test signing key. The packaged statement can be checked against a receiver that retained the matching branch. Record the checkout SHA, how the receiver synced, who selected its head and trusted key, checkpoint hash, post transaction hash and credit amounts. A local replay is separate from an independently witnessed historical checkpoint.
 
-To reopen the receiver made by that workflow, wait for the replay to finish and both nodes to stop. In the same shell, with `tmp` set to the replay's output parent, start only the receiver in a separate terminal (set `run` to the full replay directory there). Use the same pinned Geth version. The command below uses the replay's loopback-only configuration and disables all peers.
+To reopen the receiver made by that workflow, wait for the replay to finish and both nodes to stop. In the same shell, with `tmp` set to the replay's output parent, start only the receiver in a separate terminal (set `run` to the full replay directory there). Use the same pinned Geth version. The command below binds HTTP RPC to loopback and disables peer discovery and peer connections. Geth can still bind its P2P TCP listener to all interfaces on an ephemeral port. Use an isolated host or network namespace if you require listener isolation.
 
 ```sh
 run="$tmp/peer"

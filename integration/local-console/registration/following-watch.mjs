@@ -15,12 +15,12 @@ function watch(name){
   reset();const active=generation;
   const hash=document.querySelector('#hash').value.trim(),at=document.querySelector('#height').value.trim();
   const query=hash||at?'?'+new URLSearchParams({height:at,hash}):'';
-  let head=null,height=null,remembered=new Map();
+  let head=null,height=null,signed=null,remembered=new Map();
   async function refresh(){
     try{
       if(head){
         const current=await read('head'+query);
-        if(current.head===head && current.height===height)return;
+        if(current.head===head && current.height===height && current.signed===signed)return;
       }
       if(active!==generation)return;
       items.replaceChildren();status.textContent='Checking follows and payout receipts…';
@@ -43,7 +43,7 @@ function watch(name){
         line(card,'p',hash);line(card,'p','No current payout verified.');
         next.set(hash,old);missing++;
       }
-      items.replaceChildren(cards);remembered=next;head=feed.head;height=feed.height;
+      items.replaceChildren(cards);remembered=next;head=feed.head;height=feed.height;signed=feed.signed;
       status.textContent=feed.items.length+' verified · '+missing+' unresolved · '+feed.targets.length+' followed · '+(feed.signed?'signed receiver checkpoint ':query?'supplied checkpoint ':'local tip ')+height+' · '+head;
     }catch(e){
       if(active===generation){head=null;items.replaceChildren();status.textContent=e.message+' Checking again in 5 seconds.';}
