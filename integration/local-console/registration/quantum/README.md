@@ -44,3 +44,9 @@ The runner refetches the mined like receipt by hash. It checks the liked post an
 After the verified like, quantum02 uses the same wallet and ML-DSA-65 key at nonce 2. The reCAW signature commits to the original post transaction hash, the registered identity and epoch, the action contract, the action type and the 4,000 CAW fee. The runner checks the reCAW contract's link to the likes contract where the original post author was proven. A signature made for the like domain, an altered target and a replay are rejected.
 
 From the mined receipt the runner verifies the ReCAWed event, both Credit events and exactly three CAW transfers from quantum02: 2,000 to quantum01's author wallet, 500 to the staker with weight 1, and 1,500 to the staker with weight 3. Parent and receipt block balances are checked independently of the logs, along with the spent allowance and consumed wallet nonce. Run the same disposable command above for fresh hashes.
+
+### Follow quantum01 with quantum02
+
+The same command continues from the reCAW. At nonce 3, quantum02 signs the two username IDs and ownership epochs, the reviewed owner of quantum01, the follow contract and a 30,000 CAW fee. An independent relayer submits the transaction. The runner checks rejection of a stale target epoch, a changed recipient and a replay.
+
+The final output identifies the receipt by hash on that run’s disposable chain. The runner reads it back, checks the Followed event, both Credit events and all three CAW transfers. The followed owner receives 24,000 CAW. Stakers with weights 1 and 3 receive 1,500 and 4,500 CAW. It also checks balances before and after the block, the recorded follow, nonce and remaining allowance.

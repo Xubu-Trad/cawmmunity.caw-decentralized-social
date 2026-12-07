@@ -4,6 +4,7 @@ pragma solidity 0.8.30;
 import {CawPostQuantumCustody} from "./CawPostQuantumCustody.sol";
 import {CawUsernameRegistration} from "../CawUsernameRegistration.sol";
 import {PaidReCAWs} from "../PaidReCAWs.sol";
+import {PaidFollows} from "../PaidFollows.sol";
 import {PaidLikes} from "../PaidLikes.sol";
 import {StakedNamePosts} from "../StakedNamePosts.sol";
 import {IERC721Receiver} from "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol";
@@ -13,6 +14,9 @@ contract CawUsernameCustody is CawPostQuantumCustody, IERC721Receiver {
     CawUsernameRegistration public immutable registry;
     StakedNamePosts public immutable posts;
     PaidLikes public immutable likes;
+    PaidFollows public immutable follows;
+    uint256 private constant FOLLOW_FEE = 30000 ether;
+    bytes32 private constant FOLLOW = keccak256("CommunityCawFollowV1(uint256 chainId,address custody,address registry,uint256 nonce,address follows,uint256 tokenId,uint256 epoch,uint256 targetId,address reviewedOwner,uint256 targetEpoch,uint256 fee)");
     PaidReCAWs public immutable recaws;
     uint256 private constant RECAW_FEE = 4000 ether;
     bytes32 private constant RECAW = keccak256(
@@ -32,7 +36,7 @@ contract CawUsernameCustody is CawPostQuantumCustody, IERC721Receiver {
         "CommunityCawMoveNameV1(uint256 chainId,address custody,address registry,uint256 nonce,uint256 tokenId,uint256 epoch,address recipient)"
     );
 
-    constructor(bytes memory publicKey, CawUsernameRegistration selected, StakedNamePosts publication, PaidLikes reactions, PaidReCAWs reposts) CawPostQuantumCustody(publicKey) {
+    constructor(bytes memory publicKey, CawUsernameRegistration selected, StakedNamePosts publication, PaidLikes reactions, PaidReCAWs reposts, PaidFollows following) CawPostQuantumCustody(publicKey) {
         if (address(selected.paymentToken()) != address(CAW)) revert WrongFixture();
         if (address(publication.registry()) != address(selected) || address(publication.token()) != address(CAW))
             revert WrongFixture();
@@ -42,6 +46,8 @@ contract CawUsernameCustody is CawPostQuantumCustody, IERC721Receiver {
         likes = reactions;
         if (address(reposts.source()) != address(reactions)) revert WrongFixture();
         recaws = reposts;
+        if (address(following.pool()) != address(publication)) revert WrongFixture();
+        follows = following;
     }
 
     function register(string calldata name, uint256 fee, bytes calldata key, bytes calldata sig) external {
@@ -85,6 +91,25 @@ contract CawUsernameCustody is CawPostQuantumCustody, IERC721Receiver {
         _approveReaction(RECAW,address(recaws),RECAW_FEE,name,post,key,signature);
         recaws.recaw(name,post,members,proof);
         if (CAW.allowance(address(this),address(recaws)) != 0) revert TransferFailed();
+    }
+
+    function follow(string calldata name, string calldata target, address reviewedOwner,
+        address[] calldata members, bytes calldata key, bytes calldata signature) external {
+        bytes32 digest = followDigest(name,target,reviewedOwner);
+        _authorize(digest,key,signature);
+        if (!CAW.approve(address(follows),FOLLOW_FEE)) revert TransferFailed();
+        follows.follow(name,target,reviewedOwner,members);
+        if (CAW.allowance(address(this),address(follows)) != 0) revert TransferFailed();
+    }
+
+    function followDigest(string memory name, string memory target, address reviewedOwner) public view returns (bytes32) {
+        uint256 tokenId = uint256(keccak256(bytes(name)));
+        uint256 targetId = uint256(keccak256(bytes(target)));
+        (address owner,uint256 epoch) = registry.authority(tokenId);
+        (address recipient,uint256 targetEpoch) = registry.authority(targetId);
+        if (owner != address(this) || recipient != reviewedOwner) revert InvalidAuthorization();
+        return keccak256(abi.encode(FOLLOW,block.chainid,address(this),registry,nonce,
+            follows,tokenId,epoch,targetId,recipient,targetEpoch,FOLLOW_FEE));
     }
 
     function _approveReaction(bytes32 action,address spender,uint256 fee,string calldata name,bytes32 post,
