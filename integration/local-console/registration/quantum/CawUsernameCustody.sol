@@ -3,6 +3,7 @@ pragma solidity 0.8.30;
 
 import {CawPostQuantumCustody} from "./CawPostQuantumCustody.sol";
 import {CawUsernameRegistration} from "../CawUsernameRegistration.sol";
+import {PaidReCAWs} from "../PaidReCAWs.sol";
 import {PaidLikes} from "../PaidLikes.sol";
 import {StakedNamePosts} from "../StakedNamePosts.sol";
 import {IERC721Receiver} from "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol";
@@ -12,6 +13,11 @@ contract CawUsernameCustody is CawPostQuantumCustody, IERC721Receiver {
     CawUsernameRegistration public immutable registry;
     StakedNamePosts public immutable posts;
     PaidLikes public immutable likes;
+    PaidReCAWs public immutable recaws;
+    uint256 private constant RECAW_FEE = 4000 ether;
+    bytes32 private constant RECAW = keccak256(
+        "CommunityCawReCAWV1(uint256 chainId,address custody,address registry,uint256 nonce,address recaws,uint256 tokenId,uint256 epoch,bytes32 post,uint256 fee)"
+    );
     uint256 private constant LIKE_FEE = 2000 ether;
     bytes32 private constant LIKE = keccak256(
         "CommunityCawLikeV1(uint256 chainId,address custody,address registry,uint256 nonce,address likes,uint256 tokenId,uint256 epoch,bytes32 post,uint256 fee)"
@@ -26,7 +32,7 @@ contract CawUsernameCustody is CawPostQuantumCustody, IERC721Receiver {
         "CommunityCawMoveNameV1(uint256 chainId,address custody,address registry,uint256 nonce,uint256 tokenId,uint256 epoch,address recipient)"
     );
 
-    constructor(bytes memory publicKey, CawUsernameRegistration selected, StakedNamePosts publication, PaidLikes reactions) CawPostQuantumCustody(publicKey) {
+    constructor(bytes memory publicKey, CawUsernameRegistration selected, StakedNamePosts publication, PaidLikes reactions, PaidReCAWs reposts) CawPostQuantumCustody(publicKey) {
         if (address(selected.paymentToken()) != address(CAW)) revert WrongFixture();
         if (address(publication.registry()) != address(selected) || address(publication.token()) != address(CAW))
             revert WrongFixture();
@@ -34,6 +40,8 @@ contract CawUsernameCustody is CawPostQuantumCustody, IERC721Receiver {
         if (address(reactions.pool()) != address(publication)) revert WrongFixture();
         posts = publication;
         likes = reactions;
+        if (address(reposts.source()) != address(reactions)) revert WrongFixture();
+        recaws = reposts;
     }
 
     function register(string calldata name, uint256 fee, bytes calldata key, bytes calldata sig) external {
@@ -67,15 +75,27 @@ contract CawUsernameCustody is CawPostQuantumCustody, IERC721Receiver {
 
     function like(string calldata name, bytes32 post, address[] calldata members, PaidLikes.Proof calldata proof,
         bytes calldata key, bytes calldata signature) external {
+        _approveReaction(LIKE,address(likes),LIKE_FEE,name,post,key,signature);
+        likes.like(name,post,members,proof);
+        if (CAW.allowance(address(this),address(likes)) != 0) revert TransferFailed();
+    }
+
+    function recaw(string calldata name, bytes32 post, address[] calldata members, PaidLikes.Proof calldata proof,
+        bytes calldata key, bytes calldata signature) external {
+        _approveReaction(RECAW,address(recaws),RECAW_FEE,name,post,key,signature);
+        recaws.recaw(name,post,members,proof);
+        if (CAW.allowance(address(this),address(recaws)) != 0) revert TransferFailed();
+    }
+
+    function _approveReaction(bytes32 action,address spender,uint256 fee,string calldata name,bytes32 post,
+        bytes calldata key,bytes calldata signature) private {
         uint256 tokenId = uint256(keccak256(bytes(name)));
         (address owner,uint256 epoch) = registry.authority(tokenId);
         if (owner != address(this)) revert InvalidAuthorization();
-        bytes32 digest = keccak256(abi.encode(LIKE,block.chainid,address(this),registry,nonce,likes,
-            tokenId,epoch,post,LIKE_FEE));
+        bytes32 digest = keccak256(abi.encode(action,block.chainid,address(this),registry,nonce,spender,
+            tokenId,epoch,post,fee));
         _authorize(digest,key,signature);
-        if (!CAW.approve(address(likes),LIKE_FEE)) revert TransferFailed();
-        likes.like(name,post,members,proof);
-        if (CAW.allowance(address(this),address(likes)) != 0) revert TransferFailed();
+        if (!CAW.approve(spender,fee)) revert TransferFailed();
     }
 
     function onERC721Received(address,address,uint256,bytes calldata) external view returns (bytes4) {
