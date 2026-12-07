@@ -3,7 +3,7 @@ import {generateKeyPairSync} from 'node:crypto';
 import {id,parseEther,ZeroHash,ZeroAddress} from 'ethers';
 import {singlePostProof} from '../single-post-proof.mjs';
 
-export async function testPaidLike({funder,relayer,registry,likes,recaws,wallet,token,post,author,authorize,registerType,invalid}) {
+export async function testPaidLike({funder,relayer,registry,likes,recaws,follows,wallet,token,post,author,authorize,registerType,invalid}) {
   const keys=generateKeyPairSync('ml-dsa-65');
   const pk=keys.publicKey.export({format:'der',type:'spki'}).subarray(-1952);
   const actor=(await wallet(pk)).connect(relayer);
@@ -25,7 +25,7 @@ export async function testPaidLike({funder,relayer,registry,likes,recaws,wallet,
     [likes.target,BigInt(nameHash),epoch,target,fee]);
   await assert.rejects(actor.like.staticCall(name,ZeroHash,members,proof,pk,signature),invalid);
   assert.equal(await likes.liked(target,nameHash),false);
-  async function checkReceipt(submitted,contract,event,fee,authorShare,small,large) {
+  async function checkReceipt(submitted,contract,event,fee,authorShare,small,large,eventArgs=[target,actor.target,author,name,parseEther('4')]) {
     const tx=await submitted;
     await tx.wait();
     const rc=await funder.provider.getTransactionReceipt(tx.hash);
@@ -35,7 +35,7 @@ export async function testPaidLike({funder,relayer,registry,likes,recaws,wallet,
       l.topics[0]===c.interface.getEvent(event).topicHash).map(l=>Array.from(c.interface.parseLog(l).args));
     const credits=members.map(staker=>[staker,parseEther(staker===one?'1':'3'),parseEther(staker===one?String(small):String(large))]);
     const transfers=[[actor.target,author,parseEther(String(authorShare))],...credits.map(([s,,v])=>[actor.target,s,v])];
-    assert.deepEqual(logs(contract,event),[[target,actor.target,author,name,parseEther('4')]]);
+    assert.deepEqual(logs(contract,event),[eventArgs]);
     assert.deepEqual(logs(contract,'Credit'),credits);
     assert.deepEqual(logs(token,'Transfer'),transfers);
     assert.equal(transfers.reduce((total,[,,value])=>total+value,0n),fee);
@@ -69,4 +69,25 @@ export async function testPaidLike({funder,relayer,registry,likes,recaws,wallet,
   assert.equal(await actor.nonce(),nonce+1n);
   await assert.rejects(actor.recaw.staticCall(name,target,members,proof,pk,repostSig),invalid);
   console.log(JSON.stringify({name,target,recaw:repost.hash,gas:String(repost.gasUsed),author,authorCAW:2000,stakers:{[one]:500,[three]:1500}}));
+
+  const followed='quantum01', targetId=BigInt(id(followed)), followFee=parseEther('30000');
+  const [recipient,targetEpoch]=await registry.authority(targetId);
+  assert.equal(recipient,author);
+  await (await token.transfer(actor.target,followFee)).wait();
+  const followNonce=await actor.nonce();
+  assert.equal(followNonce,3n);
+  const signFollow=reviewedEpoch=>authorize(keys.privateKey,'CommunityCawFollowV1(uint256 chainId,address custody,address registry,uint256 nonce,address follows,uint256 tokenId,uint256 epoch,uint256 targetId,address reviewedOwner,uint256 targetEpoch,uint256 fee)',actor.target,followNonce,
+    ['address','uint256','uint256','uint256','address','uint256','uint256'],
+    [follows.target,BigInt(nameHash),epoch,targetId,recipient,reviewedEpoch,followFee]);
+  const followSig=signFollow(targetEpoch);
+  await assert.rejects(actor.follow.staticCall(name,followed,recipient,members,pk,signFollow(targetEpoch-1n)),invalid);
+  await assert.rejects(actor.follow.staticCall(name,followed,actor.target,members,pk,followSig),invalid);
+  assert.equal(await follows.following(nameHash,id(followed)),false);
+  const follow=await checkReceipt(actor.follow(name,followed,recipient,members,pk,followSig),
+    follows,'Followed',followFee,24000,1500,4500,[name,followed,actor.target,recipient,parseEther('4')]);
+  assert.equal(await follows.following(nameHash,id(followed)),true);
+  assert.equal(await actor.nonce(),followNonce+1n);
+  await assert.rejects(actor.follow.staticCall(name,followed,recipient,members,pk,followSig),invalid);
+  console.log(JSON.stringify({name,followed,follow:follow.hash,block:follow.blockNumber,payer:actor.target,recipient,
+    recipientCAW:24000,stakers:{[one]:1500,[three]:4500},gas:String(follow.gasUsed)}));
 }

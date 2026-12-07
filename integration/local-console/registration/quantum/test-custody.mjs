@@ -15,7 +15,7 @@ const runtime = capture.calls.find(c=>c.request.method==='eth_getCode').response
 assert.equal(keccak256(runtime),'0x6ee560d3e6b1f881a8711e0be0b30a0e8e0cf8b915ce8f75ea05002126c94256');
 const source = 'quantum/CawPostQuantumCustody.sol';
 const sources = {};
-for (const file of [source,'quantum/CawUsernameCustody.sol','CawUsernameRegistration.sol','UsernameRegistration.sol','StakedNamePosts.sol','PaidLikes.sol','PaidReCAWs.sol']) {
+for (const file of [source,'quantum/CawUsernameCustody.sol','CawUsernameRegistration.sol','UsernameRegistration.sol','StakedNamePosts.sol','PaidLikes.sol','PaidReCAWs.sol','PaidFollows.sol']) {
   sources['registration/'+file] = {content:read('../'+file)};
 }
 sources['UsernameTerms.sol'] = {content:read('../../UsernameTerms.sol')};
@@ -59,8 +59,8 @@ try {
   const word=v=>zeroPadValue(toBeHex(v),32);
   await provider.send('anvil_setCode',[capture.token,runtime]);
   const slot=keccak256(abi.encode(['address','uint256'],[funder.address,0]));
-  await provider.send('anvil_setStorageAt',[capture.token,slot,word(amount+parseEther('2011004'))]);
-  await provider.send('anvil_setStorageAt',[capture.token,word(2),word(amount+parseEther('2011004'))]);
+  await provider.send('anvil_setStorageAt',[capture.token,slot,word(amount+parseEther('2041004'))]);
+  await provider.send('anvil_setStorageAt',[capture.token,word(2),word(amount+parseEther('2041004'))]);
   const token=new Contract(capture.token,['event Transfer(address indexed from,address indexed to,uint256 value)','function approve(address,uint256) returns(bool)','function allowance(address,address) view returns(uint256)','function transfer(address,uint256) returns(bool)','function balanceOf(address) view returns(uint256)'],funder);
   const custody=await new ContractFactory(artifact.abi,artifact.evm.bytecode.object,funder).deploy(pk);
   await custody.waitForDeployment();
