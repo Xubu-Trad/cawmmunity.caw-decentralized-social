@@ -56,4 +56,5 @@ export async function testPaidPost({funder,relayer,token,posts,first,next,name,t
   await assert.rejects(next.publish.staticCall(name,body,nextKey,newSig),invalid);
   console.log(JSON.stringify({oldKeyRejected:failed.hash,published:rc.hash,author:next.target,
     payouts:stakers.map((s,i)=>({staker:s.address,caw:String(shares[i]/10n**18n)})),gas:String(rc.gasUsed)}));
+  return {receipt:rc,stakers:stakers.map(s=>s.address)};
 }
