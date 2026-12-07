@@ -13,7 +13,8 @@ export async function testUsernames({contracts,funder,relayer,token,keys,pk,othe
   const registry = await deploy('registration/CawUsernameRegistration.sol','CawUsernameRegistration',token.target);
   const posts = await deploy('registration/StakedNamePosts.sol','StakedNamePosts',registry.target);
   const likes = await deploy('registration/PaidLikes.sol','PaidLikes',posts.target);
-  const wallet = key => deploy('registration/quantum/CawUsernameCustody.sol','CawUsernameCustody',key,registry.target,posts.target,likes.target);
+  const recaws = await deploy('registration/PaidReCAWs.sol','PaidReCAWs',likes.target);
+  const wallet = key => deploy('registration/quantum/CawUsernameCustody.sol','CawUsernameCustody',key,registry.target,posts.target,likes.target,recaws.target);
   const nextKey = otherKey.publicKey.export({format:'der',type:'spki'}).subarray(-1952);
   const first = (await wallet(pk)).connect(relayer);
   const next = (await wallet(nextKey)).connect(relayer);
@@ -60,5 +61,5 @@ export async function testUsernames({contracts,funder,relayer,token,keys,pk,othe
   console.log(JSON.stringify({name,registry:registry.target,mint:mint.hash,firstOwner:first.target,
     transfer:transfer.hash,verifiedOwner:next.target,epoch:2,registrationGas:String(mint.gasUsed),transferGas:String(transfer.gasUsed)}));
   const post = await testPaidPost({funder,relayer,token,posts,first,next,name,tokenId,authorize,keys,otherKey,nextKey,pk,invalid});
-  await testPaidLike({funder,relayer,registry,likes,wallet,token,post,author:next.target,authorize,registerType,invalid});
+  await testPaidLike({funder,relayer,registry,likes,recaws,wallet,token,post,author:next.target,authorize,registerType,invalid});
 }

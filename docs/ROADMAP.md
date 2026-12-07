@@ -805,3 +805,5 @@ Reproduce the [ML-DSA-65 token transfer](../integration/local-console/registrati
 The [ML-DSA custody runner](../integration/local-console/registration/quantum/README.md) now follows the transferred username through a paid post, including the old-key rejection and both staker payments in the new owner's transaction.
 
 The disposable [ML-DSA custody runner](../integration/local-console/registration/quantum/README.md) also registers a separate liking username and verifies the author and both staker payments from its mined like receipt.
+
+The [ML-DSA custody runner](../integration/local-console/registration/quantum/README.md) follows quantum02 from its paid like to its reCAW of the same verified post and checks the 4,000 CAW distribution from the reCAW receipt.

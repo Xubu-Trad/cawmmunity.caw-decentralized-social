@@ -38,3 +38,9 @@ The runner submits an old-key signature for mining before submitting the new own
 The same runner creates a third ML-DSA-65 key and registers `quantum02`. Its signature binds the target post transaction hash, paying username, ownership epoch, wallet nonce, chain, registry, custody and likes contracts, and the 2,000 CAW fee. On first use, the likes contract verifies the published post against the header of a recent single-transaction block. The contract checks the supplied staker list against the pool.
 
 The runner refetches the mined like receipt by hash. It checks the liked post and author, both staker credit events and all three CAW transfers. Of the 2,000 test CAW, the author receives 1,600 and stakers with weights 1 and 3 receive 100 and 300. Independent balance reads at the parent and like blocks check each payment. The runner also checks the spent allowance, altered target and signature replay. Hashes are local to each disposable run.
+
+### reCAW the same post with quantum02
+
+After the verified like, quantum02 uses the same wallet and ML-DSA-65 key at nonce 2. The reCAW signature commits to the original post transaction hash, the registered identity and epoch, the action contract, the action type and the 4,000 CAW fee. The runner checks the reCAW contract's link to the likes contract where the original post author was proven. A signature made for the like domain, an altered target and a replay are rejected.
+
+From the mined receipt the runner verifies the ReCAWed event, both Credit events and exactly three CAW transfers from quantum02: 2,000 to quantum01's author wallet, 500 to the staker with weight 1, and 1,500 to the staker with weight 3. Parent and receipt block balances are checked independently of the logs, along with the spent allowance and consumed wallet nonce. Run the same disposable command above for fresh hashes.
