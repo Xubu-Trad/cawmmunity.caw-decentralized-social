@@ -50,3 +50,9 @@ From the mined receipt the runner verifies the ReCAWed event, both Credit events
 The same command continues from the reCAW. At nonce 3, quantum02 signs the two username IDs and ownership epochs, the reviewed owner of quantum01, the follow contract and a 30,000 CAW fee. An independent relayer submits the transaction. The runner checks rejection of a stale target epoch, a changed recipient and a replay.
 
 The final output identifies the receipt by hash on that run’s disposable chain. The runner reads it back, checks the Followed event, both Credit events and all three CAW transfers. The followed owner receives 24,000 CAW. Stakers with weights 1 and 3 receive 1,500 and 4,500 CAW. It also checks balances before and after the block, the recorded follow, nonce and remaining allowance.
+
+### Ownership change after signing
+
+The runner first simulates the signed follow while the reviewed owner holds quantum01. It mines an authorized NFT transfer, then submits the original follow calldata for mining. It repeats the rejection after transferring the NFT back. Both failed receipts must have status zero and no logs. The runner compares the payer, both owners and both staker balances across each failed block, and checks allowance, nonce and follow state. A fresh signature at the new ownership epoch must complete the original 80/20 settlement. The relayer pays native gas for mined failures.
+
+Independent review of token custody on [#59](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/59#issuecomment-7480533098) found replay across matching deployments sharing a chain ID and no expiry for unused authorizations. This ownership-epoch check covers a changed username on one deployment. The broader deployment-domain and authorization-lifetime issues remain open.

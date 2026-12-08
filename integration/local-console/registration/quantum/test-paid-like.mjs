@@ -3,7 +3,7 @@ import {generateKeyPairSync} from 'node:crypto';
 import {id,parseEther,ZeroHash,ZeroAddress} from 'ethers';
 import {singlePostProof} from '../single-post-proof.mjs';
 
-export async function testPaidLike({funder,relayer,registry,likes,recaws,follows,wallet,token,post,author,authorize,registerType,invalid}) {
+export async function testPaidLike({funder,relayer,registry,likes,recaws,follows,wallet,token,post,author,moveAway,moveBack,alternateOwner,authorize,registerType,invalid}) {
   const keys=generateKeyPairSync('ml-dsa-65');
   const pk=keys.publicKey.export({format:'der',type:'spki'}).subarray(-1952);
   const actor=(await wallet(pk)).connect(relayer);
@@ -83,11 +83,43 @@ export async function testPaidLike({funder,relayer,registry,likes,recaws,follows
   await assert.rejects(actor.follow.staticCall(name,followed,recipient,members,pk,signFollow(targetEpoch-1n)),invalid);
   await assert.rejects(actor.follow.staticCall(name,followed,actor.target,members,pk,followSig),invalid);
   assert.equal(await follows.following(nameHash,id(followed)),false);
-  const follow=await checkReceipt(actor.follow(name,followed,recipient,members,pk,followSig),
+  // The exact signed calldata is executable before the target NFT moves.
+  const args=[name,followed,recipient,members,pk,followSig];
+  await actor.follow.staticCall(...args);
+  const addresses=[actor.target,recipient,alternateOwner,...members];
+  async function rejectMinedFollow(change) {
+    await assert.rejects(actor.follow.staticCall(...args),invalid);
+    const tx=await actor.follow(...args,{gasLimit:15000000});
+    await assert.rejects(tx.wait(),e=>e.receipt?.status===0);
+    const receipt=await funder.provider.getTransactionReceipt(tx.hash);
+    assert.equal(receipt.status,0);
+    assert.equal(receipt.blockNumber,change.blockNumber+1);
+    assert.equal(receipt.logs.length,0);
+    const before={blockTag:change.blockNumber}, after={blockTag:receipt.blockNumber};
+    for(const address of addresses) {
+      assert.equal(await token.balanceOf(address,after),await token.balanceOf(address,before));
+    }
+    for(const block of [before,after]) {
+      assert.equal(await actor.nonce(block),followNonce);
+      assert.equal(await token.allowance(actor.target,follows.target,block),0n);
+      assert.equal(await follows.following(nameHash,id(followed),block),false);
+    }
+    console.log(JSON.stringify({transfer:change.hash,transferBlock:change.blockNumber,
+      staleFollow:tx.hash,failedBlock:receipt.blockNumber,status:receipt.status,logs:receipt.logs.length,
+      checkedBalances:addresses,deltaCAW:0}));
+  }
+  await rejectMinedFollow(await moveAway());
+  // Restoring the same address still leaves the original signature stale.
+  await rejectMinedFollow(await moveBack());
+  const [currentOwner,currentEpoch]=await registry.authority(targetId);
+  assert.equal(currentOwner,recipient);
+  assert.equal(currentEpoch,targetEpoch+2n);
+  const freshSig=signFollow(currentEpoch);
+  const follow=await checkReceipt(actor.follow(name,followed,recipient,members,pk,freshSig),
     follows,'Followed',followFee,24000,1500,4500,[name,followed,actor.target,recipient,parseEther('4')]);
   assert.equal(await follows.following(nameHash,id(followed)),true);
   assert.equal(await actor.nonce(),followNonce+1n);
-  await assert.rejects(actor.follow.staticCall(name,followed,recipient,members,pk,followSig),invalid);
+  await assert.rejects(actor.follow.staticCall(name,followed,recipient,members,pk,freshSig),invalid);
   console.log(JSON.stringify({name,followed,follow:follow.hash,block:follow.blockNumber,payer:actor.target,recipient,
     recipientCAW:24000,stakers:{[one]:1500,[three]:4500},gas:String(follow.gasUsed)}));
 }
