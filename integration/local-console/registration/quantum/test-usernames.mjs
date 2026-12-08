@@ -62,5 +62,15 @@ export async function testUsernames({contracts,funder,relayer,token,keys,pk,othe
   console.log(JSON.stringify({name,registry:registry.target,mint:mint.hash,firstOwner:first.target,
     transfer:transfer.hash,verifiedOwner:next.target,epoch:2,registrationGas:String(mint.gasUsed),transferGas:String(transfer.gasUsed)}));
   const post = await testPaidPost({funder,relayer,token,posts,first,next,name,tokenId,authorize,keys,otherKey,nextKey,pk,invalid});
-  await testPaidLike({funder,relayer,registry,likes,recaws,follows,wallet,token,post,author:next.target,authorize,registerType,invalid});
+  async function moveTarget(from,to,key,publicKey) {
+    const [owner,epoch]=await registry.authority(tokenId);
+    assert.equal(owner,from.target);
+    const signature=moveSig(key,from.target,await from.nonce(),epoch,to.target);
+    const receipt=await (await from.transferUsername(tokenId,to.target,publicKey,signature)).wait();
+    await authority(receipt.blockNumber,to.target,epoch+1n);
+    return receipt;
+  }
+  const moveAway=()=>moveTarget(next,first,otherKey.privateKey,nextKey);
+  const moveBack=()=>moveTarget(first,next,keys.privateKey,pk);
+  await testPaidLike({funder,relayer,registry,likes,recaws,follows,wallet,token,post,moveAway,moveBack,alternateOwner:first.target,author:next.target,authorize,registerType,invalid});
 }
