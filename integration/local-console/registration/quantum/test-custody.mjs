@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {readFileSync} from 'node:fs';
-import {createHash,generateKeyPairSync,sign} from 'node:crypto';
+import {createHash,generateKeyPairSync,randomBytes,sign} from 'node:crypto';
 import {createInterface} from 'node:readline';
 import {resolve} from 'node:path';
 import {AbiCoder,Contract,ContractFactory,JsonRpcProvider,getBytes,id,keccak256,parseEther,toBeHex,zeroPadValue} from 'ethers';
@@ -43,34 +43,51 @@ const spki=keys.publicKey.export({format:'der',type:'spki'});
 const prefix=Buffer.from('308207b2300b0609608648016503040312038207a100','hex');
 assert.deepEqual(spki.subarray(0,-1952),prefix);
 const pk=spki.subarray(-1952);
-const node=spawn('anvil',['--host','127.0.0.1','--port','0','--chain-id','1337','--hardfork','cancun'],{stdio:['ignore','pipe','inherit']});
-const stopped=once(node,'exit');
-let provider;
-try {
-  for await(const line of createInterface({input:node.stdout})) {
-    const endpoint=/Listening on (127\.0\.0\.1:\d+)/.exec(line);
-    if(endpoint){provider=new JsonRpcProvider('http://'+endpoint[1],undefined,{polling:true,cacheTimeout:-1});break;}
+const abi=AbiCoder.defaultAbiCoder(), amount=parseEther('1000');
+async function startFixture(deploymentDomain) {
+  const node=spawn('anvil',['--host','127.0.0.1','--port','0','--chain-id','1337','--hardfork','cancun'],{stdio:['ignore','pipe','inherit']});
+  const stopped=once(node,'exit');
+  let provider;
+  try {
+    for await(const line of createInterface({input:node.stdout})) {
+      const endpoint=/Listening on (127\.0\.0\.1:\d+)/.exec(line);
+      if(endpoint){provider=new JsonRpcProvider('http://'+endpoint[1],undefined,{polling:true,cacheTimeout:-1});break;}
+    }
+    assert.ok(provider);
+    node.stdout.resume(); // Drain RPC logs after the startup reader releases the stream.
+    provider.pollingInterval=50;
+    const funder=await provider.getSigner(0), relayer=await provider.getSigner(1), receiver=await provider.getSigner(2);
+    const word=v=>zeroPadValue(toBeHex(v),32);
+    await provider.send('anvil_setCode',[capture.token,runtime]);
+    const slot=keccak256(abi.encode(['address','uint256'],[funder.address,0]));
+    await provider.send('anvil_setStorageAt',[capture.token,slot,word(amount+parseEther('2041004'))]);
+    await provider.send('anvil_setStorageAt',[capture.token,word(2),word(amount+parseEther('2041004'))]);
+    const token=new Contract(capture.token,['event Transfer(address indexed from,address indexed to,uint256 value)','function approve(address,uint256) returns(bool)','function allowance(address,address) view returns(uint256)','function transfer(address,uint256) returns(bool)','function balanceOf(address) view returns(uint256)'],funder);
+    const custody=await new ContractFactory(artifact.abi,artifact.evm.bytecode.object,funder).deploy(pk,deploymentDomain);
+    await custody.waitForDeployment();
+    await (await token.transfer(custody.target,amount)).wait();
+    return {provider,funder,relayer,receiver,token,custody,close};
+  } catch (error) {
+    await close();
+    throw error;
   }
-  assert.ok(provider);
-  node.stdout.resume(); // Drain RPC logs after the startup reader releases the stream.
-  provider.pollingInterval=50;
-  const funder=await provider.getSigner(0), relayer=await provider.getSigner(1), receiver=await provider.getSigner(2);
-  const abi=AbiCoder.defaultAbiCoder(), amount=parseEther('1000');
-  const word=v=>zeroPadValue(toBeHex(v),32);
-  await provider.send('anvil_setCode',[capture.token,runtime]);
-  const slot=keccak256(abi.encode(['address','uint256'],[funder.address,0]));
-  await provider.send('anvil_setStorageAt',[capture.token,slot,word(amount+parseEther('2041004'))]);
-  await provider.send('anvil_setStorageAt',[capture.token,word(2),word(amount+parseEther('2041004'))]);
-  const token=new Contract(capture.token,['event Transfer(address indexed from,address indexed to,uint256 value)','function approve(address,uint256) returns(bool)','function allowance(address,address) view returns(uint256)','function transfer(address,uint256) returns(bool)','function balanceOf(address) view returns(uint256)'],funder);
-  const custody=await new ContractFactory(artifact.abi,artifact.evm.bytecode.object,funder).deploy(pk);
-  await custody.waitForDeployment();
-  await (await token.transfer(custody.target,amount)).wait();
+  async function close() {
+    provider?.destroy();
+    node.kill('SIGINT');
+    await stopped;
+  }
+}
+const deploymentDomain=randomBytes(32);
+const intended=await startFixture(deploymentDomain);
+let second;
+try {
+  const {provider,funder,relayer,receiver,token,custody}=intended;
   const initial=await token.balanceOf(receiver.address);
   assert.equal(initial,0n);
   assert.equal(await token.balanceOf(custody.target),amount);
-  const domain=id('CommunityCawTransferV1(uint256 chainId,address custody,address token,uint256 nonce,address recipient,uint256 amount)');
-  const digest=keccak256(abi.encode(['bytes32','uint256','address','address','uint256','address','uint256'],
-    [domain,1337,custody.target,capture.token,0,receiver.address,amount]));
+  const domain=id('CommunityCawTransferV2(bytes32 deploymentDomain,uint256 chainId,address custody,address token,uint256 nonce,address recipient,uint256 amount)');
+  const digest=keccak256(abi.encode(['bytes32','bytes32','uint256','address','address','uint256','address','uint256'],
+    [domain,deploymentDomain,1337,custody.target,capture.token,0,receiver.address,amount]));
   assert.equal(digest,await custody.transferDigest(receiver.address,amount));
   const signature=sign(null,getBytes(digest),keys.privateKey);
   assert.equal(signature.length,3309);
@@ -90,9 +107,32 @@ try {
   assert.equal(await custody.nonce(),1n);
   await deny(receiver.address,amount,signature);
   console.log('PASS: 1,000 test CAW released by ML-DSA-65. Recipient, amount, ECDSA and replay controls passed. Gas:',String(receipt.gasUsed));
-  await testUsernames({contracts:output.contracts,funder,relayer,token,keys,pk,otherKey});
+  second=await startFixture(randomBytes(32));
+  assert.equal((await second.provider.getNetwork()).chainId,(await provider.getNetwork()).chainId);
+  assert.equal(second.custody.target,custody.target);
+  assert.equal(second.receiver.address,receiver.address);
+  assert.equal(await second.custody.keyHash(),await custody.keyHash());
+  assert.notEqual(await second.custody.deploymentDomain(),await custody.deploymentDomain());
+  const to=receiver.address, foreign=second.custody.connect(second.relayer).transfer;
+  const otherDigest=await second.custody.transferDigest(to,amount);
+  assert.notEqual(otherDigest,digest);
+  await assert.rejects(foreign.staticCall(to,amount,pk,signature),e=>e.data===id('InvalidAuthorization()').slice(0,10));
+  const submitted=await foreign(to,amount,pk,signature,{gasLimit:15000000});
+  await assert.rejects(submitted.wait(),e=>e.receipt?.status===0);
+  const failed=await second.provider.getTransactionReceipt(submitted.hash);
+  assert.equal(failed.status,0);
+  assert.equal(failed.logs.length,0);
+  for(const blockTag of [failed.blockNumber-1,failed.blockNumber]){
+    assert.equal(await second.token.balanceOf(to,{blockTag}),0n);
+    assert.equal(await second.token.balanceOf(custody.target,{blockTag}),amount);
+    assert.equal(await second.custody.nonce({blockTag}),0n);
+  }
+  const control=await (await foreign(to,amount,pk,sign(null,getBytes(otherDigest),keys.privateKey))).wait();
+  assert.equal(control.status,1);
+  assert.equal(await second.token.balanceOf(to),amount);
+  console.log(JSON.stringify({chainId:1337,custody:custody.target,intended:receipt.hash,foreign:failed.hash,
+    control:control.hash,signatureHash:keccak256(signature),intendedCAW:1000,foreignCAW:0}));
+  await testUsernames({contracts:output.contracts,funder,relayer,token,keys,pk,otherKey,deploymentDomain});
 } finally {
-  provider?.destroy();
-  node.kill('SIGINT');
-  await stopped;
+  try {await second?.close();} finally {await intended.close();}
 }
