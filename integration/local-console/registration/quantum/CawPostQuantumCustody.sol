@@ -12,12 +12,13 @@ contract CawPostQuantumCustody {
     bytes32 public immutable deploymentDomain;
     uint256 public nonce;
     bytes32 private constant TRANSFER = keccak256(
-        "CommunityCawTransferV2(bytes32 deploymentDomain,uint256 chainId,address custody,address token,uint256 nonce,address recipient,uint256 amount)"
+        "CommunityCawTransferV3(bytes32 deploymentDomain,uint256 chainId,address custody,address token,uint256 nonce,address recipient,uint256 amount,uint256 deadline)"
     );
 
     error WrongFixture();
     error InvalidAuthorization();
     error TransferFailed();
+    error AuthorizationExpired();
 
     constructor(bytes memory publicKey, bytes32 domain) {
         if (domain == bytes32(0)) revert WrongFixture();
@@ -28,8 +29,8 @@ contract CawPostQuantumCustody {
         keyHash = keccak256(publicKey);
     }
 
-    function transferDigest(address recipient, uint256 amount) public view returns (bytes32) {
-        return keccak256(abi.encode(TRANSFER, deploymentDomain, block.chainid, address(this), address(CAW), nonce, recipient, amount));
+    function transferDigest(address recipient, uint256 amount, uint256 deadline) public view returns (bytes32) {
+        return keccak256(abi.encode(TRANSFER, deploymentDomain, block.chainid, address(this), address(CAW), nonce, recipient, amount, deadline));
     }
 
     function _authorize(bytes32 digest, bytes calldata publicKey, bytes calldata signature) internal {
@@ -39,8 +40,9 @@ contract CawPostQuantumCustody {
         ++nonce;
     }
 
-    function transfer(address recipient, uint256 amount, bytes calldata publicKey, bytes calldata signature) external {
-        _authorize(transferDigest(recipient, amount), publicKey, signature);
+    function transfer(address recipient, uint256 amount, uint256 deadline, bytes calldata publicKey, bytes calldata signature) external {
+        if (block.timestamp > deadline) revert AuthorizationExpired();
+        _authorize(transferDigest(recipient, amount, deadline), publicKey, signature);
         if (!CAW.transfer(recipient, amount)) revert TransferFailed();
     }
 }
