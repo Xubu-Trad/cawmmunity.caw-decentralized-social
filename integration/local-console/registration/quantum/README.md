@@ -2,7 +2,13 @@
 
 The Ethereum CAW token at 0xf3b9569F82B18aEf890De263B84189bd33EBe452 transfers from the caller or spends an allowance. Its verified ABI contains no permit, action-signature verifier or upgrade function. It inherits the security of the account or spender controlling the balance. See the [verified StandardERC20 source](https://eth.blockscout.com/address/0xf3b9569F82B18aEf890De263B84189bd33EBe452?tab=contract).
 
-This experiment holds CAW in a contract that can only transfer it with a valid ML-DSA-65 signature. An unrelated account pays gas. The signed digest binds chain, custody address, token, recipient, amount and sequential nonce. The contract has one fixed key hash and no administrator, allowance setter, upgrade or recovery mechanism. Losing the key would strand its balance. The constructor restricts this candidate to chain 1337 and the captured CAW runtime. The full verifier runs inside the EVM. Security depends on the external verifier implementation, compiler and chain.
+This experiment holds CAW in a contract that can only transfer it with a valid ML-DSA-65 signature. An unrelated account pays gas. The token transfer digest binds the deployment domain, chain, custody address, token, recipient, amount and sequential nonce. The contract has one fixed key hash and no administrator, allowance setter, upgrade or recovery mechanism. Losing the key would strand its balance. The constructor restricts this candidate to chain 1337 and the captured CAW runtime. The full verifier runs inside the EVM. Security depends on the external verifier implementation, compiler and chain.
+
+### Deployment-bound token transfers
+
+Use a fresh, nonzero, independently generated 32-byte identifier for each deployment and distribute the expected value alongside the custody address. Check it against the immutable deploymentDomain before authorizing a transfer. V2 signs that identifier in addition to the transfer fields. A copied identifier or a fork that preserves the deployed contract state can preserve the same domain. Unused authorizations have no expiry.
+
+The reproduction command below also starts a second private node. Both nodes use chain ID 1337, the same custody address, public key, initial nonce, balance and recipient. A single signed transfer pays 1,000 test CAW on the intended deployment. On the other deployment the runner checks the mined rejection, empty logs, unchanged nonce and parent/block balances. A newly signed transfer for that second domain succeeds. This test covers token transfers. Registration, NFT transfers and social actions still use their existing signing formats.
 
 ### Reproduce
 

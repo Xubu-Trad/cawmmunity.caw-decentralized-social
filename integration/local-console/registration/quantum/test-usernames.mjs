@@ -4,7 +4,7 @@ import {testPaidPost} from './test-paid-post.mjs';
 import {sign} from 'node:crypto';
 import {AbiCoder,ContractFactory,getBytes,id,keccak256,parseEther,ZeroAddress} from 'ethers';
 
-export async function testUsernames({contracts,funder,relayer,token,keys,pk,otherKey}) {
+export async function testUsernames({contracts,funder,relayer,token,keys,pk,otherKey,deploymentDomain}) {
   async function deploy(path,name,...args) {
     const {abi,evm} = contracts[path][name];
     const contract = await new ContractFactory(abi,evm.bytecode.object,funder).deploy(...args);
@@ -15,7 +15,7 @@ export async function testUsernames({contracts,funder,relayer,token,keys,pk,othe
   const likes = await deploy('registration/PaidLikes.sol','PaidLikes',posts.target);
   const recaws = await deploy('registration/PaidReCAWs.sol','PaidReCAWs',likes.target);
   const follows = await deploy('registration/PaidFollows.sol','PaidFollows',posts.target);
-  const wallet = key => deploy('registration/quantum/CawUsernameCustody.sol','CawUsernameCustody',key,registry.target,posts.target,likes.target,recaws.target,follows.target);
+  const wallet = key => deploy('registration/quantum/CawUsernameCustody.sol','CawUsernameCustody',key,deploymentDomain,registry.target,posts.target,likes.target,recaws.target,follows.target);
   const nextKey = otherKey.publicKey.export({format:'der',type:'spki'}).subarray(-1952);
   const first = (await wallet(pk)).connect(relayer);
   const next = (await wallet(nextKey)).connect(relayer);

@@ -36,7 +36,7 @@ contract CawUsernameCustody is CawPostQuantumCustody, IERC721Receiver {
         "CommunityCawMoveNameV1(uint256 chainId,address custody,address registry,uint256 nonce,uint256 tokenId,uint256 epoch,address recipient)"
     );
 
-    constructor(bytes memory publicKey, CawUsernameRegistration selected, StakedNamePosts publication, PaidLikes reactions, PaidReCAWs reposts, PaidFollows following) CawPostQuantumCustody(publicKey) {
+    constructor(bytes memory publicKey, bytes32 domain, CawUsernameRegistration selected, StakedNamePosts publication, PaidLikes reactions, PaidReCAWs reposts, PaidFollows following) CawPostQuantumCustody(publicKey,domain) {
         if (address(selected.paymentToken()) != address(CAW)) revert WrongFixture();
         if (address(publication.registry()) != address(selected) || address(publication.token()) != address(CAW))
             revert WrongFixture();
