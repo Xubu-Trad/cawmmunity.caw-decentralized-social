@@ -8,6 +8,7 @@ with sync_playwright() as playwright:
     page = browser.new_page()
     page.goto(fixture["url"])
     page.get_by_role("link", name="Review and sign a test CAW transfer").click()
+    page.wait_for_url("**/quantum-transfer", wait_until="load")
     for field in ["custody", "recipient", "deadline"]:
         page.locator(f'[name="{field}"]').fill(str(fixture[field]))
     amount = page.locator('[name="amount"]')
