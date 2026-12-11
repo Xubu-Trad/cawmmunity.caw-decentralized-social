@@ -18,7 +18,7 @@ The runner first verifies the signed call while valid. It rejects a relayer-supp
 
 ### Reproduce
 
-Use Node 24.6+ with ML-DSA support (tested with Node 24), npm, Git and Anvil on PATH. From the repository root:
+Use Node 24.20.0 for this replay. The shared console also supports Node 20.20.2 for its older fixtures. Native ML-DSA signing requires the Node 24 runtime used here. Install npm, Git and Anvil on PATH. From the repository root:
 
 ~~~sh
 npm ci --prefix integration/local-console --ignore-scripts --no-audit --no-fund
