@@ -61,7 +61,7 @@ From the mined receipt the runner verifies the ReCAWed event, both Credit events
 
 The same command continues from the reCAW. At nonce 3, quantum02 signs the two username IDs and ownership epochs, the reviewed owner of quantum01, the follow contract and a 30,000 CAW fee. An independent relayer submits the transaction. The runner checks rejection of a stale target epoch, a changed recipient and a replay.
 
-The final output identifies the receipt by hash on that run’s disposable chain. The runner reads it back, checks the Followed event, both Credit events and all three CAW transfers. The followed owner receives 24,000 CAW. Stakers with weights 1 and 3 receive 1,500 and 4,500 CAW. It also checks balances before and after the block, the recorded follow, nonce and remaining allowance.
+The final output identifies the receipt by hash on that runâ€™s disposable chain. The runner reads it back, checks the Followed event, both Credit events and all three CAW transfers. The followed owner receives 24,000 CAW. Stakers with weights 1 and 3 receive 1,500 and 4,500 CAW. It also checks balances before and after the block, the recorded follow, nonce and remaining allowance.
 
 ### Ownership change after signing
 
@@ -82,3 +82,7 @@ node integration/local-console/registration/quantum/test-custody.mjs "$verifier_
 ~~~
 
 The runner exercises the real portal and two private nodes, checks the visible fields in Chromium, verifies the exported signature against the contract digest, then relays it and checks the recipient balance and nonce. It prints the local transaction hash. The interactive portal signs only. The runner supplies the disposable relayer.
+
+### Social action deadlines
+
+Publish, like, reCAW and follow use V2 action signatures. The signer includes a Unix timestamp (seconds) after the fee in each digest and the relayer supplies it immediately before the key and signature. Mining exactly at the deadline is valid. Later blocks revert before nonce consumption or fee approval. Fresh deployments and signatures are required. The local runner forks each boundary check from the same Anvil snapshot and compares CAW balances, spender allowance and custody nonce around the expired receipt.

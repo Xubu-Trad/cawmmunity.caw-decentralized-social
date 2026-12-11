@@ -1,3 +1,4 @@
+import {checkSocialDeadline,nextDeadline} from './test-social-deadline.mjs';
 import assert from 'node:assert/strict';
 import {id,parseEther} from 'ethers';
 
@@ -15,25 +16,27 @@ export async function testPaidPost({funder,relayer,token,posts,first,next,name,t
   assert.equal(await posts.FEE(),fee);
   await (await token.transfer(next.target,fee)).wait();
   const body = 'first post from the new owner of quantum01';
-  const type = 'CommunityCawPostV1(uint256 chainId,address custody,address registry,uint256 nonce,address posts,uint256 tokenId,uint256 epoch,bytes32 bodyHash,uint256 fee)';
+  const type = 'CommunityCawPostV2(uint256 chainId,address custody,address registry,uint256 nonce,address posts,uint256 tokenId,uint256 epoch,bytes32 bodyHash,uint256 fee,uint256 deadline)';
+  const deadline = await nextDeadline(provider);
   const signature = (key,epoch=2) => authorize(key,type,next.target,0,
-    ['address','uint256','uint256','bytes32','uint256'],[posts.target,tokenId,epoch,id(body),fee]);
+    ['address','uint256','uint256','bytes32','uint256','uint256'],[posts.target,tokenId,epoch,id(body),fee,deadline]);
   const oldSig = signature(keys.privateKey);
   const newSig = signature(otherKey.privateKey);
-  await assert.rejects(first.publish.staticCall(name,body,pk,oldSig),invalid);
-  await assert.rejects(next.publish.staticCall(name,body,nextKey,oldSig),invalid);
-  await assert.rejects(next.publish.staticCall(name,body+'!',nextKey,newSig),invalid);
-  await assert.rejects(next.publish.staticCall(name,body,nextKey,signature(otherKey.privateKey,1)),invalid);
+  await assert.rejects(first.publish.staticCall(name,body,deadline,pk,oldSig),invalid);
+  await assert.rejects(next.publish.staticCall(name,body,deadline,nextKey,oldSig),invalid);
+  await assert.rejects(next.publish.staticCall(name,body+'!',deadline,nextKey,newSig),invalid);
+  await assert.rejects(next.publish.staticCall(name,body,deadline,nextKey,signature(otherKey.privateKey,1)),invalid);
 
   // Mine the old-key attempt against the new wallet and inspect its own receipt.
-  const badTx = await next.publish(name,body,nextKey,oldSig,{gasLimit:15000000});
+  const badTx = await next.publish(name,body,deadline,nextKey,oldSig,{gasLimit:15000000});
   await assert.rejects(badTx.wait(),e=>e.receipt?.status===0);
   const failed = await provider.getTransactionReceipt(badTx.hash);
   assert.equal(failed.logs.length,0);
   assert.equal(await next.nonce(),0n);
   assert.equal(await token.balanceOf(next.target),fee);
 
-  const tx = await next.publish(name,body,nextKey,newSig);
+  const tx = await checkSocialDeadline({wallet:next,token,spender:posts.target,recipients:stakers.map(s=>s.address),
+    method:next.publish,args:[name,body,deadline,nextKey,newSig],deadline});
   await tx.wait();
   const rc = await provider.getTransactionReceipt(tx.hash);
   assert.equal(rc.status,1);
@@ -53,7 +56,7 @@ export async function testPaidPost({funder,relayer,token,posts,first,next,name,t
   }
   assert.equal(await token.allowance(next.target,posts.target),0n);
   assert.equal(await next.nonce(),1n);
-  await assert.rejects(next.publish.staticCall(name,body,nextKey,newSig),invalid);
+  await assert.rejects(next.publish.staticCall(name,body,deadline,nextKey,newSig),invalid);
   console.log(JSON.stringify({oldKeyRejected:failed.hash,published:rc.hash,author:next.target,
     payouts:stakers.map((s,i)=>({staker:s.address,caw:String(shares[i]/10n**18n)})),gas:String(rc.gasUsed)}));
   return {receipt:rc,stakers:stakers.map(s=>s.address)};
