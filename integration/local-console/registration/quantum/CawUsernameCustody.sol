@@ -30,10 +30,10 @@ contract CawUsernameCustody is CawPostQuantumCustody, IERC721Receiver {
         "CommunityCawPostV1(uint256 chainId,address custody,address registry,uint256 nonce,address posts,uint256 tokenId,uint256 epoch,bytes32 bodyHash,uint256 fee)"
     );
     bytes32 private constant REGISTER = keccak256(
-        "CommunityCawRegisterV1(uint256 chainId,address custody,address registry,uint256 nonce,bytes32 nameHash,uint256 fee)"
+        "CommunityCawRegisterV2(uint256 chainId,address custody,address registry,uint256 nonce,bytes32 nameHash,uint256 fee,uint256 deadline)"
     );
     bytes32 private constant MOVE = keccak256(
-        "CommunityCawMoveNameV1(uint256 chainId,address custody,address registry,uint256 nonce,uint256 tokenId,uint256 epoch,address recipient)"
+        "CommunityCawMoveNameV2(uint256 chainId,address custody,address registry,uint256 nonce,uint256 tokenId,uint256 epoch,address recipient,uint256 deadline)"
     );
 
     constructor(bytes memory publicKey, bytes32 domain, CawUsernameRegistration selected, StakedNamePosts publication, PaidLikes reactions, PaidReCAWs reposts, PaidFollows following) CawPostQuantumCustody(publicKey,domain) {
@@ -50,18 +50,20 @@ contract CawUsernameCustody is CawPostQuantumCustody, IERC721Receiver {
         follows = following;
     }
 
-    function register(string calldata name, uint256 fee, bytes calldata key, bytes calldata sig) external {
-        bytes32 digest = keccak256(abi.encode(REGISTER,block.chainid,address(this),registry,nonce,keccak256(bytes(name)),fee));
+    function register(string calldata name, uint256 fee, uint256 deadline, bytes calldata key, bytes calldata sig) external {
+        if (block.timestamp > deadline) revert AuthorizationExpired();
+        bytes32 digest = keccak256(abi.encode(REGISTER,block.chainid,address(this),registry,nonce,keccak256(bytes(name)),fee,deadline));
         _authorize(digest,key,sig);
         if (registry.quote(name) != fee || !CAW.approve(address(registry),fee)) revert TransferFailed();
         registry.register(name);
         if (CAW.allowance(address(this),address(registry)) != 0) revert TransferFailed();
     }
 
-    function transferUsername(uint256 tokenId, address recipient, bytes calldata key, bytes calldata sig) external {
+    function transferUsername(uint256 tokenId, address recipient, uint256 deadline, bytes calldata key, bytes calldata sig) external {
+        if (block.timestamp > deadline) revert AuthorizationExpired();
         (address owner,uint256 epoch) = registry.authority(tokenId);
         if (owner != address(this)) revert InvalidAuthorization();
-        bytes32 digest = keccak256(abi.encode(MOVE,block.chainid,address(this),registry,nonce,tokenId,epoch,recipient));
+        bytes32 digest = keccak256(abi.encode(MOVE,block.chainid,address(this),registry,nonce,tokenId,epoch,recipient,deadline));
         _authorize(digest,key,sig);
         registry.safeTransferFrom(address(this),recipient,tokenId);
     }
