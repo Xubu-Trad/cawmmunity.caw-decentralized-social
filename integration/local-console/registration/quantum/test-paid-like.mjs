@@ -11,8 +11,9 @@ export async function testPaidLike({funder,relayer,registry,likes,recaws,follows
   const [price,available]=await registry.lookup(name);
   assert.equal(available,ZeroAddress);
   await (await token.transfer(actor.target,price+fee)).wait();
-  const regSig=authorize(keys.privateKey,registerType,actor.target,0,['bytes32','uint256'],[nameHash,price]);
-  await (await actor.register(name,price,pk,regSig)).wait();
+  const deadline = (await funder.provider.getBlock('latest')).timestamp + 120;
+  const regSig=authorize(keys.privateKey,registerType,actor.target,0,['bytes32','uint256','uint256'],[nameHash,price,deadline]);
+  await (await actor.register(name,price,deadline,pk,regSig)).wait();
   const [owner,epoch]=await registry.authority(BigInt(nameHash));
   assert.equal(owner,actor.target);
   const rpc=funder.provider.send.bind(funder.provider);
