@@ -5,6 +5,12 @@ import {createConsole} from './server.mjs';
 import {mountStrictHistory} from './ui/strict-history-panel.mjs';
 const dir=process.argv[2],bundle=JSON.parse(fs.readFileSync(dir+'/capture.json')),selection=JSON.parse(fs.readFileSync(dir+'/selection.json'));
 const genesis='0x'+'ab'.repeat(32),tip=bundle.blocks.at(-1).header;
+// The original capture predates recipient-proof acquisition. The later
+// transfer capture uses different block hashes but the same parent state root.
+const transferCapture=JSON.parse(fs.readFileSync(new URL('../../evidence/console-transfer-receipt-20261115/capture.json',import.meta.url)));
+const transfer=transferCapture.blocks.find(row=>row.ownerTransition);
+const proofRoot=transferCapture.blocks.find(row=>row.header.hash===transfer.header.parentHash).header.stateRoot;
+const proofHeader=bundle.blocks.find(row=>row.header.stateRoot===proofRoot).header;
 let mode='valid',calls=0;const readMethods=new Set(['eth_chainId','eth_getBlockByNumber','eth_getProof','eth_getRawTransactionByHash','eth_getTransactionReceipt']);
 function result(method,p){
  assert(readMethods.has(method),'READ_ONLY');calls++;
@@ -19,6 +25,11 @@ function result(method,p){
   assert.equal(p[2].requireCanonical,true);assert.equal(typeof p[2].blockHash,'string');
   let proof;if(p[2].blockHash===tip.hash)proof=bundle.finalPosting;
   else {const row=bundle.blocks.find((r,i)=>(i?bundle.blocks[i-1].header:bundle.anchor).hash===p[2].blockHash);proof=Object.values(row.parent).find(x=>x.address===p[0]);}
+  if(!proof && p[2].blockHash===proofHeader.hash && p[1].length===0) {
+   proof=transfer.ownerTransition.ownerProofs[p[0]];
+   if(mode==='recipient-proof'&&proof) {proof=structuredClone(proof);proof.accountProof[0]='0xc0';}
+  }
+  assert.equal(proof?.address,p[0],'fixture proof unavailable for requested address and block');
   if(mode==='proof'&&p[0]===selection.contracts.registry.address){proof=structuredClone(proof);proof.storageProof[0].value='0x1';}return proof;
  }
  const row=bundle.blocks.find(x=>x.header.transactions.includes(p[0]));
@@ -30,7 +41,7 @@ await new Promise(r=>proxy.listen(0,'127.0.0.1',r));
 const config={...selection,rpcUrl:'http://127.0.0.1:'+proxy.address().port,genesisHash:genesis,postingDeployment:{blockNumber:bundle.anchor.number,blockHash:bundle.anchor.hash,transactionHash:'0x'+'12'.repeat(32)}};
 const app=createConsole(config);await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+app.server.address().port;const checks=[];
 try{
- for(mode of ['valid','raw','receipt','proof','missing','rpc-error','reorg','valid']){
+ for(mode of ['valid','raw','receipt','proof','recipient-proof','missing','rpc-error','reorg','valid']){
   calls=0;const res=await fetch(base+'/api/verified-posts'),v=await res.json();
   if(mode==='valid'){assert.equal(res.status,200,JSON.stringify(v));assert.equal(v.posts.length,2);assert.equal(v.status,'VERIFIED_LOCAL_HISTORY');assert.equal(v.publicChainAuthenticated,false);}
   else{assert.equal(res.status,422,mode);assert(!('posts'in v),mode+' must not return accepted rows');}
