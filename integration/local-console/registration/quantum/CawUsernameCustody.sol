@@ -16,18 +16,18 @@ contract CawUsernameCustody is CawPostQuantumCustody, IERC721Receiver {
     PaidLikes public immutable likes;
     PaidFollows public immutable follows;
     uint256 private constant FOLLOW_FEE = 30000 ether;
-    bytes32 private constant FOLLOW = keccak256("CommunityCawFollowV1(uint256 chainId,address custody,address registry,uint256 nonce,address follows,uint256 tokenId,uint256 epoch,uint256 targetId,address reviewedOwner,uint256 targetEpoch,uint256 fee)");
+    bytes32 private constant FOLLOW = keccak256("CommunityCawFollowV2(uint256 chainId,address custody,address registry,uint256 nonce,address follows,uint256 tokenId,uint256 epoch,uint256 targetId,address reviewedOwner,uint256 targetEpoch,uint256 fee,uint256 deadline)");
     PaidReCAWs public immutable recaws;
     uint256 private constant RECAW_FEE = 4000 ether;
     bytes32 private constant RECAW = keccak256(
-        "CommunityCawReCAWV1(uint256 chainId,address custody,address registry,uint256 nonce,address recaws,uint256 tokenId,uint256 epoch,bytes32 post,uint256 fee)"
+        "CommunityCawReCAWV2(uint256 chainId,address custody,address registry,uint256 nonce,address recaws,uint256 tokenId,uint256 epoch,bytes32 post,uint256 fee,uint256 deadline)"
     );
     uint256 private constant LIKE_FEE = 2000 ether;
     bytes32 private constant LIKE = keccak256(
-        "CommunityCawLikeV1(uint256 chainId,address custody,address registry,uint256 nonce,address likes,uint256 tokenId,uint256 epoch,bytes32 post,uint256 fee)"
+        "CommunityCawLikeV2(uint256 chainId,address custody,address registry,uint256 nonce,address likes,uint256 tokenId,uint256 epoch,bytes32 post,uint256 fee,uint256 deadline)"
     );
     bytes32 private constant POST = keccak256(
-        "CommunityCawPostV1(uint256 chainId,address custody,address registry,uint256 nonce,address posts,uint256 tokenId,uint256 epoch,bytes32 bodyHash,uint256 fee)"
+        "CommunityCawPostV2(uint256 chainId,address custody,address registry,uint256 nonce,address posts,uint256 tokenId,uint256 epoch,bytes32 bodyHash,uint256 fee,uint256 deadline)"
     );
     bytes32 private constant REGISTER = keccak256(
         "CommunityCawRegisterV2(uint256 chainId,address custody,address registry,uint256 nonce,bytes32 nameHash,uint256 fee,uint256 deadline)"
@@ -68,13 +68,14 @@ contract CawUsernameCustody is CawPostQuantumCustody, IERC721Receiver {
         registry.safeTransferFrom(address(this),recipient,tokenId);
     }
 
-    function publish(string calldata name, string calldata body, bytes calldata key, bytes calldata sig) external {
+    function publish(string calldata name, string calldata body, uint256 deadline, bytes calldata key, bytes calldata sig) external {
+        if (block.timestamp > deadline) revert AuthorizationExpired();
         uint256 tokenId = uint256(keccak256(bytes(name)));
         (address owner,uint256 epoch) = registry.authority(tokenId);
         if (owner != address(this)) revert InvalidAuthorization();
         uint256 fee = posts.FEE();
         bytes32 digest = keccak256(abi.encode(POST,block.chainid,address(this),registry,nonce,posts,
-            tokenId,epoch,keccak256(bytes(body)),fee));
+            tokenId,epoch,keccak256(bytes(body)),fee,deadline));
         _authorize(digest,key,sig);
         if (!CAW.approve(address(posts),fee)) revert TransferFailed();
         posts.publish(name,body);
@@ -82,45 +83,47 @@ contract CawUsernameCustody is CawPostQuantumCustody, IERC721Receiver {
     }
 
     function like(string calldata name, bytes32 post, address[] calldata members, PaidLikes.Proof calldata proof,
-        bytes calldata key, bytes calldata signature) external {
-        _approveReaction(LIKE,address(likes),LIKE_FEE,name,post,key,signature);
+        uint256 deadline, bytes calldata key, bytes calldata signature) external {
+        _approveReaction(LIKE,address(likes),LIKE_FEE,name,post,deadline,key,signature);
         likes.like(name,post,members,proof);
         if (CAW.allowance(address(this),address(likes)) != 0) revert TransferFailed();
     }
 
     function recaw(string calldata name, bytes32 post, address[] calldata members, PaidLikes.Proof calldata proof,
-        bytes calldata key, bytes calldata signature) external {
-        _approveReaction(RECAW,address(recaws),RECAW_FEE,name,post,key,signature);
+        uint256 deadline, bytes calldata key, bytes calldata signature) external {
+        _approveReaction(RECAW,address(recaws),RECAW_FEE,name,post,deadline,key,signature);
         recaws.recaw(name,post,members,proof);
         if (CAW.allowance(address(this),address(recaws)) != 0) revert TransferFailed();
     }
 
     function follow(string calldata name, string calldata target, address reviewedOwner,
-        address[] calldata members, bytes calldata key, bytes calldata signature) external {
-        bytes32 digest = followDigest(name,target,reviewedOwner);
+        address[] calldata members, uint256 deadline, bytes calldata key, bytes calldata signature) external {
+        if (block.timestamp > deadline) revert AuthorizationExpired();
+        bytes32 digest = followDigest(name,target,reviewedOwner,deadline);
         _authorize(digest,key,signature);
         if (!CAW.approve(address(follows),FOLLOW_FEE)) revert TransferFailed();
         follows.follow(name,target,reviewedOwner,members);
         if (CAW.allowance(address(this),address(follows)) != 0) revert TransferFailed();
     }
 
-    function followDigest(string memory name, string memory target, address reviewedOwner) public view returns (bytes32) {
+    function followDigest(string memory name, string memory target, address reviewedOwner, uint256 deadline) public view returns (bytes32) {
         uint256 tokenId = uint256(keccak256(bytes(name)));
         uint256 targetId = uint256(keccak256(bytes(target)));
         (address owner,uint256 epoch) = registry.authority(tokenId);
         (address recipient,uint256 targetEpoch) = registry.authority(targetId);
         if (owner != address(this) || recipient != reviewedOwner) revert InvalidAuthorization();
         return keccak256(abi.encode(FOLLOW,block.chainid,address(this),registry,nonce,
-            follows,tokenId,epoch,targetId,recipient,targetEpoch,FOLLOW_FEE));
+            follows,tokenId,epoch,targetId,recipient,targetEpoch,FOLLOW_FEE,deadline));
     }
 
     function _approveReaction(bytes32 action,address spender,uint256 fee,string calldata name,bytes32 post,
-        bytes calldata key,bytes calldata signature) private {
+        uint256 deadline,bytes calldata key,bytes calldata signature) private {
+        if (block.timestamp > deadline) revert AuthorizationExpired();
         uint256 tokenId = uint256(keccak256(bytes(name)));
         (address owner,uint256 epoch) = registry.authority(tokenId);
         if (owner != address(this)) revert InvalidAuthorization();
         bytes32 digest = keccak256(abi.encode(action,block.chainid,address(this),registry,nonce,spender,
-            tokenId,epoch,post,fee));
+            tokenId,epoch,post,fee,deadline));
         _authorize(digest,key,signature);
         if (!CAW.approve(spender,fee)) revert TransferFailed();
     }
