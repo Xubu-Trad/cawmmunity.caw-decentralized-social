@@ -73,4 +73,5 @@ export async function testUsernames({contracts,funder,relayer,token,keys,pk,othe
   const moveAway=()=>moveTarget(next,first,otherKey.privateKey,nextKey);
   const moveBack=()=>moveTarget(first,next,keys.privateKey,pk);
   await testPaidLike({funder,relayer,registry,likes,recaws,follows,wallet,token,post,moveAway,moveBack,alternateOwner:first.target,author:next.target,authorize,registerType,invalid});
+  return {registry:registry.target,posts:posts.target,likes:likes.target,recaw:recaws.target,follow:follows.target};
 }
