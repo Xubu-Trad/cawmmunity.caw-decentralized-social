@@ -163,7 +163,11 @@ try {
   assert.equal(await second.token.balanceOf(to),amount);
   console.log(JSON.stringify({chainId:1337,custody:custody.target,intended:receipt.hash,foreign:failed.hash,
     control:control.hash,signatureHash:keccak256(signature),intendedCAW:1000,foreignCAW:0}));
-  await testUsernames({contracts:output.contracts,funder,relayer,token,keys,pk,otherKey,deploymentDomain});
+  const registry=await testUsernames({contracts:output.contracts,funder,relayer,token,keys,pk,otherKey,deploymentDomain});
+  if(process.argv.includes('--browser')) {
+    const {testTransferBrowser}=await import('./test-transfer-browser.mjs');
+    await testTransferBrowser({registry,intended,artifact,domain:deploymentDomain});
+  }
 } finally {
   try {await second?.close();} finally {await intended.close();}
 }

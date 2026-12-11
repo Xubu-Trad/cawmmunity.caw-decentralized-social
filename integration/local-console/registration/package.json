@@ -1,1 +1,1 @@
-{"name":"caw-registration-candidate","version":"0.1.0","private":true,"dependencies":{"@openzeppelin/contracts":"5.4.0"}}
+{"name":"caw-registration-candidate","version":"0.1.0","private":true,"dependencies":{"@noble/post-quantum":"0.8.0","@openzeppelin/contracts":"5.4.0","esbuild":"0.25.12"}}

@@ -31,7 +31,7 @@ node integration/local-console/registration/quantum/test-custody.mjs "$verifier_
 
 The runner checks both imported verifier source hashes, generates a throwaway key, starts its own Anvil node, loads the hash-checked CAW runtime and initializes test balances. It transfers 1,000 test CAW into custody, uses Node crypto to sign independently encoded transfer bytes, and checks the recipient and custody balances after relay. Wrong recipient, amount, ECDSA signature, unrelated ML-DSA key and replay must fail. Gas varies with the signature.
 
-This covers future spends of the deposited balance. Prior EOA custody, other allowances, social actions, observer checkpoints and Ethereum consensus retain their own authorization and security assumptions. The green portal does not offer this custody mode. Production use needs verifier audit, key lifecycle design and a reviewed migration.
+This covers future spends of the deposited balance. Prior EOA custody, other allowances, social actions, observer checkpoints and Ethereum consensus retain their own authorization and security assumptions. The disposable portal can sign V3 token transfers for an existing custody wallet. Production use needs verifier audit, key lifecycle design and a reviewed migration.
 
 ### Username registration and transfer
 
@@ -68,3 +68,17 @@ The final output identifies the receipt by hash on that run’s disposable chain
 The runner first simulates the signed follow while the reviewed owner holds quantum01. It mines an authorized NFT transfer, then submits the original follow calldata for mining. It repeats the rejection after transferring the NFT back. Both failed receipts must have status zero and no logs. The runner compares the payer, both owners and both staker balances across each failed block, and checks allowance, nonce and follow state. A fresh signature at the new ownership epoch must complete the original 80/20 settlement. The relayer pays native gas for mined failures.
 
 Independent review of token custody on [#59](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/59#issuecomment-7480533098) found replay across matching deployments sharing a chain ID and no expiry for unused authorizations. This ownership-epoch check covers a changed username on one deployment. See the deployment-domain and transfer-deadline sections above for the subsequent token-transfer candidates. Independent review and broader protocol integration remain open.
+
+### Review and sign in the green portal
+
+Open the local username portal and select **Review and sign a test CAW transfer**. Enter your V3 custody address, recipient, CAW amount and deadline in Unix seconds. Compare the displayed chain, custody address and immutable deployment identifier to your deployment record. Review the recipient, exact CAW amount, nonce, UTC expiry and digest. Changing an input clears the review.
+
+Use a 32-byte raw seed file for a disposable ML-DSA-65 wallet. The browser reads the file locally, checks its public key against the custody key hash and rereads the contract before signing. It compares the digest encoded from the reviewed values to the contract digest. The output is a locally verified, relayable authorization. Treat the signed output as spend authority until expiry or nonce consumption.
+
+To reproduce the browser check, complete the installation above. Install Python Playwright and its Chromium browser, then run:
+
+~~~sh
+node integration/local-console/registration/quantum/test-custody.mjs "$verifier_dir" --browser
+~~~
+
+The runner exercises the real portal and two private nodes, checks the visible fields in Chromium, verifies the exported signature against the contract digest, then relays it and checks the recipient balance and nonce. It prints the local transaction hash. The interactive portal signs only. The runner supplies the disposable relayer.

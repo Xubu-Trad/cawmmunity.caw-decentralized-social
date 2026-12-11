@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Review CAW transfer</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/website.css"><script type="module" src="/quantum-transfer.js"></script></head>
+<body class="website-page"><main class="website-wrap"><section class="terminal-window"><header class="window-title">COMMUNITY.CAW / DISPOSABLE CHAIN</header><div class="window-body">
+<a href="/">Username portal</a><h1>Sign a test CAW transfer</h1>
+<form id="form"><label>Custody address <input name="custody" required></label><label>Recipient <input name="recipient" required></label><label>Amount in CAW <input name="amount" inputmode="decimal" required></label><label>Expiry (Unix seconds) <input name="deadline" inputmode="numeric" required></label><button>Review transfer</button></form>
+<pre id="terms" aria-live="polite"></pre>
+<label>Disposable ML-DSA-65 seed file (32 raw bytes) <input type="file" id="seed"></label><button type="button" id="sign" disabled>Sign reviewed transfer</button>
+<p id="status" role="status"></p><textarea aria-label="Signed transfer for relay" id="result" readonly></textarea>
+</div></section></main></body></html>

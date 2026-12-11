@@ -1,6 +1,8 @@
 import {serveCheckpointPortal} from './checkpoint-portal.mjs';
 import {singlePostProof} from './single-post-proof.mjs';
 import http from 'node:http';
+import {build} from 'esbuild';
+import {fileURLToPath} from 'node:url';
 import {readFile} from 'node:fs/promises';
 import {Contract, JsonRpcProvider, getAddress, keccak256, parseEther} from 'ethers';
 import {createRequire} from 'node:module';
@@ -10,7 +12,7 @@ import {createLocalRpc} from '../local-rpc.mjs';
 const [endpoint, address, portText = '34736'] = process.argv.slice(2);
 const rpc = createLocalRpc(endpoint);
 const port = Number(portText);
-const host = '127.0.0.1:' + port;
+let host = '127.0.0.1:' + port;
 const require = createRequire(import.meta.url);
 const ethersFile = resolve(dirname(require.resolve('ethers')), '../dist/ethers.min.js');
 const provider = new JsonRpcProvider(endpoint);
@@ -63,12 +65,33 @@ async function fund(account) {
   } finally { funding = false; }
 }
 const files = new Map([['/runtime-actions.mjs',['text/javascript','./runtime-actions.mjs']],['/', ['text/html','./wallet.html']],['/wallet.mjs',['text/javascript','./wallet.mjs']],['/ethers.mjs',['text/javascript',ethersFile]],['/website.css',['text/css','../../../public/website.css']],['/styles.css',['text/css','../../../public/styles.css']]]);
-http.createServer(async (req,res) => {
+files.set('/quantum-transfer',['text/html','./quantum/transfer.html']);
+let transferBundle;
+const server=http.createServer(async (req,res) => {
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'");
   try {
     if (req.headers.host !== host || (req.headers.origin && req.headers.origin !== 'http://'+host)) {res.writeHead(403).end();return;}
+    if(req.method==='GET' && req.url==='/quantum-transfer.js'){
+      transferBundle ??= (await build({entryPoints:[fileURLToPath(new URL('./quantum/transfer-ui.mjs',import.meta.url))],
+        bundle:true,format:'esm',platform:'browser',write:false})).outputFiles[0].text;
+      res.setHeader('Content-Type','text/javascript');res.end(transferBundle);return;
+    }
+    if(req.method==='GET' && req.url.startsWith('/quantum-quote?')){
+      await checkChain();
+      const query=new URL(req.url,'http://'+host).searchParams;
+      const custody=new Contract(getAddress(query.get('custody')),[
+        'function CAW() view returns(address)','function deploymentDomain() view returns(bytes32)',
+        'function keyHash() view returns(bytes32)','function nonce() view returns(uint256)',
+        'function transferDigest(address,uint256,uint256) view returns(bytes32)'],provider);
+      const block=await provider.getBlock('latest'), opts={blockTag:block.number};
+      const [token,domain,keyHash,nonce,digest]=await Promise.all([custody.CAW(opts),custody.deploymentDomain(opts),
+        custody.keyHash(opts),custody.nonce(opts),custody.transferDigest(getAddress(query.get('recipient')),query.get('amount'),query.get('deadline'),opts)]);
+      if(getAddress(token)!==getAddress('0xf3b9569F82B18aEf890De263B84189bd33EBe452'))throw Error('Wrong CAW contract');
+      res.setHeader('Content-Type','application/json');
+      res.end(JSON.stringify({chainId:1337,token,domain,keyHash,nonce:String(nonce),digest,blockTime:block.timestamp}));return;
+    }
     if(actions && req.method==='GET' && req.url.startsWith('/checkpoint')){
       await serveCheckpointPortal(req,res,rpc,host);return;
     }
@@ -87,4 +110,5 @@ http.createServer(async (req,res) => {
     res.setHeader('Content-Type',type);
     res.end(await readFile(file.startsWith('/') ? file : new URL(file,import.meta.url)));
   } catch (e) {res.writeHead(400).end(e.shortMessage || e.message);}
-}).listen(port,'127.0.0.1',()=>console.log('Registration portal: http://'+host));
+});
+server.listen(port,'127.0.0.1',()=>{host='127.0.0.1:'+server.address().port;console.log('Registration portal: http://'+host);});
