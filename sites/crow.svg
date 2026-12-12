@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 460" role="img" aria-label="A black crow traced in green circuits perches on a gothic rooftop under a full moon.">
+    <defs>
+      <linearGradient id="silver" x2=".55" y2=".98"><stop stop-color="#f8fce8"/><stop offset=".43" stop-color="#9aeac2"/><stop offset="1" stop-color="#15573c"/></linearGradient>
+      <radialGradient id="halo"><stop stop-color="#51ffad" stop-opacity=".27"/><stop offset="1" stop-color="#4dfd9c" stop-opacity="0"/></radialGradient>
+      <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#cfffd7"/><stop offset=".56" stop-color="#6affaf"/><stop offset="1" stop-color="#113825"/></linearGradient>
+      <linearGradient id="fade" x2="0" y2="1"><stop stop-color="white"/><stop offset=".72" stop-color="white"/><stop offset="1"/></linearGradient>
+      <mask id="vanish"><rect width="620" height="460" fill="url(#fade)"/></mask>
+      <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h4" stroke="#05301f" opacity=".35"/></pattern>
+      <path id="star" d="M0 -7 1 -1 5 0 1 1 0 7 -1 1 -5 0 -1 -1Z" fill="#e8e8b5"/>
+      <g id="spire"><path d="M-26 0v-74h-5l12-15 3-66 3 62L0-197l14 104 2-58 3 62 11 15h-5V0" fill="#04140f" stroke="#398569"/><path d="M0-216v42m-6-31H6M-8-6v-61L0-86l8 19v61M0-86v71" fill="none" stroke="#4b8563"/><path d="M-4-36v-23l4-12 4 12v23Z" fill="#81efa7"/></g>
+    </defs>
+    <g mask="url(#vanish)">
+      <ellipse cx="357" cy="219" rx="290" ry="238" fill="url(#halo)"/>
+      <g fill="none" stroke="#649c75" opacity=".75"><circle cx="350" cy="212" r="177"/><circle cx="350" cy="212" r="171" stroke-dasharray="1 7"/><circle cx="350" cy="212" r="145"/><path d="M350 8v51m0 302v45M88 213h126m255 0h115"/><path d="M350 21l14 14-14 14-14-14Z"/></g>
+      <circle cx="350" cy="212" r="136" fill="url(#silver)"/><circle cx="350" cy="212" r="136" fill="url(#scan)"/>
+      <g fill="none" stroke="#539975" opacity=".67"><path d="M38 257h74l38-38h65M82 157h44l31 31h61m245 54h38l36-36h61"/><path d="M45 269h71l34-34h65m241 18h50l38-38h26"/></g>
+      <g fill="#82e59d"><circle cx="38" cy="257" r="3"/><circle cx="82" cy="157" r="3"/><circle cx="598" cy="206" r="3"/></g>
+      <use href="#star" x="350" y="35"/><use href="#star" x="161" y="90"/><use href="#star" x="99" y="194"/><use href="#star" x="539" y="128"/><use href="#star" x="243" y="57"/><use href="#star" x="507" y="234"/>
+      <g opacity=".79">
+        <use href="#spire" transform="translate(146 423) scale(.72)"/><use href="#spire" transform="translate(206 420) scale(.95)"/><use href="#spire" transform="translate(473 412) scale(.76)"/><use href="#spire" transform="translate(530 420) scale(1.2)"/><use href="#spire" transform="translate(576 425) scale(.56)"/>
+      </g>
+      <path d="M55 414l58-34 63 6 38-32 43 16 110-37 50 20 16-18 41 40 54-23 75 61v58H55Z" fill="#03100c" stroke="#326143"/>
+      <path d="M305 376l12-28 36-8 15-14 43 7 29 29-6 25-51 15Z" fill="#08251b" stroke="#53765b"/>
+      <path d="M318 273l12 36-9 27-14 12 18-4 12 5-5-12 18-32 22 22-10 9 20-4 13 8-6-14-29-41" fill="#020d0b" stroke="#b2e3aa" stroke-width="2"/>
+      <path d="M71 372l71-49 42-48 40-52 44-31 42-20 23-21 7-22q15-35 62-21l21 16q36 6 65 32l-68-4-16 11-7 16 3 25-7-10 8 29-10-5 1 26-9-8q-5 38-27 55l8 7-27 1-17 10 2-10-44 10 12-15-83 37 15-16-74 35 21-21-76 48 16-20-49 31 28-26Z" fill="#04130f" stroke="url(#edge)" stroke-width="2.7" stroke-linejoin="round"/>
+      <g stroke="url(#edge)" stroke-width="1.7" fill="none" stroke-linecap="round">
+        <path d="M387 121l-18 3-19 19-3 12-22 22-29 6-57 42-23 33-28 17M408 135l13 1 48 16M422 142l-27 1-18 18-3 61-16 36-26 25"/>
+        <path d="M393 131l-20 2-20 20v14l-22 21-12 2-58 56-32 1-46 50-26 16M340 183v27l-66 65-40 1-45 39-36 14-34 32M350 179v41l-71 68-39 8-54 30-28 23M334 207l-48 48-20 1-9 8h-38l-29 33M364 169v54l-26 31-1 11-30 27"/>
+        <path d="M386 190v47l-20 36-23 19m-39-78-26 24-35 2m151-85-10 14v13m-61 69-49 41-55 25M400 117l-25-6-23 9M211 292l-53 36"/>
+      </g>
+      <g fill="#80ffad"><circle cx="393" cy="131" r="5"/><circle cx="267" cy="241" r="2.4"/><circle cx="364" cy="169" r="2.5"/><circle cx="350" cy="179" r="2.5"/><circle cx="301" cy="216" r="2.5"/><circle cx="217" cy="259" r="2.5"/><circle cx="338" cy="254" r="2.5"/></g>
+      <circle cx="393" cy="131" r="12" fill="url(#halo)"/><circle cx="394" cy="130" r="2.4" fill="#fff"/>
+    </g>
+  </svg>

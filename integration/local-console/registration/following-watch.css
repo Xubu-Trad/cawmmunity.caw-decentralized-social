@@ -1,0 +1,126 @@
+.feed [hidden], .feed .status:empty { display: none }
+.feed .grid {
+  display: grid;
+  grid-template-columns: minmax(17rem, 1fr) minmax(0, 2.15fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: start;
+}
+.feed .grid > *, .feed article { min-width: 0; overflow-wrap: anywhere }
+.feed .feed-controls { position: sticky; top: 1.5rem }
+.feed .feed-controls form { display: grid; gap: 1rem; margin-top: 1.2rem }
+.feed .feed-controls .actions { margin: 0; flex-wrap: wrap }
+.feed .primary { flex: 1 }
+.feed .feed-controls details { margin: 0; font-size: .9rem }
+.feed .feed-controls details label { margin-top: .75rem }
+.feed .watch-note {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e1e8dd;
+  color: #51675f;
+  font-size: .86rem;
+  line-height: 1.55;
+}
+.feed .watch-note a { display: block; margin-top: .6rem; color: #175b47; font-weight: 650 }
+.feed .stream-header, .feed .byline, .feed .payout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+}
+.feed .stream-header { margin: .5rem 0 1rem }
+.feed h2 { margin: 0; font-size: 1.25rem; letter-spacing: -.03em }
+.feed #state { display: inline-flex; align-items: center; gap: .45rem; font-size: .83rem; font-weight: 650 }
+.feed #state::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: #ffc438 }
+.feed .stream:has(article) #state::before { background: #258367 }
+.feed #status { line-height: 1.6; font-size: .92rem; margin: 0 0 1rem; overflow-wrap: anywhere }
+.feed .checkpoint { display: block; color: #49665c; font: .77rem/1.55 ui-monospace, monospace; margin-top: .25rem }
+.feed .filter { display: flex; gap: .4rem; margin-bottom: .9rem }
+.feed .filter button {
+  background: transparent;
+  color: #39594d;
+  border: 1px solid #cbd9cd;
+  padding: .55rem 1rem;
+  min-height: 2.5rem;
+  border-radius: 2rem;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.feed .filter button:hover { background: #e6eee8 }
+.feed .filter [aria-pressed="true"], .feed .filter [aria-pressed="true"]:hover {
+  background: #103c30;
+  color: white;
+  border-color: transparent;
+}
+.feed #empty { padding: 3rem 1.75rem; text-align: center }
+.feed #empty::before {
+  content: "";
+  display: block;
+  margin: 0 auto 1.25rem;
+  width: 3rem;
+  height: 3rem;
+  background: url('/caw-symbol.png') center/contain no-repeat;
+}
+.feed #empty h3 { color: #103c30; margin: 0; font-size: 1.25rem }
+.feed #empty p { max-width: 39ch; margin: .6rem auto 0; color: #51675f; line-height: 1.55 }
+.feed #items { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem }
+.feed .byline { justify-content: flex-start }
+.feed .avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  flex: 0 0 2.7rem;
+  height: 2.7rem;
+  color: #103c30;
+  background: #ffc438;
+  letter-spacing: -.03em;
+  font-weight: 750;
+}
+.feed [data-type="recaw"] .avatar { background: #d9ece1 }
+.feed article .actions a { border-radius: 20px; background: var(--mint); padding: 8px 18px; text-decoration: none; font-size: .9rem }
+.feed article .actions a:hover { text-decoration: underline }
+.feed .filter { flex-wrap: wrap }
+.feed .feed-controls form > label { margin-top: 0 }
+.feed .feed-controls input { margin-top: 6px; font-weight: 400 }
+.feed .byline h2 { font-size: 1.05rem; margin-bottom: .1rem }
+.feed .byline small { font-size: .8rem; color: #51675f }
+.feed blockquote {
+  margin: 1.2rem 0 1.5rem;
+  color: #18392f;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  font-size: clamp(1.08rem, 2vw, 1.26rem);
+  unicode-bidi: plaintext;
+}
+.feed .payout {
+  flex-wrap: wrap;
+  background: #eef5ef;
+  border-radius: .8rem;
+  padding: .85rem 1rem;
+  color: #30574a;
+  font-size: .9rem;
+  font-weight: 550;
+}
+.feed .payout strong { color: #103c30; font-size: 1rem; font-variant-numeric: tabular-nums }
+.feed article details { margin: 1rem 0 0; font-size: .87rem }
+.feed article details h3 { margin: 1rem 0 .35rem; font-size: .85rem }
+.feed article details p, .feed article code {
+  display: block;
+  margin: 0;
+  font: .8rem/1.55 ui-monospace, monospace;
+  color: #486359;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.feed article .credit { padding: .5rem 0; border-top: 1px solid #e1e8dd }
+.feed article.unresolved { border-color: #e4bb60 }
+.feed .changed { margin-top: 1rem; font-size: .88rem; color: #835608 }
+@media (max-width: 760px) {
+  .feed .grid { grid-template-columns: minmax(0, 1fr) }
+  .feed .feed-controls { position: static }
+  .feed .filter button { padding-inline: .8rem }
+  .feed .stream-header { flex-wrap: wrap }
+  .feed .topbar { flex-wrap: wrap }
+  .feed #empty { padding: 1.5rem 1rem }
+}

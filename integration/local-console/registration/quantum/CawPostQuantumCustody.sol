@@ -12,7 +12,7 @@ contract CawPostQuantumCustody {
     bytes32 public immutable deploymentDomain;
     uint256 public nonce;
     bytes32 private constant TRANSFER = keccak256(
-        "CommunityCawTransferV3(bytes32 deploymentDomain,uint256 chainId,address custody,address token,uint256 nonce,address recipient,uint256 amount,uint256 deadline)"
+        "CommunityCawTransferV4(bytes32 deploymentDomain,uint256 chainId,address custody,address token,uint256 nonce,address recipient,uint256 amount,uint256 validAfter,uint256 deadline)"
     );
 
     error WrongFixture();
@@ -29,8 +29,19 @@ contract CawPostQuantumCustody {
         keyHash = keccak256(publicKey);
     }
 
-    function transferDigest(address recipient, uint256 amount, uint256 deadline) public view returns (bytes32) {
-        return keccak256(abi.encode(TRANSFER, deploymentDomain, block.chainid, address(this), address(CAW), nonce, recipient, amount, deadline));
+    function transferDigest(address recipient, uint256 amount, uint256 validAfter, uint256 deadline) public view returns (bytes32) {
+        return keccak256(abi.encode(TRANSFER, deploymentDomain, block.chainid, address(this), address(CAW), nonce, recipient, amount, validAfter, deadline));
+    }
+
+    uint256 public constant MAX_AUTHORIZATION_LIFETIME = 1 days;
+    error InvalidAuthorizationWindow();
+    error AuthorizationNotYetValid();
+
+    function _checkWindow(uint256 validAfter, uint256 deadline) internal view {
+        if (deadline < validAfter || deadline - validAfter > MAX_AUTHORIZATION_LIFETIME)
+            revert InvalidAuthorizationWindow();
+        if (block.timestamp < validAfter) revert AuthorizationNotYetValid();
+        if (block.timestamp > deadline) revert AuthorizationExpired();
     }
 
     function _authorize(bytes32 digest, bytes calldata publicKey, bytes calldata signature) internal {
@@ -40,9 +51,9 @@ contract CawPostQuantumCustody {
         ++nonce;
     }
 
-    function transfer(address recipient, uint256 amount, uint256 deadline, bytes calldata publicKey, bytes calldata signature) external {
-        if (block.timestamp > deadline) revert AuthorizationExpired();
-        _authorize(transferDigest(recipient, amount, deadline), publicKey, signature);
+    function transfer(address recipient, uint256 amount, uint256 validAfter, uint256 deadline, bytes calldata publicKey, bytes calldata signature) external {
+        _checkWindow(validAfter, deadline);
+        _authorize(transferDigest(recipient, amount, validAfter, deadline), publicKey, signature);
         if (!CAW.transfer(recipient, amount)) revert TransferFailed();
     }
 }

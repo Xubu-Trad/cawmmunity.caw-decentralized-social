@@ -31,11 +31,21 @@ The destination is a system others can reproduce and operate without Xubu's acco
 
 <!-- STABLE_MISSION_END -->
 
+## Deployment review and Sepolia preparation
+
+The [custody runner](integration/local-console/registration/quantum/README.md#username-and-social-deployment-domains) checks all six username and social authorizations on two local EVMs with different deployment identifiers. The [sample results](integration/local-console/registration/quantum/paired-local.json) record twelve accepted requests and twelve rejections of the very same calls on the other node. New contracts and new signatures are required. Existing deployments retain their original rules.
+
+[Build the two site previews](sites/README.md) for `cawmmunity.tech` and `cawmmunity.codes`. The [Sepolia checklist](release/sepolia/README.md) records what remains before public testing. These artifacts run locally. No public contracts or testnet endpoint are configured.
+
 ## where the build stands
+
+the [local wallet portal](integration/local-console/registration/OPERATOR.md#use-one-wallet-across-the-runtime-deployment) quotes names before connection, shows fees before approval and checks payments against mined receipts. following opens unsigned like and recaw drafts with a review of the original post. all activity uses disposable funds on chain 1337.
+
+the separate [custody candidate](integration/local-console/registration/quantum/README.md) binds seven v4 authorizations to a deployment identifier and limits each validity window to 24 hours. the six username and social signatures require a fresh deployment and new signatures. the browser signing screen covers custody transfers only.
 
 a fresh green portal can read a followed feed from the synced receiver after the source node stops. the operator keeps the checkpoint captured before shutdown. [repeat the two-node browser check](docs/POST_PEER_CHECKPOINT.md#recover-the-followed-feed-after-source-shutdown)
 
-open **watch followed posts** in the wallet portal and enter your registered username. the portal finds paid posts from the names you follow and checks their payout receipts again when the local chain changes. if the node skips a follow or post that the block receipts record, the portal clears the feed and tells you what is missing. if a chain change removes a post, its old payout comes off the screen. [run the disposable demo](integration/local-console/registration/OPERATOR.md#watch-followed-posts)
+open **following** in the wallet portal and enter your registered username. the portal finds paid posts from the names you follow and checks their payout receipts again when the local chain changes. if the node skips a follow or post that the block receipts record, the portal clears the feed and tells you what is missing. if a chain change removes a post, its old payout comes off the screen. [run the disposable demo](integration/local-console/registration/OPERATOR.md#watch-followed-posts)
 
 open **recheck saved payouts** in the green portal to compare an archived receipt with the credits on the branch you select. unresolved posts stay visible without a current payout. [try the example or connect your node](docs/POST_PEER_CHECKPOINT.md#check-saved-payouts-in-the-green-portal)
 

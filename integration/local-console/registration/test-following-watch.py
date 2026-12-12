@@ -20,6 +20,17 @@ with sync_playwright() as pw:
     page.get_by_role('button', name='Watch feed').click()
     card = page.locator('article').filter(has_text=cfg['hash'])
     expect(card).to_contain_text('5000.0 CAW',timeout=20000)
+    expect(card.locator('blockquote')).to_have_text('automatic feed branch test')
+    expect(card.locator('.payout strong')).to_have_text('5,000 CAW')
+    expect(card.locator('.credit')).to_be_hidden()
+    page.set_viewport_size({'width': 360, 'height': 760})
+    card.locator('summary').click()
+    expect(card.locator('.credit')).to_be_visible()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.get_by_role('button', name='reCAWs', exact=True).click()
+    expect(card).to_be_hidden()
+    page.get_by_role('button', name='All', exact=True).click()
+    expect(card).to_be_visible()
     publication = rpc('eth_getTransactionReceipt', [cfg['hash']])
     assert publication['status'] == '0x1', publication
     height = publication['blockNumber']
@@ -42,6 +53,7 @@ with sync_playwright() as pw:
     assert rpc('evm_revert',[cfg['parent']])
     expect(card).to_contain_text('No current payout verified.',timeout=20000)
     expect(card).not_to_contain_text('5000.0 CAW')
+    expect(card.locator('.payout')).to_have_count(0)
     # Mine one block per setup transaction, then include the exact signed post
     # at its original height. RPC submission alone does not guarantee inclusion.
     rpc('evm_setAutomine', [False])
@@ -67,9 +79,13 @@ with sync_playwright() as pw:
     expect(card).to_contain_text('1250.0 CAW')
     expect(card).to_contain_text('3750.0 CAW')
     expect(card).not_to_contain_text('5000.0 CAW')
+    expect(card.locator('.payout strong')).to_have_text('5,000 CAW')
     # The replacement branch has the same height and signed post, but a different block hash.
     expect(pinned.locator('#status')).to_contain_text('Node disagrees with the supplied checkpoint',timeout=20000)
     expect(pinned.locator('#items')).to_be_empty()
+    page.get_by_role('button',name='Stop',exact=True).click()
+    expect(page.locator('#items')).to_be_empty()
+    expect(page.locator('#state')).to_have_text('Ready')
     pinned.get_by_role('button',name='Watch feed').click()
     expect(pinned.locator('#status')).to_contain_text('Node disagrees with the supplied checkpoint',timeout=20000)
     expect(pinned.locator('#items')).to_be_empty()

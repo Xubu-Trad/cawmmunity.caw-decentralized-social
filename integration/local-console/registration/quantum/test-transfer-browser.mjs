@@ -15,8 +15,9 @@ export async function testTransferBrowser({registry,intended,artifact,domain}) {
   await wallet.waitForDeployment();
   const amount=parseEther('1'), recipient=funder.address;
   await (await token.connect(receiver).transfer(wallet.target,amount)).wait();
-  const deadline=(await provider.getBlock('latest')).timestamp+600;
-  const digest=await wallet.transferDigest(recipient,amount,deadline);
+  const validAfter=(await provider.getBlock('latest')).timestamp;
+  const deadline=validAfter+600;
+  const digest=await wallet.transferDigest(recipient,amount,validAfter,deadline);
   const path=name=>fileURLToPath(new URL(name,import.meta.url));
   const probe=JSON.parse(readFileSync(new URL('../../../../experiments/account-authority/authority-build.json',import.meta.url))).contracts.CawAccountCustodyProbe;
   const vault=await new ContractFactory(probe.abi,probe.bytecode,funder).deploy(registry.registry,keccak256(await provider.getCode(registry.registry)));
@@ -29,7 +30,7 @@ export async function testTransferBrowser({registry,intended,artifact,domain}) {
     assert.ok(url);
     const proc=spawn('python3',[path('./test-transfer-browser.py')],{stdio:['pipe','pipe','inherit']});
     const finished=once(proc,'close');
-    proc.stdin.end(JSON.stringify({url,custody:wallet.target,recipient,deadline,domain:await wallet.deploymentDomain(),digest,seed:seed.toString('hex')}));
+    proc.stdin.end(JSON.stringify({url,custody:wallet.target,recipient,validAfter,deadline,domain:await wallet.deploymentDomain(),digest,seed:seed.toString('hex')}));
     let output='';
     for await(const chunk of proc.stdout)output+=chunk;
     assert.equal((await finished)[0],0);
@@ -37,7 +38,7 @@ export async function testTransferBrowser({registry,intended,artifact,domain}) {
     assert.equal(signed.digest,digest);
     assert.ok(ml_dsa65.verify(getBytes(signed.signature),getBytes(digest),keys.publicKey));
     const before=await token.balanceOf(recipient);
-    const tx=await wallet.connect(relayer).transfer(signed.recipient,signed.amount,signed.deadline,signed.publicKey,signed.signature);
+    const tx=await wallet.connect(relayer).transfer(signed.recipient,signed.amount,signed.validAfter,signed.deadline,signed.publicKey,signed.signature);
     const receipt=await tx.wait();
     assert.equal(receipt.status,1);
     assert.equal(await token.balanceOf(recipient),before+amount);

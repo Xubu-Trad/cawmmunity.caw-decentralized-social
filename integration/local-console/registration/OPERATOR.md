@@ -253,12 +253,21 @@ npm ci --prefix integration/local-console/registration --ignore-scripts
 node integration/local-console/registration/test-caw-runtime.mjs --portal
 ```
 
-Open **http://127.0.0.1:34736/**. Choose your disposable wallet, connect, get test funds and register an available eight-character username. On the same page, leave the username in place and choose **Use your username**. Supply a post body, original post transaction hash, target username, or amount as prompted. Review the signer, destination and fee. When an allowance is needed, approve the exact amount and review again before signing the action. A withdrawal requires credit in the NFT account. Deposit first to try it. Every successful submission shows its transaction hash. The legacy portals on separate ports use their own wallet handling.
+Open [Wallet & identity](http://127.0.0.1:34736/). This portal runs on disposable chain 1337 with the captured CAW token code and local balances. Use a throwaway browser wallet only.
+
+1. Enter a username and choose **Check name**. This reads availability and price at one local block without requesting an account. Eight or more letters or digits cost 1,000,000 test CAW. Shorter names cost more. Checking a name does not reserve it.
+2. Choose the signing wallet, connect and get test funds. The combined fixture tops the wallet up to 1,100,000 test CAW. Operator verification mode disables funding. Review the price, approve it if needed and register. The sink receives the payment. Token supply remains unchanged.
+3. Use **Compose** with your username in place. Review the signer, contract, amount and payout split. An approval gives the selected contract an allowance. Review again to send the action. Deposit to the username before trying a withdrawal.
+4. In **Activity**, select a saved action or approval to recheck its receipt. The portal checks the mined transaction, token logs, direct recipient and applicable payout events. These checks trust the selected local node and contracts. They do not prove independent finality or reconstruct the eligible staker list. Older saved transactions without payment details get a transaction-only result.
+5. Choose **Following** and start watching. On the wallet portal, Like and reCAW open unsigned drafts for the original publication. Review the hash and amount and reconnect before signing. The standalone checkpoint receiver stays read-only.
+
+**Transfer** opens the separate [ML-DSA-65 custody experiment](quantum/README.md). Its disposable key and approval window are separate from ordinary injected-wallet transactions. The page produces an authorization for a relayer. It does not submit it.
 
 For a fresh automated run, use the `post` hash printed by this launcher, belonging to `hunter01`. Install Python Playwright and its Chromium first. Use a newly launched chain for each signing run to replenish the limited faucet.
 
 ```sh
 python3 integration/local-console/registration/test-wallet-browser.py --runtime-post POST_HASH
+node integration/local-console/registration/test-payment-evidence.mjs
 python3 integration/local-console/registration/test-wallet-selection.py
 python3 integration/local-console/registration/test-wallet-extension.py /path/to/unpacked/metamask
 ```
@@ -273,9 +282,9 @@ Start the combined disposable deployment with the two dependency installs above,
 node integration/local-console/registration/test-caw-runtime.mjs --portal
 ```
 
-Open [Watch followed posts](http://127.0.0.1:34736/checkpoint/following), enter `reader01` and choose **Watch feed**. The fixture has this username follow `hunter01`. Reading the feed requires no signature or file selection. Each card shows the signed post hash and the staker credits in its current receipt.
+Open [Following](http://127.0.0.1:34736/checkpoint/following?from=wallet), enter `reader01` and choose **Watch feed**. The fixture has this username follow `hunter01`. Reading the feed requires no signature or file selection. Expand **Payment receipt** to see the post hash and staker credits.
 
-To verify a particular branch, open **Check against another operator’s checkpoint**. On a separately synchronized node, request `eth_getBlockByNumber` with the block height and `false`. Copy the returned `number` and `hash` into the portal. The feed shows settlement at that exact block even as newer blocks arrive. A missing or replaced checkpoint clears the feed. The source of the checkpoint determines how independent this check is.
+To verify a particular branch, open **Use a specific checkpoint**. On a separately synchronized node, request `eth_getBlockByNumber` with the block height and `false`. Copy the returned `number` and `hash` into the portal. The feed shows settlement at that exact block even as newer blocks arrive. A missing or replaced checkpoint clears the feed. The source of the checkpoint determines how independent this check is.
 
 Every five seconds the portal checks the latest block hash and height. When it changes, the reader checks follows against the selected state and rebuilds matching paid posts and receipts from the node. A previously displayed post missing from the new history stays unresolved while its author is still followed. Re-mining the transaction shows the new receipt's credits. Changing username or reloading starts a fresh session.
 

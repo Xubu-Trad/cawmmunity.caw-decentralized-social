@@ -1,3 +1,4 @@
+import {maxWindowStart} from './test-social-deadline.mjs';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
@@ -8,6 +9,7 @@ import {resolve} from 'node:path';
 import {AbiCoder,Contract,ContractFactory,JsonRpcProvider,getBytes,id,keccak256,parseEther,toBeHex,zeroPadValue} from 'ethers';
 import solc from 'solc';
 import {testUsernames} from './test-usernames.mjs';
+import {testPairedDeployments, pairBudget} from './test-paired-deployments.mjs';
 
 const read = path => readFileSync(new URL(path,import.meta.url),'utf8');
 const capture = JSON.parse(read('../../../../reference/fixtures/caw-token-publicnode.json'));
@@ -60,13 +62,14 @@ async function startFixture(deploymentDomain) {
     const word=v=>zeroPadValue(toBeHex(v),32);
     await provider.send('anvil_setCode',[capture.token,runtime]);
     const slot=keccak256(abi.encode(['address','uint256'],[funder.address,0]));
-    await provider.send('anvil_setStorageAt',[capture.token,slot,word(amount+parseEther('2041004'))]);
-    await provider.send('anvil_setStorageAt',[capture.token,word(2),word(amount+parseEther('2041004'))]);
+    const supply=amount+parseEther('2041004')+pairBudget;
+    await provider.send('anvil_setStorageAt',[capture.token,slot,word(supply)]);
+    await provider.send('anvil_setStorageAt',[capture.token,word(2),word(supply)]);
     const token=new Contract(capture.token,['event Transfer(address indexed from,address indexed to,uint256 value)','function approve(address,uint256) returns(bool)','function allowance(address,address) view returns(uint256)','function transfer(address,uint256) returns(bool)','function balanceOf(address) view returns(uint256)'],funder);
     const custody=await new ContractFactory(artifact.abi,artifact.evm.bytecode.object,funder).deploy(pk,deploymentDomain);
     await custody.waitForDeployment();
     await (await token.transfer(custody.target,amount)).wait();
-    return {provider,funder,relayer,receiver,token,custody,close};
+    return {provider,funder,relayer,receiver,token,custody,deploymentDomain,close};
   } catch (error) {
     await close();
     throw error;
@@ -85,19 +88,35 @@ try {
   const initial=await token.balanceOf(receiver.address);
   assert.equal(initial,0n);
   assert.equal(await token.balanceOf(custody.target),amount);
-  const domain=id('CommunityCawTransferV3(bytes32 deploymentDomain,uint256 chainId,address custody,address token,uint256 nonce,address recipient,uint256 amount,uint256 deadline)');
-  const digestFor = deadline => keccak256(abi.encode(
-    ['bytes32','bytes32','uint256','address','address','uint256','address','uint256','uint256'],
-    [domain,deploymentDomain,1337,custody.target,capture.token,0,receiver.address,amount,deadline]));
+  const domain=id('CommunityCawTransferV4(bytes32 deploymentDomain,uint256 chainId,address custody,address token,uint256 nonce,address recipient,uint256 amount,uint256 validAfter,uint256 deadline)');
+  const digestFor = (deadline, validAfter=maxWindowStart(deadline)) => keccak256(abi.encode(
+    ['bytes32','bytes32','uint256','address','address','uint256','address','uint256','uint256','uint256'],
+    [domain,deploymentDomain,1337,custody.target,capture.token,0,receiver.address,amount,validAfter,deadline]));
   const spend=custody.connect(relayer).transfer;
   const shortDeadline=(await provider.getBlock('latest')).timestamp+120;
+  assert.equal(await custody.MAX_AUTHORIZATION_LIFETIME(),86400n);
+  const start=maxWindowStart(shortDeadline)-1;
+  const overSig=sign(null,getBytes(digestFor(shortDeadline,start)),keys.privateKey);
+  const over=[receiver.address,amount,start,shortDeadline,pk,overSig];
+  const rejected=await spend(...over,{gasLimit:15000000});
+  await assert.rejects(rejected.wait(),e=>e.receipt?.status===0);
+  const overReceipt=await provider.getTransactionReceipt(rejected.hash);
+  await assert.rejects(spend.staticCall(...over,{blockTag:overReceipt.blockNumber}),
+    e=>e.data===id('InvalidAuthorizationWindow()').slice(0,10));
+  assert.equal(overReceipt.logs.length,0);
+  for(const blockTag of [overReceipt.blockNumber-1,overReceipt.blockNumber]){
+    assert.equal(await custody.nonce({blockTag}),0n);
+    assert.equal(await token.balanceOf(custody.target,{blockTag}),amount);
+    assert.equal(await token.balanceOf(receiver.address,{blockTag}),initial);
+  }
+  console.log(JSON.stringify({rejectedLifetime:86401,transaction:rejected.hash,status:overReceipt.status}));
   const shortDigest=digestFor(shortDeadline);
-  assert.equal(shortDigest,await custody.transferDigest(receiver.address,amount,shortDeadline));
+  assert.equal(shortDigest,await custody.transferDigest(receiver.address,amount,maxWindowStart(shortDeadline),shortDeadline));
   const shortSig=sign(null,getBytes(shortDigest),keys.privateKey);
-  const args=[receiver.address,amount,shortDeadline,pk,shortSig];
+  const args=[receiver.address,amount,maxWindowStart(shortDeadline),shortDeadline,pk,shortSig];
   await spend.staticCall(...args);
   // The relay cannot extend the lifetime without a new signature.
-  await assert.rejects(spend.staticCall(receiver.address,amount,shortDeadline+1,pk,shortSig),
+  await assert.rejects(spend.staticCall(receiver.address,amount,maxWindowStart(shortDeadline),shortDeadline-1,pk,shortSig),
     e=>e.data===id('InvalidAuthorization()').slice(0,10));
   await provider.send('evm_setNextBlockTimestamp',[shortDeadline+1]);
   const lateTx=await spend(...args,{gasLimit:15000000});
@@ -116,10 +135,10 @@ try {
   }
   const deadline=minedTime+180;
   const digest=digestFor(deadline);
-  assert.equal(digest,await custody.transferDigest(receiver.address,amount,deadline));
+  assert.equal(digest,await custody.transferDigest(receiver.address,amount,maxWindowStart(deadline),deadline));
   const signature=sign(null,getBytes(digest),keys.privateKey);
   assert.equal(signature.length,3309);
-  const deny=async (to,value,sig)=>assert.rejects(spend.staticCall(to,value,deadline,pk,sig),e=>e.data===id('InvalidAuthorization()').slice(0,10));
+  const deny=async (to,value,sig)=>assert.rejects(spend.staticCall(to,value,maxWindowStart(deadline),deadline,pk,sig),e=>e.data===id('InvalidAuthorization()').slice(0,10));
   await deny(funder.address,amount,signature);
   await deny(receiver.address,amount-1n,signature);
   await deny(receiver.address,amount,await funder.signMessage(getBytes(digest)));
@@ -128,7 +147,7 @@ try {
   assert.equal(await custody.nonce(),0n);
   assert.equal(await token.balanceOf(custody.target),amount);
   await provider.send('evm_setNextBlockTimestamp',[deadline]);
-  const receipt=await (await spend(receiver.address,amount,deadline,pk,signature,{gasLimit:15000000})).wait();
+  const receipt=await (await spend(receiver.address,amount,maxWindowStart(deadline),deadline,pk,signature,{gasLimit:15000000})).wait();
   assert.equal((await provider.getBlock(receipt.blockNumber)).timestamp,deadline);
   console.log(JSON.stringify({expired:late.hash,expiredBlock:late.blockNumber,shortDeadline,minedTime,
     expiredStatus:late.status,expiredLogs:late.logs.length,expiredDeltaCAW:0,atDeadline:receipt.hash,deadline}));
@@ -145,10 +164,10 @@ try {
   assert.equal(await second.custody.keyHash(),await custody.keyHash());
   assert.notEqual(await second.custody.deploymentDomain(),await custody.deploymentDomain());
   const to=receiver.address, foreign=second.custody.connect(second.relayer).transfer;
-  const otherDigest=await second.custody.transferDigest(to,amount,deadline);
+  const otherDigest=await second.custody.transferDigest(to,amount,maxWindowStart(deadline),deadline);
   assert.notEqual(otherDigest,digest);
-  await assert.rejects(foreign.staticCall(to,amount,deadline,pk,signature),e=>e.data===id('InvalidAuthorization()').slice(0,10));
-  const submitted=await foreign(to,amount,deadline,pk,signature,{gasLimit:15000000});
+  await assert.rejects(foreign.staticCall(to,amount,maxWindowStart(deadline),deadline,pk,signature),e=>e.data===id('InvalidAuthorization()').slice(0,10));
+  const submitted=await foreign(to,amount,maxWindowStart(deadline),deadline,pk,signature,{gasLimit:15000000});
   await assert.rejects(submitted.wait(),e=>e.receipt?.status===0);
   const failed=await second.provider.getTransactionReceipt(submitted.hash);
   assert.equal(failed.status,0);
@@ -158,11 +177,12 @@ try {
     assert.equal(await second.token.balanceOf(custody.target,{blockTag}),amount);
     assert.equal(await second.custody.nonce({blockTag}),0n);
   }
-  const control=await (await foreign(to,amount,deadline,pk,sign(null,getBytes(otherDigest),keys.privateKey))).wait();
+  const control=await (await foreign(to,amount,maxWindowStart(deadline),deadline,pk,sign(null,getBytes(otherDigest),keys.privateKey))).wait();
   assert.equal(control.status,1);
   assert.equal(await second.token.balanceOf(to),amount);
   console.log(JSON.stringify({chainId:1337,custody:custody.target,intended:receipt.hash,foreign:failed.hash,
     control:control.hash,signatureHash:keccak256(signature),intendedCAW:1000,foreignCAW:0}));
+  await testPairedDeployments(output.contracts,intended,second,keys,pk);
   const registry=await testUsernames({contracts:output.contracts,funder,relayer,token,keys,pk,otherKey,deploymentDomain});
   if(process.argv.includes('--browser')) {
     const {testTransferBrowser}=await import('./test-transfer-browser.mjs');

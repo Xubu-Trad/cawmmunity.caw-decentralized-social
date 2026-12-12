@@ -11,6 +11,8 @@ import {recheckFeed} from './recheck-feed.mjs';
 
 const addr='127.0.0.1:34742';
 const assets=new Map([
+  ['/checkpoint/community.css',['portal.css','text/css']], ['/checkpoint/feed.css',['following-watch.css','text/css']],
+  ['/caw-symbol.png',['../../../public/caw-symbol.png','image/png']],
   ['/checkpoint/following',['following-watch.html','text/html']], ['/checkpoint/following.mjs',['following-watch.mjs','text/javascript']],
   ['/checkpoint',['checkpoint.html','text/html']], ['/checkpoint/ui.mjs',['checkpoint-ui.mjs','text/javascript']],
   ['/checkpoint/style.css',['../../../public/styles.css','text/css']], ['/checkpoint/portal.css',['../../../public/website.css','text/css']]
@@ -18,12 +20,12 @@ const assets=new Map([
 const load=file=>readFile(new URL(file,import.meta.url),'utf8');
 export async function serveCheckpointPortal(req,res,rpc,expectedHost=addr){
   res.setHeader('Cache-Control','no-store');
-  res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'");
+  res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; frame-ancestors 'none'");
   if(req.headers.host!==expectedHost){res.writeHead(403).end();return;}
   try{
     const path=req.url.split('?')[0];
     if(req.method==='GET' && assets.has(path)){
-      const [file,type]=assets.get(path);res.setHeader('Content-Type',type);res.end(await load(file));return;
+      const [file,type]=assets.get(path);res.setHeader('Content-Type',type);res.end(await readFile(new URL(file,import.meta.url)));return;
     }
     res.setHeader('Content-Type','application/json');
     const watch=/^\/checkpoint\/following\/([a-z0-9]+)$/.exec(path);

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#060c0d">
+  <meta name="description" content="Explore community.CAW, an independent social software project. Try the simulation locally, compare a post’s receipts and review the Sepolia plan.">
+  <title>community.CAW · A Hunter’s Dream</title>
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="../mark.svg" width="36" height="36" alt="">A Hunter’s Dream</a>
+    <nav aria-label="Main">
+      <a href="#project">Project</a>
+      <a href="#status">Status</a>
+      <a href="#contribute">Contribute</a>
+      <a class="switch" href="../codes/index.html">Developer guide <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <div class="kicker">Local alpha <span>/</span> Sepolia planned</div>
+        <h1 id="title">community.<span>CAW</span></h1>
+        <p>What happens to your name and posts when a social app shuts down? We’re building a network where you can take both to another app.</p>
+        <div class="actions">
+          <a class="primary" href="#explore">Explore the build <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/cawdevelopment/manifesto/blob/main/README.md">Read the manifesto ↗</a>
+        </div>
+        <small>Read-only preview. No wallet connection or payments.</small>
+      </div>
+      <img class="crow" src="../crow.svg" width="620" height="460" alt="A crow traced in green circuitry perches above moonlit spires.">
+    </section>
+
+    <section class="split" id="explore" aria-labelledby="explore-title">
+      <div>
+        <div class="eyebrow">01 &nbsp; / &nbsp; Explore the build</div>
+        <h2 id="explore-title">Follow a post</h2>
+        <p>One signed post turned up in two versions of a local test chain. Switch between the receipts to see who earned the fee.</p>
+        <a class="more" href="../codes/index.html#quickstart">Run the local simulation →</a>
+      </div>
+      <fieldset class="receipt">
+        <legend class="sr-only">Compare two saved receipts for the same post</legend>
+        <div class="between">
+          <strong>@hunter01</strong>
+          <span class="tag">Test chain · Block 35</span>
+        </div>
+        <blockquote>“post before branch replacement”</blockquote>
+        <input class="sr-only" type="radio" name="history" id="original" checked>
+        <label for="original">Original receipt</label>
+        <input class="sr-only" type="radio" name="history" id="replay">
+        <label for="replay">Replay receipt</label>
+        <div class="payout" aria-live="polite">
+          <div class="original">
+            <div class="bar"></div>
+            <div class="between"><span>Staker A <b>5,000 CAW</b></span><span>Staker B <b>0 CAW</b></span></div>
+            <p>Two withdrawals went through before the post. One staker earned the full fee.</p>
+          </div>
+          <div class="replay">
+            <div class="bar"></div>
+            <div class="between"><span>Staker A <b>2,000 CAW</b></span><span>Staker B <b>3,000 CAW</b></span></div>
+            <p>The withdrawals failed in this history. Both stakers shared the same 5,000 CAW fee.</p>
+          </div>
+        </div>
+        <a href="../codes/index.html#evidence">Check the saved evidence →</a>
+      </fieldset>
+    </section>
+
+    <section class="split" id="project" aria-labelledby="project-title">
+      <div>
+        <div class="eyebrow">02 &nbsp; / &nbsp; The project</div>
+        <h2 id="project-title">Who owns a name?</h2>
+      </div>
+      <div class="prose">
+        <p>The CAW manifesto proposes a social network where a transferable token represents your username. Its holder controls the account. Different sites can display the same public history and choose how to moderate it.</p>
+        <p>community.CAW is an independent attempt to build that system. The recovered <a href="https://github.com/Xubu-Trad/caw-lab/blob/canon/layers/R2-020_hex_transposition/MESSAGE.md">R2 message ↗</a> calls for open development, community review and release by agreement. Our aim is for others to keep the network running even if the original builders leave.</p>
+      </div>
+    </section>
+
+    <section class="split" id="status" aria-labelledby="status-title">
+      <div>
+        <div class="eyebrow">03 &nbsp; / &nbsp; Project status</div>
+        <h2 id="status-title">Road to Sepolia</h2>
+        <p>The public testnet is still in preparation. Mainnet release and community acceptance remain open.</p>
+        <a class="more" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/release/sepolia/README.md">Review the Sepolia plan ↗</a>
+      </div>
+      <div>
+        <details open>
+          <summary>What can I try today?</summary>
+          <p>Run the <a href="../codes/index.html#quickstart">browser simulation</a> on your computer. Compose a post with a sample account and review its simulated fee. The separate <a href="../codes/index.html#architecture">local portal</a> tests names, payments, follows and messages on a disposable chain.</p>
+        </details>
+        <details>
+          <summary>When can I try the public testnet?</summary>
+          <p>There’s no launch date yet. The planned address is <strong>testnet.cawmmunity.tech</strong>. The contracts still depend on the local test chain. The project also needs a test token, a public deployment and independent replay of its results.</p>
+        </details>
+        <details>
+          <summary>Could another operator run it?</summary>
+          <p>Two local nodes reproduced a post under one operator. Independent operators still need to show that they can recover and verify the same history without relying on the original host.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="split" id="contribute" aria-labelledby="contribute-title">
+      <div>
+        <div class="eyebrow">04 &nbsp; / &nbsp; Contribute</div>
+        <h2 id="contribute-title">Join the review</h2>
+      </div>
+      <div>
+        <p>Test a receipt, improve a setup step or compare a proposed rule with the manifesto. Include the version you used, what you expected and what actually happened.</p>
+        <div class="actions">
+          <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues">Find an issue ↗</a>
+          <a href="../codes/index.html#review">Review guide →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>cawmmunity.tech</span>
+    <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/research/deployment-bound-sepolia">Source on GitHub ↗</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

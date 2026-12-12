@@ -1,8 +1,87 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Review CAW transfer</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/website.css"><script type="module" src="/quantum-transfer.js"></script></head>
-<body class="website-page"><main class="website-wrap"><section class="terminal-window"><header class="window-title">COMMUNITY.CAW / DISPOSABLE CHAIN</header><div class="window-body">
-<a href="/">Username portal</a><h1>Sign a test CAW transfer</h1>
-<form id="form"><label>Custody address <input name="custody" required></label><label>Recipient <input name="recipient" required></label><label>Amount in CAW <input name="amount" inputmode="decimal" required></label><label>Expiry (Unix seconds) <input name="deadline" inputmode="numeric" required></label><button>Review transfer</button></form>
-<pre id="terms" aria-live="polite"></pre>
-<label>Disposable ML-DSA-65 seed file (32 raw bytes) <input type="file" id="seed"></label><button type="button" id="sign" disabled>Sign reviewed transfer</button>
-<p id="status" role="status"></p><textarea aria-label="Signed transfer for relay" id="result" readonly></textarea>
-</div></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review CAW transfer · community.caw</title>
+  <link rel="stylesheet" href="/portal.css">
+  <script type="module" src="/quantum-transfer.js"></script>
+</head>
+<body class="portal transfer">
+  <header class="topbar">
+    <a class="brand" href="/">community.caw</a>
+    <span class="badge">Local chain 1337</span>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Disposable custody</p>
+      <h1>Sign a test CAW transfer</h1>
+      <p>Review the payment here. A relayer submits the signed transfer and pays gas on the disposable chain.</p>
+      <a href="/">Back to username portal</a>
+    </section>
+    <div class="grid">
+      <section class="card" aria-labelledby="draft-title">
+        <p class="eyebrow">01 · Payment</p>
+        <h2 id="draft-title">Transfer details</h2>
+        <form id="form" autocomplete="off">
+          <label for="custody">Custody address</label>
+          <input id="custody" name="custody" required placeholder="0x…" spellcheck="false" autocapitalize="none">
+          <label for="recipient">Recipient</label>
+          <input id="recipient" name="recipient" required placeholder="0x…" spellcheck="false" autocapitalize="none">
+          <label for="amount">Amount in CAW</label>
+          <input id="amount" name="amount" inputmode="decimal" required placeholder="0.00">
+          <h3>Validity window</h3>
+          <p>Start at the latest block or enter your own times. The maximum is 24 hours.</p>
+          <div class="actions" role="group" aria-label="Start at the latest block">
+            <button type="button" class="secondary" data-seconds="600">10 minutes</button>
+            <button type="button" class="secondary" data-seconds="3600">1 hour</button>
+            <button type="button" class="secondary" data-seconds="86400">24 hours</button>
+          </div>
+          <p class="status" role="status" id="window"></p>
+          <label for="validAfter">Valid from (Unix seconds)</label>
+          <input id="validAfter" name="validAfter" inputmode="numeric" required>
+          <label for="deadline">Expiry (Unix seconds)</label>
+          <input id="deadline" name="deadline" inputmode="numeric" required>
+          <div class="actions">
+            <button id="review" class="primary" disabled>Review transfer</button>
+            <button type="reset" class="secondary">Clear</button>
+          </div>
+        </form>
+      </section>
+      <section class="card" aria-labelledby="review-title">
+        <p class="eyebrow">02 · Authorization</p>
+        <h2 id="review-title" tabindex="-1">Review and sign</h2>
+        <p id="empty">Enter the payment details to check the balance, recipient and expiry against the local node.</p>
+        <div id="terms" hidden>
+          <dl class="facts" id="summary"></dl>
+          <p>Match the deployment domain with your local deployment record before signing.</p>
+          <dl class="facts" id="identity"></dl>
+          <details>
+            <summary>Signing details</summary>
+            <dl class="facts" id="technical"></dl>
+          </details>
+        </div>
+        <div id="signing" hidden>
+          <label for="seed">Disposable ML-DSA-65 seed file</label>
+          <input type="file" id="seed" aria-describedby="seed-help">
+          <p id="seed-help">Use a 32-byte test seed only. It stays in this browser. Never load a real wallet key.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="primary" id="sign" disabled>Sign reviewed transfer</button>
+        </div>
+        <p id="status" class="status" role="status" aria-atomic="true"></p>
+        <div id="signed" hidden>
+          <label for="result">Signed transfer for relay</label>
+          <textarea id="result" readonly rows="4" spellcheck="false"></textarea>
+          <p>Anyone with this authorization can relay it during its validity window. Clearing this form does not revoke a copy.</p>
+          <div class="actions">
+            <button type="button" id="copy" class="primary">Copy signed transfer</button>
+            <button type="button" id="again" class="secondary">New transfer</button>
+          </div>
+          <p id="copy-status" class="status" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

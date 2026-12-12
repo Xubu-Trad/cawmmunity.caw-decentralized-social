@@ -1,2 +1,70 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Followed posts · community.caw</title><link rel="stylesheet" href="/checkpoint/style.css"><link rel="stylesheet" href="/checkpoint/portal.css"><script type="module" src="/checkpoint/following.mjs"></script></head>
-<body class="website-page"><main class="website-wrap"><section class="terminal-window name-console"><div class="window-title">COMMUNITY.CAW / DISPOSABLE CHAIN</div><div class="window-body"><h1>Followed posts</h1><form><label>Your registered username <input id="name" required pattern="[a-z0-9]+" autocapitalize="none"></label><details><summary>Check against another operator’s checkpoint</summary><p>Enter both values from a source you trust to view the feed at that block. Leave both empty to use the receiver’s configured signed checkpoint, or the local tip when no handoff is configured.</p><label>Checkpoint height (hex) <input id="height" placeholder="0x25"></label><label>Checkpoint hash <input id="hash" spellcheck="false"></label></details><button>Watch feed</button></form><p id="status" role="status">Enter your username to watch posts and their verified payouts.</p><div id="items"></div></div></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Following · community.caw</title>
+  <link rel="stylesheet" href="/checkpoint/community.css">
+  <link rel="stylesheet" href="/checkpoint/feed.css">
+  <script type="module" src="/checkpoint/following.mjs"></script>
+</head>
+<body class="portal feed">
+  <header class="topbar">
+    <a class="brand" href="/checkpoint">community.caw</a>
+    <a id="wallet" href="/" hidden>Wallet</a>
+    <span class="badge">Local test network</span>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Following</p>
+      <h1>Followed posts</h1>
+      <p>Read posts and reCAWs from people you follow and check each payout.</p>
+    </section>
+    <div class="grid">
+      <section class="card feed-controls">
+        <h2>Watch a feed</h2>
+        <form>
+          <label>Your registered username
+            <input id="name" required pattern="[a-z0-9]+" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="reader01" title="Use lowercase letters and numbers">
+          </label>
+          <details>
+            <summary>Use a specific checkpoint</summary>
+            <p>Enter both values from a trusted operator. Otherwise the receiver uses its signed checkpoint if configured, or the latest local block.</p>
+            <label>Checkpoint height (hex)
+              <input id="height" placeholder="0x25" autocapitalize="none" spellcheck="false">
+            </label>
+            <label>Checkpoint hash
+              <input id="hash" placeholder="0x…" autocapitalize="none" spellcheck="false">
+            </label>
+          </details>
+          <div class="actions">
+            <button class="primary" type="submit">Watch feed</button>
+            <button class="secondary" type="button" id="stop" hidden>Stop</button>
+          </div>
+        </form>
+        <div class="watch-note">
+          Checks every five seconds while watching. No wallet or signature required.
+          <a href="/checkpoint">Verify an archived post</a>
+        </div>
+      </section>
+      <section class="stream" aria-labelledby="stream-title">
+        <div class="stream-header">
+          <h2 id="stream-title">Latest activity</h2>
+          <span id="state">Ready</span>
+        </div>
+        <div id="status" class="status" role="status"></div>
+        <div class="filter" role="group" aria-label="Show activity" hidden>
+          <button type="button" aria-pressed="true" data-type="all">All</button>
+          <button type="button" aria-pressed="false" data-type="post">Posts</button>
+          <button type="button" aria-pressed="false" data-type="recaw">reCAWs</button>
+        </div>
+        <div id="items"></div>
+        <div id="empty" class="card">
+          <h3>Choose a username</h3>
+          <p>Start watching to see the newest verified activity and inspect each payment receipt.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

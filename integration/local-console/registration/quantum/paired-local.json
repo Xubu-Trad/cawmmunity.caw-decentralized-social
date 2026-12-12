@@ -1,0 +1,152 @@
+{
+  "about": "Disposable Anvil fixture only. Hashes identify one local run. No public transactions.",
+  "node": "24.20.0",
+  "anvil": "1.5.1",
+  "base": "228f31eff2c724d823346d0fadeb074e064dd695",
+  "runnerSha256": "e736b71937de36bd05fd2a238f36ee3463e33e435d10dbe3b2a7910bd08c5678",
+  "fixture": {
+    "domainCheck": "two local deployments",
+    "chainId": 1337,
+    "domains": [
+      "0xf93d1dfb43ac95abe9397c6a5cdf7403b913061023732ea426889d1e31eb247d",
+      "0x42e9854fc8bc7c94bbf6af43c218c8f73734ce3bbec1446a89e6390029675d84"
+    ],
+    "custody": "0xa513E6E4b8f2a923D98304ec87F64353C4D5C853",
+    "registry": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "post": "0xcfca82c1c9e0a5e7fed80f2e9b4aa11c4ddee1c16ce7e4798251055f4c1308b5",
+    "keyHash": "0xdf9869777340090d1dea9e7ca46d78f21a7e21ca1135b2c04cb49c6d67f26f0a"
+  },
+  "actions": [
+    {
+      "pairedAction": "register",
+      "nonce": 0,
+      "feeCAW": 1000000,
+      "left": {
+        "accepted": "0x716ed3be7c7f49b3e147b37a1e00b9150aedd02c32e883e714482e8726986eb6",
+        "rejected": "0x7f2a6bac67ec2391ec26f67cd07759c9a0ed8222ef1137c23f33c33d78248797",
+        "acceptedData": "0x3db8c9001e22468319d3fdc6113871f51cfdec667cf4e0b1b609751564b5a755",
+        "rejectedData": "0xaf980d29e73b39e7cb135ba08cf8fbb8e35aa2b6ab307d1d12fa0c8b1f67b37e"
+      },
+      "right": {
+        "accepted": "0xfc037f75c8367f8fda50c86703867f0f5258c079423b11059178d9ab16d493d6",
+        "rejected": "0xcdbd00fe305778255090e9461eaf9a1130bfcb3caf0d6ae97021f1a63b10df81",
+        "acceptedData": "0xaf980d29e73b39e7cb135ba08cf8fbb8e35aa2b6ab307d1d12fa0c8b1f67b37e",
+        "rejectedData": "0x3db8c9001e22468319d3fdc6113871f51cfdec667cf4e0b1b609751564b5a755"
+      },
+      "rejectedStatus": 0,
+      "rejectedLogs": 0,
+      "rejectedStateChanged": false,
+      "acceptedStatus": 1
+    },
+    {
+      "pairedAction": "publish",
+      "nonce": 1,
+      "feeCAW": 5000,
+      "left": {
+        "accepted": "0x0a0b3da11908a16a43b5e6d18903cc6433b4072ad186489e8e39658dcfc77ff4",
+        "rejected": "0x2222523670b4213f79bdf8268ee022026b1d27d97e09d2e2755b0d51f72fc93d",
+        "acceptedData": "0xa405a44b1a3e7ffba9b19bbfcff78c9c5e5288b7a4d9a0ab9465faeab6c6b5f8",
+        "rejectedData": "0x47019b902188c7bcd9943a977ce9b90d78e59b6e22ca9c7d1a315afa48bf1853"
+      },
+      "right": {
+        "accepted": "0xa774bbe759972697132a193e01842587c9ba5c5a927aa139f82eef10c65f54d5",
+        "rejected": "0x2025a751c28d8dbfa886c55cb5f566585f5114a7985a57d46bad606812c7f7c9",
+        "acceptedData": "0x47019b902188c7bcd9943a977ce9b90d78e59b6e22ca9c7d1a315afa48bf1853",
+        "rejectedData": "0xa405a44b1a3e7ffba9b19bbfcff78c9c5e5288b7a4d9a0ab9465faeab6c6b5f8"
+      },
+      "rejectedStatus": 0,
+      "rejectedLogs": 0,
+      "rejectedStateChanged": false,
+      "acceptedStatus": 1
+    },
+    {
+      "pairedAction": "like",
+      "nonce": 2,
+      "feeCAW": 2000,
+      "left": {
+        "accepted": "0x4c2d894573a146b65c8b4a0ec35cf33a0d94aaeab235c7a322d75bb803c7ff2b",
+        "rejected": "0x42bf6b218b0b81e0bd9d706e95a7c3d4b74583208d1737520713332ee993664b",
+        "acceptedData": "0xd8d6c849ab76f5a1904fe78d3608f72983c2b00fca9156f5e82e85f3de1ca99b",
+        "rejectedData": "0xb7bd155aeba32a2eba62d39cc8a8eaba90b17de42075d1de939eecd85adba646"
+      },
+      "right": {
+        "accepted": "0xe88527bde42cef892aaba067e939fea1e9c62ef9b085442544a50c770635ff6f",
+        "rejected": "0x274ff21a789efb2822af96e9f5b816316c939f2393eabaa106767420da4ccc91",
+        "acceptedData": "0xb7bd155aeba32a2eba62d39cc8a8eaba90b17de42075d1de939eecd85adba646",
+        "rejectedData": "0xd8d6c849ab76f5a1904fe78d3608f72983c2b00fca9156f5e82e85f3de1ca99b"
+      },
+      "rejectedStatus": 0,
+      "rejectedLogs": 0,
+      "rejectedStateChanged": false,
+      "acceptedStatus": 1
+    },
+    {
+      "pairedAction": "recaw",
+      "nonce": 3,
+      "feeCAW": 4000,
+      "left": {
+        "accepted": "0xa7d6c900b10b2a51ab8a5142a8ac2b66728b515fd4b14578a97ceabd834220bb",
+        "rejected": "0x9907a7ac6cfd58b8445727532995386f98b07f7cabba68f7d0722e68afc28fc7",
+        "acceptedData": "0x9f51e2514c10d7d9fe3c611b4821028b1a18282b12edd55636e5b494f705bac2",
+        "rejectedData": "0xb9c1b8250c386f3216082c5b0781723136c384198d91736c3ca8c294502eb66f"
+      },
+      "right": {
+        "accepted": "0xed32cbeba507c166f493a9c53f474fd8562bb05669644fa23dd22142471eb4b6",
+        "rejected": "0xce87d64fe8c5c1ef5ac7c5c2dc56afad289da3e7519304769929b228a53ad606",
+        "acceptedData": "0xb9c1b8250c386f3216082c5b0781723136c384198d91736c3ca8c294502eb66f",
+        "rejectedData": "0x9f51e2514c10d7d9fe3c611b4821028b1a18282b12edd55636e5b494f705bac2"
+      },
+      "rejectedStatus": 0,
+      "rejectedLogs": 0,
+      "rejectedStateChanged": false,
+      "acceptedStatus": 1
+    },
+    {
+      "pairedAction": "follow",
+      "nonce": 4,
+      "feeCAW": 30000,
+      "left": {
+        "accepted": "0x1646b0c66ea88377d155e8bca026da7cdfe6453ce33ba6c30191bf95762f98cc",
+        "rejected": "0x49439045b8c77e364ee815b2baa2c1e4228c4ed0a981d89a697c78644d54d259",
+        "acceptedData": "0x887e9e7adf0d22a2c1967f02f051e93e0c9ee8d40175a9fc2bdd86b8d856eadc",
+        "rejectedData": "0x8ba354046466924f90a679565813c0a17b2a7a1090beb64cf2a4b5613dd3c8d8"
+      },
+      "right": {
+        "accepted": "0x13e6e62dc418d93224e0c1dff167e58d1cadeb9d6db50c24fdfa4f06f6a19f9d",
+        "rejected": "0x240c65a8ca06b300c432c86522b3281b9cb3947e9f71cad0c738d34846c086f7",
+        "acceptedData": "0x8ba354046466924f90a679565813c0a17b2a7a1090beb64cf2a4b5613dd3c8d8",
+        "rejectedData": "0x887e9e7adf0d22a2c1967f02f051e93e0c9ee8d40175a9fc2bdd86b8d856eadc"
+      },
+      "rejectedStatus": 0,
+      "rejectedLogs": 0,
+      "rejectedStateChanged": false,
+      "acceptedStatus": 1
+    },
+    {
+      "pairedAction": "transferUsername",
+      "nonce": 5,
+      "feeCAW": 0,
+      "left": {
+        "accepted": "0xa424dd1a37cbb21607f6e9765920c9ad26dc9f4401fd9fb96a19123d6e2c5b59",
+        "rejected": "0x74d8f42ee9c0b59ca57363ab1b0ba41e0668dd582fc5e6d4be7894b5509ae89d",
+        "acceptedData": "0xe5b007917c613da81b183c603b087f2d4cf98129b8039b225d1bea0db86f871c",
+        "rejectedData": "0xd5738998aeca5bca7e3dd93dc96e25e8702d82e6de24c4532ebe1407d4a0624f"
+      },
+      "right": {
+        "accepted": "0xf000486a62f2d203ec701afc8dd91b21c43a51b87f510a7e7914fad2783806d5",
+        "rejected": "0xf081a8f43d668336f444dab790dcfaccbdff3d21625b7b5fa81193e00c939d95",
+        "acceptedData": "0xd5738998aeca5bca7e3dd93dc96e25e8702d82e6de24c4532ebe1407d4a0624f",
+        "rejectedData": "0xe5b007917c613da81b183c603b087f2d4cf98129b8039b225d1bea0db86f871c"
+      },
+      "rejectedStatus": 0,
+      "rejectedLogs": 0,
+      "rejectedStateChanged": false,
+      "acceptedStatus": 1
+    }
+  ],
+  "browserTransfer": {
+    "browserSigned": "0x32839c80fd0df99f57d66156647d63e3624d4ee4db571636320dc927b1de5d69",
+    "receipt": "0x4771a9590b9061d5f49c6dc97b69e36e81d396a30af7bda12d8d1c6481cb08f7",
+    "paidCAW": 1
+  }
+}

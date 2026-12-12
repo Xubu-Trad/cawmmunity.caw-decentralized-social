@@ -23,7 +23,7 @@ async function checkChain() {
       (await rpc('eth_getBlockByNumber',['0x0',false])).hash !== genesis) throw Error('Disposable chain required');
 }
 await checkChain();
-const registry = new Contract(getAddress(address), ['function paymentToken() view returns(address)','function SINK() view returns(address)'],provider);
+const registry = new Contract(getAddress(address), ['function paymentToken() view returns(address)','function SINK() view returns(address)','function lookup(string) view returns(uint256,address)'],provider);
 const tokenAddress = await registry.paymentToken();
 const sink = await registry.SINK();
 const signer = process.env.CAW_OPERATOR_READ_ONLY==='1'?provider:await provider.getSigner();
@@ -41,7 +41,7 @@ if(actions){
   }
 }else if(await token.symbol()!=='FIX')throw Error('Wrong fixture token');
 if(sink.toLowerCase()!=='0xdead000000000000000042069420694206942069')throw Error('Wrong sink');
-const config = {endpoint, genesis, registry:registry.target, token:tokenAddress, sink, actions};
+const config = {endpoint, genesis, registry:registry.target, token:tokenAddress, sink, actions, readOnly:process.env.CAW_OPERATOR_READ_ONLY==='1'};
 let funding = false;
 const cap = parseEther(actions?'1100000':'1000000000000');
 async function waitFunding(tx) {
@@ -66,11 +66,14 @@ async function fund(account) {
 }
 const files = new Map([['/runtime-actions.mjs',['text/javascript','./runtime-actions.mjs']],['/', ['text/html','./wallet.html']],['/wallet.mjs',['text/javascript','./wallet.mjs']],['/ethers.mjs',['text/javascript',ethersFile]],['/website.css',['text/css','../../../public/website.css']],['/styles.css',['text/css','../../../public/styles.css']]]);
 files.set('/quantum-transfer',['text/html','./quantum/transfer.html']);
+files.set('/portal.css',['text/css','./portal.css']);
+files.set('/payment-evidence.mjs',['text/javascript','./payment-evidence.mjs']);
+files.set('/caw-symbol.png',['image/png','../../../public/caw-symbol.png']);
 let transferBundle;
 const server=http.createServer(async (req,res) => {
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
-  res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'");
+  res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'");
   try {
     if (req.headers.host !== host || (req.headers.origin && req.headers.origin !== 'http://'+host)) {res.writeHead(403).end();return;}
     if(req.method==='GET' && req.url==='/quantum-transfer.js'){
@@ -78,19 +81,34 @@ const server=http.createServer(async (req,res) => {
         bundle:true,format:'esm',platform:'browser',write:false})).outputFiles[0].text;
       res.setHeader('Content-Type','text/javascript');res.end(transferBundle);return;
     }
+    if(req.method==='GET' && /^\/name-quote\/[a-z0-9]+$/.test(req.url)){
+      await checkChain();
+      const name=req.url.slice('/name-quote/'.length);
+      const block=await provider.getBlock('latest');
+      const [price,owner]=await registry.lookup(name,{blockTag:block.number});
+      res.setHeader('Content-Type','application/json');
+      res.end(JSON.stringify({name,price:String(price),owner,blockNumber:block.number}));return;
+    }
+    if(req.method==='GET' && req.url==='/quantum-clock'){
+      await checkChain();
+      const block=await provider.getBlock('latest');
+      res.setHeader('Content-Type','application/json');
+      res.end(JSON.stringify({chainId:1337,blockTime:block.timestamp}));return;
+    }
     if(req.method==='GET' && req.url.startsWith('/quantum-quote?')){
       await checkChain();
       const query=new URL(req.url,'http://'+host).searchParams;
       const custody=new Contract(getAddress(query.get('custody')),[
         'function CAW() view returns(address)','function deploymentDomain() view returns(bytes32)',
         'function keyHash() view returns(bytes32)','function nonce() view returns(uint256)',
-        'function transferDigest(address,uint256,uint256) view returns(bytes32)'],provider);
+        'function transferDigest(address,uint256,uint256,uint256) view returns(bytes32)'],provider);
       const block=await provider.getBlock('latest'), opts={blockTag:block.number};
-      const [token,domain,keyHash,nonce,digest]=await Promise.all([custody.CAW(opts),custody.deploymentDomain(opts),
-        custody.keyHash(opts),custody.nonce(opts),custody.transferDigest(getAddress(query.get('recipient')),query.get('amount'),query.get('deadline'),opts)]);
-      if(getAddress(token)!==getAddress('0xf3b9569F82B18aEf890De263B84189bd33EBe452'))throw Error('Wrong CAW contract');
+      const [asset,domain,keyHash,nonce,digest]=await Promise.all([custody.CAW(opts),custody.deploymentDomain(opts),
+        custody.keyHash(opts),custody.nonce(opts),custody.transferDigest(getAddress(query.get('recipient')),query.get('amount'),query.get('validAfter'),query.get('deadline'),opts)]);
+      if(getAddress(asset)!==getAddress('0xf3b9569F82B18aEf890De263B84189bd33EBe452') || asset!==tokenAddress)throw Error('Wrong CAW contract');
+      const balance=await token.balanceOf(custody.target,opts);
       res.setHeader('Content-Type','application/json');
-      res.end(JSON.stringify({chainId:1337,token,domain,keyHash,nonce:String(nonce),digest,blockTime:block.timestamp}));return;
+      res.end(JSON.stringify({chainId:1337,token:asset,balance:String(balance),domain,keyHash,nonce:String(nonce),digest,blockTime:block.timestamp}));return;
     }
     if(actions && req.method==='GET' && req.url.startsWith('/checkpoint')){
       await serveCheckpointPortal(req,res,rpc,host);return;

@@ -1,14 +1,126 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local username registration · community.caw</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/website.css"><script type="module" src="/wallet.mjs"></script></head>
-<body class="website-page"><main class="website-wrap"><section class="terminal-window name-console"><header class="window-title">COMMUNITY.CAW / DISPOSABLE CHAIN</header><div class="window-body">
-<h1>Register a username</h1><p><a class="terminal-link" href="/quantum-transfer">Review and sign a test CAW transfer</a></p><p id="legacy-post"><a class="terminal-link" href="http://127.0.0.1:34738/">Publish with your registered name or check a post</a></p><p>Your wallet signs on chain 1337. The fixture tokens and gas are for this local session.</p>
-<label for="wallet-choice">Signing wallet</label> <select id="wallet-choice" disabled></select>
-<button id="connect" class="terminal-link">Connect local wallet</button> <button id="fund" class="terminal-link" disabled>Get test funds</button><p id="account"></p>
-<label for="name">Username</label><input id="name" placeholder="newhunter" autocomplete="off" autocapitalize="none" spellcheck="false">
-<button id="review" class="terminal-link" disabled>Review name and price</button><p id="quote"></p>
-<button id="approve" class="terminal-link" disabled>Approve exact price</button> <button id="register" class="terminal-link" disabled>Register name</button>
-<p id="status" role="status"></p><pre id="receipt"></pre><p id="recheck-wrap" hidden><button id="recheck" class="terminal-link">Recheck mined registration</button></p>
-<section id="runtime" hidden><h2>Use your username</h2><p><a class="terminal-link" href="/checkpoint/following">Watch followed posts and payouts</a></p>
-<label for="operation">Action</label><select id="operation"><option value="post">Publish</option><option value="like">Like</option><option value="recaw">reCAW</option><option value="follow">Follow</option><option value="deposit">Deposit to username</option><option value="withdraw">Withdraw to wallet</option></select>
-<label id="argument-label" for="argument">Post text</label><textarea id="argument"></textarea>
-<button id="inspect-action">Review action</button><p id="terms"></p><button id="sign-action" disabled>Sign</button><label for="action-history">Saved transaction</label><select id="action-history" disabled></select> <button id="recover-action" disabled>Recheck selected receipt</button><pre id="action-receipt" aria-live="polite"></pre></section>
-</div></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wallet &amp; identity · community.caw</title>
+  <link rel="stylesheet" href="/portal.css">
+  <link rel="icon" href="/caw-symbol.png">
+  <script type="module" src="/wallet.mjs"></script>
+</head>
+<body class="portal home">
+  <header class="topbar">
+    <a class="brand" href="/">community.caw</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/" aria-current="page">Wallet</a>
+      <a href="#runtime" data-runtime hidden>Compose</a>
+      <a href="/checkpoint/following?from=wallet" data-runtime hidden>Following</a>
+      <a href="/quantum-transfer" aria-label="Review and sign a test CAW transfer">Transfer</a>
+    </nav>
+    <span class="badge">Local chain 1337</span>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <h1>Wallet &amp; identity</h1>
+      <p>Use a disposable wallet. Balances and posts stay on this local test network.</p>
+    </section>
+    <div class="grid account-grid">
+      <section class="card funds" aria-labelledby="balance-title">
+        <div class="section-head">
+          <h2 class="eyebrow" id="balance-title">Wallet balance</h2>
+          <span class="pill" id="connection">Disconnected</span>
+        </div>
+        <div class="amount-line"><span id="balance">—</span> <small>CAW</small></div>
+        <p class="gas" id="gas">Connect to see your test funds.</p>
+        <p class="mono" id="account"></p>
+        <label for="wallet-choice">Signing wallet</label>
+        <select id="wallet-choice" disabled></select>
+        <p class="helper" id="no-wallet" hidden>Enable a browser wallet for this site, then reload.</p>
+        <div class="actions">
+          <button id="connect" class="primary" disabled>Connect wallet</button>
+          <button id="fund" class="secondary" disabled>Get test funds</button>
+        </div>
+        <div id="operator" hidden>Funding is disabled in operator mode.</div>
+        <details>
+          <summary>Network &amp; contracts</summary>
+          <dl class="facts mono" id="network"></dl>
+        </details>
+      </section>
+      <section class="card identity" aria-labelledby="identity-title">
+        <div class="section-head">
+          <h2 id="identity-title">Your username</h2>
+          <span class="pill" id="identity-state">Username NFT</span>
+        </div>
+        <p>Check a name for free. Registering sends CAW to the burn address and mints a username NFT to your wallet.</p>
+        <label for="name">Username</label>
+        <div class="search">
+          <div class="prefix"><span aria-hidden="true">@</span><input id="name" placeholder="newhunter" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="name-help"></div>
+          <button class="secondary" id="check-name" disabled>Check name</button>
+        </div>
+        <p class="helper" id="name-help">Lowercase letters and digits only. Longer names cost less.</p>
+        <div class="note" role="status" id="offer"></div>
+        <div class="note" id="quote"></div>
+        <div class="actions steps">
+          <button id="review" class="primary" disabled>1. Review price</button>
+          <button id="approve" class="primary" disabled>2. Approve price</button>
+          <button id="register" class="primary" disabled>3. Register</button>
+        </div>
+        <p id="status" class="status" role="status">Loading local network…</p>
+        <pre id="receipt" class="evidence"></pre>
+        <div class="actions" id="recheck-wrap" hidden><button id="recheck" class="secondary">Recheck mined registration</button></div>
+        <p id="legacy-post" hidden><a href="http://127.0.0.1:34738/">Publish or check a post ↗</a></p>
+      </section>
+    </div>
+    <section id="runtime" class="grid activity-grid" hidden>
+      <div class="card">
+        <div class="section-head">
+          <h2>New action</h2>
+          <span class="pill" id="acting-as">No username</span>
+        </div>
+        <div class="action-options">
+          <div>
+            <label for="operation">Action</label>
+            <select id="operation">
+              <option value="post">Publish</option><option value="like">Like</option>
+              <option value="recaw">reCAW</option><option value="follow">Follow</option>
+              <option value="deposit">Deposit to username</option><option value="withdraw">Withdraw to wallet</option>
+            </select>
+          </div>
+          <div class="fee">
+            <span class="minor" id="fee-label">Action fee</span>
+            <strong id="fee"></strong>
+          </div>
+        </div>
+        <p id="distribution" class="helper"></p>
+        <div class="between">
+          <label id="argument-label" for="argument">Post text</label>
+          <span id="counter" class="helper"></span>
+        </div>
+        <textarea id="argument" rows="3" aria-describedby="counter distribution" autocapitalize="off"></textarea>
+        <div id="original" hidden>
+          <h3 id="original-author"></h3>
+          <blockquote id="original-body" dir="auto"></blockquote>
+        </div>
+        <p id="terms" class="note" aria-live="polite"></p>
+        <div class="actions">
+          <button id="inspect-action" class="secondary" disabled>Review action</button>
+          <button id="sign-action" class="primary" disabled>Sign action</button>
+        </div>
+        <p id="action-status" class="status" role="status"></p>
+      </div>
+      <div class="card activity">
+        <div class="section-head"><h2>Activity</h2><a href="/checkpoint/following?from=wallet">Following ↗</a></div>
+        <p>Recheck a saved transaction without submitting it again. History stays in this browser for this wallet and deployment.</p>
+        <label id="history-label" for="action-history">Saved action or approval</label>
+        <p class="helper" id="empty-history">Connect your wallet to load saved transactions.</p>
+        <select id="action-history" disabled></select>
+        <div class="actions" id="recover-wrap">
+          <button id="recover-action" class="secondary" disabled>Recheck receipt</button>
+        </div>
+        <pre id="action-receipt" class="evidence" aria-live="polite"></pre>
+      </div>
+    </section>
+    <noscript>This portal requires JavaScript to read your local network.</noscript>
+  </main>
+</body>
+</html>

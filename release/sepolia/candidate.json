@@ -1,0 +1,128 @@
+{
+  "schema": "caw-sepolia-preparation/1",
+  "network": "ethereum-sepolia",
+  "chainId": "0xaa36a7",
+  "status": "BLOCKED",
+  "sites": {
+    "public": "cawmmunity.tech",
+    "docs": "cawmmunity.codes",
+    "plannedTestnet": "testnet.cawmmunity.tech"
+  },
+  "rpcUrls": [],
+  "walletEnabled": false,
+  "signingEnabled": false,
+  "deploymentEnabled": false,
+  "broadcastEnabled": false,
+  "blockers": [
+    "CHAIN_1337_CONSTRUCTORS",
+    "ANVIL_TOKEN_AND_BALANCE_OVERRIDES",
+    "TEST_TOKEN_UNSELECTED",
+    "SINGLE_TRANSACTION_POST_PROOF",
+    "SEPOLIA_BUILD_AND_DEPLOYMENT_MISSING",
+    "INDEPENDENT_REPLAY_PENDING",
+    "PUBLIC_DECISIONS_PENDING"
+  ],
+  "checkpoint": {
+    "blockNumber": null,
+    "blockHash": null,
+    "independentSource": null
+  },
+  "testToken": {
+    "address": null,
+    "deploymentTxHash": null,
+    "deploymentBlockHash": null,
+    "runtimeKeccak256": null,
+    "sourceSha256": null,
+    "decimals": null,
+    "supplyAndAuthorityRecord": null
+  },
+  "contracts": {
+    "registry": {
+      "address": null,
+      "deploymentTxHash": null,
+      "deploymentBlockHash": null,
+      "runtimeKeccak256": null
+    },
+    "posts": {
+      "address": null,
+      "deploymentTxHash": null,
+      "deploymentBlockHash": null,
+      "runtimeKeccak256": null
+    },
+    "likes": {
+      "address": null,
+      "deploymentTxHash": null,
+      "deploymentBlockHash": null,
+      "runtimeKeccak256": null
+    },
+    "recaw": {
+      "address": null,
+      "deploymentTxHash": null,
+      "deploymentBlockHash": null,
+      "runtimeKeccak256": null
+    },
+    "follow": {
+      "address": null,
+      "deploymentTxHash": null,
+      "deploymentBlockHash": null,
+      "runtimeKeccak256": null
+    },
+    "vault": {
+      "address": null,
+      "deploymentTxHash": null,
+      "deploymentBlockHash": null,
+      "runtimeKeccak256": null
+    },
+    "transferCustody": {
+      "address": null,
+      "deploymentTxHash": null,
+      "deploymentBlockHash": null,
+      "runtimeKeccak256": null,
+      "deploymentDomain": null,
+      "keyHash": null
+    },
+    "usernameCustody": {
+      "address": null,
+      "deploymentTxHash": null,
+      "deploymentBlockHash": null,
+      "runtimeKeccak256": null,
+      "deploymentDomain": null,
+      "keyHash": null
+    }
+  },
+  "custody": {
+    "format": "V4",
+    "deploymentDomain": "immutable-nonzero-bytes32-per-deployment",
+    "maxWindowSeconds": 86400
+  },
+  "evidence": {
+    "reviewedBuildSha256": null,
+    "constructorArgumentsSha256": null,
+    "receiptBundleSha256": null,
+    "independentReplaySha256": null,
+    "publicDecisionRecord": null
+  },
+  "localOnly": {
+    "chainId": "0x539",
+    "capturedTokenRuntimeKeccak256": "0x6ee560d3e6b1f881a8711e0be0b30a0e8e0cf8b915ce8f75ea05002126c94256",
+    "inputSha256": {
+      "experiments/token-source/StandardERC20.sol": "98d0a39d5c0bad70b7d380a340d9cfdaa766dd2c289cd384b43dcc00af078d9a",
+      "experiments/token-source/compilation-review.json": "4ad76a2f34ea8f89d473983b42966c6179922f341da2490846b9788a120f672d",
+      "reference/fixtures/caw-token-publicnode.json": "1563f69bc37a657525fe5ac1dfc125a82d37a58bfe6d70df671ebb0cc475e2d4",
+      "experiments/account-authority/CawAccountCustodyProbe.sol": "4c94066daf7b9d31a8da4717adb316e19a9ac8db400dd82e420071d3c4a19055",
+      "experiments/account-authority/authority-build.json": "43dca5ba9079d2f5a1bc4a155b21b31a147f573fd8ab995c7fbde3e11b9341fa",
+      "integration/local-console/UsernameTerms.sol": "22480135334e78b606c2864070fcd25e922205e2e9a25fecf96f9cfa00b7a812",
+      "integration/local-console/package-lock.json": "4a78268f921ed8f8fd47aef26b7a13391a8816379a8e35a3a85bd398da4a5511",
+      "integration/local-console/registration/package-lock.json": "91fee09b4a4929aa1a0a6089b987afedd4d7b1028914d4eb69574ad91951a1e2",
+      "integration/local-console/registration/disposable-runtime.json": "803329025a8e45a1a4b5cea44310fb80b539e0a39e41f5d535bb41c16df9b8b3",
+      "integration/local-console/registration/UsernameRegistration.sol": "56e6733c531f855aa17415f2a10b6dafaeb69fd27d19d1c17148480361d24571",
+      "integration/local-console/registration/CawUsernameRegistration.sol": "b06806da01a273e3e65f4bf8d70b02bdb0c0160ce4af44a84b86eb1a1d503255",
+      "integration/local-console/registration/StakedNamePosts.sol": "3233bcd6668f47f4f15c28993a405fba07c941bb274cd0c75f7ee09fc7e03e80",
+      "integration/local-console/registration/PaidLikes.sol": "6391d9f6dae60810efa1a071b9af9188edf7da45d773245f1d5c59d4d7956a98",
+      "integration/local-console/registration/PaidReCAWs.sol": "b514f866883a5eb55d669dd2009a8e8fcfd70a1b7ba82089e757126fce29bfa7",
+      "integration/local-console/registration/PaidFollows.sol": "f734ad2c1f8d29aadbf56fe7a84736aafc49f782e408c1ce2d0f672947400b65",
+      "integration/local-console/registration/quantum/CawPostQuantumCustody.sol": "26b55151af27636b064a80ab088b2c79f6a9d683df35d850b8e1d61c054ec48b",
+      "integration/local-console/registration/quantum/CawUsernameCustody.sol": "467340c9973ad23563e2a6972110345ab54d492f9e2b346ba11bac4c1cac7902"
+    }
+  }
+}

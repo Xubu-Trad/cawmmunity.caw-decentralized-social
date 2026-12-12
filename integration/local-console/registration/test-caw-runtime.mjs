@@ -30,6 +30,13 @@ const node=spawn('anvil',['--host','127.0.0.1','--port','0','--chain-id','1337',
   {stdio:['ignore','pipe','inherit']});
 const stopped=once(node,'exit');
 let provider, archivedPost, mixedPost, reorgPost;
+// Keep the same 420-byte boundary in the interactive demo and the offline proof.
+const firstPost=process.argv.includes('--portal') ? `Welcome to community.caw. This is a real post on a disposable local chain.
+
+I paid 5,000 test CAW to publish it. Open the receipt below to see where those tokens went. You can check the same transaction from another node using both the block hash and transaction hash.
+
+Try out a like or a reCAW. The wallet will show the fee and who gets paid before you sign. Nothing leaves your wallet just because you opened a draft.` : 'A'.repeat(420);
+assert.equal(Buffer.byteLength(firstPost),420);
 try {
   const lines=createInterface({input:node.stdout});
   let endpoint;
@@ -77,7 +84,7 @@ try {
   await assert.rejects(pool.connect(staker).publish.staticCall(name,'other owner'),/NFT_OWNER/);
   await assert.rejects(pool.publish.staticCall(name,'A'.repeat(421)),e=>e.code==='CALL_EXCEPTION');
   assert.equal(await token.allowance(payer.address,pool.target),fee);
-  const post=await mine(pool.publish(name,'A'.repeat(420)));
+  const post=await mine(pool.publish(name,firstPost));
   assert.equal(await token.balanceOf(staker.address),fee);
   assert.equal(await token.balanceOf(pool.target),stake);
   assert.equal(await token.allowance(payer.address,pool.target),0n);
@@ -210,7 +217,7 @@ const result=verifyPostCapsule(capsule,blockHash,txHash);
 assert.equal(result.hash,txHash);
 assert.equal(result.blockHash,blockHash);
 assert.equal(result.name,archivedPost.name);
-assert.equal(result.body,'A'.repeat(420));
+assert.equal(result.body,firstPost);
 assert.equal(result.author,archivedPost.author);
 assert.equal(result.fee,'5000.0');
 assert.deepEqual(result.credits,[{staker:archivedPost.staker,weight:'100.0',amount:'5000.0'}]);
