@@ -1,0 +1,77 @@
+{
+  "scope": "two fresh local Anvil instances, same implementation and operator",
+  "publicSepolia": "NOT RUN",
+  "consensusVerified": false,
+  "finalityVerified": false,
+  "independentOperator": false,
+  "chainId": 11155111,
+  "genesisHash": "0x881bae04f97f2cf9581d7718c2ac6bf326ec5d5d779a0075a377e76aa0cbcc92",
+  "genesisSha256": "6929cb13bd2313dc4c014ac68545835a5e10921a7a07554a6d4ee50fa3713b8f",
+  "fundedAccounts": 40,
+  "replayAccounts": 0,
+  "sourceInputSha256": {
+    "token": "3879655e1f69306ce8e0ea913cac10d4a12b6c23264e8d529de95b5dc9670dc8",
+    "social": "afe2ebd16f175a0b5c0321e53b0a6777107d3505eafd688a4ed8e8a1380f9180"
+  },
+  "replayedBlocks": 132,
+  "signedTransactions": 134,
+  "signers": 37,
+  "successfulTransactions": 133,
+  "expectedReverts": [
+    "0x2cb7ac809d6d6260c7a47de634ffb6f07d4c5786c9e3a50c0214f3dfef336db2"
+  ],
+  "finalHash": "0xd5a68b2b7985c820370ea295a70c7ad0aefea64f1df137c64e7bb445ce4ce2ba",
+  "finalStateRoot": "0x94b9e1e1b445e95f83a120fd18e6c6ef9d7e88b055978ba384251c6217fb31a2",
+  "ledgerSha256": "c610e762486e054d7d598f5abb48886b5e563c59dd4fd73e2fba70787ffdb71a",
+  "runtimeMatches": 9,
+  "mixed": {
+    "height": 24,
+    "hash": "0x7c401d71c6e4fcb8e30a50580edf9fd4c098fcf43e1cadcd856b623a0f7b1c55",
+    "stateRoot": "0xadb0fd9cf5c2703e59213da48ad2b938ad1ea68d6ca7cd13aa241db8b0f7db6a",
+    "transactionsRoot": "0xc225bf3d0d34ff2a565d3c57e696c5b583d23ac1c5fd41db6b56fbba658a757a",
+    "receiptsRoot": "0x34d4c7f98e06e5cc13c50314c7054c08498b9bdaa45c4396b24a5695c7fb1377",
+    "transactions": [
+      "0xdfb34d59f95f54aad80f8532ba898fc27b19f082a8e095e04d3759a6015e7efb",
+      "0xf986eefa5e6b384eaafe9926ca0c1fb73e70a8017a4e54da03d9261fff5149a6",
+      "0x9de008ad2f09aac880320ff79b474813b78a780b36705472ecfae46b60fad1ae"
+    ]
+  },
+  "assertions": {
+    "successfulSignedActions": 6,
+    "approvalRemainder": "0",
+    "paidActionsTCAW": 41000,
+    "reactionStateRetained": true,
+    "oldOwnerDenied": true,
+    "staleEpochDenied": true,
+    "withdrawnRaw": "1700000000000000000000",
+    "poolPaid": 32,
+    "member33Denied": true,
+    "slotReused": true,
+    "registrySink": "0xdEAD000000000000000042069420694206942069",
+    "supplyRaw": "20000000000000000000000000000000000"
+  },
+  "checkpoint": {
+    "height": 130,
+    "hash": "0xa04444ab27e4ef2415e081d5316c8097bd8701ade7a58ec422e2168a37c20c76",
+    "depth": 2
+  },
+  "publication": {
+    "post": "0xf986eefa5e6b384eaafe9926ca0c1fb73e70a8017a4e54da03d9261fff5149a6",
+    "index": 1,
+    "feeRaw": "5000000000000000000000",
+    "credits": [
+      {
+        "staker": "0x2c267508c3b906841db3c1285B4ECcA1969F9985",
+        "weightRaw": "1000000000000000000",
+        "paidRaw": "1666666666666666666666"
+      },
+      {
+        "staker": "0xED30cd248547B20D6a2641A9Ce8B86D53EDb3086",
+        "weightRaw": "2000000000000000000",
+        "paidRaw": "3333333333333333333334"
+      }
+    ],
+    "headerCount": 107
+  },
+  "sourceHarnessSha256": "54031b8cf116b092227712283f2c142609995145022e0a6d95017f3ea296a291"
+}

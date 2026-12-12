@@ -18,7 +18,9 @@ node sites/build.mjs
 node sites/build.mjs --check
 ```
 
-The first command writes seven files per web root. Each includes both HTML pages, a shared stylesheet, a local script and three SVGs. Each page links to a local companion copy by default. On the two canonical domains, the script directs companion links to the other domain over HTTPS and preserves section anchors. Mirrors, local previews and IPFS packages can stand alone under a subpath or open directly from disk. Source links lead to GitHub and require a network connection when followed. The branch can move, so record the exact commit you reviewed.
+The first command writes 21 files per root. Each includes both HTML pages, a shared stylesheet, a local script, three SVGs and fourteen WebP scenes. Each page links to a local companion copy by default. On the two canonical domains, the script directs companion links to the other domain over HTTPS and preserves section anchors. Mirrors, local previews and IPFS packages can stand alone under a subpath or open directly from disk. Source links lead to GitHub and require a network connection when followed. The branch can move, so record the exact commit you reviewed.
+
+The Theme menu pairs each public landscape with a different scene in the guide. The seven accepted values for `?theme=` are `dream`, `xubu`, `eileen`, `cipher`, `gilgamesh`, `enkidu` and `shiba`. The picker stores the choice locally when available. Links carry only the preset ID to the companion site, since domains have separate storage. The default landscape and all reading material work without the script.
 
 The second command checks the packaged files against the sources and the tracked [SHA256SUMS](SHA256SUMS). It rejects changed, missing or unexpected output files. Use `node sites/build.mjs --record` only to prepare new checksums for a reviewed change. A checksum proves a match to the retained bytes. It cannot establish who produced them or what a remote host serves.
 
@@ -33,10 +35,12 @@ With Python Playwright and its Chromium browser already installed, run `python3 
 
 ## Hosting and recovery
 
+The optional [Worker builder](build-worker.mjs) adds HTTPS 308 redirects from each exact www hostname to its own apex, preserving path and query. Use a separate project per domain. With the existing project ID in `.openai/hosting.json` and no static directory binding, copy that domain's complete web root to `public/` and run `node /path/to/sites/build-worker.mjs` in the hosting checkout. It embeds the files in a single ESM entry and copies the hosting manifest to the output. Run `node --test sites/test-worker.mjs` from the review checkout for offline routing tests. A static mirror needs its own redirect and TLS configuration.
+
 Retain the reviewed source revision and a copy of the manifest separately from the host. Serve just the designated web root as static files with HTTPS, HTML, JavaScript, CSS and SVG content types and `index.html` as the directory default. Keep application services and personal configuration outside the web root. Check both domains, HTTPS certificates, file digests and cross-page navigation separately before announcing availability.
 
 To restore or roll back, build a fresh copy from the retained revision and run the verification command. With GNU coreutils you can also run `sha256sum -c /path/to/retained/SHA256SUMS` from inside `sites/dist/`. Once verified, switch the affected web root and repeat the hosted checks. Nothing in the build or browser tests publishes files or changes DNS.
 
 ## Design sources
 
-The typography and green low-light palette come from the local registration portal’s [night styles](../integration/local-console/registration/night.css) and [display styles](../integration/local-console/registration/dream.css). The CAW mark and circuit crow reuse the project’s offline entrance artwork. See the repository’s [licensing scope](../LICENSE_STATUS.md) before reusing artwork.
+The typography and green low-light palette come from the local registration portal’s [night styles](../integration/local-console/registration/night.css) and [display styles](../integration/local-console/registration/dream.css). The CAW mark and circuit crow reuse the project’s offline entrance artwork. The bundled WebPs use the portal’s dream and checkpoint panoramas and the first and fifth panels of each preset's first sheet, following the [panel coordinates](../integration/local-console/registration/plates.mjs). See the repository’s [licensing scope](../LICENSE_STATUS.md) before reusing artwork.

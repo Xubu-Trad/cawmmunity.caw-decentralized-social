@@ -43,7 +43,9 @@ Compare the two input hashes, token bytecode hashes, events, value deltas and as
 
 ## Check a post offline
 
-The [checkpoint walkthrough](MIXED_POST_CHECKPOINT.md) includes a second local deployment and its signed three-transaction block. It can be checked after the node stops. Verify the later checkpoint and contract addresses separately before relying on another operator's packet. The local example checks inclusion and accounting only. The release gate still requires independent checkpoint selection and execution replay.
+The [checkpoint walkthrough](MIXED_POST_CHECKPOINT.md) includes a second local deployment and its signed three-transaction block. It can be checked after the node stops. Verify the later checkpoint and contract addresses separately before relying on another operator's packet. That offline example checks inclusion and accounting only.
+
+The [two-node rehearsal](replay/README.md) selects a checkpoint directly from two local histories and re-executes the signed transaction stream from genesis. Both nodes matched through 132 blocks and the reader verified the post against block 130. Both ran under one operator using Anvil. Public deployment still requires independently operated checks, public checkpoint selection and verification of canonical execution and finality.
 
 ## Manifesto questions
 

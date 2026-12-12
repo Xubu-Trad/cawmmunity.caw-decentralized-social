@@ -22,6 +22,7 @@
       <a href="#release">Sepolia</a>
       <a class="switch" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/research/deployment-bound-sepolia">GitHub</a>
     </nav>
+    <button hidden id="theme-toggle" aria-haspopup="dialog">Theme</button>
   </header>
   <main id="main" class="wrap">
     <div class="mast">
@@ -32,7 +33,10 @@
         <a class="primary" href="#quickstart">Run locally</a>
         <a href="#verify">Check a sample file</a>
       </div>
-      <img src="../ledger.svg" alt="" width="500" height="390">
+      <figure class="scene">
+        <img data-scene-art src="../codes-dream.webp" fetchpriority="high" alt="Two hunters consult a ledger beneath a green eclipse in a vaulted library.">
+        <figcaption>A Hunter’s Dream</figcaption>
+      </figure>
     </div>
     <div class="manual">
       <nav aria-label="Guide sections">
@@ -116,7 +120,9 @@ printf '%s  %s\n' "$hash" "$packet" | sha256sum -c -</code></pre>
           <h2>Releases</h2>
           <dl>
             <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/release/sepolia/README.md">Sepolia preparation</a> <span class="tag">Blocked</span></dt>
-            <dd><code>research/deployment-bound-sepolia</code> is a working branch. The local rehearsal uses a <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/integration/local-console/registration/sepolia/TestCaw.sol">test token</a>. Running Anvil with Sepolia’s chain ID only exercises a local network. Public deployment and independent replay are pending. The proposed entrance is <code>testnet.cawmmunity.tech</code>.</dd>
+            <dd><code>research/deployment-bound-sepolia</code> is a working branch. The local rehearsal uses a <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/integration/local-console/registration/sepolia/TestCaw.sol">test token</a>. Public deployment, independent operators and Sepolia finality checks are pending. The proposed entrance is <code>testnet.cawmmunity.tech</code>.</dd>
+            <dt id="rehearsal"><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/research/deployment-bound-sepolia/release/sepolia/replay">Reproduce the two-node rehearsal</a> <span class="tag">Local</span></dt>
+            <dd>A fresh Anvil node replayed 134 signed transactions, including one expected revert. State, transaction and receipt roots matched across 132 blocks. A separate reader selected block 130 from both nodes and checked the second transaction in block 24 against it. Both nodes used the same operator and software.</dd>
             <dd>Use Node.js 24.20.0 from the checkout root to check the preparation record offline. Expect <code>BLOCKED</code> and <code>deploymentEnabled: false</code>. A successful check means the record matches the local inputs.</dd>
           </dl>
           <pre><code>node release/sepolia/check.mjs</code></pre>
@@ -143,6 +149,11 @@ node sites/build.mjs --check</code></pre>
         </section>
       </article>
     </div>
+    <a class="passage" href="../tech/index.html#explore">
+      <img src="../tech-dream.webp" alt="">
+      <span class="eyebrow">A Hunter’s Dream</span>
+      Try the fee calculator <span aria-hidden="true">→</span>
+    </a>
   </main>
   <footer class="wrap">
     <span>cawmmunity.codes</span>

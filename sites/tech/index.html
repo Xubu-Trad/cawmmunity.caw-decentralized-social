@@ -24,20 +24,24 @@
       <a href="#contribute">Contribute</a>
       <a class="switch" href="../codes/index.html">Developer guide</a>
     </nav>
+    <button hidden id="theme-toggle" aria-haspopup="dialog">Theme</button>
   </header>
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="title">
       <div>
         <div class="kicker">Local alpha <span>/</span> Sepolia planned</div>
         <h1 id="title"><span>CAW</span> A Hunter’s Dream</h1>
-        <p>What if you could leave a social app and keep your name, posts and followers? That’s the network we’re building at community.CAW.</p>
+        <p>What if you could change social apps and keep your name, posts and followers? Explore the CAW proposal.</p>
         <div class="actions">
           <a class="primary" href="#explore">Try the fee calculator</a>
           <a href="https://github.com/cawdevelopment/manifesto/blob/main/README.md">Read the manifesto</a>
         </div>
         <small>Use test CAW. No wallet or payments.</small>
       </div>
-      <img class="crow" src="../crow.svg" width="620" height="460" alt="A crow traced in green circuitry perches above moonlit spires.">
+      <figure class="scene">
+        <img data-scene-art src="../tech-dream.webp" fetchpriority="high" alt="A feathered hunter watches over a moonlit garden of white flowers.">
+        <figcaption> A Hunter’s Dream</figcaption>
+      </figure>
     </section>
 
     <section class="split" id="explore" aria-labelledby="explore-title">
@@ -129,7 +133,7 @@
         </details>
         <details>
           <summary>Could another operator run it?</summary>
-          <p>Two local nodes reproduced a post under one operator. Independent operators still need to show that they can recover and verify the same history without relying on the original host.</p>
+          <p>A second local node replayed 134 signed transactions and matched all 132 blocks. Both ran under one operator. <a href="../codes/index.html#rehearsal">Review the local evidence</a> and see what independent operators still need to check.</p>
         </details>
       </div>
     </section>
@@ -147,6 +151,11 @@
         </div>
       </div>
     </section>
+    <a class="passage" href="../codes/index.html#rehearsal">
+      <img src="../codes-dream.webp" alt="">
+      <span class="eyebrow">Developer guide</span>
+      Trace a post across two nodes <span aria-hidden="true">→</span>
+    </a>
   </main>
   <footer class="wrap">
     <span>cawmmunity.tech</span>
