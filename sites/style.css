@@ -32,8 +32,8 @@ img { display: block }
 header, header nav, footer, .brand, .actions, .between { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.5rem }
 header, footer, .between { justify-content: space-between }
 header { padding-block: 1.25rem; border-bottom: 1px solid var(--seam) }
-.brand { font: 1.3rem var(--serif); letter-spacing: .03em; gap: .7rem; color: var(--snow) }
-.brand img { filter: drop-shadow(0 0 10px #39ff7730) }
+.brand { font: 1.31rem var(--serif); letter-spacing: .01em; gap: 0; color: var(--snow) }
+.brand span { color: var(--shine) }
 header a, .manual nav a { text-decoration: none }
 header nav { font-size: .96rem }
 header nav a { color: var(--copy); padding-block: .45rem }
@@ -43,8 +43,9 @@ footer { color: var(--fog); border-top: 1px solid var(--seam); padding-block: 1.
 footer span { margin-right: auto }
 
 h1, h2 { font: 500 clamp(2.15rem,3.4vw,3.05rem)/1.06 var(--serif); letter-spacing: -.04em; text-wrap: balance }
-h1 { font-size: min(5.72vw,4.75rem); letter-spacing: -.057em; margin: .2em 0 .29em }
+h1 { font-size: min(5.1vw,4.35rem); letter-spacing: -.05em; margin: .2em 0 .32em }
 h1 span {
+  display: block; width: fit-content; font-size: 1.69em; line-height: 1.04; letter-spacing: -.04em;
   padding-right: .14em;
   color: var(--shine);
   background: linear-gradient(165deg,#fff 3%,var(--shine) 36%,var(--neon) 60%,#2e8653 95%);
@@ -63,6 +64,11 @@ p + p, h2 + p, h2 + dl { margin-top: 1.1rem }
 .kicker::before { content: ""; width: .48rem; height: .48rem; background: currentColor; transform: rotate(45deg); box-shadow: 0 0 12px #e6cd9577 }
 .tag { color: var(--fog); font-size: .7rem; letter-spacing: .085em }
 .hero { display: grid; grid-template-columns: 52% 48%; align-items: center; padding: 2.5rem 0 3rem; isolation: isolate }
+.hero > div { position: relative; isolation: isolate }
+.hero > div::before {
+  content: ""; position: absolute; width: 65%; aspect-ratio: 1; top: -8%; left: -19%;
+  background: url(mark.svg) center / contain no-repeat; opacity: .036; z-index: -1; pointer-events: none;
+}
 .hero p, .mast p { font-size: clamp(1.13rem,1.55vw,1.32rem); line-height: 1.53; max-width: 43ch }
 .crow { width: 114%; height: auto; margin-left: -10%; z-index: -1 }
 .actions { margin: 1.75rem 0 1.05rem; font-weight: 600 }
@@ -96,12 +102,12 @@ details:first-child summary { padding-top: 0 }
 }
 .receipt strong { font-family: var(--mono); font-weight: 500; color: var(--shine) }
 blockquote { margin: .65rem 0 1.25rem; font: 1.55rem/1.25 var(--serif) }
-.receipt label {
+.histories label {
   display: inline-block; width: calc(50% - .2rem); padding: .6rem .25rem;
   text-align: center; cursor: pointer; color: var(--fog); border-bottom: 2px solid var(--seam);
 }
-.receipt label:hover { color: white }
-.receipt input:checked + label { color: var(--shine); background: #39ff770d; border-color: var(--neon) }
+.histories label:hover { color: white }
+.histories input:checked + label { color: var(--shine); background: #39ff770d; border-color: var(--neon) }
 #original:checked ~ .payout .replay, #replay:checked ~ .payout .original { display: none }
 .bar { height: 6px; background: var(--shine); margin: 1.25rem 0 .5rem }
 .replay .bar { background: linear-gradient(90deg,var(--shine) 40%,var(--gold) 40%) }
@@ -109,13 +115,28 @@ blockquote { margin: .65rem 0 1.25rem; font: 1.55rem/1.25 var(--serif) }
 .payout b { color: var(--shine); margin-left: .25em; font-family: var(--mono) }
 .payout span + span b { color: var(--gold) }
 .payout p { font-size: 1rem; margin: .95rem 0 .55rem }
+.fees p { font-size: .93rem; margin: .6rem 0 1rem; color: var(--fog) }
+.choices { display: grid; gap: .6rem; grid-template-columns: 1fr 1fr; margin: 1rem auto }
+.choices label {
+  padding: .75rem; display: flex; gap: .6rem; align-items: center; cursor: pointer;
+  border: 1px solid var(--seam); border-radius: .4rem; line-height: 1.4;
+}
+.choices input { margin: 0; accent-color: var(--neon); width: 1.1rem; height: 1.1rem }
+.choices label:has(:checked) { border-color: var(--shine); background: #39ff7717 }
+.choices label:hover { background: #39ff7722 }
+.fees b { margin-left: auto; font: 1rem var(--mono); color: var(--shine) }
+.fees output .between { color: var(--copy); padding: .24rem 0 }
+.fees output .between:last-child {
+  color: var(--snow); padding-top: .85rem; margin-top: .55rem; border-top: 1px solid var(--seam);
+}
+.fees output .between:last-child b { font-size: 1.25rem; color: var(--gold) }
+@media (scripting: none) { .fees :is(.choices,output) { display: none } }
 
 .docs { background: radial-gradient(ellipse 52rem 26rem at 69% 5rem,#0a2c20,transparent 93%) }
 .docs .wrap { max-width: 1090px }
 .mast { padding: 3.7rem 0; position: relative; isolation: isolate; border-bottom: 1px solid var(--seam) }
-.mast::after {
-  content: ""; position: absolute; inset: -1% 0 -1% auto; z-index: -1; width: 43%;
-  background: url(crow.svg) center right / contain no-repeat;
+.mast img {
+  position: absolute; top: 4%; right: 0; z-index: -1; width: 43%; height: 92%; object-fit: contain;
 }
 .mast h1 { font-size: clamp(3rem,5.6vw,4.8rem) }
 .mast p { max-width: min(48ch,56%) }
@@ -141,6 +162,18 @@ pre {
   background: #0b1b17; border: 1px solid var(--rule); border-left: 2px solid var(--shine);
 }
 pre code { color: #beffcf }
+pre button, #packet::file-selector-button {
+  background: #102c22; color: var(--shine); border: 1px solid var(--seam); border-radius: .35rem;
+  padding: .6rem .95rem; cursor: pointer; font: .85rem var(--mono);
+}
+pre button { display: block; margin: 0 0 .4rem auto }
+pre button:hover, #packet::file-selector-button:hover { background: var(--shine); color: var(--night) }
+#verify { margin-bottom: 1.4rem }
+#verify h3 { font: 1.65rem var(--serif); margin: 0 0 .7rem }
+#verify label, #verify output { display: block; font: .9rem/1.55 var(--mono); color: var(--shine); margin-top: 1rem }
+#verify output { overflow-wrap: anywhere; color: var(--gold) }
+#packet { max-width: 100%; margin-top: .5rem; color: var(--copy); font: .9rem var(--mono) }
+#packet::file-selector-button { margin-right: .75rem }
 table { margin-block: 1.5rem; width: 100%; border-collapse: collapse; font: .98rem/1.5 var(--mono); text-align: right }
 caption { text-align: left; margin-bottom: .5rem }
 th, td { padding: .6rem .45rem; border-bottom: 1px solid var(--rule); font-weight: 400 }
@@ -154,6 +187,7 @@ td { color: var(--shine) }
   .hero p { max-width: 38ch }
   .actions { gap: 1rem; font-size: .95rem }
   .receipt { padding: 1.2rem }
+  .choices { grid-template-columns: 1fr }
   .manual { grid-template-columns: 12rem minmax(0,1fr); gap: 4% }
 }
 @media (max-width: 795px) {
@@ -161,21 +195,21 @@ td { color: var(--shine) }
   .wrap { width: 90% }
   header { padding-block: 1rem .8rem; gap: .65rem }
   .brand { font-size: 1.12rem }
-  .brand img { width: 30px; height: 30px }
   header nav { gap: .95rem; font-size: .9rem }
   .switch { padding-left: .95rem }
   .hero { grid-template-columns: 100%; padding: 1rem 0 2.25rem }
   .crow { grid-row: 1; width: min(93%, 25rem); margin: 0 auto -.5rem }
-  h1 { font-size: min(11.1vw,5rem) }
+  h1 { font-size: min(10.1vw,4rem) }
+  h1 span { font-size: 1.42em }
   .hero p { max-width: 48ch }
   .kicker, .eyebrow { font-size: .7rem; letter-spacing: .095em }
   .actions { margin-top: 1.25rem; gap: 1.1rem }
   .primary { padding: .72rem .95rem; gap: .5rem }
   .split { grid-template-columns: 100%; gap: 1.5rem; padding: 2rem 0 }
-  .receipt label { font-size: .94rem }
+  .histories label { font-size: .94rem }
   summary { font-size: 1.22rem }
   .mast { padding: 2rem 0 }
-  .mast::after { opacity: .13; width: 80% }
+  .mast img { position: static; width: 70%; height: auto; margin: 1rem auto 0; max-width: 20rem }
   .mast p { max-width: 45ch }
   .manual { display: block; padding-top: 1rem }
   .manual nav { position: static; grid-template-columns: 1fr 1fr; column-gap: 1.25rem; margin-bottom: 2rem }
@@ -190,6 +224,7 @@ td { color: var(--shine) }
   .payout .between, .receipt .between { gap: .3rem }
   .payout b { display: block; margin: 0 }
   .manual nav { column-gap: .6rem }
+  .mast h1 { font-size: 11.5vw }
   .manual nav a { gap: .4rem; font-size: .89rem }
   table { font-size: .82rem }
   th, td { padding-inline: .15rem }
@@ -197,10 +232,10 @@ td { color: var(--shine) }
 @media (max-width: 380px) {
   header nav { font-size: .79rem }
   .receipt { padding: 1rem }
-  .receipt label { font-size: .87rem }
+  .histories label { font-size: .87rem }
   .manual nav span { display: none }
 }
 @media (forced-colors: active) {
   h1 span { -webkit-text-fill-color: currentColor }
-  .receipt input:checked + label { text-decoration: underline }
+  .histories input:checked + label { text-decoration: underline }
 }

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 390" role="img" aria-label="An open ledger beneath a glowing gothic rose window.">
+<defs>
+  <linearGradient id="brass" x1="0" y1="0" x2=".4" y2="1">
+    <stop stop-color="#f6dd99"/><stop offset=".35" stop-color="#71ac7f"/><stop offset="1" stop-color="#174337"/>
+  </linearGradient>
+  <linearGradient id="page" x1="0" y1="0" x2=".8" y2=".2">
+    <stop stop-color="#104a33"/><stop offset=".45" stop-color="#1d7955"/><stop offset="1" stop-color="#07261d"/>
+  </linearGradient>
+  <radialGradient id="shine"><stop stop-color="#5effbc" stop-opacity=".49"/><stop offset=".56" stop-color="#1dbe67" stop-opacity=".16"/><stop offset="1" stop-color="#32ff89" stop-opacity="0"/></radialGradient>
+  <g id="arch" fill="none" stroke="url(#brass)">
+    <path d="M89 281V173Q89 68 250 8Q411 68 411 173V281"/>
+    <path d="M94 281V176Q94 72 250 14Q406 72 406 176V281" stroke-dasharray="2 3"/>
+    <path d="M106 281V179Q106 81 250 28Q394 81 394 179V281" stroke-width="3"/>
+  </g>
+  <g id="petal">
+    <path d="M0-115Q-34-89 0-54Q34-89 0-115Z" fill="#0d4336" stroke="#62bb8c"/>
+    <path d="M0-105Q-18-88 0-64Q18-88 0-105Z" fill="#0a251f" stroke="#96df92"/>
+    <path d="M0-98V-71" stroke="#80c383"/><circle cy="-84" r="3" fill="#b7ffd4"/>
+  </g>
+  <g id="half">
+    <use href="#petal"/><use href="#petal" transform="rotate(30)"/><use href="#petal" transform="rotate(60)"/>
+    <use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(150)"/>
+  </g>
+  <path id="wing" d="M-36-30L-14-28Q-8-28-4-33L-7-44Q0-45 7-44L4-33Q8-28 14-28L36-30L24-14L15-13Q9-12 4-16L0-6L-4-16Q-9-12-15-13L-24-14Z"/>
+  <path id="spark" d="M0-13 2-2 8 0 2 2 0 13-2 2-8 0-2-2Z" fill="#e7d69c"/>
+  <g id="book">
+    <path d="M250 367Q191 323 52 353L83 253L235 257L250 267" fill="#031714" stroke="#f1d9a4" stroke-width="2"/>
+    <path d="M250 361Q190 314 60 344L86 250L250 265" fill="#193728" stroke="#73af77"/>
+    <path d="M250 355Q190 309 65 336L96 242L250 260" fill="#113a2a" stroke="#70ba91"/>
+    <path d="M250 348Q196 300 72 328L99 232Q214 212 250 260Z" fill="url(#page)" stroke="#97ffd7" stroke-width="2"/>
+    <path d="M239 335Q183 295 84 317L107 239Q184 223 239 259Z" fill="none" stroke="#94c07a"/>
+    <g fill="none" stroke="#a2ffa5" stroke-width="2">
+      <path d="M117 252Q174 240 226 266M114 261Q171 248 226 275M112 271Q149 260 193 273M106 289Q167 275 226 301M103 298Q167 284 226 310"/>
+    </g>
+    <path d="M95 215H60L32 187H8M142 187H67L40 160H24M101 201H69L42 174" fill="none" stroke="#5fce90"/>
+    <g fill="#9fffc5"><circle cx="8" cy="187" r="3"/><circle cx="24" cy="160" r="3"/><circle cx="42" cy="174" r="2"/></g>
+    <use href="#spark" x="60" y="99"/><use href="#spark" x="124" y="53"/><use href="#spark" x="29" y="263"/>
+  </g>
+</defs>
+<ellipse cx="250" cy="195" rx="230" ry="195" fill="url(#shine)"/>
+<use href="#arch"/>
+<g transform="translate(250 174)">
+  <g fill="none" stroke="url(#brass)">
+    <circle r="126"/><circle r="120" stroke-width="2"/><circle r="51" stroke="#9bffa1" stroke-width="2"/>
+  </g>
+  <use href="#half"/><use href="#half" transform="rotate(180)"/>
+  <g fill="#bcffcb"><use href="#wing"/><use href="#wing" transform="rotate(120)"/><use href="#wing" transform="rotate(240)"/></g>
+</g>
+<use href="#book"/><use href="#book" transform="translate(500 0) scale(-1 1)"/>
+<use href="#spark" x="250" y="261"/><use href="#spark" x="250" y="366"/>
+</svg>

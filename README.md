@@ -35,7 +35,9 @@ The destination is a system others can reproduce and operate without Xubu's acco
 
 The [custody runner](integration/local-console/registration/quantum/README.md#username-and-social-deployment-domains) checks all six username and social authorizations on two local EVMs with different deployment identifiers. The [sample results](integration/local-console/registration/quantum/paired-local.json) record twelve accepted requests and twelve rejections of the very same calls on the other node. New contracts and new signatures are required. Existing deployments retain their original rules.
 
-[Build the two site previews](sites/README.md) for `cawmmunity.tech` and `cawmmunity.codes`. The [Sepolia checklist](release/sepolia/README.md) records what remains before public testing. These artifacts run locally. No public contracts or testnet endpoint are configured.
+[Run the Sepolia rehearsal](release/sepolia/README.md) on an isolated Anvil node with a fixed-supply test token. The [local run](release/sepolia/social-local.json) checks a paid publication in a shared block, both inclusion proofs, signed reactions, the 32-member pool and a withdrawal after username transfer. Public deployment and independent replay are pending.
+
+[Build the two static sites](sites/README.md) or visit the [project home](https://cawmmunity-tech.workspace-649475.chatgpt.site) and [developer guide](https://cawmmunity-codes.workspace-649475.chatgpt.site). Both run without a wallet. No public contracts or testnet endpoint are configured.
 
 ## where the build stands
 

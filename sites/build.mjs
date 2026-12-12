@@ -13,7 +13,7 @@ if (!['--build', '--record', '--check'].includes(mode) || process.argv.length > 
 }
 const checking = mode === '--check';
 const names = ['tech', 'codes'];
-const assets = ['crow.svg', 'mark.svg', 'style.css'];
+const assets = ['crow.svg', 'ledger.svg', 'mark.svg', 'style.css', 'tools.js'];
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
 function read(file) {
@@ -37,7 +37,7 @@ function assemble(home) {
   for (const name of names) {
     const html = read(join(root, name, 'index.html')).toString()
       .replaceAll(/"\.\.\/(tech|codes)\/index\.html/g, (_, target) => '"' + filename(target))
-      .replaceAll(/"\.\.\/(crow\.svg|mark\.svg|style\.css)"/g, '"$1"');
+      .replaceAll(/"\.\.\/(crow\.svg|ledger\.svg|mark\.svg|style\.css|tools\.js)"/g, '"$1"');
     if (html.includes('"../')) throw new Error('Unresolved asset path in ' + name);
     entries.set(filename(name), Buffer.from(html));
   }

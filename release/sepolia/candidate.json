@@ -1,5 +1,5 @@
 {
-  "schema": "caw-sepolia-preparation/1",
+  "schema": "caw-sepolia-preparation/2",
   "network": "ethereum-sepolia",
   "chainId": "0xaa36a7",
   "status": "BLOCKED",
@@ -14,13 +14,11 @@
   "deploymentEnabled": false,
   "broadcastEnabled": false,
   "blockers": [
-    "CHAIN_1337_CONSTRUCTORS",
-    "ANVIL_TOKEN_AND_BALANCE_OVERRIDES",
-    "TEST_TOKEN_UNSELECTED",
-    "SINGLE_TRANSACTION_POST_PROOF",
-    "SEPOLIA_BUILD_AND_DEPLOYMENT_MISSING",
+    "CANDIDATE_REVIEW_PENDING",
+    "PUBLIC_CLIENT_AND_CHECKPOINT_PENDING",
     "INDEPENDENT_REPLAY_PENDING",
-    "PUBLIC_DECISIONS_PENDING"
+    "PUBLIC_DECISIONS_PENDING",
+    "PUBLIC_DEPLOYMENT_MISSING"
   ],
   "checkpoint": {
     "blockNumber": null,
@@ -122,7 +120,29 @@
       "integration/local-console/registration/PaidReCAWs.sol": "b514f866883a5eb55d669dd2009a8e8fcfd70a1b7ba82089e757126fce29bfa7",
       "integration/local-console/registration/PaidFollows.sol": "f734ad2c1f8d29aadbf56fe7a84736aafc49f782e408c1ce2d0f672947400b65",
       "integration/local-console/registration/quantum/CawPostQuantumCustody.sol": "26b55151af27636b064a80ab088b2c79f6a9d683df35d850b8e1d61c054ec48b",
-      "integration/local-console/registration/quantum/CawUsernameCustody.sol": "467340c9973ad23563e2a6972110345ab54d492f9e2b346ba11bac4c1cac7902"
+      "integration/local-console/registration/quantum/CawUsernameCustody.sol": "467340c9973ad23563e2a6972110345ab54d492f9e2b346ba11bac4c1cac7902",
+      "integration/local-console/registration/single-post-proof.mjs": "0dc4b8624cb4a4b0a6293ea428981932553597b3f2f1a722622eac792c424f28",
+      "integration/local-console/registration/multi-post-proof.mjs": "103f3094b92639dd6393b5c5be4ef32b3db55b9d2015d6403ac184671cafc37e",
+      "reference/ethereum-block-transactions.mjs": "4d6a467529c014b85e44d1ccf7e9265fc8fb6560f20b9939d88f7fd082727769",
+      "integration/local-console/registration/sepolia/TestCaw.sol": "d923430266c3c4754751f9255c3816314edcdf91ad40b4a1514fe7fd308b8636",
+      "integration/local-console/registration/sepolia/test-token.mjs": "585073d3c70bfbaf7f211acc99d6e7bfab61a10bd98f2cdfe93bc01457de19a1",
+      "integration/local-console/registration/sepolia/PaidLikes.sol": "51591316b2829e4be9f9fc0e38b6169f45906a900cc4c61c9680e026fb18f6e1",
+      "integration/local-console/registration/sepolia/social-build.mjs": "07e0d5ed26060f69434e0dadf62f5dd65ae4e64e3451407ed2f5fddbb89542db",
+      "integration/local-console/registration/sepolia/test-post-inclusion.mjs": "548461f9c7cc0f3974110744ebce470ae0ce9904a2539894d7ba8008d346211d",
+      "integration/local-console/registration/sepolia/test-registration.mjs": "42586739b4f20eba0e7677cee90cc17332aeb4b7c2996b38567004357699f564",
+      "integration/local-console/registration/sepolia/test-social.mjs": "54031b8cf116b092227712283f2c142609995145022e0a6d95017f3ea296a291"
     }
+  },
+  "rehearsal": {
+    "chainId": 11155111,
+    "network": "isolated-anvil",
+    "token": "tCAW",
+    "decimals": 18,
+    "testTokenRuntimeHash": "0x00509ca7bafaa5dd4b946522dd8c4c6f341eb73306120262525e0c225263c37f",
+    "testTokenCreationHash": "0x29c8dc67f3d57c6c97060b0552358c460987d4a7fa75ff11f4b98b46ffd4ce4c",
+    "grants": 10000,
+    "grantTokens": "2000000000000",
+    "firstRecognition": "matching-transaction-and-receipt-index",
+    "headerWindow": 256
   }
 }

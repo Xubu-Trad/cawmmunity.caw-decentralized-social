@@ -4,6 +4,8 @@ import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { parseBoundedJson } from '../../public/bounded-json.mjs';
 import { keccak256Hex } from '../../reference/keccak256.mjs';
+const testTokenRuntimeHash = '0x00509ca7bafaa5dd4b946522dd8c4c6f341eb73306120262525e0c225263c37f';
+const testTokenCreationHash = '0x29c8dc67f3d57c6c97060b0552358c460987d4a7fa75ff11f4b98b46ffd4ce4c';
 
 const registration = 'integration/local-console/registration/';
 const capture = 'reference/fixtures/caw-token-publicnode.json';
@@ -19,23 +21,32 @@ const inputs = [
   'integration/local-console/package-lock.json', registration + 'package-lock.json', localRuntime,
   ...['UsernameRegistration', 'CawUsernameRegistration', 'StakedNamePosts', 'PaidLikes',
     'PaidReCAWs', 'PaidFollows', 'quantum/CawPostQuantumCustody', 'quantum/CawUsernameCustody']
-    .map(name => registration + name + '.sol')
+    .map(name => registration + name + '.sol'),
+  registration + 'single-post-proof.mjs', registration + 'multi-post-proof.mjs',
+  'reference/ethereum-block-transactions.mjs',
+  ...['TestCaw.sol','test-token.mjs','PaidLikes.sol','social-build.mjs',
+    'test-post-inclusion.mjs','test-registration.mjs','test-social.mjs']
+    .map(name => registration + 'sepolia/' + name)
 ];
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const decode = bytes => new TextDecoder('utf-8', {fatal: true, ignoreBOM: true}).decode(bytes);
 const emptyContract = {address: null, deploymentTxHash: null, deploymentBlockHash: null, runtimeKeccak256: null};
 const emptyCustody = {...emptyContract, deploymentDomain: null, keyHash: null};
 
-// Version 1 describes a blocked plan only. There is no config value that enables a release.
+// Local compiler pins cannot fill public evidence or enable a deployment.
 const plan = {
-  schema: 'caw-sepolia-preparation/1', network: 'ethereum-sepolia', chainId: '0xaa36a7', status: 'BLOCKED',
+  schema: 'caw-sepolia-preparation/2', network: 'ethereum-sepolia', chainId: '0xaa36a7', status: 'BLOCKED',
   sites: {public: 'cawmmunity.tech', docs: 'cawmmunity.codes', plannedTestnet: 'testnet.cawmmunity.tech'},
   rpcUrls: [], walletEnabled: false, signingEnabled: false, deploymentEnabled: false, broadcastEnabled: false,
   blockers: [
-    'CHAIN_1337_CONSTRUCTORS', 'ANVIL_TOKEN_AND_BALANCE_OVERRIDES', 'TEST_TOKEN_UNSELECTED',
-    'SINGLE_TRANSACTION_POST_PROOF', 'SEPOLIA_BUILD_AND_DEPLOYMENT_MISSING',
-    'INDEPENDENT_REPLAY_PENDING', 'PUBLIC_DECISIONS_PENDING'
+    'CANDIDATE_REVIEW_PENDING', 'PUBLIC_CLIENT_AND_CHECKPOINT_PENDING',
+    'INDEPENDENT_REPLAY_PENDING', 'PUBLIC_DECISIONS_PENDING', 'PUBLIC_DEPLOYMENT_MISSING'
   ],
+  rehearsal: {
+    chainId: 11155111, network: 'isolated-anvil', token: 'tCAW', decimals: 18,
+    testTokenRuntimeHash, testTokenCreationHash, grants: 10000, grantTokens: '2000000000000',
+    firstRecognition: 'matching-transaction-and-receipt-index', headerWindow: 256
+  },
   checkpoint: {blockNumber: null, blockHash: null, independentSource: null},
   testToken: {...emptyContract, sourceSha256: null, decimals: null, supplyAndAuthorityRecord: null},
   contracts: {
@@ -78,7 +89,7 @@ export function checkCandidate(bytes) {
   return {
     candidateSha256: sha256(bytes), localInputsChecked: inputs.length,
     capturedTokenRuntimeKeccak256: runtimeKeccak256, exactUnpatchedRuntimeMatch: false,
-    sepolia: 'BLOCKED', deploymentEnabled: false, blockers: candidate.blockers
+    rehearsal: candidate.rehearsal, sepolia: 'BLOCKED', deploymentEnabled: false, blockers: candidate.blockers
   };
 }
 

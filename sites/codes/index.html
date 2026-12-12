@@ -4,28 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#060c0d">
+  <link rel="canonical" href="https://cawmmunity.codes/">
   <meta name="description" content="Run the community.CAW simulation, inspect receipt evidence and reproduce the static sites. Sepolia preparation branch.">
   <title>Developer guide · community.CAW</title>
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
+  <script src="../tools.js" defer></script>
 </head>
 <body id="top" class="docs">
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap">
-    <a class="brand" href="../tech/index.html"><img src="../mark.svg" width="36" height="36" alt="">community.CAW</a>
+    <a class="brand" href="#top">cawmmunity<span>.codes</span></a>
     <nav aria-label="Main">
       <a href="../tech/index.html">Project</a>
       <a href="#release">Sepolia</a>
-      <a class="switch" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/research/deployment-bound-sepolia">GitHub ↗</a>
+      <a class="switch" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/research/deployment-bound-sepolia">GitHub</a>
     </nav>
   </header>
   <main id="main" class="wrap">
     <div class="mast">
-      <div class="kicker">cawmmunity.codes <span>/</span> Local alpha</div>
+      <div class="kicker">community.CAW <span>/</span> Local alpha</div>
       <h1>Developer guide</h1>
-      <p>Run a simulation, inspect a paid post and check the work still open before a public Sepolia trial.</p>
+      <p>Run the simulation, compare receipts and check which questions remain open before a public Sepolia trial.</p>
+      <div class="actions">
+        <a class="primary" href="#quickstart">Run locally</a>
+        <a href="#verify">Check a sample file</a>
+      </div>
+      <img src="../ledger.svg" alt="" width="500" height="390">
     </div>
     <div class="manual">
       <nav aria-label="Guide sections">
@@ -56,11 +63,11 @@ npm start</code></pre>
         <section id="architecture">
           <h2>Architecture</h2>
           <dl>
-            <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/public/deployment.json">Browser simulation ↗</a></dt>
+            <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/public/deployment.json">Browser simulation</a></dt>
             <dd>The root server serves <code>public/</code>. The browser models social actions using fixtures. Its configuration disables wallet access.</dd>
-            <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/integration/local-console/registration/OPERATOR.md">Local portal ↗</a></dt>
+            <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/integration/local-console/registration/OPERATOR.md">Local portal</a></dt>
             <dd>On disposable chain 1337, contracts handle username registration, paid actions and withdrawals. For this separate setup, follow the operator guide’s Linux, Node.js 20.20.2, dependency and Anvil instructions before running <code>npm run social</code> from the root. Use only disposable test data.</dd>
-            <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/docs/POST_PEER_CHECKPOINT.md">History readers ↗</a></dt>
+            <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/docs/POST_PEER_CHECKPOINT.md">History readers</a></dt>
             <dd>Readers locate a transaction and verify its receipt against a selected chain history. The operator must establish which checkpoint to trust.</dd>
           </dl>
         </section>
@@ -76,37 +83,53 @@ npm start</code></pre>
               <tr><th scope="row">Replay</th><td>2,000</td><td>3,000</td></tr>
             </tbody>
           </table>
-          <p>Check the saved receiver packet from the checkout root on Linux. Expect <strong>OK</strong> for this file.</p>
+          <div id="verify" class="receipt">
+            <h3>Check the sample receipt</h3>
+            <p>Choose <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/integration/local-console/registration/samples/peer-check/located.json">located.json</a> from the saved sample in your checkout. Your browser compares the file with the SHA-256 below. The file stays on this device.</p>
+            <div id="checker" hidden>
+              <label for="packet">Sample file · up to 1 MiB</label>
+              <input id="packet" type="file" accept=".json">
+              <output for="packet" role="status">Waiting for a file</output>
+            </div>
+            <small id="fallback">Browser checking needs JavaScript and a secure context. You can also use the command below.</small>
+          </div>
+          <p>Or run this check from the checkout root on Linux. Expect <strong>OK</strong> for the saved file.</p>
           <pre><code>packet=integration/local-console/registration/samples/peer-check/located.json
-hash=15410c7fa41b6e127c92ef4562f47ef1483f6670cdc63d9016fb78e78dc20ea0
+hash=<span id="digest">15410c7fa41b6e127c92ef4562f47ef1483f6670cdc63d9016fb78e78dc20ea0</span>
 printf '%s  %s\n' "$hash" "$packet" | sha256sum -c -</code></pre>
-          <p>A matching digest checks file integrity only. Follow the <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/docs/POST_PEER_CHECKPOINT.md#verify-the-saved-receipt-offline">offline receipt check ↗</a> to verify inclusion. One operator ran both nodes. Independent checkpoint selection and public finality remain open.</p>
+          <p>A matching digest checks file integrity only. Follow the <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/docs/POST_PEER_CHECKPOINT.md#verify-the-saved-receipt-offline">offline receipt check</a> to verify inclusion. One operator ran both nodes. Independent checkpoint selection and public finality remain open.</p>
+          <details>
+            <summary>Compare two deployment identifiers</summary>
+            <p>In a separate V4 test, two nodes shared the same chain ID, key and contract addresses. Each had its own immutable deployment identifier. Each accepted its own signatures for registration, posting, liking, reCAWing, following and transferring a name. Each rejected the other node’s signatures.</p>
+            <p>Compare <code>left.acceptedData</code> with <code>right.rejectedData</code> in the <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/integration/local-console/registration/quantum/paired-local.json">saved results</a>, then reverse the comparison. These hashes should match. Exact copies that preserve the identifier are outside this test. See the <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/integration/local-console/registration/quantum/README.md#reproduce">reproduction steps</a>.</p>
+          </details>
         </section>
 
         <section id="sources">
           <h2>Manifesto &amp; R2</h2>
-          <p>The <a href="https://github.com/cawdevelopment/manifesto/blob/main/README.md">manifesto ↗</a> describes the proposed network. The recovered <a href="https://github.com/Xubu-Trad/caw-lab/blob/canon/layers/R2-020_hex_transposition/MESSAGE.md">R2 text ↗</a> calls for public review and agreement. Recovering the text leaves its authorship unverified.</p>
-          <p>Use the <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/sources/MANIFESTO_REQUIREMENTS.tsv">requirement map ↗</a> to trace an interpretation to its source. For example, the local username test sends tokens to a sink and leaves supply unchanged. The required burn mechanism remains disputed in <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/sources/SPEC_CONFLICTS.md#c-001">C-001 ↗</a>.</p>
+          <p>The <a href="https://github.com/cawdevelopment/manifesto/blob/main/README.md">manifesto</a> describes the proposed network. The recovered <a href="https://github.com/Xubu-Trad/caw-lab/blob/canon/layers/R2-020_hex_transposition/MESSAGE.md">R2 text</a> calls for public review and agreement. Recovering the text leaves its authorship unverified.</p>
+          <p>Use the <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/sources/MANIFESTO_REQUIREMENTS.tsv">requirement map</a> to trace an interpretation to its source. For example, the local username test sends tokens to a sink and leaves supply unchanged. The required burn mechanism remains disputed in <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/sources/SPEC_CONFLICTS.md#c-001">C-001</a>.</p>
+          <p>The manifesto’s main text directs the full like and reCAW fees to the original poster. The appendix gives the poster 80% for a like and 50% for a reCAW, with the remainder going to other stakers. The <a href="../tech/index.html#explore">fee calculator</a> uses the appendix. See the open question in <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/sources/SPEC_CONFLICTS.md#c-002">C-002</a>.</p>
         </section>
 
         <section id="release">
           <h2>Releases</h2>
           <dl>
-            <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/release/sepolia/README.md">Sepolia preparation ↗</a> <span class="tag">Blocked</span></dt>
-            <dd><code>research/deployment-bound-sepolia</code> is a working branch. The local contracts still depend on chain 1337. A test token, public deployment and independent replay are pending. The planned entrance is <code>testnet.cawmmunity.tech</code>. Mainnet release and community acceptance remain open.</dd>
+            <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/release/sepolia/README.md">Sepolia preparation</a> <span class="tag">Blocked</span></dt>
+            <dd><code>research/deployment-bound-sepolia</code> is a working branch. The local rehearsal uses a <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/integration/local-console/registration/sepolia/TestCaw.sol">test token</a>. Running Anvil with Sepolia’s chain ID only exercises a local network. Public deployment and independent replay are pending. The proposed entrance is <code>testnet.cawmmunity.tech</code>.</dd>
             <dd>Use Node.js 24.20.0 from the checkout root to check the preparation record offline. Expect <code>BLOCKED</code> and <code>deploymentEnabled: false</code>. A successful check means the record matches the local inputs.</dd>
           </dl>
           <pre><code>node release/sepolia/check.mjs</code></pre>
           <dl>
-            <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/releases/tag/operator-sample-pr36-v1">Operator sample #36 ↗</a> <span class="tag">Historical</span></dt>
-            <dd>This separate release contains a disposable-chain feed pinned to block 70. Use its <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/docs/PR36_OPERATOR_SAMPLE.md">replay instructions ↗</a> with the exact tagged revision.</dd>
+            <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/releases/tag/operator-sample-pr36-v1">Operator sample #36</a> <span class="tag">Historical</span></dt>
+            <dd>This separate release contains a disposable-chain feed pinned to block 70. Use its <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/docs/PR36_OPERATOR_SAMPLE.md">replay instructions</a> with the exact tagged revision.</dd>
           </dl>
         </section>
 
         <section id="review">
           <h2>Contributing</h2>
-          <p>Pick an <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues">open issue ↗</a>. Record the commit, environment, relevant requirement, smallest reproduction, expected result and observed result. Include failures and skipped checks. Omit personal data and secrets.</p>
-          <a class="more" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/CONTRIBUTING.md">Contribution guide ↗</a>
+          <p>Pick an <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues">open issue</a>. Record the commit, environment, relevant requirement, smallest reproduction, expected result and observed result. Include failures and skipped checks. Omit personal data and secrets.</p>
+          <a class="more" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/CONTRIBUTING.md">Contribution guide</a>
         </section>
 
         <section id="hosting">
@@ -116,7 +139,7 @@ printf '%s  %s\n' "$hash" "$packet" | sha256sum -c -</code></pre>
 node sites/build.mjs --check</code></pre>
           <p>Each folder under <code>sites/dist/</code> is a complete static site with its own home page and a local copy of the companion page. Open either <code>index.html</code> directly or serve its folder as the web root. No build service, API or wallet is required.</p>
           <p>Keep the reviewed source, commit ID and <code>sites/SHA256SUMS</code> separately. To restore, rebuild from that revision and compare the files to your retained hashes before switching hosts.</p>
-          <a class="more" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/sites/README.md">Operator instructions ↗</a>
+          <a class="more" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/sites/README.md">Operator instructions</a>
         </section>
       </article>
     </div>
@@ -124,7 +147,7 @@ node sites/build.mjs --check</code></pre>
   <footer class="wrap">
     <span>cawmmunity.codes</span>
     <a href="../tech/index.html">Project home</a>
-    <a href="#top">Back to top ↑</a>
+    <a href="#top">Back to top</a>
   </footer>
 </body>
 </html>

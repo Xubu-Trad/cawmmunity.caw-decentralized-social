@@ -1,0 +1,78 @@
+{
+  "scope": "local Anvil only",
+  "publicSepolia": "NOT RUN",
+  "chainId": 11155111,
+  "testToken": "0xC1fdB28f4Aa8d5660EEA39cBe6Ea956C5274E059",
+  "registry": "0x9A5b12b0eE249c54e4A91E16B53e9D56511052E2",
+  "name": "hunter01",
+  "owner": "0xfE00F324b589a12Fbd55897B24D94C44A2E3c1C1",
+  "feeRaw": "1000000000000000000000000",
+  "sink": "0xdEAD000000000000000042069420694206942069",
+  "supplyRaw": "20000000000000000000000000000000000",
+  "remainingAllowance": "0",
+  "grantRaw": "2000000000000000000000000000000",
+  "grantCount": 2,
+  "grantLimit": 10000,
+  "creationHash": "0x29c8dc67f3d57c6c97060b0552358c460987d4a7fa75ff11f4b98b46ffd4ce4c",
+  "wrongChainSimulation": "TEST_CHAIN_ONLY",
+  "receipts": {
+    "TestCaw": {
+      "transaction": "0xfbd5f0bea2cd8b3c5cc7c543b370dfee929554e6b60b3a783b762dbbf7372836",
+      "block": 1,
+      "blockHash": "0x67276d280530407ef444d49a5e7df0f1d37f4004e9020b2f75d4a21c8deb201e",
+      "status": 1,
+      "gasUsed": "609308",
+      "gasPaidWei": "609308000000000",
+      "runtimeHash": "0x00509ca7bafaa5dd4b946522dd8c4c6f341eb73306120262525e0c225263c37f"
+    },
+    "claim": {
+      "transaction": "0xd0274a3222b0d37bc805051c99746855a038b127505d07394adda1378af04dbf",
+      "block": 2,
+      "blockHash": "0x48fbbe23a0ea7a5207210a1faf13070e80f902f252a704084a8a425a45a70817",
+      "status": 1,
+      "gasUsed": "95496",
+      "gasPaidWei": "84043887338232"
+    },
+    "repeatClaim": {
+      "transaction": "0x2ae09ba33b6769fce300f0137920225c000c24aaccc7fc70c116b46a42be3b98",
+      "block": 3,
+      "blockHash": "0xfa70a367b0ee3f659ef7442a32df21258c75ad8f6f6283f881f48f288b1f35dc",
+      "status": 0,
+      "gasUsed": "23530",
+      "gasPaidWei": "18136176616610"
+    },
+    "secondClaim": {
+      "transaction": "0xbfeffa0b02ac448fc0a73b370330e0c06b76245744ac851a7f40743f2d2b38b4",
+      "block": 4,
+      "blockHash": "0xc6d60c1a911e9400c25471e99f55a8fee6b7c78bd15b117fdbadbccf23b5fbf0",
+      "status": 1,
+      "gasUsed": "78396",
+      "gasPaidWei": "52883851797828"
+    },
+    "UsernameRegistration": {
+      "transaction": "0x3495a5662bddfdcd3162c6cb15f4dc523b8c8722dcf907ccfdcc800a92010bbb",
+      "block": 5,
+      "blockHash": "0x5c9a2cf4c2a43eeb783874f5365bcf430f4abff7026c0fc303d13ff117ceee9a",
+      "status": 1,
+      "gasUsed": "1513146",
+      "gasPaidWei": "893803802948604",
+      "runtimeHash": "0xb2ff74f215493ec55f05ea6c52871f4404d1f575c6aefd9ccfc7354d380ab791"
+    },
+    "approve": {
+      "transaction": "0x227882acf78eddf7d6d1d2e88cb3fa478c2eea37459207ae97b05671ae2538b8",
+      "block": 6,
+      "blockHash": "0x970b88474a5ba4c475f49881b285004548d90dbb15105e7c8dd615d0c76172dd",
+      "status": 1,
+      "gasUsed": "46401",
+      "gasPaidWei": "24328238859393"
+    },
+    "register": {
+      "transaction": "0xf4ac8b47d2e6fc6784bae8c986d19ea633a59e02f436afd50f2d0f1061df0f0a",
+      "block": 7,
+      "blockHash": "0x1a8392eef3692fa90c7dcbc3cfd8184aa452c75575a37720324fa2cbc8502259",
+      "status": 1,
+      "gasUsed": "134397",
+      "gasPaidWei": "61684043925285"
+    }
+  }
+}

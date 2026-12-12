@@ -20,11 +20,11 @@ test('the reviewed input set reproduces a blocked report with the historical mis
   const report = checkCandidate(bytes);
   assert.equal(report.sepolia, 'BLOCKED');
   assert.equal(report.deploymentEnabled, false);
-  assert.equal(report.localInputsChecked, 17);
+  assert.equal(report.localInputsChecked, 27);
   assert.equal(report.capturedTokenRuntimeKeccak256, plan.localOnly.capturedTokenRuntimeKeccak256);
   assert.equal(report.exactUnpatchedRuntimeMatch, false);
   assert.deepEqual(report.blockers, plan.blockers);
-  assert.equal(report.candidateSha256, '387ac9920440d838f652c8ca0f0ac166129988af8cfa311cbad822bbdbfe13e0');
+  assert.equal(report.candidateSha256, '973d7e8a45bb33f71cfbb0ece6599a73d0824f6459415314f188bf3dd7fa1fae');
 });
 
 test('chain substitutions, host changes and removing blockers are rejected', () => {
@@ -93,4 +93,12 @@ test('CLI distinguishes local consistency, blocked readiness and invalid invocat
   assert.equal(JSON.parse(gate.stdout).sepolia, 'BLOCKED');
   assert.equal(run('--deploy').status, 1);
   assert.equal(run('--require-ready', '--force').status, 1);
+});
+
+test('A rehearsal cannot attest a public deployment or change the reviewed limits', () => {
+  for (const key of Object.keys(plan.rehearsal)) {
+    reject(p => { delete p.rehearsal[key]; });
+    reject(p => { p.rehearsal[key] = word; });
+  }
+  reject(p => { p.rehearsal.address = address; });
 });

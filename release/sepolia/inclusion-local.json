@@ -1,0 +1,1 @@
+{"scope":"local proof fixture","count":258,"published":[0,1,7,15,16,127,128,255,256,257],"depths":[2,2,2,2,2,2,4,4,4,4],"gas":[114878,122158,131769,134210,123170,141315,165649,184630,139199,140156],"single":true,"pair":true,"typed":true,"legacy":true,"negativeCases":15,"builderRejections":4,"expiredCacheRetained":true}
