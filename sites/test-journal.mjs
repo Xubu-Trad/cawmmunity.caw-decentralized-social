@@ -24,6 +24,7 @@ assert.equal(Object.keys(chapters).length, 5);
 assert.equal(topics.length, 29);
 assert.equal(new Set(ids).size, topics.length);
 const routes = new Set(['theme', 'architecture', '#journal', '#journal/thread', '#journal/receiver',
+  '#journal/following', '#journal/threads', '#journal/profile',
   ...ids.map(id => '#boards/' + id), ...[...posts, ...thread, ...receiver].flatMap(post =>
     ['#journal/' + post.id, '#journal/author/' + post.author])]);
 const home = read('sites/tech/index.html');

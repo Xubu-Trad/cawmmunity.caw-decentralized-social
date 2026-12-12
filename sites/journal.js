@@ -24,12 +24,12 @@ function journalData() {
   // open a reading view, a local setup guide, a calculator or the theme picker.
   const chapters = {
     'The Hunt': [
-      ['jr', 'feed', 'Hunter’s Journal', 'Read the sample feed.', '#journal', 'Open the Journal'],
-      ['fl', 'following', 'Following', 'In the local app, following a name brings its posts into your personal feed. Here you can read both posts from @signal together.', '#journal/author/signal', 'Read @signal'],
-      ['th', 'threads', 'Threads', 'A public reply refers to an earlier post. In this sample, a desktop user starts a thread and a mobile user replies.', '#journal/thread', 'Read the thread'],
-      ['by', 'conversation', 'By the Lamplight', 'A conversation can branch when someone replies to a reply. Follow @evergreen and @nightowl through a three-post exchange.', '#journal/thread', 'Open the conversation'],
-      ['wd', 'compose', 'Writing Desk', 'The local composer counts up to 420 characters. See the full test post at that limit, or use the browser simulation to try writing your own.', '#journal/receiver-limit', 'Inspect the 420-character post'],
-      ['id', 'profile', 'Hunter’s Record', 'A profile collects public posts under a username. Open the example to see what @pioneer published.', '#journal/author/pioneer', 'View @pioneer']
+      ['jr', 'feed', 'Hunter’s Journal', 'Read the latest posts from every board.', '#journal', 'Open the Journal'],
+      ['fl', 'following', 'Following', 'Choose Follow beside a name in the Journal to collect their posts and reCAWs in one place.', '#journal/following', 'See who you follow'],
+      ['th', 'threads', 'Threads', 'Look through the conversations that have already drawn a reply. Pick a post to join its thread.', '#journal/threads', 'Browse conversations'],
+      ['by', 'conversation', 'By the Lamplight', 'A conversation can branch when someone replies to a reply. Follow @evergreen and @nightowl through a three-post exchange.', '#journal/thread', 'Read the sample conversation'],
+      ['wd', 'compose', 'Writing Desk', 'A post can be up to 420 characters. The counter above includes spaces and line breaks.', '#journal/receiver-limit', 'Read a 420-character sample'],
+      ['id', 'profile', 'Hunter’s Record', 'Choose a public name, add a portrait and write a few lines about yourself.', '#journal/profile', 'Open my profile']
     ],
     'The Workshop': [
       ['wk', 'workshop', 'The Workshop', 'The local portal lets you register a name, manage its balance and review transactions on a disposable chain.', 'architecture', 'Read the review version guide'],
@@ -60,7 +60,7 @@ function journalData() {
       ['ck', 'flock', 'The flock', 'In the local Journal, tapping the banner replays the flight of three digital crows. The public Journal uses the artwork of your selected theme.', '#journal', 'Visit the Journal'],
       ['sk', 'flight', 'In flight', 'The local Journal’s three crows trace the CAW emblem. The newer local app lets you replay their flight across the banner.', '#journal', 'Visit the Journal'],
       ['co', 'palette', 'Colors', 'Choose a preset to change the artwork and accent color across the Journal and Boards.', 'theme', 'Choose a theme'],
-      ['ct', 'custom', 'Custom theme', 'The full local app lets you choose a custom tint. Here you can switch between illustrated presets.', 'theme', 'Browse the presets']
+      ['ct', 'custom', 'Custom theme', 'Open Create your own theme to pair an illustration with your choice of paper and accent. Give it a name to save it in this browser.', 'theme', 'Design a theme']
     ]
   };
   return {posts, thread, receiver, chapters};
@@ -238,8 +238,9 @@ function mountJournal({posts, thread, receiver, chapters}) {
         <img alt="" data-topic="${scene}">
         <div class="kicker">${id==='journal' && !live ? 'Archive · Test samples' : 'Community · Public alpha'}</div>
         <h1 tabindex="-1">${title}</h1>
-      </div>${content}
+      </div>
       ${live || (id === 'boards' && board) ? '<div class="commons" aria-live="polite"></div>' : ''}
+      ${content}
       ${localOption(id, path)}
       <nav class="reader-end" aria-label="Explore CAW">
         <a class="reader-home" href="#top">← Home</a>

@@ -136,6 +136,7 @@ def exercise(amber, indigo, origin):
     publish(amber, note)
     press(amber.locator('header a[href="#boards"]'))
     press(amber.locator('a[data-topic="threads"]').first)
+    expect(commons(amber).locator("#ink")).to_be_in_viewport()
     topic = "Did anyone see three crows at sunrise?"
     publish(amber, topic)
     expect(commons(amber)).not_to_contain_text(note)

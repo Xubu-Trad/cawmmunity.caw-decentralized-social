@@ -99,6 +99,7 @@
       const verb = state.focus ? 'Reply' : 'Post';
       return `<div class="writing-desk">
         <label for="ink">${avatar(state.me)} @${escape(state.me.name)} <small>${state.focus?'Reply to @'+escape(state.focus.name):'Write in '+escape(label(board||'feed'))}</small></label>
+        ${board==='messages' ? '<p>This is a public board about Whispers. Keep private messages in the encrypted local app.</p>' : ''}
         <textarea rows="3" id="ink" placeholder="What’s on your mind?" dir="auto">${escape(value)}</textarea>
         <div class="note-actions"><small>Public · No CAW fee</small><span id="count">${[...value].length} / 420</span>
         <button type="button" class="primary" data-act="publish">${verb}</button></div></div>`;
