@@ -13,9 +13,10 @@ if (!['--build', '--record', '--check'].includes(mode) || process.argv.length > 
 }
 const checking = mode === '--check';
 const names = ['tech', 'codes'];
-const assets = ['crow.svg', 'ledger.svg', 'mark.svg', 'style.css', 'tools.js'];
+const assets = ['crow.svg', 'ledger.svg', 'mark.svg', 'style.css', 'tools.js',
+  'journal.js', 'journal.css', 'intro.js', 'intro.css'];
 for (const site of names) {
-  for (const preset of ['dream', 'xubu', 'eileen', 'cipher', 'gilgamesh', 'enkidu', 'shiba']) {
+  for (const preset of ['dream', 'hunter', 'xubu', 'eileen', 'cipher', 'gilgamesh', 'enkidu', 'shiba']) {
     assets.push(site + '-' + preset + '.webp');
   }
 }

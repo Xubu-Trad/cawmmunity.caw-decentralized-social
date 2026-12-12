@@ -13,7 +13,7 @@ if (['cawmmunity.tech', 'cawmmunity.codes'].includes(location.hostname)) {
 // A theme changes the illustrations and ink, never the release or calculator inputs.
 function gallery() {
   const presets = new Map([
-    ['dream', 'A Hunter’s Dream'], ['xubu', 'Xubu Trad'], ['eileen', 'Eileen the Crow'],
+    ['dream', 'A Hunter’s Dream'], ['hunter', 'Male Alt'], ['xubu', 'Xubu Trad'], ['eileen', 'teh crow'],
     ['cipher', 'White Hat'], ['gilgamesh', 'Gilgamesh'], ['enkidu', 'Enkidu'], ['shiba', 'Shiba Inu']
   ]);
   const art = document.querySelector('[data-scene-art]');
@@ -27,22 +27,81 @@ function gallery() {
   modal.innerHTML = '<div class="between"><h2 id="gallery-title">Choose a theme</h2>' +
     '<button class="close" aria-label="Close themes">×</button></div><div class="visions"></div>';
   const choices = modal.querySelector('.visions');
+  const storageKey = 'caw.illustrations.v1';
+  let saved, presses = 0;
+  const found = new Set(['dream']);
+  try {
+    const state = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(state?.found)) {
+      for (const id of state.found) if (presets.has(id)) found.add(id);
+    }
+    if (found.has(state?.active)) saved = state.active;
+  } catch { /* Storage is optional. */ }
+  // A shareable cosmetic unlock. Each domain has its own storage.
+  const params = new URL(location.href).searchParams;
+  const requested = params.get('theme');
+  if (requested === 'hunter' && params.get('sigil') === '5') found.add('hunter');
+  function themeURL(href, id) {
+    const url = new URL(href);
+    url.searchParams.set('theme', id);
+    if (id === 'hunter') url.searchParams.set('sigil', '5');
+    else url.searchParams.delete('sigil');
+    return url.href;
+  }
+  function preview(button) {
+    const image = new Image();
+    image.alt = '';
+    image.src = base + button.dataset.preset + '.webp';
+    button.prepend(image);
+  }
   for (const [id, name] of presets) {
     const button = document.createElement('button');
-    button.dataset.preset = id;
-    button.textContent = name;
+    if (id === 'hunter' && !found.has(id)) {
+      button.dataset.unlock = id;
+      button.innerHTML = '<span class="moon-dots" aria-hidden="true">' + '<i></i>'.repeat(5) +
+        '</span>Moon silver<span class="moon-hint" aria-live="polite">Press 5 times to unlock</span>';
+    } else {
+      button.dataset.preset = id;
+      button.textContent = name;
+    }
     button.addEventListener('click', () => {
+      if (button.dataset.unlock) {
+        button.querySelectorAll('i')[presses++].classList.add('lit');
+        if (presses < 5) {
+          button.querySelector('.moon-hint').textContent = (5 - presses) + ' more to unlock';
+          return;
+        }
+        delete button.dataset.unlock;
+        button.dataset.preset = id;
+        button.textContent = name;
+        preview(button);
+      }
       select(id, true);
       if (/^https?:$/.test(location.protocol)) {
-        const url = new URL(location.href);
-        url.searchParams.set('theme', id);
-        history.replaceState(null, '', url);
+        history.replaceState(history.state, '', themeURL(location.href, id));
       }
       modal.close();
     });
     choices.append(button);
   }
   document.body.append(modal);
+  modal.addEventListener('keydown', event => {
+    const lock = choices.querySelector('[data-unlock]');
+    if (!lock || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault();
+    if (event.key === '5' && !event.repeat) {
+      event.preventDefault();
+      lock.focus();
+      lock.click();
+    }
+  });
+  modal.addEventListener('close', () => {
+    const lock = choices.querySelector('[data-unlock]');
+    if (!lock) return;
+    presses = 0;
+    lock.querySelectorAll('i').forEach(dot => dot.classList.remove('lit'));
+    lock.querySelector('.moon-hint').textContent = 'Press 5 times to unlock';
+  });
   modal.querySelector('.close').onclick = () => modal.close();
   modal.onclick = e => {
     const box = modal.getBoundingClientRect();
@@ -51,19 +110,11 @@ function gallery() {
     }
   };
   toggle.onclick = () => {
-    if (!choices.querySelector('img')) {
-      for (const button of choices.children) {
-        const preview = new Image();
-        preview.alt = '';
-        preview.src = base + button.dataset.preset + '.webp';
-        button.prepend(preview);
-      }
-    }
+    if (!choices.querySelector('img')) choices.querySelectorAll('[data-preset]').forEach(preview);
     modal.showModal();
     choices.querySelector('[aria-pressed="true"]').focus();
   };
   toggle.hidden = false;
-  const storageKey = 'caw.illustrations.v1';
   const companions = Array.from(document.links).filter(a =>
     (a.protocol === 'https:' && ['cawmmunity.tech','cawmmunity.codes'].includes(a.host) && a.host !== location.host) ||
     (a.origin === location.origin && a.pathname !== location.pathname && /\/(tech|codes|index)\.html$/.test(a.pathname)));
@@ -75,29 +126,20 @@ function gallery() {
     if (other !== companionArt.src) companionArt.src = other;
     art.alt = id === 'dream' ? originalAlt : presets.get(id) +
       (document.body.classList.contains('docs') ? ' studying a manuscript by candlelight.' : ' overlooking a moonlit city of spires.');
+    if (id === 'hunter') art.alt = document.body.classList.contains('docs')
+      ? 'A silver-haired hunter and a crow study an open ledger beneath an eclipse.'
+      : 'A silver-haired hunter in a black feather mantle watches the moon over a garden of white flowers.';
     art.nextElementSibling.textContent = presets.get(id);
     toggle.setAttribute('aria-label', 'Choose a theme. Current theme is ' + presets.get(id));
     for (const b of choices.children) b.setAttribute('aria-pressed', String(b.dataset.preset === id));
     if (!remember) return;
-    for (const link of companions) {
-      const url = new URL(link.href);
-      url.searchParams.set('theme', id);
-      link.href = url.href;
-    }
+    for (const link of companions) link.href = themeURL(link.href, id);
+    found.add(id);
     try {
-      const found = new Set(['dream', id, ...known]);
       localStorage.setItem(storageKey, JSON.stringify({active:id, found:[...found]}));
-      known = [...found];
     } catch { /* The URL and links carry the choice when storage is unavailable. */ }
   }
-  let saved, known = [];
-  try {
-    const state = JSON.parse(localStorage.getItem(storageKey));
-    if (Array.isArray(state?.found)) known = state.found.filter(id => presets.has(id));
-    if (known.includes(state?.active)) saved = state.active;
-  } catch { /* Private browsing can disable persistence. */ }
-  const requested = new URL(location.href).searchParams.get('theme');
-  const id = presets.has(requested) ? requested : saved;
+  const id = presets.has(requested) && (requested !== 'hunter' || found.has(requested)) ? requested : saved;
   select(id || 'dream', Boolean(id));
 }
 gallery();

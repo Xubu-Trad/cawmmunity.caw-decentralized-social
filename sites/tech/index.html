@@ -11,17 +11,21 @@
   <title>community.CAW · A Hunter’s Dream</title>
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../journal.css">
+  <link rel="stylesheet" href="../intro.css">
   <script src="../tools.js" defer></script>
+  <script src="../intro.js" defer></script>
+  <script src="../journal.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap">
     <a class="brand" href="#top">cawmmunity<span>.tech</span></a>
     <nav aria-label="Main">
+      <a href="#journal">Journal</a>
+      <a href="#boards">Boards</a>
       <a href="#explore">Fees</a>
-      <a href="#project">Project</a>
       <a href="#status">Status</a>
-      <a href="#contribute">Contribute</a>
       <a class="switch" href="../codes/index.html">Developer guide</a>
     </nav>
     <button hidden id="theme-toggle" aria-haspopup="dialog">Theme</button>
@@ -36,7 +40,10 @@
           <a class="primary" href="#explore">Try the fee calculator</a>
           <a href="https://github.com/cawdevelopment/manifesto/blob/main/README.md">Read the manifesto</a>
         </div>
-        <small>Use test CAW. No wallet or payments.</small>
+        <div class="hero-meta">
+          <small>Use test CAW. No wallet or payments.</small>
+          <button id="replay-intro" type="button" hidden>Replay intro</button>
+        </div>
       </div>
       <figure class="scene">
         <img data-scene-art src="../tech-dream.webp" fetchpriority="high" alt="A feathered hunter watches over a moonlit garden of white flowers.">
@@ -159,8 +166,14 @@
   </main>
   <footer class="wrap">
     <span>cawmmunity.tech</span>
+    <a href="#project">Project</a>
+    <a href="#contribute">Contribute</a>
     <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/research/deployment-bound-sepolia">Source on GitHub</a>
     <a href="#top">Back to top</a>
   </footer>
+  <dialog id="caw-intro" aria-label="CAW opening sequence">
+    <canvas aria-hidden="true"></canvas>
+    <button id="skip-intro" type="button" autofocus>Skip intro</button>
+  </dialog>
 </body>
 </html>

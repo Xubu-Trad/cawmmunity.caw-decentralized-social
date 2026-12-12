@@ -19,6 +19,8 @@
     <a class="brand" href="#top">cawmmunity<span>.codes</span></a>
     <nav aria-label="Main">
       <a href="../tech/index.html">Project</a>
+      <a href="../tech/index.html#journal">Journal</a>
+      <a href="../tech/index.html#boards">Boards</a>
       <a href="#release">Sepolia</a>
       <a class="switch" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/research/deployment-bound-sepolia">GitHub</a>
     </nav>
@@ -70,7 +72,7 @@ npm start</code></pre>
             <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/public/deployment.json">Browser simulation</a></dt>
             <dd>The root server serves <code>public/</code>. The browser models social actions using fixtures. Its configuration disables wallet access.</dd>
             <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/integration/local-console/registration/OPERATOR.md">Local portal</a></dt>
-            <dd>On disposable chain 1337, contracts handle username registration, paid actions and withdrawals. For this separate setup, follow the operator guide’s Linux, Node.js 20.20.2, dependency and Anvil instructions before running <code>npm run social</code> from the root. Use only disposable test data.</dd>
+            <dd>On disposable chain 1337, contracts handle username registration, paid actions and withdrawals. Follow the operator guide’s Linux, Node.js 20.20.2, dependency and Anvil instructions before running <code>node integration/local-console/registration/test-caw-runtime.mjs --portal</code> from the root. Use only disposable test data. The <a href="../tech/index.html#journal">public Journal</a> and <a href="../tech/index.html#boards">Boards</a> show read-only examples separately from this local setup.</dd>
             <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/docs/POST_PEER_CHECKPOINT.md">History readers</a></dt>
             <dd>Readers locate a transaction and verify its receipt against a selected chain history. The operator must establish which checkpoint to trust.</dd>
           </dl>

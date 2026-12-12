@@ -1,5 +1,6 @@
 """Offline Playwright smoke checks for each self-contained static root."""
 import argparse
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -10,10 +11,22 @@ from playwright.sync_api import sync_playwright, expect
 PRESETS = ("dream", "xubu", "eileen", "cipher", "gilgamesh", "enkidu", "shiba")
 
 
+def press(control, width):
+    if width < 600:
+        control.tap(timeout=6000)
+    else:
+        control.click(timeout=6000)
+
+
+def capture(page, folder, label):
+    if folder:
+        page.screenshot(path=folder / (label + ".png"))
+
+
 def verify_page(page, name):
     page.wait_for_load_state("load")
     page.evaluate("Promise.all([...document.images].map(img => img.decode()))")
-    assert " ".join(page.locator("h1").inner_text().split()) == {
+    assert " ".join(page.locator("h1:visible").inner_text().split()) == {
         "tech": "CAW A Hunter’s Dream", "codes": "Developer guide"
     }[name]
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -25,9 +38,10 @@ def verify_page(page, name):
       a.origin === 'https://github.com' || (a.protocol === 'file:' &&
       (a.pathname !== location.pathname || document.getElementById(a.hash.slice(1)))))""")
     if name == "tech":
+        expect(page.locator("#caw-intro")).to_be_hidden()
         assert page.evaluate("""document.querySelector('#title span').getBoundingClientRect().right
             <= document.querySelector('#title').getBoundingClientRect().right + 1""")
-        page.locator(".primary").click()
+        page.locator('a.primary[href="#explore"]').click()
         assert page.url.endswith("#explore")
         assert page.locator("#total").inner_text() == "7,000"
         for action in ["recaw", "follow"]:
@@ -67,7 +81,8 @@ def verify_page(page, name):
 def run(browser, home, width, height, screenshots):
     root = Path(__file__).resolve().parent / "dist" / ("cawmmunity." + home)
     page = browser.new_page(viewport={"width": width, "height": height},
-                            has_touch=width < 600, is_mobile=width < 600, offline=True)
+                            has_touch=width < 600, is_mobile=width < 600, offline=True,
+                            reduced_motion="reduce")
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
@@ -88,10 +103,11 @@ def run(browser, home, width, height, screenshots):
     print("PASS", home, width)
 
 
-def local_domains(browser, width=1440, height=900):
+def local_domains(browser, width=1440, height=900, *, motion=False):
     """Serve the two named origins from local files without contacting either host."""
     dist = Path(__file__).resolve().parent / "dist"
     page = browser.new_page(viewport={"width": width, "height": height}, offline=True,
+                            reduced_motion="no-preference" if motion else "reduce",
                             service_workers="block", has_touch=width < 600, is_mobile=width < 600)
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -119,10 +135,10 @@ def canonical(browser, home):
     page.goto("https://cawmmunity." + home + "/")
     scene(page, "dream")
     page.locator(f'header nav a[href="https://cawmmunity.{other}/"]').click(timeout=3000)
-    assert page.url == "https://cawmmunity." + other + "/"
+    page.wait_for_url("https://cawmmunity." + other + "/", timeout=6000)
     if other == "tech":
         page.locator('a[href="https://cawmmunity.codes/#evidence"]').click()
-        assert page.url == "https://cawmmunity.codes/#evidence"
+        page.wait_for_url("https://cawmmunity.codes/#evidence", timeout=6000)
     assert not errors, errors
     page.close()
     print("PASS", home, "simulated canonical URLs")
@@ -151,25 +167,19 @@ def scene(page, preset):
     return src
 
 
-def themes(browser, home, width, height):
+def themes(browser, home, width, height, screenshots):
     page, errors = local_domains(browser, width, height)
     other = "codes" if home == "tech" else "tech"
     start, target = [f"https://cawmmunity.{site}/" for site in (home, other)]
     toggle = page.locator("#theme-toggle")
     dialog = page.get_by_role("dialog")
 
-    def activate(button):
-        if width < 600:
-            button.tap(timeout=4000)
-        else:
-            button.click(timeout=4000)
-
     def choose(preset):
-        activate(toggle)
+        press(toggle, width)
         expect(dialog).to_be_visible()
         expect(dialog.locator("button[data-preset]")).to_have_count(len(PRESETS))
         assert dialog.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
-        activate(dialog.locator(f'button[data-preset="{preset}"]'))
+        press(dialog.locator(f'button[data-preset="{preset}"]'), width)
         expect(dialog).to_be_hidden()
         return scene(page, preset)
 
@@ -179,9 +189,11 @@ def themes(browser, home, width, height):
     if home == "tech":
         page.locator('input[name="follow"]').check()
         expect(page.locator("#total")).to_have_text("37,000")
-    activate(toggle)
+    press(toggle, width)
+    expect(dialog.locator('button[data-preset="eileen"]')).to_have_text("teh crow")
     expect(dialog.locator("button[data-preset] img")).to_have_count(len(PRESETS))
     dialog.evaluate("el => Promise.all([...el.querySelectorAll('img')].map(img => img.decode()))")
+    capture(page, screenshots, f"{home}-{width}-themes")
     page.keyboard.press("Escape")
     expect(dialog).to_be_hidden()
     assert scene(page, "dream") == default
@@ -205,15 +217,15 @@ def themes(browser, home, width, height):
     assert scene(page, "xubu") == chosen
     fragment = "#rehearsal" if home == "tech" else "#explore"
     destination = target + "?theme=xubu" + fragment
-    activate(page.locator(f'a.passage[href="{destination}"]'))
+    press(page.locator(f'a.passage[href="{destination}"]'), width)
     page.wait_for_url(destination, timeout=6000)
     assert scene(page, "xubu") == target + f"{other}-xubu.webp"
     choose("enkidu")
-    activate(page.locator(f'header nav a[href="{start}?theme=enkidu"]'))
+    press(page.locator(f'header nav a[href="{start}?theme=enkidu"]'), width)
     page.wait_for_url(start + "?theme=enkidu", timeout=6000)
     scene(page, "enkidu")
     if home == "tech":
-        activate(page.locator(f'a[href="{target}?theme=enkidu#evidence"]'))
+        press(page.locator(f'a[href="{target}?theme=enkidu#evidence"]'), width)
         page.wait_for_url(target + "?theme=enkidu#evidence", timeout=6000)
         scene(page, "enkidu")
     page.goto(target)
@@ -221,6 +233,189 @@ def themes(browser, home, width, height):
     assert not errors, errors
     page.close()
     print("PASS", home, width, "seven scenes, persistence and cross-site presets")
+
+
+def hunter(browser, home, width, height, screenshots):
+    page, errors = local_domains(browser, width, height)
+    other = "codes" if home == "tech" else "tech"
+    start, target = [f"https://cawmmunity.{site}/" for site in (home, other)]
+    toggle = page.locator("#theme-toggle")
+    dialog = page.get_by_role("dialog")
+    unlock = dialog.locator('button[data-unlock="hunter"]')
+    earned = dialog.locator('button[data-preset="hunter"]')
+
+    def color():
+        return page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--neon').trim()")
+
+    page.goto(start + "?theme=hunter")
+    scene(page, "dream")  # The name on its own cannot skip the five presses.
+    original = color()
+    press(toggle, width)
+    expect(unlock).to_be_visible()
+    expect(unlock).to_contain_text("Press 5 times to unlock")
+    if width >= 600:
+        page.keyboard.press("5")
+        expect(unlock).to_contain_text("4 more to unlock")
+        page.keyboard.press("Escape")
+        press(toggle, width)
+        expect(unlock).to_contain_text("Press 5 times to unlock")
+    for remaining in (4, 3, 2, 1):
+        press(unlock, width)
+        expect(unlock).to_contain_text(f"{remaining} more to unlock")
+        expect(dialog).to_be_visible()
+        expect(earned).to_have_count(0)
+        expect(page.locator("html")).to_have_attribute("data-theme", "dream")
+    press(unlock, width)
+    expect(dialog).to_be_hidden()
+    assert scene(page, "hunter") == start + f"{home}-hunter.webp"
+    expect(page.locator(".scene figcaption")).to_have_text("Male Alt")
+    assert color() and color() != original
+    capture(page, screenshots, f"{home}-{width}-hunter")
+
+    page.goto(start)
+    scene(page, "hunter")
+    press(toggle, width)
+    expect(unlock).to_have_count(0)
+    expect(dialog.locator("button[data-preset]")).to_have_count(len(PRESETS) + 1)
+    press(dialog.locator('button[data-preset="dream"]'), width)
+    scene(page, "dream")
+    assert "sigil" not in page.url
+    press(toggle, width)
+    press(earned, width)
+    scene(page, "hunter")
+    destination = target + "?theme=hunter&sigil=5"
+    press(page.locator(f'header nav a[href="{destination}"]'), width)
+    page.wait_for_url(destination, timeout=6000)
+    assert scene(page, "hunter") == target + f"{other}-hunter.webp"
+    page.goto(target)
+    scene(page, "hunter")
+    assert not errors, errors
+    page.close()
+    print("PASS", home, width, "five presses, saved unlock and companion artwork")
+
+
+def opening(browser, width, height, screenshots):
+    page, errors = local_domains(browser, width, height, motion=True)
+    intro, canvas = page.locator("#caw-intro"), page.locator("#caw-intro canvas")
+    # Freeze the browser clock before load so even a slow renderer samples
+    # the same moments of the real requestAnimationFrame sequence.
+    epoch = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    page.clock.install(time=epoch)
+    page.clock.pause_at(epoch + timedelta(seconds=30))
+    page.goto("https://cawmmunity.tech/?theme=enkidu", wait_until="domcontentloaded")
+    expect(page.locator("html")).to_have_attribute("data-theme", "enkidu")
+    expect(intro).to_be_visible()
+    expect(canvas).to_be_visible()
+    expect(page.locator("#skip-intro")).to_be_visible()
+    assert intro.evaluate("""el => {
+      const rect = el.getBoundingClientRect();
+      return getComputedStyle(el).position === 'fixed' && rect.left <= 0 && rect.top <= 0 &&
+             rect.right >= innerWidth - 1 && rect.bottom >= innerHeight - 1;
+    }""")
+    frames = set()
+    prior = 0
+    for phase, ms in (("digital", 900), ("stone", 2500), ("smoke", 3580)):
+        page.clock.fast_forward(ms - prior)
+        prior = ms
+        expect(intro).to_have_attribute("data-phase", phase, timeout=7000)
+        if phase == "digital":
+            # Check the rendered color, allowing for gradients and antialiasing.
+            assert canvas.evaluate("""c => {
+              const ink = getComputedStyle(document.documentElement).getPropertyValue('--neon').trim();
+              const [r, g, b] = ink.slice(1).match(/../g).map(x => parseInt(x, 16));
+              const pixels = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+              let count = 0;
+              for (let i = 0; i < pixels.length; i += 4) {
+                if (Math.abs(pixels[i] - r) < 24 && Math.abs(pixels[i+1] - g) < 24 &&
+                    Math.abs(pixels[i+2] - b) < 24) count++;
+              }
+              return count > 100;
+            }""")
+        frame = page.screenshot()
+        frames.add(sha256(frame).hexdigest())
+        if screenshots:
+            (screenshots / f"tech-{width}-{phase}.png").write_bytes(frame)
+    assert len(frames) == 3
+    page.clock.resume()
+    expect(intro).to_be_hidden(timeout=7000)
+    scene(page, "enkidu")
+    press(page.locator("#replay-intro"), width)
+    expect(intro).to_be_visible()
+    press(page.locator("#skip-intro"), width)
+    expect(intro).to_be_hidden()
+    scene(page, "enkidu")
+    page.emulate_media(reduced_motion="reduce")
+    page.reload()
+    expect(intro).to_be_hidden()
+    scene(page, "enkidu")
+    assert not errors, errors
+    page.close()
+    print("PASS", "tech", width, "full-screen phases, automatic reveal, replay, skip and reduced motion")
+
+
+def destinations(browser, width, height, screenshots):
+    page, errors = local_domains(browser, width, height, motion=True)
+    start = "https://cawmmunity.tech/?theme=xubu"
+    journal, boards = page.locator("#journal"), page.locator("#boards")
+
+    def route(control, path):
+        press(control, width)
+        page.wait_for_url(start + "#" + path, timeout=6000)
+        expect(page.locator("h1:visible")).to_have_count(1)
+        expect(page.locator("#caw-intro")).to_be_hidden()
+        expect(page.locator("html")).to_have_attribute("data-theme", "xubu")
+        if path != "top":
+            panel = journal if path.startswith("journal") else boards
+            banner = panel.locator(".reader-banner img")
+            expect(banner).to_be_visible()
+            art = "tech" if path.startswith("journal") else "codes"
+            assert banner.evaluate("async img => { await img.decode(); return img.currentSrc; }").endswith(
+                f"/{art}-xubu.webp")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+    page.goto(start + "#explore")
+    route(page.locator('header a[href="#journal"]'), "journal")
+    expect(journal.locator("h1")).to_have_text("Hunter’s Journal")
+    expect(journal).to_contain_text("Read-only")
+    expect(journal.locator("[data-entry]")).to_have_count(4)
+    capture(page, screenshots, f"tech-{width}-journal")
+    route(journal.locator('a[href="#journal/seed-post"]').first, "journal/seed-post")
+    expect(journal.locator("h1")).to_have_text("Post by @pioneer")
+    route(journal.locator('a[href="#journal/author/pioneer"]').first, "journal/author/pioneer")
+    expect(journal.locator("h1")).to_have_text("@pioneer")
+    route(journal.locator('a[href="#journal/thread"]'), "journal/thread")
+    expect(journal.locator("[data-entry]")).to_have_count(3)
+    expect(journal).to_contain_text("Who else is testing the feed today?")
+    route(journal.locator('a[href="#journal/receiver"]'), "journal/receiver")
+    expect(journal.locator("[data-entry]")).to_have_count(2)
+    route(journal.locator('a[href="#journal/receiver-post"]').first, "journal/receiver-post")
+    expect(journal).to_contain_text("2,000")
+    expect(journal).to_contain_text("3,000")
+    route(journal.locator('a[href="#journal/receiver"]'), "journal/receiver")
+    route(journal.locator('a[href="#journal/receiver-limit"]'), "journal/receiver-limit")
+    expect(journal.locator('[data-body="receiver-limit"]')).to_have_text("A" * 420)
+    route(journal.locator(".reader-home"), "top")
+    scene(page, "xubu")
+
+    route(page.locator('header a[href="#boards"]'), "boards")
+    expect(boards.locator("h1")).to_have_text("Hunter’s Boards")
+    topics = boards.locator("a[data-topic]:visible")
+    expect(topics).to_have_count(29)
+    assert len(set(topics.evaluate_all("links => links.map(a => a.dataset.topic)"))) == 29
+    capture(page, screenshots, f"tech-{width}-boards")
+    boards.locator("#board-search").fill("Archives")
+    expect(topics).to_have_count(1)
+    route(boards.locator('a[data-topic="archive"]'), "boards/archive")
+    expect(boards.locator("h1")).to_have_text("The Archives")
+    page.reload()
+    expect(page.locator("#caw-intro")).to_be_hidden()
+    expect(boards.locator("h1")).to_have_text("The Archives")
+    route(boards.locator('a[href="#boards"]'), "boards")
+    route(boards.locator('a[data-topic="feed"]'), "journal")
+    expect(journal.locator("h1")).to_have_text("Hunter’s Journal")
+    assert not errors, errors
+    page.close()
+    print("PASS", "tech", width, "Journal, profile, thread, sample receipts, board filtering and deep links")
 
 
 if __name__ == "__main__":
@@ -232,7 +427,11 @@ if __name__ == "__main__":
         for site in ("tech", "codes"):
             canonical(chromium, site)
             for dimensions in [(1440, 900), (390, 844)]:
-                themes(chromium, site, *dimensions)
+                themes(chromium, site, *dimensions, args.screenshots)
+                hunter(chromium, site, *dimensions, args.screenshots)
+        for dimensions in [(1440, 900), (390, 844)]:
+            opening(chromium, *dimensions, args.screenshots)
+            destinations(chromium, *dimensions, args.screenshots)
         for dimensions in [(1440, 900), (390, 844), (320, 640), (820, 1000)]:
             for site in ("tech", "codes"):
                 run(chromium, site, *dimensions, args.screenshots)

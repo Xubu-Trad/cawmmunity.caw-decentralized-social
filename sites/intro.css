@@ -1,0 +1,35 @@
+/* Only the public entrance owns the full-screen opening. */
+/* Keep the default illustration from flashing before the saved theme loads.
+   The veil expires even if a script fails. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  body:not([data-intro-ready])::after {
+    content: ""; position: fixed; inset: 0; z-index: 5; pointer-events: none;
+    background: #03060b; animation: clear-veil .2s 1.5s forwards;
+  }
+  @keyframes clear-veil { to { visibility: hidden; opacity: 0 } }
+}
+html:has(#caw-intro[open]) { overflow: hidden }
+#caw-intro {
+  position: fixed; inset: 0; margin: 0; padding: 0; border: 0;
+  max-width: none; max-height: none; width: 100%; height: 100%; height: 100dvh;
+  overflow: hidden; background: transparent;
+}
+#caw-intro::backdrop { background: transparent; backdrop-filter: none }
+#caw-intro canvas { width: 100%; height: 100%; display: block }
+#skip-intro, #replay-intro {
+  cursor: pointer; color: var(--shine); background: none; border: 0;
+  font: .82rem/1.5 var(--mono); padding: .6rem .15rem;
+}
+#skip-intro {
+  position: absolute; bottom: max(1.5rem,env(safe-area-inset-bottom)); right: 5%;
+  background: #050910d9; border: 1px solid var(--seam); border-radius: 2px; padding: .7rem 1rem;
+}
+#skip-intro::after { content: " ››"; margin-left: .4rem }
+#skip-intro:hover, #replay-intro:hover { color: white; border-color: var(--shine) }
+#replay-intro::before {
+  content: ""; display: inline-block; border-block: .35rem solid transparent;
+  border-left: .55rem solid var(--neon); margin-right: .6rem; vertical-align: -.03rem;
+}
+.hero-meta { display: flex; align-items: center; flex-wrap: wrap; column-gap: 1.5rem }
+.hero-meta small { margin: 0 }
+header nav :is([href="#journal"],[href="#boards"]) { color: var(--shine) }

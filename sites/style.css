@@ -26,6 +26,7 @@ body, h1, h2, p, blockquote, fieldset, dl, dd { margin: 0 }
 [data-theme=enkidu], [data-preset=enkidu] { --neon: #a789ff }
 [data-theme=shiba], [data-preset=shiba] { --neon: #ff68bc }
 [data-preset=dream], [data-preset=xubu] { --neon: #39ff77 }
+[data-theme=hunter], [data-preset=hunter], [data-unlock=hunter] { --neon: #c1e7ff }
 body { background: radial-gradient(ellipse 56rem 39rem at 69% 10rem,var(--rule),transparent) }
 .wrap { width: min(89%, 1170px); margin: auto }
 a { color: var(--shine); text-decoration-thickness: 1px; text-underline-offset: .28em }
@@ -77,8 +78,9 @@ p + p, h2 + p, h2 + dl { margin-top: 1.1rem }
 /* SVG masks require CORS on file URLs. Regular images also work from a downloaded copy. */
 .hero > div::before, .mast::before, .scene figcaption::after {
   background: url(mark.svg) center / contain no-repeat;
-  filter: hue-rotate(var(--seal-angle,0deg));
+  filter: var(--seal-filter, hue-rotate(var(--seal-angle,0deg)));
 }
+[data-theme=hunter] { --seal-filter: hue-rotate(58deg) saturate(.5) brightness(1.15) }
 [data-theme=eileen] { --seal-angle: -90deg }
 [data-theme=cipher] { --seal-angle: 34deg }
 [data-theme=gilgamesh] { --seal-angle: -117deg }
@@ -144,7 +146,23 @@ dialog h2 { font-size: clamp(1.6rem,5vw,2.3rem) }
   color: white; cursor: pointer; padding: .9rem; text-align: left; background: black; display: flex;
   align-items: end; font: 1.2rem var(--serif); text-shadow: 0 1px 3px black;
 }
-.visions button:first-child { grid-column: 1 / -1; min-height: 135px }
+.visions button { touch-action: manipulation }
+.visions [data-unlock] {
+  color: var(--neon); background: radial-gradient(ellipse at 80% 0%, #344759, #101a28 50%, #070c14);
+  border: 1px solid #c1e7ff66; display: flex; align-items: flex-start; flex-direction: column;
+  justify-content: flex-end; gap: .3rem; user-select: none;
+}
+.visions [data-unlock]::after {
+  content: ""; position: absolute; top: .65rem; right: .8rem;
+  width: 1.7rem; aspect-ratio: 1; border-radius: 50%;
+  box-shadow: inset .44rem -.22rem var(--neon); filter: drop-shadow(0 0 8px #c1e7ff99);
+}
+.moon-dots { display: flex; gap: .55rem; margin: .25rem .16rem }
+.moon-dots i { width: .44rem; aspect-ratio: 1; border: 1px solid; transform: rotate(45deg) }
+.moon-dots i.lit { background: currentColor; box-shadow: 0 0 8px currentColor }
+.moon-hint { color: #d9eeff; font: .75rem/1.25 var(--mono); letter-spacing: 0 }
+.visions [data-preset]::before { box-shadow: inset 0 -2px var(--neon) }
+.visions [data-preset=hunter] img { object-position: 82% 32% }
 .visions img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 23%; z-index: -2 }
 .visions button::before { content: ""; position: absolute; inset: 0; background: linear-gradient(28deg,#03050a 1%,transparent 75%); z-index: -1 }
 .visions button:hover, .visions [aria-pressed=true] { border-color: var(--neon); color: white }
