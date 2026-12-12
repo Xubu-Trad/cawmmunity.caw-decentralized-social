@@ -8,12 +8,18 @@ const config = await fetch('/config').then(res=>{
   return null;
 });
 if(!config)throw Error('Unable to load the local deployment.');
+if(config.persistent){
+  $('local-retention').textContent='Use a test wallet. Names, posts and encrypted messages stay on this computer across restarts. Save a recovery code before switching browsers.';
+  document.querySelector('#wallet-page .badge').textContent='Local chain 1337 · Saved';
+}
+let socialUI;
+$('wallet-page').hidden=!!config.actions;
 const verifyPayment=config.actions?(await import('/payment-evidence.mjs')).verifyPayment:null;
 const formatAmount=wei=>{
   const [whole,fraction]=formatEther(wei).split('.');
   return BigInt(whole).toLocaleString('en-US')+(fraction==='0'?'':'.'+fraction);
 };
-for(const [label,value] of Object.entries({'Local RPC':config.endpoint,Registry:config.registry,Token:config.token,'Burn address':config.sink})){
+for(const [label,value] of Object.entries({'Local RPC':config.endpoint,Registry:config.registry,Token:config.token,'Local sink':config.sink})){
   const term=document.createElement('dt'),description=document.createElement('dd');
   term.textContent=label;description.textContent=value;$('network').append(term,description);
 }
@@ -100,6 +106,7 @@ function refresh(){
   $('connection').textContent=account?'Connected':'Disconnected';
   $('connect').textContent=account?'Refresh wallet':'Connect wallet';
   $('no-wallet').hidden=wallets.length>0;
+  $('enter-feed').hidden=!account||!config.actions;
   $('acting-as').textContent=$('name').value?'@'+$('name').value:'No username';
   $('approve').disabled ||= !review || review.approved;
   $('register').disabled ||= !review?.approved;
@@ -129,6 +136,7 @@ function reset(){
   clearOffer();
   for(const k of ['account','receipt','action-receipt','status'])$(k).textContent='';
   loadHistory();invalidate();
+  socialUI?.reset();
 }
 function addWallet(candidate,label){
   if(!candidate || typeof candidate.request!=='function')return;
@@ -159,13 +167,13 @@ window.addEventListener('eip6963:announceProvider',event=>{
 window.dispatchEvent(new Event('eip6963:requestProvider'));
 addWallet(window.ethereum);
 $('name').addEventListener('input',()=>{
-  clearOffer();invalidate();$('status').textContent='';$('receipt').textContent='';
+  socialUI?.nameChanged();clearOffer();invalidate();$('status').textContent='';$('receipt').textContent='';
 });
 async function check(){
   if (!wallet) throw Error('Open this portal in a browser with your local wallet enabled.');
   if (await wallet.request({method:'eth_chainId'})!=='0x539' ||
       (await wallet.request({method:'eth_getBlockByNumber',params:['0x0',false]}))?.hash!==config.genesis)
-    throw Error('Select the disposable chain at '+config.endpoint+' (chain ID 1337).');
+    throw Error('Select the local test chain at '+config.endpoint+' (chain ID 1337).');
   if(account && (await wallet.request({method:'eth_accounts'}))[0]?.toLowerCase()!==account.toLowerCase()) throw Error('Reconnect the selected wallet.');
 }
 function action(k,fn){
@@ -178,7 +186,7 @@ function action(k,fn){
     status.dataset.tone=local.dataset.tone='';
     status.textContent=local.textContent='';
     try{
-      await fn();
+      return await fn();
     }catch(e){
       if(version===walletVersion){
         status.dataset.tone=local.dataset.tone='error';
@@ -196,7 +204,7 @@ action('connect',async()=>{
   if(!wallet) throw Error('Enable a browser wallet to connect.');
   if(await wallet.request({method:'eth_chainId'})!=='0x539'){
     try{await wallet.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x539'}]});}
-    catch(e){if(e.code!==4902)throw e;await wallet.request({method:'wallet_addEthereumChain',params:[{chainId:'0x539',chainName:'Community CAW disposable',rpcUrls:[config.endpoint],nativeCurrency:{name:'Test ether',symbol:'ETH',decimals:18}}]});}
+    catch(e){if(e.code!==4902)throw e;await wallet.request({method:'wallet_addEthereumChain',params:[{chainId:'0x539',chainName:'Community CAW local',rpcUrls:[config.endpoint],nativeCurrency:{name:'Test ether',symbol:'ETH',decimals:18}}]});}
   }
   await check();await wallet.request({method:'eth_requestAccounts'});await check();
   const chosen=wallet,selected=getAddress((await chosen.request({method:'eth_accounts'}))[0]);
@@ -204,7 +212,7 @@ action('connect',async()=>{
   if(account && account!==selected)reset();
   provider=new BrowserProvider(chosen,undefined,{cacheTimeout:-1});account=selected;
   registry=new Contract(config.registry,registryAbi,provider); token=new Contract(config.token,tokenAbi,provider);
-  loadHistory();$('account').textContent=account;$('status').textContent=config.readOnly?'Connected. Funding is disabled.':'Connected. Use test funds if this wallet is new.';invalidate();
+  loadHistory();socialUI?.connected();$('account').textContent=account;$('status').textContent=config.readOnly?'Connected. Funding is disabled.':'Connected. Use test funds if this wallet is new.';invalidate();
 });
 action('fund',async()=>{await check();const a=account;invalidate();$('status').textContent='Funding local fixture wallet…';
   const res=await fetch('/fund/'+a,{method:'POST',headers:{'x-local-fixture':'1'}});if(!res.ok)throw Error(await res.text());$('status').textContent='Test funds ready. Review your name.';});
@@ -220,7 +228,7 @@ action('review',async()=>{invalidate();await check();const n=epoch,r=await snaps
   clearOffer();review=r;
   $('quote').textContent=['@'+r.name+' · '+formatAmount(r.price)+' test CAW',
     r.approved?'Existing allowance covers this price.':'Approve this amount for '+config.registry,
-    'Burn address '+config.sink,'NFT recipient '+account].join('\n');
+    'Local sink '+config.sink,'NFT recipient '+account].join('\n');
   $('status').textContent=r.approved?'Ready to register.':'Review the price, then approve it in your wallet.';});
 async function submit(kind){
   const r=review,n=epoch,version=walletVersion;await check();const fresh=await snapshot(r.name);
@@ -303,6 +311,9 @@ if(config.actions){
     $('argument-label').textContent={post:'Post text',like:'Original post transaction hash',recaw:'Original post transaction hash',follow:'Username to follow',deposit:'CAW amount',withdraw:'CAW amount'}[$('operation').value];
     invalidate();
   };
+  // Browser back from an independent tool can restore a select with no
+  // matching option. Start with an empty draft and a valid action.
+  if(!$('operation').value)$('operation').value='post';
   $('operation').onchange();
   const draft=new URLSearchParams(location.hash.slice(1));
   const kind=draft.get('draft'),hash=draft.get('post'),name=draft.get('name');
@@ -329,6 +340,7 @@ if(config.actions){
     }
     $('terms').textContent=(r.needsApproval?'Approval only. Review again to pay.':'Ready for signature.')+'\n'+r.summary;
     $('sign-action').textContent=r.needsApproval?'Approve exact amount':'Sign action';
+    return r;
   });
   async function showReceipt(record,p,version,wait){
     const {hash,sender,to,data,approval}=record;
@@ -352,6 +364,7 @@ if(config.actions){
     }
     $('action-receipt').textContent=(approval?'Approval mined. Review the action again.':'Action mined.')+' '+hash+'\n'+evidence+' · block '+rc.blockNumber+'\nWallet '+sender;
     $('status').textContent='';
+    return {hash,evidence,approval,block:rc.blockNumber};
   }
   $('action-history').onchange=()=>{$('action-receipt').textContent='';refresh();};
   action('recover-action',async()=>{
@@ -375,7 +388,7 @@ if(config.actions){
     if(version!==walletVersion)return;
     loadHistory(hash);
     $('action-receipt').textContent='Submitted '+hash;
-    try{await showReceipt(record,p,version,true);}
+    try{return await showReceipt(record,p,version,true);}
     catch(e){
       if(version===walletVersion && e.code==='TIMEOUT'){
         $('status').textContent='Timed out waiting for receipt. Recheck the saved hash.';
@@ -384,4 +397,48 @@ if(config.actions){
       throw e;
     }
   });
+  // Both views use one signer, the same review and the same receipt checks.
+  const setName=name=>{
+    if($('name').value===name)return;
+    $('name').value=name;
+    $('name').dispatchEvent(new Event('input'));
+  };
+  const api={
+    config,getAccount:()=>account,getWallet:()=>wallet,getName:()=>$('name').value,
+    getBalance:()=>$('balance').textContent,refreshBalance:balances,setName,actionInfo,
+    beginHandoff(){
+      if(busy)return false;
+      busy=true;
+      invalidate();
+      return true;
+    },
+    endHandoff(){busy=false;refresh();},
+    async review(kind,value,identity){
+      if(busy||!account)throw Error('Connect your wallet before reviewing this action.');
+      setName(identity);
+      $('operation').value=kind;
+      $('operation').onchange();
+      $('argument').value=value;
+      $('argument').oninput();
+      const result=await $('inspect-action').onclick();
+      if(!result || result!==actionReview)throw Error($('status').textContent||'Review changed. Try again.');
+      return result;
+    },
+    async sign(reviewed){
+      if(busy||!reviewed||reviewed!==actionReview)throw Error('The wallet or draft changed. Review again.');
+      const result=await $('sign-action').onclick();
+      if(!result)throw Error($('status').textContent||'Check the saved transaction in your wallet.');
+      return result;
+    },
+    cancel(){if(!busy)invalidate();}
+  };
+  try{
+    const {mountSocial}=await import('/social.mjs');
+    socialUI=mountSocial(api);
+  }catch(error){
+    $('wallet-page').hidden=false;
+    $('social').hidden=true;
+    $('status').textContent='Feed unavailable. Reload the page to try again.';
+    console.error(error);
+  }
 }

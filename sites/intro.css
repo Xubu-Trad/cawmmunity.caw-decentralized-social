@@ -16,16 +16,23 @@ html:has(#caw-intro[open]) { overflow: hidden }
 }
 #caw-intro::backdrop { background: transparent; backdrop-filter: none }
 #caw-intro canvas { width: 100%; height: 100%; display: block }
-#skip-intro, #replay-intro {
+#skip-intro, #intro-audio, #replay-intro {
   cursor: pointer; color: var(--shine); background: none; border: 0;
   font: .82rem/1.5 var(--mono); padding: .6rem .15rem;
 }
-#skip-intro {
-  position: absolute; bottom: max(1.5rem,env(safe-area-inset-bottom)); right: 5%;
+#skip-intro, #intro-audio {
+  position: absolute; bottom: max(1.5rem,env(safe-area-inset-bottom));
   background: #050910d9; border: 1px solid var(--seam); border-radius: 2px; padding: .7rem 1rem;
 }
+#skip-intro { right: max(5%,env(safe-area-inset-right)) }
+#intro-audio { left: max(5%,env(safe-area-inset-left)) }
+#intro-audio::before {
+  content: ""; display: inline-block; width: .48rem; height: .48rem; margin-right: .6rem;
+  border: 1px solid currentColor; border-radius: 50%; vertical-align: .05rem;
+}
+#intro-audio[aria-pressed="true"]::before { background: var(--neon); box-shadow: 0 0 .55rem var(--neon) }
 #skip-intro::after { content: " ››"; margin-left: .4rem }
-#skip-intro:hover, #replay-intro:hover { color: white; border-color: var(--shine) }
+#skip-intro:hover, #intro-audio:hover, #replay-intro:hover { color: white; border-color: var(--shine) }
 #replay-intro::before {
   content: ""; display: inline-block; border-block: .35rem solid transparent;
   border-left: .55rem solid var(--neon); margin-right: .6rem; vertical-align: -.03rem;

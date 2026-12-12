@@ -75,7 +75,7 @@ function mountJournal({posts, thread, receiver, chapters}) {
   const app = 'integration/local-console/registration/';
   const source = 'https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/8227fafe294509e6207565b59884ed52b2b85e87/';
   const groups = [
-    ['journal', 'Sample feed', posts, 'Sample posts from the browser simulation. All three names are fictional.', 'public/fixtures.json'],
+    ['journal/samples', 'Sample feed', posts, 'Sample posts from the browser simulation. All three names are fictional.', 'public/fixtures.json'],
     ['journal/thread', 'Conversation', thread, 'A scripted conversation from the desktop and mobile app test.'],
     ['journal/receiver', 'Saved posts', receiver, 'Two posts captured by a second reader on a local test chain. Payouts reflect that saved history.', app + 'samples/signed-receiver-feed/result.json']
   ];
@@ -91,7 +91,7 @@ function mountJournal({posts, thread, receiver, chapters}) {
 
   function syncTheme() {
     const art = main.querySelector('.reader-banner img');
-    if (art) art.src = views.get('boards').hidden ? hero.src : companion.src;
+    if (art) window.paintScene(art, art.dataset.topic);
     for (const link of main.querySelectorAll('[data-guide]')) {
       const url = new URL(guide.href);
       url.hash = link.dataset.guide;
@@ -200,13 +200,15 @@ function mountJournal({posts, thread, receiver, chapters}) {
     panel.querySelector('[role=status]').textContent = count ? count + (count === 1 ? ' topic' : ' topics') : 'No topics found';
   }
 
-  function localOption(id) {
+  function localOption(id, path) {
     const feed = id === 'journal';
-    return `<details class="reader-local">
-      <summary>Already running the newer app on this device?</summary>
-      <p>This link works only if you started the newer local app on this device at port 34736. The developer guide covers the earlier review version.</p>
-      <a href="http://127.0.0.1:34736/${feed ? '#feed' : '#/boards'}" target="_blank" rel="noopener noreferrer">Open local ${feed ? 'Journal' : 'Boards'} ↗</a>
-    </details>`;
+    const topic = Object.values(chapters).flat().find(row => 'boards/' + row[1] === path);
+    const route = feed ? '#feed' : topic ? '#/board/' + topic[1] : '#/boards';
+    return `<div class="reader-local">
+      <div><strong>Local EVM</strong><small>For NFT names, test payments and encrypted messages, run the <a data-guide="architecture">local app</a> on this device.</small></div>
+      <label>Port <input type="number" min="1024" max="65535" value="34736" id="evm-port"></label>
+      <a data-evm="${route}" href="http://127.0.0.1:34736/${route}" target="_blank" rel="noopener noreferrer">Open EVM ${feed ? 'Journal' : 'Boards'}</a>
+    </div>`;
   }
 
   function render() {
@@ -224,18 +226,25 @@ function mountJournal({posts, thread, receiver, chapters}) {
       (document.getElementById(path) || document.body).scrollIntoView();
       return;
     }
-    const [title, content] = id === 'journal' ? journal(path) : boards(path);
+    const part = path.split('/')[1] || '';
+    const board = Object.values(chapters).flat().find(row => row[1] === part);
+    const live = id === 'journal' && ['', 'post', 'profile', 'u', 'following', 'threads'].includes(part);
+    const scene = id === 'boards' ? board?.[1] || 'boards' :
+      ({u:'profile',profile:'profile',post:'thread',author:'profile',thread:'thread',threads:'threads',following:'following',receiver:'archive'})[part] || 'feed';
+    const [title, content] = live ? [part === 'profile' ? 'Your profile' : part === 'post' ? 'Conversation' : 'Hunter’s Journal', ''] :
+      id === 'journal' ? journal(path) : boards(path);
     panel.hidden = false;
     panel.innerHTML = `<div class="reader-banner">
-        <img alt="">
-        <div class="kicker">Read-only · Local alpha</div>
+        <img alt="" data-topic="${scene}">
+        <div class="kicker">${id==='journal' && !live ? 'Archive · Test samples' : 'Community · Public alpha'}</div>
         <h1 tabindex="-1">${title}</h1>
       </div>${content}
-      ${path === id ? localOption(id) : ''}
+      ${live || (id === 'boards' && board) ? '<div class="commons" aria-live="polite"></div>' : ''}
+      ${localOption(id, path)}
       <nav class="reader-end" aria-label="Explore CAW">
         <a class="reader-home" href="#top">← Home</a>
         <a href="#${id === 'journal' ? 'boards' : 'journal'}">${id === 'journal' ? 'Hunter’s Boards' : 'Hunter’s Journal'}</a>
-        <a data-guide="architecture">Run the review version ↗</a>
+        <a data-guide="architecture">Run the local app ↗</a>
       </nav>`;
     for (const body of panel.querySelectorAll('[data-body]')) {
       const post = [...posts, ...thread, ...receiver].find(p => p.id === body.dataset.body);
@@ -248,7 +257,22 @@ function mountJournal({posts, thread, receiver, chapters}) {
       filterBoards(input);
     }
     panel.querySelector('[data-reader-theme]')?.addEventListener('click', () => document.querySelector('#theme-toggle').click());
+    const port = panel.querySelector('#evm-port');
+    if (port) {
+      const link = panel.querySelector('[data-evm]');
+      const update = () => {
+        if (!port.value || !port.validity.valid) return link.removeAttribute('href');
+        link.href = 'http://127.0.0.1:' + port.valueAsNumber + '/' + link.dataset.evm;
+        try { sessionStorage.setItem('caw.port', port.value); } catch {}
+      };
+      try { port.value = sessionStorage.getItem('caw.port') || '34736'; } catch {}
+      port.addEventListener('input', update);
+      update();
+    }
     syncTheme();
+    if (id === 'boards') window.paintDirectory(panel);
+    const commons = panel.querySelector('.commons');
+    if (commons) window.openJournal(commons, path, id==='boards' ? board[1] : '', Object.values(chapters).flat());
     document.title = title + ' · CAW';
     panel.querySelector('h1').focus({preventScroll: true});
     window.scrollTo(0, 0);

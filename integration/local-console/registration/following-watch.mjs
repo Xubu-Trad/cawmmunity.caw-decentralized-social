@@ -176,6 +176,7 @@ if (new URLSearchParams(location.search).get('from') === 'wallet') {
   fetch('/config', {cache:'no-store'}).then(async response => {
     if (response.ok && (await response.json()).registry) {
       select('#wallet').hidden = false;
+      select('#back-boards').hidden = false;
       const name=new URLSearchParams(location.hash.slice(1)).get('name');
       if(!input.value && name && /^[a-z0-9]+$/.test(name)) input.value=name;
     }

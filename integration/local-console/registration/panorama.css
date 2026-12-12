@@ -1,0 +1,162 @@
+/* Alternate height is relative to a journal scene on this viewport. */
+:root {
+  --journal-height:clamp(224px,22vw,295px);
+  --art-tone:hue-rotate(var(--art-hue,0deg)) saturate(var(--art-sat,1));
+  --accent-mist:color-mix(in srgb,var(--pick,#39ff77) 15%,transparent);
+  --gilt:#d8c8a3;
+}
+[data-scene] { --ratio:1; --eye:40%; --scene-height:calc(var(--journal-height) * var(--ratio)) }
+:is([data-scene=following],[data-scene=threads],[data-scene=messages],[data-scene=compose],[data-scene=watch],[data-scene=transfer]) { --ratio:.75 }
+:is([data-scene=thread],[data-scene=profile],[data-scene=wallet],[data-scene=checkpoint]) { --ratio:1.2 }
+[data-panorama=half] [data-scene] { --ratio:.5 }
+[data-panorama=short] [data-scene] { --ratio:.75 }
+[data-panorama=tall] [data-scene] { --ratio:1.2 }
+[data-scene=messages] { --eye:35% }
+[data-scene=thread] { --eye:58% }
+[data-scene=feed] { --eye:28% }
+[data-scene=profile] { --eye:32% }
+[data-scene=wallet] { --image:url("./scene-wallet.png"); --eye:57% }
+[data-scene=watch] { --image:url("./scene-watch.png"); --eye:32% }
+[data-scene=checkpoint] { --image:url("./scene-checkpoint.png") }
+[data-scene=transfer] { --image:url("./scene-transfer.png"); --eye:24% }
+#social[data-view] .mast { min-height:var(--scene-height); padding:16px 22px 16px 3.8%; border-color:color-mix(in srgb,var(--rim) 75%,var(--gilt)) }
+#social .mast::before,#social .mast::after { content:none }
+#social .mast .brand { position:relative; z-index:1; filter:drop-shadow(0 2px 6px #01070a); gap:7px }
+#social[data-view] .mast .brand strong { font-size:clamp(3.1rem,min(7.45vw,calc(var(--scene-height) * .46)),6.55rem); letter-spacing:-.03em }
+#social[data-view] .mast .brand span { font-size:clamp(.72rem,1.18vw,1.05rem); letter-spacing:.14em }
+#social .mast .controls { position:relative; z-index:2 }
+.sky { position:absolute; inset:0; overflow:hidden; border-radius:inherit; isolation:isolate; background:#030b10 }
+.sky .panorama { position:absolute; width:100%; height:100%; inset:0; display:block; object-fit:cover; object-position:50% var(--eye); filter:var(--art-tone) }
+.sky::after,.landscape::after {
+  content:""; pointer-events:none; position:absolute; inset:0;
+  background:linear-gradient(90deg,#010608af,transparent 37%),linear-gradient(0deg,#000914aa,transparent 24%),
+    radial-gradient(ellipse at 43% 95%,var(--accent-mist),transparent 68%);
+  box-shadow:inset 0 0 0 4px #040a127d,inset 0 0 0 5px #eadabc44,inset 0 -1px 0 var(--light,#39ff77);
+}
+.sky canvas { position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none }
+#social .mast #fly {
+  position:absolute; inset:0; height:100%; width:100%; min-height:0; padding:0;
+  border:0; background:transparent; color:var(--shine); cursor:pointer; box-shadow:none;
+  z-index:2; display:block; outline-offset:-7px;
+}
+#social #fly span {
+  position:absolute; top:14px; right:16px; display:grid; place-items:center; width:42px; height:38px;
+  background:#041010d1; color:var(--shine); border:1px solid var(--seam); border-radius:50%; box-shadow:0 0 18px #04101070;
+}
+#social #fly svg { width:24px; height:22px; filter:drop-shadow(0 0 4px var(--light)) }
+#social .sky[data-flying] #fly svg { display:none }
+#social .sky[data-flying] #fly span::before { content:""; width:10px; height:10px; background:currentColor; border-radius:2px }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #social .mast #fly:hover { background:radial-gradient(circle 110px at var(--lantern-x,95%) var(--lantern-y,23%),var(--accent-mist),transparent) }
+  #social #fly:hover span { border-color:var(--light); box-shadow:0 0 18px var(--halo) }
+}
+#social .size-choice { display:flex; gap:12px; align-items:center; margin:12px 0 }
+#social .size-choice select { width:52%; padding:6px; font-size:.88rem }
+#social #palette { max-height:90dvh; overflow:auto }
+#social #palette .sample { height:clamp(55px,13vh,113px) }
+.delivery {
+  background:linear-gradient(105deg,var(--glint),transparent);
+  margin:16px 0; padding:15px 18px; border:1px solid var(--seam); border-radius:12px;
+  overflow-wrap:anywhere;
+}
+.delivery p { font-size:.9rem; color:var(--sub); margin:7px 0 0; line-height:1.5 }
+.delivery [role=status] { color:var(--shine) }
+.delivery button { margin:12px 0 0 }
+.delivery [role=status]:empty { display:none }
+
+.landscape,.portal #wallet-page .landscape {
+  min-height:var(--scene-height); display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+  position:relative; isolation:isolate; padding:clamp(20px,2.6vw,35px); border-radius:10px;
+  border:1px solid var(--seam,#275850); background:#040a0c; overflow:hidden; margin-bottom:24px;
+  color:#f5f2ea; text-shadow:0 2px 6px #010609;
+}
+.landscape::before,.portal #wallet-page .landscape::before {
+  content:""; position:absolute; inset:0; z-index:-2; background:var(--image) 50% var(--eye) / cover no-repeat;
+  filter:var(--art-tone);
+}
+.landscape::after,.portal #wallet-page .landscape::after {
+  z-index:-1; background:linear-gradient(90deg,#02070ceb,#041017b0 30%,transparent 66%),linear-gradient(0deg,var(--accent-mist),transparent 55%);
+}
+.landscape h1,.portal .landscape h1 { font:500 clamp(2rem,4vw,3rem)/1.12 Georgia,"Times New Roman",serif; letter-spacing:-.02em; margin:6px 0; color:#fffbf3 }
+.landscape>p:not(.eyebrow) { margin:2px 0; max-width:36ch; color:#edeff1; line-height:1.4 }
+.landscape>span,.landscape>.eyebrow,.landscape>a { color:var(--light,#9bffce) }
+.landscape>span,.landscape>.eyebrow { font:600 11px/1.5 monospace; text-transform:uppercase; letter-spacing:.16em }
+.landscape>a { margin-top:7px }
+@media (max-width:910px){
+  :root { --journal-height:202px }
+  #social[data-view] .mast { padding:13px 14px 13px 3.5% }
+  #social[data-view] .mast .brand span { letter-spacing:.1em; font-size:.73rem }
+}
+@media(max-width:730px){
+  :root { --journal-height:clamp(121px,33vw,185px) }
+  #social[data-view] .mast { padding:0; grid-template-rows:var(--scene-height) 49px; min-height:0 }
+  #social .mast .brand { gap:3px; margin-left:3.4% }
+  #social[data-view] .mast .brand strong { font-size:clamp(1.74rem,min(10.5vw,calc(var(--scene-height) * .45)),3.6rem) }
+  #social[data-view] .mast .brand span { font-size:clamp(.49rem,2.07vw,.73rem); letter-spacing:.07em; padding-top:3px }
+  .sky { bottom:49px; border-radius:9px 9px 0 0 }
+  .sky::after { background:linear-gradient(90deg,#010608a8,transparent 42%),linear-gradient(0deg,var(--accent-mist),transparent 60%); box-shadow:inset 0 0 0 3px #020b1066,inset 0 0 0 4px #d6e8cd44 }
+  #social #fly span { width:30px; height:30px; top:auto; bottom:7px; right:8px }
+  #social #fly svg { width:19px; height:18px }
+  #social .size-choice select { font-size:16px }
+  .landscape,.portal #wallet-page .landscape { padding:calc(var(--scene-height) - 24px) 17px 18px; min-height:0; margin-bottom:17px }
+  .landscape::before,.portal #wallet-page .landscape::before { background-position:70% var(--eye); bottom:auto; height:calc(var(--scene-height) + 25px) }
+  .landscape::after,.portal #wallet-page .landscape::after {
+    background:linear-gradient(180deg,transparent calc(var(--scene-height) - 58px),#040a0cc2 calc(var(--scene-height) - 10px),#040a0c calc(var(--scene-height) + 24px));
+  }
+  .landscape h1,.portal #wallet-page .landscape h1 { font-size:clamp(1.85rem,8vw,2.25rem) }
+}
+@media (prefers-reduced-motion:reduce) {
+  .sky *,#social .mast { transition:none }
+}
+
+/* Each decoded sheet supplies six independent painted panoramas. */
+.scene-plate {
+  position:absolute; inset:0; overflow:hidden; pointer-events:none;
+  container-type:size; isolation:isolate;
+}
+.scene-plate img,#social .scene-plate img,.portal .landscape .scene-plate img {
+  position:absolute; display:block; left:76%; max-width:none; min-width:0; height:auto; margin:0;
+  object-fit:fill; border:none; border-radius:0; padding:0;
+}
+.sky:has(.scene-plate) .panorama { visibility:hidden }
+.sky::after { z-index:1 }
+.sky canvas { z-index:2 }
+.sky canvas[hidden],#social #palette [hidden] { display:none }
+#social .mast #fly { z-index:3 }
+.sky:has(.scene-plate)::after { background:linear-gradient(90deg,#000308a6,#0104084d 24%,transparent 48%),linear-gradient(0deg,#03080f6b,transparent 23%) }
+.landscape .scene-plate { z-index:-2 }
+#social #palette { width:min(94vw,438px); border-radius:7px; border:1px solid color-mix(in srgb,var(--light) 40%,#837555); background:linear-gradient(130deg,var(--accent-mist),transparent 50%),#050b0deF; box-shadow:0 20px 90px #000a; backdrop-filter:blur(19px) }
+#social #palette::backdrop { background:#010406ad; backdrop-filter:blur(5px) }
+#social #palette h2 { font:normal clamp(21px,5vw,26px)/1.24 Georgia,serif; color:#fbefdb; letter-spacing:.012em }
+#social #palette .sample { isolation:isolate; position:relative; height:clamp(68px,14vh,117px); overflow:hidden; margin:11px 0 17px; border-block:1px solid #c8a46a70; background:linear-gradient(90deg,#020507,transparent),url('./dream.png') 64% 30%/cover }
+#palette .sample>.circuit-crow { display:none }
+#palette .sample strong { position:absolute; inset:0; display:flex; align-items:end; padding:12px; z-index:1; color:#fff6e2; text-shadow:0 2px 6px black; font:normal 18px/1.2 Georgia,serif; background:linear-gradient(55deg,#000d,transparent 70%) }
+#social #palette .swatches { gap:6px; padding:0 2px; justify-content:space-between }
+#social #palette [data-tint] {
+  width:clamp(34px,9.3vw,42px); height:clamp(34px,9.3vw,42px); border-radius:50%; position:relative; touch-action:manipulation;
+  min-height:0; border:3px solid #091112; outline:1px solid #a3baa457; padding:0;
+  background:radial-gradient(circle at 35% 23%,#fffd,transparent 16%),radial-gradient(circle at 51% 38%,var(--swatch) 34%,color-mix(in srgb,var(--swatch),black 60%) 92%); box-shadow:0 0 13px color-mix(in srgb,var(--swatch) 17%,transparent);
+  -webkit-touch-callout:none; user-select:none;
+}
+#social #palette [data-tint][aria-pressed=true] { outline-color:var(--swatch); box-shadow:0 0 14px color-mix(in srgb,var(--swatch) 45%,transparent) }
+#social #palette [data-tint][aria-pressed=true]::after { content:""; position:absolute; top:39%; left:39%; width:22%; height:22%; transform:rotate(45deg); background:#03090e; border:1px solid #ffffff94 }
+#social #palette [data-tint]:focus-visible { outline:2px solid #fff; outline-offset:4px }
+#social #palette [data-tint]:active { transform:scale(.89) }
+#social #palette .helper { margin:8px 0; line-height:1.5; min-height:1.5em }
+#social #palette .size-choice select { min-width:0; width:56% }
+#social #palette .actions { margin-top:12px }
+@media(max-width:730px){
+  .landscape .scene-plate { height:calc(var(--scene-height) + 25px) }
+  #social #palette .size-choice select { padding-left:4px; font-size:15px }
+  #social #palette .actions button { padding:8px 11px }
+}
+/* Let the sky return to the painting. The full banner remains a replay control. */
+#social #fly span { transition:opacity .4s ease }
+#social #fly:not(:focus-visible) span { opacity:0 }
+@media(hover:hover) {
+  #social #fly:hover span { opacity:1 }
+}
+@media(prefers-reduced-motion:reduce){
+  #social #fly span { transition:none }
+  #social #fly:not(:focus-visible) span { opacity:1 }
+}

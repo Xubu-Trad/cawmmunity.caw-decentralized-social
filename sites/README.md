@@ -1,11 +1,11 @@
-# community.CAW static sites
+# community.CAW websites and public Journal
 
 | Intended host | Source | Web root after build |
 | --- | --- | --- |
 | `cawmmunity.tech` | [Project entrance](tech/index.html) | `sites/dist/cawmmunity.tech/` |
 | `cawmmunity.codes` | [Developer guide](codes/index.html) | `sites/dist/cawmmunity.codes/` |
 
-Both sites work without a wallet or network provider. The public calculator uses the [manifesto appendix](../sources/primary/manifesto-pinned.md) for four example actions. It omits network gas and username registration. The receipt switch compares two views of the [local replay](../docs/POST_PEER_CHECKPOINT.md). The guide checks the SHA-256 of a selected [sample file](../integration/local-console/registration/samples/peer-check/located.json) in memory using Web Crypto. No file leaves the browser. The comparison establishes a byte match only. Run the separate receipt checks for inclusion.
+Neither site needs a wallet. The calculator uses the [manifesto appendix](../sources/primary/manifesto-pinned.md) for four example actions. It omits network gas and username registration. The receipt switch compares two views of the [local replay](../docs/POST_PEER_CHECKPOINT.md). The guide checks the SHA-256 of a selected [sample file](../integration/local-console/registration/samples/peer-check/located.json) in memory using Web Crypto. Receipt files stay in the browser. The comparison establishes a byte match only. Run the separate receipt checks for inclusion.
 
 Neither page sends transactions or connects to a blockchain node. The proposed `testnet.cawmmunity.tech` host has no application in this bundle. See the [Sepolia preparation record](../release/sepolia/README.md).
 
@@ -18,13 +18,13 @@ node sites/build.mjs
 node sites/build.mjs --check
 ```
 
-The first command writes 27 files per root. Each includes both HTML pages, three stylesheets, three scripts, three SVGs and sixteen WebP scenes. Each page links to a local companion copy by default. On the two canonical domains, the script directs companion links to the other domain over HTTPS and preserves section anchors. Mirrors, local previews and IPFS packages can stand alone under a subpath or open directly from disk. Source links lead to GitHub and require a network connection when followed. The branch can move, so record the exact commit you reviewed.
+The first command writes 43 assets per root. Both include a local companion page for offline viewing. On the two canonical domains, the script directs companion links to the other domain over HTTPS and preserves section anchors. The sample conversation and directory work offline. Shared posts require the public service described below. Record the commit you reviewed since the branch can move.
 
-The Theme menu pairs each public landscape with a different scene in the guide. Green Dream remains the default. Press Moon silver five times in the same picker session to unlock Male Alt. Five presses of the 5 key also work. The menu remembers unlocked artwork when local storage is available. A link to the companion site carries the current preset, including `?theme=hunter&sigil=5` for the unlocked scene. The marker is a shareable visual preference. The other preset IDs are `dream`, `xubu`, `eileen` (now labeled “teh crow”), `cipher`, `gilgamesh`, `enkidu` and `shiba`.
+The Theme menu pairs each public landscape with a different scene in the guide. Green Dream remains the default. Press Moon silver five times in the same picker session to unlock **A Hunters Dream 2**. Five presses of the 5 key also work. Companion links carry the preset, including `?theme=hunter&sigil=5` for the unlocked scene. The other IDs are `dream`, `xubu`, `eileen` (labeled “teh crow”), `cipher`, `gilgamesh`, `enkidu`, `shiba` and `punk` (Neon Cryptopunk). Name, save, rename or remove up to eight personal combinations of illustration, accent and background. These designs stay in browser storage on the current domain.
 
 The full-screen opening on the public homepage reads the current accent each time it plays. It ends automatically, on Escape or on Skip intro. Direct section links and reduced-motion preferences bypass autoplay. Replay intro is available on the homepage. With scripting disabled the original landscape, static guide and project text remain available.
 
-The public [Journal](https://cawmmunity.tech/#journal) and [Boards](https://cawmmunity.tech/#boards) are read-only. Their sample feed, test conversation, saved receipts and topic directory run entirely in the browser. Under each main view, an optional link opens the newer local app for people already running it on their own device at port 34736. The sites never contact that port automatically. The published review checkout has an earlier portal. Run `node --test sites/test-journal.mjs` to check the shipped samples and topic destinations. The test reports a skip for local-app comparisons if the newer directory and conversation sources are absent.
+Three synthesized crow calls with distant stereo echoes accompany the intro. Use the sound button if the browser blocks autoplay. Skip and Escape also stop the audio.
 
 The second command checks the packaged files against the sources and the tracked [SHA256SUMS](SHA256SUMS). It rejects changed, missing or unexpected output files. Use `node sites/build.mjs --record` only to prepare new checksums for a reviewed change. A checksum proves a match to the retained bytes. It cannot establish who produced them or what a remote host serves.
 
@@ -37,7 +37,17 @@ python3 -m http.server 8101 --bind 127.0.0.1 --directory sites/dist/cawmmunity.c
 
 With Python Playwright and its Chromium browser already installed, run `python3 sites/test-browser.py` after the build. This opens both packaged roots offline at 320, 390, 820 and 1440 pixels. It checks layout, navigation, fee totals, the receipt switch, copy buttons, and matching, altered and oversized sample files. The canonical URL checks intercept requests locally, so they cannot establish DNS or certificate status. No external requests are needed. Use `--screenshots /path/to/existing/folder` to capture both sites at 390 and 1440 pixels.
 
+## Journal and Boards
+
+Guests can read the [Journal](https://cawmmunity.tech/#journal) and all 29 [Boards](https://cawmmunity.tech/#boards). Sign in with ChatGPT to choose a website handle, add a public portrait and bio, post up to 420 Unicode characters, reply, follow, like, reCAW or remove your own posts. The website stores a digest of the hosting identity, profile, posts and interactions in a shared database. The portrait editor uploads a square JPEG thumbnail. Never upload sensitive information. A website handle is separate from an NFT username. There is no settlement, private messaging or CAW charge on this hosted service.
+
+The optional local app links open a user-selected loopback port (default 34736) only when clicked. See [local social setup](../integration/local-console/registration/SOCIAL.md). To exercise both public entry links, run `python3 test-live-boards.py --separate-relay --public-entry` and `python3 test-social-browser.py --separate-relay --public-entry` from that directory, each against a fresh disposable deployment. The first page is the packaged website with its shared service offline. Signed social actions take place in the local app. The [funded username experiment](../integration/local-console/registration/lifecycle/README.md) runs separately.
+
+For the public layer run `node --test sites/test-journal.mjs sites/test-flock.mjs sites/test-worker.mjs sites/test-audio.mjs` and `python3 sites/test-flock-browser.py`. The latter uses a loopback test host with SQLite and two simulated sign-ins. These tests never write to the public site.
+
 ## Hosting and recovery
+
+For the shared Journal, use the public project with the platform-managed `d1` binding set to `DB` in `.openai/hosting.json`. Copy [flock-api.mjs](flock-api.mjs) and [drizzle](drizzle/) beside the builder. The hosting gateway must supply the authenticated visitor header and strip visitor-supplied values. Never deploy the local test host. A plain static mirror can only display the offline samples. Retain database state separately when updating the public service. A static archive contains no accounts or posts.
 
 The optional [Worker builder](build-worker.mjs) adds HTTPS 308 redirects from each exact www hostname to its own apex, preserving path and query. Use a separate project per domain. With the existing project ID in `.openai/hosting.json` and no static directory binding, copy that domain's complete web root to `public/` and run `node /path/to/sites/build-worker.mjs` in the hosting checkout. It embeds the files in a single ESM entry and copies the hosting manifest to the output. Run `node --test sites/test-worker.mjs` from the review checkout for offline routing tests. A static mirror needs its own redirect and TLS configuration.
 
@@ -47,4 +57,4 @@ To restore or roll back, build a fresh copy from the retained revision and run t
 
 ## Design sources
 
-The typography and green low-light palette come from the local registration portal. The CAW mark and circuit crow reuse the project’s offline entrance artwork. The original WebPs use the portal’s dream and checkpoint panoramas and the first and fifth panels of each preset's first sheet. The two Male Alt panoramas are new illustrations generated using the two Dream scenes as references. The opening draws the three-bird mark, stone relief, decorative wedges and smoke locally on a canvas. See the repository’s [licensing scope](../LICENSE_STATUS.md) before reusing artwork.
+The CAW mark and circuit crow reuse the project’s offline entrance artwork. The gallery combines portal illustrations with new generated panoramas for the dark-haired hunter and Neon Cryptopunk. Topic sheets and portal WebPs are bundled. Optional artwork refresh scripts require the original production PNGs and FFmpeg. The heading font is [Cinzel](cinzel-license.txt). The opening draws the three-bird mark, stone relief, decorative wedges and smoke locally on a canvas. See the repository’s [licensing scope](../LICENSE_STATUS.md) before reusing artwork.

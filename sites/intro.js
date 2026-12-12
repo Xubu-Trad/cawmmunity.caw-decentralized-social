@@ -330,15 +330,121 @@
     };
   }
 
+  // Three voices at the reveal, the change to stone and the first wisps of ash.
+  // Render only once audio is allowed. A rough pulse train drives two resonances
+  // that shift as the beak opens, with air noise strongest at the edges.
+  function calls(audio) {
+    const rate = 24000;
+    const track = audio.createBuffer(2, 4.8 * rate, rate);
+    const left = track.getChannelData(0), right = track.getChannelData(1);
+    function resonance(radius) {
+      let last = 0, prior = 0;
+      return (x, hz) => {
+        const out = (1 - radius) * x + 2 * radius * Math.cos(TAU * hz / rate) * last - radius ** 2 * prior;
+        prior = last;
+        last = out;
+        return out;
+      };
+    }
+    function call(at, length, pitch, level, pan) {
+      const throat = resonance(.94), beak = resonance(.91);
+      let phase = 0, jitter = 0, reflection = 0;
+      for (let i = 0; i < length * rate; i++) {
+        const t = i / rate, u = t / length;
+        const open = ease(u, 0, .18) * (1 - ease(u, .49, 1));
+        const env = ease(u, 0, .085) * (1 - ease(u, .61, 1));
+        jitter = jitter * .97 + .056 * (random() - .5);
+        const flutter = Math.sin(TAU * (32 * t + 11 * t * t));
+        phase += TAU * pitch / rate * (.89 + .21 * open - .12 * u + .035 * flutter + jitter);
+        const pulse = (Math.tanh(5 * (Math.sin(phase) - .56)) + .35) * (1 + .52 * Math.sin(phase * .51));
+        const breath = (random() - .5) * (1.2 - .4 * open);
+        const voice = pulse * (.78 + .22 * flutter) + breath;
+        const sample = level * env * (.49 * throat(voice, 970 + 160 * open) + beak(voice, 1820 + 230 * open));
+        const k = Math.round(at * rate) + i;
+        left[k] += sample * (1 - pan);
+        right[k] += sample * (1 + pan);
+        // The distant returns lose high frequencies and spread across the field.
+        reflection += .27 * (sample - reflection);
+        left[k + 4656] += .23 * reflection;
+        right[k + 5352] += .21 * reflection;
+        left[k + 10800] += .1 * reflection;
+        right[k + 10344] += .12 * reflection;
+        left[k + 17904] += .06 * reflection;
+        right[k + 19128] += .05 * reflection;
+      }
+    }
+    call(.22, .48, 536, .85, -.18);
+    call(1.19, .57, 496, 1, -.09);
+    call(2.81, .68, 447, .55, .29);
+    let peak = .01;
+    for (let i = 0; i < left.length; i++) peak = Math.max(peak, Math.abs(left[i]), Math.abs(right[i]));
+    for (const channel of [left, right]) {
+      for (let i = 0; i < channel.length; i++) channel[i] *= .18 / peak;
+    }
+    return track;
+  }
+
+  const sound = screen.querySelector('#intro-audio');
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  const muteKey = 'caw-intro-muted';
+  let audio, source, muted = false;
+  try { muted = localStorage.getItem(muteKey) === '1'; } catch {}
+  sound.setAttribute('aria-label', 'Intro sound');
+  function soundState() {
+    sound.hidden = !Audio || reduced.matches;
+    sound.textContent = source ? 'Mute' : 'Sound on';
+    sound.setAttribute('aria-pressed', String(Boolean(source)));
+  }
+  function silence() {
+    if (audio) {
+      audio.onstatechange = null;
+      source?.stop();
+      audio.close().catch(() => {});
+      audio = source = null;
+    }
+    soundState();
+  }
+  function startSound(gesture) {
+    soundState();
+    if (sound.hidden || muted || !screen.open) return;
+    try {
+      const context = audio ||= new Audio();
+      function playCalls() {
+        if (context !== audio || context.state !== 'running' || source) return;
+        try {
+          const player = context.createBufferSource();
+          player.buffer = calls(context);
+          player.connect(context.destination);
+          player.start();
+          source = player;
+          soundState();
+        } catch { silence(); }
+      }
+      // Autoplay policy can keep this suspended until Sound on or Replay.
+      context.onstatechange = playCalls;
+      if (gesture && context.state === 'suspended') {
+        context.resume().then(playCalls, () => { if (audio === context) silence(); });
+      }
+      playCalls();
+    } catch { silence(); }
+  }
+  sound.onclick = () => {
+    muted = Boolean(source);
+    try { localStorage.setItem(muteKey, muted ? '1' : '0'); } catch {}
+    if (muted) silence();
+    else startSound(true);
+  };
+
   let frame, timer;
   function stop() {
+    silence();
     cancelAnimationFrame(frame);
     clearTimeout(timer);
     if (screen.open) screen.close();
     delete screen.dataset.phase;
     canvas.width = canvas.height = 1;
   }
-  function play() {
+  function play(gesture = false) {
     if (screen.open) return;
     const ink = getComputedStyle(document.documentElement).getPropertyValue('--neon').trim();
     const draw = sequence(ink);
@@ -352,13 +458,14 @@
       frame = requestAnimationFrame(animate);
     }
     animate(start);
+    startSound(gesture);
   }
   screen.querySelector('#skip-intro').onclick = stop;
   screen.addEventListener('cancel', stop);
   window.addEventListener('hashchange', stop);
   window.addEventListener('pagehide', stop);
   reduced.addEventListener('change', () => { if (reduced.matches) stop(); });
-  replay.onclick = play;
+  replay.onclick = () => play(true);
   replay.hidden = false;
   document.body.dataset.introReady = '';
   if (!location.hash && !reduced.matches) play();

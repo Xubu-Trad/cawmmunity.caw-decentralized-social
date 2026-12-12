@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
 
 
-PRESETS = ("dream", "xubu", "eileen", "cipher", "gilgamesh", "enkidu", "shiba")
+PRESETS = ("dream", "xubu", "eileen", "punk", "cipher", "gilgamesh", "enkidu", "shiba")
 
 
 def press(control, width):
@@ -41,7 +41,9 @@ def verify_page(page, name):
         expect(page.locator("#caw-intro")).to_be_hidden()
         assert page.evaluate("""document.querySelector('#title span').getBoundingClientRect().right
             <= document.querySelector('#title').getBoundingClientRect().right + 1""")
-        page.locator('a.primary[href="#explore"]').click()
+        expect(page.locator('.hero a[href="#journal"]')).to_have_accessible_name("Enter the Journal")
+        expect(page.locator('.hero a[href="#boards"]')).to_have_accessible_name("Explore the Boards")
+        page.locator('header a[href="#explore"]').click()
         assert page.url.endswith("#explore")
         assert page.locator("#total").inner_text() == "7,000"
         for action in ["recaw", "follow"]:
@@ -69,7 +71,7 @@ def verify_page(page, name):
             page.locator('#verify output', has_text=message).wait_for(timeout=3000)
         page.locator("pre button").first.click()
         expect(page.locator("pre button").first).not_to_have_text("Copy", timeout=2000)
-    for details in page.locator("details").all():
+    for details in page.locator("main details").all():
         summary = details.locator("summary")
         if details.get_attribute("open") is not None:
             summary.click()
@@ -118,6 +120,12 @@ def local_domains(browser, width=1440, height=900, *, motion=False):
         if request.scheme != "https" or request.netloc not in ("cawmmunity.tech", "cawmmunity.codes"):
             errors.append(route.request.url)
             return route.abort()
+        if (request.hostname == "cawmmunity.tech" and request.path == "/api/flock"
+                and route.request.method == "GET"):
+            # Static navigation gets a public, empty Journal. test-flock-browser.py
+            # exercises real Worker reads and writes against temporary SQLite.
+            return route.fulfill(json={"signedIn": False, "me": None, "author": None,
+                                       "focus": None, "posts": [], "more": False})
         root = dist / request.hostname
         path = (root / (request.path.strip("/") or "index.html")).resolve()
         if not path.is_relative_to(root) or not path.is_file():
@@ -144,11 +152,13 @@ def canonical(browser, home):
     print("PASS", home, "simulated canonical URLs")
 
 
-def scene(page, preset):
+def scene(page, preset, name=None):
     expect(page.locator("html")).to_have_attribute("data-theme", preset)
     selected = page.locator('button[data-preset][aria-pressed="true"]')
     expect(selected).to_have_attribute("data-preset", preset)
-    expect(page.locator(".scene figcaption")).to_have_text(selected.text_content())
+    caption = name or selected.text_content()
+    expect(page.locator(".scene figcaption")).to_have_text(caption)
+    expect(page.locator("#theme-toggle")).to_have_accessible_name("Choose a theme. Current theme is " + caption)
     img = page.locator("img[data-scene-art]")
     expect(img).to_be_visible()
     src = img.evaluate("""async img => {
@@ -191,6 +201,7 @@ def themes(browser, home, width, height, screenshots):
         expect(page.locator("#total")).to_have_text("37,000")
     press(toggle, width)
     expect(dialog.locator('button[data-preset="eileen"]')).to_have_text("teh crow")
+    expect(dialog.locator('button[data-preset="punk"]')).to_have_text("Neon Cryptopunk")
     expect(dialog.locator("button[data-preset] img")).to_have_count(len(PRESETS))
     dialog.evaluate("el => Promise.all([...el.querySelectorAll('img')].map(img => img.decode()))")
     capture(page, screenshots, f"{home}-{width}-themes")
@@ -203,6 +214,10 @@ def themes(browser, home, width, height, screenshots):
         src = choose(preset)
         filename = f"{home}-{preset}.webp"
         assert src == start + filename
+        if preset == "punk":
+            expect(page.locator("img[data-scene-art]")).to_have_attribute(
+                "alt", "A pixel-art courier and a neon crow against a cathedral of cyan and magenta light.")
+            capture(page, screenshots, f"{home}-{width}-punk")
         image = Path(__file__).resolve().parent / "dist" / urlsplit(start).hostname / filename
         artwork[preset] = sha256(image.read_bytes()).hexdigest()
         expect(page.locator(f'header nav a[href="{target}?theme={preset}"]')).to_have_count(1)
@@ -232,7 +247,69 @@ def themes(browser, home, width, height, screenshots):
     scene(page, "enkidu")
     assert not errors, errors
     page.close()
-    print("PASS", home, width, "seven scenes, persistence and cross-site presets")
+    print("PASS", home, width, "eight scenes, persistence and cross-site presets")
+
+
+def studio(browser, home, width, height, screenshots):
+    page, errors = local_domains(browser, width, height)
+    start = f"https://cawmmunity.{home}/"
+    toggle = page.locator("#theme-toggle")
+    dialog = page.get_by_role("dialog")
+
+    def edit():
+        press(toggle, width)
+        press(dialog.locator(".customize summary"), width)
+        expect(page.locator("#design-save")).to_be_visible()
+        assert dialog.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+
+    def selected(name):
+        scene(page, "punk", name)
+        assert page.evaluate("""() => {
+          const style = getComputedStyle(document.documentElement);
+          return style.getPropertyValue('--neon').trim() === '#84edbf' &&
+                 style.getPropertyValue('--night').trim() === '#120b1c';
+        }""")
+
+    page.goto(start)
+    edit()
+    title = page.locator("#design-name")
+    title.fill("Aurora ")
+    title.press("5")
+    expect(title).to_have_value("Aurora 5")
+    page.locator("#design-art").select_option("punk")
+    page.locator("#design-paper").select_option("violet")
+    page.locator("#design-tint").fill("#84edbf")
+    capture(page, screenshots, f"{home}-{width}-editor")
+    press(page.locator("#design-save"), width)
+    selected("Aurora 5")
+    page.reload()
+    selected("Aurora 5")
+    edit()
+    expect(title).to_have_value("Aurora 5")
+    title.fill("Evening sky")
+    press(page.locator("#design-save"), width)
+    selected("Evening sky")
+    page.goto(start)
+    selected("Evening sky")
+    press(toggle, width)
+    expect(dialog.locator(".designs span")).to_have_count(1)
+    press(dialog.locator('[data-preset="dream"]'), width)
+    scene(page, "dream")
+    press(toggle, width)
+    press(dialog.get_by_role("button", name="Evening sky", exact=True), width)
+    selected("Evening sky")
+    press(toggle, width)
+    press(dialog.get_by_role("button", name="Delete theme Evening sky"), width)
+    expect(dialog.locator(".designs span")).to_have_count(0)
+    page.keyboard.press("Escape")
+    page.reload()
+    scene(page, "punk")
+    assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--neon').trim()") == "#ff49e2"
+    press(toggle, width)
+    expect(dialog.locator(".designs span")).to_have_count(0)
+    assert not errors, errors
+    page.close()
+    print("PASS", home, width, "custom colors, save, rename, recall and delete")
 
 
 def hunter(browser, home, width, height, screenshots):
@@ -268,7 +345,7 @@ def hunter(browser, home, width, height, screenshots):
     press(unlock, width)
     expect(dialog).to_be_hidden()
     assert scene(page, "hunter") == start + f"{home}-hunter.webp"
-    expect(page.locator(".scene figcaption")).to_have_text("Male Alt")
+    expect(page.locator(".scene figcaption")).to_have_text("A Hunters Dream 2")
     assert color() and color() != original
     capture(page, screenshots, f"{home}-{width}-hunter")
 
@@ -294,7 +371,7 @@ def hunter(browser, home, width, height, screenshots):
     print("PASS", home, width, "five presses, saved unlock and companion artwork")
 
 
-def opening(browser, width, height, screenshots):
+def opening(browser, width, height, screenshots, preset):
     page, errors = local_domains(browser, width, height, motion=True)
     intro, canvas = page.locator("#caw-intro"), page.locator("#caw-intro canvas")
     # Freeze the browser clock before load so even a slow renderer samples
@@ -302,8 +379,8 @@ def opening(browser, width, height, screenshots):
     epoch = datetime(2026, 1, 1, tzinfo=timezone.utc)
     page.clock.install(time=epoch)
     page.clock.pause_at(epoch + timedelta(seconds=30))
-    page.goto("https://cawmmunity.tech/?theme=enkidu", wait_until="domcontentloaded")
-    expect(page.locator("html")).to_have_attribute("data-theme", "enkidu")
+    page.goto("https://cawmmunity.tech/?theme=" + preset, wait_until="domcontentloaded")
+    expect(page.locator("html")).to_have_attribute("data-theme", preset)
     expect(intro).to_be_visible()
     expect(canvas).to_be_visible()
     expect(page.locator("#skip-intro")).to_be_visible()
@@ -334,23 +411,29 @@ def opening(browser, width, height, screenshots):
         frame = page.screenshot()
         frames.add(sha256(frame).hexdigest())
         if screenshots:
-            (screenshots / f"tech-{width}-{phase}.png").write_bytes(frame)
+            (screenshots / f"tech-{width}-{preset}-{phase}.png").write_bytes(frame)
     assert len(frames) == 3
     page.clock.resume()
     expect(intro).to_be_hidden(timeout=7000)
-    scene(page, "enkidu")
+    scene(page, preset)
     press(page.locator("#replay-intro"), width)
     expect(intro).to_be_visible()
+    sound = page.locator("#intro-audio")
+    expect(sound).to_have_attribute("aria-pressed", "true")
+    expect(sound).to_have_text("Mute")
+    press(sound, width)
+    expect(sound).to_have_attribute("aria-pressed", "false")
+    expect(sound).to_have_text("Sound on")
     press(page.locator("#skip-intro"), width)
     expect(intro).to_be_hidden()
-    scene(page, "enkidu")
+    scene(page, preset)
     page.emulate_media(reduced_motion="reduce")
     page.reload()
     expect(intro).to_be_hidden()
-    scene(page, "enkidu")
+    scene(page, preset)
     assert not errors, errors
     page.close()
-    print("PASS", "tech", width, "full-screen phases, automatic reveal, replay, skip and reduced motion")
+    print("PASS", "tech", width, preset, "full-screen phases, accent pixels, replay, mute, skip and reduced motion")
 
 
 def destinations(browser, width, height, screenshots):
@@ -368,17 +451,37 @@ def destinations(browser, width, height, screenshots):
             panel = journal if path.startswith("journal") else boards
             banner = panel.locator(".reader-banner img")
             expect(banner).to_be_visible()
-            art = "tech" if path.startswith("journal") else "codes"
+            expect(banner).to_have_attribute("data-scene-preset", "xubu")
             assert banner.evaluate("async img => { await img.decode(); return img.currentSrc; }").endswith(
-                f"/{art}-xubu.webp")
+                "/scene-xubu.webp")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
     page.goto(start + "#explore")
-    route(page.locator('header a[href="#journal"]'), "journal")
+    # Verify the packed artwork really decodes, including sheets that this theme
+    # doesn't display. A valid filename and a successful fetch are insufficient.
+    assert page.evaluate("""async names => {
+       for (const name of names) {
+         const image = new Image();
+         image.src = '/scene-' + name + '.webp';
+         try { await image.decode(); }
+         catch { throw Error('Could not decode ' + image.src); }
+         if (!image.naturalWidth || !image.naturalHeight) return false;
+       }
+       return true;
+    }""", [name for name in PRESETS if name != "punk"] + ["relic"])
+    route(page.locator('.hero a[href="#journal"]'), "journal")
     expect(journal.locator("h1")).to_have_text("Hunter’s Journal")
-    expect(journal).to_contain_text("Read-only")
-    expect(journal.locator("[data-entry]")).to_have_count(4)
+    expect(journal.locator(".guest a")).to_have_text("Sign in with ChatGPT")
+    expect(journal.locator(".notes")).to_contain_text("Be the first to write here.")
+    expect(journal.locator(".reader-banner img")).to_have_attribute("data-scene", "feed")
+    expect(journal.locator("[data-evm]")).to_have_text("Open EVM Journal")
     capture(page, screenshots, f"tech-{width}-journal")
+    journal.locator("#evm-port").fill("37665")
+    expect(journal.locator("[data-evm]")).to_have_attribute("href", "http://127.0.0.1:37665/#feed")
+    route(journal.locator('a[href="#journal/samples"]'), "journal/samples")
+    expect(journal).to_contain_text("Archive · Test samples")
+    expect(journal.locator("[data-entry]")).to_have_count(4)
+    capture(page, screenshots, f"tech-{width}-samples")
     route(journal.locator('a[href="#journal/seed-post"]').first, "journal/seed-post")
     expect(journal.locator("h1")).to_have_text("Post by @pioneer")
     route(journal.locator('a[href="#journal/author/pioneer"]').first, "journal/author/pioneer")
@@ -397,20 +500,46 @@ def destinations(browser, width, height, screenshots):
     route(journal.locator(".reader-home"), "top")
     scene(page, "xubu")
 
-    route(page.locator('header a[href="#boards"]'), "boards")
+    route(page.locator('.hero a[href="#boards"]'), "boards")
     expect(boards.locator("h1")).to_have_text("Hunter’s Boards")
     topics = boards.locator("a[data-topic]:visible")
     expect(topics).to_have_count(29)
     assert len(set(topics.evaluate_all("links => links.map(a => a.dataset.topic)"))) == 29
+    expect(topics.locator(".reader-art > img")).to_have_count(29)
+    expect(boards.locator(".reader-chapter h2 img")).to_have_count(5)
+    assert boards.locator(".reader-art > img").evaluate_all("""async images => {
+      await Promise.all(images.map(img => img.decode()));
+      return images.every(img => img.naturalWidth > 0 && img.dataset.scenePreset === 'xubu' &&
+        img.parentElement.clientWidth > 0 && img.parentElement.clientHeight > 0);
+    }""")
+    expect(boards.locator("[data-evm]")).to_have_text("Open EVM Boards")
+    expect(boards.locator("[data-evm]")).to_have_attribute("href", "http://127.0.0.1:37665/#/boards")
     capture(page, screenshots, f"tech-{width}-boards")
+    zoom = boards.locator(".reader-zoom")
+    expect(zoom).to_have_count(5)
+    plate = page.locator("dialog.reader-plate")
+    for button in zoom.all():
+        scene_id = button.locator("..").locator("img").get_attribute("data-scene")
+        press(button, width)
+        expect(plate).to_be_visible()
+        expect(plate.locator("img")).to_have_attribute("data-scene", scene_id)
+        plate.locator("img").evaluate("img => img.decode()")
+        if scene_id == "forum":
+            expect(plate.locator(".reader-blackout")).to_be_visible()
+            capture(page, screenshots, f"tech-{width}-illustration")
+        press(plate.get_by_role("button"), width)
+        expect(plate).to_have_count(0)
     boards.locator("#board-search").fill("Archives")
     expect(topics).to_have_count(1)
     route(boards.locator('a[data-topic="archive"]'), "boards/archive")
     expect(boards.locator("h1")).to_have_text("The Archives")
+    expect(boards.locator(".reader-banner img")).to_have_attribute("data-scene", "checkpoint")
+    expect(boards.locator(".guest a")).to_have_text("Sign in with ChatGPT")
+    expect(boards.locator("[data-evm]")).to_have_attribute("href", "http://127.0.0.1:37665/#/board/archive")
     page.reload()
     expect(page.locator("#caw-intro")).to_be_hidden()
     expect(boards.locator("h1")).to_have_text("The Archives")
-    route(boards.locator('a[href="#boards"]'), "boards")
+    route(boards.locator('.reader-topic a[href="#boards"]'), "boards")
     route(boards.locator('a[data-topic="feed"]'), "journal")
     expect(journal.locator("h1")).to_have_text("Hunter’s Journal")
     assert not errors, errors
@@ -424,14 +553,17 @@ if __name__ == "__main__":
     args = parser.parse_args()
     with sync_playwright() as pw:
         chromium = pw.chromium.launch()
+        for dimensions in [(1440, 900), (390, 844)]:
+            destinations(chromium, *dimensions, args.screenshots)
         for site in ("tech", "codes"):
             canonical(chromium, site)
             for dimensions in [(1440, 900), (390, 844)]:
                 themes(chromium, site, *dimensions, args.screenshots)
                 hunter(chromium, site, *dimensions, args.screenshots)
+                studio(chromium, site, *dimensions, args.screenshots)
         for dimensions in [(1440, 900), (390, 844)]:
-            opening(chromium, *dimensions, args.screenshots)
-            destinations(chromium, *dimensions, args.screenshots)
+            for preset in ("enkidu", "punk"):
+                opening(chromium, *dimensions, args.screenshots, preset)
         for dimensions in [(1440, 900), (390, 844), (320, 640), (820, 1000)]:
             for site in ("tech", "codes"):
                 run(chromium, site, *dimensions, args.screenshots)

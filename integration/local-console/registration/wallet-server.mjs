@@ -1,4 +1,5 @@
-import {serveCheckpointPortal} from './checkpoint-portal.mjs';
+import {readSocial} from './social-reader.mjs';
+import {serveCheckpointPortal,selectCheckpoint} from './checkpoint-portal.mjs';
 import {singlePostProof} from './single-post-proof.mjs';
 import http from 'node:http';
 import {build} from 'esbuild';
@@ -23,6 +24,22 @@ async function checkChain() {
       (await rpc('eth_getBlockByNumber',['0x0',false])).hash !== genesis) throw Error('Disposable chain required');
 }
 await checkChain();
+// A separately served reader can briefly outlive the local EVM. Reconnect
+// only for public reads, and recheck the chain before returning new results.
+async function publicRead(method,params,signal){
+  for(let attempt=0;;attempt++){
+    try{return await rpc(method,params,signal);}
+    catch(error){
+      if(process.env.CAW_PERSISTENT_PORTAL!=='1'||signal?.aborted||attempt>=5||
+         !['fetch failed','terminated'].includes(error.message))throw error;
+      await new Promise(resolve=>setTimeout(resolve,200*(attempt+1)));
+    }
+  }
+}
+async function publicChain(){
+  if(await publicRead('eth_chainId',[])!=='0x539'||
+     (await publicRead('eth_getBlockByNumber',['0x0',false])).hash!==genesis)throw Error('Local chain changed.');
+}
 const registry = new Contract(getAddress(address), ['function paymentToken() view returns(address)','function SINK() view returns(address)','function lookup(string) view returns(uint256,address)'],provider);
 const tokenAddress = await registry.paymentToken();
 const sink = await registry.SINK();
@@ -42,6 +59,21 @@ if(actions){
 }else if(await token.symbol()!=='FIX')throw Error('Wrong fixture token');
 if(sink.toLowerCase()!=='0xdead000000000000000042069420694206942069')throw Error('Wrong sink');
 const config = {endpoint, genesis, registry:registry.target, token:tokenAddress, sink, actions, readOnly:process.env.CAW_OPERATOR_READ_ONLY==='1'};
+if(process.env.CAW_PERSISTENT_PORTAL==='1')config.persistent=true;
+// A user running the reviewed UI locally can select a different local process
+// for ciphertext storage. No scripts, assets or chain settings come from it.
+const relayPort=process.env.CAW_DM_RELAY_PORT;
+let history;
+if(relayPort!==undefined){
+  if(!actions || config.readOnly || !/^[1-9][0-9]{3,4}$/.test(relayPort) ||
+     Number(relayPort)<1024 || Number(relayPort)>65535 || Number(relayPort)===port)
+    throw Error('Select a separate loopback DM relay port for a disposable deployment.');
+  config.history={mode:'participants-v3'};
+}else if(actions && !config.readOnly){
+  const {openHistory}=await import('./dm-history.mjs');
+  history=await openHistory(config,rpc);
+  config.history=history.publicConfig;
+}
 let funding = false;
 const cap = parseEther(actions?'1100000':'1000000000000');
 async function waitFunding(tx) {
@@ -69,6 +101,30 @@ files.set('/quantum-transfer',['text/html','./quantum/transfer.html']);
 files.set('/portal.css',['text/css','./portal.css']);
 files.set('/payment-evidence.mjs',['text/javascript','./payment-evidence.mjs']);
 files.set('/caw-symbol.png',['image/png','../../../public/caw-symbol.png']);
+for(const module of ['social','threads','direct','direct-protocol','dm-crypto','dm-protocol','dm-inbox','dm-vault','succession','succession-proof','succession-protocol','succession-confirm','dm-archive','accent','illustrations','plates','skywriting','flight','dream-icons','dream']){
+  files.set('/'+module+'.mjs',['text/javascript','./'+module+'.mjs']);
+}
+files.set('/dream.css',['text/css','./dream.css']);
+for(const name of ['boards','board-routes','dm-recovery','dm-recovery-format']){
+  files.set('/'+name+'.mjs',['text/javascript','./'+name+'.mjs']);
+}
+for(const name of ['boards','live']){
+  files.set('/'+name+'.css',['text/css','./'+name+'.css']);
+}
+for(let n=0;n<3;n++)files.set('/relic'+n+'.png',['image/png','./relic'+n+'.png']);
+files.set('/dream.png',['image/png','./dream.png']);
+for(const view of ['following','threads','thread','profile','messages','compose','wallet','transfer','watch','checkpoint']){
+  files.set('/scene-'+view+'.png',['image/png','./scene-'+view+'.png']);
+}
+for(const theme of ['xubu','eileen','cipher','gilgamesh','enkidu','shiba']){
+  for(const sheet of [0,1]){
+    const name='theme-'+theme+sheet+'.png';
+    files.set('/'+name,['image/png','./'+name]);
+  }
+}
+files.set('/panorama.css',['text/css','./panorama.css']);
+files.set('/night.css',['text/css','./night.css']);
+files.set('/social.css',['text/css','./social.css']);
 let transferBundle;
 const server=http.createServer(async (req,res) => {
   res.setHeader('Cache-Control','no-store');
@@ -76,6 +132,27 @@ const server=http.createServer(async (req,res) => {
   res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'");
   try {
     if (req.headers.host !== host || (req.headers.origin && req.headers.origin !== 'http://'+host)) {res.writeHead(403).end();return;}
+    if(actions && req.method==='GET' && req.url==='/social'){
+      await publicChain();
+      const {pin,signed}=await selectCheckpoint(publicRead);
+      // Registration can mine several blocks in quick succession. Never
+      // combine reads across heads or silently move an operator checkpoint.
+      let data;
+      for(let attempt=0; ;attempt++){
+        try{data=await readSocial(publicRead,pin);break;}
+        catch(error){
+          if(pin || error.code!=='SOCIAL_HEAD_CHANGED' || attempt>=4 || res.destroyed)throw error;
+          await new Promise(resolve=>setTimeout(resolve,150*(attempt+1)));
+        }
+      }
+      res.setHeader('Content-Type','application/json');
+      await publicChain();
+      res.end(JSON.stringify({...data,signed}));return;
+    }
+    if(actions && req.url.startsWith('/direct/')){
+      const {serveDirect}=await import('./direct-relay.mjs');
+      await serveDirect(req,res,config,{send:rpc},history,relayPort,checkChain);return;
+    }
     if(req.method==='GET' && req.url==='/quantum-transfer.js'){
       transferBundle ??= (await build({entryPoints:[fileURLToPath(new URL('./quantum/transfer-ui.mjs',import.meta.url))],
         bundle:true,format:'esm',platform:'browser',write:false})).outputFiles[0].text;
@@ -110,8 +187,9 @@ const server=http.createServer(async (req,res) => {
       res.setHeader('Content-Type','application/json');
       res.end(JSON.stringify({chainId:1337,token:asset,balance:String(balance),domain,keyHash,nonce:String(nonce),digest,blockTime:block.timestamp}));return;
     }
-    if(actions && req.method==='GET' && req.url.startsWith('/checkpoint')){
-      await serveCheckpointPortal(req,res,rpc,host);return;
+    if(actions && ((req.method==='GET' && req.url.startsWith('/checkpoint')) ||
+       (req.method==='POST' && req.url==='/checkpoint/verify'))){
+      await serveCheckpointPortal(req,res,req.method==='GET'?publicRead:rpc,host);return;
     }
     if(actions && req.method==='GET' && /^\/proof\/0x[0-9a-fA-F]{64}$/.test(req.url)){
       const hash=req.url.slice(7),rc=await provider.getTransactionReceipt(hash);
@@ -124,9 +202,25 @@ const server=http.createServer(async (req,res) => {
       await fund(getAddress(req.url.slice(6)));res.end('Fixture funds ready.');return;
     }
     if (req.method !== 'GET' || !files.has(req.url)) {res.writeHead(404).end();return;}
-    const [type,file] = files.get(req.url);
+    let [type,file] = files.get(req.url);
+    if (type==='image/png' && file.startsWith('./') && !file.startsWith('../')) {
+      // The public checkout ships compact plates at the same crop ratios.
+      const plate = new URL('./web-art/'+file.slice(2,-4)+'.webp',import.meta.url);
+      try {
+        const packed = await readFile(plate);
+        res.setHeader('Content-Type','image/webp');
+        res.end(packed);
+        return;
+      } catch (error) { if (error.code !== 'ENOENT') throw error; }
+    }
     res.setHeader('Content-Type',type);
     res.end(await readFile(file.startsWith('/') ? file : new URL(file,import.meta.url)));
   } catch (e) {res.writeHead(400).end(e.shortMessage || e.message);}
 });
+server.on('close',()=>history?.close());
+if(config.persistent){
+  const drain=()=>server.close(()=>{provider.destroy();process.exit(0);});
+  process.once('SIGINT',drain);
+  process.once('SIGTERM',drain);
+}
 server.listen(port,'127.0.0.1',()=>{host='127.0.0.1:'+server.address().port;console.log('Registration portal: http://'+host);});

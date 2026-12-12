@@ -31,7 +31,8 @@ const node=spawn('anvil',['--host','127.0.0.1','--port','0','--chain-id','1337',
 const stopped=once(node,'exit');
 let provider, archivedPost, mixedPost, reorgPost;
 // Keep the same 420-byte boundary in the interactive demo and the offline proof.
-const firstPost=process.argv.includes('--portal') ? `Welcome to community.caw. This is a real post on a disposable local chain.
+const persistentSeed=process.argv.includes('--portal') && process.argv.includes('--persistent-seed');
+const firstPost=process.argv.includes('--portal') ? `Welcome to community.caw. This is a real post on a ${persistentSeed?'persistent':'disposable'} local chain.
 
 I paid 5,000 test CAW to publish it. Open the receipt below to see where those tokens went. You can check the same transaction from another node using both the block hash and transaction hash.
 
@@ -45,11 +46,18 @@ try {
     if(m){endpoint='http://'+m[1];break;}
   }
   assert.ok(endpoint,'fresh node startup');
-  provider=new JsonRpcProvider(endpoint);
+  // Anvil automines faster than a normal RPC cache window. Each receipt,
+  // block height and balance must reflect the transaction just mined.
+  provider=new JsonRpcProvider(endpoint,undefined,{cacheTimeout:-1});
+  const trace=(...args)=>{
+    if(process.env.CAW_FIXTURE_PROGRESS==='1')console.log('Local EVM fixture',...args);
+  };
+  trace('connected');
   provider.pollingInterval=100;
   const [payer,staker]=await Promise.all([0,1].map(i=>provider.getSigner(i)));
   const word=n=>zeroPadValue(toBeHex(n),32);
-  const supply=parseEther('4000000');
+  // A portal run funds two independent browser identities in addition to the initial names.
+  const supply=parseEther(process.argv.includes('--portal')?'7000000':'4000000');
   await provider.send('anvil_setCode',[capture.token,runtime]);
   const balanceSlot=solidityPackedKeccak256(['bytes32','bytes32'],[zeroPadValue(payer.address,32),word(0)]);
   await provider.send('anvil_setStorageAt',[capture.token,balanceSlot,word(supply)]);
@@ -63,12 +71,24 @@ try {
     const a=build.contracts['registration/'+n+'.sol'][n];
     return new ContractFactory(a.abi,a.evm.bytecode.object,payer);
   }
-  async function deploy(n,arg){return (await factory(n).deploy(arg)).waitForDeployment();}
+  async function deploy(n,arg){
+    trace('deploying',n);
+    const contract=await factory(n).deploy(arg);
+    await mine(contract.deploymentTransaction());
+    return contract;
+  }
+  async function mine(submission){
+    const tx=await submission;
+    const rc=await tx.wait(1,60000);
+    assert.equal(rc.status,1);
+    assert.equal(rc.hash,tx.hash);
+    trace('mined block',rc.blockNumber);
+    return rc;
+  }
   const registry=await deploy('CawUsernameRegistration',capture.token);
   await assert.rejects(factory('CawUsernameRegistration').deploy(registry.target),e=>e.code==='CALL_EXCEPTION');
   assert.equal(await registry.CAW_RUNTIME(),expected);
   await assert.rejects(token.transfer.staticCall(ZeroAddress,1n),/zero address/);
-  const mine=async tx=>{const rc=await (await tx).wait();assert.equal(rc.status,1);return rc;};
   const name='hunter01',tokenId=BigInt(id(name)),[price]=await registry.lookup(name);
   await mine(token.approve(registry.target,MaxUint256));
   await mine(registry.register(name));
@@ -195,7 +215,7 @@ try {
     await mine(token.transfer(staker.address,stake));
     await mine(token.connect(staker).approve(pool.target,stake));
     await mine(pool.connect(staker).stake(stake));
-    const server=spawn(process.execPath,[new URL('wallet-server.mjs',import.meta.url).pathname,endpoint,registry.target],{
+    const server=spawn(process.execPath,[new URL('wallet-server.mjs',import.meta.url).pathname,endpoint,registry.target,...(persistentSeed?['0']:[])],{
       stdio:'inherit',env:{...process.env,CAW_RUNTIME_ACTIONS:JSON.stringify({...actions,posts:pool.target})}});
     const stop=()=>server.kill();
     process.once('SIGTERM',stop);

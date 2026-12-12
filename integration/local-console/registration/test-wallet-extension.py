@@ -20,7 +20,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as profile:
         if(event.detail.info.rdns==='io.metamask')resolve(event.detail.provider);
       });
     });""")
-    page.goto("http://127.0.0.1:34736")
+    page.goto("http://127.0.0.1:34736/#wallet")
     page.locator("#wallet-choice option", has_text="MetaMask").wait_for(state="attached", timeout=45000)
     chain, accounts = page.evaluate("""()=>Promise.race([
       window.metamaskDiscovery.then(p=>Promise.all([p.request({method:'eth_chainId'}),p.request({method:'eth_accounts'})])),

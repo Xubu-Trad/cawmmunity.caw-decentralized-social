@@ -1,0 +1,104 @@
+/* Each clipped frame takes its own dimensions from the host, so the same
+   row can fill a narrow portrait, a chapter heading or a panoramic banner. */
+.reader-art {
+  display:block; isolation:isolate; container-type:size;
+  position:relative; overflow:hidden; pointer-events:none; background:var(--night);
+}
+.reader-art .reader-cell {
+  display:block; position:absolute; inset:auto; max-width:none; height:auto;
+  object-fit:fill; mask-image:none; background-size:100% 100%; z-index:0;
+}
+.reader-detail, .reader-blackout {
+  position:absolute; inset:0; display:block; overflow:hidden;
+}
+.reader-detail {
+  mask-image:linear-gradient(90deg,black 44%, transparent 73%);
+  filter:grayscale(.45) sepia(.34) hue-rotate(var(--seal-angle,40deg));
+}
+[data-theme=dream] .reader-detail { mask-image:none; filter:none }
+[data-theme=xubu] .reader-detail { filter:grayscale(.62) sepia(.82) saturate(1.65) hue-rotate(82deg) }
+[data-theme=eileen] .reader-detail { filter:grayscale(.85) sepia(.98) saturate(2.2) }
+[data-theme=hunter] .reader-detail { filter:grayscale(.61) hue-rotate(12deg) }
+[data-theme=punk] .reader-detail { filter:saturate(1.8) hue-rotate(65deg) contrast(1.1) }
+
+.reader-banner > .reader-art {
+  position:absolute; z-index:-2; inset:0 0 0 auto; width:97%;
+  mask-image:linear-gradient(90deg,transparent,#0006 33%,black 65%,black 96%,transparent);
+}
+.reader-banner > .reader-art::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(0deg,#020812bb,transparent 32%),
+    linear-gradient(100deg,#03060c99,transparent 65%);
+}
+.reader .reader-chapter {
+  padding:0 0 .7rem; border:1px solid var(--seam);
+  box-shadow:0 .7rem 1.5rem #0002;
+}
+.reader .reader-chapter h2 {
+  position:relative; isolation:isolate; display:flex; align-items:end;
+  min-height:7.3rem; margin:0 0 .32rem; padding:.8rem .7rem;
+  color:var(--snow); font-size:1.56rem; text-shadow:0 2px 6px black;
+  border-bottom:1px solid var(--seam);
+}
+.reader-chapter h2 .reader-art, .reader-chapter h2::after {
+  position:absolute; inset:0; z-index:-2;
+}
+.reader-chapter h2::after {
+  content:""; z-index:-1;
+  background:linear-gradient(0deg,#04060bee 2%,#03050c5c 42%,transparent 72%);
+}
+.reader-zoom {
+  position:absolute; inset:0; width:100%; padding:0; border:none;
+  background:transparent; cursor:zoom-in;
+}
+.reader-zoom::after {
+  content:"↗"; position:absolute; right:.42rem; top:.45rem;
+  width:1.55rem; background:#01060a99; color:var(--shine);
+  border:1px solid var(--seam); font:1.1rem/1.55rem var(--mono);
+}
+.reader-chapter h2:has(.reader-zoom:is(:hover,:focus-visible)) .reader-art { filter:brightness(1.2) }
+.reader [data-topic]:has(.reader-art) {
+  grid-template-columns:2.6rem minmax(0,1fr); align-items:center; gap:.1rem .62rem;
+  padding:.62rem; line-height:1.23;
+}
+.reader [data-topic] > .reader-art {
+  width:2.6rem; height:2.6rem; grid-row:1 / span 2;
+  border:1px solid var(--seam); clip-path:polygon(0 10%,10% 0,100% 0,100% 90%,90% 100%,0 100%);
+}
+.reader [data-topic] > .reader-art + span { font:.77rem/1.15 var(--mono); color:var(--shine) }
+.reader [data-topic] .reader-detail { mask-image:none }
+.reader [data-topic]:hover .reader-art { border-color:var(--shine); filter:brightness(1.16) }
+.reader [data-topic]:last-child { border-bottom:none }
+.reader-plate { width:min(96vw,1240px); max-width:none; padding:0 }
+.reader-plate > .reader-art { width:100%; aspect-ratio:4.8 }
+.reader-plate > div {
+  display:flex; justify-content:space-between; align-items:center;
+  font:1.35rem var(--serif); gap:.75rem; padding:.65rem .9rem;
+}
+.reader-plate button {
+  cursor:pointer; background:none; border:1px solid var(--seam);
+  color:var(--shine); padding:.65rem 1rem; font:1rem var(--mono);
+}
+.reader-blackout { display:none }
+@media (prefers-reduced-motion:no-preference) {
+  .reader-plate .reader-blackout {
+    display:block; background:black;
+    animation:reader-nightfall 4.3s cubic-bezier(.45,0,.4,1) both;
+  }
+  .reader-blackout .reader-cell {
+    mask-image:radial-gradient(ellipse 5.7% 1.1% at 68.05% 95.96%,black 52%,transparent 100%),
+      radial-gradient(ellipse 5.7% 1.1% at 84.48% 95.96%,black 52%,transparent 100%);
+    animation:reader-afterglow 4.3s ease-in-out both;
+  }
+  @keyframes reader-nightfall { 0%,10%,100% { opacity:0 } 34%,80% { opacity:1 } }
+  @keyframes reader-afterglow { 0%,58% { opacity:1 } 72%,100% { opacity:0 } }
+}
+@media (max-width:600px) {
+  .reader-banner > .reader-art {
+    width:100%; mask-image:linear-gradient(90deg,transparent,#0006 31%,black 74%);
+  }
+  .reader-plate > .reader-art { aspect-ratio:2.5 }
+  .reader .reader-chapter h2 { min-height:8.4rem; padding:.85rem 1rem; font-size:1.85rem }
+  .reader [data-topic]:has(.reader-art) { grid-template-columns:3.3rem 1fr; padding:.73rem 1rem }
+  .reader [data-topic] > .reader-art { width:3.3rem; height:2.8rem }
+}

@@ -1,0 +1,193 @@
+/* A chapter index that fits under the same mast as the journal. */
+#social .folio {
+  --brass:#c7ac7a;
+  --rule-gold:#a88f614a;
+  --linen:color-mix(in srgb,var(--light) 29%,#dae0db);
+  margin:auto;
+  max-width:1240px;
+  padding-bottom:24px;
+}
+#social .folio .heading {
+  display:flex; gap:17px; justify-content:center; align-items:center;
+  padding:23px 0 18px;
+}
+#social .folio h1,#social .folio h2 {
+  margin:0; color:#f7eed9; text-shadow:0 2px 3px #000;
+  font:normal clamp(25px,3vw,39px)/1.15 Georgia,"Times New Roman",serif;
+  letter-spacing:.055em; font-variant:small-caps;
+}
+#social .folio .heading svg { color:var(--brass); width:min(15%,150px) }
+#social .folio .heading svg:last-child { transform:scaleX(-1) }
+#social .folio .ribbon {
+  display:flex; align-items:center; justify-content:space-between; gap:0 12px; flex-wrap:wrap;
+  padding:4px 14px; border-block:1px solid var(--rule-gold); color:var(--brass);
+  background:linear-gradient(100deg,#ad8a4a20,transparent 40%,#9d70300a);
+  font:12px/1.5 var(--mono); letter-spacing:.08em; text-transform:uppercase;
+}
+#social .folio .links {
+  display:flex; align-items:center; gap:10px; white-space:nowrap; margin-left:auto;
+}
+#social .folio .links button {
+  border:0; background:none; box-shadow:none; padding:0 4px; min-height:36px;
+  border-radius:0; color:var(--linen); font:normal 16px/1.3 Georgia,serif;
+}
+#social .folio .links :is(button:hover,button[aria-pressed=true]) {
+  color:var(--light); text-decoration:underline; text-underline-offset:4px;
+}
+#social .folio :is(a,button):focus-visible { outline:2px solid var(--light); outline-offset:2px }
+
+#social .folio nav {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding:15px 0 17px;
+  border-bottom:1px solid var(--rule-gold);
+  background:linear-gradient(0deg,#b5bfbb04,transparent),linear-gradient(#0005,#0001);
+}
+#social .folio nav section {
+  padding:0 clamp(9px,1.1vw,15px); min-width:0; border-left:1px solid var(--rule-gold);
+}
+#social .folio nav section:first-child { border:0 }
+#social .folio .chapter {
+  position:relative; isolation:isolate; overflow:hidden; display:flex;
+  align-items:end; justify-content:flex-start; cursor:zoom-in; width:100%; height:68px;
+  margin:0 0 8px; padding:0 9px 7px; text-align:left;
+  background:#030609 69% 40%/cover no-repeat;
+  border:0; border-block:1px solid #e5c78966; border-radius:0;
+}
+#social .folio .chapter::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(0deg,#010609dc,transparent 58%),linear-gradient(60deg,#01060699,transparent 60%);
+}
+#social .folio .chapter:hover { border-color:var(--light) }
+#social .folio .chapter .legend {
+  position:relative; z-index:1; font:normal clamp(18px,1.74vw,23px)/1.18 Georgia,serif;
+  color:#f7eed9; text-shadow:0 1px 3px black,0 1px 12px black; letter-spacing:.01em;
+}
+#social .folio .chapter .enlarge {
+  position:absolute; top:6px; left:9px; width:13px; height:13px; z-index:2;
+  color:#eee3c7; filter:drop-shadow(0 0 3px #000); opacity:.84;
+}
+#social .folio .chapter:hover .enlarge { opacity:1; color:var(--light) }
+#social .folio nav a {
+  display:flex; align-items:center; position:relative; gap:5px; width:100%;
+  padding:6px 1px; min-height:34px; text-decoration:none;
+  font:clamp(15px,1.16vw,17px)/1.22 Georgia,serif; color:var(--linen); letter-spacing:-.005em;
+}
+#social .folio nav a:is(:hover,:focus-visible) {
+  color:var(--light); text-decoration:underline; text-underline-offset:3px;
+  background:linear-gradient(90deg,var(--accent-mist),transparent);
+}
+#social .folio nav code {
+  color:#b89f75; font:12px/1.4 var(--mono); min-width:39px;
+}
+#social .folio nav a:is(:hover,:focus-visible) code { color:var(--light) }
+#social .folio .thumbnail { display:none }
+#social .folio nav.catalog { gap:22px 13px; padding-inline:8px }
+#social .folio nav.catalog section { display:contents }
+#social .folio nav.catalog .chapter { display:none }
+#social .folio nav.catalog a { display:block; padding:0 0 5px }
+#social .folio nav.catalog .thumbnail {
+  display:block; margin-bottom:7px; aspect-ratio:3.4; position:relative; overflow:hidden;
+  background:69% 40%/cover no-repeat; border-bottom:1px solid var(--rule-gold);
+}
+#social .folio nav.catalog code { margin:0 6px }
+
+/* Render one inset per extra topic. The accent follows the user's settings
+   while the portrait on the right keeps its original illustration colors. */
+.board-paint {
+  position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1;
+  background:50% 40%/cover no-repeat;
+}
+[data-theme=dream] :is(.board-paint,.folio .chapter,.folio .thumbnail)::before {
+  content:""; position:absolute; inset:0; background:inherit; filter:var(--art-tone);
+}
+.landscape > .board-paint { z-index:-1 }
+.landscape > .board-paint > .scene-plate { z-index:0; height:100% }
+:is(.board-paint,.folio) .relic {
+  position:absolute; inset:0; overflow:hidden; container-type:size; pointer-events:none;
+  filter:var(--art-tone);
+}
+:is(.board-paint,.folio) .relic img {
+  max-width:none; position:absolute; left:50%; height:auto; width:max(101cqw,520cqh);
+  top:50%; border:0; padding:0; margin:0;
+}
+:root:not([data-theme=dream]) :is(.board-paint,.folio) .relic {
+  mask-image:linear-gradient(90deg,black 45%,transparent 73%);
+}
+[data-theme=eileen] :is(.board-paint,.folio) .relic {
+  filter:grayscale(1) sepia(1) saturate(2.45) hue-rotate(-6deg);
+}
+[data-theme=xubu] :is(.board-paint,.folio) .relic {
+  filter:grayscale(.68) sepia(.85) saturate(1.55) hue-rotate(82deg);
+}
+
+/* A reader can open any chapter painting without leaving the index. */
+#social .folio #painting {
+  position:fixed; background:#020706; border:1px solid #a99266; color:#f7eed9;
+  margin:auto; padding:0; width:min(1350px,96vw); max-width:96vw;
+  box-shadow:0 15px 80px #000; border-radius:3px;
+}
+#painting::backdrop { background:#010303e8; backdrop-filter:blur(8px) }
+#painting .picture {
+  position:relative; isolation:isolate; overflow:hidden; aspect-ratio:5.1;
+  background:50% 42%/cover no-repeat; margin:0;
+}
+#social .folio #painting .ribbon { border-bottom:0; gap:6px; padding:8px 13px }
+#social .folio #painting h2 {
+  font-size:clamp(17px,2vw,24px); font-variant:normal; letter-spacing:.01em; text-transform:none;
+}
+
+/* The eye mask is measured on the original Xubu plate. Use the same crop
+   on both layers so the lights stay inside the eyes at every width. */
+#social .folio .blackout {
+  position:absolute; inset:0; z-index:5; background:#000; overflow:hidden;
+  pointer-events:none; container-type:size;
+  animation:board-nightfall 4300ms cubic-bezier(.45,0,.4,1) both;
+}
+#social .folio .blackout img.eyes {
+  position:absolute; max-width:none; height:auto; min-width:0; left:76%; margin:0;
+  border:0; border-radius:0; padding:0; display:block;
+  mask-image:radial-gradient(ellipse 5.7% 2.2% at 68.05% 91.92%,black 52%,transparent 100%),
+    radial-gradient(ellipse 5.7% 2.2% at 84.48% 91.92%,black 52%,transparent 100%);
+  filter:contrast(1.3) brightness(1.2); animation:board-afterglow 4300ms ease-in-out both;
+}
+[data-theme=xubu] .folio [data-scene-name=forum] :is(.blackout,.scene-plate) img {
+  translate:calc(24cqw - 24%) 0;
+}
+@keyframes board-nightfall { 0%,10% { opacity:0 } 34%,80% { opacity:1 } 100% { opacity:0 } }
+@keyframes board-afterglow { 0%,58% { opacity:1 } 72%,100% { opacity:0 } }
+
+@media(max-width:1080px) {
+  #social .folio nav { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:18px }
+  #social .folio nav section:nth-child(4) { border:0 }
+}
+@media(max-width:730px) {
+  .landscape > .board-paint { bottom:auto; height:calc(var(--scene-height) + 25px) }
+  #social .folio .heading { padding:15px 0 12px; gap:7px }
+  #social .folio .ribbon { font-size:10px; letter-spacing:.04em; padding:3px 6px; column-gap:4px }
+  #social .folio .links { gap:5px }
+  #social .folio .links button { font-size:15px; min-height:38px }
+  #social .folio nav { grid-template-columns:repeat(2,minmax(0,1fr)); padding-block:12px; gap:11px 0 }
+  #social .folio nav section { padding:0 8px }
+  #social .folio nav section:nth-child(odd) { border:0; padding-left:2px }
+  #social .folio nav section:nth-child(even) { border-left:1px solid var(--rule-gold); padding-right:2px }
+  #social .folio nav:not(.catalog) section:last-child {
+    grid-column:span 2; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:12px;
+  }
+  #social .folio nav section:last-child .chapter { grid-column:span 2 }
+  #social .folio nav a { font-size:15px; min-height:40px }
+  #social .folio nav code { font-size:11px; min-width:32px }
+  #social .folio .chapter { height:52px; margin-bottom:4px }
+  #social .folio nav.catalog a { font-size:14px }
+  #painting .picture { aspect-ratio:2.48 }
+  [data-theme=xubu] #painting .picture[data-scene-name=transfer] { aspect-ratio:3.05 }
+  #social .folio #painting .ribbon { padding:5px 9px }
+}
+@media(max-width:370px) {
+  #social .folio nav a { font-size:14px; gap:3px }
+  #social .folio nav code { font-size:10px; min-width:30px }
+  #social .folio .links { gap:3px }
+  #social .folio .links button { font-size:14px; padding-inline:2px }
+  #social .folio .chapter .legend { font-size:16px }
+}
+@media(orientation:landscape) and (max-height:430px) {
+  #painting .picture { aspect-ratio:5.1 }
+}

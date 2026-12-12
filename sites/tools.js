@@ -13,7 +13,8 @@ if (['cawmmunity.tech', 'cawmmunity.codes'].includes(location.hostname)) {
 // A theme changes the illustrations and ink, never the release or calculator inputs.
 function gallery() {
   const presets = new Map([
-    ['dream', 'A Hunter’s Dream'], ['hunter', 'Male Alt'], ['xubu', 'Xubu Trad'], ['eileen', 'teh crow'],
+    ['dream', 'A Hunter’s Dream'], ['hunter', 'A Hunters Dream 2'], ['xubu', 'Xubu Trad'], ['eileen', 'teh crow'],
+    ['punk', 'Neon Cryptopunk'],
     ['cipher', 'White Hat'], ['gilgamesh', 'Gilgamesh'], ['enkidu', 'Enkidu'], ['shiba', 'Shiba Inu']
   ]);
   const art = document.querySelector('[data-scene-art]');
@@ -28,6 +29,15 @@ function gallery() {
     '<button class="close" aria-label="Close themes">×</button></div><div class="visions"></div>';
   const choices = modal.querySelector('.visions');
   const storageKey = 'caw.illustrations.v1';
+  const studioKey = 'caw.studio.v1';
+  const root = document.documentElement;
+  let designs = [], current = null;
+  const isHex = value => /^#[a-f0-9]{6}$/i.test(value);
+  function accent(value) {
+    const rgb = value.slice(1).match(/../g).map(n=>parseInt(n,16));
+    if (rgb[0]*.21+rgb[1]*.72+rgb[2]*.07 >= 133) return value;
+    return '#' + rgb.map(c=>Math.round(125+c*.51).toString(16).padStart(2,'0')).join('');
+  }
   let saved, presses = 0;
   const found = new Set(['dream']);
   try {
@@ -41,6 +51,22 @@ function gallery() {
   const params = new URL(location.href).searchParams;
   const requested = params.get('theme');
   if (requested === 'hunter' && params.get('sigil') === '5') found.add('hunter');
+  try {
+    const studio = JSON.parse(localStorage.getItem(studioKey));
+    designs = studio.designs.filter(d => typeof d?.name==='string' && d.name.length<=40 &&
+      presets.has(d.art) && isHex(d.tint) && ['night','violet','ink'].includes(d.paper)).slice(0,8);
+    current = designs.find(d=>d.name===studio.current && d.art===(requested||saved)) || null;
+  } catch { /* Custom artwork choices remain usable for the session. */ }
+  function saveStudio() {
+    try { localStorage.setItem(studioKey,JSON.stringify({designs,current:current?.name})); } catch {}
+  }
+  function choose(id, design=null) {
+    current = design;
+    saveStudio();
+    select(id,true);
+    if (/^https?:$/.test(location.protocol)) history.replaceState(history.state,'',themeURL(location.href,id));
+    modal.close();
+  }
   function themeURL(href, id) {
     const url = new URL(href);
     url.searchParams.set('theme', id);
@@ -76,16 +102,69 @@ function gallery() {
         button.textContent = name;
         preview(button);
       }
-      select(id, true);
-      if (/^https?:$/.test(location.protocol)) {
-        history.replaceState(history.state, '', themeURL(location.href, id));
-      }
-      modal.close();
+      choose(id);
     });
     choices.append(button);
   }
   document.body.append(modal);
+  const studio = document.createElement('details');
+  studio.className='customize';
+  studio.innerHTML='<summary>Create your own theme</summary><div class="studio">'+
+    '<label>Theme name<input id="design-name" maxlength="40" placeholder="Name this theme"></label>'+
+    '<label>Illustration<select id="design-art"></select></label>'+
+    '<label>Accent<input id="design-tint" type="color"></label>'+
+    '<label>Paper<select id="design-paper"><option value="night">Midnight</option><option value="violet">Black iris</option><option value="ink">Pine ink</option></select></label>'+
+    '<button type="button" id="design-save">Save &amp; apply</button></div>'+
+    '<small role="status">Saved in this browser. Dark accents lighten for legibility.</small>';
+  const savedDesigns = document.createElement('div');
+  savedDesigns.className = 'designs';
+  choices.before(studio,savedDesigns);
+  const field = key => studio.querySelector('#design-'+key);
+  function prepareStudio() {
+    const id = root.dataset.theme;
+    field('name').value=current?.name||presets.get(id);
+    field('art').replaceChildren(...[...presets].filter(([key])=>key!=='hunter'||found.has(key))
+      .map(([key,label])=>new Option(label,key,false,key===id)));
+    field('paper').value=current?.paper || 'night';
+    field('tint').value=current?.tint || getComputedStyle(root).getPropertyValue('--neon').trim();
+    savedDesigns.replaceChildren();
+    for(const d of designs) {
+      if (d.art==='hunter' && !found.has(d.art)) continue;
+      const item = document.createElement('span');
+      const apply = document.createElement('button'), remove = document.createElement('button');
+      apply.textContent=d.name;
+      apply.style.color=accent(d.tint);
+      apply.onclick=()=>choose(d.art,d);
+      remove.textContent='×';
+      remove.setAttribute('aria-label','Delete theme '+d.name);
+      remove.onclick=()=>{
+        designs=designs.filter(v=>v!==d);
+        if (d===current) { current=null; select(id,true); }
+        saveStudio();
+        prepareStudio();
+      };
+      item.append(apply,remove);
+      savedDesigns.append(item);
+    }
+  }
+  field('save').onclick=()=>{
+    const name=field('name').value.trim();
+    if (!name) return field('name').focus();
+    const other=designs.filter(d=>d!==current);
+    if (other.some(d=>d.name===name)) {
+      studio.querySelector('[role=status]').textContent='Choose a different name. You already have a theme with that name.';
+      return;
+    }
+    if (other.length>=8) {
+      studio.querySelector('[role=status]').textContent='Remove a saved theme to make room for another.';
+      return;
+    }
+    const design={name,art:field('art').value,tint:field('tint').value,paper:field('paper').value};
+    designs=[design,...other];
+    choose(design.art,design);
+  };
   modal.addEventListener('keydown', event => {
+    if (event.target.closest('input,select,textarea')) return;
     const lock = choices.querySelector('[data-unlock]');
     if (!lock || event.altKey || event.metaKey || event.ctrlKey) return;
     if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault();
@@ -110,6 +189,8 @@ function gallery() {
     }
   };
   toggle.onclick = () => {
+    studio.open=false;
+    prepareStudio();
     if (!choices.querySelector('img')) choices.querySelectorAll('[data-preset]').forEach(preview);
     modal.showModal();
     choices.querySelector('[aria-pressed="true"]').focus();
@@ -120,6 +201,13 @@ function gallery() {
     (a.origin === location.origin && a.pathname !== location.pathname && /\/(tech|codes|index)\.html$/.test(a.pathname)));
   function select(id, remember) {
     document.documentElement.dataset.theme = id;
+    for (const key of ['--neon','--night','--shine','--gold']) root.style.removeProperty(key);
+    if (current && current.art===id) {
+      root.style.setProperty('--neon',accent(current.tint));
+      root.style.setProperty('--night',({night:'#070a10',violet:'#120b1c',ink:'#061511'})[current.paper]);
+      root.style.setProperty('--shine','color-mix(in srgb,var(--neon) 63%,white)');
+      root.style.setProperty('--gold','#e6cd95');
+    }
     const src = base + id + '.webp';
     if (src !== art.src) art.src = src;
     const other = companionBase + id + '.webp';
@@ -127,10 +215,11 @@ function gallery() {
     art.alt = id === 'dream' ? originalAlt : presets.get(id) +
       (document.body.classList.contains('docs') ? ' studying a manuscript by candlelight.' : ' overlooking a moonlit city of spires.');
     if (id === 'hunter') art.alt = document.body.classList.contains('docs')
-      ? 'A silver-haired hunter and a crow study an open ledger beneath an eclipse.'
-      : 'A silver-haired hunter in a black feather mantle watches the moon over a garden of white flowers.';
-    art.nextElementSibling.textContent = presets.get(id);
-    toggle.setAttribute('aria-label', 'Choose a theme. Current theme is ' + presets.get(id));
+      ? 'A dark-haired hunter and a crow study a tablet in a moonlit observatory.'
+      : 'A dark-haired hunter in a high black collar looks up as pages blow past a ruined abbey.';
+    if (id === 'punk') art.alt = 'A pixel-art courier and a neon crow against a cathedral of cyan and magenta light.';
+    art.nextElementSibling.textContent = current?.name || presets.get(id);
+    toggle.setAttribute('aria-label', 'Choose a theme. Current theme is ' + art.nextElementSibling.textContent);
     for (const b of choices.children) b.setAttribute('aria-pressed', String(b.dataset.preset === id));
     if (!remember) return;
     for (const link of companions) link.href = themeURL(link.href, id);

@@ -1,0 +1,103 @@
+/* Shared low-light palette for the wallet, checkpoint receiver and social app. */
+:root {
+  color-scheme: dark;
+  --pick:#39ff77;
+  --light:#39ff77;
+  --art-hue:0deg;
+  --art-sat:1;
+  --neon:var(--light);
+  --shine:color-mix(in srgb,var(--light) 57%,white);
+  --snow:color-mix(in srgb,var(--light) 12%,white);
+  --copy:color-mix(in srgb,var(--light) 16%,#e4e9ef);
+  --sub:color-mix(in srgb,var(--light) 17%,#b6bcc8);
+  --fog:color-mix(in srgb,var(--light) 17%,#939ca2);
+  --rim:color-mix(in srgb,var(--light) 53%,#07100e);
+  --seam:color-mix(in srgb,var(--light) 27%,#101618);
+  --rule:color-mix(in srgb,var(--light) 16%,#111618);
+  --wash:color-mix(in srgb,var(--light) 12%,#070d10);
+  --panel:color-mix(in srgb,var(--light) 5%,#080d12);
+  --night:color-mix(in srgb,var(--light) 2%,#05070b);
+  --halo:color-mix(in srgb,var(--light) 22%,transparent);
+  --glint:color-mix(in srgb,var(--light) 8%,transparent);
+  --glaze:color-mix(in srgb,var(--light) 4%,transparent);
+  --ink:var(--copy);
+  --muted:var(--fog);
+  --green:var(--neon);
+  --line:var(--rule);
+  --mint:var(--wash);
+  --gold:var(--snow);
+  --cream:var(--panel);
+  --mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --display:"Bahnschrift","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  font-family:var(--display);
+  background:var(--night);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+body.portal {
+  isolation:isolate;
+  background:radial-gradient(ellipse at 47% -20%,color-mix(in srgb,var(--light) 40%,transparent),transparent 56%),radial-gradient(ellipse at 52% 110%,var(--halo),transparent 60%),var(--night);
+  background-attachment:fixed;
+}
+h1,h2,h3,.brand { color:var(--snow); letter-spacing:-.025em; font-family:var(--display); font-weight:550 }
+h1 { text-shadow:0 0 17px var(--halo); font-size:clamp(1.9rem,4vw,2.5rem) }
+a { color:var(--neon); font-weight:500 }
+p { line-height:1.5 }
+::selection { color:var(--panel); background:var(--neon) }
+.portal .topbar { background:var(--night); border-bottom-color:var(--seam) }
+.portal .brand { color:var(--snow); font-weight:600; letter-spacing:-.035em }
+.portal .brand::before { display:none }
+.portal .nav a { color:var(--sub) }
+.portal .nav a:hover,.portal .nav [aria-current] { color:var(--green);text-decoration-color:var(--green) }
+.portal .badge,.portal .pill { color:var(--shine); border:1px solid var(--rim); border-radius:4px; background:var(--wash) }
+.portal .badge::before,.chain-mark i { border-color:var(--neon); box-shadow:0 0 10px var(--neon) }
+.portal .card,.glass,dialog {
+  background:linear-gradient(127deg,var(--panel),var(--night) 53%,var(--panel));
+  border:1px solid var(--seam);
+  box-shadow:inset 0 0 28px var(--glaze),0 7px 32px #0003;
+  border-radius:6px;
+  color:var(--ink);
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.portal .card { border-top-color:var(--fog) }
+.portal .funds { background:linear-gradient(125deg,var(--wash),var(--panel) 74%); border-color:var(--rim) }
+.portal .funds p,.portal .funds dt,.portal .funds summary,.portal .funds .eyebrow { color:var(--shine) }
+.portal .funds::before { opacity:.44 }
+.portal .minor,.portal .eyebrow,.tag { font:500 .72rem/1.4 var(--mono); color:var(--neon); letter-spacing:.11em; text-transform:uppercase }
+.portal .amount-line { color:var(--snow) }
+.portal .fee strong { color:var(--green) }
+.portal .status,.portal .note,.portal .evidence { background:var(--wash); color:var(--shine); border:1px solid var(--seam); border-radius:4px }
+.portal [data-tone=error],.portal .warn,#review-error:not(:empty),#compose-error:not(:empty) { color:#ffb7a7; background:#321910; border-color:#8d4a34 }
+.portal input,.portal select,.portal textarea,.portal .funds select {
+  color:var(--snow); border:1px solid var(--seam); border-radius:4px; background:var(--night); font-weight:400;
+}
+.portal input::placeholder,.portal textarea::placeholder { color:var(--fog) }
+.portal button { font-family:var(--display); color:var(--shine); font-weight:500; background:var(--wash); border:1px solid var(--rim); border-radius:5px }
+.portal button.primary:enabled,.portal .funds button.primary:enabled {
+  background:linear-gradient(112deg,var(--shine),var(--neon));
+  color:var(--wash); border:1px solid var(--neon); font-weight:650;
+  box-shadow:0 0 14px var(--halo);
+}
+.portal button.primary:enabled:hover,.portal .funds button.primary:enabled:hover { background:var(--snow); color:var(--panel); box-shadow:0 0 18px color-mix(in srgb,var(--light) 40%,transparent) }
+.portal button.secondary:enabled:hover,.portal .funds button.secondary:enabled:hover { background:var(--rule); color:var(--shine); border-color:var(--green) }
+.portal button:disabled,.portal .steps button:disabled,.portal select:disabled,.portal .funds select:disabled,.portal .funds button:disabled { color:var(--fog); border-color:var(--rule); background:var(--panel); box-shadow:none }
+.portal input:focus,.portal select:focus,.portal textarea:focus { border-color:var(--neon) }
+.portal :focus-visible { outline:2px solid var(--neon);outline-offset:3px }
+.portal summary { color:var(--neon) }
+.portal .helper { color:var(--sub) }
+.portal .text-link,#enter-feed { color:var(--neon); font-size:.92rem; text-decoration:none }
+#enter-feed:not([hidden]) { display:inline-block; margin-top:18px }
+.portal input[type=file]::file-selector-button { color:var(--shine); background:var(--wash) }
+.feed .watch-note,.feed article code,.feed .checkpoint,.feed article .credit,.feed article small { color:var(--sub) }
+.feed .watch-note a,.feed article .payout strong,.feed .changed,.feed article .via { color:var(--shine) }
+.feed .filter button { color:var(--shine); border-color:var(--line) }
+.feed .filter button:hover,.feed .filter button[aria-pressed=true] { background:var(--rule); color:var(--shine); border-color:var(--shine) }
+.feed .byline .avatar { color:var(--shine); background:var(--rule); border:1px solid var(--green) }
+.feed article blockquote,.feed #empty h3 { color:var(--ink) }
+.feed article .payout { color:var(--shine);background:var(--wash) }
+.feed .watch-note,.feed article .credit { border-color:var(--line) }
+.portal #original-body { background:var(--wash);color:var(--snow) }
+@media (max-width:540px){
+  .portal .nav { flex-wrap:wrap; gap:6px }
+}

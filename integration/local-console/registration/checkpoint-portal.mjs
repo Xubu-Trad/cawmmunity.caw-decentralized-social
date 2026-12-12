@@ -11,13 +11,38 @@ import {recheckFeed} from './recheck-feed.mjs';
 
 const addr='127.0.0.1:34742';
 const assets=new Map([
+  ['/checkpoint/illustrations.mjs',['illustrations.mjs','text/javascript']],
+  ['/checkpoint/plates.mjs',['plates.mjs','text/javascript']],
+  ['/checkpoint/accent.mjs',['accent.mjs','text/javascript']],
+  ['/checkpoint/panorama.css',['panorama.css','text/css']],
+  ['/checkpoint/scene-checkpoint.png',['scene-checkpoint.png','image/png']],
+  ['/checkpoint/scene-watch.png',['scene-watch.png','image/png']],
+  ['/checkpoint/night.css',['night.css','text/css']],
   ['/checkpoint/community.css',['portal.css','text/css']], ['/checkpoint/feed.css',['following-watch.css','text/css']],
   ['/caw-symbol.png',['../../../public/caw-symbol.png','image/png']],
   ['/checkpoint/following',['following-watch.html','text/html']], ['/checkpoint/following.mjs',['following-watch.mjs','text/javascript']],
   ['/checkpoint',['checkpoint.html','text/html']], ['/checkpoint/ui.mjs',['checkpoint-ui.mjs','text/javascript']],
   ['/checkpoint/style.css',['../../../public/styles.css','text/css']], ['/checkpoint/portal.css',['../../../public/website.css','text/css']]
 ]);
+for(const theme of ['xubu','eileen','cipher','gilgamesh','enkidu','shiba']){
+  const name='theme-'+theme+'1.png';
+  assets.set('/checkpoint/'+name,[name,'image/png']);
+}
 const load=file=>readFile(new URL(file,import.meta.url),'utf8');
+export async function selectCheckpoint(rpc,pin=null){
+  const {CAW_CHECKPOINT_FILE:file, CAW_CHECKPOINT_SIGNERS:allowedSigners,
+    CAW_CHECKPOINT_SIGNER:signer, CAW_CHECKPOINT_HEIGHT:height}=process.env;
+  const settings=[file,allowedSigners,signer,height];
+  const signed=settings.some(value=>value!==undefined);
+  if(signed){
+    if(!settings.every(Boolean))throw Error('Signed checkpoint configuration is incomplete.');
+    const checked=await operatorCheckpoint(rpc,height,{file,allowedSigners,signer});
+    if(pin && (pin.height!==checked.height || pin.hash!==checked.hash))
+      throw Error('Node disagrees with the supplied checkpoint.');
+    pin={height:checked.height,hash:checked.hash};
+  }
+  return {pin,signed};
+}
 export async function serveCheckpointPortal(req,res,rpc,expectedHost=addr){
   res.setHeader('Cache-Control','no-store');
   res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; frame-ancestors 'none'");
@@ -33,17 +58,9 @@ export async function serveCheckpointPortal(req,res,rpc,expectedHost=addr){
       if(!rpc)throw Error('Connect the portal to a disposable node to watch a username.');
       const query=new URLSearchParams(req.url.split('?').slice(1).join('?'));
       let pin=query.has('height') || query.has('hash')?{height:query.get('height'),hash:query.get('hash')}:null;
-      const {CAW_CHECKPOINT_FILE:file, CAW_CHECKPOINT_SIGNERS:allowedSigners,
-        CAW_CHECKPOINT_SIGNER:signer, CAW_CHECKPOINT_HEIGHT:height}=process.env;
-      const settings=[file,allowedSigners,signer,height];
-      const signed=settings.some(value=>value!==undefined);
-      if(signed){
-        if(!settings.every(Boolean))throw Error('Signed checkpoint configuration is incomplete.');
-        const checked=await operatorCheckpoint(rpc,height,{file,allowedSigners,signer});
-        if(pin && (pin.height!==checked.height || pin.hash!==checked.hash))
-          throw Error('Node disagrees with the supplied checkpoint.');
-        pin={height:checked.height,hash:checked.hash};
-      }
+      const selected=await selectCheckpoint(rpc,pin);
+      pin=selected.pin;
+      const signed=selected.signed;
       if(!watch){
         const block=await readFeedHead(rpc,pin);
         res.end(JSON.stringify({head:block.hash,height:block.number,signed}));return;

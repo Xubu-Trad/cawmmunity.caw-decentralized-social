@@ -245,6 +245,8 @@ From the repository root, install the console dependencies with `npm ci --prefix
 
 ## Use one wallet across the runtime deployment
 
+For the social portal use Node.js 24.20.0 with built-in SQLite. The older Node.js commands above describe the original receipt exercises.
+
 From the repository root on Linux, install the two locked dependency sets and start the portal. Put Anvil on PATH first. This starts its own loopback-only disposable chain and seeds local balances. Keep the process running during the browser session.
 
 ```sh
@@ -253,11 +255,11 @@ npm ci --prefix integration/local-console/registration --ignore-scripts
 node integration/local-console/registration/test-caw-runtime.mjs --portal
 ```
 
-Open [Wallet & identity](http://127.0.0.1:34736/). This portal runs on disposable chain 1337 with the captured CAW token code and local balances. Use a throwaway browser wallet only.
+Open the [community feed](http://127.0.0.1:34736/) to browse profiles and public conversations. Choose [Wallet & identity](http://127.0.0.1:34736/#wallet) to register. This portal runs on disposable chain 1337 with the captured CAW token code and local balances. Use a throwaway browser wallet only.
 
 1. Enter a username and choose **Check name**. This reads availability and price at one local block without requesting an account. Eight or more letters or digits cost 1,000,000 test CAW. Shorter names cost more. Checking a name does not reserve it.
 2. Choose the signing wallet, connect and get test funds. The combined fixture tops the wallet up to 1,100,000 test CAW. Operator verification mode disables funding. Review the price, approve it if needed and register. The sink receives the payment. Token supply remains unchanged.
-3. Use **Compose** with your username in place. Review the signer, contract, amount and payout split. An approval gives the selected contract an allowance. Review again to send the action. Deposit to the username before trying a withdrawal.
+3. Choose **Return to your feed** and write a public CAW. Review the signer, contract, amount and payout split. An approval gives the selected contract an allowance. Confirm the refreshed review to send the action. The wallet's **Compose** view also supports deposits and withdrawals. Deposit to the username before trying a withdrawal. See [social flow and local limits](SOCIAL.md).
 4. In **Activity**, select a saved action or approval to recheck its receipt. The portal checks the mined transaction, token logs, direct recipient and applicable payout events. These checks trust the selected local node and contracts. They do not prove independent finality or reconstruct the eligible staker list. Older saved transactions without payment details get a transaction-only result.
 5. Choose **Following** and start watching. On the wallet portal, Like and reCAW open unsigned drafts for the original publication. Review the hash and amount and reconnect before signing. The standalone checkpoint receiver stays read-only.
 

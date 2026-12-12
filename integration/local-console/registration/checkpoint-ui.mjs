@@ -40,5 +40,11 @@ document.querySelector('form').oninput=clear;
 $('files').onchange=()=>{exampleFiles=null;clear();};
 $('live').onchange=()=>{$('height-label').hidden=!$('live').checked;clear();};
 $('example').onclick=()=>verify(true);
+if(new URLSearchParams(location.search).get('from')==='wallet'){
+  const back=document.createElement('a');
+  back.href='/#/boards';
+  back.textContent='‹ Hunter’s Boards';
+  document.querySelector('header.landscape').after(back);
+}
 document.querySelector('form').onsubmit=e=>{e.preventDefault();verify();};
 fetch('/checkpoint/config').then(r=>r.json()).then(c=>{$('node-option').hidden=!c.live;}).catch(()=>{});

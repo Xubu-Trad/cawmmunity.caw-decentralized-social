@@ -44,7 +44,7 @@ with sync_playwright() as pw:
    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (stage,width)
    if width!=320 and os.environ.get("CAW_PORTAL_SHOTS"):
     page.screenshot(path=Path(os.environ["CAW_PORTAL_SHOTS"])/f"{stage}-{width}.png",full_page=True)
- page.goto(url)
+ page.goto(url+'#wallet')
  name='evergreen' if os.environ.get("CAW_PORTAL_SHOTS") else 'portal'+str(int(time.time()))
  if args.runtime_post:page.locator('#wallet-choice').select_option(label='Test signer')
  page.fill('#name','Invalid name');page.click('#check-name')

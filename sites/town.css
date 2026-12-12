@@ -1,0 +1,109 @@
+/* A cut-stone title face and the same book margins across home and rooms. */
+@font-face { font-family:Cinzel; src:url(cinzel.woff2) format('woff2'); font-weight:500; font-display:swap }
+[data-theme=punk],[data-preset=punk] { --neon:#ff49e2; --night:#090619; --seal-angle:154deg }
+[data-theme=punk] { --gold:#64fff3; --shine:#73fff4 }
+[data-theme=punk] h1 span { filter:drop-shadow(2px 2px #f800b7) drop-shadow(-2px -1px #00f0ff) }
+h1,h2,summary,.brand,.visions button { font-family:Cinzel,Georgia,serif }
+.brand { font-size:1.11rem }
+header nav a { letter-spacing:.025em }
+header nav a:hover { color:var(--shine) }
+.hero h1 { font-size:min(4.2vw,3.45rem); line-height:1.16; letter-spacing:-.055em }
+.hero h1 span { font-size:2.28em; letter-spacing:-.028em; line-height:1.08; margin:.08em 0 }
+.hero p,.mast p { font:clamp(1.2rem,1.65vw,1.52rem)/1.45 Georgia,serif; max-width:39ch; color:#eeeae1 }
+.hero-meta a { font: .94rem Georgia,serif; color:var(--gold) }
+.hero .actions { font: 500 1rem/1.5 Cinzel,Georgia,serif }
+.hero .actions a:not(.primary) { color:var(--snow); text-decoration-color:var(--gold) }
+.hero .actions .primary { background:linear-gradient(105deg,var(--neon),var(--shine)); letter-spacing:.015em }
+.hero .actions .primary span { font:1.25rem Georgia,serif }
+.hero .scene::before { background:linear-gradient(25deg,var(--night) 11%,transparent 63%),linear-gradient(90deg,#06081299 18%,transparent 67%) }
+.reader-banner h1 { font-family:Cinzel,Georgia,serif; font-size:clamp(2rem,4.4vw,3.9rem) }
+.reader-chapter h2 { font-size:1.35rem }
+.visions button { font-size:1rem; line-height:1.16 }
+.visions [data-preset=punk] { grid-column:1/-1; min-height:6rem; order:2 }
+.visions button::before { background:linear-gradient(10deg,#030509ef 6%,transparent 77%) }
+.reader-local,.live-heading,.by,.note-actions,.portrait-row,.writing-desk label,.guest {
+ display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1rem
+}
+.reader-local { border-top:1px solid var(--seam); padding:1.45rem 0; margin-top:1.6rem }
+.reader-local div { flex:1 1 21rem }
+.reader-local small { display:block; max-width:53ch }
+.reader-local label { font-size:.92rem; color:var(--fog) }
+.reader-local input { width:6.2rem }
+.live-grid { display:grid; grid-template-columns:minmax(0,2.25fr) minmax(15rem,1fr); align-items:start; gap:clamp(2rem,5vw,4rem); padding:1.8rem 0 }
+.live-grid .reader-aside a { font-size:.97rem }
+.commons { min-width:0; overflow-wrap:anywhere }
+.commons button,.customize button,.studio-button {
+ color:var(--shine); cursor:pointer; font-size:.96rem; border:1px solid var(--seam); background:var(--tint); border-radius:3px; padding:.42rem .75rem; min-height:42px
+}
+.commons button:hover,.customize button:hover,.studio-button:hover { border-color:var(--neon); color:white }
+.commons button[aria-pressed=true] { border-color:var(--neon); color:var(--snow) }
+.commons .primary { color:#040913; background:var(--shine); padding:.7rem 1.4rem; font-weight:700; border:0 }
+.commons button.primary:hover { background:white; color:#040913 }
+.commons button:disabled { opacity:.55; cursor:wait }
+.guest,.writing-desk,.profile-editor,.person {
+ border:1px solid var(--seam); background:linear-gradient(127deg,var(--tint),#090b1280); padding:clamp(1rem,3vw,1.6rem); margin-bottom:1.8rem
+}
+.guest p { flex:1 1 14rem; font:1.3rem/1.48 Georgia,serif }
+.profile-editor { max-width:43rem; margin:2rem auto }
+.profile-editor label { display:grid; gap:.45rem; margin:1rem 0; color:var(--copy) }
+.profile-editor label,.profile-editor input,.customize label { min-width:0 }
+.profile-editor input[type=file] { padding:.5rem; font-size:.82rem }
+.profile-editor p { margin-top:.7rem }
+.portrait { width:2.65rem; height:2.65rem; object-fit:cover; border:1px solid var(--seam); border-radius:50%; background:var(--tint); color:var(--shine); font:1.45rem Cinzel,serif; text-transform:uppercase; display:inline-grid; place-items:center; flex-shrink:0 }
+.portrait-row .portrait,.person .portrait { width:4.4rem; height:4.4rem; font-size:2.1rem }
+.commons textarea,.commons input,.customize input,.customize select,.reader-local input {
+ color:var(--snow); font:inherit; border:1px solid var(--seam); background:var(--night); border-radius:2px; padding:.55rem .75rem; max-width:100%
+}
+.commons textarea { width:100%; resize:vertical; margin:.8rem 0; display:block; line-height:1.55 }
+.commons textarea::placeholder { color:var(--fog) }
+.writing-desk label { color:var(--shine) }
+#count { font: .82rem var(--mono); margin-left:auto; color:var(--fog) }
+.live-heading { justify-content:space-between; margin:0 0 1rem }
+.live-heading h2,.person h2 { font-size:clamp(1.4rem,2.8vw,2rem) }
+.note { border-top:1px solid var(--seam); padding:1.35rem 0 }
+.note p,.person p { white-space:pre-wrap; margin:.85rem 0; font-size:1.15rem; line-height:1.55 }
+.note-actions a { padding:.45rem 0 }
+.note-actions { font-size:.94rem }
+.by a { display:inline-flex; gap:.7rem; align-items:center; color:var(--shine); text-decoration:none }
+.by time,.note-source,.note-source a,.note-actions span { font-size:.85rem; color:var(--fog) }
+.by button { margin-left:auto }
+.note-source { margin:.5rem 0 }
+.flock-message:not(:empty) { color:var(--gold); margin-top:1rem }
+.scene figcaption { max-width:85%; overflow-wrap:anywhere }
+.customize { margin-top:.45rem }
+.customize summary { font-size:1rem; color:var(--shine); justify-content:flex-start; gap:1rem }
+.studio { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem 1rem; margin-bottom:.6rem }
+.studio label { font-size:.92rem; color:var(--copy); display:grid; gap:.35rem }
+.studio input,.studio select { width:100%; min-width:0; height:44px }
+.studio [type=color] { padding:3px; cursor:pointer }
+.customize[open] { padding-bottom:.8rem }
+.designs { display:flex; flex-wrap:wrap; gap:.4rem }
+.designs span { display:flex; max-width:100%; margin-top:.5rem; border:1px solid var(--seam) }
+.designs button { padding:.4rem .65rem; cursor:pointer; border:0; background:var(--tint); color:var(--copy); overflow-wrap:anywhere }
+.designs button:hover { text-decoration:underline }
+@media (max-width:795px) {
+ .hero h1 { font-size:clamp(1.65rem,7.35vw,3rem) }
+ .hero .scene::before { background:linear-gradient(0deg,var(--night),transparent 33%) }
+ .reader-banner h1 { font-size:clamp(1.6rem,7vw,2.8rem) }
+ .live-grid { grid-template-columns:minmax(0,1fr) }
+ .reader-local div { flex-basis:100% }
+ .visions button { font-size:.82rem }
+ .reader-tabs a { font-size:.85rem }
+ .by,.note-actions,.writing-desk label { gap:.4rem .65rem }
+ .hero .actions { font-size:.92rem; gap:1rem }
+ .hero .actions a.primary { gap:.55rem; padding-inline:.95rem }
+ .commons button { font-size:.9rem }
+}
+@media(max-width:560px) {
+ .studio { grid-template-columns:minmax(0,1fr) }
+ .studio label { min-width:0 }
+}
+@media(max-width:420px) {
+ .hero .actions a:not(.primary) { font-size:.81rem }
+ .hero .actions { gap:.7rem }
+ .brand { font-size:.94rem }
+ header nav { letter-spacing:normal }
+ .writing-desk small { font-size:.8rem }
+ .hero-meta { column-gap:.85rem }
+ .moon-hint {font-size:.67rem}
+}

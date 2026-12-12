@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#060c0d">
   <link rel="canonical" href="https://cawmmunity.codes/">
   <meta name="description" content="Run the community.CAW simulation, inspect receipt evidence and reproduce the static sites. Sepolia preparation branch.">
   <title>Developer guide · community.CAW</title>
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../town.css">
   <script src="../tools.js" defer></script>
 </head>
 <body id="top" class="docs">
@@ -72,7 +73,7 @@ npm start</code></pre>
             <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/public/deployment.json">Browser simulation</a></dt>
             <dd>The root server serves <code>public/</code>. The browser models social actions using fixtures. Its configuration disables wallet access.</dd>
             <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/integration/local-console/registration/OPERATOR.md">Local portal</a></dt>
-            <dd>On disposable chain 1337, contracts handle username registration, paid actions and withdrawals. Follow the operator guide’s Linux, Node.js 20.20.2, dependency and Anvil instructions before running <code>node integration/local-console/registration/test-caw-runtime.mjs --portal</code> from the root. Use only disposable test data. The <a href="../tech/index.html#journal">public Journal</a> and <a href="../tech/index.html#boards">Boards</a> show read-only examples separately from this local setup.</dd>
+            <dd>For the <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/integration/local-console/registration/SOCIAL.md">local social app</a>, use Linux, Node.js 24.20.0, the two locked dependency installs and Anvil. Run <code>npm run social</code> from the checkout root. Use only disposable test data on chain 1337. The <a href="../tech/index.html#journal">public Journal</a> and <a href="../tech/index.html#boards">Boards</a> use website profiles and shared storage. Posts there incur no token fees and do not settle on a chain.</dd>
             <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/docs/POST_PEER_CHECKPOINT.md">History readers</a></dt>
             <dd>Readers locate a transaction and verify its receipt against a selected chain history. The operator must establish which checkpoint to trust.</dd>
           </dl>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#060c0d">
   <meta name="description" content="Explore CAW, A Hunter’s Dream. Try a social fee calculator, follow a post across two local histories and review the Sepolia plan.">
   <link rel="canonical" href="https://cawmmunity.tech/">
@@ -13,7 +13,11 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../journal.css">
   <link rel="stylesheet" href="../intro.css">
+  <link rel="stylesheet" href="../scenes.css">
+  <link rel="stylesheet" href="../town.css">
   <script src="../tools.js" defer></script>
+  <script src="../scenes.js" defer></script>
+  <script src="../social.js" defer></script>
   <script src="../intro.js" defer></script>
   <script src="../journal.js" defer></script>
 </head>
@@ -33,15 +37,15 @@
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="title">
       <div>
-        <div class="kicker">Local alpha <span>/</span> Sepolia planned</div>
+        <div class="kicker">The Journal <span>✦</span> Public alpha</div>
         <h1 id="title"><span>CAW</span> A Hunter’s Dream</h1>
-        <p>What if you could change social apps and keep your name, posts and followers? Explore the CAW proposal.</p>
+        <p>Leave a note for the next hunter. Follow a familiar voice through the boards, or start a conversation of your own.</p>
         <div class="actions">
-          <a class="primary" href="#explore">Try the fee calculator</a>
-          <a href="https://github.com/cawdevelopment/manifesto/blob/main/README.md">Read the manifesto</a>
+          <a class="primary" href="#journal">Enter the Journal <span aria-hidden="true">→</span></a>
+          <a href="#boards">Explore the Boards</a>
         </div>
         <div class="hero-meta">
-          <small>Use test CAW. No wallet or payments.</small>
+          <a href="https://github.com/cawdevelopment/manifesto/blob/main/README.md">Read the manifesto</a>
           <button id="replay-intro" type="button" hidden>Replay intro</button>
         </div>
       </div>
@@ -55,6 +59,7 @@
       <div>
         <div class="eyebrow">01 &nbsp; / &nbsp; Fee calculator</div>
         <h2 id="explore-title">Where does the CAW go?</h2>
+        <p>Posting here is free. This calculator shows the proposed protocol fees for a future network.</p>
         <p>Choose a few actions to see how much goes to creators, the accounts you follow and other stakers. This example uses the manifesto’s proposed appendix rates.</p>
         <p>For likes and reCAWs, the main text proposes paying the author directly. The community still needs to decide how to split those fees.</p>
         <a class="more" href="../codes/index.html#sources">Compare the proposals</a>
@@ -173,6 +178,7 @@
   </footer>
   <dialog id="caw-intro" aria-label="CAW opening sequence">
     <canvas aria-hidden="true"></canvas>
+    <button id="intro-audio" type="button" aria-pressed="false">Sound on</button>
     <button id="skip-intro" type="button" autofocus>Skip intro</button>
   </dialog>
 </body>

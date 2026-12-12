@@ -1,0 +1,40 @@
+#social .columns[hidden],#social #boards[hidden],.board-context span:empty { display:none }
+#social .controls .boards-jump {
+  display:inline-flex; align-items:center; gap:7px; color:var(--light); padding:0 13px; min-height:36px;
+  font-size:.86rem; border:1px solid var(--rim); background:#030b0cda; border-radius:10px;
+}
+#social .boards-jump svg { width:18px; height:18px }
+#social .boards-jump:is(:focus-visible,:hover) { border-color:var(--light); color:white }
+.board-context {
+  display:flex; align-items:baseline; gap:8px 16px; flex-wrap:wrap; padding:12px 0;
+  font:500 .91rem/1.5 system-ui,sans-serif; margin:0 0 12px; border-bottom:1px solid var(--rim,#35524a);
+  scroll-margin-top:12px; color:#f2e3c5
+}
+.board-context a { color:var(--light); text-decoration:none }
+.board-context strong { font:600 1.14rem/1.3 Georgia,serif }
+.board-context span { flex-basis:100%; color:var(--sub,#b5c9c0) }
+#social .inbox .portable {
+  padding:12px 14px; border:1px solid var(--rim); border-radius:12px;
+  background:color-mix(in srgb, var(--light) 4%, transparent); margin:14px 0;
+}
+#social .portable summary { font-weight:600; color:var(--light); cursor:pointer; padding:3px 0 }
+#social .portable label { display:block; margin:10px 0 }
+#social .portable input { width:100%; min-width:0; font-size:16px }
+#social .portable code { display:block; word-break:break-all; user-select:all; font-size:1rem; margin:14px 0 }
+#social .portable .actions { margin:12px 0 3px }
+#social .portable p { margin:9px 0 }
+@media(max-width:960px){
+  #social .controls .boards-jump { padding:0 8px; gap:5px; font-size:.78rem }
+}
+@media(max-width:520px){
+  #social .mast .controls div.chain-mark { font-size:.65rem!important; gap:4px; white-space:nowrap; padding:0!important; border:0; background:none; box-shadow:none }
+  #social .mast .controls .chain-mark b { display:none }
+  #social .mast .controls .chain-mark i { display:block }
+  #social .mast .controls { padding-inline:6px; gap:4px }
+  #social .mast .controls .wallet-jump { max-width:39vw; min-width:0 }
+  #social #wallet-caption { text-overflow:ellipsis; white-space:nowrap; overflow:hidden }
+}
+@media(max-width:365px){
+  #social .mast .controls .chain-mark b,#social .boards-jump svg { display:none }
+  #social .mast .controls .wallet-jump .ico { display:none }
+}

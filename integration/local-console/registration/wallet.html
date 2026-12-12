@@ -3,26 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Wallet &amp; identity · community.caw</title>
+  <title>CAW A Hunter’s Dream · Hunter’s Journal</title>
   <link rel="stylesheet" href="/portal.css">
-  <link rel="icon" href="/caw-symbol.png">
   <script type="module" src="/wallet.mjs"></script>
+  <link rel="stylesheet" href="/night.css">
+  <link rel="stylesheet" href="/social.css">
+  <link rel="stylesheet" href="/dream.css">
+  <link rel="stylesheet" href="/panorama.css">
+  <link rel="stylesheet" href="/boards.css">
+  <link rel="stylesheet" href="/live.css">
 </head>
 <body class="portal home">
+  <div id="social" hidden></div>
+  <div id="wallet-page" hidden>
   <header class="topbar">
-    <a class="brand" href="/">community.caw</a>
+    <a class="brand" href="/">CAW A Hunter’s Dream</a>
     <nav class="nav" aria-label="Main">
-      <a href="/" aria-current="page">Wallet</a>
-      <a href="#runtime" data-runtime hidden>Compose</a>
+      <a href="#feed" data-runtime hidden>Journal</a>
+      <a href="#/boards" data-runtime hidden>Boards</a>
+      <a href="#wallet" aria-current="page">Wallet</a>
+      <a href="#compose" data-runtime hidden>Compose</a>
       <a href="/checkpoint/following?from=wallet" data-runtime hidden>Following</a>
       <a href="/quantum-transfer" aria-label="Review and sign a test CAW transfer">Transfer</a>
     </nav>
     <span class="badge">Local chain 1337</span>
   </header>
   <main class="shell">
-    <section class="hero">
-      <h1>Wallet &amp; identity</h1>
-      <p>Use a disposable wallet. Balances and posts stay on this local test network.</p>
+    <section class="hero landscape" data-scene="wallet">
+      <span class="eyebrow">Wallet &amp; identity</span>
+      <h1>The Workshop</h1>
+      <p id="local-retention">Use a disposable wallet. Balances and posts stay on this local test network.</p>
     </section>
     <div class="grid account-grid">
       <section class="card funds" aria-labelledby="balance-title">
@@ -51,7 +61,7 @@
           <h2 id="identity-title">Your username</h2>
           <span class="pill" id="identity-state">Username NFT</span>
         </div>
-        <p>Check a name for free. Registering sends CAW to the burn address and mints a username NFT to your wallet.</p>
+        <p>Check a name for free. Registration mints your username NFT and pays the local test sink. Token supply stays unchanged.</p>
         <label for="name">Username</label>
         <div class="search">
           <div class="prefix"><span aria-hidden="true">@</span><input id="name" placeholder="newhunter" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="name-help"></div>
@@ -67,10 +77,12 @@
         </div>
         <p id="status" class="status" role="status">Loading local network…</p>
         <pre id="receipt" class="evidence"></pre>
+        <a id="enter-feed" href="#feed" hidden>Return to your feed ↗</a>
         <div class="actions" id="recheck-wrap" hidden><button id="recheck" class="secondary">Recheck mined registration</button></div>
         <p id="legacy-post" hidden><a href="http://127.0.0.1:34738/">Publish or check a post ↗</a></p>
       </section>
     </div>
+    <section id="succession" class="card" aria-labelledby="handoff-title" hidden></section>
     <section id="runtime" class="grid activity-grid" hidden>
       <div class="card">
         <div class="section-head">
@@ -80,7 +92,7 @@
         <div class="action-options">
           <div>
             <label for="operation">Action</label>
-            <select id="operation">
+            <select id="operation" autocomplete="off">
               <option value="post">Publish</option><option value="like">Like</option>
               <option value="recaw">reCAW</option><option value="follow">Follow</option>
               <option value="deposit">Deposit to username</option><option value="withdraw">Withdraw to wallet</option>
@@ -122,5 +134,7 @@
     </section>
     <noscript>This portal requires JavaScript to read your local network.</noscript>
   </main>
+  </div>
+  <noscript>JavaScript is required to read this local deployment.</noscript>
 </body>
 </html>
