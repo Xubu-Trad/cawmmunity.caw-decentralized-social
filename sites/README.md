@@ -18,13 +18,15 @@ node sites/build.mjs
 node sites/build.mjs --check
 ```
 
-The first command writes 43 assets per root. Both include a local companion page for offline viewing. On the two canonical domains, the script directs companion links to the other domain over HTTPS and preserves section anchors. The sample conversation and directory work offline. Shared posts require the public service described below. Record the commit you reviewed since the branch can move.
+The first command writes 61 assets per root, including a local companion page for offline viewing. Keep the [native WebPs](../integration/local-console/registration/web-art) in the checkout. The two websites and the local app use the same full-size chapter art. On the two canonical domains, the script directs companion links to the other domain over HTTPS and preserves section anchors. The sample conversation and directory work offline. Shared posts require the public service described below. Record the commit you reviewed since the branch can move.
 
 The Theme menu pairs each public landscape with a different scene in the guide. Green Dream remains the default. Press Moon silver five times in the same picker session to unlock **A Hunters Dream 2**. Five presses of the 5 key also work. Companion links carry the preset, including `?theme=hunter&sigil=5` for the unlocked scene. The other IDs are `dream`, `xubu`, `eileen` (labeled “teh crow”), `cipher`, `gilgamesh`, `enkidu`, `shiba` and `punk` (Neon Cryptopunk). Name, save, rename or remove up to eight personal combinations of illustration, accent and background. These designs stay in browser storage on the current domain.
 
 The full-screen opening on the public homepage reads the current accent each time it plays. It ends automatically, on Escape or on Skip intro. Direct section links and reduced-motion preferences bypass autoplay. Replay intro is available on the homepage. With scripting disabled the original landscape, static guide and project text remain available.
 
-Three synthesized crow calls with distant stereo echoes accompany the intro. Use the sound button if the browser blocks autoplay. Skip and Escape also stop the audio.
+The opening plays [Mish7913’s field recording of a hooded crow](https://freesound.org/people/Mish7913/sounds/741365/) under [CC0](https://creativecommons.org/publicdomain/zero/1.0/), with a lower level, short reflections and a fade. Sound starts enabled. The small speaker at bottom left or **M** toggles the saved preference. If autoplay is blocked, tap the illustration or use Replay intro. Skip and Escape also stop playback.
+
+In **Theme → Create your own theme**, select a base illustration, color and paper. Optionally choose a personal cover image, adjust its focus, preview it and save a copy. A private banner stays in browser storage on this origin. The original chapter art remains on the boards. To share an image publicly, attach it to a post instead.
 
 The second command checks the packaged files against the sources and the tracked [SHA256SUMS](SHA256SUMS). It rejects changed, missing or unexpected output files. Use `node sites/build.mjs --record` only to prepare new checksums for a reviewed change. A checksum proves a match to the retained bytes. It cannot establish who produced them or what a remote host serves.
 
@@ -45,6 +47,8 @@ The optional local app links open a user-selected loopback port (default 34736) 
 
 For the public layer run `node --test sites/test-journal.mjs sites/test-flock.mjs sites/test-worker.mjs sites/test-audio.mjs` and `python3 sites/test-flock-browser.py`. The latter uses a loopback test host with SQLite and two simulated sign-ins. These tests never write to the public site.
 
+The Journal and Boards accept up to four images per post or reply, with optional descriptions. Select JPEG, PNG or WebP files up to 10 MiB each. The browser prepares JPEGs of at most 224 KiB each. Readers can open the pictures at their stored size. The hosted worker requires the additive [photo migration](drizzle/0001_note_photos.sql). Existing entries start with empty galleries. The [local EVM client](../integration/local-console/registration/post-media.md) has separate storage and message limits.
+
 ## Hosting and recovery
 
 For the shared Journal, use the public project with the platform-managed `d1` binding set to `DB` in `.openai/hosting.json`. Copy [flock-api.mjs](flock-api.mjs) and [drizzle](drizzle/) beside the builder. The hosting gateway must supply the authenticated visitor header and strip visitor-supplied values. Never deploy the local test host. A plain static mirror can only display the offline samples. Retain database state separately when updating the public service. A static archive contains no accounts or posts.
@@ -57,4 +61,4 @@ To restore or roll back, build a fresh copy from the retained revision and run t
 
 ## Design sources
 
-The CAW mark and circuit crow reuse the project’s offline entrance artwork. The gallery combines portal illustrations with new generated panoramas for the dark-haired hunter and Neon Cryptopunk. Topic sheets and portal WebPs are bundled. Optional artwork refresh scripts require the original production PNGs and FFmpeg. The heading font is [Cinzel](cinzel-license.txt). The opening draws the three-bird mark, stone relief, decorative wedges and smoke locally on a canvas. See the repository’s [licensing scope](../LICENSE_STATUS.md) before reusing artwork.
+The CAW mark and circuit crow reuse the project’s offline entrance artwork. The gallery combines portal illustrations with panoramas for the dark-haired hunter and Neon Cryptopunk. Run `python3 sites/test-artwork.py` after packaging to check gallery dimensions and topic crops in Chromium. The former small stacked sheets are historical assets. The build reads the individual 2172 × 724 paintings and 1145 × 1374 plates directly, preserving the original pixel dimensions. Only a refresh of those WebPs via `node sites/pack-web-art.mjs` requires the original production PNGs and FFmpeg. The heading font is [Cinzel](cinzel-license.txt). The opening draws the three-bird mark, stone relief, decorative wedges and smoke locally on a canvas. See the repository’s [licensing scope](../LICENSE_STATUS.md) before reusing artwork.

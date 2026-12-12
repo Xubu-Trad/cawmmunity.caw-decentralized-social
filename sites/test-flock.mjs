@@ -26,6 +26,8 @@ function fixture(t) {
     };
     const write = (body, status) => call('', body, status);
     return {
+      photo: (id,slot=0) => flockAPI(new Request(origin+'/api/photo/'+id+'/'+slot),db),
+      write,
       read: (query = '') => call(query),
       profile: (name = label, about = '', status) =>
         write({action:'profile', name, about, portrait:null}, status),
@@ -59,6 +61,47 @@ test('public reading, first profile, name availability and bio edits', async t =
   assert.equal(author.about, 'Sunset');
   assert.equal(author.revision, me.revision + 1);
   assert.equal((await b.read()).me.name, 'indigo');
+});
+
+test('public image posts, idempotent retries, metadata stripping, captions and removal', async t => {
+  const [a,b,guest]=fixture(t);
+  await a.profile();
+  await b.profile();
+  // A blank 2 × 1 Chromium canvas JPEG with an embedded color profile.
+  const data='/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAABAAIDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAn/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFAEBAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AJVAA//Z';
+  const photo={data,alt:'Blank canvas'};
+  const submit={action:'publish',board:'threads',parent:null,ticket:crypto.randomUUID(),body:'',photos:[photo]};
+  await guest.write(submit,401);
+  await a.write({...submit,photos:[]},400);
+  await a.write({...submit,photos:[photo,photo,photo,photo,photo]},400);
+  await a.write({...submit,photos:[{data,alt:'x'.repeat(241)}]},400);
+  for (const invalid of ['<svg/>', data.slice(0,-4), '/9j/'+('a'.repeat(305840)),null]) {
+    await a.write({...submit,photos:[photo,{data:invalid,alt:''}]},400);
+  }
+  assert.deepEqual((await guest.read()).posts,[]);
+  await a.write(submit);
+  await a.write(submit);
+  const {posts}=await guest.read();
+  assert.equal(posts.length,1);
+  assert.deepEqual(posts[0].photos,[photo.alt]);
+  const id=posts[0].id;
+  const response=await guest.photo(id);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('content-type'),'image/jpeg');
+  assert.equal(response.headers.get('x-content-type-options'),'nosniff');
+  const image=Buffer.from(await response.arrayBuffer());
+  assert.equal(image.includes('ICC_PROFILE'),false);
+  assert.deepEqual([...image.subarray(0,4)],[255,216,255,219]);
+  assert.equal((await guest.photo(id,1)).status,404);
+  await b.write({action:'remove',id},404);
+  assert.equal((await guest.photo(id)).status,200);
+  await b.write({...submit,parent:id,photos:[photo,photo,photo,photo]});
+  const reply=(await guest.read('?post='+id)).posts[0];
+  assert.equal((await guest.photo(reply.id,3)).status,200);
+  await a.remove(id);
+  assert.equal((await guest.photo(id)).status,404);
+  assert.deepEqual((await guest.read('?post='+id)).focus.photos,[]);
+  assert.equal((await guest.photo(reply.id,3)).status,200);
 });
 
 test('publishing, retry, board membership, replies, thread discovery and removal', async t => {

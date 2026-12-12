@@ -20,7 +20,7 @@
     ['flock', ['feed', 16]], ['flight', ['feed', 17]], ['palette', ['forum', 14]],
     ['custom', ['profile', 15]]
   ]);
-  // Measured edges from the portal's plates.mjs. The WebP stacks both sheets.
+  // Measured edges from the portal's plates.mjs. One native sheet per request.
   const cuts = {
     xubu: [[0, 227, 428, 629, 857, 1090, 1374], [0, 228, 456, 686, 915, 1143, 1374]],
     eileen: [[0, 227, 456, 685, 914, 1143, 1374], [0, 228, 456, 685, 914, 1143, 1374]]
@@ -58,15 +58,15 @@
       if (i === 0 || i === 11) {
         crop(node, i === 0 ? 'tech-dream' : 'codes-dream', 3, 1, 0, 1, .75, y);
       } else {
-        crop(node, 'scene-dream', .3, 10, i - .996, i - .004, .72, y);
+        crop(node, 'scene-dream' + (i === 1 ? '' : i - 1), 3, 1, 0, 1, .72, y);
       }
     } else {
       const page = Math.floor(i / 6);
       const slot = i % 6;
       const edges = cuts[theme]?.[page] ?? [0, 228, 457, 686, 915, 1144, 1374];
-      const top = page * 1374 + edges[slot] + 5;
-      const bottom = page * 1374 + edges[slot + 1] - 5;
-      crop(node, 'scene-' + theme, 640 / 1536, 2748, top, bottom, .76, y);
+      const top = edges[slot] + 5;
+      const bottom = edges[slot + 1] - 5;
+      crop(node, 'scene-' + theme + (page || ''), 1145 / 1374, 1374, top, bottom, .76, y);
     }
   }
 
@@ -107,7 +107,8 @@
         // Pair new portraits with the topic's landscape from the Dream series.
         scene(strip, 'dream', i);
       } else {
-        crop(strip, 'scene-relic', 592 / 2132, 18, inset + .024, inset + .976, .5, .5);
+        const slot = inset % 6;
+        crop(strip, 'scene-relic' + (Math.floor(inset/6) || ''), 1145/1374, 6, slot + .024, slot + .976, .5, .5);
       }
       detail.append(strip);
       frame.append(detail);

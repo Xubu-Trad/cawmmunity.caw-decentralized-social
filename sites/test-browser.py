@@ -305,6 +305,30 @@ def studio(browser, home, width, height, screenshots):
     page.reload()
     scene(page, "punk")
     assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--neon').trim()") == "#ff49e2"
+    edit()
+    title.fill("Raven sky")
+    upload=page.locator("#design-file")
+    upload.set_input_files({"name":"bad.svg", "mimeType":"image/svg+xml", "buffer":b"<svg/>"})
+    expect(dialog.locator(".customize [role=status]")).to_contain_text("smaller")
+    upload.set_input_files(Path(__file__).with_name("tech-punk.webp"))
+    expect(page.locator("#design-focus")).to_be_visible()
+    page.locator("#design-focus").fill("74")
+    press(page.locator("#design-save"), width)
+    page.reload()
+    hero=page.locator("img[data-scene-art]")
+    expect(hero).to_have_attribute("alt","Raven sky personal banner")
+    assert hero.evaluate("""async img=>{await img.decode(); return img.src.startsWith('data:image/jpeg;') &&
+      img.naturalWidth>1000 && img.style.objectPosition.startsWith('74%')}""")
+    assert "data:image" not in page.url
+    edit()
+    title.fill("Raven sky copy")
+    press(page.locator("#design-remove"),width)
+    press(page.locator("#design-copy"),width)
+    press(toggle,width)
+    expect(dialog.locator(".designs span")).to_have_count(2)
+    for label in ["Delete theme Raven sky copy","Delete theme Raven sky"]:
+        press(dialog.get_by_role("button",name=label,exact=True),width)
+    page.keyboard.press("Escape")
     press(toggle, width)
     expect(dialog.locator(".designs span")).to_have_count(0)
     assert not errors, errors
@@ -452,8 +476,11 @@ def destinations(browser, width, height, screenshots):
             banner = panel.locator(".reader-banner img")
             expect(banner).to_be_visible()
             expect(banner).to_have_attribute("data-scene-preset", "xubu")
-            assert banner.evaluate("async img => { await img.decode(); return img.currentSrc; }").endswith(
-                "/scene-xubu.webp")
+            assert banner.evaluate("""async img => {
+              await img.decode();
+              const later = ['messages','wallet','transfer','checkpoint','watch','forum'].includes(img.dataset.scene);
+              return img.currentSrc.endsWith('/scene-xubu'+(later ? '1' : '')+'.webp') && img.naturalWidth === 1145;
+            }""")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
     page.goto(start + "#explore")

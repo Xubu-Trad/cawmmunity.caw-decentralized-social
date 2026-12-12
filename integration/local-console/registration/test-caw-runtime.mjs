@@ -26,6 +26,9 @@ const build=JSON.parse(solc.compile(JSON.stringify({language:'Solidity',sources,
 assert.deepEqual((build.errors??[]).filter(e=>e.severity==='error'),[]);
 const funded = process.argv.includes('--funded');
 if (funded) assert.ok(process.argv.includes('--portal'), '--funded requires --portal');
+const manyStakers = process.argv.includes('--many-stakers');
+if (manyStakers) assert.ok(funded && process.argv.includes('--ephemeral-port') &&
+  !process.argv.includes('--persistent-seed'), 'Large staking test requires a disposable funded portal');
 
 // Port zero and the startup line bind all fixture writes to this child node.
 const node=spawn('anvil',['--host','127.0.0.1','--port','0','--chain-id','1337','--hardfork','shanghai'],
@@ -58,8 +61,8 @@ try {
   provider.pollingInterval=100;
   const [payer,staker]=await Promise.all([0,1].map(i=>provider.getSigner(i)));
   const word=n=>zeroPadValue(toBeHex(n),32);
-  // A portal run funds three independent browser identities in addition to the initial names.
-  const supply=parseEther(process.argv.includes('--portal')?'7000000':'4000000');
+  // Only the opt-in large-pool test needs to fund dozens of disposable identities.
+  const supply=parseEther(manyStakers?'70000000':process.argv.includes('--portal')?'7000000':'4000000');
   await provider.send('anvil_setCode',[capture.token,runtime]);
   const balanceSlot=solidityPackedKeccak256(['bytes32','bytes32'],[zeroPadValue(payer.address,32),word(0)]);
   await provider.send('anvil_setStorageAt',[capture.token,balanceSlot,word(supply)]);

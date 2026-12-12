@@ -1,3 +1,41 @@
+// The composer produces single-scan JPEGs. Validate their envelope, dimensions,
+// tables and scan boundaries. Drop metadata, including any EXIF or comments.
+function journalPhoto(data) {
+  if (typeof data !== 'string' || data.length > 305836 || data.length % 4 ||
+      !/^\/9j\/[a-zA-Z0-9+/]+={0,2}$/.test(data)) return null;
+  const src = atob(data);
+  if (src.length > 224 * 1024 || !src.endsWith('\xff\xd9')) return null;
+  const byte = i => src.charCodeAt(i);
+  const word = i => byte(i)*256 + byte(i+1);
+  let image = src.slice(0,2), frame = false, quant = false, huffman = false;
+  let i=2, segments=0;
+  while (i+4 < src.length && ++segments <= 64) {
+    const marker=byte(i+1), length=word(i+2), next=i+2+length;
+    if (byte(i)!==255 || length<2 || next>src.length-2) return null;
+    if (marker===0xc0) {
+      if (frame || length!==17 || byte(i+4)!==8 || byte(i+9)!==3 ||
+          !word(i+5) || word(i+5)>1800 || !word(i+7) || word(i+7)>1800) return null;
+      frame = true;
+    } else if (marker===0xdb) quant = true;
+    else if (marker===0xc4) huffman = true;
+    else if (marker===0xda) {
+      if (!frame || !quant || !huffman || length!==12 || byte(i+4)!==3 || next>=src.length-2) return null;
+      for (let j=next; j<src.length-2; j++) {
+        if (byte(j)!==255) continue;
+        const code=byte(++j);
+        if (code!==0 && (code<0xd0 || code>0xd7)) return null;
+      }
+      return btoa(image+src.slice(i));
+    } else if (marker===0xfe || (marker>=0xe0 && marker<=0xef)) {
+      i=next;
+      continue;
+    } else if (marker!==0xdd) return null;
+    image+=src.slice(i,next);
+    i=next;
+  }
+  return null;
+}
+
 // Public website only. Dispatch supplies the authenticated site visitor id.
 // A web profile is independent of a wallet, an NFT and the protocol's accounting.
 export async function flockAPI(request, db) {
@@ -12,6 +50,14 @@ export async function flockAPI(request, db) {
   const positive = n => Number.isSafeInteger(n) && n > 0;
   const boards = new Set(('feed following threads conversation compose profile workshop review crossing archive watch messages before-transfer former-owner pending-recovery shared-history inherited saved handoff-review handoff-receipt handoff-history confirmed attested archive-recovery third-owner flock flight palette custom').split(' '));
   try {
+    const photo = url.pathname.match(/^\/api\/photo\/([1-9]\d*)\/([0-3])$/);
+    if (photo && request.method==='GET' && positive(Number(photo[1]))) {
+      const result = await first("SELECT json_extract(photos,?) AS data FROM notes WHERE id=? AND removed=0",
+        '$['+photo[2]+']',Number(photo[1]));
+      if (!result?.data) return fail('Image unavailable.',404);
+      const bytes = Uint8Array.from(atob(result.data), c => c.charCodeAt(0));
+      return new Response(bytes, {headers:{...headers,'Content-Type':'image/jpeg','Content-Security-Policy':"default-src 'none'; sandbox"}});
+    }
     if (url.pathname.startsWith('/api/portrait/')) {
       const id = Number(url.pathname.split('/')[3]);
       if (request.method !== 'GET' || !positive(id)) return fail('Unknown portrait.', 404);
@@ -35,7 +81,7 @@ export async function flockAPI(request, db) {
         '(SELECT count(*) FROM flock WHERE author=h.id) AS followers,'+
         '(SELECT count(*) FROM flock WHERE follower=h.id) AS following,'+
         'EXISTS(SELECT 1 FROM flock WHERE follower=? AND author=h.id) AS followed FROM hunters h WHERE name=?',viewer,profile) : null;
-      const fields = "SELECT n.id,n.body,n.board,n.parent,n.stamp,n.removed,h.name,h.id AS author,h.portrait<>'' AS picture,h.revision,"+
+      const fields = "SELECT n.id,n.body,n.board,n.parent,n.stamp,n.removed,n.photo_labels,h.name,h.id AS author,h.portrait<>'' AS picture,h.revision,"+
         '(SELECT count(*) FROM notes WHERE parent=n.id AND removed=0) AS replies,'+
         "(SELECT count(*) FROM marks WHERE note=n.id AND action='like') AS likes,"+
         "(SELECT count(*) FROM marks WHERE note=n.id AND action='recaw') AS shares,"+
@@ -57,19 +103,36 @@ export async function flockAPI(request, db) {
       const result = await sql(fields + clauses.join(' AND ') + ' ORDER BY n.id DESC LIMIT 26', ...args).all();
       const focus = parent ? await first(fields + 'n.id=?', viewer, parent) : null;
       const more = result.results.length > 25;
-      return reply({signedIn:Boolean(user),me:me || null,author,focus,posts:result.results.slice(0,25),more});
+      const entry = ({photo_labels,...post}) => ({...post,photos:JSON.parse(photo_labels)});
+      return reply({signedIn:Boolean(user),me:me || null,author,focus:focus ? entry(focus) : null,posts:result.results.slice(0,25).map(entry),more});
     }
     if (request.method !== 'POST') return fail('Use GET or POST.',405);
     if (request.headers.get('origin') !== url.origin || request.headers.get('content-type') !== 'application/json')
       return fail('Please use the website to post.',403);
     if (!principal) return fail('Sign in first.',401);
-    if (Number(request.headers.get('content-length')) > 72000) return fail('File is too large.',413);
-    const raw = await request.text();
-    if (raw.length > 72000) return fail('File is too large.',413);
+    // Four encoded pictures plus text and descriptions. Count streamed bytes
+    // as well as the declared length, including when the length is unavailable.
+    const limit = 1250000;
+    if (Number(request.headers.get('content-length')) > limit) return fail('File is too large.',413);
+    const reader=request.body?.getReader(), decoder=new TextDecoder();
+    if (!reader) return fail('Missing submission.');
+    let size=0, raw='';
+    for (;;) {
+      const {value,done}=await reader.read();
+      if (done) break;
+      size+=value.byteLength;
+      if (size>limit) {
+        await reader.cancel();
+        return fail('File is too large.',413);
+      }
+      raw+=decoder.decode(value,{stream:true});
+    }
+    raw+=decoder.decode();
     let data;
     try { data = JSON.parse(raw); } catch { return fail('Invalid submission.'); }
     if (!data || typeof data !== 'object') return fail('Invalid submission.');
     const {action,id} = data;
+    if (size>72000 && (action!=='publish' || !data.photos?.length)) return fail('File is too large.',413);
     if (action === 'profile') {
       const {name,about,portrait} = data;
       if (typeof name !== 'string' || !/^[a-z0-9]{2,24}$/.test(name) ||
@@ -84,19 +147,30 @@ export async function flockAPI(request, db) {
     }
     if (!me) return fail('Create your profile first.',409);
     if (action === 'publish') {
-      const {body,parent,board,ticket} = data;
-      if (typeof body !== 'string' || !body.trim() || [...body].length>420 || /[\u0000\ud800-\udfff]/u.test(body) ||
-          !boards.has(board) || typeof ticket !== 'string' || !/^[a-f0-9-]{36}$/.test(ticket)) return fail('Write 1–420 characters in a valid board.');
+      const {body,parent,board,ticket,photos=[]} = data;
+      if (!Array.isArray(photos) || photos.length>4) return fail('Choose up to four images.');
+      if (typeof body !== 'string' || (!body.trim() && !photos.length) || [...body].length>420 || /[\u0000\ud800-\udfff]/u.test(body) ||
+          !boards.has(board) || typeof ticket !== 'string' || !/^[a-f0-9-]{36}$/.test(ticket)) return fail('Add an image or write up to 420 characters in a valid board.');
+      const images=[], labels=[];
+      for (const photo of photos) {
+        if (typeof photo?.alt!=='string' || [...photo.alt].length>240 || /[\u0000\ud800-\udfff]/u.test(photo.alt))
+          return fail('Use up to 240 characters per image description.');
+        const encoded=journalPhoto(photo.data);
+        if (!encoded) return fail('Use a photo prepared by the website. Choose another image and try again.');
+        images.push(encoded);
+        labels.push(photo.alt.trim());
+      }
       if (parent !== null && (!positive(parent) || !await first('SELECT id FROM notes WHERE id=? AND board=? AND removed=0',parent,board))) return fail('That conversation is unavailable.',409);
       const now=Date.now();
-      const result=await run('INSERT OR IGNORE INTO notes(author,body,board,parent,stamp,request) SELECT ?,?,?,?,?,? '+
-        'WHERE (SELECT count(*) FROM notes WHERE author=? AND stamp>?) < 12',viewer,body.trim(),board,parent,now,ticket,viewer,now-60000);
+      const result=await run('INSERT OR IGNORE INTO notes(author,body,board,parent,stamp,request,photos,photo_labels) SELECT ?,?,?,?,?,?,?,? '+
+        'WHERE (SELECT count(*) FROM notes WHERE author=? AND stamp>?) < 12',viewer,body.trim(),board,parent,now,ticket,
+        JSON.stringify(images),JSON.stringify(labels),viewer,now-60000);
       if (!result.meta.changes && !await first('SELECT id FROM notes WHERE author=? AND request=?',viewer,ticket)) return fail('Wait a minute before posting again.',429);
       return reply({ok:true});
     }
     if (!positive(id)) return fail('Unknown entry.');
     if (action === 'remove') {
-      const result = await run("UPDATE notes SET body='',removed=1 WHERE id=? AND author=? AND removed=0",id,viewer);
+      const result = await run("UPDATE notes SET body='',photos='[]',photo_labels='[]',removed=1 WHERE id=? AND author=? AND removed=0",id,viewer);
       return result.meta.changes ? reply({ok:true}) : fail('Post unavailable.',404);
     }
     if (typeof data.on !== 'boolean') return fail('Missing choice.');

@@ -33,6 +33,8 @@ function gallery() {
   const root = document.documentElement;
   let designs = [], current = null;
   const isHex = value => /^#[a-f0-9]{6}$/i.test(value);
+  const validCover = src => typeof src === 'string' && src.length < 450000 &&
+    /^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+=*$/.test(src);
   function accent(value) {
     const rgb = value.slice(1).match(/../g).map(n=>parseInt(n,16));
     if (rgb[0]*.21+rgb[1]*.72+rgb[2]*.07 >= 133) return value;
@@ -54,11 +56,13 @@ function gallery() {
   try {
     const studio = JSON.parse(localStorage.getItem(studioKey));
     designs = studio.designs.filter(d => typeof d?.name==='string' && d.name.length<=40 &&
-      presets.has(d.art) && isHex(d.tint) && ['night','violet','ink'].includes(d.paper)).slice(0,8);
+      presets.has(d.art) && isHex(d.tint) && ['night','violet','ink'].includes(d.paper) &&
+      (!d.cover || validCover(d.cover))).slice(0,8);
     current = designs.find(d=>d.name===studio.current && d.art===(requested||saved)) || null;
   } catch { /* Custom artwork choices remain usable for the session. */ }
   function saveStudio() {
-    try { localStorage.setItem(studioKey,JSON.stringify({designs,current:current?.name})); } catch {}
+    try { localStorage.setItem(studioKey,JSON.stringify({designs,current:current?.name})); return true; }
+    catch { return false; }
   }
   function choose(id, design=null) {
     current = design;
@@ -110,16 +114,80 @@ function gallery() {
   const studio = document.createElement('details');
   studio.className='customize';
   studio.innerHTML='<summary>Create your own theme</summary><div class="studio">'+
+    '<div class="cover-sample"><img id="design-preview" alt=""><strong id="design-title"></strong></div>'+
     '<label>Theme name<input id="design-name" maxlength="40" placeholder="Name this theme"></label>'+
     '<label>Illustration<select id="design-art"></select></label>'+
     '<label>Accent<input id="design-tint" type="color"></label>'+
     '<label>Paper<select id="design-paper"><option value="night">Midnight</option><option value="violet">Black iris</option><option value="ink">Pine ink</option></select></label>'+
-    '<button type="button" id="design-save">Save &amp; apply</button></div>'+
+    '<label class="cover-field">Personal banner (optional)<input id="design-file" type="file" accept="image/jpeg,image/png,image/webp"></label>'+
+    '<div class="cover-options" hidden><label>Focus<input type="range" min="0" max="100" id="design-focus"></label>'+
+    '<button type="button" id="design-remove">Use preset art</button></div>'+
+    '<button type="button" id="design-save">Save &amp; apply</button>'+
+    '<button type="button" id="design-copy" hidden>Save a copy</button></div>'+
     '<small role="status">Saved in this browser. Dark accents lighten for legibility.</small>';
   const savedDesigns = document.createElement('div');
   savedDesigns.className = 'designs';
   choices.before(studio,savedDesigns);
   const field = key => studio.querySelector('#design-'+key);
+  const status=studio.querySelector('[role=status]');
+  const coverOptions=studio.querySelector('.cover-options');
+  const hint='Only on this browser. Your banner stays private. Choose a wide JPEG, PNG or WebP up to 10 MB.';
+  const focusOf=d=>Number.isInteger(d?.focus) && d.focus>=0 && d.focus<=100 ? d.focus : 60;
+  let cover='', revision=0;
+  function renderSample(){
+    const img=field('preview');
+    img.src=cover || base+field('art').value+'.webp';
+    img.style.objectPosition=cover ? field('focus').value+'% center' : '77% 35%';
+    coverOptions.hidden=!cover;
+    const title=field('title');
+    title.textContent=field('name').value.trim()||'Your theme';
+    title.style.color=accent(field('tint').value);
+    title.parentElement.style.background=({night:'#070a10',violet:'#120b1c',ink:'#061511'})[field('paper').value];
+  }
+  for (const id of ['art','tint','paper','name','focus']) field(id).oninput=renderSample;
+  function busy(flag){
+    field('save').disabled=field('copy').disabled=flag;
+  }
+  field('remove').onclick=()=>{
+    ++revision;
+    cover=''; field('file').value=''; busy(false); status.textContent=hint; renderSample();
+  };
+  field('file').onchange=async()=>{
+    const file=field('file').files[0];
+    if (!file) return;
+    const currentRequest=++revision;
+    busy(true);
+    status.textContent='Preparing your banner…';
+    let picture;
+    try {
+      if(!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size>10485760) throw Error();
+      picture=await createImageBitmap(file);
+      if(currentRequest!==revision)return;
+      if(picture.width*picture.height>32000000)throw Error();
+      const canvas=document.createElement('canvas');
+      const zoom=Math.min(1,2160/picture.width,1200/picture.height);
+      const ctx=canvas.getContext('2d',{alpha:false});
+      for(let pass=0;pass<5;pass++){
+        canvas.width=Math.max(1,Math.round(picture.width*zoom*.85**pass));
+        canvas.height=Math.max(1,Math.round(picture.height*zoom*.85**pass));
+        ctx.imageSmoothingQuality='high';
+        ctx.drawImage(picture,0,0,canvas.width,canvas.height);
+        const encoded=canvas.toDataURL('image/jpeg',.9);
+        if(validCover(encoded)){
+          cover=encoded; renderSample(); status.textContent=hint; return;
+        }
+      }
+      throw Error();
+    }catch{
+      if(currentRequest===revision){
+        field('file').value='';
+        status.textContent='Choose a smaller JPEG, PNG or WebP up to 10 MB and 32 megapixels.';
+      }
+    }finally{
+      picture?.close();
+      if(currentRequest===revision)busy(false);
+    }
+  };
   function prepareStudio() {
     const id = root.dataset.theme;
     field('name').value=current?.name||presets.get(id);
@@ -127,6 +195,9 @@ function gallery() {
       .map(([key,label])=>new Option(label,key,false,key===id)));
     field('paper').value=current?.paper || 'night';
     field('tint').value=current?.tint || getComputedStyle(root).getPropertyValue('--neon').trim();
+    ++revision; busy(false); cover=current?.cover||'';
+    field('focus').value=focusOf(current); field('file').value='';
+    field('copy').hidden=!current; status.textContent=hint; renderSample();
     savedDesigns.replaceChildren();
     for(const d of designs) {
       if (d.art==='hunter' && !found.has(d.art)) continue;
@@ -147,10 +218,12 @@ function gallery() {
       savedDesigns.append(item);
     }
   }
-  field('save').onclick=()=>{
+  field('save').onclick=()=>saveDesign(false);
+  field('copy').onclick=()=>saveDesign(true);
+  function saveDesign(copy){
     const name=field('name').value.trim();
     if (!name) return field('name').focus();
-    const other=designs.filter(d=>d!==current);
+    const other=designs.filter(d=>copy || d!==current);
     if (other.some(d=>d.name===name)) {
       studio.querySelector('[role=status]').textContent='Choose a different name. You already have a theme with that name.';
       return;
@@ -159,10 +232,18 @@ function gallery() {
       studio.querySelector('[role=status]').textContent='Remove a saved theme to make room for another.';
       return;
     }
-    const design={name,art:field('art').value,tint:field('tint').value,paper:field('paper').value};
+    const design={name,art:field('art').value,tint:field('tint').value,paper:field('paper').value,
+      cover,focus:field('focus').valueAsNumber};
+    const previous=designs, old=current;
     designs=[design,...other];
+    current=design;
+    if (!saveStudio()) {
+      designs=previous;current=old;
+      status.textContent='Browser storage is full or disabled. Free space or use a smaller banner.';
+      return;
+    }
     choose(design.art,design);
-  };
+  }
   modal.addEventListener('keydown', event => {
     if (event.target.closest('input,select,textarea')) return;
     const lock = choices.querySelector('[data-unlock]');
@@ -208,7 +289,9 @@ function gallery() {
       root.style.setProperty('--shine','color-mix(in srgb,var(--neon) 63%,white)');
       root.style.setProperty('--gold','#e6cd95');
     }
-    const src = base + id + '.webp';
+    const src = current?.cover || base + id + '.webp';
+    art.style.objectPosition=current?.cover ? focusOf(current)+'% center' : '';
+    art.toggleAttribute('data-personal',Boolean(current?.cover));
     if (src !== art.src) art.src = src;
     const other = companionBase + id + '.webp';
     if (other !== companionArt.src) companionArt.src = other;
@@ -218,6 +301,7 @@ function gallery() {
       ? 'A dark-haired hunter and a crow study a tablet in a moonlit observatory.'
       : 'A dark-haired hunter in a high black collar looks up as pages blow past a ruined abbey.';
     if (id === 'punk') art.alt = 'A pixel-art courier and a neon crow against a cathedral of cyan and magenta light.';
+    if(current?.cover) art.alt=current.name+' personal banner';
     art.nextElementSibling.textContent = current?.name || presets.get(id);
     toggle.setAttribute('aria-label', 'Choose a theme. Current theme is ' + art.nextElementSibling.textContent);
     for (const b of choices.children) b.setAttribute('aria-pressed', String(b.dataset.preset === id));
@@ -230,6 +314,7 @@ function gallery() {
   }
   const id = presets.has(requested) && (requested !== 'hunter' || found.has(requested)) ? requested : saved;
   select(id || 'dream', Boolean(id));
+  field('preview').src=art.src;
 }
 gallery();
 

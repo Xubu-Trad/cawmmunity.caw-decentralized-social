@@ -107,11 +107,21 @@ p + p, h2 + p, h2 + dl { margin-top: 1.1rem }
 }
 .scene img {
   width: 100%; height: 100%; object-fit: cover; object-position: 70% center;
+  filter: contrast(1.055) saturate(1.08);
   mask-image: linear-gradient(0deg,transparent 0%,black 26%,black 86%,#000b);
 }
 .scene::before {
   content: ""; position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(35deg,var(--night) 18%,transparent 58%);
+}
+/* Keep 5:1 panoramas near their painted resolution. A full-height cover
+   would enlarge a 229px strip into a 600px close-up. */
+@media (min-width:796px) {
+  html:is([data-theme=xubu],[data-theme=eileen],[data-theme=gilgamesh],[data-theme=enkidu],[data-theme=cipher],[data-theme=shiba]) .scene img:not([data-personal]) {
+    position:absolute; right:0; top:50%; transform:translateY(-50%);
+    height: min(100%,clamp(22rem,30vw,30rem)); object-position: 79% center;
+    mask-image:linear-gradient(0deg,transparent,black 16%,black 84%,transparent);
+  }
 }
 .scene figcaption {
   position: absolute; bottom: 1.5rem; right: 6%; color: var(--snow);

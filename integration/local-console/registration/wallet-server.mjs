@@ -108,6 +108,8 @@ files.set('/payment-evidence.mjs',['text/javascript','./payment-evidence.mjs']);
 files.set('/funded-actions.mjs',['text/javascript','./funded-actions.mjs']);
 files.set('/mined-receipt.mjs',['text/javascript','./mined-receipt.mjs']);
 files.set('/funded.css',['text/css','./funded.css']);
+files.set('/post-media.css',['text/css','./post-media.css']);
+for(const name of ['post-media','post-media.ui'])files.set('/'+name+'.mjs',['text/javascript','./'+name+'.mjs']);
 files.set('/caw-symbol.png',['image/png','../../../public/caw-symbol.png']);
 for(const module of ['social','threads','direct','direct-protocol','dm-crypto','dm-protocol','dm-inbox','dm-vault','succession','succession-proof','succession-protocol','succession-confirm','dm-archive','accent','illustrations','plates','skywriting','flight','dream-icons','dream']){
   files.set('/'+module+'.mjs',['text/javascript','./'+module+'.mjs']);
@@ -133,13 +135,20 @@ for(const theme of ['xubu','eileen','cipher','gilgamesh','enkidu','shiba']){
 files.set('/panorama.css',['text/css','./panorama.css']);
 files.set('/night.css',['text/css','./night.css']);
 files.set('/social.css',['text/css','./social.css']);
-let transferBundle;
+let transferBundle,media;
 const server=http.createServer(async (req,res) => {
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
-  res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'");
+  res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'");
   try {
     if (req.headers.host !== host || (req.headers.origin && req.headers.origin !== 'http://'+host)) {res.writeHead(403).end();return;}
+    if(actions && req.url.startsWith('/post-media/')){
+      const {mediaStore}=await import('./post-media.store.mjs');
+      media??=mediaStore(config,relayPort);
+      try{await media.serve(req,res,host);}
+      catch{res.writeHead(503).end();}
+      return;
+    }
     if(actions && req.method==='GET' && req.url==='/social'){
       await publicChain();
       const {pin,signed}=await selectCheckpoint(publicRead);
@@ -225,7 +234,7 @@ const server=http.createServer(async (req,res) => {
     res.end(await readFile(file.startsWith('/') ? file : new URL(file,import.meta.url)));
   } catch (e) {res.writeHead(400).end(e.shortMessage || e.message);}
 });
-server.on('close',()=>history?.close());
+server.on('close',()=>{history?.close();media?.close();});
 if(config.persistent){
   const drain=()=>server.close(()=>{provider.destroy();process.exit(0);});
   process.once('SIGINT',drain);

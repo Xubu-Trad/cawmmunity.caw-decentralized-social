@@ -6,14 +6,14 @@ import {checkUpgradeOpcodes} from '../runtime-authority.mjs';
 // receipts produced here apply to the separate test-token rehearsal.
 const {contracts,chainId} = JSON.parse(readFileSync(new URL('../disposable-runtime.json', import.meta.url)));
 export const fundedAddress = '0x9A676e781A523b5d0C0e43731313A708CB607508';
-export const fundedRuntimeHash = '0xb1e120414c9c1f0ff8127c115e1fc701f89c0449714d270c53b764ef1880b273';
+export const fundedRuntimeHash = '0xb03657c56408285bc07b1b57ac6daa37253018746c1b2276fd9b2f80976914f9';
 export const fundedAbi = [
   'function registry() view returns(address)',
   'function token() view returns(address)',
-  'function credit(uint256) view returns(uint256)',
+  'function credit(uint256 account) view returns(uint256)',
   'function stake(uint256) view returns(uint256)',
   'function directEarned(uint256) view returns(uint256)',
-  'function stakingEarned(uint256) view returns(uint256)',
+  'function stakingEarned(uint256 account) view returns(uint256)',
   'function memberCount() view returns(uint256)',
   'function memberAt(uint256 index) view returns(uint256)',
   'function totalStake() view returns(uint256)',
@@ -24,6 +24,8 @@ export const fundedAbi = [
   'function reposted(uint256,bytes32) view returns(bool)',
   'function following(uint256,uint256) view returns(bool)',
   'function execute((uint8 op,uint256 account,uint256 epoch,uint256 amount,bytes32 target,uint256 targetEpoch,string body) a)',
+  'function executeWithNames((uint8 op,uint256 account,uint256 epoch,uint256 amount,bytes32 target,uint256 targetEpoch,string body) a,uint256[] owned)',
+  'event PoolReward(uint256 amount,uint256 eligibleWeight)',
   'event Publish(bytes32 indexed post,uint256 indexed account,address indexed writer,uint256 epoch,string body)',
   'event Applied(uint256 indexed account,uint256 epoch,uint8 op,uint256 amount,bytes32 target,uint256 targetEpoch)',
   'event Paid(uint256 indexed recipient,uint256 amount,bool staking)'

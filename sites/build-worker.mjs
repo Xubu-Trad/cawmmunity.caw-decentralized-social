@@ -10,6 +10,7 @@ const types = new Map([
   ['json', 'application/json; charset=utf-8'],
   ['svg', 'image/svg+xml'],
   ['webp', 'image/webp'],
+  ['mp3', 'audio/mpeg'],
   ['woff2', 'font/woff2'],
 ]);
 

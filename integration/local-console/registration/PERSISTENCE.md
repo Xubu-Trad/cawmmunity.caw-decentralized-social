@@ -4,6 +4,8 @@ The portal runs an Anvil test chain and the encrypted participant relay on loopb
 
 ## First use on Linux or WSL
 
+The staking-tree contract has a different runtime hash. A funded home created with the previous ledger requires its original checkout, such as commit `3941f923`. Keep that home intact and create a different home for this version. No conversion or automatic balance movement takes place. Retain [local post media](post-media.md) with the rest of the deployment when backing it up.
+
 Use the [local console prerequisites](SOCIAL.md#repeat-the-check) with Node 24, Python 3.10 or later and Anvil with historical state support. The tested version was Anvil 1.5.1. From this registration directory, choose a new private path on a Linux filesystem. Keep the live data outside the checkout.
 
 ```sh

@@ -13,10 +13,21 @@ if (!['--build', '--record', '--check'].includes(mode) || process.argv.length > 
 }
 const checking = mode === '--check';
 const names = ['tech', 'codes'];
+// Resolve the original-size artwork at build time. All distributed paths are
+// still relative to the website, including when opening the package offline.
+const native = new Map([['tech-dream','dream'],['codes-dream','scene-checkpoint']]);
+for (const [i,id] of ['following','threads','thread','compose','profile','messages',
+  'wallet','transfer','checkpoint','watch'].entries()) {
+  native.set('scene-dream'+(i||''),'scene-'+id);
+}
+for (const id of ['xubu','eileen','cipher','gilgamesh','enkidu','shiba']) {
+  for (const p of [0,1]) native.set('scene-'+id+(p||''),'theme-'+id+p);
+}
+for (const p of [0,1,2]) native.set('scene-relic'+(p||''),'relic'+p);
 const assets = ['crow.svg', 'ledger.svg', 'mark.svg', 'style.css', 'tools.js',
   'journal.js', 'journal.css', 'intro.js', 'intro.css', 'scenes.js', 'scenes.css',
-  'social.js', 'town.css', 'cinzel.woff2', 'cinzel-license.txt',
-  ...['dream','xubu','eileen','cipher','gilgamesh','enkidu','shiba','relic'].map(id=>'scene-'+id+'.webp')];
+  'social.js', 'town.css', 'cinzel.woff2', 'cinzel-license.txt', 'hooded-crow.mp3',
+  ...Array.from(native.keys()).filter(id=>id.startsWith('scene-')).map(id=>id+'.webp')];
 for (const site of names) {
   for (const preset of ['dream', 'hunter', 'punk', 'xubu', 'eileen', 'cipher', 'gilgamesh', 'enkidu', 'shiba']) {
     assets.push(site + '-' + preset + '.webp');
@@ -40,7 +51,10 @@ function directory(path, allowed, directories = false) {
 }
 
 function assemble(home) {
-  const entries = new Map(assets.map(name => [name, read(join(root, name))]));
+  const entries = new Map(assets.map(name => {
+    const source = native.get(name.replace(/\.webp$/, ''));
+    return [name,read(source ? join(root,'../integration/local-console/registration/web-art',source+'.webp') : join(root,name))];
+  }));
   const filename = name => name === home ? 'index.html' : name + '.html';
   for (const name of names) {
     const html = read(join(root, name, 'index.html')).toString()

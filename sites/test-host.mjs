@@ -1,6 +1,6 @@
 // Offline integration host for test-flock-browser.py. This file stays outside public/.
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -10,7 +10,9 @@ import { fileURLToPath } from 'node:url';
 // Use production SQL and its migration. Only the D1 result wrappers are simulated.
 export function testDatabase() {
   const sqlite = new DatabaseSync(':memory:');
-  sqlite.exec(readFileSync(new URL('./drizzle/0000_flock.sql', import.meta.url), 'utf8'));
+  const migrations = new URL('./drizzle/', import.meta.url);
+  for (const file of readdirSync(migrations).filter(name=>name.endsWith('.sql')).sort())
+    sqlite.exec(readFileSync(new URL(file, migrations), 'utf8'));
   return {
     close: () => sqlite.close(),
     prepare(sql) {

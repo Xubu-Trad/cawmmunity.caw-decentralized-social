@@ -1,6 +1,5 @@
-// Optional: reproduce the portal's WebP fallback from local, full-size PNGs.
-// Tested with FFmpeg 4.4.2 on Ubuntu 22.04, using libwebp. The runtime never
-// needs FFmpeg or these source files.
+// Deliver each original painting at its native resolution. No resize pass or
+// byte-budget shrink loop. Tested with Ubuntu FFmpeg 4.4.2 and libwebp.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -13,23 +12,16 @@ if (process.argv.length !== (check ? 3 : 2)) throw Error('Use node sites/pack-we
 if (!check) mkdirSync(out, {recursive:true});
 
 let total = 0;
-function pack(name, sheet) {
-  // Preserve both axes in the original ratio (5:6 or 3:1). The portal measures
-  // each row in normalized source coordinates, so never crop or pad a sheet.
-  const step = sheet ? 10 : 6;
-  let width = sheet ? 860 : 1536;
-  for (;;) {
-    const height = sheet ? width * 6 / 5 : width / 3;
+function pack(name) {
+    const original = resolve(portal, name + '.png');
+    const header = readFileSync(original);
+    const width = header.readUInt32BE(16), height = header.readUInt32BE(20);
     let bytes = execFileSync('ffmpeg', [
-      '-nostdin', '-v', 'error', '-filter_threads', '1', '-i', resolve(portal, name + '.png'),
-      '-vf', 'scale=' + width + ':' + height + ':flags=lanczos,format=yuv420p',
-      '-c:v', 'libwebp', '-quality', '73', '-compression_level', '6', '-f', 'webp', 'pipe:1'
-    ]);
-    if (bytes.length > 196000) {
-      width = Math.floor(width * Math.sqrt(180000 / bytes.length) / step) * step;
-      if (width < 600) throw Error('Oversized artwork: ' + name);
-      continue;
-    }
+      '-nostdin', '-v', 'error', '-filter_threads', '1', '-i', original,
+      '-vf', 'format=yuv420p', '-c:v', 'libwebp', '-quality', '80',
+      '-compression_level', '5', '-f', 'webp', 'pipe:1'
+    ], {maxBuffer: 4 * 1024 * 1024});
+    if (bytes.readUInt16LE(26)!==width || bytes.readUInt16LE(28)!==height) throw Error('Size changed: '+name);
     // Non-seekable FFmpeg output leaves the RIFF size unset.
     if (bytes.toString('ascii',0,4)!=='RIFF'||bytes.toString('ascii',8,12)!=='WEBP') throw Error('Expected WebP');
     if (bytes.readUInt32LE(bytes.length-4)+12===bytes.length && bytes.readUInt32LE(16)+24===bytes.length) {
@@ -45,15 +37,13 @@ function pack(name, sheet) {
     }
     console.log(name, width, height, bytes.length);
     total += bytes.length;
-    return;
-  }
 }
 
-pack('dream', false);
+pack('dream');
 for (const name of ['following', 'threads', 'thread', 'compose', 'profile', 'messages',
-  'wallet', 'transfer', 'checkpoint', 'watch']) pack('scene-' + name, false);
+  'wallet', 'transfer', 'checkpoint', 'watch']) pack('scene-' + name);
 for (const name of ['xubu', 'eileen', 'cipher', 'gilgamesh', 'enkidu', 'shiba']) {
-  for (const i of [0, 1]) pack('theme-' + name + i, true);
+  for (const i of [0, 1]) pack('theme-' + name + i);
 }
-for (const i of [0, 1, 2]) pack('relic' + i, true);
+for (const i of [0, 1, 2]) pack('relic' + i);
 console.log(check ? 'Verified' : 'Packed', total, 'WebP bytes');

@@ -20,13 +20,21 @@ function check(ok,message){
   if(!ok)throw Error('Funded account: '+message);
 }
 
-function signedCall(log,ledger,token,authorityAt){
+function signedCall(log,ledger,token,authorityAt,accounts){
   const tx=Transaction.from(log.txBytes);
-  const [action]=names.decodeFunctionData('execute',tx.data);
+  const parsed=names.parseTransaction({data:tx.data});
+  check(parsed?.name==='execute' || parsed?.name==='executeWithNames','unexpected ledger method.');
+  const [action,owned]=parsed.args;
   const {account,epoch,op,amount,target,targetEpoch,body}=action;
   const {owner,epoch:atEpoch}=authorityAt(account,log);
   check(tx.hash===log.transactionHash && tx.chainId===1337n && tx.value===0n && tx.to===ledger &&
     tx.from===owner && epoch===atEpoch,'signed transaction disagrees with NFT authority.');
+  if(owned){
+    const expected=[...accounts.keys()].filter(key=>authorityAt(key,log,true)?.owner===owner)
+      .sort((a,b)=>a<b?-1:a>b?1:0);
+    check(op>=publish && owned.length===expected.length && owned.every((x,i)=>x===expected[i]),
+      'incomplete payer ownership witness.');
+  }
   check(amount>0n && (op===publish ? body.length>0 && [...body].length<=420 : body==='') &&
     (op>publish || target===ZeroHash && targetEpoch===0n),'invalid action fields.');
 
@@ -56,15 +64,18 @@ function signedCall(log,ledger,token,authorityAt){
   return {owner,action,expect,finish};
 }
 
-function movePrincipal(account,op,amount,members){
+function movePrincipal(account,op,amount,members,pool){
   if(op===deposit){account.credit+=amount;return;}
   if(op===unstake){
     check(account.stake>=amount,'unstake exceeds principal.');
+    const index=members.indexOf(account);
+    pool.reset(index);
     account.stake-=amount;
     account.credit+=amount;
     if(!account.stake){
       // Preserve the exact pool order for integer rounding on later actions.
-      members[members.indexOf(account)]=members.at(-1);
+      pool.reset(members.length-1);
+      members[index]=members.at(-1);
       members.pop();
     }
     return;
@@ -73,31 +84,59 @@ function movePrincipal(account,op,amount,members){
   account.credit-=amount;
   if(op===stake){
     if(!account.stake)members.push(account);
-    check(members.length<=32,'stake pool limit exceeded.');
+    pool.reset(members.indexOf(account));
     account.stake+=amount;
   }
 }
 
-function distribute(members,amount,expect){
-  const eligible=members.reduce((n,m)=>n+m.stake,0n);
-  check(eligible>0n,'missing eligible stake.');
-  let weight=0n,paid=0n;
-  return members.map(member=>{
-    weight+=member.stake;
-    const next=amount*weight/eligible;
-    const payout=next-paid;
-    paid=next;
-    expect('Paid',member.id,payout,true);
-    member.stakingEarned+=payout;
-    member.credit+=payout;
-    return {staker:'@'+member.profile.name,weight:formatEther(member.stake),amount:formatEther(payout)};
-  });
+// Independent eager replay. Split every receipt down to individual names,
+// even though the contract can leave rewards pending at a subtree root.
+function rewardPool(members){
+  const carry=new Map();
+  let width=1;
+  function reset(index){
+    while(width<members.length)width*=2;
+    for(let span=2;span<=width;span*=2)carry.delete(span+':'+Math.floor(index/span));
+  }
+  function pay(amount,excluded,expect){
+    const prefix=[0n],credits=[];
+    for(const [i,m] of members.entries()){
+      if(excluded.has(i))reset(i);
+      prefix.push(prefix[i]+(excluded.has(i)?0n:m.stake));
+    }
+    const eligible=prefix.at(-1);
+    check(eligible>0n,'missing eligible stake.');
+    expect('PoolReward',amount,eligible);
+    const weight=(i,n)=>prefix[Math.min(i+n,members.length)]-prefix[Math.min(i,members.length)];
+    function split(i,span,value){
+      const total=weight(i,span);
+      if(!total){check(value===0n,'payment to empty branch.');return;}
+      if(span===1){
+        const member=members[i];
+        member.stakingEarned+=value;
+        member.credit+=value;
+        credits.push({staker:'@'+member.profile.name,weight:formatEther(member.stake),amount:formatEther(value)});
+        return;
+      }
+      const key=span+':'+i/span,half=span/2;
+      const scaled=value*weight(i,half)+(carry.get(key)??0n);
+      const left=scaled/total;
+      carry.set(key,scaled%total);
+      split(i,half,left);
+      split(i+half,half,value-left);
+    }
+    split(0,width,amount);
+    for(const i of excluded)reset(i);
+    return credits;
+  }
+  return {reset,pay};
 }
 
 export async function readFunded({rpc,head,call,profiles,authorityAt,add,liked,compare,registry,token,ledger}){
   await verifyFundedRuntime(rpc,head.hash,registry,token,ledger);
   const read=(method,...args)=>call('funded',names,method,args);
   const accounts=new Map(),members=[],posts=new Map(),logs=[],reactions=new Set();
+  const pool=rewardPool(members);
   for(const profile of profiles.values()){
     const tokenId=BigInt(profile.tokenId);
     accounts.set(tokenId,{id:tokenId,profile,credit:0n,stake:0n,directEarned:0n,stakingEarned:0n});
@@ -107,11 +146,11 @@ export async function readFunded({rpc,head,call,profiles,authorityAt,add,liked,c
     logs.push(event);
   }
   for(const log of logs.sort(compare)){
-    const {owner,action,expect,finish}=signedCall(log,ledger,token,authorityAt);
+    const {owner,action,expect,finish}=signedCall(log,ledger,token,authorityAt,accounts);
     const {op,amount,account,epoch,body,target,targetEpoch}=action;
     const payer=accounts.get(account);
     check(payer,'unknown payer.');
-    movePrincipal(payer,op,amount,members);
+    movePrincipal(payer,op,amount,members,pool);
     if(op<=unstake){finish();continue;}
     check(fees.has(op) && amount===fees.get(op)*unit,'fee mismatch.');
     const share=direct.get(op)*unit;
@@ -145,8 +184,9 @@ export async function readFunded({rpc,head,call,profiles,authorityAt,add,liked,c
         author:original.post.author,originalHash:original.post.hash,originalName:original.post.name,
         recipientName:recipient.profile.name,authorCredit:formatEther(share)};
     }
-    const eligible=members.filter(m=>authorityAt(m.id,log).owner!==owner);
-    const credits=distribute(eligible,amount-share,expect);
+    const excluded=new Set();
+    for(const [i,m] of members.entries())if(authorityAt(m.id,log).owner===owner)excluded.add(i);
+    const credits=pool.pay(amount-share,excluded,expect);
     finish();
     if(post)await add({...post,credits},log);
   }

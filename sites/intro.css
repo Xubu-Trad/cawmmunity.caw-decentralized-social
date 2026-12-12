@@ -25,12 +25,21 @@ html:has(#caw-intro[open]) { overflow: hidden }
   background: #050910d9; border: 1px solid var(--seam); border-radius: 2px; padding: .7rem 1rem;
 }
 #skip-intro { right: max(5%,env(safe-area-inset-right)) }
-#intro-audio { left: max(5%,env(safe-area-inset-left)) }
-#intro-audio::before {
-  content: ""; display: inline-block; width: .48rem; height: .48rem; margin-right: .6rem;
-  border: 1px solid currentColor; border-radius: 50%; vertical-align: .05rem;
+#intro-audio {
+  left: max(4%,env(safe-area-inset-left)); width: 44px; height: 44px;
+  padding: 0; border: none; border-radius: 50%; background: #02050c5e;
+  color: var(--shine); font-size: 0; opacity: .7;
 }
-#intro-audio[aria-pressed="true"]::before { background: var(--neon); box-shadow: 0 0 .55rem var(--neon) }
+#intro-audio::before {
+  content: ""; display: block; margin: auto; width: 21px; height: 21px;
+  background: currentColor;
+  clip-path: polygon(0 35%,21% 35%,48% 12%,48% 88%,21% 65%,0 65%,0 35%,60% 35%,66% 29%,77% 43%,89% 29%,96% 35%,84% 50%,96% 65%,89% 71%,77% 57%,66% 71%,60% 65%,71% 50%,60% 35%);
+}
+#intro-audio[aria-pressed="true"]::before {
+  background: var(--neon);
+  clip-path: polygon(0 35%,21% 35%,48% 12%,48% 88%,21% 65%,0 65%,0 35%,63% 35%,72% 35%,72% 65%,63% 65%,63% 35%,86% 35%,86% 17%,95% 17%,95% 83%,86% 83%,86% 35%);
+}
+#intro-audio:is(:hover,:focus-visible) { opacity:1; outline:1px solid var(--neon) }
 #skip-intro::after { content: " ››"; margin-left: .4rem }
 #skip-intro:hover, #intro-audio:hover, #replay-intro:hover { color: white; border-color: var(--shine) }
 #replay-intro::before {

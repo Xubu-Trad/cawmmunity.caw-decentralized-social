@@ -1,0 +1,12 @@
+#social .photo-tools {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.45rem .8rem;
+  padding:.35rem 0 .4rem; font-size:.87rem
+}
+#social .photo-tools [hidden],#social .photo-tools[hidden] { display:none }
+#social .photo-tools .tap { min-height:42px; padding:0 .65rem; display:inline-flex; align-items:center; gap:.5rem }
+#social .photo-tools .helper { font-size:.82rem; flex:1 1 15rem }
+#social #draft-photo { width:6rem; height:5rem; object-fit:contain; background:#080c10; border-radius:5px }
+#social .photo-check { display:block; max-width:100%; max-height:21vh; object-fit:contain; margin:.6rem auto }
+#social .post-art { font-size:.85rem; margin:.75rem 0; overflow-wrap:anywhere }
+#social .post-art a { display:block; width:fit-content; max-width:100%; cursor:zoom-in }
+#social .post-art img { display:block; max-width:100%; max-height:65vh; height:auto; object-fit:contain; border-radius:6px }

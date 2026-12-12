@@ -85,8 +85,9 @@ async function identities(rpc,head,call){
     profiles.set(name,{name,owner,tokenId:String(tokenId),epoch:String(epoch),credit:formatEther(balance),following:[]});
   }
   // A sale changes the current profile owner, not the author of an earlier post.
-  function authorityAt(tokenId,log){
+  function authorityAt(tokenId,log,allowUnminted=false){
     const previous=history.get(tokenId)?.findLast(change=>compare(change,log)<0);
+    if(!previous && allowUnminted)return null;
     requireMatch(previous,'Social action precedes the username registration.');
     return {owner:previous.to,epoch:previous.epoch};
   }

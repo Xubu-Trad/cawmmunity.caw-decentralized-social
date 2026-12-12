@@ -14,6 +14,8 @@ const abi=new Interface([
   'function approve(address,uint256)',
   'function authors(bytes32) view returns(uint256,address,uint256)',
   'function execute((uint8,uint256,uint256,uint256,bytes32,uint256,string))',
+  'function executeWithNames((uint8,uint256,uint256,uint256,bytes32,uint256,string),uint256[])',
+  'event PoolReward(uint256 amount,uint256 eligibleWeight)',
   'event Applied(uint256 indexed account,uint256 epoch,uint8 op,uint256 amount,bytes32 target,uint256 targetEpoch)',
   'event Publish(bytes32 indexed post,uint256 indexed account,address indexed writer,uint256 epoch,string body)',
   'event Paid(uint256 indexed recipient,uint256 amount,bool staking)',
@@ -60,7 +62,7 @@ async function snapshot(config,provider,name){
     read(config.registry,'authority',account),
     ...['credit','stake','directEarned','stakingEarned'].map(key=>read(ledger,key,account))
   ]);
-  return {ledger,account,owner,epoch,credit,stake,direct,rewards,read,at};
+  return {ledger,account,owner,epoch,credit,stake,direct,rewards,read,at,number:block.number};
 }
 export async function readFunds(config,provider,name){
   const {owner,epoch,credit,stake,direct,rewards}=await snapshot(config,provider,name);
@@ -68,7 +70,7 @@ export async function readFunds(config,provider,name){
 }
 export async function prepareAction(config,provider,sender,kind,name,input){
   const {terms,fee}=actionInfo(kind);
-  const {ledger,account,owner,epoch,credit,stake,read,at}=await snapshot(config,provider,name);
+  const {ledger,account,owner,epoch,credit,stake,read,at,number}=await snapshot(config,provider,name);
   check(owner===sender,'Selected account does not own this username.');
   const amount=parseEther(fee?String(fee):input.trim());
   check(amount>0n,'Enter a positive CAW amount.');
@@ -114,7 +116,24 @@ export async function prepareAction(config,provider,sender,kind,name,input){
     check(targetEpoch>0n && recipient!==owner,'Choose a username owned by another wallet.');
   }
   const action=[operations.indexOf(kind),account,epoch,amount,target,targetEpoch,body];
-  const data=abi.encodeFunctionData('execute',[action]);
+  // Enumerate only names that arrived at this wallet. The registry's current
+  // count and authority at the reviewed block rule out missing or stale IDs.
+  let owned=[];
+  if(fee){
+    const [count]=await read(config.registry,'balanceOf',owner);
+    if(count>1n){
+      const received=await provider.send('eth_getLogs',[{address:config.registry,fromBlock:'0x0',toBlock:number,
+        topics:[id('Transfer(address,address,uint256)'),null,toBeHex(BigInt(owner),32)]}]);
+      const candidates=[...new Set(received.map(log=>log.topics[3]))];
+      for(const token of candidates){
+        const [holder]=await read(config.registry,'authority',token);
+        if(holder===owner)owned.push(String(BigInt(token)));
+      }
+      owned.sort((a,b)=>BigInt(a)<BigInt(b)?-1:BigInt(a)>BigInt(b)?1:0);
+      check(BigInt(owned.length)===count && owned.includes(String(account)),'Refresh the list of names in this wallet.');
+    }
+  }
+  const data=owned.length?abi.encodeFunctionData('executeWithNames',[action,owned]):abi.encodeFunctionData('execute',[action]);
   const tx=needsApproval?{to:config.token,data:abi.encodeFunctionData('approve',[ledger,amount])}:{to:ledger,data};
   await provider.send('eth_call',[{...tx,from:sender},at]);
   const summary=['@'+name+' · ownership epoch '+epoch,'Available NFT credit '+display(credit)+' CAW · stake '+display(stake)+' CAW',
@@ -123,7 +142,7 @@ export async function prepareAction(config,provider,sender,kind,name,input){
     original && 'Published by '+original.writer+' at epoch '+original.epoch,
     'Wallet '+sender,'Funded ledger '+ledger,needsApproval && 'Exact deposit approval to token '+config.token];
   return {tx,data,epoch:String(epoch),needsApproval,original,available:display(credit),summary:summary.filter(Boolean).join('\n'),
-    payment:{funded:true,kind,name,sender,target:ledger,amount:String(amount),approval:needsApproval,
+    payment:{funded:true,kind,name,sender,target:ledger,amount:String(amount),approval:needsApproval,owned,
       epoch:String(epoch),reference:target,targetEpoch:String(targetEpoch),recipient,payee,credit:String(credit),stake:String(stake)}};
 }
 
@@ -150,8 +169,11 @@ export function verifyFundedPayment(logs,config,record){
     check(x.owner===sender && x.spender===ledger && x.amount===value);
     return label+' deposit approval verified';
   }
-  const call=abi.decodeFunctionData('execute',record.data)[0];
-  check(record.data===abi.encodeFunctionData('execute',[[op,account,p.epoch,value,p.reference,p.targetEpoch,call[6]]]));
+  const method=p.owned?.length?'executeWithNames':'execute';
+  const call=abi.decodeFunctionData(method,record.data)[0];
+  const args=[[op,account,p.epoch,value,p.reference,p.targetEpoch,call[6]]];
+  if(method==='executeWithNames')args.push(p.owned);
+  check(record.data===abi.encodeFunctionData(method,args));
   const final=events.pop(),a=final?.args;
   check(final?.name==='Applied' && a.op===BigInt(op) && a.account===account && a.epoch===BigInt(p.epoch) &&
     a.amount===value && a.target===p.reference && a.targetEpoch===BigInt(p.targetEpoch));
@@ -175,15 +197,9 @@ export function verifyFundedPayment(logs,config,record){
         check(pay?.name==='Paid' && !pay.args.staking && pay.args.recipient===tokenId(p.payee) &&
           pay.args.amount===parseEther(String(direct)));
       }
-      const names=new Set();
-      let total=0n;
-      for(const event of events){
-        const x=event.args;
-        check(event.name==='Paid' && x.staking && x.recipient!==account && !names.has(x.recipient));
-        names.add(x.recipient);
-        total+=x.amount;
-      }
-      check(names.size>0 && names.size<=32 && total===value-parseEther(String(direct)));
+      const pool=events.shift();
+      check(!events.length && pool?.name==='PoolReward' && pool.args.eligibleWeight>0n &&
+        pool.args.amount===value-parseEther(String(direct)));
     }
   }
   return label+(prices[kind]?' paid from NFT credit':'')+' · '+kind+' verified for @'+p.name+

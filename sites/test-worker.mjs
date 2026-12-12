@@ -22,6 +22,7 @@ for (const domain of ['cawmmunity.tech', 'cawmmunity.codes']) {
       ['index.html', home, 'text/html'],
       ['guide.html', 'Guide', 'text/html'],
       ['art.webp', Buffer.from([82, 73, 70, 70, 0, 128, 255]), 'image/webp'],
+      ['calls.mp3', Buffer.from([73, 68, 51]), 'audio/mpeg'],
       ['mark.svg', '<svg/>', 'image/svg+xml'],
       ['theme.css', 'body {}', 'text/css'],
       ['tools.js', 'void 0', 'text/javascript'],

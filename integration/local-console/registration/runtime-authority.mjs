@@ -1,4 +1,4 @@
-import {Interface, ZeroHash, id, toBeHex} from 'ethers';
+import {Interface, ZeroHash, id, toBeHex, keccak256} from 'ethers';
 
 // These descriptions apply only after the caller matches all seven pinned runtimes.
 const policies={
@@ -24,11 +24,19 @@ async function call(rpc,at,address,signature,args=[]){
   return result;
 }
 
-// The seven hash-pinned Solidity runtimes all have an INVALID separator and CBOR trailer.
+// The seven original hash-pinned runtimes end with INVALID directly before
+// CBOR. In the new funded ledger solc 0.8.30 also emits one constant for
+// tree[0], the inner mapping at keccak256(abi.encode(uint256(0), uint256(9))).
+// The caller checks the complete runtime hash, including this word.
+const leafBase=Buffer.from(keccak256(ZeroHash+toBeHex(9,32).slice(2)).slice(2),'hex');
 export function checkUpgradeOpcodes(role,code){
   const bytes=Buffer.from(code.slice(2),'hex');
-  const end=bytes.length-2-bytes.readUInt16BE(bytes.length-2);
-  if(end<=0 || bytes[end-1]!==0xfe || bytes[end]!==0xa2)throw Error(role+': unexpected metadata boundary');
+  if(bytes.length<4)throw Error(role+': unexpected metadata boundary');
+  const metadata=bytes.length-2-bytes.readUInt16BE(bytes.length-2);
+  const end=role==='ledger'?metadata-leafBase.length:metadata;
+  if(end<=0 || bytes[end-1]!==0xfe || bytes[metadata]!==0xa2 ||
+     (role==='ledger' && !bytes.subarray(end,metadata).equals(leafBase)))
+    throw Error(role+': unexpected metadata boundary');
   for(let offset=0;offset<end;offset++){
     const op=bytes[offset];
     if(op===0xf2 || op===0xf4 || op===0xff)throw Error(role+': unexpected CALLCODE, DELEGATECALL or SELFDESTRUCT at '+offset);

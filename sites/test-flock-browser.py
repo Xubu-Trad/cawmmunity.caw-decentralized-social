@@ -5,6 +5,7 @@ a new in-memory database. All requests stay inside the local test server.
 """
 from contextlib import contextmanager
 from pathlib import Path
+import os
 import re
 import subprocess
 from urllib.parse import urlsplit
@@ -74,15 +75,16 @@ def commons(page):
     return page.locator(".commons:visible")
 
 
+def local_art(name):
+    return {"name": name, "mimeType": "image/webp", "buffer": Path(__file__).with_name(name).read_bytes()}
+
+
 def create(page, name, bio, picture=False):
     panel = commons(page)
     panel.locator("#pen-name").fill(name)
     panel.locator("#bio").fill(bio)
     if picture:
-        # A small local screenshot provides a real JPEG without a fixture dependency.
-        data = page.screenshot(type="jpeg", clip={"x": 0, "y": 0, "width": 288, "height": 216})
-        panel.locator("#portrait-file").set_input_files(
-            {"name": "portrait.jpg", "mimeType": "image/jpeg", "buffer": data})
+        panel.locator("#portrait-file").set_input_files(local_art("tech-hunter.webp"))
         expect(panel.locator('img[src^="data:image/jpeg"]').first).to_be_visible()
     fits(page)
     submit(panel.locator("[data-act=profile]"), "profile")
@@ -121,7 +123,79 @@ def themes(page):
     page.reload()
     expect(page.locator("html")).to_have_attribute("data-theme", "punk")
     expect(page.locator(".reader-banner img")).to_have_attribute("data-scene-preset", "punk")
+    press(page.locator("#theme-toggle"))
+    press(dialog.locator(".customize summary"))
+    dialog.locator("#design-name").fill("Midnight crow")
+    dialog.locator("#design-tint").fill("#f8ae32")
+    dialog.locator("#design-paper").select_option("ink")
+    press(dialog.locator("#design-save"))
+    expect(dialog).to_be_hidden()
+    page.reload()
+    expect(page.locator("#theme-toggle")).to_have_attribute("aria-label", re.compile("Midnight crow"))
+    expect(page.locator("html")).to_have_attribute("data-theme", "punk")
     fits(page)
+
+
+def attach(page, count, first):
+    panel = commons(page)
+    if count == 1:
+        data = page.screenshot(type="png", clip={"x": 0, "y": 0, "width": 288, "height": 216})
+        files = [{"name": "private-source-name.png", "mimeType": "image/png", "buffer": data}]
+    else:
+        names = ["codes-punk.webp", "tech-punk.webp", "codes-dream.webp", "tech-hunter.webp"]
+        files = [local_art(name) for name in names[:count]]
+    with page.expect_file_chooser() as event:
+        press(panel.locator('[data-act="attach"]'))
+    event.value.set_files(files)
+    expect(panel.locator(".photo-draft")).to_have_count(count, timeout=15000)
+    expect(panel.locator(".photo-draft img").first).to_be_visible()
+    panel.locator('[data-caption="0"]').fill(first)
+    fits(page)
+
+
+def photo_check(page, post, count, alt):
+    images = post.locator('.note-photos img')
+    expect(images).to_have_count(count)
+    expect(images.first).to_have_attribute("alt", alt)
+    images.first.scroll_into_view_if_needed()
+    width, height = images.first.evaluate("""async image=>{await image.decode();
+        return [image.naturalWidth,image.naturalHeight]}""")
+    if count == 1:
+        assert [width, height] == [288, 216]
+    else:
+        assert 750 <= width <= 1800 and 200 <= height <= 1800, (width, height)
+    press(post.locator('[data-act="enlarge"]').first)
+    dialog = page.locator('.photo-viewer')
+    expect(dialog).to_be_visible()
+    expect(dialog.locator('img')).to_have_attribute("alt", alt)
+    expect(dialog.locator("span")).to_have_text(f"Image 1 of {count}")
+    if count > 1:
+        press(dialog.get_by_text("Next →"))
+        expect(dialog.locator("span")).to_have_text(f"Image 2 of {count}")
+        page.keyboard.press("ArrowLeft")
+        expect(dialog.locator("span")).to_have_text(f"Image 1 of {count}")
+    press(dialog.get_by_text("Close"))
+    expect(dialog).to_have_count(0)
+    assert not post.locator(".note-photos strong").count()
+    fits(page)
+
+
+def image_only_and_removal(page, origin):
+    page.goto(origin + "/#journal")
+    panel = commons(page)
+    panel.locator("#photo-files").set_input_files(
+        {"name":"bad.webp", "mimeType":"image/webp", "buffer":b"invalid"})
+    expect(panel.locator(".image-status")).to_contain_text("Could not read")
+    expect(panel.locator("[data-act=publish]")).to_be_disabled()
+    attach(page, 1, "A temporary view")
+    submit(panel.locator("[data-act=publish]"), "publish")
+    note = panel.locator("article").filter(has=page.locator("img[alt='A temporary view']"))
+    photo_check(page, note, 1, "A temporary view")
+    resource = note.locator('.note-photos img').get_attribute('src')
+    page.once("dialog", lambda dialog: dialog.accept())
+    submit(note.locator("[data-act=remove]"), "remove")
+    expect(note).to_have_count(0)
+    assert page.request.get(origin + resource).status == 404
 
 
 def exercise(amber, indigo, origin):
@@ -133,16 +207,27 @@ def exercise(amber, indigo, origin):
     amber.locator("#ink").fill("🌙" * 420)
     expect(amber.locator("[data-act=publish]")).to_be_enabled()
     note = "What's happening in the Journal today?"
+    attach(amber, 4, "A framed <strong>moon</strong>")
+    expect(commons(amber).locator('[data-act="attach"]')).to_be_disabled()
+    press(commons(amber).get_by_role("button", name="Remove image 2"))
+    expect(commons(amber).locator(".photo-draft")).to_have_count(3)
+    with amber.expect_response(lambda r: r.request.method == "GET" and
+                                urlsplit(r.url).path == "/api/flock"):
+        press(commons(amber).locator('[data-act="refresh"]'))
+    expect(commons(amber).locator('[data-caption="0"]')).to_have_value("A framed <strong>moon</strong>")
     publish(amber, note)
+    expect(commons(amber).locator(".photo-draft")).to_have_count(0)
     press(amber.locator('header a[href="#boards"]'))
     press(amber.locator('a[data-topic="threads"]').first)
     expect(commons(amber).locator("#ink")).to_be_in_viewport()
     topic = "Did anyone see three crows at sunrise?"
+    attach(amber, 2, "The Journal at sunrise")
     publish(amber, topic)
     expect(commons(amber)).not_to_contain_text(note)
     indigo.goto(origin + "/#journal")
-    entry(indigo, note)
+    photo_check(indigo, entry(indigo, note), 3, "A framed <strong>moon</strong>")
     original = entry(indigo, topic)
+    photo_check(indigo, original, 2, "The Journal at sunrise")
     first_picture = portrait(indigo)
     press(original.locator('a[href="#journal/u/amber"]').first)
     expect(commons(indigo)).to_contain_text("First light")
@@ -163,9 +248,10 @@ def exercise(amber, indigo, origin):
     expect(indigo).to_have_url(re.compile(r"#journal/post/\d+$"))
     conversation = indigo.url
     answer = "Yes, right over the oak tree."
+    attach(indigo, 1, "A conversation")
     publish(indigo, answer)
     amber.goto(conversation)
-    entry(amber, answer)
+    photo_check(amber, entry(amber, answer), 1, "A conversation")
     original = entry(amber, topic)
     for action in ("like", "recaw"):
         control = original.locator(f"[data-act={action}]")
@@ -193,6 +279,12 @@ def exercise(amber, indigo, origin):
     assert portrait(indigo) != first_picture
     expect(follow).to_have_attribute("aria-pressed", "true")
     themes(indigo)
+    photo_check(indigo, entry(indigo, topic), 2, "The Journal at sunrise")
+    image_only_and_removal(indigo, origin)
+    if output := os.environ.get("CAW_PHOTO_CHECKS"):
+        card = entry(indigo, topic)
+        card.evaluate("node=>node.scrollIntoView({block:'center'})")
+        indigo.screenshot(path=Path(output) / f"photo-{indigo.viewport_size['width']}.png")
     return topic
 
 
@@ -215,7 +307,7 @@ def run(browser, width, height):
         try:
             expect(commons(guest).locator('a[href^="/signin-with-chatgpt"]')).to_be_visible()
             guest.goto(origin + "/#journal")
-            entry(guest, topic)
+            photo_check(guest, entry(guest, topic), 2, "The Journal at sunrise")
             portrait(guest)
             expect(guest.locator("html")).to_have_attribute("data-theme", "dream")
             expect(commons(guest).locator("#ink, [data-act=like], [data-act=follow]")).to_have_count(0)
@@ -223,7 +315,7 @@ def run(browser, width, height):
             guest.context.close()
         assert not errors, errors
         print("PASS", width, "two local users and a guest, profiles, JPEG, Journal, boards, replies, "
-              "reactions, follow, reload and themes", flush=True)
+              "reactions, follow, reload, custom theme, gallery, media-only post and removal", flush=True)
 
 
 if __name__ == "__main__":

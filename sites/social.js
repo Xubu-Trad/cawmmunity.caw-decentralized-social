@@ -1,6 +1,6 @@
 'use strict';
 
-// The web Journal has no token, wallet or relay permissions. Content is plain text.
+// The web Journal has no token, wallet or relay permissions.
 (() => {
   const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;')
     .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
@@ -28,6 +28,79 @@
     image.close();
     return canvas.toDataURL('image/jpeg',.81).split(',')[1];
   }
+
+  // Preserve the full composition. Re-encoding in the browser keeps the source
+  // file, filename and camera metadata out of the shared Journal.
+  async function preparePhoto(file) {
+    if (!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size>10*1024*1024)
+      throw Error('Choose a JPG, PNG or WebP up to 10 MB.');
+    const image = await createImageBitmap(file).catch(()=>null);
+    if (!image) throw Error('Could not read this image. Try another JPG, PNG or WebP.');
+    try {
+      const canvas = document.createElement('canvas');
+      const g = canvas.getContext('2d',{alpha:false});
+      const longest = Math.max(image.width,image.height);
+      for (let edge=Math.min(1800,longest); edge>0; edge=Math.floor(edge*.78)) {
+        canvas.width = Math.max(1,Math.round(image.width*edge/longest));
+        canvas.height = Math.max(1,Math.round(image.height*edge/longest));
+        g.imageSmoothingQuality = 'high';
+        g.fillStyle = '#101219';
+        g.fillRect(0,0,canvas.width,canvas.height);
+        g.drawImage(image,0,0,canvas.width,canvas.height);
+        for (const quality of [.92,.84,.76]) {
+          const blob = await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
+          if (!blob || blob.type!=='image/jpeg') throw Error('This browser could not prepare the image.');
+          if (blob.size>224*1024) continue;
+          const url = await new Promise((resolve,reject)=>{
+            const reader = new FileReader();
+            reader.onload = ()=>resolve(reader.result);
+            reader.onerror = ()=>reject(Error('The image could not be opened.'));
+            reader.readAsDataURL(blob);
+          });
+          return {data:url.split(',')[1],alt:''};
+        }
+      }
+      throw Error('Choose a smaller image.');
+    } finally { image.close(); }
+  }
+  function gallery(post) {
+    if (!post.photos?.length) return '';
+    return '<div class="note-photos" data-photos="'+post.photos.length+'">'+post.photos.map((alt,i)=>
+      '<button type="button" data-act="enlarge" aria-label="Open image '+(i+1)+' of '+post.photos.length+
+      (alt?' · '+escape(alt):'')+'"><img loading="lazy" decoding="async" src="/api/photo/'+post.id+'/'+i+
+      '" alt="'+escape(alt||'Image '+(i+1)+' by @'+post.name)+'"></button>').join('')+'</div>';
+  }
+  function enlarge(button) {
+    const images = [...button.parentElement.querySelectorAll('img')];
+    let index = images.indexOf(button.querySelector('img'));
+    const viewer = document.createElement('dialog');
+    viewer.className = 'photo-viewer';
+    viewer.setAttribute('aria-label','Post images');
+    viewer.innerHTML = '<div><span aria-live="polite"></span><button type="button" autofocus>Close</button></div>'+
+      '<img alt=""><p dir="auto"></p><div><button type="button">← Previous</button><button type="button">Next →</button></div>';
+    const [close,back,next] = viewer.querySelectorAll('button');
+    const photo = viewer.querySelector('img');
+    function show(offset) {
+      index=(index+offset+images.length)%images.length;
+      const active=images[index];
+      photo.src=active.src;
+      photo.alt=active.alt;
+      viewer.querySelector('span').textContent='Image '+(index+1)+' of '+images.length;
+      viewer.querySelector('p').textContent=active.alt;
+    }
+    close.onclick=()=>viewer.close();
+    viewer.onclose=()=>viewer.remove();
+    if (images.length===1) viewer.lastElementChild.hidden=true;
+    back.onclick=()=>show(-1);
+    next.onclick=()=>show(1);
+    viewer.onkeydown=event=>{
+      if (event.key==='ArrowLeft') show(-1);
+      if (event.key==='ArrowRight') show(1);
+    };
+    button.closest('.commons').append(viewer);
+    show(0);
+    viewer.showModal();
+  }
   const avatar = p => p?.picture
     ? '<img class="portrait" alt="" src="/api/portrait/' + (p.author || p.id) + '?v=' + p.revision + '">'
     : '<span class="portrait" aria-hidden="true">' + escape(p?.name[0] || '✧') + '</span>';
@@ -40,9 +113,14 @@
     else if (view === 'post') params.set('post',detail);
     else if (view === 'following' || view === 'threads') params.set(view,'1');
 
-    const host = root.closest('.reader');
     const ticket = () => crypto.randomUUID();
-    let state, busy = false, portrait = null, imageTask = 0;
+    let state, busy = false, preparing = false, portrait = null, imageTask = 0;
+    const draftKey = () => state.me.id+'/'+path;
+    function draft() {
+      const key = draftKey();
+      if (!drafts.has(key)) drafts.set(key,{body:'',photos:[],ticket:ticket()});
+      return drafts.get(key);
+    }
     const returnTo = encodeURIComponent(location.pathname + location.search + location.hash);
     const signIn = '<a class="primary" target="_top" href="/signin-with-chatgpt?return_to=' + returnTo + '">Sign in with ChatGPT</a>';
     const buttons = [['journal','Latest'],['journal/following','Following'],['journal/threads','Threads'],['journal/profile','My profile'],['journal/samples','Samples']];
@@ -64,7 +142,8 @@
           <time>${escape(date.format(new Date(p.stamp)))}</time>${follow(p,p.author)}</div>
         <div class="note-source">${p.parent ? '<a href="#journal/post/'+p.parent+'">↳ Parent post</a> · ' : ''}
         <a href="${p.board==='feed'?'#journal':'#boards/'+p.board}">${escape(label(p.board))}</a></div>
-        <p dir="auto">${escape(p.body)}</p>
+        ${p.body ? '<p dir="auto">'+escape(p.body)+'</p>' : ''}
+        ${gallery(p)}
         <div class="note-actions">
           <a href="${link}">Reply · ${p.replies}</a>
           ${state.me ? action('like',p.id,'♡ Like · '+p.likes,p.liked)+action('recaw',p.id,'↻ reCAW · '+p.shares,p.shared)
@@ -95,14 +174,65 @@
     function composer() {
       if (!state.me) return guest();
       if (view==='post' && !board && (!state.focus || state.focus.removed)) return '';
-      const value = drafts.get(path)?.body || '';
+      const value = draft().body;
       const verb = state.focus ? 'Reply' : 'Post';
       return `<div class="writing-desk">
         <label for="ink">${avatar(state.me)} @${escape(state.me.name)} <small>${state.focus?'Reply to @'+escape(state.focus.name):'Write in '+escape(label(board||'feed'))}</small></label>
         ${board==='messages' ? '<p>This is a public board about Whispers. Keep private messages in the encrypted local app.</p>' : ''}
         <textarea rows="3" id="ink" placeholder="What’s on your mind?" dir="auto">${escape(value)}</textarea>
-        <div class="note-actions"><small>Public · No CAW fee</small><span id="count">${[...value].length} / 420</span>
-        <button type="button" class="primary" data-act="publish">${verb}</button></div></div>`;
+        <div id="attached-photos"></div>
+        <input type="file" id="photo-files" hidden multiple accept="image/jpeg,image/png,image/webp">
+        <div class="note-actions"><button type="button" data-act="attach" aria-describedby="photo-help">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65">
+          <rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/>
+          <path d="m3 18 5-4 3 2 5-6 6 7"/></svg> Add images</button><span id="count">${[...value].length} / 420</span>
+        <button type="button" class="primary" data-act="publish">${verb}</button></div>
+        <small id="photo-help">Public · No CAW fee · Up to 4 images, 10 MB each</small>
+        <small class="image-status" role="status"></small></div>`;
+    }
+    function syncComposer() {
+      const send=root.querySelector('[data-act=publish]');
+      if (!send) return;
+      const {body,photos}=draft(), count=[...body].length;
+      root.querySelector('#count').textContent=count+' / 420';
+      send.disabled=busy || preparing || count>420 || (!body.trim() && !photos.length);
+      root.querySelector('[data-act=attach]').disabled=busy || preparing || photos.length>=4;
+    }
+    function previews() {
+      const tray=root.querySelector('#attached-photos');
+      if (!tray) return;
+      tray.innerHTML=draft().photos.map((photo,i)=>
+        '<div class="photo-draft"><img src="data:image/jpeg;base64,'+photo.data+'" alt="Preview '+(i+1)+'">'+
+        '<label>Image '+(i+1)+' description<input data-caption="'+i+'" maxlength="240" value="'+escape(photo.alt)+
+        '" placeholder="Optional alt text"></label><button type="button" data-act="detach" data-key="'+i+
+        '" aria-label="Remove image '+(i+1)+'">×</button></div>').join('');
+      syncComposer();
+    }
+    async function addPhotos(event) {
+      const files = [...event.target.files];
+      event.target.value='';
+      if (!files.length || preparing || busy) return;
+      const item=draft();
+      const status=root.querySelector('.image-status');
+      if (files.length+item.photos.length>4) {
+        status.textContent='Choose up to four images in total.';
+        return;
+      }
+      preparing=true;
+      syncComposer();
+      try {
+        const ready=[];
+        for (const file of files) {
+          status.textContent='Preparing image '+(ready.length+1)+' of '+files.length+'…';
+          ready.push(await preparePhoto(file));
+          if (!root.isConnected) return;
+        }
+        item.photos.push(...ready);
+        item.ticket=ticket();
+        status.textContent='Images ready. Add descriptions for screen readers.';
+        previews();
+      } catch(error) { status.textContent=error.message; }
+      finally { preparing=false; syncComposer(); }
     }
     function render() {
       const {me,posts,author,focus} = state;
@@ -127,6 +257,8 @@
           <a href="#journal/thread">Sample conversation →</a>
         </aside></div>`;
       root.innerHTML = (board?'':tabs) + '<p class="flock-message" role="status"></p>' + (edit?profileEditor():list);
+      previews();
+      root.querySelector('#photo-files')?.addEventListener('change',addPhotos);
       if (edit) root.querySelector('#portrait-file')?.addEventListener('change',async event=>{
         const file = event.target.files[0];
         if (!file) return;
@@ -161,17 +293,27 @@
       render();
     }
     root.addEventListener('input',event=>{
-      if (event.target.id !== 'ink') return;
-      const body = event.target.value;
-      drafts.set(path,{body,ticket:ticket()});
-      const count = [...body].length;
-      root.querySelector('#count').textContent = count + ' / 420';
-      root.querySelector('[data-act=publish]').disabled = count>420;
+      if (event.target.id==='ink') draft().body=event.target.value;
+      else if (event.target.hasAttribute('data-caption')) draft().photos[event.target.dataset.caption].alt=event.target.value;
+      else return;
+      draft().ticket=ticket();
+      syncComposer();
     });
     root.addEventListener('click',async event=>{
       const button = event.target.closest('button[data-act]');
-      if (!button || busy) return;
+      if (!button || busy || preparing) return;
       const action = button.dataset.act;
+      if (action==='enlarge') return enlarge(button);
+      if (action==='attach') return root.querySelector('#photo-files').click();
+      if (action==='detach') {
+        const item=draft();
+        item.photos.splice(Number(button.dataset.key),1);
+        item.ticket=ticket();
+        root.querySelector('.image-status').textContent='';
+        previews();
+        root.querySelector('[data-act=attach]').focus();
+        return;
+      }
       if (action === 'clear') {
         imageTask++;
         portrait='';
@@ -183,18 +325,25 @@
       if (action === 'profile') {
         data = {action,name:root.querySelector('#pen-name').value.trim().toLowerCase(),about:root.querySelector('#bio').value,portrait};
       } else if (action === 'publish') {
-        const body = root.querySelector('#ink').value;
-        if (!body.trim() || [...body].length > 420) return message('Write between 1 and 420 characters.');
-        data = {action,body,board:state.focus?.board || board || 'feed',parent:state.focus?.id || null,ticket:drafts.get(path)?.ticket || ticket()};
+        const {body,photos,ticket}=draft();
+        if ((!body.trim() && !photos.length) || [...body].length>420) return message('Add an image or write up to 420 characters.');
+        data = {action,body,photos,board:state.focus?.board || board || 'feed',parent:state.focus?.id || null,ticket};
       } else if (action !== 'older' && action !== 'refresh') {
         if (action === 'remove' && !confirm('Remove this post from the public website?')) return;
         data = {action,id:Number(button.dataset.key),on:button.getAttribute('aria-pressed')!=='true'};
       }
       busy=true;
       button.disabled=true;
+      syncComposer();
+      const fields=root.querySelectorAll('#ink,[data-caption]');
+      if (action==='publish') for (const field of fields) field.readOnly=true;
       try {
         if (data) await api(params,data);
-        if (action==='publish') drafts.delete(path);
+        if (action==='publish' && drafts.get(draftKey())?.ticket===data.ticket) {
+          drafts.delete(draftKey());
+          root.querySelector('#ink').value='';
+          previews();
+        }
         if (!root.isConnected) return;
         if (action==='profile') { location.hash='journal/u/'+data.name; return; }
         if (action==='publish' && (params.has('threads') || params.has('following'))) {
@@ -204,7 +353,12 @@
         await load(action==='older');
         if (action==='publish') message('Published to the website.');
       } catch(error) { message(error.message); }
-      finally { button.disabled=false; busy=false; }
+      finally {
+        button.disabled=false;
+        busy=false;
+        for (const field of fields) field.readOnly=false;
+        syncComposer();
+      }
     });
     root.innerHTML=tabs+'<p role="status">Opening the Journal…</p>';
     load().catch(()=>{

@@ -255,7 +255,7 @@ npm ci --prefix integration/local-console/registration --ignore-scripts
 npm run social
 ```
 
-This starts `test-caw-runtime.mjs --portal --funded`. For the original wallet-paid proofs, use `npm run social:legacy` on a separate run. A saved home retains its original deployment.
+This starts `test-caw-runtime.mjs --portal --funded`. For the original wallet-paid proofs, use `npm run social:legacy` on a separate run. A saved home retains its original deployment and needs the matching contract version. See [saved deployment compatibility](PERSISTENCE.md#first-use-on-linux-or-wsl) before changing versions.
 
 Open the [community feed](http://127.0.0.1:34736/) to browse profiles and public conversations. Choose [Wallet & identity](http://127.0.0.1:34736/#wallet) to register. This portal runs on disposable chain 1337 with the captured CAW token code and local balances. Use a throwaway browser wallet only.
 

@@ -3,6 +3,8 @@ import {mountFlight} from '/flight.mjs';
 import {mountDirectory,boardTarget} from './board-routes.mjs';
 import {mountHandoff} from '/succession.mjs';
 import {mountDirect} from '/direct.mjs';
+import {decodePhoto} from '/post-media.mjs';
+import {mountPhotos,photoCard} from '/post-media.ui.mjs';
 
 import {icon,avatar,circuitCrow} from '/dream-icons.mjs';
 import {themeMenu,mountTheme} from '/dream.mjs';
@@ -71,6 +73,11 @@ export function mountSocial(api){
   let data=null,groups=threadIndex([]),page='',which='',reply=null,reviewed=null,request=0;
   let reading=false,retry=false,signing=false,lastIdentity='';
   const drafts=new Map();
+  const photos=mountPhotos(root,counter,api.config.readOnly);
+  function publication(){
+    const body=box.value+photos.suffix();
+    return reply?encodeReply(reply,body):body;
+  }
   const profile=name=>data?.profiles.find(p=>p.name===name);
   const owned=()=>data?.profiles.filter(p=>p.owner===api.getAccount())||[];
   const active=()=>owned().find(p=>p.name===api.getName())||owned()[0];
@@ -106,11 +113,11 @@ export function mountSocial(api){
   }
   $('find-name').oninput=directory;
   function counter(){
-    const n=Array.from(box.value).length,max=420-(reply?Array.from(replyPrefix(reply)).length:0);
+    const n=Array.from(box.value).length,max=420-(reply?Array.from(replyPrefix(reply)).length:0)-photos.suffix().length;
     $('count').textContent=n+' / '+max;
     $('count').classList.toggle('warn',n>max);
     $('cost').textContent=qty(quote('post').fee)+' CAW · public';
-    $('publish').disabled=!data||!box.value.trim()||n>max;
+    $('publish').disabled=!data||photos.busy||(!box.value.trim()&&!photos.suffix())||n>max;
     $('reply-banner').hidden=!reply;
     const target=groups.byHash.get(reply);
     if(target)$('reply-to').textContent='Reply to @'+target.item.post.name+' · 69 characters reserved for the link';
@@ -121,6 +128,7 @@ export function mountSocial(api){
     if(reply!==hash){
       drafts.set(reply,box.value);
       reply=hash;
+      photos.select(hash);
       box.value=drafts.get(hash)||'';
     }
     $('compose-error').textContent='';
@@ -147,13 +155,14 @@ export function mountSocial(api){
       (repost?'<a class="via" href="#profile/'+p.name+'">'+icon('recaw')+' @'+p.name+' reCAWed</a>':'')+
       '<div class="by">'+person(author)+'<time datetime="'+time+'" title="'+time+'">'+time.slice(11,16)+' UTC · #'+height+'</time></div>'+
       (parent?'<a class="via" href="#thread/'+entry.root+'">Reply to @'+parent.item.post.name+'</a>':'')+
-      '<p class="post-text" dir="auto">'+escapeText(entry?.text??p.body)+'</p>'+
+      photoCard(entry?.text??p.body,escapeText)+
       '<div class="tools">'+actionButton('reply','Reply'+(replies?' '+replies:''),hash)+
       (own||shared?'<span class="muted">'+icon('recaw')+' reCAW '+echoes.length+'</span>':actionButton('recaw','reCAW'+(echoes.length?' '+echoes.length:''),hash))+
       (own||likedByMe?'<span class="muted">'+icon('like')+' '+(likedByMe?'Liked':'Like')+' '+liked.length+'</span>':actionButton('like','Like'+(liked.length?' '+liked.length:''),hash))+
       (!thread?'<a aria-label="Open thread" href="#thread/'+(entry?.root||hash)+'">'+icon('threads')+'</a>':'')+'</div>'+
       '<details><summary>'+icon('receipt')+qty(paid)+' CAW · payment receipt</summary>'+
       '<p class="mono">'+p.hash+'</p><p class="mono">Block '+p.blockHash+'</p>'+
+      (decodePhoto(entry?.text??p.body).hash?'<p class="mono">Image SHA-256 · '+decodePhoto(entry?.text??p.body).hash+'</p>':'')+
       (funded?'<p class="mono">Original writer · '+p.author+'</p>':'')+
       (repost?'<p>Author · '+p.authorCredit+' CAW · '+(funded?'@'+author:p.author)+'</p>':'')+
       p.credits.map(c=>'<p>Staker · '+escapeText(c.amount)+' CAW · '+c.staker+'</p>').join('')+
@@ -185,6 +194,7 @@ export function mountSocial(api){
     const me=active(),title=$('page-title'),topic=$('topic'),timeline=$('timeline');
     $('kicker').textContent=({feed:'Public posts',following:'Following',profile:'Profile',threads:'Conversations',thread:'Thread',messages:'Private messages'})[page];
     title.textContent=({feed:'Hunter’s Journal',following:'Hunter’s Journal',profile:'Hunter’s Record',threads:'By the Lamplight',thread:'A Hunter’s Note',messages:'Whispers'})[page];
+    photos.unload();
     topic.replaceChildren();timeline.replaceChildren();
     if(location.hash==='#compose'||directoryView.topic()==='compose')title.textContent='The Writing Desk';
     $('direct').hidden=page!=='messages';
@@ -222,7 +232,7 @@ export function mountSocial(api){
       timeline.innerHTML=list.map(group=>{
         const first=group[0],last=group.at(-1);
         return '<a class="glass preview" href="#thread/'+first.root+'">'+avatar(first.item.post.name)+
-          '<div><b>@'+first.item.post.name+'</b><p>'+escapeText(first.text)+'</p><small>'+ countLabel(group.length-1,'reply','replies')+' · latest from @'+last.item.post.name+'</small></div></a>';
+          '<div><b>@'+first.item.post.name+'</b><p>'+escapeText(decodePhoto(first.text).text||'Image')+'</p><small>'+ countLabel(group.length-1,'reply','replies')+' · latest from @'+last.item.post.name+'</small></div></a>';
       }).join('')||empty('No public threads yet','Use Reply on a post to begin. For one-to-one chats, open <a href="#messages">Messages</a>.');
       return;
     }else if(page==='thread'){
@@ -232,9 +242,11 @@ export function mountSocial(api){
       if(!chain){composer.hidden=true;timeline.innerHTML=empty('Post unavailable','This post is absent from the selected branch.');return;}
       if(!reply || groups.byHash.get(reply)?.root!==first.root)setReply(which);
       timeline.innerHTML=chain.map(entry=>card(entry.item,true)).join('');
+      photos.load();
       counter();return;
     }
     timeline.innerHTML=items.map(i=>card(i)).join('')||empty('No posts here yet',page==='following'?'Open a profile to follow a username.':'Publish a CAW to start this feed.');
+    photos.load();
     counter();
   }
   async function read(path){
@@ -357,6 +369,7 @@ export function mountSocial(api){
         '<p class="note">'+(r.needsApproval?'First approve the exact amount. Payment requires a separate signature.':
           (afterApproval?'Approval verified. ':'')+'Signing now sends the payment and records the action.')+'</p>'+
         '<details><summary>Transaction details</summary><pre>'+escapeText(r.summary)+(r.original?'\nOriginal '+value:'')+'</pre></details>';
+      if(kind==='post')photos.review(body);
       reviewed={r,kind,value,name:me.name,parent:reply};
       submit.textContent=r.needsApproval?'Approve '+qty(fee)+' CAW':kind==='post'?'Sign & publish':'Sign & pay';
       submit.disabled=false;
@@ -371,10 +384,14 @@ export function mountSocial(api){
     $('dismiss').disabled=true;
     submit.textContent='Waiting for wallet…';
     try{
-      if(active()?.name!==name || (kind==='post' && (parent!==reply || value!==(reply?encodeReply(reply,box.value):box.value))))throw Error('Draft changed. Review it again.');
+      if(active()?.name!==name || (kind==='post' && (parent!==reply || value!==publication())))throw Error('Draft changed. Review it again.');
       if(parent && kind==='post'){
         const current=await read('/social');
         if(!current.items.some(i=>i.post.hash===parent))throw Error('The parent post is no longer on this branch.');
+      }
+      if(kind==='post' && !r.needsApproval && photos.suffix()){
+        await photos.store();
+        if(active()?.name!==name || parent!==reply || value!==publication())throw Error('Draft changed. Review it again.');
       }
       const receipt=await api.sign(r);
       if(receipt.approval){
@@ -382,7 +399,7 @@ export function mountSocial(api){
         return;
       }
       modal.close();
-      if(kind==='post'){box.value='';drafts.delete(parent);setReply(null);}
+      if(kind==='post'){box.value='';drafts.delete(parent);photos.clear();setReply(null);}
       $('feedback').textContent=receipt.evidence.replace(/^\d+/,amount=>qty(Number(amount)))+' · block '+receipt.block;
       if(kind==='post' && !parent && page!=='feed')location.hash='feed';
       await refresh(true);
@@ -394,7 +411,7 @@ export function mountSocial(api){
     }
   };
   $('publish').onclick=()=>{
-    try{void prepare('post',reply?encodeReply(reply,box.value):box.value);}
+    try{void prepare('post',publication());}
     catch(e){$('compose-error').textContent=errorText(e);}
   };
   $('new-post').onclick=()=>{if(location.hash==='#compose')setReply(null,true);else location.hash='compose';};
@@ -417,7 +434,7 @@ export function mountSocial(api){
   route();
   return {
     connected(){handoff.reset();},
-    reset(){handoff.reset();direct.reset();if(modal.open)modal.close();box.value='';drafts.clear();reply=null;data=null;groups=threadIndex([]);$('feedback').textContent='';if(page!=='wallet')route();},
+    reset(){handoff.reset();direct.reset();if(modal.open)modal.close();box.value='';drafts.clear();photos.reset();reply=null;data=null;groups=threadIndex([]);$('feedback').textContent='';if(page!=='wallet')route();},
     nameChanged(){direct.reset();}
   };
 }
