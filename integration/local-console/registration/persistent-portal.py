@@ -205,9 +205,9 @@ def start_env(home):
     return env
 
 
-def seed(home):
+def seed(home, funded=False):
     # This is the only path that deploys contracts. Import and restart never do.
-    child = subprocess.Popen(['node', str(HERE/'test-caw-runtime.mjs'), '--portal','--persistent-seed'],
+    child = subprocess.Popen(['node', str(HERE/'test-caw-runtime.mjs'), '--portal','--persistent-seed'] + (['--funded'] if funded else []),
                              env=start_env(home), stdout=subprocess.PIPE)
     try:
         capture(home, read_config(ready(child,180)))
@@ -314,7 +314,10 @@ def main():
     parser.add_argument('command',choices=('create','serve','stop','check'))
     parser.add_argument('--home',type=Path,required=True)
     parser.add_argument('--port',type=int,default=34736)
+    parser.add_argument('--funded',action='store_true',help='Create a new deployment with the funded username ledger')
     args=parser.parse_args()
+    if args.funded and args.command!='create':
+        parser.error('--funded is only valid for create. Existing homes retain their original deployment.')
     os.umask(0o077)
     home=args.home
     require(home.is_absolute(),'Expected absolute private storage path')
@@ -328,7 +331,7 @@ def main():
     with lock.open('a') as lease:
         fcntl.flock(lease,fcntl.LOCK_EX|fcntl.LOCK_NB)
         if args.command=='create':
-            seed(home)
+            seed(home,args.funded)
         elif args.command=='serve':
             serve(home,args.port)
         else:

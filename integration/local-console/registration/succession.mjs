@@ -3,7 +3,7 @@ import {sameOwner} from './dm-protocol.mjs';
 import {vaultFor,readPage,withRecord} from './dm-vault.mjs';
 import {wrapKey} from './dm-crypto.mjs';
 import {invitationText,parcelText,verifyInvitation,verifyParcel,lifetime,capacity} from './succession-protocol.mjs';
-import {readTransferState,submitTransfer,verifyTransfer,recoverTransfer} from './succession-proof.mjs';
+import {readTransferState,submitTransfer,verifyTransfer,recoverTransfer,sameFunds} from './succession-proof.mjs';
 
 import {confirmationId,verifyConfirmation} from './succession-confirm.mjs';
 
@@ -66,6 +66,7 @@ export function mountHandoff(root,api){
   const {config}=api;
   if(config.readOnly || config.history?.mode!=='participants-v3')return {reset(){}};
   root.innerHTML=layout;
+  if(config.actions.funded)root.querySelector('p').textContent='Transfer the username, its available credit, stake, future earnings and a snapshot of saved messages. Your wallet funds stay with you.';
   root.hidden=false;
   const jump=document.createElement('button');
   jump.type='button';
@@ -178,7 +179,7 @@ export function mountHandoff(root,api){
     el('invitation').hidden=false;
     el('invite-code').value=code;
     el('copy-invite').textContent='Copy code';
-    notice.textContent='@'+name+' · '+amount(before.credit)+' · expires '+new Date(Number(expires)*1000).toLocaleTimeString()+
+    notice.textContent='@'+name+' · '+amount(before.credit)+(config.actions.funded?' available · '+amount(before.stake)+' staked':'')+' · expires '+new Date(Number(expires)*1000).toLocaleTimeString()+
       '. After transfer, open Messages → Saved messages in this browser.';
   });
   el('copy-invite').onclick=async()=>{
@@ -201,13 +202,16 @@ export function mountHandoff(root,api){
     const {before,to,vault}=invite;
     for(const at of [before.anchor,undefined]){
       const state=await readTransferState(session.request,config,before.name,at);
-      ensure(sameOwner(before,state) && before.credit===state.credit,'The username or credit changed. Request a fresh code.');
+      ensure(sameOwner(before,state) && sameFunds(before,state),'The username or credit changed. Request a fresh code.');
     }
     const entries=await snapshot(session,invite,result);
     await session.check();
     validate(session,invite);
     parcelText(config,{invite,entries});
-    const rows=[['Username','@'+before.name],['Recipient',to],['Vault balance',amount(before.credit)],
+    const rows=[['Username','@'+before.name],['Recipient',to],[config.actions.funded?'Available NFT credit':'Vault balance',amount(before.credit)],
+      ...(config.actions.funded?[['Staked principal',amount(before.stake)],
+        ['Lifetime direct earnings',amount(before.directEarned)],['Lifetime staking rewards',amount(before.stakingEarned)],
+        ['On transfer','Past earnings are already accounted for. Future earnings on earlier posts go to the name.']]:[]),
       ['Saved history',entries.length+(entries.length===1?' message':' messages')],['Ownership epoch',before.epoch+' → '+(BigInt(before.epoch)+1n)],
       ['Device fingerprint',keccak256(vault)],['Cost','Local gas only · no CAW fee']];
     for(const [label,value] of rows){
@@ -261,7 +265,7 @@ export function mountHandoff(root,api){
     localStorage.removeItem(session.key);
     lastDelivery();
     result.textContent='Transfer verified · '+tx+'\n@'+before.name+' now belongs to '+to+
-      '. '+amount(proof.credit)+' remains with the name. The relay accepted '+confirmed.count+' encrypted message keys.';
+      '. '+amount(proof.credit)+(config.actions.funded?' available and '+amount(proof.stake)+' staked.':' remains with the name.')+' The relay accepted '+confirmed.count+' encrypted message keys.';
     el('handoff-code').value='';
     if(api.getName()===before.name)api.setName('');
     void api.refreshBalance();

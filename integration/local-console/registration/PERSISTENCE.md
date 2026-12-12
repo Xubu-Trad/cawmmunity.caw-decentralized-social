@@ -9,9 +9,11 @@ Use the [local console prerequisites](SOCIAL.md#repeat-the-check) with Node 24, 
 ```sh
 HOME_CAW="$HOME/.community-caw/my-local-chain"
 # Run create only for a new deployment. It refuses an existing directory.
-python3 persistent-portal.py create --home "$HOME_CAW"
+python3 persistent-portal.py create --funded --home "$HOME_CAW"
 python3 persistent-portal.py serve --home "$HOME_CAW"
 ```
+
+Use `--funded` only with `create` for the [NFT account](SOCIAL.md#fund-a-username). Omit it for an older wallet-paid test fixture. Serve an existing home with its original configuration. Creating another home starts a separate deployment and does not migrate funds, names, posts or messages.
 
 Open [Hunter’s Boards](http://127.0.0.1:34736/#/boards). The Workshop shows the local RPC address. Add only this loopback test network to a test wallet. On another terminal use the same absolute path to stop the service, or press Ctrl+C in its foreground terminal.
 

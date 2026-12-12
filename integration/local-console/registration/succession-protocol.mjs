@@ -16,15 +16,19 @@ function check(ok){
 function scope(config){
   check(hash(config.genesis) && config.history?.mode==='participants-v3');
   return ['Local EVM 1337 / '+config.genesis,'Username registry '+getAddress(config.registry),
-    'CAW vault '+getAddress(config.actions.vault)];
+    'CAW vault '+getAddress(config.actions.funded||config.actions.vault)];
 }
 export function invitationText(config,{before:b,to,vault,expires}){
-  check(exact(b,'anchor credit epoch name owner') && matches(b.name,/^[a-z0-9]{1,1024}$/) &&
+  const funded=Boolean(config.actions.funded);
+  check(exact(b,'anchor credit epoch name owner'+(funded?' stake directEarned stakingEarned':'')) &&
+    (!funded || [b.stake,b.directEarned,b.stakingEarned].every(uint)) && matches(b.name,/^[a-z0-9]{1,1024}$/) &&
     hash(b.anchor) && address(b.owner) && uint(b.credit) && uint(b.epoch) && b.epoch!=='0' &&
     address(to) && to!==b.owner && matches(vault,/^0x[a-f0-9]{844}$/) && matches(expires,/^[1-9]\d{9}$/));
-  return ['CAW / Receive a username and encrypted history / v1',...scope(config),
+  return ['CAW / Receive a username and encrypted history / '+(funded?'v2':'v1'),...scope(config),
     'Username @'+b.name,'Current owner '+b.owner,'Current epoch '+b.epoch,
     'Test CAW credit in base units '+b.credit,'Review block '+b.anchor,
+    ...(funded?['Staked CAW in base units '+b.stake,'Lifetime direct earnings in base units '+b.directEarned,
+      'Lifetime staking earnings in base units '+b.stakingEarned,'Earnings are historical totals, not additional credit.']:[]),
     'Receive at '+to,'Next epoch '+(BigInt(b.epoch)+1n),'This browser key '+keccak256(vault),
     'Review by '+new Date(Number(expires)*1000).toISOString(),
     'This invitation does not transfer an NFT or spend CAW.'].join('\n');

@@ -5,7 +5,7 @@ export const emptyRevision='0x'+'0'.repeat(64);
 export const maxBackup=250;
 export function recoveryScope(config,who){
   return digest(['CAW / portable DM keys / v1',1337,config.genesis,config.registry,
-    config.actions.posts,config.actions.vault,who.name,who.owner,who.epoch]);
+    config.actions.posts,config.actions.funded||config.actions.vault,who.name,who.owner,who.epoch]);
 }
 export function revision(config,who,box){
   const {count,previous,iv,body,expires}=box;

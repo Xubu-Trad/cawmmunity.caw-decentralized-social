@@ -7,6 +7,7 @@ const abi = new Interface([
   'function authority(uint256) view returns(address,uint256)',
   'function ownerOf(uint256) view returns(address)',
   'function credits(uint256) view returns(uint256)',
+  ...['credit','stake','directEarned','stakingEarned'].map(k=>'function '+k+'(uint256) view returns(uint256)'),
   'function transferFrom(address,address,uint256)',
   'event Transfer(address indexed from,address indexed to,uint256 indexed tokenId)'
 ]);
@@ -54,7 +55,9 @@ function fixture() {
         const {owner, epoch, credit, tokenOwner} = state.blocks[pin.blockHash];
         const {name:fn, args} = abi.parseTransaction(key);
         assert.equal(args[0], BigInt(tokenId));
-        assert.equal(key.to, fn === 'credits' ? config.actions.vault : config.registry);
+        const money=['credit','stake','directEarned','stakingEarned'].includes(fn);
+        assert.equal(key.to, money ? address('ledger') : fn === 'credits' ? config.actions.vault : config.registry);
+        if(money)return abi.encodeFunctionResult(fn,[state.blocks[pin.blockHash][fn]]);
         return abi.encodeFunctionResult(fn, fn === 'authority' ? [owner, epoch] :
           fn === 'ownerOf' ? [tokenOwner ?? owner] : [credit]);
       }
@@ -69,6 +72,28 @@ function fixture() {
 }
 
 const live = fixture();
+const fundedConfig={...config,actions:{...config.actions,funded:address('ledger')}};
+const extra={stake:'195000000000000000001',directEarned:'229000000000000000023',stakingEarned:'17000000000000000002'};
+const fundedReview={...before,...extra};
+function fundedFixture(){
+  const state=fixture();
+  for(const record of Object.values(state.blocks))Object.assign(record,extra);
+  return state;
+}
+const handoff=fundedFixture();
+assert.deepEqual(await readTransferState(handoff.request,fundedConfig,name,review),fundedReview);
+assert.equal(await submitTransfer(handoff.request,fundedConfig,fundedReview,to),hash);
+assert.deepEqual(await verifyTransfer(handoff.request,fundedConfig,fundedReview,to,hash),
+  {name,from,to,oldEpoch,epoch,hash,anchor,credit,...extra});
+for(const field of ['credit',...Object.keys(extra)]){
+  const state=fundedFixture();
+  state.blocks[parent][field]='0';
+  await assert.rejects(submitTransfer(state.request,fundedConfig,fundedReview,to),/transfer review/);
+  assert.equal(state.sent.length,0);
+  const mined=fundedFixture();
+  mined.blocks[anchor][field]='0';
+  await assert.rejects(verifyTransfer(mined.request,fundedConfig,fundedReview,to,hash),/Recipient/);
+}
 assert.deepEqual(await readTransferState(live.request, config, name), {...before, anchor:parent});
 assert.deepEqual(await readTransferState(live.request, config, name, review), before);
 assert.equal(await submitTransfer(live.request, config, before, to.toLowerCase()), hash);

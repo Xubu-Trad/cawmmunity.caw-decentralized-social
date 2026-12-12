@@ -6,12 +6,17 @@ import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol
 import {CawUsernameRegistration} from "registration/CawUsernameRegistration.sol";
 import {LocalText} from "LocalText.sol";
 
-/// A separate Anvil experiment. Only new publications made here belong to this ledger.
+/// Local funded account for the Anvil portal and isolated test-token trial.
+/// Only new publications made here belong to this ledger.
 contract FundedNames is ReentrancyGuard, LocalText {
     CawUsernameRegistration public immutable registry;
     IERC20 public immutable token;
     mapping(uint256 => uint256) public credit;
     mapping(uint256 => uint256) public stake;
+    // Lifetime receipts belong to the name. They are already included in liquid
+    // credit until spent, withdrawn or staked, never an additional claim.
+    mapping(uint256 => uint256) public directEarned;
+    mapping(uint256 => uint256) public stakingEarned;
     uint256 public totalCredit;
     uint256 public totalStake;
     uint256[] private members;
@@ -41,11 +46,14 @@ contract FundedNames is ReentrancyGuard, LocalText {
     event Paid(uint256 indexed recipient, uint256 amount, bool staking);
 
     constructor(CawUsernameRegistration selected) {
-        require(block.chainid == 11155111, "TEST_ONLY");
+        require(block.chainid == 1337 || block.chainid == 11155111, "TEST_ONLY");
         registry = selected;
         token = selected.paymentToken();
         require(address(token).codehash == selected.CAW_RUNTIME(), "TOKEN");
     }
+
+    function memberCount() external view returns (uint256) { return members.length; }
+    function memberAt(uint256 index) external view returns (uint256) { return members[index]; }
 
     function execute(Action calldata a) external nonReentrant {
         (address owner, uint256 epoch) = registry.authority(a.account);
@@ -138,6 +146,7 @@ contract FundedNames is ReentrancyGuard, LocalText {
             (address recipient, uint256 epoch) = registry.authority(target);
             require(recipient != owner && epoch == a.targetEpoch, "TARGET_OWNER_EPOCH");
             credit[target] += direct;
+            directEarned[target] += direct;
             emit Paid(target, direct, false);
         }
         _distribute(owner, a.amount - direct);
@@ -159,6 +168,7 @@ contract FundedNames is ReentrancyGuard, LocalText {
             cumulative += stake[account];
             uint256 next = amount * cumulative / eligible;
             credit[account] += next - paid;
+            stakingEarned[account] += next - paid;
             emit Paid(account, next - paid, true);
             paid = next;
         }

@@ -31,6 +31,17 @@ async function release(invite, entries) {
 }
 
 const invite = await receive(review);
+const funded={...config,actions:{...config.actions,funded:Wallet.createRandom().address}};
+const details={...before,stake:'1234567890123456789',directEarned:'4321',stakingEarned:'998'};
+const next={...review,before:details};
+const fundedInvite={...next,signature:await recipient.signMessage(invitationText(funded,next))};
+assert.ok(verifyInvitation(funded,fundedInvite));
+assert.throws(()=>verifyInvitation(config,fundedInvite));
+assert.throws(()=>verifyInvitation(funded,invite));
+assert.throws(()=>verifyInvitation({...funded,actions:{...funded.actions,funded:other.address}},fundedInvite));
+for(const field of ['credit','stake','directEarned','stakingEarned']){
+  assert.throws(()=>verifyInvitation(funded,{...fundedInvite,before:{...details,[field]:'0'}}));
+}
 const invitation = invitationText(config, invite);
 assert.equal(verifyMessage(invitation, invite.signature), recipient.address);
 const code = id(JSON.stringify([invitation, invite.signature]));

@@ -15,7 +15,7 @@ function requireValid(ok){
 }
 function scope({config,who,reader}){
   return JSON.stringify(['CAW / inherited file / v1',config.genesis,config.registry,
-    config.actions.vault,who.name,who.owner,who.epoch,keccak256(reader.key)]);
+    config.actions.funded||config.actions.vault,who.name,who.owner,who.epoch,keccak256(reader.key)]);
 }
 function algorithm(aad,iv){
   return {name:'AES-GCM',iv,additionalData:toUtf8Bytes(aad),tagLength:128};

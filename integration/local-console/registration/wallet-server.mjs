@@ -56,6 +56,11 @@ if(actions){
   for(const address of [actions.likes,actions.recaw,actions.follow]){
     if(await binding(address,'pool')!==getAddress(actions.posts))throw Error('Action pool mismatch');
   }
+  if(actions.funded){
+    const {verifyFundedRuntime}=await import('./lifecycle/runtime.mjs');
+    const head=await rpc('eth_getBlockByNumber',['latest',false]);
+    await verifyFundedRuntime(rpc,head.hash,registry.target,tokenAddress,actions.funded);
+  }
 }else if(await token.symbol()!=='FIX')throw Error('Wrong fixture token');
 if(sink.toLowerCase()!=='0xdead000000000000000042069420694206942069')throw Error('Wrong sink');
 const config = {endpoint, genesis, registry:registry.target, token:tokenAddress, sink, actions, readOnly:process.env.CAW_OPERATOR_READ_ONLY==='1'};
@@ -100,6 +105,9 @@ const files = new Map([['/runtime-actions.mjs',['text/javascript','./runtime-act
 files.set('/quantum-transfer',['text/html','./quantum/transfer.html']);
 files.set('/portal.css',['text/css','./portal.css']);
 files.set('/payment-evidence.mjs',['text/javascript','./payment-evidence.mjs']);
+files.set('/funded-actions.mjs',['text/javascript','./funded-actions.mjs']);
+files.set('/mined-receipt.mjs',['text/javascript','./mined-receipt.mjs']);
+files.set('/funded.css',['text/css','./funded.css']);
 files.set('/caw-symbol.png',['image/png','../../../public/caw-symbol.png']);
 for(const module of ['social','threads','direct','direct-protocol','dm-crypto','dm-protocol','dm-inbox','dm-vault','succession','succession-proof','succession-protocol','succession-confirm','dm-archive','accent','illustrations','plates','skywriting','flight','dream-icons','dream']){
   files.set('/'+module+'.mjs',['text/javascript','./'+module+'.mjs']);
@@ -139,7 +147,7 @@ const server=http.createServer(async (req,res) => {
       // combine reads across heads or silently move an operator checkpoint.
       let data;
       for(let attempt=0; ;attempt++){
-        try{data=await readSocial(publicRead,pin);break;}
+        try{data=await readSocial(publicRead,pin,actions.funded);break;}
         catch(error){
           if(pin || error.code!=='SOCIAL_HEAD_CHANGED' || attempt>=4 || res.destroyed)throw error;
           await new Promise(resolve=>setTimeout(resolve,150*(attempt+1)));

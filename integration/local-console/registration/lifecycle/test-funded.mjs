@@ -89,6 +89,9 @@ try {
     const locked = await Promise.all(ids.map(i => vault.stake(i)));
     assert.deepEqual(current, credits.map(units), label);
     assert.deepEqual(locked, stakes.map(units), label);
+    const members = ids.filter((_, i) => stakes[i] > 0).map(BigInt);
+    assert.equal(await vault.memberCount(), BigInt(members.length));
+    assert.deepEqual(await Promise.all(members.map((_, i) => vault.memberAt(i))), members);
     assert.equal(await vault.totalCredit(), units(sum(credits)));
     assert.equal(await vault.totalStake(), units(sum(stakes)));
     await personal(vault.target, sum(credits) + sum(stakes));
@@ -122,6 +125,13 @@ try {
   await provider.send('anvil_mine', ['0x101']);
   await operate(watcher, 5, peer, 1, 2000, original, 1);
   await reconcile('before transfer', [65900,700,133700,100000], [100,0,300,0]);
+  const earnings = async (direct, staked) => {
+    assert.equal(await vault.directEarned(main), units(direct));
+    assert.equal(await vault.stakingEarned(main), units(staked));
+    assert.equal(await vault.directEarned(side), 0n);
+    assert.equal(await vault.stakingEarned(side), 0n);
+  };
+  await earnings(1600, 5400);
   await personal(wallet.target, 213);
   const pending = await authorize('execute', [action(1, main, 1, 10)], (await wallet.nonce()) + 1n);
   await submit('move', main, 1, next.address);
@@ -137,6 +147,7 @@ try {
   }
   await stale();
   await reconcile('inherited', [65900,700,133700,100000], [100,0,300,0]);
+  await earnings(1600, 5400);
   const like = action(5, reader, 1, 2000, original, 1);
   await assert.rejects(vault.connect(guest).execute.staticCall(like),
     err => err.code === 'CALL_EXCEPTION' && err.reason === 'TARGET_OWNER_EPOCH');
@@ -144,6 +155,7 @@ try {
   await operate(guest, 6, reader, 1, 4000, original, 2);
   await operate(guest, 7, reader, 1, 30000, main, 2);
   await reconcile('later earnings', [95600,700,140000,64000], [100,0,300,0]);
+  await earnings(29200, 7500);
   assert.deepEqual((await vault.authors(original)).toArray(), [BigInt(main), wallet.target, 1n]);
   assert.ok(await vault.following(main, peer));
   assert.ok(await vault.following(reader, main));
@@ -170,6 +182,7 @@ try {
   await personal(wallet.target, 60313);
   await personal(next.address, 30600);
   await reconcile('ordinary owner spending', [0,700,145000,64000], [0,0,300,0]);
+  await earnings(29200, 7500);
   console.log('PASS', {mined, staleMinedReverts:2, authorizations:String(await wallet.nonce()),
     scope:'local Anvil', publicSepolia:'NOT RUN'});
 } finally {

@@ -10,7 +10,7 @@ import {mailboxOwner,unlockText,authenticate,authenticateGrant,digest,sameOwner}
 import {openDmStore} from './dm-store.mjs';
 import {verifyInvitation,verifyParcel} from './succession-protocol.mjs';
 import {confirmationId,verifyConfirmation} from './succession-confirm.mjs';
-import {readTransferState,verifyTransfer} from './succession-proof.mjs';
+import {readTransferState,verifyTransfer,sameFunds} from './succession-proof.mjs';
 import {recoveryScope,verifyBackup} from './dm-recovery-format.mjs';
 
 function assert(ok){
@@ -20,8 +20,8 @@ const target=({name,owner,epoch},reader)=>digest(['community.caw / grant target 
 
 // Commit only signed fields in a stable order, so retries are idempotent
 // even if a client serializes its object keys in a different order.
-function invitationFields({before:{name,owner,epoch,credit,anchor},to,vault,expires,signature}){
-  return {before:{name,owner,epoch,credit,anchor},to,vault,expires,signature};
+function invitationFields({before:{name,owner,epoch,credit,anchor,stake,directEarned,stakingEarned},to,vault,expires,signature}){
+  return {before:{name,owner,epoch,credit,stake,directEarned,stakingEarned,anchor},to,vault,expires,signature};
 }
 function parcelFields({invite,entries,signature,hash}){
   return {invite:invitationFields(invite),entries:entries.map(({id,wrapped})=>({id,wrapped})),signature,hash};
@@ -54,7 +54,7 @@ export async function openHistory(base,request,home=process.env.CAW_DM_HOME||joi
 
   async function checkReview(before,anchor){
     const state=await readTransferState(request,config,before.name,anchor);
-    assert(sameOwner(before,state) && state.credit===before.credit);
+    assert(sameOwner(before,state) && sameFunds(before,state));
   }
 
   async function invitation(op,input){

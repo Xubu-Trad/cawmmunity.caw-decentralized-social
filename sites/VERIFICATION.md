@@ -11,8 +11,14 @@ See [setup and test commands](README.md). The public website and the local block
 
 The EVM suites start at the packaged website with the shared API deliberately unavailable. They exercise the optional loopback links, then use disposable local wallets. The final changes to the mobile theme editor and topic ordering were checked in the website suites. The local portal and its links did not change. A former owner may retain any messages or keys already copied.
 
+## Funded portal follow-up
+
+The [funded browser test](../integration/local-console/registration/test-funded-browser.py) starts inside the local social app. The desktop (1440 × 900) and touch (390 × 844) runs each used a fresh Anvil chain with three wallets. The seller deposited 80,000 test CAW, staked 100 and published. A peer followed and replied. Across the parent block and the NFT transfer block, the name held the same 104,400 available, 100 staked, 24,000 earned directly and 5,500 earned through staking. The earnings had already been credited. The seller retained 20,000 in their own wallet and could no longer withdraw from the name.
+
+The peer liked and reCAWed the earlier post. Its writer stayed unchanged. The inherited name earned another 4,800. The buyer posted, unstaked and withdrew 104,300. The vault held 40,800 against 40,700 in credit and 100 in principal. The [reader checks](../integration/local-console/registration/lifecycle/test-reader.mjs) independently replayed local account activity. The handoff used an empty message history. The separate conversation tests above cover message contents.
+
 ## Review priorities
 
-The [funded-name trial](../integration/local-console/registration/lifecycle/README.md) tests one proposed policy for liquid balances, principal and earnings on transfer. Seven accounting checkpoints reconciled and two stale withdrawals reverted. It is separate from the browser wallet and the pinned candidate. The 32-name staking bound, treatment of later earnings, fee allocation, durable recovery and public verification remain open. The [messaging implementation and recovery conditions](../integration/local-console/registration/DIRECT_HISTORY.md) are available for review.
+The [funded ledger](../integration/local-console/registration/lifecycle/README.md) is now shared by the browser portal and a separate contract-wallet trial. Seven accounting checkpoints reconciled and two stale withdrawals reverted in the latter trial. The pinned Sepolia candidate is unchanged. The 32-name staking bound, treatment of later earnings, fee allocation, durable recovery and public verification remain open for review. See the [messaging implementation and recovery conditions](../integration/local-console/registration/DIRECT_HISTORY.md).
 
 The nine [release checks](../release/sepolia/check.test.mjs) passed, including the expectation that public readiness remains blocked. No public-chain deployment or real CAW transfer was made.

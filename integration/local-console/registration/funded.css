@@ -1,0 +1,22 @@
+.name-funds {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1px;
+  margin:1rem 0;
+  padding:1px;
+  background:color-mix(in srgb,currentColor 16%,transparent);
+}
+.name-funds > div { min-width:0; background:#081413; padding:.75rem .95rem }
+.name-funds dt { font-size:.84rem; color:#bfceca; letter-spacing:.02em }
+.name-funds dd { font-variant-numeric:tabular-nums; margin:.25rem 0 0; font-size:1.24rem; overflow-wrap:anywhere }
+#funded-owner,.funded-strip { overflow-wrap:anywhere }
+.funded-strip { display:flex; align-items:center; justify-content:space-between; gap:.4rem; flex-wrap:wrap; padding:.7rem 0; font-size:.92rem }
+.funded-strip a { text-decoration:underline; text-underline-offset:.22rem }
+#funded .actions { flex-wrap:wrap }
+#funded[hidden],#funded-controls[hidden] { display:none }
+.bio .name-funds { grid-template-columns:repeat(2,minmax(0,1fr)) }
+@media(max-width:760px){
+  .name-funds { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .name-funds > div { padding:.6rem }
+  #funded .actions button { flex:1 1 40% }
+}

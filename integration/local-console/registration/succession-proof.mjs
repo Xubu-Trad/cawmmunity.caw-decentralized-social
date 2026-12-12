@@ -4,6 +4,7 @@ const abi = new Interface([
   'function authority(uint256) view returns(address,uint256)',
   'function ownerOf(uint256) view returns(address)',
   'function credits(uint256) view returns(uint256)',
+  ...['credit','stake','directEarned','stakingEarned'].map(k=>'function '+k+'(uint256) view returns(uint256)'),
   'function transferFrom(address,address,uint256)',
   'event Transfer(address indexed from,address indexed to,uint256 indexed tokenId)'
 ]);
@@ -21,22 +22,27 @@ async function localRuntime(request, config, name) {
     !url.search && !url.hash && config.actions?.vault && isHash(config.genesis), 'Disposable local runtime required.');
   const [chain, genesis] = await Promise.all([request('eth_chainId', []), block(request, '0x0')]);
   check(chain === chainId && genesis?.hash === config.genesis, 'Unexpected local chain.');
-  return {registry:getAddress(config.registry), vault:getAddress(config.actions.vault), tokenId:id(name), name};
+  return {registry:getAddress(config.registry), vault:getAddress(config.actions.funded||config.actions.vault),
+    funded:Boolean(config.actions.funded), tokenId:id(name), name};
 }
 
-async function stateAt(request, {registry, vault, name, tokenId}, anchor) {
+async function stateAt(request, {registry, vault, name, tokenId, funded}, anchor) {
   check(isHash(anchor), 'Missing canonical block hash.');
   async function read(to, method) {
     const data = abi.encodeFunctionData(method, [tokenId]);
     const result = await request('eth_call', [{to, data}, {blockHash:anchor, requireCanonical:true}]);
     return abi.decodeFunctionResult(method, result);
   }
-  const [[owner, epoch], [tokenOwner], [credit]] = await Promise.all([
-    read(registry, 'authority'), read(registry, 'ownerOf'), read(vault, 'credits')
+  const [[owner, epoch], [tokenOwner], [credit], ...income] = await Promise.all([
+    read(registry, 'authority'), read(registry, 'ownerOf'), read(vault, funded?'credit':'credits'),
+    ...(funded?['stake','directEarned','stakingEarned'].map(key=>read(vault,key)):[])
   ]);
   check(owner !== ZeroAddress && owner === tokenOwner && epoch > 0n, 'Username authority and NFT ownership disagree.');
-  return {name, owner, epoch:String(epoch), credit:String(credit), anchor};
+  const funds=funded?{stake:String(income[0][0]),directEarned:String(income[1][0]),stakingEarned:String(income[2][0])}:{};
+  return {name, owner, epoch:String(epoch), credit:String(credit), ...funds, anchor};
 }
+
+export const sameFunds=(a,b)=>['credit','stake','directEarned','stakingEarned'].every(k=>a[k]===b[k]);
 
 export async function readTransferState(request, config, name, blockHash) {
   const runtime = await localRuntime(request, config, name);
@@ -53,8 +59,8 @@ function transfer(runtime, before, recipient) {
 }
 
 function matchReview(before, actual) {
-  check(actual.owner === before.owner && actual.epoch === before.epoch && actual.credit === before.credit,
-    'Ownership, epoch or vault credit differs from the transfer review.');
+  check(actual.owner === before.owner && actual.epoch === before.epoch && sameFunds(actual,before),
+    'Ownership, epoch or vault credit differs from the transfer review. Check stake and earnings and request a new code.');
 }
 
 export async function submitTransfer(request, config, before, recipient) {
@@ -101,10 +107,11 @@ export async function verifyTransfer(request, config, before, recipient, hash) {
     stateAt(request, runtime, mined.parentHash), stateAt(request, runtime, anchor)
   ]);
   matchReview(before, parent);
-  check(after.owner === to && BigInt(after.epoch) === BigInt(parent.epoch) + 1n && after.credit === parent.credit,
+  check(after.owner === to && BigInt(after.epoch) === BigInt(parent.epoch) + 1n && sameFunds(after,parent),
     'Recipient, epoch or vault credit could not be confirmed.');
   check((await block(request, blockNumber))?.hash === anchor, 'Transfer block changed. Recheck the receipt.');
-  return {name:runtime.name, from, to, oldEpoch:parent.epoch, epoch:after.epoch, hash, anchor, credit:after.credit};
+  return {name:runtime.name, from, to, oldEpoch:parent.epoch, epoch:after.epoch, hash, anchor, credit:after.credit,
+    ...(runtime.funded?{stake:after.stake,directEarned:after.directEarned,stakingEarned:after.stakingEarned}:{})};
 }
 
 // A crash can leave a signed handoff but no wallet response. A log is only

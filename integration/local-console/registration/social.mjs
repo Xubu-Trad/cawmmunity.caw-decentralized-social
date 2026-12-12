@@ -53,6 +53,15 @@ themeMenu+
 export function mountSocial(api){
   const root=$('social');
   root.innerHTML=layout;
+  const funded=Boolean(api.config.actions.funded);
+  const amount=value=>{
+    const [integer,fraction]=String(value).split('.');
+    return BigInt(integer).toLocaleString('en-US')+(fraction && fraction!=='0'?'.'+fraction:'');
+  };
+  if(funded){
+    root.querySelector('.rail .text-link').textContent='Legacy receipt viewer ↗';
+    root.querySelector('.rates p:last-child').textContent='Fees use the selected name’s credit. Only gas comes from your wallet. Staking rewards exclude names you own.';
+  }
   mountTheme(root);
   const flight=mountFlight(root.querySelector('.mast'));
   const handoff=mountHandoff($('succession'),api);
@@ -130,7 +139,7 @@ export function mountSocial(api){
     const liked=data.likes.filter(l=>l.hash===hash);
     const echoes=data.items.filter(i=>i.post.originalHash===hash);
     const replies=entry?.replies.length||0;
-    const own=me?.owner===p.author, likedByMe=me&&liked.some(l=>l.name===me.name);
+    const own=me?.owner===(funded?profile(author)?.owner:p.author), likedByMe=me&&liked.some(l=>l.name===me.name);
     const shared=me&&echoes.some(i=>i.post.name===me.name);
     const time=new Date(p.timestamp*1000).toISOString();
     const paid=quote(repost?'recaw':'post').fee;
@@ -145,7 +154,8 @@ export function mountSocial(api){
       (!thread?'<a aria-label="Open thread" href="#thread/'+(entry?.root||hash)+'">'+icon('threads')+'</a>':'')+'</div>'+
       '<details><summary>'+icon('receipt')+qty(paid)+' CAW · payment receipt</summary>'+
       '<p class="mono">'+p.hash+'</p><p class="mono">Block '+p.blockHash+'</p>'+
-      (repost?'<p>Author · '+p.authorCredit+' CAW · '+p.author+'</p>':'')+
+      (funded?'<p class="mono">Original writer · '+p.author+'</p>':'')+
+      (repost?'<p>Author · '+p.authorCredit+' CAW · '+(funded?'@'+author:p.author)+'</p>':'')+
       p.credits.map(c=>'<p>Staker · '+escapeText(c.amount)+' CAW · '+c.staker+'</p>').join('')+
       (entry?.parent?'<p>Parent post · '+entry.parent+'</p>':'')+'</details></article>';
   }
@@ -156,9 +166,13 @@ export function mountSocial(api){
     return '<section class="glass bio">'+person(user.name)+
       '<div class="metrics"><span>'+countLabel(postsBy(user.name),'post')+'</span>'+
       group(fans,countLabel(fans.length,'follower'))+group(user.following,user.following.length+' following')+'</div>'+
+      (funded?'<dl class="name-funds">'+[['Available CAW',user.credit],['Staked CAW',user.stake],
+        ['Direct earnings',user.directEarned],['Staking rewards',user.stakingEarned]]
+        .map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+amount(value)+'</dd></div>').join('')+
+        '</dl><p class="helper">Earnings are lifetime totals in CAW. Rewards go to the name, including payments on earlier posts.</p>':'')+
       '<details><summary>Username NFT · owner and balance</summary><p class="mono">Owner '+user.owner+'</p>'+
       '<p class="mono">Token '+user.tokenId+'</p><p>Ownership epoch '+user.epoch+' · NFT balance '+user.credit+' CAW</p></details>'+
-      '<div class="actions">'+(mine?'<a class="text-link" href="#wallet">Manage wallet ↗</a>':
+      '<div class="actions">'+(mine?'<a class="text-link" href="#wallet" data-manage="'+user.name+'">Manage wallet ↗</a>':
       (followed?'<span class="tag">Following</span>':'<button class="primary" data-op="follow" data-value="'+user.name+'">Follow · '+qty(quote('follow').fee)+' CAW</button>')+
       '<a class="text-link" href="#messages/'+user.name+'">'+icon('messages')+' Message</a>')+'</div></section>';
   }
@@ -189,7 +203,9 @@ export function mountSocial(api){
     if(!data){counter();return;}
     let items=data.items;
     if(page==='feed'||page==='following'){
-      topic.innerHTML='<div class="switch"><a href="#feed" aria-current="'+(page==='feed')+'">Latest</a><a href="#following" aria-current="'+(page==='following')+'">Following</a></div>';
+      topic.innerHTML='<div class="switch"><a href="#feed" aria-current="'+(page==='feed')+'">Latest</a><a href="#following" aria-current="'+(page==='following')+'">Following</a></div>'+
+        (funded && me?'<div class="funded-strip"><span>@'+me.name+' · '+amount(me.credit)+' CAW available · '+amount(me.stake)+' staked</span>'+
+          '<a href="#wallet" data-manage="'+me.name+'">'+(Number(me.credit)<5000?'Deposit CAW':'Manage funds')+' ↗</a></div>':'');
       if(page==='following')items=items.filter(i=>me?.following.includes(i.post.name));
     }else if(page==='profile'){
       const user=which?profile(which):me;
@@ -237,6 +253,7 @@ export function mountSocial(api){
       }
       $('sync-state').textContent='Checking ownership and receipts…';
       const next=await read('/social');
+      if(funded && next.funded?.address!==api.config.actions.funded)throw Error('Funded deployment mismatch.');
       const updated=threadIndex(next.items);
       if(api.getAccount())await api.refreshBalance();
       data=next;groups=updated;
@@ -335,7 +352,8 @@ export function mountSocial(api){
       const context=r.original?'@'+r.original.name+'\n'+r.original.body:kind==='follow'?'@'+value:value;
       body.innerHTML='<p class="tag">@'+me.name+' · '+qty(fee)+' test CAW</p><blockquote dir="auto">'+escapeText(context)+'</blockquote>'+
         '<p>'+escapeText(terms[0].toUpperCase()+terms.slice(1))+' CAW. Your wallet also pays local gas.</p>'+
-        (r.payment.recipient?'<p class="mono">Recipient '+r.payment.recipient+'</p>':'')+
+        (funded?'<p>From @'+me.name+' · NFT credit '+r.available+' CAW</p>':'')+
+        (r.payment.recipient?'<p class="mono">Recipient '+(funded?'@'+escapeText(r.payment.payee)+' · epoch '+r.payment.targetEpoch+' · ':'')+r.payment.recipient+'</p>':'')+
         '<p class="note">'+(r.needsApproval?'First approve the exact amount. Payment requires a separate signature.':
           (afterApproval?'Approval verified. ':'')+'Signing now sends the payment and records the action.')+'</p>'+
         '<details><summary>Transaction details</summary><pre>'+escapeText(r.summary)+(r.original?'\nOriginal '+value:'')+'</pre></details>';
@@ -382,6 +400,8 @@ export function mountSocial(api){
   $('new-post').onclick=()=>{if(location.hash==='#compose')setReply(null,true);else location.hash='compose';};
   $('reload-social').onclick=()=>refresh(true);
   root.addEventListener('click',e=>{
+    const manage=e.target.closest('[data-manage]');
+    if(manage)api.setName(manage.dataset.manage);
     const trigger=e.target.closest('button[data-op]');
     if(!trigger)return;
     const {op,value}=trigger.dataset;

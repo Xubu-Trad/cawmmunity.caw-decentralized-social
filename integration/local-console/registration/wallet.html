@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/panorama.css">
   <link rel="stylesheet" href="/boards.css">
   <link rel="stylesheet" href="/live.css">
+  <link rel="stylesheet" href="/funded.css">
 </head>
 <body class="portal home">
   <div id="social" hidden></div>
@@ -82,6 +83,24 @@
         <p id="legacy-post" hidden><a href="http://127.0.0.1:34738/">Publish or check a post ↗</a></p>
       </section>
     </div>
+    <section id="funded" class="card" aria-labelledby="funded-title" hidden>
+      <div class="section-head"><h2 id="funded-title">Username account</h2>
+        <button type="button" id="funded-refresh" class="secondary">Refresh</button></div>
+      <p id="funded-owner" role="status"></p>
+      <dl class="name-funds">
+        <div><dt>Available CAW</dt><dd id="funded-credit">—</dd></div>
+        <div><dt>Staked CAW</dt><dd id="funded-stake">—</dd></div>
+        <div><dt>Direct earnings</dt><dd id="funded-direct">—</dd></div>
+        <div><dt>Staking rewards</dt><dd id="funded-rewards">—</dd></div>
+      </dl>
+      <p class="helper">Deposit test CAW to post, reply or react. Earnings are lifetime totals already credited to the name. Available CAW, stake and future earnings travel with the NFT. Your wallet pays gas.</p>
+      <div class="actions" id="funded-controls" hidden>
+        <button class="primary" data-money="deposit">Deposit</button>
+        <button class="secondary" data-money="stake">Stake</button>
+        <button class="secondary" data-money="unstake">Unstake</button>
+        <button class="secondary" data-money="withdraw">Withdraw</button>
+      </div>
+    </section>
     <section id="succession" class="card" aria-labelledby="handoff-title" hidden></section>
     <section id="runtime" class="grid activity-grid" hidden>
       <div class="card">

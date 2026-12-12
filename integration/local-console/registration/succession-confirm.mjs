@@ -16,7 +16,7 @@ export function confirmationText(config, parcel) {
           : 'I confirm receipt of an empty inbox snapshot. There were no messages to decrypt.',
     'Local EVM 1337 / ' + config.genesis,
     'Username registry ' + getAddress(config.registry),
-    'CAW vault ' + getAddress(config.actions.vault),
+    'CAW vault ' + getAddress(config.actions.funded||config.actions.vault),
     'Username @' + before.name,
     'Previous owner ' + before.owner,
     'Previous epoch ' + before.epoch,

@@ -1,15 +1,38 @@
-# Funded username trial
+# Funded usernames in the local social app
 
-This is a separate local experiment for the account question in the December 12 review. It uses an ephemeral Anvil chain, synthetic tCAW and freshly generated keys. It does not change the release manifest, existing social contracts, live sites or public Sepolia state.
+The [social portal](../SOCIAL.md) and the separate contract-wallet trial share [FundedNames](FundedNames.sol). Each ledger tracks spendable credit, staked principal and lifetime earnings by username NFT. The owner changes when the registry transfers the NFT. No ledger funds are copied between wallets. A credit deposit or withdrawal changes the holder's personal wallet balance. A username transfer leaves that balance alone.
 
-## Reproduce
+Direct earnings and staking rewards enter spendable credit immediately. The two lifetime counters show how much the name has earned, including amounts already spent, staked or withdrawn. Adding those counters to the spendable balance would count the earnings twice. A person accepting a name inherits that history. Messages have their own [encrypted handoff](../DIRECT_HISTORY.md).
 
-Use Linux with Node 24.20.0 and Anvil 1.5.1 on PATH. From the repository root, install the pinned dependencies and verifier as in the [rehearsal guide](../../../../release/sepolia/README.md).
+## Run the browser portal
+
+Use Linux with Node 24.20.0 and Anvil 1.5.1 on PATH. From the repository root, use the two locked installs, then start the portal.
 
 ```sh
 b=integration/local-console/registration
 npm ci --prefix integration/local-console --ignore-scripts
 npm ci --prefix "$b" --ignore-scripts
+npm run social
+```
+
+Open [Hunter’s Journal](http://127.0.0.1:34736/#feed). Only use disposable wallets and test data. The portal runs chain 1337 with the captured CAW token code and local test balances. The original fixture deploys its seven pinned contracts first. The funded portal adds a separately compiled ledger. Its [pinned runtime](runtime.mjs) checks the expected local ledger, registry and token addresses, code hashes and ledger bindings. The funded reader only uses the new ledger's posts and payments. Earlier proof examples remain available in the separate legacy fixture via `node "$b/test-caw-runtime.mjs" --portal`.
+
+The [seed](seed.mjs) uses the two original fixture names. The second owner of @reader01 deposits and stakes 100 test CAW. @hunter01 deposits 5,000 and spends it on a welcome post. @reader01 receives 5,000 in liquid credit and has 100 still staked. The funded ledger holds 5,100 test CAW. A newly registered name starts with zero credit. Deposit from its wallet before attempting a paid action.
+
+For saved data, follow [the persistent portal guide](../PERSISTENCE.md) and create a new home with `--funded`. Saved homes retain their original deployment. The following test uses a private temporary folder and its own ports.
+
+```sh
+python3 integration/local-console/registration/lifecycle/test-persistent.py
+```
+
+The December 12 local check created the funded fixture at block 41. Two separate launches followed by clean shutdowns returned identical social data, including the head hash, publication, owner epoch, 100 stake and 5,000 earned credit. This check covers clean restarts of the seeded portal. It does not simulate a crash during a transfer.
+
+## Reproduce the separate contract-wallet trial
+
+The ML-DSA-65 wallet trial uses synthetic tCAW and an isolated Anvil chain with ID 11155111. It exercises a different wallet path from the ordinary browser signer. After the same two dependency installs, use the pinned verifier from the [rehearsal guide](../../../../release/sepolia/README.md).
+
+```sh
+b=integration/local-console/registration
 verifier_dir=$(mktemp -d)
 git clone --quiet https://github.com/skalenetwork/mldsa-solidity.git "$verifier_dir"
 git -C "$verifier_dir" checkout --quiet 088fee22dcacfc788fbf79bcc1b62daf4f26a5cf
@@ -32,7 +55,7 @@ Node 24.20.0 and Anvil 1.5.1 completed 42 successful transactions, including 13 
 | Wallet unstakes and withdraws | 0 | 0 | 700 | 205,000 |
 | Redeposit, transfer, post and withdrawal | 0 | 0 | 700 | 210,000 |
 
-The increase of 29,700 consisted of 27,600 in direct earnings and 2,100 in staking rewards. The original wallet retained its separate 213 tCAW through the first handoff. The second name kept its 700 tCAW. Public Sepolia was not run.
+The increase of 29,700 consisted of 27,600 in direct earnings and 2,100 in staking rewards. The main name's lifetime counters increased from 1,600 direct and 5,400 staking to 29,200 direct and 7,500 staking. They stayed there after the withdrawal and further transfers. The original wallet retained its separate 213 tCAW through the first handoff. The second name kept its 700 tCAW. Public Sepolia was not run.
 
 ## Proposed behavior under review
 
@@ -46,4 +69,4 @@ The increase of 29,700 consisted of 27,600 in direct earnings and 2,100 in staki
 
 The test gives the contract wallet two names and one active account. It publishes, stakes, likes, reCAWs, follows, receives a late reaction, then transfers the funded username to an ordinary account. A third participant reacts to the original post and follows the transferred name. The ordinary owner withdraws earnings and returns the NFT. A pending signed withdrawal is mined and rejected twice, both during the intervening ownership and after the original owner receives the NFT back. The test checks that no wallet nonce is consumed. The wallet then unstakes, withdraws, redeposits and transfers again. The ordinary owner publishes and withdraws using the current epoch.
 
-At every accounting checkpoint the test compares all four names' credit and principal against both on-chain totals and the actual token balance. The test deliberately retains a 32-name staking limit and excludes every name currently held by the payer. Settlement iterates over the pool. These choices and the historical earnings policy require review. This experiment does not demonstrate unrestricted staking, historical data availability, key recovery, independent operation, UI integration or release approval.
+At every accounting checkpoint the test compares all four names' credit and principal against both on-chain totals and the actual token balance. Both deployments retain a 32-name staking limit and exclude every name currently held by the payer. Settlement iterates over the pool and requires at least one eligible staker. These choices and the historical earnings policy require review. Local checks do not demonstrate unrestricted staking, historical data availability, key recovery, independent operation or release approval. Public website profiles have no access to this ledger.

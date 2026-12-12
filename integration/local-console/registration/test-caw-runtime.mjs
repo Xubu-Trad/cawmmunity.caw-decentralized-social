@@ -24,6 +24,8 @@ const build=JSON.parse(solc.compile(JSON.stringify({language:'Solidity',sources,
   settings:{viaIR:true,optimizer:{enabled:true,runs:200},evmVersion:'shanghai',outputSelection:{'*':{'*':['abi','evm.bytecode.object']}}}}),
   {import:path=>({contents:read('node_modules/'+path)})}));
 assert.deepEqual((build.errors??[]).filter(e=>e.severity==='error'),[]);
+const funded = process.argv.includes('--funded');
+if (funded) assert.ok(process.argv.includes('--portal'), '--funded requires --portal');
 
 // Port zero and the startup line bind all fixture writes to this child node.
 const node=spawn('anvil',['--host','127.0.0.1','--port','0','--chain-id','1337','--hardfork','shanghai'],
@@ -56,7 +58,7 @@ try {
   provider.pollingInterval=100;
   const [payer,staker]=await Promise.all([0,1].map(i=>provider.getSigner(i)));
   const word=n=>zeroPadValue(toBeHex(n),32);
-  // A portal run funds two independent browser identities in addition to the initial names.
+  // A portal run funds three independent browser identities in addition to the initial names.
   const supply=parseEther(process.argv.includes('--portal')?'7000000':'4000000');
   await provider.send('anvil_setCode',[capture.token,runtime]);
   const balanceSlot=solidityPackedKeccak256(['bytes32','bytes32'],[zeroPadValue(payer.address,32),word(0)]);
@@ -215,7 +217,14 @@ try {
     await mine(token.transfer(staker.address,stake));
     await mine(token.connect(staker).approve(pool.target,stake));
     await mine(pool.connect(staker).stake(stake));
-    const server=spawn(process.execPath,[new URL('wallet-server.mjs',import.meta.url).pathname,endpoint,registry.target,...(persistentSeed?['0']:[])],{
+    if (funded) {
+      const {compilePortalLedger} = await import('./lifecycle/compile.mjs');
+      const {seedFunded} = await import('./lifecycle/seed.mjs');
+      actions.funded = await seedFunded({artifact:compilePortalLedger(sources),payer,registry,token,mine,rpc,
+        reader:await provider.getSigner(4)});
+    }
+    const ephemeral = persistentSeed || process.argv.includes('--ephemeral-port');
+    const server=spawn(process.execPath,[new URL('wallet-server.mjs',import.meta.url).pathname,endpoint,registry.target,...(ephemeral?['0']:[])],{
       stdio:'inherit',env:{...process.env,CAW_RUNTIME_ACTIONS:JSON.stringify({...actions,posts:pool.target})}});
     const stop=()=>server.kill();
     process.once('SIGTERM',stop);

@@ -1,4 +1,5 @@
 import {BrowserProvider,Contract,Interface,formatEther,getAddress,id,ZeroAddress} from '/ethers.mjs';
+import {minedReceipt} from '/mined-receipt.mjs';
 const $ = key => document.getElementById(key);
 const config = await fetch('/config').then(res=>{
   if(!res.ok)throw Error('Network unavailable');
@@ -13,6 +14,44 @@ if(config.persistent){
   document.querySelector('#wallet-page .badge').textContent='Local chain 1337 · Saved';
 }
 let socialUI;
+const funded=config.actions?.funded ? await import('/funded-actions.mjs') : null;
+let fundsRequest=0,fundsTimer;
+async function refreshFunds(){
+  if(!funded)return;
+  clearTimeout(fundsTimer);
+  const version=++fundsRequest,name=$('name').value;
+  const message=$('funded-owner');
+  const fields=['credit','stake','direct','rewards'];
+  for(const field of fields)$('funded-'+field).textContent='—';
+  $('funded-controls').hidden=true;
+  if(!account||!name){message.textContent='Connect your wallet and enter a registered name above.';return;}
+  message.textContent='Checking @'+name+'…';
+  try{
+    await check();
+    const funds=await funded.readFunds(config,provider,name);
+    if(version!==fundsRequest)return;
+    for(const field of fields)$('funded-'+field).textContent=formatAmount(funds[field]);
+    const own=funds.owner===account;
+    $('funded-controls').hidden=!own;
+    message.textContent='@'+name+' · epoch '+funds.epoch+(own?' · Your account':' · Owned by another wallet');
+  }catch{
+    if(version===fundsRequest)message.textContent='Account unavailable. Check the network and registered name.';
+  }
+}
+if(funded){
+  $('funded').hidden=false;
+  $('funded-refresh').onclick=refreshFunds;
+  $('operation').add(new Option('Stake username credit','stake'));
+  $('operation').add(new Option('Unstake to username','unstake'));
+  for(const button of document.querySelectorAll('[data-money]'))button.onclick=()=>{
+    $('operation').value=button.dataset.money;
+    $('operation').onchange();
+    $('argument').focus();
+    $('runtime').scrollIntoView({block:'center'});
+  };
+  window.addEventListener('hashchange',()=>{if(['#wallet','#runtime'].includes(location.hash))void refreshFunds();});
+  document.querySelectorAll('a[href^="/checkpoint/following"]').forEach(a=>{a.href='#following';a.textContent='Following';});
+}
 $('wallet-page').hidden=!!config.actions;
 const verifyPayment=config.actions?(await import('/payment-evidence.mjs')).verifyPayment:null;
 const formatAmount=wei=>{
@@ -114,6 +153,7 @@ function refresh(){
 }
 async function balances(){
   if(!account)return;
+  if(funded&&!$('wallet-page').hidden)void refreshFunds();
   const a=account,v=walletVersion;
   try{
     const [amount,gas]=await Promise.all([token.balanceOf(a),provider.getBalance(a)]);
@@ -130,6 +170,7 @@ function invalidate(){epoch++;actionReview=null;$('original').hidden=true;$('ori
 function reset(){
   walletVersion++;
   account=null;
+  void refreshFunds();
   $('balance').textContent='—';
   $('gas').textContent='Connect to see your test funds.';
   $('status').dataset.tone='';
@@ -167,6 +208,14 @@ window.addEventListener('eip6963:announceProvider',event=>{
 window.dispatchEvent(new Event('eip6963:requestProvider'));
 addWallet(window.ethereum);
 $('name').addEventListener('input',()=>{
+  if(funded){
+    ++fundsRequest;
+    clearTimeout(fundsTimer);
+    $('funded-controls').hidden=true;
+    $('funded-owner').textContent='Select a registered name to view its balance.';
+    for(const key of ['credit','stake','direct','rewards'])$('funded-'+key).textContent='—';
+    if(!$('wallet-page').hidden)fundsTimer=setTimeout(refreshFunds,250);
+  }
   socialUI?.nameChanged();clearOffer();invalidate();$('status').textContent='';$('receipt').textContent='';
 });
 async function check(){
@@ -242,7 +291,7 @@ async function submit(kind){
   if(version!==walletVersion)return;
   $('status').textContent='Submitted '+hash;
   if(!approve){const record={hash,name:r.name,account:r.account};clearOffer();localStorage.setItem(key,JSON.stringify(record));invalidate();await verify(record);return;}
-  const receipt=await provider.waitForTransaction(hash,1,60000);
+  const receipt=await minedReceipt(provider,hash);
   if(version!==walletVersion)return;
   if(receipt?.status!==1)throw Error('Approval pending or unsuccessful. Review again.');
   if(verifyPayment){
@@ -261,7 +310,7 @@ action('approve',()=>submit('approve'));action('register',()=>submit('register')
 async function verify(record){
   const version=walletVersion;
   $('receipt').textContent='';
-  await check();const p=new BrowserProvider(wallet),rc=await p.waitForTransaction(record.hash,1,45000);
+  await check();const p=new BrowserProvider(wallet),rc=await minedReceipt(p,record.hash,45000);
   if(!rc)throw Error('Still pending. Use Recheck mined registration.');
   if(rc.status!==1)throw Error('Registration reverted. No NFT was minted.');
   const iface=new Interface(registryAbi),tid=BigInt(id(record.name));
@@ -287,9 +336,10 @@ async function verify(record){
 }
 action('recheck',async()=>{if(!saved())throw Error('No saved registration.');await verify(saved());});
 refresh();
+void refreshFunds();
 
 if(config.actions){
-  const {prepareAction,actionInfo}=await import('/runtime-actions.mjs');
+  const {prepareAction,actionInfo}=funded||await import('/runtime-actions.mjs');
   document.querySelectorAll('[data-runtime]').forEach(link=>link.hidden=false);
   $('runtime').hidden=false;
   $('legacy-post').hidden=true;
@@ -303,12 +353,12 @@ if(config.actions){
     $('argument').value='';
     const kind=$('operation').value,{fee,terms}=actionInfo(kind);
     $('argument').rows=kind==='post'?3:2;
-    $('argument').placeholder={post:'What would you like to share?',like:'0x…',recaw:'0x…',follow:'newhunter',deposit:'0.00',withdraw:'0.00'}[kind];
+    $('argument').placeholder={post:'What would you like to share?',like:'0x…',recaw:'0x…',follow:'newhunter'}[kind]||'0.00';
     $('fee-label').textContent=fee?'Action fee':'Direction';
-    $('fee').textContent=fee?fee.toLocaleString('en-US')+' CAW':kind==='deposit'?'Wallet → NFT':'NFT → Wallet';
+    $('fee').textContent=fee?fee.toLocaleString('en-US')+' CAW':{deposit:'Wallet → NFT',withdraw:'NFT → Wallet',stake:'Credit → Stake',unstake:'Stake → Credit'}[kind];
     $('distribution').textContent=terms[0].toUpperCase()+terms.slice(1)+ (fee?' CAW.':'.');
     updateCounter();
-    $('argument-label').textContent={post:'Post text',like:'Original post transaction hash',recaw:'Original post transaction hash',follow:'Username to follow',deposit:'CAW amount',withdraw:'CAW amount'}[$('operation').value];
+    $('argument-label').textContent={post:'Post text',like:'Original post transaction hash',recaw:'Original post transaction hash',follow:'Username to follow'}[kind]||'CAW amount';
     invalidate();
   };
   // Browser back from an independent tool can restore a select with no
@@ -344,7 +394,7 @@ if(config.actions){
   });
   async function showReceipt(record,p,version,wait){
     const {hash,sender,to,data,approval}=record;
-    const rc=wait?await p.waitForTransaction(hash,1,60000):await p.getTransactionReceipt(hash);
+    const rc=wait?await minedReceipt(p,hash):await p.getTransactionReceipt(hash);
     if(version!==walletVersion)return;
     if(!rc)throw Error('Receipt unavailable. Recheck the saved hash.');
     const tx=await p.getTransaction(hash);
@@ -355,7 +405,10 @@ if(config.actions){
       throw Error('Mined transaction did not match the review.');
     if(rc.status!==1)throw Error('Transaction reverted: '+hash);
     let evidence='Saved before payment verification. Only the transaction was checked.';
-    if(record.payment){
+    if(record.payment?.funded){
+      if(!funded)throw Error('The saved payment belongs to a funded deployment.');
+      evidence=funded.verifyFundedPayment(rc.logs,config,record);
+    }else if(record.payment){
       const {kind,target,amount,recipient}=record.payment;
       const role={post:'posts',like:'likes',recaw:'recaw',follow:'follow',deposit:'vault',withdraw:'vault'}[kind];
       if(!role || target!==getAddress(config.actions[role]) || to!==(approval?config.token:target))

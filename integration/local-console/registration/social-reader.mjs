@@ -73,6 +73,7 @@ async function identities(rpc,head,call){
     for(const change of changes.sort(compare)){
       requireMatch(change.from===current && change.to!==ZeroAddress,'Broken username ownership history.');
       if(current!==change.to)epoch++;
+      change.epoch=epoch;
       current=change.to;
     }
     const [[name],[owner,version],[nftOwner],[balance]]=await Promise.all([
@@ -84,12 +85,15 @@ async function identities(rpc,head,call){
     profiles.set(name,{name,owner,tokenId:String(tokenId),epoch:String(epoch),credit:formatEther(balance),following:[]});
   }
   // A sale changes the current profile owner, not the author of an earlier post.
-  function checkOwner(name,account,log){
-    const changes=history.get(BigInt(id(name)));
-    const previous=changes?.findLast(change=>compare(change,log)<0);
-    requireMatch(previous?.to===account,'Social action disagrees with NFT ownership at that block.');
+  function authorityAt(tokenId,log){
+    const previous=history.get(tokenId)?.findLast(change=>compare(change,log)<0);
+    requireMatch(previous,'Social action precedes the username registration.');
+    return {owner:previous.to,epoch:previous.epoch};
   }
-  return {profiles,checkOwner};
+  function checkOwner(name,account,log){
+    requireMatch(authorityAt(BigInt(id(name)),log).owner===account,'Social action disagrees with NFT ownership at that block.');
+  }
+  return {profiles,checkOwner,authorityAt};
 }
 
 function verifyReaction(log,isFollow){
@@ -112,26 +116,45 @@ function verifyReaction(log,isFollow){
   return args;
 }
 
-export async function readSocial(source,pin=null){
+export async function readSocial(source,pin=null,ledgerAddress=null){
   const rpc=sharedBlocks(source),head=await readFeedHead(rpc,pin);
   const runtime=await verifyRuntime(rpc,head.hash);
   requireMatch(runtime.block===head.number,'Selected height disagrees with the checked block.');
   const at={blockHash:head.hash,requireCanonical:true};
   async function call(role,iface,method,args){
     const data=iface.encodeFunctionData(method,args);
-    const result=await rpc('eth_call',[{to:address(role),data},at]);
+    const result=await rpc('eth_call',[{to:role==='funded'?getAddress(ledgerAddress):address(role),data},at]);
     const decoded=iface.decodeFunctionResult(method,result);
     requireMatch(iface.encodeFunctionResult(method,decoded)===result.toLowerCase(),'Invalid social state response.');
     return decoded;
   }
-  const {profiles,checkOwner}=await identities(rpc,head,call);
-  const items=[],liked=[],originals=new Map(),seen=new Set();
+  const {profiles,checkOwner,authorityAt}=await identities(rpc,head,call);
+  const items=[],liked=[],seen=new Set();
   async function add(post,log){
     requireMatch(!seen.has(post.hash) && items.length<64,'Duplicate activity or more than 64 local posts.');
     seen.add(post.hash);
     const block=await rpc('eth_getBlockByHash',[log.blockHash,false]);
     items.push({post:{...post,timestamp:Number(block.timestamp)},height:Number(log.blockNumber),index:Number(log.transactionIndex)});
   }
+  let funded;
+  if(ledgerAddress!==null){
+    const {readFunded}=await import('./lifecycle/reader.mjs');
+    funded=await readFunded({rpc,head,call,profiles,authorityAt,add,liked,compare,
+      registry:address('registry'),token:address('token'),ledger:getAddress(ledgerAddress)});
+  }else{
+    await readLegacy({rpc,head,call,profiles,checkOwner,add,liked});
+  }
+  const last=await readFeedHead(rpc,pin);
+  if(last?.hash!==head.hash || last.number!==head.number)
+    throw Object.assign(Error('Head changed during social refresh. Retry.'),{code:'SOCIAL_HEAD_CHANGED'});
+  items.sort((a,b)=>b.height-a.height || b.index-a.index);
+  const list=[...profiles.values()].sort((a,b)=>a.name.localeCompare(b.name,'en'));
+  for(const profile of list)profile.following.sort();
+  return {head:head.hash,height:head.number,items,profiles:list,likes:liked,...(funded?{funded}:{})};
+}
+
+async function readLegacy({rpc,head,call,profiles,checkOwner,add,liked}){
+  const originals=new Map();
   for await(const log of stream(rpc,head,'posts',published.getEvent('Published').topicHash,'Publication',64)){
     const archive=await capturePostCapsule(rpc,log.blockHash,log.transactionHash);
     const post=verifyPostCapsule(archive,log.blockHash,log.transactionHash);
@@ -174,11 +197,4 @@ export async function readSocial(source,pin=null){
     requireMatch(active && !liked.some(item=>item.name===name && item.hash===hash),'Like disagrees with checkpoint state.');
     liked.push({name,hash});
   }
-  const last=await readFeedHead(rpc,pin);
-  if(last?.hash!==head.hash || last.number!==head.number)
-    throw Object.assign(Error('Head changed during social refresh. Retry.'),{code:'SOCIAL_HEAD_CHANGED'});
-  items.sort((a,b)=>b.height-a.height || b.index-a.index);
-  const list=[...profiles.values()].sort((a,b)=>a.name.localeCompare(b.name,'en'));
-  for(const profile of list)profile.following.sort();
-  return {head:head.hash,height:head.number,items,profiles:list,likes:liked};
 }
