@@ -73,12 +73,16 @@ function readerBundle() {
     scripts.join('\n') + '\n' + read(join(root,'observer.js')).toString() + '\n})();\n';
 }
 
-function assemble(home) {
+async function assemble(home) {
   const entries = new Map(assets.map(name => {
     const source = native.get(name.replace(/\.webp$/, ''));
     return [name,read(source ? join(root,'../integration/local-console/registration/web-art',source+'.webp') : join(root,name))];
   }));
   if (home==='codes') entries.set('tools.js',Buffer.concat([entries.get('tools.js'),Buffer.from(readerBundle())]));
+  if(home==='codes') {
+    const {bundle}=await import('../release/sepolia/browser/build.mjs');
+    entries.set('proof-reader.js',Buffer.from(await bundle()));
+  }
   const filename = name => name === home ? 'index.html' : name + '.html';
   for (const name of names) {
     const html = read(join(root, name, 'index.html')).toString()
@@ -95,7 +99,7 @@ const sums = [];
 for (const home of names) {
   const domain = 'cawmmunity.' + home;
   const folder = join(dist, domain);
-  const files = assemble(home);
+  const files = await assemble(home);
   directory(folder, [...files.keys()]);
   for (const [name, bytes] of files) {
     const file = join(folder, name);

@@ -9,14 +9,20 @@ export async function exerciseState({provider,rpc,replica,token,registry,ledger,
   const main=id('nightjar');
   const action=(person,op,account,amount,target=ZeroHash,epoch=0,body='')=>
     ledger.connect(person).execute([op,account,1,units(amount),target,epoch,body]);
-  const checks=[];
+  const checks=[], browser=[];
   async function verify(label,owner,epoch,credit,stake,direct,rewards) {
     const b=await rpc('eth_getBlockByNumber',['latest',false]);
     const tip={executionHash:b.hash,stateRoot:b.stateRoot,executionBlock:Number(b.number),localAnvil:true};
     const wanted={owner:owner.address,epoch:BigInt(epoch),credit:units(credit),stake:units(stake),
       direct:units(direct),rewards:units(rewards)};
     for(const view of [rpc,replica]) {
-      const result=await inspectFundsAt(tip,anchors,'nightjar',view);
+      const calls=[];
+      const result=await inspectFundsAt(tip,anchors,'nightjar',async(method,args)=>{
+        const value=await view(method,args);
+        calls.push({method,args,value});
+        return value;
+      });
+      if(process.env.CAW_BROWSER_FIXTURE==='1') browser.push({label,tip,calls,owner:owner.address});
       assert.deepEqual(result,wanted);
     }
     checks.push({label,block:tip.executionBlock,epoch,credit,stake,direct,rewards});
@@ -73,5 +79,5 @@ export async function exerciseState({provider,rpc,replica,token,registry,ledger,
       assert.ok(c.rewards>0n && a.rewards-units(11000)>c.rewards);
     }
   }
-  return {checks,views:2,rejections:4,unevenRounds:2};
+  return {checks,...(browser.length?{browser}:{}),views:2,rejections:4,unevenRounds:2};
 }

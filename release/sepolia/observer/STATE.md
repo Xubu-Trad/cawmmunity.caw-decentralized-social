@@ -1,5 +1,7 @@
 # From a signed checkpoint to a funded name
 
+The [developer guide reader](../browser/README.md) runs the proof checks in a browser worker from a separately supplied starting root. It leaves the public signing gate closed.
+
 On 13 December 2026 the live Sepolia reader verified the timestamp and parent beacon root in the [beacon-roots contract](https://eips.ethereum.org/EIPS/eip-4788) at execution blocks **12331761** and **12331791**. The second read followed a checkpoint advance from slot 11788800 to 11788831. The [first raw proof](beacon-state.json) and [signed update](advanced-tip.json) are available for offline reproduction.
 
 **Public CAW account verification remains untested.** There is no reviewed public CAW deployment record. The funded account tests below use two local Anvil processes under one operator.

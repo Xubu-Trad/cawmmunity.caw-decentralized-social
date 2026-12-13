@@ -13,14 +13,15 @@ After packaging, run `python3 sites/test-observer.py` with Playwright and Chromi
 
 ## Reproduce from a reviewed checkout
 
-Use Node.js 24.20.0 from the repository root. No dependencies are required for the websites.
+Use Node.js 24.20.0 from the repository root. Install the locked browser reader dependencies for the developer guide. See [browser state verification](../release/sepolia/browser/README.md) for live and local checks.
 
 ```sh
+npm ci --prefix release/sepolia/browser --ignore-scripts
 node sites/build.mjs
 node sites/build.mjs --check
 ```
 
-The first command writes 73 assets per root, including a local companion page for offline viewing. Keep the [native WebPs](../integration/local-console/registration/web-art) in the checkout. The two websites and the local app use the same full-size chapter art. On the two canonical domains, the script directs companion links to the other domain over HTTPS and preserves section anchors. The sample conversation and directory work offline. Shared posts require the public service described below. Record the commit you reviewed since the branch can move.
+The first command writes 73 public assets and 74 developer assets, including a local companion page for offline viewing. Keep the [native WebPs](../integration/local-console/registration/web-art) in the checkout. The two websites and the local app use the same full-size chapter art. On the two canonical domains, the script directs companion links to the other domain over HTTPS and preserves section anchors. The sample conversation and directory work offline. Shared posts require the public service described below. Record the commit you reviewed since the branch can move.
 
 The Theme menu pairs each public landscape with a different scene in the guide. **The Moonlit Vale** (`?theme=vale`) opens on first visit. Its twelve character-free panoramas cover the Journal, the guide and the Boards. The website keeps an explicit preset or saved personal design. Select **A Hunter’s Dream** to restore the original character art. Press Moon silver five times in the same picker session to unlock **A Hunters Dream 2**. Five presses of the 5 key also work. Companion links carry the preset, including `?theme=hunter&sigil=5` for the unlocked scene. The other IDs are `dream`, `xubu`, `eileen` (labeled “teh crow”), `cipher`, `gilgamesh`, `enkidu`, `shiba` and `punk` (Neon Cryptopunk). Name, save, rename or remove up to eight personal combinations of illustration, accent and background. These designs stay in browser storage on the current domain.
 
