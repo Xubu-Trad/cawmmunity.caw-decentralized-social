@@ -1,5 +1,7 @@
 # Check a Sepolia observation
 
+See [verified contract state](STATE.md) for the live Sepolia storage checks and local username transfer results.
+
 **Public application still blocked · 13 December 2026.** This reader compares two reports of the Ethereum Sepolia chain. It can run without a wallet. The [funded account reproduction](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73) is a separate test on a frozen revision. Use the commit named in that issue for the review.
 
 ## Check a signed finality proof

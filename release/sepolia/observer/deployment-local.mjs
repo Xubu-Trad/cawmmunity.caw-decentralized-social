@@ -121,7 +121,8 @@ try {
     await assert.rejects(verifyDeployment({views:[replace,async(m,p)=>replace(m,p)],anchors:altered}),reason);
     negatives++;
   }
-  console.log(JSON.stringify({scope:'Local Anvil only, two processes under one operator',
+  const state=await (await import('./state-local.mjs')).exerciseState({provider,rpc,replica,token,registry,ledger,mine,anchors});
+  console.log(JSON.stringify({state,scope:'Local Anvil only, two processes under one operator',
     publicSepolia:'NOT RUN',negatives,anchors,report},null,2));
 } finally {
   provider?.destroy();

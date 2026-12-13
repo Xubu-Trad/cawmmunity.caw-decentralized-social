@@ -122,7 +122,9 @@ export function startCommittee(trustedRoot,bootstrap) {
         check(block.timestamp<genesis+fin*12,'execution parent time');
         return {chainId:11155111,trustedRoot,bootstrapSlot:base,signatureSlot:sig,attestedSlot:att,
           participants,committeeSize:512,finalizedSlot:fin,finalizedBeaconRoot:finalized,
-          executionBlock:block.number,executionHash:block.hash,committeeSignatureVerified:true,
+          executionBlock:block.number,executionHash:block.hash,stateRoot:block.stateRoot,
+          executionTime:block.timestamp,parentBeaconBlockRoot:execution.parentBeaconBlockRoot,
+          committeeSignatureVerified:true,
           lightClientFinalityRelativeToRoot:true,initialTrustEstablished:false,executionReplayed:false,
           deploymentEnabled:false};
       }

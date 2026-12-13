@@ -96,7 +96,7 @@ function checkCreation(role, raw, c, values) {
   return tx;
 }
 
-function checkRuntime(role, code, c, values) {
+export function checkRuntime(role, code, c, values) {
   requireMatch(data(code) && code.length<=49154 && keccak256(code)===c.runtimeKeccak256,role+' runtime hash');
   const normalized = Buffer.from(getBytes(code));
   for (const [binding,offsets] of Object.entries(bindings[role])) {
