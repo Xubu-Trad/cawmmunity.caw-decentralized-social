@@ -1,4 +1,4 @@
-// One Gloas sync period on Sepolia. The trusted root is always a separate input.
+// Bounded Gloas sync committee rotation on Sepolia. The trusted root is always a separate input.
 // https://github.com/ethereum/consensus-specs/blob/master/specs/gloas/light-client/sync-protocol.md
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
@@ -55,22 +55,25 @@ function keyRoot(pk) {
   return hash(pk.subarray(0,32),Buffer.concat([pk.subarray(32),Buffer.alloc(16)]));
 }
 
-export function verifyFinality(trustedRoot,{bootstrap,update,execution},now) {
-  bytes(trustedRoot);
-  check(bootstrap.version==='gloas' && update.version==='gloas','unsupported fork');
-  const start=bootstrap.data, u=update.data;
-  const base=number(start.header.beacon.slot);
-  const sig=number(u.signature_slot), att=number(u.attested_header.beacon.slot);
-  const fin=number(u.finalized_header.beacon.slot);
-  check(Number.isSafeInteger(now) && genesis+sig*12<=now && now-(genesis+fin*12)<=3600,'time window');
-  check(base<fin && fin<=att && att<sig,'slot order');
-  check(Math.floor(sig/8192)===Math.floor(base/8192),'new committee required');
-  check(hex(beacon(start.header))===trustedRoot,'trusted root');
-  const c=start.current_sync_committee;
+const period = slot => Math.floor(slot/8192);
+function committeeKeys(c,index,branch,state) {
   check(Array.isArray(c.pubkeys) && c.pubkeys.length===512,'committee size');
   const keys=c.pubkeys.map(k=>bytes(k,48));
   const committee=hash(tree(keys.map(keyRoot)),keyRoot(bytes(c.aggregate_pubkey,48)));
-  prove(committee,2945,start.current_sync_committee_branch,start.header.beacon.state_root,'committee branch');
+  prove(committee,index,branch,state,'committee branch');
+  return keys;
+}
+
+// A transition needs a full update from the outgoing committee, never a
+// replacement committee supplied by the server without a signed state proof.
+function signed(record,keys,expected,now) {
+  check(record.version==='gloas','unsupported fork');
+  const u=record.data;
+  const sig=number(u.signature_slot), att=number(u.attested_header.beacon.slot);
+  const fin=number(u.finalized_header.beacon.slot);
+  check(fin<=att && att<sig,'slot order');
+  check(genesis+sig*12<=now,'time window');
+  check(period(sig)===expected && period(att)===expected && period(fin)===expected,'committee period');
   const attested=beacon(u.attested_header), finalized=beacon(u.finalized_header);
   prove(finalized,735,u.finality_branch,u.attested_header.beacon.state_root,'finality branch');
 
@@ -85,10 +88,37 @@ export function verifyFinality(trustedRoot,{bootstrap,update,execution},now) {
   check(bls.verify(signature,hash(attested,domain),publicKey,
     {DST:'BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_'}),'committee signature');
 
+  return {sig,att,fin,participants:voters.length,finalized:hex(finalized)};
+}
+
+export function verifyFinality(trustedRoot,{bootstrap,update,execution,transitions=[]},now) {
+  bytes(trustedRoot);
+  check(Number.isSafeInteger(now),'time window');
+  check(bootstrap.version==='gloas','unsupported fork');
+  const start=bootstrap.data;
+  const base=number(start.header.beacon.slot);
+  check(hex(beacon(start.header))===trustedRoot,'trusted root');
+  let keys=committeeKeys(start.current_sync_committee,2945,start.current_sync_committee_branch,start.header.beacon.state_root);
+  const first=period(base);
+  const u=update.data;
+  const count=period(number(u.signature_slot))-first;
+  check(Array.isArray(transitions) && count>=0 && count<=2 && transitions.length===count,'transition count');
+  const rotations=[];
+  for(let i=0;i<count;i++) {
+    const step=transitions[i], t=step.data;
+    const proof=signed(step,keys,first+i,now);
+    check(proof.fin>=base && (proof.fin!==base || proof.finalized===trustedRoot),'transition checkpoint');
+    keys=committeeKeys(t.next_sync_committee,2946,t.next_sync_committee_branch,t.attested_header.beacon.state_root);
+    rotations.push({from:first+i,to:first+i+1,signatureSlot:proof.sig,participants:proof.participants,
+      finalizedSlot:proof.fin,finalizedRoot:proof.finalized});
+  }
+  const {sig,att,fin,participants,finalized}=signed(update,keys,first+count,now);
+  check(fin>base,'slot order');
+  check(now-(genesis+fin*12)<=3600,'time window');
   const block=verifySepoliaHeader(execution,{now,hash:u.finalized_header.execution_block_hash,maxAgeSeconds:7200});
   check(block.timestamp<genesis+fin*12,'execution parent time');
   return {chainId:11155111,trustedRoot,bootstrapSlot:base,signatureSlot:sig,attestedSlot:att,
-    participants:voters.length,committeeSize:512,finalizedSlot:fin,finalizedBeaconRoot:hex(finalized),
+    rotations,participants,committeeSize:512,finalizedSlot:fin,finalizedBeaconRoot:finalized,
     executionBlock:block.number,executionHash:block.hash,committeeSignatureVerified:true,
     lightClientFinalityRelativeToRoot:true,initialTrustEstablished:false,executionReplayed:false,
     deploymentEnabled:false};

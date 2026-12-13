@@ -68,11 +68,13 @@ The second node replayed all 29 signed transactions, including a rejected withdr
 
 ### What still needs an independent check?
 
-The [Sepolia candidate](release/sepolia/README.md) pins the test token, registry, ledger, wallet and browser sources. For the [independent reproduction](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73), use the frozen commit `bcc12d85`. Please report which checks you ran and any differences in balances or rejected actions.
+[ahdmesh and WD-27](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73) independently reproduced the funded handoff at `bcc12d85`. Both reported **PASS_WITHIN_SCOPE** using the same local harness. The [Sepolia candidate](release/sepolia/README.md) stays blocked for public deployment.
 
 ### What can I verify on Sepolia today?
 
 Open the [developer guide](https://cawmmunity.codes/#release) and choose **Compare blocks**. Your browser asks PublicNode and ethPandaOps for the block each reports as finalized and checks its hash and its link to the previous block. You can [check the saved headers offline](release/sepolia/observer/README.md). Agreement leaves consensus and finality unverified.
+
+The [command-line light client](release/sepolia/observer/ROTATION.md) checks signed finality proofs. In a public Sepolia run it crossed two committee boundaries and verified the intervening checkpoint. The starting root still needs an external source of trust. You can replay the evidence offline without a wallet.
 
 The [deployment reader](release/sepolia/observer/deployment.md) also compares four contracts against a separately reviewed record. It matched two local Anvil nodes and rejected 11 altered cases. There is no public CAW deployment record for this candidate. No wallet is needed for the reader.
 
