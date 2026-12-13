@@ -2,6 +2,10 @@
 
 **Public application still blocked · 13 December 2026.** This reader compares two reports of the Ethereum Sepolia chain. It can run without a wallet. The [funded account reproduction](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73) is a separate test on a frozen revision. Use the commit named in that issue for the review.
 
+## Check a signed finality proof
+
+The [Sepolia light-client verifier](FINALITY.md) checks the sync committee signature and finalized root against an externally supplied beacon checkpoint. It includes a public sample and a live command. The browser comparison below remains separate. Both reviewers have now [reproduced the funded account experiment](FINALITY.md#independent-funded-account-review) within its local scope.
+
 ## Try it
 
 Open [Releases in the developer guide](https://cawmmunity.codes/#release). Selecting **Compare blocks** sends five read requests each to [PublicNode](https://ethereum-sepolia-rpc.publicnode.com) and [ethPandaOps](https://rpc.sepolia.ethpandaops.io). Both providers see your network address. A successful check offers a JSON download. The file stays on your device. A new check clears the previous result.
