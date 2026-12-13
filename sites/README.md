@@ -7,7 +7,9 @@
 
 Neither site needs a wallet. The calculator uses the [manifesto appendix](../sources/primary/manifesto-pinned.md) for four example actions. It omits network gas and username registration. The receipt switch compares two views of the [local replay](../docs/POST_PEER_CHECKPOINT.md). The guide checks the SHA-256 of a selected [sample file](../integration/local-console/registration/samples/peer-check/located.json) in memory using Web Crypto. Receipt files stay in the browser. The comparison establishes a byte match only. Run the separate receipt checks for inclusion.
 
-Neither page sends transactions or connects to a blockchain node. The proposed `testnet.cawmmunity.tech` host has no application in this bundle. See the [Sepolia preparation record](../release/sepolia/README.md).
+Neither page sends transactions. In the HTTPS developer guide, **Compare blocks** contacts the Sepolia nodes at PublicNode and ethPandaOps. It sends only chain and block requests after a click. The providers see the visitor's IP address. A saved file contains two execution headers and observation metadata. See the [offline check and limitations](../release/sepolia/observer/README.md). The proposed `testnet.cawmmunity.tech` host has no application in this bundle. See the [Sepolia preparation record](../release/sepolia/README.md).
+
+After packaging, run `python3 sites/test-observer.py` with Playwright and Chromium. It intercepts all requests, checks the download and tests rejection and retry at desktop and mobile sizes. Only the developer build includes the comparison code. The offline companion gives the CLI command.
 
 ## Reproduce from a reviewed checkout
 

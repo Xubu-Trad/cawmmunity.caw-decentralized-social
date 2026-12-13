@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src https://ethereum-sepolia-rpc.publicnode.com https://rpc.sepolia.ethpandaops.io; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#060c0d">
   <link rel="canonical" href="https://cawmmunity.codes/">
   <meta name="description" content="Run the community.CAW simulation, inspect receipt evidence and reproduce the static sites. Sepolia preparation branch.">
@@ -121,10 +121,28 @@ printf '%s  %s\n' "$hash" "$packet" | sha256sum -c -</code></pre>
 
         <section id="release">
           <h2>Releases</h2>
+          <div class="observer">
+            <div class="eyebrow">Sepolia &nbsp; / &nbsp; Read only</div>
+            <h3>Compare two views of the chain</h3>
+            <p>Do PublicNode and ethPandaOps report the same finalized block? Check both headers and their link to the previous block in this browser.</p>
+            <p class="notice">Only the button contacts the two providers. Both can see your IP address. No wallet or account required.</p>
+            <button type="button" id="check-sepolia" hidden>Compare blocks</button>
+            <p role="status" id="observation-status">Open the Sepolia section on cawmmunity.codes to run this check, or use the command below.</p>
+            <div id="observation-details" hidden>
+              <strong id="observation-height"></strong>
+              <time id="observation-time"></time>
+              <code id="observation-hash"></code>
+              <button type="button" id="download-observation" hidden>Save header pair · JSON</button>
+            </div>
+            <p class="notice">Agreement alone cannot prove consensus, finality or a CAW deployment. The <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/research/deployment-bound-sepolia/release/sepolia/observer">reader guide</a> explains how to recheck a saved file.</p>
+          </div>
+          <pre><code>node release/sepolia/observer/observe.mjs --live</code></pre>
           <dl>
+            <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73">Reproduce the funded account rehearsal</a> <span class="tag">Local</span></dt>
+            <dd>Use the frozen revision in the review request. Follow a funded username through its sale, then check who earns rewards and who can withdraw on a second local node.</dd>
             <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/release/sepolia/README.md">Sepolia preparation</a> <span class="tag">Blocked</span></dt>
             <dd><code>research/deployment-bound-sepolia</code> is a working branch. The local rehearsal uses a <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/integration/local-console/registration/sepolia/TestCaw.sol">test token</a>. Public deployment, independent operators and Sepolia finality checks are pending. The proposed entrance is <code>testnet.cawmmunity.tech</code>.</dd>
-            <dt id="rehearsal"><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/research/deployment-bound-sepolia/release/sepolia/replay">Reproduce the two-node rehearsal</a> <span class="tag">Local</span></dt>
+            <dt id="rehearsal"><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/research/deployment-bound-sepolia/release/sepolia/replay">Earlier two-node rehearsal</a> <span class="tag">Historical</span></dt>
             <dd>A fresh Anvil node replayed 134 signed transactions, including one expected revert. State, transaction and receipt roots matched across 132 blocks. A separate reader selected block 130 from both nodes and checked the second transaction in block 24 against it. Both nodes used the same operator and software.</dd>
             <dd>Use Node.js 24.20.0 from the checkout root to check the preparation record offline. Expect <code>BLOCKED</code> and <code>deploymentEnabled: false</code>. A successful check means the record matches the local inputs.</dd>
           </dl>

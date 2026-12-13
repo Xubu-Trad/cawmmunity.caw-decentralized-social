@@ -54,11 +54,31 @@ function directory(path, allowed, directories = false) {
   }
 }
 
+// Bundle the same reviewed functions as the CLI without a runtime module loader.
+// Isolate each module's bindings and reject unexpected import or export forms.
+function readerBundle() {
+  const modules = [
+    ['../public/bounded-json.mjs','parseBoundedJson, BOUNDED_JSON_LIMITS'],
+    ['../release/sepolia/observer/headers.mjs','verifySepoliaHeader'],
+    ['../release/sepolia/observer/checkpoint.mjs','observeCheckpoint']
+  ];
+  const scripts = modules.map(([path,names])=>{
+    const source = read(join(root,path)).toString()
+      .replace(/^import \{[^}]+\} from '[^']+';\r?$/gm,'')
+      .replace(/^export (?=(?:async )?function |const )/gm,'');
+    if (/^\s*(import|export)\b/m.test(source)) throw new Error('Unexpected module syntax '+path);
+    return 'const {'+names+'} = (()=>{\n'+source+'\nreturn {'+names+'};\n})();';
+  });
+  return "\n;(()=>{\n'use strict';\nif(!document.getElementById('check-sepolia'))return;\n" +
+    scripts.join('\n') + '\n' + read(join(root,'observer.js')).toString() + '\n})();\n';
+}
+
 function assemble(home) {
   const entries = new Map(assets.map(name => {
     const source = native.get(name.replace(/\.webp$/, ''));
     return [name,read(source ? join(root,'../integration/local-console/registration/web-art',source+'.webp') : join(root,name))];
   }));
+  if (home==='codes') entries.set('tools.js',Buffer.concat([entries.get('tools.js'),Buffer.from(readerBundle())]));
   const filename = name => name === home ? 'index.html' : name + '.html';
   for (const name of names) {
     const html = read(join(root, name, 'index.html')).toString()

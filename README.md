@@ -37,7 +37,7 @@ The destination is a system others can reproduce and operate without Xubu's acco
 
 ## Where the build stands
 
-**12 December 2026 · Website alpha live · Funded accounts running locally · Public Sepolia blocked**
+**13 December 2026 · Website alpha live · Funded accounts running locally · Public Sepolia deployment blocked**
 
 You can read the [Journal](https://cawmmunity.tech/#journal) without an account. Sign in with ChatGPT to choose a website name, share pictures, follow someone or reply on the [Boards](https://cawmmunity.tech/#boards). Posts are public, including discussions on the Whispers board. A website name stays in the hosting database. It costs no CAW and reserves no NFT.
 
@@ -68,7 +68,13 @@ The second node replayed all 29 signed transactions, including a rejected withdr
 
 ### What still needs an independent check?
 
-The [Sepolia package](release/sepolia/README.md) now pins the test token, username registry, funded ledger, wallet and browser sources. Public addresses and RPCs are empty. The next useful review is a fresh build by another operator. Compare the balances and rejection results above, record your tools and report any difference, including steps you could not run.
+The [Sepolia candidate](release/sepolia/README.md) pins the test token, registry, ledger, wallet and browser sources. For the [independent reproduction](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73), use the frozen commit `bcc12d85`. Please report which checks you ran and any differences in balances or rejected actions.
+
+### What can I verify on Sepolia today?
+
+Open the [developer guide](https://cawmmunity.codes/#release) and choose **Compare blocks**. Your browser asks PublicNode and ethPandaOps for the block each reports as finalized and checks its hash and its link to the previous block. You can [check the saved headers offline](release/sepolia/observer/README.md). Agreement leaves consensus and finality unverified.
+
+The [deployment reader](release/sepolia/observer/deployment.md) also compares four contracts against a separately reviewed record. It matched two local Anvil nodes and rejected 11 altered cases. There is no public CAW deployment record for this candidate. No wallet is needed for the reader.
 
 Public deployment also needs independent checkpoint and finality evidence, review of the [unresolved economic rules](sources/SPEC_CONFLICTS.md) and an agreed release decision. Use test data only.
 
