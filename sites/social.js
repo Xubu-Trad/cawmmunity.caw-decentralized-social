@@ -5,6 +5,39 @@
   const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;')
     .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
   const drafts = new Map();
+  const reading=document.getElementById('reading-mode');
+  if (reading) {
+    function apply(value) {
+      reading.value=['light','dark'].includes(value) ? value : 'art';
+      if (reading.value==='art') delete document.documentElement.dataset.reading;
+      else document.documentElement.dataset.reading=reading.value;
+    }
+    try { apply(localStorage.getItem('caw.reading')); } catch {}
+    reading.onchange=()=>{
+      apply(reading.value);
+      try { localStorage.setItem('caw.reading',reading.value); } catch {}
+    };
+  }
+  async function downloadProfile(id) {
+    const parts=[];
+    let after=0;
+    for (;;) {
+      const {note,...info}=await api('',{action:'export',id,after});
+      if (!after) parts.push(JSON.stringify({format:'caw-journal-v1',...info},null,2).slice(0,-1),',"posts":[\n');
+      if (!note) break;
+      if (!Number.isSafeInteger(note.id) || note.id<=after) throw Error('Incomplete export. Try again.');
+      parts.push(after?',\n':'',JSON.stringify(note,null,2));
+      after=note.id;
+    }
+    parts.push('\n]}');
+    const a=document.createElement('a');
+    a.download='caw-journal.json';
+    a.href=URL.createObjectURL(new Blob(parts,{type:'application/json'}));
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  }
   const date = new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
   async function api(params, data) {
     const response = await fetch('/api/flock?' + params, data ? {
@@ -106,6 +139,7 @@
     : '<span class="portrait" aria-hidden="true">' + escape(p?.name[0] || '✧') + '</span>';
   function openJournal(root, path, board, topics) {
     const [,view,detail] = path.split('/');
+    if (view==='general' && !board) board='general';
     const edit = !board && view === 'profile';
     const params = new URLSearchParams();
     if (board) params.set('board',board);
@@ -123,10 +157,10 @@
     }
     const returnTo = encodeURIComponent(location.pathname + location.search + location.hash);
     const signIn = '<a class="primary" target="_top" href="/signin-with-chatgpt?return_to=' + returnTo + '">Sign in with ChatGPT</a>';
-    const buttons = [['journal','Latest'],['journal/following','Following'],['journal/threads','Threads'],['journal/profile','My profile'],['journal/samples','Samples']];
+    const buttons = [['journal','Latest'],['journal/general','General discussion'],['journal/following','Following'],['journal/threads','Threads'],['journal/profile','My profile'],['journal/samples','Samples']];
     const tabs = '<nav class="reader-tabs" aria-label="Journal">' + buttons.map(([id,name]) =>
       '<a href="#'+id+'" '+(path===id?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</nav>';
-    const label = id => topics.find(row=>row[1]===id)?.[2] || 'Journal';
+    const label = id => id==='general' ? 'General discussion' : topics.find(row=>row[1]===id)?.[2] || 'Journal';
     function action(kind,id,text,pressed) {
       return '<button type="button" data-act="'+kind+'" data-key="'+id+'" '+
         (pressed == null ? '' : 'aria-pressed="'+!!pressed+'"')+'>'+text+'</button>';
@@ -141,7 +175,7 @@
         <div class="by"><a href="${user}">${avatar(p)} @${escape(p.name)}</a>
           <time>${escape(date.format(new Date(p.stamp)))}</time>${follow(p,p.author)}</div>
         <div class="note-source">${p.parent ? '<a href="#journal/post/'+p.parent+'">↳ Parent post</a> · ' : ''}
-        <a href="${p.board==='feed'?'#journal':'#boards/'+p.board}">${escape(label(p.board))}</a></div>
+        <a href="${p.board==='feed'?'#journal':p.board==='general'?'#journal/general':'#boards/'+p.board}">${escape(label(p.board))}</a></div>
         ${p.body ? '<p dir="auto">'+escape(p.body)+'</p>' : ''}
         ${gallery(p)}
         <div class="note-actions">
@@ -165,10 +199,16 @@
         <label>Bio<textarea id="bio" maxlength="160" rows="2">${escape(p?.about||'')}</textarea></label>
         <div class="note-actions"><button class="primary" data-act="profile">${p?'Save profile':'Create profile'}</button>
         ${p?'<a href="#journal/u/'+p.name+'">View profile</a>':''}
-        <a target="_top" href="/signout-with-chatgpt?return_to=%2F">Sign out</a></div></section>`;
+        <a target="_top" href="/signout-with-chatgpt?return_to=%2F">Sign out</a></div>
+        <p><a href="#privacy">What we keep and how to leave</a></p>
+        ${p ? `<button data-act="export">Download my data (JSON)</button>
+          <details class="exit"><summary>Delete my website profile</summary>
+          <p>This permanently clears your profile, sign-in link, posts, images, reactions and follows from the active Journal. Your name becomes available. Other people’s replies and copies can remain. This does not sign you out or change your ChatGPT account.</p>
+          <label>Type ${escape(p.name)} to confirm<input id="confirm-name" autocomplete="off" autocapitalize="none"></label>
+          <button data-act="erase">Delete permanently</button></details>` : ''}</section>`;
     }
     function guest() {
-      return '<div class="guest"><p>'+(state.signedIn?'Pick a public name before your first post.':'Read freely. Sign in to post or reply. Your website name is separate from an NFT username.')+'</p>'+
+      return '<div class="guest"><p>'+(state.signedIn?'Pick a public name before your first post.':'Read freely. Sign in only to post or reply. Posts are public. Your website name is separate from an NFT username. ChatGPT may share your name and email. We link your profile to a hashed ID. <a href="#privacy">Privacy, export &amp; deletion</a>')+'</p>'+
         (state.signedIn?'<a href="#journal/profile" class="primary">Create profile</a>':signIn)+'</div>';
     }
     function composer() {
@@ -324,7 +364,18 @@
         return;
       }
       let data;
-      if (action === 'profile') {
+      if (action==='erase') {
+        const typed=root.querySelector('#confirm-name').value;
+        if (typed!==state.me.name) return message('Type your website name exactly as shown.');
+        if (!confirm('Permanently delete @'+typed+' and all your website posts?')) return;
+        data={action,id:state.me.id,confirm:typed};
+      } else if (action==='export') {
+        busy=button.disabled=true;
+        try { message('Preparing your download…'); await downloadProfile(state.me.id); message('Download requested. Check the file before deleting.'); }
+        catch(error) { message(error.message); }
+        finally { busy=button.disabled=false; }
+        return;
+      } else if (action === 'profile') {
         data = {action,name:root.querySelector('#pen-name').value.trim().toLowerCase(),about:root.querySelector('#bio').value,portrait};
       } else if (action === 'publish') {
         const {body,photos,ticket}=draft();
@@ -341,6 +392,14 @@
       if (action==='publish') for (const field of fields) field.readOnly=true;
       try {
         if (data) await api(params,data);
+        if (action==='erase') {
+          drafts.clear();
+          portrait=null;
+          imageTask++;
+          await load();
+          message('Website profile removed. You can now sign out.');
+          return;
+        }
         if (action==='publish' && drafts.get(draftKey())?.ticket===data.ticket) {
           drafts.delete(draftKey());
           root.querySelector('#ink').value='';

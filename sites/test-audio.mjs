@@ -6,7 +6,7 @@ import {runInNewContext} from 'node:vm';
 const intro = readFileSync(new URL('intro.js', import.meta.url), 'utf8')
   .replace('const draw = sequence(ink);', 'const draw = () => {};');
 
-function visit({saved=new Map(),blocked=false,hash='',reduce=false}={}){
+function visit({saved=new Map(),blocked=false,hash='',reduce=false,reading}={}){
   const events = {}, tracks = [];
   const listen = (type, handler) => events[type] = handler;
   const media = {matches:reduce,addEventListener:listen};
@@ -22,7 +22,7 @@ function visit({saved=new Map(),blocked=false,hash='',reduce=false}={}){
     pause(){this.paused=true;}
   }
   runInNewContext(intro,{
-    document:{querySelector:id => id === '#caw-intro' ? dialog : replay,body:{dataset:{}},
+    document:{documentElement:{dataset:{reading}},querySelector:id => id === '#caw-intro' ? dialog : replay,body:{dataset:{}},
       currentScript:{src:'https://example.test/assets/intro.js'}},
     window:{Path2D:true,addEventListener:listen,Audio:Recording},URL,
     location:{hash},matchMedia:()=>media,performance:{now:()=>0},
@@ -69,6 +69,7 @@ assert.equal(quiet.tracks.length,1);
 quiet.skip.onclick();
 assert.ok(quiet.tracks[0].paused);
 assert.equal(visit({saved}).tracks.length,1);
+assert.equal(visit({reading:'light'}).tracks.length,0);
 assert.equal(visit({reduce:true}).tracks.length,0);
 assert.equal(visit({hash:'#journal'}).tracks.length,0);
 console.log('Recorded calls, browser autoplay block, tap, mute persistence, keyboard and exit paths passed.');

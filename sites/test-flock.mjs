@@ -21,13 +21,14 @@ function fixture(t) {
       const response = await flockAPI(request, db);
       const data = await response.json();
       assert.equal(response.status, status, JSON.stringify(data));
-      if (body && status === 200) assert.deepEqual(data, {ok:true});
+      if (body && status === 200 && body.action!=='export') assert.deepEqual(data, {ok:true});
       return data;
     };
     const write = (body, status) => call('', body, status);
     return {
       photo: (id,slot=0) => flockAPI(new Request(origin+'/api/photo/'+id+'/'+slot),db),
       write,
+      exportData:(id,after=0,status)=>call('',{action:'export',id,after},status),
       read: (query = '') => call(query),
       profile: (name = label, about = '', status) =>
         write({action:'profile', name, about, portrait:null}, status),
@@ -39,6 +40,45 @@ function fixture(t) {
   }
   return [reader('amber'), reader('indigo'), reader()];
 }
+
+test('leave the Journal without deleting other people’s replies',async t=>{
+  const [a,b,g]=fixture(t);
+  await a.profile('amber','Sunrise');
+  await b.profile();
+  const id=(await a.read()).me.id;
+  const other=(await b.read()).me.id;
+  await a.publish('Hello','general');
+  const parent=(await g.read('?board=general')).posts[0].id;
+  await b.publish('Welcome','general',parent);
+  await a.mark('follow',other);
+  await b.mark('follow',id);
+  await a.mark('like',parent);
+  await b.mark('recaw',parent);
+  await g.exportData(id,0,401);
+  await b.exportData(id,0,409);
+  const copy=await a.exportData(id);
+  assert.deepEqual(copy.profile,{name:'amber',about:'Sunrise',portrait:''});
+  assert.deepEqual(copy.following,['indigo']);
+  assert.equal(copy.note.body,'Hello');
+  assert.deepEqual(copy.reactions,[{note:parent,action:'like'}]);
+  assert.equal((await a.exportData(id,parent)).note,null);
+  const erase={action:'erase',id,confirm:'amber'};
+  await b.write(erase,409);
+  await a.write({...erase,confirm:''},409);
+  await a.write(erase);
+  assert.equal((await a.read()).me,null);
+  assert.equal((await g.read('?profile=amber')).author,null);
+  const thread=await g.read('?post='+parent);
+  assert.equal(thread.focus.removed,1);
+  assert.equal(thread.focus.body,'');
+  assert.equal(thread.focus.likes+thread.focus.shares,0);
+  assert.equal(thread.posts[0].body,'Welcome');
+  const {author}=await g.read('?profile=indigo');
+  assert.equal(author.followers+author.following,0);
+  await a.profile();
+  assert.notEqual((await a.read()).me.id,id);
+  await a.write(erase,409);
+});
 
 test('public reading, first profile, name availability and bio edits', async t => {
   const [a,b,guest] = fixture(t);

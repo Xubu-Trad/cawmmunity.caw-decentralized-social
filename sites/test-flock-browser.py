@@ -5,6 +5,7 @@ a new in-memory database. All requests stay inside the local test server.
 """
 from contextlib import contextmanager
 from pathlib import Path
+import json
 import os
 import re
 import subprocess
@@ -317,6 +318,38 @@ def run(browser, width, height):
             expect(commons(guest).locator("#ink, [data-act=like], [data-act=follow]")).to_have_count(0)
         finally:
             guest.context.close()
+        member = visitor(browser, origin, width, height, "amber", errors)
+        try:
+            member.goto(origin + "/#welcome")
+            for mode in ["light", "dark"]:
+                member.select_option("#reading-mode", mode)
+                member.goto(origin + "/#boards")
+                member.reload()
+                expect(member.locator("html")).to_have_attribute("data-reading", mode)
+                expect(member.locator(".reader-art:visible")).to_have_count(0)
+                fits(member)
+                member.goto(origin + "/#welcome")
+            member.goto(origin + "/#journal/general")
+            publish(member, "How can I help translate?")
+            member.goto(origin + "/#journal/profile")
+            panel = commons(member)
+            with member.expect_download() as event:
+                press(panel.locator("[data-act=export]"))
+            data = json.loads(event.value.path().read_text(encoding="utf8"))
+            assert data["profile"]["name"] == "amber" and data["profile"]["portrait"]
+            assert "principal" not in data["profile"]
+            assert data["posts"][-1]["board"] == "general"
+            assert any(len(post["photos"]) == 2 for post in data["posts"])
+            press(panel.locator(".exit summary"))
+            panel.locator("#confirm-name").fill("amber")
+            fits(member)
+            member.once("dialog", lambda dialog: dialog.accept())
+            submit(panel.locator("[data-act=erase]"), "erase")
+            expect(panel.locator("#pen-name")).to_have_value("")
+            member.goto(origin + "/#journal/general")
+            expect(panel).to_contain_text("Be the first")
+        finally:
+            member.context.close()
         assert not errors, errors
         print("PASS", width, "two local users and a guest, profiles, JPEG, Journal, boards, replies, "
               "reactions, follow, reload, custom theme, gallery, media-only post and removal", flush=True)

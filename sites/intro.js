@@ -418,5 +418,5 @@
   replay.onclick = play;
   replay.hidden = false;
   document.body.dataset.introReady = '';
-  if (!location.hash && !reduced.matches) play();
+  if (!location.hash && !reduced.matches && !document.documentElement.dataset.reading) play();
 })();

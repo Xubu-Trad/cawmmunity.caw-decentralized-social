@@ -48,7 +48,7 @@ export async function flockAPI(request, db) {
   const first = (...args) => sql(...args).first();
   const run = (...args) => sql(...args).run();
   const positive = n => Number.isSafeInteger(n) && n > 0;
-  const boards = new Set(('feed following threads conversation compose profile workshop review crossing archive watch messages before-transfer former-owner pending-recovery shared-history inherited saved handoff-review handoff-receipt handoff-history confirmed attested archive-recovery third-owner flock flight palette custom').split(' '));
+  const boards = new Set(('general feed following threads conversation compose profile workshop review crossing archive watch messages before-transfer former-owner pending-recovery shared-history inherited saved handoff-review handoff-receipt handoff-history confirmed attested archive-recovery third-owner flock flight palette custom').split(' '));
   try {
     const photo = url.pathname.match(/^\/api\/photo\/([1-9]\d*)\/([0-3])$/);
     if (photo && request.method==='GET' && positive(Number(photo[1]))) {
@@ -141,11 +141,42 @@ export async function flockAPI(request, db) {
           (portrait && (!/^\/9j\/[a-zA-Z0-9+/]{12,}={0,2}$/.test(portrait) || portrait.length%4 !== 0 ||
            !atob(portrait).endsWith('\xff\xd9'))))) return fail('Use a smaller JPEG portrait.');
       if (me && me.name !== name) return fail('The profile name stays with this sign-in.');
-      const result = me ? await run('UPDATE hunters SET about=?,portrait=coalesce(?,portrait),revision=revision+1 WHERE id=?',about.trim(),portrait,viewer)
+      const result = me ? await run('UPDATE hunters SET about=?,portrait=coalesce(?,portrait),revision=revision+1 WHERE id=? AND principal=?',about.trim(),portrait,viewer,principal)
         : await run('INSERT OR IGNORE INTO hunters(principal,name,about,portrait) VALUES(?,?,?,?)',principal,name,about.trim(),portrait || '');
       return result.meta.changes ? reply({ok:true}) : fail('That name is already in use. Choose another.',409);
     }
     if (!me) return fail('Create your profile first.',409);
+    if (action === 'export') {
+      if (id!==viewer || !Number.isSafeInteger(data.after) || data.after<0)
+        return fail('Refresh your profile first.',409);
+      // One post at a time keeps even four-photo rows within worker limits.
+      const note=await first('SELECT id,body,board,parent,stamp,photos,photo_labels FROM notes WHERE author=? AND id>? AND removed=0 ORDER BY id LIMIT 1',viewer,data.after);
+      if (note) {
+        note.photos=JSON.parse(note.photos);
+        note.photo_labels=JSON.parse(note.photo_labels);
+      }
+      const result={note};
+      if (!data.after) {
+        result.profile=await first('SELECT name,about,portrait FROM hunters WHERE id=? AND principal=?',viewer,principal);
+        if (!result.profile) return fail('Profile unavailable.',409);
+        result.following=(await sql('SELECT name FROM hunters JOIN flock ON hunters.id=flock.author WHERE follower=? ORDER BY name',viewer).all()).results.map(row=>row.name);
+        result.reactions=(await sql('SELECT note,action FROM marks JOIN notes ON notes.id=marks.note WHERE hunter=? AND removed=0 ORDER BY note,action',viewer).all()).results;
+      }
+      return reply(result);
+    }
+    if (action === 'erase') {
+      if (id!==viewer || data.confirm!==me.name) return fail('Type your current website name to confirm.',409);
+      // D1 batch commits all changes together. Never reuse the numeric author
+      // id, so old thread references cannot become a new member's history.
+      const marker='removed-'+crypto.randomUUID();
+      const [changed]=await db.batch([
+        sql("UPDATE hunters SET principal=?,name=?,about='',portrait='',revision=revision+1 WHERE id=? AND principal=?",marker,marker,viewer,principal),
+        sql('DELETE FROM marks WHERE hunter=? OR note IN (SELECT id FROM notes WHERE author=?)',viewer,viewer),
+        sql('DELETE FROM flock WHERE follower=? OR author=?',viewer,viewer),
+        sql("UPDATE notes SET removed=1,body='',photos='[]',photo_labels='[]',request='removed-'||id,stamp=0,board='',parent=NULL WHERE author=?",viewer)
+      ]);
+      return changed.meta.changes ? reply({ok:true}) : fail('Profile unavailable.',409);
+    }
     if (action === 'publish') {
       const {body,parent,board,ticket,photos=[]} = data;
       if (!Array.isArray(photos) || photos.length>4) return fail('Choose up to four images.');
@@ -163,8 +194,8 @@ export async function flockAPI(request, db) {
       if (parent !== null && (!positive(parent) || !await first('SELECT id FROM notes WHERE id=? AND board=? AND removed=0',parent,board))) return fail('That conversation is unavailable.',409);
       const now=Date.now();
       const result=await run('INSERT OR IGNORE INTO notes(author,body,board,parent,stamp,request,photos,photo_labels) SELECT ?,?,?,?,?,?,?,? '+
-        'WHERE (SELECT count(*) FROM notes WHERE author=? AND stamp>?) < 12',viewer,body.trim(),board,parent,now,ticket,
-        JSON.stringify(images),JSON.stringify(labels),viewer,now-60000);
+        'WHERE EXISTS(SELECT 1 FROM hunters WHERE id=? AND principal=?) AND (SELECT count(*) FROM notes WHERE author=? AND stamp>?) < 12',viewer,body.trim(),board,parent,now,ticket,
+        JSON.stringify(images),JSON.stringify(labels),viewer,principal,viewer,now-60000);
       if (!result.meta.changes && !await first('SELECT id FROM notes WHERE author=? AND request=?',viewer,ticket)) return fail('Wait a minute before posting again.',429);
       return reply({ok:true});
     }
@@ -175,10 +206,10 @@ export async function flockAPI(request, db) {
     }
     if (typeof data.on !== 'boolean') return fail('Missing choice.');
     if (action === 'follow' && id !== viewer) {
-      if (data.on) await run('INSERT OR IGNORE INTO flock SELECT ?,id FROM hunters WHERE id=?',viewer,id);
+      if (data.on) await run('INSERT OR IGNORE INTO flock SELECT ?,id FROM hunters WHERE id=? AND name NOT LIKE \'removed-%\' AND EXISTS(SELECT 1 FROM hunters WHERE id=? AND principal=?)',viewer,id,viewer,principal);
       else await run('DELETE FROM flock WHERE follower=? AND author=?',viewer,id);
     } else if (action === 'like' || action === 'recaw') {
-      if (data.on) await run('INSERT OR IGNORE INTO marks SELECT ?,id,? FROM notes WHERE id=? AND removed=0',viewer,action,id);
+      if (data.on) await run('INSERT OR IGNORE INTO marks SELECT ?,id,? FROM notes WHERE id=? AND removed=0 AND EXISTS(SELECT 1 FROM hunters WHERE id=? AND principal=?)',viewer,action,id,viewer,principal);
       else await run('DELETE FROM marks WHERE hunter=? AND note=? AND action=?',viewer,id,action);
     } else return fail('Unknown action.');
     return reply({ok:true});

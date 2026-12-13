@@ -39,7 +39,7 @@
       <div>
         <div class="kicker">The Journal <span>✦</span> Public alpha</div>
         <h1 id="title"><span>CAW</span> A Hunter’s Dream</h1>
-        <p>Leave a note for the next hunter. Follow a familiar voice through the boards, or start a conversation of your own.</p>
+        <p>Read without signing in. Ask a first question, share an idea or just say hello. No wallet or coding experience needed.</p>
         <div class="actions">
           <a class="primary" href="#journal">Enter the Journal</a>
           <a href="#boards">Explore the Boards</a>
@@ -53,6 +53,32 @@
         <img data-scene-art src="../tech-vale.webp" fetchpriority="high" alt="A moonlit path through white flowers leads to the warm windows of a hilltop workshop.">
         <figcaption>The Moonlit Vale</figcaption>
       </figure>
+    </section>
+
+    <section class="welcome" id="welcome">
+      <div><div class="eyebrow">New here?</div>
+        <h2>Pull up a chair</h2>
+        <p>Try “What does keeping my name mean?” or “I’d like to help translate a page.” The Journal collects everyone's public posts. Boards group them by subject.</p>
+        <a href="#journal/general">General discussion, questions &amp; feedback →</a>
+      </div>
+      <div><label for="reading-mode">Reading view</label>
+        <select id="reading-mode"><option value="art">Illustrated</option><option value="light">Plain light</option><option value="dark">Plain dark</option></select>
+        <p>Plain views hide decorative art and skip the intro on your next visit. This choice stays in this browser.</p>
+        <a href="#privacy">Privacy &amp; leaving the Journal</a>
+      </div>
+    </section>
+    <section class="welcome" id="privacy" tabindex="-1">
+      <div><div class="eyebrow">Community.CAW · Hosted Journal</div>
+        <h2>Before you sign in</h2>
+        <p>Anyone can read, copy and share your profile, pictures, posts and replies. Even Whispers is public here. You can <a href="#journal">keep reading signed out</a>.</p>
+        <p>We use ChatGPT to let people post without a wallet. The sign-in screen may ask to share your name and email. The Journal database stores a hash of your provider ID to recognize you, alongside your website profile, posts, reactions and follows. It does not save your sign-in name or email as account fields.</p>
+        <p>This host and provider still handle sign-in. Another provider cannot open your profile today. Website names are separate from NFT usernames.</p>
+      </div>
+      <div><h3>Take a copy or leave</h3>
+        <p>In <a href="#journal/profile">My profile</a>, download your data as JSON before deleting. The file includes your profile, posts, replies, images, captions, reactions and who you follow. There is no automatic import yet.</p>
+        <p>Signing out keeps your data. We keep active records until removed. Deleting your website profile clears its sign-in link, bio, portrait, posts, reactions and follow connections. Your name becomes available again. Anonymous markers keep other people's replies in place.</p>
+        <p>Deletion cannot recall copies. We have no verified retention period for host backups or logs. Sign out separately. This site cannot revoke ChatGPT permissions or delete your ChatGPT account. Check the provider’s account settings for available connection controls. Clear site data in your browser to remove local preferences.</p>
+      </div>
     </section>
 
     <section class="split" id="explore" aria-labelledby="explore-title">

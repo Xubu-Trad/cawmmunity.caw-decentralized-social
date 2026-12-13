@@ -176,7 +176,7 @@ function mountJournal({posts, thread, receiver, chapters}) {
     }
     const chaptersHtml = Object.entries(chapters).map(([name, rows]) =>
       `<section class="reader-chapter"><h2>${name}</h2>${rows.map(directoryLink).join('')}</section>`);
-    return ['Hunter’s Boards', `<div class="reader-search">
+    return ['Hunter’s Boards', `<p class="reader-note"><a href="#journal/general">General discussion</a> · New here? Ask a question, offer an idea or tell us what was confusing.</p><div class="reader-search">
         <label for="board-search">Find a topic</label>
         <input type="search" id="board-search" placeholder="Name or short code" autocomplete="off">
         <span role="status"></span>
@@ -229,10 +229,10 @@ function mountJournal({posts, thread, receiver, chapters}) {
     }
     const part = path.split('/')[1] || '';
     const board = Object.values(chapters).flat().find(row => row[1] === part);
-    const live = id === 'journal' && ['', 'post', 'profile', 'u', 'following', 'threads'].includes(part);
+    const live = id === 'journal' && ['', 'post', 'profile', 'u', 'following', 'threads', 'general'].includes(part);
     const scene = id === 'boards' ? board?.[1] || 'boards' :
       ({u:'profile',profile:'profile',post:'thread',author:'profile',thread:'thread',threads:'threads',following:'following',receiver:'archive'})[part] || 'feed';
-    const [title, content] = live ? [part === 'profile' ? 'Your profile' : part === 'post' ? 'Conversation' : 'Hunter’s Journal', ''] :
+    const [title, content] = live ? [part === 'general' ? 'General discussion' : part === 'profile' ? 'Your profile' : part === 'post' ? 'Conversation' : 'Hunter’s Journal', ''] :
       id === 'journal' ? journal(path) : boards(path);
     panel.hidden = false;
     panel.innerHTML = `<div class="reader-banner">
@@ -242,7 +242,8 @@ function mountJournal({posts, thread, receiver, chapters}) {
       </div>
       ${live || (id === 'boards' && board) ? '<div class="commons" aria-live="polite"></div>' : ''}
       ${content}
-      ${localOption(id, path)}
+      <p class="reader-note"><a href="#welcome">Reading view &amp; first steps</a> · <a href="#privacy">Privacy &amp; leaving</a></p>
+      ${part==='general' ? '' : localOption(id, path)}
       <nav class="reader-end" aria-label="Explore CAW">
         <a class="reader-home" href="#top">← Home</a>
         <a href="#${id === 'journal' ? 'boards' : 'journal'}">${id === 'journal' ? 'Hunter’s Boards' : 'Hunter’s Journal'}</a>

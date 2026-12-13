@@ -122,3 +122,27 @@ header nav a:hover { color:var(--shine) }
  .hero-meta { column-gap:.85rem }
  .moon-hint {font-size:.67rem}
 }
+
+.welcome { display:grid; grid-template-columns:1.2fr 1fr; gap:5vw; padding:clamp(2rem,5vw,4rem) 0; border-top:1px solid var(--seam); scroll-margin-top:1rem }
+.welcome p,.exit p { color:var(--copy); line-height:1.65; max-width:62ch }
+.welcome a,.guest a:not(.primary) { color:var(--shine); text-decoration:underline; text-underline-offset:.2em }
+.welcome label { display:block; margin-bottom:.6em }
+.welcome select { font:inherit; background:var(--night); color:var(--snow); padding:.65em 1em; border:1px solid var(--seam); border-radius:.4em }
+.exit { margin-top:1.6rem; padding:1rem 0; border-top:1px solid var(--seam) }
+.exit summary { cursor:pointer }
+.exit button { margin-top:1em }
+@media(max-width:720px){.welcome{grid-template-columns:1fr;gap:1.6rem}}
+html[data-reading] { --night:#12181c!important; --snow:#fafafa!important; --copy:#e2e6e6!important; --fog:#c4cccc!important; --shine:#9de4cd!important; --neon:#9de4cd!important; --gold:#ddd3b7!important; color-scheme:dark }
+html[data-reading=light] { --night:#fffdf7!important; --snow:#162521!important; --copy:#253635!important; --fog:#455552!important; --neon:#006047!important; --shine:#00513a!important; --gold:#725422!important; color-scheme:light }
+html[data-reading] :is(.scene,.reader-art,.reader-zoom,.reader-banner>img,#replay-intro) { display:none!important }
+html[data-reading] :is(.hero,.reader-banner,.reader-chapter h2,body)::before,
+html[data-reading] :is(.hero,.reader-banner,.reader-chapter h2,body)::after { display:none!important }
+html[data-reading] body :is(.hero,.reader-banner,.reader-chapter h2) { min-height:auto; height:auto; padding:1.6rem 0; max-width:none }
+html[data-reading] body :is(.hero>div,.reader-banner h1) { max-width:100%; width:100% }
+html[data-reading] body,html[data-reading] body *:not(dialog *) {
+  color:var(--snow)!important; background:var(--night)!important; -webkit-text-fill-color:currentColor!important;
+  font-family:system-ui,sans-serif!important; text-shadow:none!important; box-shadow:none!important; filter:none!important; letter-spacing:normal!important
+}
+html[data-reading] body :is(a,button,summary,.kicker):not(dialog *) { color:var(--shine)!important; text-decoration:underline; text-underline-offset:.2em }
+html[data-reading] body :is(input,textarea,select,button):not(dialog *) { border:1px solid var(--fog)!important }
+html[data-reading] .reader [data-topic]:has(.reader-art) { grid-template-columns:auto minmax(0,1fr) }

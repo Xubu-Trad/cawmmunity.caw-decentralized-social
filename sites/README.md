@@ -64,3 +64,13 @@ To restore or roll back, build a fresh copy from the retained revision and run t
 ## Design sources
 
 The CAW mark and circuit crow reuse the project’s offline entrance artwork. The gallery combines portal illustrations with panoramas for the dark-haired hunter and Neon Cryptopunk. Run `python3 sites/test-artwork.py` after packaging to check gallery dimensions and topic crops in Chromium. The former small stacked sheets are historical assets. The build reads the individual 2172 × 724 paintings and 1145 × 1374 plates directly, preserving the original pixel dimensions. Only a refresh of those WebPs via `node sites/pack-web-art.mjs` requires the original production PNGs and FFmpeg. The heading font is [Cinzel](cinzel-license.txt). The opening draws the three-bird mark, stone relief, decorative wedges and smoke locally on a canvas. See the repository’s [licensing scope](../LICENSE_STATUS.md) before reusing artwork.
+
+## Joining and leaving the hosted Journal
+
+[First steps](https://cawmmunity.tech/#welcome) offers plain light and dark reading modes. [General discussion](https://cawmmunity.tech/#journal/general) is an additional hosted conversation for questions, feedback and ideas. The 29 existing topics still map to the local app.
+
+[Privacy and leaving](https://cawmmunity.tech/#privacy) is available before sign-in. From My profile, download a caw-journal-v1 JSON file. It contains the public profile and portrait, outgoing follows, reaction references and active posts in ascending ID order. Each post includes its board, parent ID, millisecond timestamp, text, base64 JPEGs and corresponding descriptions. No login hash or retry ticket is exported. The download reads one post at a time. Pause editing while downloading and check the file before deleting. The export is a personal copy, not a consistent database snapshot or a credential for another host.
+
+Deletion requires the current profile ID and typed name. One D1 batch replaces the provider link and handle with a random marker, clears the bio, portrait and post content, and removes associated follows and reactions. Numeric references remain for thread continuity. Another person can reuse a released handle. References in other people's writing and downloaded copies may persist. Host backup and log retention are unverified.
+
+ChatGPT remains the hosted sign-in provider. The platform supplies identity at dispatch. A replacement host must supply its own trusted authentication adapter and database. Reusing a name or importing JSON must never establish account ownership. Provider revocation, verified migration to another identity and automatic import remain open.

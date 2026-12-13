@@ -36,7 +36,7 @@ def verify_page(page, name):
     assert page.locator('script[src="tools.js"]').count() == 1
     assert page.evaluate("""[...document.links].every(a =>
       a.origin === 'https://github.com' || (a.protocol === 'file:' &&
-      (a.pathname !== location.pathname || a.hash === '#journal/samples' || document.getElementById(a.hash.slice(1)))))""")
+      (a.pathname !== location.pathname || ['#journal/samples','#journal/profile','#journal/general'].includes(a.hash) || document.getElementById(a.hash.slice(1)))))""")
     if name == "tech":
         expect(page.locator("#caw-intro")).to_be_hidden()
         assert page.evaluate("""document.querySelector('#title span').getBoundingClientRect().right
@@ -499,7 +499,8 @@ def destinations(browser, width, height, screenshots):
     }""", [name for name in PRESETS if name not in ("punk","vale")] + ["relic"])
     route(page.locator('.hero a[href="#journal"]'), "journal")
     expect(journal.locator("h1")).to_have_text("Hunter’s Journal")
-    expect(journal.locator(".guest a")).to_have_text("Sign in with ChatGPT")
+    expect(journal.locator('.guest a[href="#privacy"]')).to_be_visible()
+    expect(journal.locator(".guest a.primary")).to_have_text("Sign in with ChatGPT")
     expect(journal.locator(".notes")).to_contain_text("Be the first to write here.")
     expect(journal.locator(".reader-banner img")).to_have_attribute("data-scene", "feed")
     expect(journal.locator(".reader-local")).to_contain_text("127.0.0.1")
@@ -563,7 +564,8 @@ def destinations(browser, width, height, screenshots):
     route(boards.locator('a[data-topic="archive"]'), "boards/archive")
     expect(boards.locator("h1")).to_have_text("The Archives")
     expect(boards.locator(".reader-banner img")).to_have_attribute("data-scene", "checkpoint")
-    expect(boards.locator(".guest a")).to_have_text("Sign in with ChatGPT")
+    expect(boards.locator('.guest a[href="#privacy"]')).to_be_visible()
+    expect(boards.locator(".guest a.primary")).to_have_text("Sign in with ChatGPT")
     expect(boards.locator("[data-evm]")).to_have_attribute("href", "http://127.0.0.1:37665/#/board/archive")
     page.reload()
     expect(page.locator("#caw-intro")).to_be_hidden()

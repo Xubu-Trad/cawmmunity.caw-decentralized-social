@@ -15,6 +15,14 @@ export function testDatabase() {
     sqlite.exec(readFileSync(new URL(file, migrations), 'utf8'));
   return {
     close: () => sqlite.close(),
+    batch(statements) {
+      sqlite.exec('BEGIN');
+      try {
+        const results=statements.map(statement=>statement.run());
+        sqlite.exec('COMMIT');
+        return results;
+      } catch(error) { sqlite.exec('ROLLBACK'); throw error; }
+    },
     prepare(sql) {
       const query = sqlite.prepare(sql);
       return {
