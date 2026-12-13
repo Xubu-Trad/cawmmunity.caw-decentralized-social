@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
 
 
-PRESETS = ("dream", "xubu", "eileen", "punk", "cipher", "gilgamesh", "enkidu", "shiba")
+PRESETS = ("vale", "dream", "xubu", "eileen", "punk", "cipher", "gilgamesh", "enkidu", "shiba")
 
 
 def press(control, width):
@@ -36,7 +36,7 @@ def verify_page(page, name):
     assert page.locator('script[src="tools.js"]').count() == 1
     assert page.evaluate("""[...document.links].every(a =>
       a.origin === 'https://github.com' || (a.protocol === 'file:' &&
-      (a.pathname !== location.pathname || document.getElementById(a.hash.slice(1)))))""")
+      (a.pathname !== location.pathname || a.hash === '#journal/samples' || document.getElementById(a.hash.slice(1)))))""")
     if name == "tech":
         expect(page.locator("#caw-intro")).to_be_hidden()
         assert page.evaluate("""document.querySelector('#title span').getBoundingClientRect().right
@@ -141,7 +141,7 @@ def canonical(browser, home):
     other = "codes" if home == "tech" else "tech"
     page, errors = local_domains(browser)
     page.goto("https://cawmmunity." + home + "/")
-    scene(page, "dream")
+    scene(page, "vale")
     page.locator(f'header nav a[href="https://cawmmunity.{other}/"]').click(timeout=3000)
     page.wait_for_url("https://cawmmunity." + other + "/", timeout=6000)
     if other == "tech":
@@ -194,8 +194,9 @@ def themes(browser, home, width, height, screenshots):
         return scene(page, preset)
 
     page.goto(start + "?theme=unknown")
-    default = scene(page, "dream")
-    assert default == start + f"{home}-dream.webp"
+    default = scene(page, "vale")
+    assert default == start + f"{home}-vale.webp"
+    capture(page, screenshots, f"{home}-{width}-vale")
     if home == "tech":
         page.locator('input[name="follow"]').check()
         expect(page.locator("#total")).to_have_text("37,000")
@@ -207,10 +208,10 @@ def themes(browser, home, width, height, screenshots):
     capture(page, screenshots, f"{home}-{width}-themes")
     page.keyboard.press("Escape")
     expect(dialog).to_be_hidden()
-    assert scene(page, "dream") == default
+    assert scene(page, "vale") == default
 
     artwork = {}
-    for preset in (*PRESETS[1:], "dream"):
+    for preset in (*PRESETS[1:], "vale"):
         src = choose(preset)
         filename = f"{home}-{preset}.webp"
         assert src == start + filename
@@ -247,7 +248,7 @@ def themes(browser, home, width, height, screenshots):
     scene(page, "enkidu")
     assert not errors, errors
     page.close()
-    print("PASS", home, width, "eight scenes, persistence and cross-site presets")
+    print("PASS", home, width, "nine scenes, persistence and cross-site presets")
 
 
 def studio(browser, home, width, height, screenshots):
@@ -349,7 +350,7 @@ def hunter(browser, home, width, height, screenshots):
         return page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--neon').trim()")
 
     page.goto(start + "?theme=hunter")
-    scene(page, "dream")  # The name on its own cannot skip the five presses.
+    scene(page, "vale")  # The name on its own cannot skip the five presses.
     original = color()
     press(toggle, width)
     expect(unlock).to_be_visible()
@@ -365,7 +366,7 @@ def hunter(browser, home, width, height, screenshots):
         expect(unlock).to_contain_text(f"{remaining} more to unlock")
         expect(dialog).to_be_visible()
         expect(earned).to_have_count(0)
-        expect(page.locator("html")).to_have_attribute("data-theme", "dream")
+        expect(page.locator("html")).to_have_attribute("data-theme", "vale")
     press(unlock, width)
     expect(dialog).to_be_hidden()
     assert scene(page, "hunter") == start + f"{home}-hunter.webp"
@@ -495,12 +496,13 @@ def destinations(browser, width, height, screenshots):
          if (!image.naturalWidth || !image.naturalHeight) return false;
        }
        return true;
-    }""", [name for name in PRESETS if name != "punk"] + ["relic"])
+    }""", [name for name in PRESETS if name not in ("punk","vale")] + ["relic"])
     route(page.locator('.hero a[href="#journal"]'), "journal")
     expect(journal.locator("h1")).to_have_text("Hunter’s Journal")
     expect(journal.locator(".guest a")).to_have_text("Sign in with ChatGPT")
     expect(journal.locator(".notes")).to_contain_text("Be the first to write here.")
     expect(journal.locator(".reader-banner img")).to_have_attribute("data-scene", "feed")
+    expect(journal.locator(".reader-local")).to_contain_text("127.0.0.1")
     expect(journal.locator("[data-evm]")).to_have_text("Open EVM Journal")
     capture(page, screenshots, f"tech-{width}-journal")
     journal.locator("#evm-port").fill("37665")

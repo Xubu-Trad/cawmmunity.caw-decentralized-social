@@ -39,7 +39,7 @@ function journalData() {
       ['wt', 'watch', 'The Watchtower', 'When two versions of a chain disagree, the same signed post can have different payouts. Compare what the two receipts say.', '#receipts', 'Compare the receipts']
     ],
     'Whispers': [
-      ['dm', 'messages', 'Whispers', 'Private conversations stay out of the public feed. The local app uses encrypted messages and a separate handoff for their keys.', '#boards/before-transfer', 'See how handoff starts'],
+      ['dm', 'messages', 'Whispers', 'This board is public. Discuss how Whispers works here. Encrypted messages are available in the local app.', '#boards/before-transfer', 'See how handoff starts'],
       ['bt', 'before-transfer', 'Before transfer', 'The sender checks for locked messages before sealing a snapshot. A relay can withhold messages, so the sender needs to review what the snapshot includes.', '#boards/handoff-review', 'Open transfer review'],
       ['fo', 'former-owner', 'Former owner', 'The local client locks the transferred inbox for the former owner. A transfer cannot erase copies someone saved earlier.', '#boards/pending-recovery', 'See the new owner’s view'],
       ['no', 'pending-recovery', 'New owner', 'The recipient unlocks the delivery on the receiving device. Moving to a fresh device also requires recovery material.', '#boards/inherited', 'See recovery requirements'],
@@ -146,7 +146,7 @@ function mountJournal({posts, thread, receiver, chapters}) {
           <h2>${conversation ? 'Public replies' : 'About this sample'}</h2>
           <p>${conversation ? 'Every reply is a public post that refers to an earlier one. This example has two replies.' :
             items === receiver ? 'Open a receipt for the recorded payout in test CAW. The longer post tests the 420-character limit.' :
-            'These examples contain public posts only. Posting, following and messaging are available in the local app.'}</p>
+            'These examples are fictional. Return to the public Journal to post or follow someone.'}</p>
           ${file ? `<a href="${source + file}">View source on GitHub ↗</a>` : '<a href="#boards/threads">How replies work →</a>'}
           <a href="#boards">Browse all boards →</a>
         </aside>
@@ -205,7 +205,8 @@ function mountJournal({posts, thread, receiver, chapters}) {
     const topic = Object.values(chapters).flat().find(row => 'boards/' + row[1] === path);
     const route = feed ? '#feed' : topic ? '#/board/' + topic[1] : '#/boards';
     return `<div class="reader-local">
-      <div><strong>Local EVM</strong><small>For NFT names, test payments and encrypted messages, run the <a data-guide="architecture">local app</a> on this device.</small></div>
+      <div><strong>For developers running the app on this device</strong>
+        <small>First <a data-guide="architecture">set up the local EVM</a>. This link opens your own computer at 127.0.0.1. NFT names, test balances and encrypted messages stay separate from this website.</small></div>
       <label>Port <input type="number" min="1024" max="65535" value="34736" id="evm-port"></label>
       <a data-evm="${route}" href="http://127.0.0.1:34736/${route}" target="_blank" rel="noopener noreferrer">Open EVM ${feed ? 'Journal' : 'Boards'}</a>
     </div>`;

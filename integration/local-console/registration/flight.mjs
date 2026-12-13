@@ -1,5 +1,5 @@
 import {createSkywriting} from './skywriting.mjs';
-import {illustrate,activeTheme,collections} from './illustrations.mjs';
+import {illustrate,activeTheme,collections,valePath} from './illustrations.mjs';
 const scenes={
   feed:['dream','Silver-haired messenger overlooking the moonlit workshop and white flowers'],
   following:['following','Lantern bearers crossing a rain-slick viaduct'],
@@ -51,8 +51,15 @@ export function mountFlight(header){
   function artwork(){
     const scene=header.dataset.scene;
     if(!scenes[scene])return;
-    const plate=illustrate(sky,scene);
-    img.alt=plate?collections[activeTheme()][0]+' · '+scene:scenes[scene][1];
+    const theme=activeTheme();
+    // The two starter collections have individual, full-width paintings.
+    // Keep the portrait off the network when the landscape is selected.
+    const plate=illustrate(sky,scene,theme);
+    if(!plate){
+      const path=theme==='vale'?valePath(scene):'/'+(scene==='feed'?'':'scene-')+scenes[scene][0]+'.png';
+      if(img.getAttribute('src')!==path)img.src=path;
+    }else img.removeAttribute('src');
+    img.alt=theme==='dream'?scenes[scene][1]:collections[theme][0]+' · '+scene;
     return plate||img;
   }
   window.addEventListener('caw-theme',artwork);
@@ -62,9 +69,6 @@ export function mountFlight(header){
     header.dataset.scene=scene;
     button.hidden=scene!=='feed';
     if(!scenes[scene])return;
-    const [asset]=scenes[scene];
-    const path='/'+(scene==='feed'?'':'scene-')+asset+'.png';
-    if(img.getAttribute('src')!==path)img.src=path;
     const painting=artwork();
     if(scene==='feed' && first){
       first=false;

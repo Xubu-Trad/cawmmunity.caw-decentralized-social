@@ -3,7 +3,9 @@ import os, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
-origin='http://127.0.0.1:34736'
+port=int(os.environ.get('CAW_TEST_PORT',34736))
+assert 1024<=port<=65535
+origin=f'http://127.0.0.1:{port}'
 widths=(320,390,768,1024,1440)
 routes={
  'feed':'#feed','following':'#following','threads':'#threads','thread':'#thread/0x'+'1'*64,
@@ -81,7 +83,7 @@ def check_secrets():
  def swatch(color):
   return page.locator(f'[data-tint="{color}"]')
  def locked():
-  expect(root).to_have_attribute('data-theme','dream')
+  expect(root).to_have_attribute('data-theme','vale')
  def open_picker():
   page.click('#appearance')
   page.click('#reset-color')
@@ -148,7 +150,7 @@ def check_secrets():
  selector=page.locator('#art-select')
  expect(selector).to_be_visible()
  expect(selector).to_have_value('enkidu')
- names={'dream':'A Hunter’s Dream','xubu':'Xubu Trad','eileen':'Eileen the Crow',
+ names={'vale':'The Moonlit Vale','dream':'A Hunter’s Dream','xubu':'Xubu Trad','eileen':'Eileen the Crow',
         'cipher':'White Hat','gilgamesh':'Gilgamesh','enkidu':'Enkidu','shiba':'Shiba Inu'}
  options=selector.locator('option')
  expect(options).to_have_count(len(names))
@@ -251,6 +253,7 @@ with sync_playwright() as pw:
  page.click('#theme-done')
  assert page.evaluate('document.documentElement.style.getPropertyValue("--pick")')=='#39ff77'
  print('PASS reduced motion, manual flock flight, cancel on navigation, persisted compact height, custom accent across pages and green reset')
+ expect(page.locator('html')).to_have_attribute('data-theme','vale')
  art=set()
  for key in routes:
   view,social=open_view(key)
@@ -261,7 +264,7 @@ with sync_playwright() as pw:
     if(img.naturalWidth<1000)throw Error(img.src);
     return img.src.split('/').pop()
   }""")
-  assert src==('dream.png' if key=='feed' else 'scene-'+key+'.png'),(key,src)
+  assert src=='vale'+str(list(routes).index(key))+'.webp',(key,src)
   art.add(src)
   if social and key!='feed':expect(page.locator('#fly')).to_be_hidden()
   for w in widths:
@@ -277,6 +280,29 @@ with sync_playwright() as pw:
   print('PASS scene',key,src)
  assert len(art)==len(routes) and not errors,errors
  print('PASS 11 unique decoded illustrations at 320, 390, 768, 1024 and 1440 px')
+ page.goto(origin+'/#/boards')
+ page.click('#catalog-switch')
+ thumbnails=page.locator('.folio .thumbnail .scene-plate img')
+ expect(thumbnails).to_have_count(29)
+ assert thumbnails.evaluate_all("""async imgs=>{
+   await Promise.all(imgs.map(img=>img.decode()));
+   return imgs.every(img=>/\\/vale\\d+\\.webp$/.test(img.src) && img.naturalWidth>1000 &&
+     getComputedStyle(img).objectFit==='cover') && new Set(imgs.map(img=>img.src)).size===12
+ }""")
+ expect(page.locator('.relic')).to_have_count(0)
+ page.click('#appearance')
+ page.select_option('#art-select','dream')
+ page.click('#theme-done')
+ page.reload()
+ expect(page.locator('html')).to_have_attribute('data-theme','dream')
+ page.click('#catalog-switch')
+ expect(page.locator('.folio .thumbnail .relic')).to_have_count(18)
+ page.click('#appearance')
+ page.select_option('#art-select','vale')
+ page.click('#theme-done')
+ expect(page.locator('.relic')).to_have_count(0)
+ expect(thumbnails).to_have_count(29)
+ print('PASS all 12 landscapes across 29 topics, original Dream selection, persistence and portrait removal')
  check_secrets()
  assert not errors,errors
  browser.close()

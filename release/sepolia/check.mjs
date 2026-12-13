@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { parseBoundedJson } from '../../public/bounded-json.mjs';
 import { keccak256Hex } from '../../reference/keccak256.mjs';
+import { verifyFundedInputs } from './funded-inputs.mjs';
 const testTokenRuntimeHash = '0x00509ca7bafaa5dd4b946522dd8c4c6f341eb73306120262525e0c225263c37f';
 const testTokenCreationHash = '0x29c8dc67f3d57c6c97060b0552358c460987d4a7fa75ff11f4b98b46ffd4ce4c';
 
@@ -35,7 +36,7 @@ const emptyCustody = {...emptyContract, deploymentDomain: null, keyHash: null};
 
 // Local compiler pins cannot fill public evidence or enable a deployment.
 const plan = {
-  schema: 'caw-sepolia-preparation/2', network: 'ethereum-sepolia', chainId: '0xaa36a7', status: 'BLOCKED',
+  schema: 'caw-sepolia-preparation/3', network: 'ethereum-sepolia', chainId: '0xaa36a7', status: 'BLOCKED',
   sites: {public: 'cawmmunity.tech', docs: 'cawmmunity.codes', plannedTestnet: 'testnet.cawmmunity.tech'},
   rpcUrls: [], walletEnabled: false, signingEnabled: false, deploymentEnabled: false, broadcastEnabled: false,
   blockers: [
@@ -45,15 +46,19 @@ const plan = {
   rehearsal: {
     chainId: 11155111, network: 'isolated-anvil', token: 'tCAW', decimals: 18,
     testTokenRuntimeHash, testTokenCreationHash, grants: 10000, grantTokens: '2000000000000',
-    firstRecognition: 'matching-transaction-and-receipt-index', headerWindow: 256
+    deploymentOrder: ['TestCaw', 'CawUsernameRegistration', 'FundedNames', 'FundedWallet'],
+    publication: 'ledger-author-at-publication', staking: 'weighted-tree-excludes-paying-owner',
+    earnings: 'credited-to-current-name', browserChainId: 1337, publicWalletTested: false,
+    feeUnits: 'whole-tCAW', fees: {publish:5000, like:2000, reCAW:4000, follow:30000},
+    direct: {publish:0, like:1600, reCAW:2000, follow:24000}
   },
   checkpoint: {blockNumber: null, blockHash: null, independentSource: null},
   testToken: {...emptyContract, sourceSha256: null, decimals: null, supplyAndAuthorityRecord: null},
   contracts: {
-    registry: emptyContract, posts: emptyContract, likes: emptyContract, recaw: emptyContract,
-    follow: emptyContract, vault: emptyContract, transferCustody: emptyCustody, usernameCustody: emptyCustody
+    registry: emptyContract, fundedNames: emptyContract, fundedWallet: emptyCustody
   },
-  custody: {format: 'V4', deploymentDomain: 'immutable-nonzero-bytes32-per-deployment', maxWindowSeconds: 86400},
+  custody: {format: 'FundedNameTrialV1', transferFormat: 'CommunityCawTransferV4',
+    deploymentDomain: 'immutable-nonzero-bytes32-per-deployment', maxWindowSeconds: 86400},
   evidence: {
     reviewedBuildSha256: null, constructorArgumentsSha256: null, receiptBundleSha256: null,
     independentReplaySha256: null, publicDecisionRecord: null
@@ -63,8 +68,11 @@ const plan = {
 export function checkCandidate(bytes) {
   const candidate = parseBoundedJson(decode(bytes), 16384);
   const pins = candidate?.localOnly?.inputSha256;
-  const localOnly = {chainId: '0x539', capturedTokenRuntimeKeccak256: runtimeKeccak256, inputSha256: pins};
+  const fundedInputsSha256 = candidate?.localOnly?.fundedInputsSha256;
+  const localOnly = {chainId: '0x539', capturedTokenRuntimeKeccak256: runtimeKeccak256,
+    inputSha256: pins, fundedInputsSha256};
   if (!isDeepStrictEqual(candidate, {...plan, localOnly}) ||
+      typeof fundedInputsSha256 !== 'string' || !/^[0-9a-f]{64}$/.test(fundedInputsSha256) ||
       !isDeepStrictEqual(Object.keys(pins ?? {}).sort(), [...inputs].sort())) {
     throw Error('Expected the blocked Sepolia plan, empty evidence and exact local input list.');
   }
@@ -86,8 +94,10 @@ export function checkCandidate(bytes) {
       compiled.exact_unpatched_runtime_match !== false) {
     throw Error('The retained local token evidence has changed.');
   }
+  const fundedInputsChecked = verifyFundedInputs(fundedInputsSha256);
   return {
-    candidateSha256: sha256(bytes), localInputsChecked: inputs.length,
+    candidateSha256: sha256(bytes), localInputsChecked: inputs.length + fundedInputsChecked,
+    fundedInputsSha256, fundedInputsChecked, compiledArtifactsChecked: false,
     capturedTokenRuntimeKeccak256: runtimeKeccak256, exactUnpatchedRuntimeMatch: false,
     rehearsal: candidate.rehearsal, sepolia: 'BLOCKED', deploymentEnabled: false, blockers: candidate.blockers
   };

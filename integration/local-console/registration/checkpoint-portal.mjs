@@ -15,8 +15,8 @@ const assets=new Map([
   ['/checkpoint/plates.mjs',['plates.mjs','text/javascript']],
   ['/checkpoint/accent.mjs',['accent.mjs','text/javascript']],
   ['/checkpoint/panorama.css',['panorama.css','text/css']],
-  ['/checkpoint/scene-checkpoint.png',['scene-checkpoint.png','image/png']],
-  ['/checkpoint/scene-watch.png',['scene-watch.png','image/png']],
+  ['/checkpoint/scene-checkpoint.png',['web-art/scene-checkpoint.webp','image/webp']],
+  ['/checkpoint/scene-watch.png',['web-art/scene-watch.webp','image/webp']],
   ['/checkpoint/night.css',['night.css','text/css']],
   ['/checkpoint/community.css',['portal.css','text/css']], ['/checkpoint/feed.css',['following-watch.css','text/css']],
   ['/caw-symbol.png',['../../../public/caw-symbol.png','image/png']],
@@ -24,9 +24,10 @@ const assets=new Map([
   ['/checkpoint',['checkpoint.html','text/html']], ['/checkpoint/ui.mjs',['checkpoint-ui.mjs','text/javascript']],
   ['/checkpoint/style.css',['../../../public/styles.css','text/css']], ['/checkpoint/portal.css',['../../../public/website.css','text/css']]
 ]);
+for(const name of ['vale9.webp','vale10.webp'])assets.set('/checkpoint/'+name,['web-art/'+name,'image/webp']);
 for(const theme of ['xubu','eileen','cipher','gilgamesh','enkidu','shiba']){
   const name='theme-'+theme+'1.png';
-  assets.set('/checkpoint/'+name,[name,'image/png']);
+  assets.set('/checkpoint/'+name,['web-art/theme-'+theme+'1.webp','image/webp']);
 }
 const load=file=>readFile(new URL(file,import.meta.url),'utf8');
 export async function selectCheckpoint(rpc,pin=null){

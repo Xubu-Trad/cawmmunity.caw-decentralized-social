@@ -1,0 +1,153 @@
+{
+  "TestCaw": {
+    "creationSha256": "382dc1bddea13398d205465a9f87f21103776b4f0774a591acc8b7b6cce00ae9",
+    "templateSha256": "f459292f7e99bfe8407e99d48f18dd51c63743f381d727d65fee25dda354e478",
+    "abiSha256": "78b004d54281724e8e26d7752d47b4b4d055284598cbde9e75292c7a54cfb1a1",
+    "immutableReferences": []
+  },
+  "CawUsernameRegistration": {
+    "creationSha256": "387bbdff54046a4f05e594f4072d099596b09198a3aa529277927433cc9e9944",
+    "templateSha256": "bd3ab583217368997aeaccbb9bd6dc7f8aef7ed7aa63f85043031ccfa8d8dd15",
+    "abiSha256": "e30fe11fcc24d3687cd32e5453a7fb10f2ed5388c818c37dd7ffe60f08b31f15",
+    "immutableReferences": [
+      {
+        "length": 32,
+        "start": 486
+      },
+      {
+        "length": 32,
+        "start": 3108
+      }
+    ]
+  },
+  "FundedNames": {
+    "creationSha256": "5f47a4bc99e2c6332ccf043adf3671b556217ccd7eeecc52e54b5663beaf9bc5",
+    "templateSha256": "8fce7aade4ec9e3105a963a03c9dfdd803ebb020266a736b7485d7973140fef0",
+    "abiSha256": "7bcc14344636652f4134ee1178dffdc2f17f3b39b1c40d7b167ba68be6adf675",
+    "immutableReferences": [
+      {
+        "length": 32,
+        "start": 236
+      },
+      {
+        "length": 32,
+        "start": 666
+      },
+      {
+        "length": 32,
+        "start": 1190
+      },
+      {
+        "length": 32,
+        "start": 1530
+      },
+      {
+        "length": 32,
+        "start": 2209
+      },
+      {
+        "length": 32,
+        "start": 2375
+      },
+      {
+        "length": 32,
+        "start": 2782
+      },
+      {
+        "length": 32,
+        "start": 4079
+      }
+    ]
+  },
+  "FundedWallet": {
+    "creationSha256": "9628a99fcdbcee1575c5e5cc466f8ffbfca6f1b2e445604c09332b0d7b5921ef",
+    "templateSha256": "6c11771a74444c0eb024c21396936c0b4ef908f4e413e7bb9d9cf154c09f4206",
+    "abiSha256": "46bbe9b6586e2b1942fa624fcf528aa1397455b1cfeb3cc749aced2b4625a055",
+    "immutableReferences": [
+      {
+        "length": 32,
+        "start": 195
+      },
+      {
+        "length": 32,
+        "start": 449
+      },
+      {
+        "length": 32,
+        "start": 1053
+      },
+      {
+        "length": 32,
+        "start": 1255
+      },
+      {
+        "length": 32,
+        "start": 1514
+      },
+      {
+        "length": 32,
+        "start": 1913
+      },
+      {
+        "length": 32,
+        "start": 2128
+      },
+      {
+        "length": 32,
+        "start": 2200
+      },
+      {
+        "length": 32,
+        "start": 2400
+      },
+      {
+        "length": 32,
+        "start": 2642
+      },
+      {
+        "length": 32,
+        "start": 2760
+      },
+      {
+        "length": 32,
+        "start": 2816
+      },
+      {
+        "length": 32,
+        "start": 2886
+      },
+      {
+        "length": 32,
+        "start": 2991
+      },
+      {
+        "length": 32,
+        "start": 3314
+      },
+      {
+        "length": 32,
+        "start": 3371
+      },
+      {
+        "length": 32,
+        "start": 3867
+      },
+      {
+        "length": 32,
+        "start": 4101
+      },
+      {
+        "length": 32,
+        "start": 4158
+      },
+      {
+        "length": 32,
+        "start": 4204
+      },
+      {
+        "length": 32,
+        "start": 4250
+      }
+    ]
+  }
+}

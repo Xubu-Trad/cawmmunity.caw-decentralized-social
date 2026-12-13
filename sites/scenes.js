@@ -3,7 +3,7 @@
 // Local artwork directory. Never accept an image URL from a hash or query.
 (() => {
   const base = new URL('.', document.currentScript.src);
-  const sets = ['dream', 'xubu', 'eileen', 'cipher', 'gilgamesh', 'enkidu', 'shiba', 'hunter', 'punk'];
+  const sets = ['vale', 'dream', 'xubu', 'eileen', 'cipher', 'gilgamesh', 'enkidu', 'shiba', 'hunter', 'punk'];
   const rows = ['feed', 'following', 'threads', 'thread', 'compose', 'profile',
     'messages', 'wallet', 'transfer', 'checkpoint', 'watch', 'forum'];
   // Reuse the local application's chapter paintings and numbered topic details.
@@ -26,6 +26,7 @@
     eileen: [[0, 227, 456, 685, 914, 1143, 1374], [0, 228, 456, 685, 914, 1143, 1374]]
   };
   const focus = {
+    vale: [.32, .45, .40, .51, .44, .48, .46, .49, .46, .47, .40, .42],
     dream: [.28, .4, .4, .58, .4, .32, .35, .57, .24, .4, .32, .32],
     xubu: [.24, .27, .18, .39, .29, .32, .51, .30, .34, .32, .20, .52],
     eileen: [.38, .29, .25, .39, .36, .34, .42, .32, .34, .28, .29, .31]
@@ -51,7 +52,10 @@
 
   function scene(node, theme, i) {
     const y = focus[theme]?.[i] ?? (i === 2 ? .32 : .45);
-    if (theme === 'hunter' || theme === 'punk') {
+    if (theme === 'vale') {
+      const file = i === 0 ? 'tech-vale' : i === 11 ? 'codes-vale' : 'scene-vale' + i;
+      crop(node, file, 1254 / 402, 1, 0, 1, .66, y);
+    } else if (theme === 'hunter' || theme === 'punk') {
       const site = i === 0 || i === 1 || i === 3 || i === 5 || i === 8 || i === 10 ? 'tech' : 'codes';
       crop(node, site + '-' + theme, 3, 1, 0, 1, .79, .34);
     } else if (theme === 'dream') {
@@ -79,7 +83,7 @@
   function paintScene(img, id) {
     if (!img?.parentElement) return;
     const picked = document.documentElement.dataset.theme;
-    const theme = sets.includes(picked) ? picked : 'dream';
+    const theme = sets.includes(picked) ? picked : 'vale';
     const [name, inset] = topics.get(id) ?? [rows.includes(id) ? id : 'feed'];
     const i = rows.indexOf(name);
     let frame = img.parentElement;
@@ -100,7 +104,7 @@
     frame.querySelector('.reader-blackout')?.remove();
     scene(img, theme, i);
     const portrait = theme === 'hunter' || theme === 'punk';
-    if (inset !== undefined || (portrait && i > 0 && i < 11)) {
+    if (theme !== 'vale' && (inset !== undefined || (portrait && i > 0 && i < 11))) {
       const detail = span('reader-detail');
       const strip = span('reader-cell');
       if (inset === undefined) {

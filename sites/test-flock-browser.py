@@ -218,6 +218,10 @@ def exercise(amber, indigo, origin):
     publish(amber, note)
     expect(commons(amber).locator(".photo-draft")).to_have_count(0)
     press(amber.locator('header a[href="#boards"]'))
+    press(amber.locator('a[data-topic="messages"]').first)
+    expect(commons(amber).locator('#public-warning')).to_contain_text("This board is public.")
+    expect(commons(amber).locator('#ink')).to_have_attribute('aria-describedby','public-warning')
+    press(amber.locator('header a[href="#boards"]'))
     press(amber.locator('a[data-topic="threads"]').first)
     expect(commons(amber).locator("#ink")).to_be_in_viewport()
     topic = "Did anyone see three crows at sunrise?"
@@ -309,7 +313,7 @@ def run(browser, width, height):
             guest.goto(origin + "/#journal")
             photo_check(guest, entry(guest, topic), 2, "The Journal at sunrise")
             portrait(guest)
-            expect(guest.locator("html")).to_have_attribute("data-theme", "dream")
+            expect(guest.locator("html")).to_have_attribute("data-theme", "vale")
             expect(commons(guest).locator("#ink, [data-act=like], [data-act=follow]")).to_have_count(0)
         finally:
             guest.context.close()

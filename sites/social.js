@@ -168,18 +168,20 @@
         <a target="_top" href="/signout-with-chatgpt?return_to=%2F">Sign out</a></div></section>`;
     }
     function guest() {
-      return '<div class="guest"><p>'+(state.signedIn?'Pick a public name before your first post.':'Join the conversation. Your email stays private.')+'</p>'+
+      return '<div class="guest"><p>'+(state.signedIn?'Pick a public name before your first post.':'Read freely. Sign in to post or reply. Your website name is separate from an NFT username.')+'</p>'+
         (state.signedIn?'<a href="#journal/profile" class="primary">Create profile</a>':signIn)+'</div>';
     }
     function composer() {
-      if (!state.me) return guest();
+      const whispers = (state.focus?.board || board) === 'messages';
+      const notice = whispers ? '<p class="public-warning" id="public-warning"><strong>This board is public.</strong> Anyone can read posts and replies here. Encrypted messages are available in the local app.</p>' : '';
+      if (!state.me) return notice + guest();
       if (view==='post' && !board && (!state.focus || state.focus.removed)) return '';
       const value = draft().body;
       const verb = state.focus ? 'Reply' : 'Post';
       return `<div class="writing-desk">
         <label for="ink">${avatar(state.me)} @${escape(state.me.name)} <small>${state.focus?'Reply to @'+escape(state.focus.name):'Write in '+escape(label(board||'feed'))}</small></label>
-        ${board==='messages' ? '<p>This is a public board about Whispers. Keep private messages in the encrypted local app.</p>' : ''}
-        <textarea rows="3" id="ink" placeholder="What’s on your mind?" dir="auto">${escape(value)}</textarea>
+        ${notice}
+        <textarea rows="3" id="ink" ${whispers ? 'aria-describedby="public-warning"' : ''} placeholder="What’s on your mind?" dir="auto">${escape(value)}</textarea>
         <div id="attached-photos"></div>
         <input type="file" id="photo-files" hidden multiple accept="image/jpeg,image/png,image/webp">
         <div class="note-actions"><button type="button" data-act="attach" aria-describedby="photo-help">

@@ -25,7 +25,7 @@ body, h1, h2, p, blockquote, fieldset, dl, dd { margin: 0 }
 [data-theme=gilgamesh], [data-preset=gilgamesh] { --neon: #ff724a }
 [data-theme=enkidu], [data-preset=enkidu] { --neon: #a789ff }
 [data-theme=shiba], [data-preset=shiba] { --neon: #ff68bc }
-[data-preset=dream], [data-preset=xubu] { --neon: #39ff77 }
+[data-preset=vale], [data-preset=dream], [data-preset=xubu] { --neon: #39ff77 }
 [data-theme=hunter], [data-preset=hunter], [data-unlock=hunter] { --neon: #c1e7ff }
 body { background: radial-gradient(ellipse 56rem 39rem at 69% 10rem,var(--rule),transparent) }
 .wrap { width: min(89%, 1170px); margin: auto }
@@ -110,6 +110,8 @@ p + p, h2 + p, h2 + dl { margin-top: 1.1rem }
   filter: contrast(1.055) saturate(1.08);
   mask-image: linear-gradient(0deg,transparent 0%,black 26%,black 86%,#000b);
 }
+.scene img[src$="-vale.webp"] { object-position: 74% center; filter: none }
+.mast .scene img[src$="-vale.webp"] { object-position: 65% center }
 .scene::before {
   content: ""; position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(35deg,var(--night) 18%,transparent 58%);

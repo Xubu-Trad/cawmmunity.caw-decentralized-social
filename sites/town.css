@@ -26,7 +26,9 @@ header nav a:hover { color:var(--shine) }
 }
 .reader-local { border-top:1px solid var(--seam); padding:1.45rem 0; margin-top:1.6rem }
 .reader-local div { flex:1 1 21rem }
-.reader-local small { display:block; max-width:53ch }
+.reader-local small { display:block; max-width:63ch; margin-top:.3rem; line-height:1.5 }
+.commons .public-warning { border-inline-start:2px solid var(--gold); padding:.4rem .85rem; margin:.65rem 0; color:var(--paper, #f1ecda); line-height:1.5 }
+.commons .public-warning strong { color:var(--gold) }
 .reader-local label { font-size:.92rem; color:var(--fog) }
 .reader-local input { width:6.2rem }
 .live-grid { display:grid; grid-template-columns:minmax(0,2.25fr) minmax(15rem,1fr); align-items:start; gap:clamp(2rem,5vw,4rem); padding:1.8rem 0 }

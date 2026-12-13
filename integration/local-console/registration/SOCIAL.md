@@ -24,7 +24,8 @@ Run `python3 test-live-boards.py --separate-relay` from this directory on a fres
 
 Start the [combined disposable deployment](OPERATOR.md#use-one-wallet-across-the-runtime-deployment) and visit [Hunter’s Journal](http://127.0.0.1:34736/). Reading it requires no account. Choose **Wallet** to connect a disposable signer, obtain test funds and register a name. Return to the feed. A name points to the current NFT owner. The wallet balance in the header and the balance credited to a username in its profile are separate.
 
-- Use **Customize colors** beside the wallet to pick an accent, type a six-digit hex color or reset neon green. The preference stays with this browser origin. The default 11 scenes, the three digital crows and the glass panels follow the color. Discovered illustration collections keep their painted colors when you adjust the accent. Choose a saved collection under **Illustrations** to restore its matching accent. Reset green returns to the original illustrations and keeps the collection list. The browser stores collection names and preferences independently of the wallet and NFT. Very dark choices are lightened for text and actions.
+- New visitors start in **The Moonlit Vale**. Its twelve landscapes cover the Journal, wallet, tools and Boards without character insets. Under **Customize colors → Illustrations**, select **A Hunter’s Dream** to use the original portraits. Returning visitors keep their saved collection and unlocked artwork. **Reset green** restores the Vale and its neon green accent.
+- Pick an accent or type a six-digit hex color to tint the landscapes, digital crows and glass panels. Unlocked illustrations keep their painted colors. Dark accents are lightened for text and actions. The browser stores preferences for this local address independently of the wallet and NFT.
 - Choose **By page** for the Journal at standard height, alternating between ¾ and 1.2× on other views. Compact, Classic and Tall lock the whole site to ½, ¾ or 1.2×. Three small circuit crows cross the Journal once after the banner loads. Each writes an arc and one part of the CAW emblem. The mark drifts away as smoke and the canvas clears at 9.7 seconds. Tap the sky or focus the skywriting control and press Enter to stop or replay. Reduced motion disables autoplay.
 - **Latest** shows posts, public replies and reCAWs. **Following** filters activity by the names followed by the selected username. Open the author of any card to see their activity and connections. A username can change hands. An author label alone cannot establish who wrote a historical message.
 - Write up to 420 Unicode characters. Choose **Review** to read the payment and recipients. Approve only the needed allowance when prompted, then review the refreshed action and sign separately. Cancelling leaves the draft in that tab. **Wallet** retains transaction hashes and supports receipt rechecks. If a transaction times out, check its status before sending again.
@@ -68,7 +69,7 @@ node test-succession-store.mjs
 node test-succession-confirm.mjs
 node test-confirm-store.mjs
 node test-social-reader.mjs
-python3 test-panorama-browser.py  # checks skywriting and all six collections across 11 routes
+python3 test-panorama-browser.py  # 12 landscapes, 29 topics, original Dream, six unlocks and skywriting
 python3 test-social-browser.py --separate-relay
 ```
 

@@ -37,7 +37,8 @@ export function compileFunded(verifierCheckout) {
   for (const name of names) {
     const file = name + '.sol';
     sources[file] = {content:readFileSync(new URL(file, import.meta.url), 'utf8')};
-    settings.outputSelection[file] = {[name]:['abi','evm.bytecode.object','evm.deployedBytecode.object']};
+    settings.outputSelection[file] = {[name]:['abi','evm.bytecode.object','evm.deployedBytecode.object',
+      'evm.deployedBytecode.immutableReferences']};
   }
   const out = JSON.parse(solc.compile(JSON.stringify(inputs.social)));
   assert.deepEqual((out.errors ?? []).filter(e => e.severity === 'error'), []);

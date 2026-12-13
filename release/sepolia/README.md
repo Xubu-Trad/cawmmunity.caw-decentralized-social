@@ -1,16 +1,32 @@
-# Sepolia social rehearsal
+# Funded usernames · Sepolia rehearsal
 
-**Local rehearsal passed. Public Sepolia is BLOCKED.** The [offline plan](candidate.json) has no RPC endpoint, signer, public deployment or activation switch. Local receipts from Anvil with chain ID 11155111 do not establish a public checkpoint. The [browser simulation](../../public/deployment.json) remains separate.
+**Public Sepolia is BLOCKED.** The [version 3 candidate](candidate.json) packages the funded account, wallet and browser sources for local review. It provides no public RPC endpoint, signer, contract address or activation switch. A local node using chain ID 11155111 cannot establish a public checkpoint.
 
 | Host | Purpose |
 | --- | --- |
-| `cawmmunity.tech` | Public project home and interactive fee calculator |
+| `cawmmunity.tech` | Hosted Journal, public boards and fee calculator. Website accounts and posts use the hosting database. |
 | `cawmmunity.codes` | Developer guide and local receipt file checker |
 | `testnet.cawmmunity.tech` | Proposed application host, unconfigured |
 
 Neither [site package](../../sites/README.md) needs wallet access. Reproduction works independently of both hosts.
 
-## Reproduce
+## What changed
+
+The proposed deployment has four contracts. Deploy **TestCaw**, then **CawUsernameRegistration** with the test token, then **FundedNames** with that registry. Each **FundedWallet** binds its public key and fresh deployment domain to the selected ledger. Funded operations use `FundedNameTrialV1`. The inherited token transfer uses `CommunityCawTransferV4`. The maximum authorization window is one day.
+
+The ledger records a post's author when it publishes the post. It credits later reactions to the same NFT account while preserving the historical writer. The account carries its liquid credit, staked principal and lifetime earnings through a sale. The earnings are already included in credit until spent, staked or withdrawn. Counting them a second time overstates the account.
+
+All names held by the payer are excluded from staking rewards. A payment needs eligible stake. The weighted tree keeps the exact total in raw units, carrying division remainders until a weight change. Rounding can give an individual name a few different raw units from one direct proportional division. The [42-name exercise](../../integration/local-console/registration/lifecycle/README.md#reproduce-the-larger-pool) runs on the separate 1337 fixture. The browser reader still caps history at 64 profiles, 64 publications and reCAWs combined, and 512 funded actions.
+
+| Exercise | What to inspect | Boundary |
+| --- | --- | --- |
+| [Funded handoff and replay](funded-rehearsal.mjs) | Two names fund and stake. One transfers to an ML-DSA-65 wallet. Check post-sale earnings, rejection of the seller's withdrawal and the stale target epoch, and final withdrawals on both nodes. | Two local Anvil processes under one operator, chain 11155111 and tCAW. |
+| [Browser handoff](../../integration/local-console/registration/test-funded-browser.py) | Three browser profiles register, fund, post, react and transfer the name on desktop and touch viewports. | Local Anvil 1337 with captured CAW code, disposable signing accounts and a different runtime. |
+| [Website](../../sites/README.md) | Community posting, photos and profile feedback. | A website handle grants no NFT or wallet authority. |
+
+The browser still needs a public network adapter and independently verified deployment information. Keep its local network checks intact. The [static preview](../../public/deployment.json) and hosted Journal do not sign for either chain.
+
+## Reproduce the funded candidate
 
 Start from the reviewed commit on Linux with Node 24.20.0 and Anvil 1.5.1. The two lockfiles pin the compiler and libraries. Use a fresh directory for the external verifier. The harness verifies both imported verifier source hashes before compilation. It starts its own loopback node, uses temporary accounts and takes no private key or remote RPC arguments.
 
@@ -18,12 +34,35 @@ Start from the reviewed commit on Linux with Node 24.20.0 and Anvil 1.5.1. The t
 git rev-parse HEAD
 node --version
 anvil --version
+node --test release/sepolia/check.test.mjs
+node release/sepolia/check.mjs
 b=integration/local-console/registration
 npm ci --prefix integration/local-console --ignore-scripts
 npm ci --prefix "$b" --ignore-scripts
 verifier_dir=$(mktemp -d)
 git clone --quiet https://github.com/skalenetwork/mldsa-solidity.git "$verifier_dir"
 git -C "$verifier_dir" checkout --quiet 088fee22dcacfc788fbf79bcc1b62daf4f26a5cf
+node release/sepolia/funded-rehearsal.mjs "$verifier_dir" > funded-run.json
+~~~
+
+The [source gate](check.mjs) checks 27 shared and legacy inputs plus [105 funded inputs](funded-inputs.json). The second list covers the contract, local runtime, reader, signing interface, browser application code, styles and rehearsal scripts. Artwork and installed package files are outside this list. Use the locked installs and a checkout preserving LF line endings. Record the reported candidate SHA-256 alongside the Git revision.
+
+The rehearsal calls [the compiler checker](funded-build.mjs) before starting the chains. To check the compiler alone, run `node release/sepolia/funded-build.mjs "$verifier_dir"`. For each of the four contracts, compare SHA-256 over the raw creation bytes without constructor arguments, the zero-filled runtime template and the compact JSON ABI. Check every immutable offset and length against [the build record](funded-build.json). The rehearsal separately inspects deployed code and constructor bindings. The source gate alone never marks compiler outputs as verified.
+
+Use Python Playwright with Chromium installed for the separate local browser test. Each command starts its own disposable fixture.
+
+~~~sh
+node "$b/lifecycle/test-many.mjs" --turnover
+python3 "$b/test-funded-browser.py" --separate-relay
+~~~
+
+For maintainers preparing a **new** revision, `node release/sepolia/funded-inputs.mjs --refresh` updates the funded input list and its digest in the candidate. Inspect each changed file and both JSON diffs. This does not regenerate compiler evidence. Reviewers reproducing an existing build should stop at a mismatch and keep the error.
+
+## Earlier split-contract rehearsal
+
+The commands below reproduce earlier evidence using the same dependencies. The separate publishing pool, likes, reCAWs, follows, vault and custody paths remain available for comparison. The 32-member limit and 256-block first recognition window described here apply to those earlier contracts only.
+
+~~~sh
 node "$b/sepolia/test-registration.mjs"
 node "$b/sepolia/test-post-inclusion.mjs"
 node "$b/sepolia/social-build.mjs" "$verifier_dir" > standard-inputs.json
@@ -34,14 +73,14 @@ The [compiler profile](../../integration/local-console/registration/sepolia/soci
 
 Compare the two input hashes, token bytecode hashes, events, value deltas and assertions with [one disposable run](social-local.json). Hash each input's compact JSON.stringify bytes in the original key order with SHA-256. Fresh accounts, deployment identifiers, addresses, immutable values, dates and transaction hashes will vary. The harness checks deployed code against compiler templates outside declared immutable ranges and checks constructor links separately. A matching runtime cannot distinguish two deployments of identical code. Verify addresses, constructor inputs and a trusted chain checkpoint independently.
 
-## What ran
+### Earlier results
 
 - The [test-only asset](../../integration/local-console/registration/sepolia/TOKEN.md) has 18 decimals, a fixed reserve, no privileged minter and at most 10,000 one-time grants of 2 trillion tCAW per address. It has no redemption rights. One person may claim through many addresses. A [separate rehearsal](../../integration/local-console/registration/sepolia/registration-local.json) checked the chain restriction, a repeated claim, registration, NFT ownership, fee destination and exact approval.
 - The [proof suite](../../integration/local-console/registration/sepolia/POST_INCLUSION.md) covered singleton and two-transaction blocks and ten posts across a block of 258 transactions. It used a mock publisher. [Results](inclusion-local.json) include 15 rejected contract cases and four builder rejections. First recognition needs a canonical header within 256 blocks, both inclusion paths at the same index and one successful publication by the selected pool. The builder needs raw transactions and receipts. After recognition, both like and reCAW can read the stored author.
 - The [integrated run](../../integration/local-console/registration/sepolia/test-social.mjs) used the real staking publisher in the middle of a three-transaction block. It rejected the wrong index before recording the author. A separate gas payer relayed ML-DSA-65 transfer, registration, publication, like, reCAW, follow and username transfer. It checked exact tCAW deltas, native gas, zero residual approvals, retained social state, and six username-custody nonces. Another name carried 1,700 tCAW of vault credit through transfer. Former-owner and stale-epoch calls failed in simulation before the new owner's mined withdrawal. The full pool paid 32 members, refused a 33rd and reused a released slot.
 - The [paired V4 regression](../../integration/local-console/registration/quantum/paired-local.json) covers two local chain-1337 deployments with distinct immutable identifiers. Deploy fresh custody instances with independent nonzero domains. Reusing all signed context on a clone can preserve authorizations.
 
-## Check a post offline
+### Check an earlier post offline
 
 The [checkpoint walkthrough](MIXED_POST_CHECKPOINT.md) includes a second local deployment and its signed three-transaction block. It can be checked after the node stops. Verify the later checkpoint and contract addresses separately before relying on another operator's packet. That offline example checks inclusion and accounting only.
 
@@ -59,6 +98,6 @@ node release/sepolia/check.mjs
 node release/sepolia/check.mjs --require-ready
 ~~~
 
-The default checker returns 0 only for the expected blocked plan and 27 matching input hashes. Invalid input returns 1. The readiness command must return 2. The historical captured CAW source mismatch remains recorded. It is separate from the reproducible tCAW build.
+The default checker returns 0 only for the expected blocked plan and 132 matching input hashes. Invalid input returns 1. The readiness command must return 2. The historical captured CAW source mismatch remains recorded. It is separate from the reproducible tCAW build.
 
 Before a public trial, review this compiler profile, verifier, test asset and constructor bindings. Connect the public client to a reviewed deployment record, show all payment terms and prove it can select and verify canonical history. Resolve the public decisions. Require independent reproduction and approval of the proposed deployment before broadcasting. Record creation receipts, addresses, constructor arguments, immutable domains, runtime hashes and independently selected checkpoints. Repeat history recovery with another operator. No public transactions, public DM recovery, independent consensus or production readiness are claimed.

@@ -92,7 +92,8 @@ export function paintTopic(host, id) {
 
 function background(host, scene, inset) {
   const plate = illustrate(host, scene);
-  addInset(host, inset);
+  if (activeTheme() === 'vale') host.querySelector(':scope > .relic')?.remove();
+  else addInset(host, inset);
   const file = scene === 'feed' ? 'dream' : 'scene-' + (scene === 'forum' ? 'watch' : scene);
   // Do not fetch an entire second set of paintings behind opaque artwork.
   host.style.backgroundImage = plate || inset !== undefined ? 'none' : 'url("/' + file + '.png")';

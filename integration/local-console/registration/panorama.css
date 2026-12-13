@@ -15,10 +15,10 @@
 [data-scene=thread] { --eye:58% }
 [data-scene=feed] { --eye:28% }
 [data-scene=profile] { --eye:32% }
-[data-scene=wallet] { --image:url("./scene-wallet.png"); --eye:57% }
-[data-scene=watch] { --image:url("./scene-watch.png"); --eye:32% }
-[data-scene=checkpoint] { --image:url("./scene-checkpoint.png") }
-[data-scene=transfer] { --image:url("./scene-transfer.png"); --eye:24% }
+[data-theme=dream] [data-scene=wallet] { --image:url("./scene-wallet.png"); --eye:57% }
+[data-theme=dream] [data-scene=watch] { --image:url("./scene-watch.png"); --eye:32% }
+[data-theme=dream] [data-scene=checkpoint] { --image:url("./scene-checkpoint.png") }
+[data-theme=dream] [data-scene=transfer] { --image:url("./scene-transfer.png"); --eye:24% }
 #social[data-view] .mast { min-height:var(--scene-height); padding:16px 22px 16px 3.8%; border-color:color-mix(in srgb,var(--rim) 75%,var(--gilt)) }
 #social .mast::before,#social .mast::after { content:none }
 #social .mast .brand { position:relative; z-index:1; filter:drop-shadow(0 2px 6px #01070a); gap:7px }
@@ -119,6 +119,11 @@
   object-fit:fill; border:none; border-radius:0; padding:0;
 }
 .sky:has(.scene-plate) .panorama { visibility:hidden }
+[data-theme=vale] .sky .panorama { object-position:60% 50% }
+[data-theme=vale] :is(#social,.portal,body) .scene-plate img {
+  inset:0; width:100%; height:100%; object-fit:cover; object-position:60% 50%;
+  filter:var(--art-tone);
+}
 .sky::after { z-index:1 }
 .sky canvas { z-index:2 }
 .sky canvas[hidden],#social #palette [hidden] { display:none }
@@ -128,7 +133,8 @@
 #social #palette { width:min(94vw,438px); border-radius:7px; border:1px solid color-mix(in srgb,var(--light) 40%,#837555); background:linear-gradient(130deg,var(--accent-mist),transparent 50%),#050b0deF; box-shadow:0 20px 90px #000a; backdrop-filter:blur(19px) }
 #social #palette::backdrop { background:#010406ad; backdrop-filter:blur(5px) }
 #social #palette h2 { font:normal clamp(21px,5vw,26px)/1.24 Georgia,serif; color:#fbefdb; letter-spacing:.012em }
-#social #palette .sample { isolation:isolate; position:relative; height:clamp(68px,14vh,117px); overflow:hidden; margin:11px 0 17px; border-block:1px solid #c8a46a70; background:linear-gradient(90deg,#020507,transparent),url('./dream.png') 64% 30%/cover }
+#social #palette .sample { isolation:isolate; position:relative; height:clamp(68px,14vh,117px); overflow:hidden; margin:11px 0 17px; border-block:1px solid #c8a46a70 }
+#social #palette [data-collection=dream] { background:linear-gradient(90deg,#020507,transparent),url('./dream.png') 64% 30%/cover }
 #palette .sample>.circuit-crow { display:none }
 #palette .sample strong { position:absolute; inset:0; display:flex; align-items:end; padding:12px; z-index:1; color:#fff6e2; text-shadow:0 2px 6px black; font:normal 18px/1.2 Georgia,serif; background:linear-gradient(55deg,#000d,transparent 70%) }
 #social #palette .swatches { gap:6px; padding:0 2px; justify-content:space-between }

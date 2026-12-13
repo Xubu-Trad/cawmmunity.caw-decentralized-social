@@ -98,7 +98,7 @@ export function mountTheme(root){
     else code.setAttribute('aria-invalid','true');
   };
   code.onblur=()=>select(input.value,false);
-  get('reset-color').onclick=()=>applyCollection('dream');
+  get('reset-color').onclick=()=>applyCollection('vale');
   get('banner-size').onchange=e=>{clearSequence();setSize(e.target.value);};
   get('appearance').onclick=()=>{
     clearSequence();

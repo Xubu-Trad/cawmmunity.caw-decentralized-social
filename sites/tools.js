@@ -13,14 +13,14 @@ if (['cawmmunity.tech', 'cawmmunity.codes'].includes(location.hostname)) {
 // A theme changes the illustrations and ink, never the release or calculator inputs.
 function gallery() {
   const presets = new Map([
-    ['dream', 'A Hunter’s Dream'], ['hunter', 'A Hunters Dream 2'], ['xubu', 'Xubu Trad'], ['eileen', 'teh crow'],
+    ['vale', 'The Moonlit Vale'], ['dream', 'A Hunter’s Dream'], ['hunter', 'A Hunters Dream 2'], ['xubu', 'Xubu Trad'], ['eileen', 'teh crow'],
     ['punk', 'Neon Cryptopunk'],
     ['cipher', 'White Hat'], ['gilgamesh', 'Gilgamesh'], ['enkidu', 'Enkidu'], ['shiba', 'Shiba Inu']
   ]);
   const art = document.querySelector('[data-scene-art]');
-  const base = art.src.slice(0, -'dream.webp'.length);
+  const base = art.src.slice(0, -'vale.webp'.length);
   const companionArt = document.querySelector('.passage img');
-  const companionBase = companionArt.src.slice(0, -'dream.webp'.length);
+  const companionBase = companionArt.src.slice(0, -'vale.webp'.length);
   const originalAlt = art.alt;
   const toggle = document.querySelector('#theme-toggle');
   const modal = document.createElement('dialog');
@@ -41,7 +41,7 @@ function gallery() {
     return '#' + rgb.map(c=>Math.round(125+c*.51).toString(16).padStart(2,'0')).join('');
   }
   let saved, presses = 0;
-  const found = new Set(['dream']);
+  const found = new Set(['vale', 'dream']);
   try {
     const state = JSON.parse(localStorage.getItem(storageKey));
     if (Array.isArray(state?.found)) {
@@ -295,8 +295,11 @@ function gallery() {
     if (src !== art.src) art.src = src;
     const other = companionBase + id + '.webp';
     if (other !== companionArt.src) companionArt.src = other;
-    art.alt = id === 'dream' ? originalAlt : presets.get(id) +
+    art.alt = id === 'vale' ? originalAlt : presets.get(id) +
       (document.body.classList.contains('docs') ? ' studying a manuscript by candlelight.' : ' overlooking a moonlit city of spires.');
+    if (id === 'dream') art.alt = document.body.classList.contains('docs')
+      ? 'Two hunters consult a ledger beneath a green eclipse in a vaulted library.'
+      : 'A feathered hunter watches over a moonlit garden of white flowers.';
     if (id === 'hunter') art.alt = document.body.classList.contains('docs')
       ? 'A dark-haired hunter and a crow study a tablet in a moonlit observatory.'
       : 'A dark-haired hunter in a high black collar looks up as pages blow past a ruined abbey.';
@@ -313,7 +316,7 @@ function gallery() {
     } catch { /* The URL and links carry the choice when storage is unavailable. */ }
   }
   const id = presets.has(requested) && (requested !== 'hunter' || found.has(requested)) ? requested : saved;
-  select(id || 'dream', Boolean(id));
+  select(id || 'vale', Boolean(id));
   field('preview').src=art.src;
 }
 gallery();

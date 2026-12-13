@@ -20,7 +20,7 @@ def audit(browser, width, output):
     chapters = "feed following threads thread compose profile messages wallet transfer checkpoint watch forum".split()
     report = {}
     for theme in presets:
-        measured = page.evaluate("""async ({theme,ids,chapters})=>{
+        measured = page.evaluate(r"""async ({theme,ids,chapters})=>{
       const host=document.createElement('main');
       host.style.cssText='margin:0;padding:0;background:#06090b;display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:2px';
       document.body.replaceChildren(host);
@@ -47,6 +47,8 @@ def audit(browser, width, output):
             throw Error('Blank edge in '+theme+'/'+id);
           await decode(new URL(img.src).pathname);
           const detail=frame.querySelector('.reader-detail .reader-cell');
+          if(theme==='vale' && (detail || !/-(?:vale|vale\d+)\.webp$/.test(img.src)))
+            throw Error('Unexpected art in '+theme+'/'+id);
           if(detail)await decode(new URL(detail.style.backgroundImage.split('"')[1]).pathname);
           if(!chapters.includes(id))tile.remove();
           // Keep samples independent of the live theme-change observer.
@@ -61,13 +63,16 @@ def audit(browser, width, output):
     print("Inspected",len(report),"images",flush=True)
     for path, (w,h) in report.items():
         assert w >= 1145 and h >= 220, (path,w,h)
-        if path.startswith("/scene-"):
+        if '-vale' in path:
+            assert (w,h) == (1254,402), (path,w,h)
+        elif path.startswith("/scene-"):
             assert (w,h) in [(2172,724),(1145,1374)], (path,w,h)
-    assert sum(path.startswith('/scene-') for path in report) == 25, report.keys()
-    assert len(report) == 43
+    assert sum(path.startswith('/scene-') for path in report) == 35, report.keys()
+    assert len(report) == 55
+    assert len({path for path in report if '-vale' in path}) == 12
     assert not errors, errors
     page.close()
-    print("PASS", width, len(report), "native art assets, 9 presets, 12 chapters and 29 topics each")
+    print("PASS", width, len(report), "native art assets, 10 presets, 12 chapters and 29 topics each")
 
 
 if __name__=="__main__":

@@ -16,6 +16,10 @@ const names = ['tech', 'codes'];
 // Resolve the original-size artwork at build time. All distributed paths are
 // still relative to the website, including when opening the package offline.
 const native = new Map([['tech-dream','dream'],['codes-dream','scene-checkpoint']]);
+// Keep every landscape in its own image so a visit never loads a sprite of portraits.
+native.set('tech-vale','vale0');
+native.set('codes-vale','vale11');
+for (let i=1;i<=10;i++) native.set('scene-vale'+i, 'vale'+i);
 for (const [i,id] of ['following','threads','thread','compose','profile','messages',
   'wallet','transfer','checkpoint','watch'].entries()) {
   native.set('scene-dream'+(i||''),'scene-'+id);
@@ -29,7 +33,7 @@ const assets = ['crow.svg', 'ledger.svg', 'mark.svg', 'style.css', 'tools.js',
   'social.js', 'town.css', 'cinzel.woff2', 'cinzel-license.txt', 'hooded-crow.mp3',
   ...Array.from(native.keys()).filter(id=>id.startsWith('scene-')).map(id=>id+'.webp')];
 for (const site of names) {
-  for (const preset of ['dream', 'hunter', 'punk', 'xubu', 'eileen', 'cipher', 'gilgamesh', 'enkidu', 'shiba']) {
+  for (const preset of ['vale', 'dream', 'hunter', 'punk', 'xubu', 'eileen', 'cipher', 'gilgamesh', 'enkidu', 'shiba']) {
     assets.push(site + '-' + preset + '.webp');
   }
 }

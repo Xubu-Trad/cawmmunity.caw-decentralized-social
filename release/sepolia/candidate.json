@@ -1,5 +1,5 @@
 {
-  "schema": "caw-sepolia-preparation/2",
+  "schema": "caw-sepolia-preparation/3",
   "network": "ethereum-sepolia",
   "chainId": "0xaa36a7",
   "status": "BLOCKED",
@@ -41,45 +41,13 @@
       "deploymentBlockHash": null,
       "runtimeKeccak256": null
     },
-    "posts": {
+    "fundedNames": {
       "address": null,
       "deploymentTxHash": null,
       "deploymentBlockHash": null,
       "runtimeKeccak256": null
     },
-    "likes": {
-      "address": null,
-      "deploymentTxHash": null,
-      "deploymentBlockHash": null,
-      "runtimeKeccak256": null
-    },
-    "recaw": {
-      "address": null,
-      "deploymentTxHash": null,
-      "deploymentBlockHash": null,
-      "runtimeKeccak256": null
-    },
-    "follow": {
-      "address": null,
-      "deploymentTxHash": null,
-      "deploymentBlockHash": null,
-      "runtimeKeccak256": null
-    },
-    "vault": {
-      "address": null,
-      "deploymentTxHash": null,
-      "deploymentBlockHash": null,
-      "runtimeKeccak256": null
-    },
-    "transferCustody": {
-      "address": null,
-      "deploymentTxHash": null,
-      "deploymentBlockHash": null,
-      "runtimeKeccak256": null,
-      "deploymentDomain": null,
-      "keyHash": null
-    },
-    "usernameCustody": {
+    "fundedWallet": {
       "address": null,
       "deploymentTxHash": null,
       "deploymentBlockHash": null,
@@ -89,7 +57,8 @@
     }
   },
   "custody": {
-    "format": "V4",
+    "format": "FundedNameTrialV1",
+    "transferFormat": "CommunityCawTransferV4",
     "deploymentDomain": "immutable-nonzero-bytes32-per-deployment",
     "maxWindowSeconds": 86400
   },
@@ -131,7 +100,8 @@
       "integration/local-console/registration/sepolia/test-post-inclusion.mjs": "548461f9c7cc0f3974110744ebce470ae0ce9904a2539894d7ba8008d346211d",
       "integration/local-console/registration/sepolia/test-registration.mjs": "42586739b4f20eba0e7677cee90cc17332aeb4b7c2996b38567004357699f564",
       "integration/local-console/registration/sepolia/test-social.mjs": "54031b8cf116b092227712283f2c142609995145022e0a6d95017f3ea296a291"
-    }
+    },
+    "fundedInputsSha256": "ba4554a7a5e0862dc40d35e9193467ed5c15d56fede0221b05f4971122b3997a"
   },
   "rehearsal": {
     "chainId": 11155111,
@@ -142,7 +112,29 @@
     "testTokenCreationHash": "0x29c8dc67f3d57c6c97060b0552358c460987d4a7fa75ff11f4b98b46ffd4ce4c",
     "grants": 10000,
     "grantTokens": "2000000000000",
-    "firstRecognition": "matching-transaction-and-receipt-index",
-    "headerWindow": 256
+    "deploymentOrder": [
+      "TestCaw",
+      "CawUsernameRegistration",
+      "FundedNames",
+      "FundedWallet"
+    ],
+    "publication": "ledger-author-at-publication",
+    "staking": "weighted-tree-excludes-paying-owner",
+    "earnings": "credited-to-current-name",
+    "browserChainId": 1337,
+    "publicWalletTested": false,
+    "feeUnits": "whole-tCAW",
+    "fees": {
+      "publish": 5000,
+      "like": 2000,
+      "reCAW": 4000,
+      "follow": 30000
+    },
+    "direct": {
+      "publish": 0,
+      "like": 1600,
+      "reCAW": 2000,
+      "follow": 24000
+    }
   }
 }

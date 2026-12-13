@@ -1,0 +1,135 @@
+{
+  "scope": "Two local Anvil nodes, one operator",
+  "chainId": 11155111,
+  "publicSepolia": "NOT RUN",
+  "independentOperator": false,
+  "consensusVerified": false,
+  "finalityVerified": false,
+  "candidateSha256": "dc7bc0f76f96e9b26eb0f739e9a38a5e191812feb237a6608dea0121bc550bb8",
+  "genesisHash": "0x881bae04f97f2cf9581d7718c2ac6bf326ec5d5d779a0075a377e76aa0cbcc92",
+  "genesisSha256": "fda5e7c5a55ae3d9bcfcf40bf568572e7f744c7a564586097bc8e951628c5b84",
+  "contracts": {
+    "TestCaw": {
+      "address": "0x005c0764B325246256361804363BAfb891CCC22d",
+      "tx": "0xd528326f6182030f1a49df52af081529ae0846318497317ab6f8f3e819fe5322",
+      "block": 1,
+      "blockHash": "0xd60fb3628e70d92c2f521417f985561451911155b5657680e9412d7869448137",
+      "runtimeKeccak256": "0x00509ca7bafaa5dd4b946522dd8c4c6f341eb73306120262525e0c225263c37f"
+    },
+    "CawUsernameRegistration": {
+      "address": "0x5B524BbEbaD62A22a55bAd806a0715D982DcEb95",
+      "tx": "0x7543dba11c1b5174c856924a1124499f30315ec77d8cf8a3c05e24b21528a3f7",
+      "block": 2,
+      "blockHash": "0x049736de49f432780d72b8235101d5a2d6aa66b9e76debb7a6c02681d0bb64ff",
+      "runtimeKeccak256": "0xcae38248c8d7f1eb8934b967b8e821535be1b1c644ff90e01e93750173ec0cdb"
+    },
+    "FundedNames": {
+      "address": "0xb645BF1caf7dc2f0F66aeAEa689E4A19f558A86F",
+      "tx": "0xc0f4019e316e9fa3b963c9d0181dd414307fecf1acfcdc5a77e887bdee316c66",
+      "block": 3,
+      "blockHash": "0xac67d72f0324e3cae97f29c80f6793eb7a3490f5b86432da36c9f99eea10115f",
+      "runtimeKeccak256": "0x1b33f2a2acbd2254714fa29ae60bfd0f57e3a8550b58b32a53a0328c26ada8a8"
+    },
+    "FundedWallet": {
+      "address": "0xA16ecbC308e6387d3c17962fBCD31D10284e0319",
+      "tx": "0x858c0ec15010bff55ae3bda4ba6464815bbc0a094415b78a1f5ec587108a70f4",
+      "block": 4,
+      "blockHash": "0xa909dde5c6b422be0fedcc80bb32c33d850f4c8ef7ed68dc677d61ad42e3b84a",
+      "runtimeKeccak256": "0xc0ebf21b80c83ad93e792a2f259e771a518901fae926fca82dddcc777fb78ad7"
+    }
+  },
+  "replayedBlocks": 29,
+  "signedTransactions": 29,
+  "rejected": [
+    "former owner withdrawal",
+    "old recipient epoch"
+  ],
+  "blockSummarySha256": "83474bcc76da11970cf95c995c600fa092f30bcccc2e9c71dec02ba02098bde7",
+  "finalHash": "0x8025a58574de8f2e7075f084319667d7ddedcaecdc54ee905c431b6a65ba1e85",
+  "accounts": {
+    "funded": {
+      "epoch": 1,
+      "credit": 79900,
+      "stake": 100,
+      "direct": 0,
+      "rewards": 0,
+      "peerCredit": 64900,
+      "peerStake": 100,
+      "backing": 145000,
+      "withdrawn": 0
+    },
+    "seller": {
+      "epoch": 1,
+      "credit": 109900,
+      "stake": 100,
+      "direct": 24000,
+      "rewards": 11000,
+      "peerCredit": 34900,
+      "peerStake": 100,
+      "backing": 145000,
+      "withdrawn": 0
+    },
+    "inherited": {
+      "epoch": 2,
+      "credit": 109900,
+      "stake": 100,
+      "direct": 24000,
+      "rewards": 11000,
+      "peerCredit": 34900,
+      "peerStake": 100,
+      "backing": 145000,
+      "withdrawn": 0
+    },
+    "unchanged": {
+      "epoch": 2,
+      "credit": 109900,
+      "stake": 100,
+      "direct": 24000,
+      "rewards": 11000,
+      "peerCredit": 34900,
+      "peerStake": 100,
+      "backing": 145000,
+      "withdrawn": 0
+    },
+    "laterEarnings": {
+      "epoch": 2,
+      "credit": 115900,
+      "stake": 100,
+      "direct": 27600,
+      "rewards": 13400,
+      "peerCredit": 28900,
+      "peerStake": 100,
+      "backing": 145000,
+      "withdrawn": 0
+    },
+    "withdrawn": {
+      "epoch": 2,
+      "credit": 0,
+      "stake": 0,
+      "direct": 27600,
+      "rewards": 13400,
+      "peerCredit": 33900,
+      "peerStake": 100,
+      "backing": 34000,
+      "withdrawn": 111000
+    },
+    "closed": {
+      "epoch": 2,
+      "credit": 0,
+      "stake": 0,
+      "direct": 27600,
+      "rewards": 13400,
+      "peerCredit": 0,
+      "peerStake": 0,
+      "backing": 0,
+      "withdrawn": 111000
+    }
+  },
+  "unit": "whole tCAW",
+  "checkpoint": {
+    "height": 27,
+    "hash": "0x838641a2a8097bd4c50d221dca09c555ea8120abe0cf34b8ca0d6f1b5af663a8",
+    "depth": 2,
+    "withdrawalTx": "0x402a02e852f6a0095c204cb57f0ac56b1d2339f207129e72e832f081cf831ebf"
+  }
+}

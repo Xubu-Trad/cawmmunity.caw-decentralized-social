@@ -123,6 +123,7 @@ for(const name of ['boards','live']){
 }
 for(let n=0;n<3;n++)files.set('/relic'+n+'.png',['image/png','./relic'+n+'.png']);
 files.set('/dream.png',['image/png','./dream.png']);
+for(let n=0;n<12;n++)files.set('/vale'+n+'.webp',['image/webp','./web-art/vale'+n+'.webp']);
 for(const view of ['following','threads','thread','profile','messages','compose','wallet','transfer','watch','checkpoint']){
   files.set('/scene-'+view+'.png',['image/png','./scene-'+view+'.png']);
 }

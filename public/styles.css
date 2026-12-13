@@ -64,3 +64,12 @@ dialog{border:3px double #94dcaa;border-radius:0;background:#06180e;padding:25px
 @media(max-width:350px){.brand-name{font-size:21px;letter-spacing:-.7px}.brand-sub{font-size:8px}.app-page .brand-symbol{width:33px;height:33px;flex-basis:33px}.app-page .masthead{padding:19px 11px}.app-page #navigation .nav-button{font-size:10px}.commons-filters{grid-template-columns:minmax(0,1fr) 108px}.commons-search,.commons-view{font-size:10px;padding:7px}.detail-row{flex-wrap:wrap}.message-actions .text-action{font-size:9px;padding:6px}.compose-meta .small{max-width:128px}}
 @media(prefers-reduced-motion:reduce){body::after{display:none}}
 @media(forced-colors:active){body::after{display:none}.app-page .shell,.card,.participant-lane,.draft-terminal,.inspector-block,dialog{background:Canvas!important;border:1px solid CanvasText!important;box-shadow:none}.terminal-titlebar,.lane-header,.lane-selected .lane-header,.inspector-title,.draft-header,.dialog-top{background:Canvas;color:CanvasText;border-color:CanvasText}.app-page .nav-button.active,.button.primary,.app-page .page-header{background:Highlight;color:HighlightText;border-color:Highlight;box-shadow:none}.app-page .page-header h1,.app-page .page-header .eyebrow,.local-pill{color:HighlightText}.brand-symbol{filter:none}body,h1,h2,h3,.brand-name,.inspector-balance{text-shadow:none}}
+/* The standalone simulation shares the name and faint background mark. */
+@media (forced-colors:none){
+  .app-page main,.website-page .welcome-window{position:relative;isolation:isolate}
+  .app-page main::before,.website-page .welcome-window::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:url("./caw-symbol.png") center 22% / min(65%,440px) auto no-repeat;
+    filter:grayscale(1) sepia(1) hue-rotate(83deg) saturate(5);opacity:.05
+  }
+}

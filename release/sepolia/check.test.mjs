@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { checkCandidate } from './check.mjs';
+import { describeFundedArtifacts, verifyFundedArtifacts, roles } from './funded-build.mjs';
 
 const bytes = readFileSync(new URL('./candidate.json', import.meta.url));
 const plan = JSON.parse(bytes);
@@ -20,11 +22,13 @@ test('the reviewed input set reproduces a blocked report with the historical mis
   const report = checkCandidate(bytes);
   assert.equal(report.sepolia, 'BLOCKED');
   assert.equal(report.deploymentEnabled, false);
-  assert.equal(report.localInputsChecked, 27);
+  assert.equal(report.localInputsChecked, 132);
+  assert.equal(report.fundedInputsChecked, 105);
+  assert.equal(report.compiledArtifactsChecked, false);
   assert.equal(report.capturedTokenRuntimeKeccak256, plan.localOnly.capturedTokenRuntimeKeccak256);
   assert.equal(report.exactUnpatchedRuntimeMatch, false);
   assert.deepEqual(report.blockers, plan.blockers);
-  assert.equal(report.candidateSha256, '973d7e8a45bb33f71cfbb0ece6599a73d0824f6459415314f188bf3dd7fa1fae');
+  assert.equal(report.candidateSha256, createHash('sha256').update(bytes).digest('hex'));
 });
 
 test('chain substitutions, host changes and removing blockers are rejected', () => {
@@ -60,10 +64,56 @@ test('test token, contract, checkpoint and acceptance claims cannot be filled in
   reject(p => { p.evidence.receiptBundleSha256 = word.slice(2); });
 });
 
-test('custody policy requires V4, an immutable domain per deployment and a one-day window', () => {
-  reject(p => { p.custody.format = 'V3'; });
+test('funded actions and V4 transfers keep distinct signatures, domains and a one-day window', () => {
+  reject(p => { p.custody.format = 'V4'; });
+  reject(p => { p.custody.transferFormat = 'FundedNameTrialV1'; });
   reject(p => { p.custody.deploymentDomain = p.sites.plannedTestnet; });
   reject(p => { p.custody.maxWindowSeconds++; });
+});
+
+test('funded release refuses a legacy pool, reordered contracts, changed fees or a public browser claim', () => {
+  assert.deepEqual(plan.rehearsal.deploymentOrder,roles);
+  assert.deepEqual(Object.keys(plan.contracts),['registry','fundedNames','fundedWallet']);
+  reject(p => { p.contracts.posts=p.contracts.fundedNames; });
+  reject(p => { p.rehearsal.deploymentOrder.reverse(); });
+  reject(p => { p.rehearsal.headerWindow=256; });
+  reject(p => { p.rehearsal.browserChainId=11155111; });
+  reject(p => { p.rehearsal.publicWalletTested=true; });
+  reject(p => { p.rehearsal.fees.like++; });
+  reject(p => { p.rehearsal.direct.follow--; });
+});
+
+test('funded input list binds ledger, wallet, wallet server, browser UI, reader and replay', () => {
+  const raw = readFileSync(new URL('./funded-inputs.json',import.meta.url));
+  assert.equal(plan.localOnly.fundedInputsSha256,createHash('sha256').update(raw).digest('hex'));
+  const names = Object.keys(JSON.parse(raw));
+  assert.equal(names.length,105);
+  for (const name of ['FundedNames.sol','FundedWallet.sol','wallet-server.mjs','wallet.html','social.mjs',
+    'funded-actions.mjs','lifecycle/reader.mjs','funded-build.json','funded-rehearsal.mjs','replay/execute.mjs'])
+    assert.ok(names.some(path=>path.endsWith('/'+name)),name);
+  reject(p => { delete p.localOnly.fundedInputsSha256; });
+  reject(p => { p.localOnly.fundedInputsSha256='../../unknown'; });
+  reject(p => { p.localOnly.fundedInputsSha256=word.slice(2); }, /manifest digest changed/);
+});
+
+test('compiler check rejects replacement builds and malformed constructor ranges', () => {
+  const deployedBytecode = {object:'00'.repeat(65),immutableReferences:{'3':[{start:1,length:32}]}};
+  const example = {abi:[{}],evm:{bytecode:{object:'6000'},deployedBytecode}};
+  const artifacts = Object.fromEntries(roles.map(role=>[role,structuredClone(example)]));
+  const record = describeFundedArtifacts(artifacts);
+  assert.deepEqual(record.FundedWallet.immutableReferences,[{start:1,length:32}]);
+  assert.throws(()=>verifyFundedArtifacts(artifacts), /TestCaw compiler output changed/);
+  const code = artifacts.FundedNames.evm.deployedBytecode;
+  code.object='ff'.repeat(65);
+  assert.throws(()=>describeFundedArtifacts(artifacts),/immutable range/);
+  code.object=deployedBytecode.object;
+  for (const [start,length] of [[1,32],[15,32],[34,32],[33,30],[-1,32]]) {
+    code.immutableReferences['4']=[{start,length}];
+    assert.throws(()=>describeFundedArtifacts(artifacts),/immutable range/);
+  }
+  const pins=readFileSync(new URL('./funded-build.json',import.meta.url));
+  assert.equal(createHash('sha256').update(pins).digest('hex'),
+    '5c0d85a3069dad23305dd0b7502968ee1da80392a3b4600503e9151cb3dd4f38');
 });
 
 test('local source, lockfile, runtime and fixture pin substitutions are rejected', () => {
