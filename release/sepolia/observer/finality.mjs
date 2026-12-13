@@ -91,35 +91,55 @@ function signed(record,keys,expected,now) {
   return {sig,att,fin,participants:voters.length,finalized:hex(finalized)};
 }
 
-export function verifyFinality(trustedRoot,{bootstrap,update,execution,transitions=[]},now) {
+// Each successor closes over keys proved by the preceding committee. No
+// deserialization of cached public keys as a trusted input on restart.
+export function startCommittee(trustedRoot,bootstrap) {
   bytes(trustedRoot);
-  check(Number.isSafeInteger(now),'time window');
   check(bootstrap.version==='gloas','unsupported fork');
   const start=bootstrap.data;
   const base=number(start.header.beacon.slot);
   check(hex(beacon(start.header))===trustedRoot,'trusted root');
-  let keys=committeeKeys(start.current_sync_committee,2945,start.current_sync_committee_branch,start.header.beacon.state_root);
-  const first=period(base);
-  const u=update.data;
-  const count=period(number(u.signature_slot))-first;
+  const initial=committeeKeys(start.current_sync_committee,2945,start.current_sync_committee_branch,start.header.beacon.state_root);
+  function committee(current,keys) {
+    return Object.freeze({
+      period:current,base,
+      advance(step,now) {
+        check(Number.isSafeInteger(now),'time window');
+        const proof=signed(step,keys,current,now);
+        check(proof.fin>=base && (proof.fin!==base || proof.finalized===trustedRoot),'transition checkpoint');
+        const t=step.data;
+        const next=committeeKeys(t.next_sync_committee,2946,t.next_sync_committee_branch,t.attested_header.beacon.state_root);
+        const rotation={from:current,to:current+1,signatureSlot:proof.sig,participants:proof.participants,
+          finalizedSlot:proof.fin,finalizedRoot:proof.finalized};
+        return {rotation,next:committee(current+1,next)};
+      },
+      verify(update,execution,now) {
+        check(Number.isSafeInteger(now),'time window');
+        const {sig,att,fin,participants,finalized}=signed(update,keys,current,now);
+        check(fin>base,'slot order');
+        check(now-(genesis+fin*12)<=3600,'time window');
+        const block=verifySepoliaHeader(execution,{now,hash:update.data.finalized_header.execution_block_hash,maxAgeSeconds:7200});
+        check(block.timestamp<genesis+fin*12,'execution parent time');
+        return {chainId:11155111,trustedRoot,bootstrapSlot:base,signatureSlot:sig,attestedSlot:att,
+          participants,committeeSize:512,finalizedSlot:fin,finalizedBeaconRoot:finalized,
+          executionBlock:block.number,executionHash:block.hash,committeeSignatureVerified:true,
+          lightClientFinalityRelativeToRoot:true,initialTrustEstablished:false,executionReplayed:false,
+          deploymentEnabled:false};
+      }
+    });
+  }
+  return committee(period(base),initial);
+}
+
+export function verifyFinality(trustedRoot,{bootstrap,update,execution,transitions=[]},now) {
+  let current=startCommittee(trustedRoot,bootstrap);
+  const count=period(number(update.data.signature_slot))-current.period;
   check(Array.isArray(transitions) && count>=0 && count<=2 && transitions.length===count,'transition count');
   const rotations=[];
-  for(let i=0;i<count;i++) {
-    const step=transitions[i], t=step.data;
-    const proof=signed(step,keys,first+i,now);
-    check(proof.fin>=base && (proof.fin!==base || proof.finalized===trustedRoot),'transition checkpoint');
-    keys=committeeKeys(t.next_sync_committee,2946,t.next_sync_committee_branch,t.attested_header.beacon.state_root);
-    rotations.push({from:first+i,to:first+i+1,signatureSlot:proof.sig,participants:proof.participants,
-      finalizedSlot:proof.fin,finalizedRoot:proof.finalized});
+  for(const step of transitions) {
+    const {next,rotation}=current.advance(step,now);
+    current=next;
+    rotations.push(rotation);
   }
-  const {sig,att,fin,participants,finalized}=signed(update,keys,first+count,now);
-  check(fin>base,'slot order');
-  check(now-(genesis+fin*12)<=3600,'time window');
-  const block=verifySepoliaHeader(execution,{now,hash:u.finalized_header.execution_block_hash,maxAgeSeconds:7200});
-  check(block.timestamp<genesis+fin*12,'execution parent time');
-  return {chainId:11155111,trustedRoot,bootstrapSlot:base,signatureSlot:sig,attestedSlot:att,
-    rotations,participants,committeeSize:512,finalizedSlot:fin,finalizedBeaconRoot:finalized,
-    executionBlock:block.number,executionHash:block.hash,committeeSignatureVerified:true,
-    lightClientFinalityRelativeToRoot:true,initialTrustEstablished:false,executionReplayed:false,
-    deploymentEnabled:false};
+  return {...current.verify(update,execution,now),rotations};
 }

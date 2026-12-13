@@ -1,27 +1,5 @@
-import {readFileSync} from 'node:fs';
-import {parseBoundedJson} from '../../../public/bounded-json.mjs';
+import {read,rpc,fetchAnchor,lightClient as base} from './transport.mjs';
 import {verifyRotation,verifyWitnesses} from './witnesses.mjs';
-
-async function read(url,body) {
-  const response=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(18000),
-    headers:{accept:'application/json',...(body?{'content-type':'application/json'}:{})},
-    ...(body?{method:'POST',body:JSON.stringify(body)}:{})});
-  if(!response.ok) throw Error('Provider returned '+response.status);
-  const parts=[];
-  let size=0;
-  for await (const bytes of response.body) {
-    if((size+=bytes.length)>1048576) throw Error('Oversize response');
-    parts.push(bytes);
-  }
-  return parseBoundedJson(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(parts)));
-}
-
-async function rpc(method,params) {
-  const reply=await read('https://rpc.sepolia.ethpandaops.io',{
-    method,jsonrpc:'2.0',id:1,params});
-  if(reply.id!==1 || reply.jsonrpc!=='2.0' || 'error' in reply || !reply.result) throw Error('Invalid RPC response');
-  return reply.result;
-}
 
 async function main(args) {
   const [mode,root,s,b]=args;
@@ -30,14 +8,8 @@ async function main(args) {
     throw Error('Use --live <trusted beacon root> <beacon slot> <child execution block number>');
   const slot=Number(s), child=Number(b);
   // Consult both witnesses before requesting proof material from Lodestar.
-  const [beacon,chain,block,finalized]=await Promise.all([
-    read('https://ethereum-sepolia-beacon-api.publicnode.com/eth/v1/beacon/headers/'+s),
-    rpc('eth_chainId',[]),rpc('eth_getBlockByNumber',['0x'+child.toString(16),false]),
-    rpc('eth_getBlockByNumber',['finalized',false])
-  ]);
-  const witnesses={beacon,block,chain,finalized};
+  const witnesses=await fetchAnchor(root,slot,child);
   verifyWitnesses(root,slot,child,witnesses,Math.floor(Date.now()/1000));
-  const base='https://lodestar-sepolia.chainsafe.io/eth/v1/beacon/light_client/';
   const [bootstrap,update]=await Promise.all([read(base+'bootstrap/'+root),read(base+'finality_update')]);
   const first=Math.floor(slot/8192);
   const count=Math.floor(Number(update.data.signature_slot)/8192)-first;

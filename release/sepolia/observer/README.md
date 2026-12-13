@@ -4,6 +4,8 @@
 
 ## Check a signed finality proof
 
+Use the [persistent Sepolia reader](FOLLOW.md) to keep a verified checkpoint across restarts. The watcher fetches missing committee transitions and saves each advancing finalized block. Two captured live tips are included for offline replay.
+
 For [automatic rotation and checkpoint corroboration](ROTATION.md), use the new reader with two external observations and a caller-selected root. The earlier command below is still limited to one committee.
 
 The [Sepolia light-client verifier](FINALITY.md) checks the sync committee signature and finalized root against an externally supplied beacon checkpoint. It includes a public sample and a live command. The browser comparison below remains separate. Both reviewers have now [reproduced the funded account experiment](FINALITY.md#independent-funded-account-review) within its local scope.

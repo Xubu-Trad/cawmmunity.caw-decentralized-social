@@ -1,5 +1,7 @@
 # Following a Sepolia committee change
 
+For a long-running reader that can resume after a restart, see [persistent checkpoints](FOLLOW.md). The one-shot command below remains available for separate comparisons.
+
 On 13 December 2026 the reader followed **1437 → 1438 → 1439** on public Sepolia. Starting at 1437 let us check the starting root of the shorter run against a signed finality proof. Neither run establishes trust from nothing. The earliest checkpoint remains an explicit assumption.
 
 ## Reproduce without network access
