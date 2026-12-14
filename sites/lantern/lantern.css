@@ -1,0 +1,105 @@
+/* A still gradient and two narrow lanterns replace two moving viewport
+   textures. No opacity mask or continuous full-window blur is needed. */
+.veil-haze {
+  background:none;contain:strict;
+}
+.veil-haze::before,.veil-haze::after {
+  inset:auto;top:8%;width:min(8vw,104px);height:72%;mask-image:none;
+  background:radial-gradient(ellipse 100% 47% at left,var(--veil-light),transparent);
+}
+.veil-haze::before {left:0}
+.veil-haze::after {
+  right:0;opacity:.52;
+  background:radial-gradient(circle,var(--veil-ink) .75px,transparent 1.3px) 52% 53%/83px 129px,
+    radial-gradient(ellipse 100% 45% at right,var(--veil-light),transparent);
+}
+@media(max-width:720px){
+  html[data-veil=subtle] .veil-haze::before{animation:none!important}
+}
+html:not([data-reading]) .reader :is(article.reader-entry,article.note) {
+  position:relative;isolation:isolate;
+  background:linear-gradient(136deg,var(--veil-light),transparent 55%),color-mix(in srgb,var(--night) 96%,white);
+  border-radius:2px 18px 2px 12px;
+  box-shadow:inset 0 1px var(--veil-edge),0 8px 18px #0003;
+}
+html:not([data-reading]) .reader :is(article.reader-entry,article.note)::before {
+  content:"";position:absolute;left:-1px;top:1.4rem;width:2px;height:2.2rem;
+  background:var(--veil-ink);box-shadow:0 0 12px var(--veil-ink);
+}
+.reader .reader-byline small {margin-left:0}
+.reader .note-actions :is(button,a) {min-height:44px;touch-action:manipulation}
+.reader .note-actions a {display:inline-flex;align-items:center}
+.reader .live-heading {flex-wrap:wrap}
+.reader .reader-note .lantern-action {display:block;margin-top:.8rem}
+html:not([data-reading]) .reader-thread > article + article::after,
+html:not([data-reading]) .live-grid > div:has(> article.note) .notes > article.note + article.note::after {
+  content:"";position:absolute;top:-1.17rem;left:1.25rem;width:1px;height:1.17rem;
+  background:var(--veil-edge);
+}
+html:not([data-reading]) .reader-thread > article + article {margin-left:min(4%,24px)}
+html:not([data-reading]) .reader-thread > article + article + article {margin-left:min(8%,48px)}
+.lantern {
+  width:min(43rem,94vw);max-width:none;color:var(--snow);border:1px solid var(--veil-ink);
+  background:var(--night);padding:0;overflow:hidden;max-height:90vh;max-height:90dvh;
+  border-radius:2px 20px 2px 14px;box-shadow:inset 0 0 0 4px var(--veil-light),0 0 26px var(--veil-edge);
+}
+.lantern[open] {display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+.lantern::backdrop {background:#020409cf;backdrop-filter:blur(5px)}
+.lantern-bar,.lantern-steps {
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;
+  padding:.8rem clamp(.9rem,4vw,1.7rem);
+  background:linear-gradient(100deg,var(--veil-light),transparent);
+}
+.lantern-bar h2 {margin:0;font:clamp(1.16rem,4.4vw,1.85rem)/1.2 var(--serif)}
+.lantern .lantern-source {margin:0;padding:.1rem clamp(.9rem,4vw,1.7rem) 1rem;color:var(--fog);font:.95rem/1.42 system-ui}
+.lantern-list {
+  overflow:auto;overscroll-behavior:contain;margin:0;list-style:none;
+  padding:.75rem clamp(.85rem,4vw,1.65rem) .75rem clamp(1.5rem,5vw,2.5rem);
+  border-block:1px solid var(--veil-edge);scroll-padding:.75rem;
+}
+.lantern-list li {
+  position:relative;padding:.85rem 1rem;overflow-wrap:anywhere;
+  border:1px solid transparent;border-radius:2px 12px 2px 8px;
+}
+.lantern-list li::before {
+  content:"";position:absolute;top:1.4rem;left:-.95rem;width:7px;height:7px;
+  transform:rotate(45deg);background:var(--veil-edge);
+}
+.lantern-list li:not(:last-child)::after {
+  content:"";position:absolute;left:calc(-.95rem + 3px);top:calc(1.4rem + 6px);
+  height:calc(100% - 3px);width:1px;background:var(--veil-edge);
+}
+.lantern-list li[aria-current] {border-color:var(--veil-edge);background:linear-gradient(120deg,var(--veil-light),transparent)}
+.lantern-list li[aria-current]::before {background:var(--veil-ink);box-shadow:0 0 10px var(--veil-ink)}
+.lantern-list h3 {margin:0;color:var(--veil-text);font:600 1rem/1.53 var(--mono)}
+.lantern-list p {margin:.5rem 0 0;white-space:pre-wrap;font:clamp(1.04rem,2vw,1.22rem)/1.54 var(--veil-font,var(--serif))}
+.lantern-list small {color:var(--fog)}
+.lantern-steps output {color:var(--fog);font:1rem/1.4 var(--mono)}
+.lantern .lantern-action,.reader button.lantern-action {
+  font:1rem/1.3 system-ui;cursor:pointer;border:1px solid var(--veil-edge);
+  min-height:44px;padding:.45rem .75rem;background:var(--veil-light);border-radius:3px;
+  color:var(--veil-text);touch-action:manipulation;
+}
+.lantern-action:disabled {opacity:.58;cursor:default}
+.lantern button:enabled:hover,.reader button.lantern-action:hover {border-color:var(--veil-text)}
+html:has(.lantern[open]) {overflow:hidden}
+html:has(dialog[open]) :is(.hero>div,.reader-banner,.mast,.passage)::before {animation-play-state:paused!important}
+@media(max-width:420px){
+  .lantern-bar,.lantern-steps {gap:.35rem;padding:.6rem .7rem}
+  .lantern .lantern-action {padding:.45rem .5rem}
+  .lantern-list li {padding:.65rem}
+}
+@media(max-height:520px){
+  .lantern[open] {display:block;overflow:auto;overscroll-behavior:contain}
+  .lantern-bar,.lantern-steps {position:sticky;background:var(--night);z-index:1}
+  .lantern-bar {top:0}
+  .lantern-steps {bottom:0}
+  .lantern-list li {scroll-margin-top:5.25rem}
+}
+html[data-reading] .lantern,html[data-reading] .lantern * {color:var(--snow);background:var(--night);box-shadow:none}
+html[data-reading] .lantern :is(button,li[aria-current]) {border-color:currentColor}
+@media(prefers-reduced-motion:no-preference){
+  html[data-veil=full]:not([data-reading]) .lantern[open] {animation:veil-arrive .21s ease-out}
+}
+@media(prefers-reduced-motion:reduce){.lantern::backdrop {backdrop-filter:none}}
+@media(forced-colors:active){.lantern-list li[aria-current]{border-color:CanvasText}}

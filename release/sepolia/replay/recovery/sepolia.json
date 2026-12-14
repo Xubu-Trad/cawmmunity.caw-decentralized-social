@@ -1,0 +1,128 @@
+{
+  "at": 1797216183,
+  "update": {
+    "data": {
+      "attested_header": {
+        "beacon": {
+          "slot": "11790208",
+          "proposer_index": "1838",
+          "parent_root": "0x9bb489ce8d06722abe296d65d6fd718281f739e2ea386844f6ea2f60587238ac",
+          "state_root": "0x0e5df45d0cdb2dfa4c2ffc8bbfae3d1649f735aa43eba631b43fd062f1d0ffd6",
+          "body_root": "0xabc3216e129c5b20d3e615c8270b804e632b8167c7fa412ddde6be8b2ddb06b5"
+        },
+        "execution_block_hash": "0xec5d96e0409f14b8d5677ed64c07840c13e34df569823b6be93dcc7e01896f48",
+        "execution_branch": [
+          "0x22d8b332d44420a7fa596c4b16bd955ff7133c24d78354c5efb57c36b06e7568",
+          "0xff0f000000000000000000000000000000000000000000000000000000000000",
+          "0x79dc3512f90f408e237a9213a59bcaedf2cc832678b656fdcbf24cf37fc3fa1c",
+          "0xf5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+          "0xecd4a878b6c7bcf6438295bf67c723ab129332cad5125f5c8de575a63aa3a826",
+          "0x4ca2f81a20c94213f00bc808c9d6c19de495c42e2ae059eadde5cf04fa59fc7c",
+          "0xc78009fdf07fc56a11f122370658a353aaa542ed63e44c4bc15ff4cd105ab33c",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x19db531bf659d0e91916ce48fb11b27d9407e53519306cbc1f52a67fad16f70d",
+          "0xa2b0ef4a5f014a7eeb8eba989f8d524a1467e8dd311d91865916807206015137",
+          "0xff1f000000000000000000000000000000000000000000000000000000000000"
+        ]
+      },
+      "finalized_header": {
+        "beacon": {
+          "slot": "11790144",
+          "proposer_index": "642",
+          "parent_root": "0x60e71c7260e3cba1e41fac3fbbd0e1fedbb5dc48cc434404085a4f28f7848a40",
+          "state_root": "0xd9f111d2801efc7b45afa2384da702557f20843c35f5fc867285c93be8d1a9f5",
+          "body_root": "0xf3816b82503e4cec4f43893ad20bf481e1ad1b05e3c1d16db680c9410414c551"
+        },
+        "execution_block_hash": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4",
+        "execution_branch": [
+          "0x43e4ae9e408c8b0d723f4efc65c474904190c94d8e41f8bef3ca0a74cac4516c",
+          "0xff0f000000000000000000000000000000000000000000000000000000000000",
+          "0x3ca03d299d21a2b390ea73af6c7125104767530c9c860e4a9f53cf265c8c0c2b",
+          "0xf5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+          "0x7886c4710c6cec700fb149038772545a07b404a272483fb0db9f08cf43727e0c",
+          "0x672c02384e83668803f06cb3ac64816abf2143ab916b2b1ba39a330a68dc887a",
+          "0xc78009fdf07fc56a11f122370658a353aaa542ed63e44c4bc15ff4cd105ab33c",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0xf3bc3e1efc569f033c5872610c1c23245a6064fb7d7378df09110aab413f68fd",
+          "0x0708f761956b4917c27f6fb78322765000a9faf05be24a1d309e57a19acc58ca",
+          "0xff1f000000000000000000000000000000000000000000000000000000000000"
+        ]
+      },
+      "finality_branch": [
+        "0x3a9f050000000000000000000000000000000000000000000000000000000000",
+        "0xb88918835471bc8f10a3c3d0e5bb8cb32ea953eb6ba7c30f76e6bd4a419c0fdd",
+        "0x7dbcbd01c1a4c5f022db60a4abb51825d1e4d30c3f2d04020fe69e12aebc61ea",
+        "0xfc2e4127545eeef7921317100f21475360e6ae99a4b6c9d13e8e89cad4fc7a69",
+        "0x29e8c940edca4ecab5db4d7fb22b6480b93835818c293ea159037bbb35d9f095",
+        "0xb9cd099f3584dcd92df0077713385886f5f808de67a7bf77ad0e00f1f9ff0b03",
+        "0x6efe527a01cd4184687d5aae59ee730f4431c430ad8a20e2aa2cc9d22560aea4",
+        "0x607db06200000000000000000000000000000000000000000000000000000000",
+        "0xffffffffff3f0000000000000000000000000000000000000000000000000000"
+      ],
+      "sync_aggregate": {
+        "sync_committee_bits": "0xffcfffffffffff7ffffffffffff7fdffffffffffffffffdfffefffffffffffdfdffefbfeffff7ffffffffffffffffffdfbbffeffffffffffffffffffffffffff",
+        "sync_committee_signature": "0x96abe18c8fa3452f555c894b3891a1d5bbc2f0f2efcd39bcb2b9cf42d35bf06aeaa2c723072c25d9af21a7b22602c580125982c8cf3d96ef84cc374ece64308097e1306981f0bce3817b9a5a62dbc6374c6ec12b3206e6b6303f8ae17cc9b0a1"
+      },
+      "signature_slot": "11790209"
+    },
+    "version": "gloas"
+  },
+  "execution": {
+    "number": "0xbc2ff4",
+    "hash": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4",
+    "mixHash": "0x9b62ed77780b66436c6dd86d4144fd886f90c4bc18bf4f8bebba73354b092a8e",
+    "parentHash": "0x2e9df447a55e305ebc53c3bc2fe530fb55fd6ecee5b18caf85b4571b93057bc0",
+    "nonce": "0x0000000000000000",
+    "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+    "logsBloom": "0x4dbfa498509af5d09857f04bc722f03921613364df404489d1efbaddd75231367a1b604dc4ad6817372c266becf613f9ab8bcde7649bbc1bb09a9f21293c2f8ab31def56096cd28e71e45b9e3a3f2eae34d4d2fa3b2591b2729ee41cc090c4f92cc21c26a7cbf87f26015e1cf8aa4b58772be4c13afcf0531ba3951049049dec4a5042acebdf636e72eed1a2454064772d612ec94a1964ead03d7a74e6c4b69bc360f408b2846a0896716520845eb04b6a985075e85cf68ee8e15fdf0f3319c1eac1a033528e7940140ff417ed2f00ba97f705dfb9fe01ba08cd9c1100046fdf3c11136904a278f8e86df31e22f38117e93e76471ae3d15191a36c7e5f2d443f",
+    "transactionsRoot": "0x6f35e44c60e1355f9c02a548ee782e250fd6ed48973a28a4611f6d5ee4863c91",
+    "stateRoot": "0x4b211d946d00923c2a317295343235d2eedd285108504b618649fbe5f587e5af",
+    "receiptsRoot": "0x5474c6413a3982b34bb7c3203f2c79465402fa296dfa5d0f3ce64d0e01f39300",
+    "miner": "0xc6e2459991bfe27cca6d86722f35da23a1e4cb97",
+    "difficulty": "0x0",
+    "extraData": "0x4e65746865726d696e642076322e332e30",
+    "baseFeePerGas": "0x1c06d0",
+    "gasLimit": "0xbebc200",
+    "gasUsed": "0x11da757",
+    "timestamp": "0x6b1f5454",
+    "withdrawalsRoot": "0xff9a3836cab52ce931da27ceac0f2f69560c9908c7a5deb82660a08056b6274b",
+    "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "blockAccessListHash": "0xee619d90733a381e0db29705b210b2045c11f7dd5769ffb0fd972fbf536ff74d",
+    "slotNumber": "0xb3e73f",
+    "blobGasUsed": "0x2a0000",
+    "excessBlobGas": "0x11e154d8",
+    "parentBeaconBlockRoot": "0x6839d17d809bda984d6f2113ec9c115f2c4e53a2a0ab909d43ec276e72c419c4"
+  },
+  "samples": [
+    {
+      "request": {
+        "kind": "transaction",
+        "sender": "0x09dcabb2c479312fa55dac128774c26ddafbae20",
+        "signingHash": "0xc59ab5d298866aaac86e0d7bc5cda0ebee76fc6c6e07564c6d48d12e34f087ac"
+      },
+      "expected": {
+        "index": 0,
+        "hash": "0x4f701995e03b5762019b05662ce07846619d25a9938595c2488c545e9fc22d36",
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "request": {
+        "kind": "transaction",
+        "sender": "0xc3df77da2b29083dd21bc6ad8ffee15479c1f776",
+        "signingHash": "0x4e6d1e5fb79bd522637ae2e80f5f59904be2910c848e033e75eb2b1d5f2f09e9"
+      },
+      "expected": {
+        "index": 76,
+        "hash": "0x538f51362f656c282d32a89dfcc39a0e7febb61b3ef22d8142a97a1af3cf65c7",
+        "status": "REVERTED"
+      }
+    }
+  ],
+  "sha256": {
+    "finality.json": "5cafef01adb4976865ed284ee9c55171b0a92e196f09107d50709c4e96af9e3d",
+    "block.json": "efbc1c67559c9c3fd7d33aeb264adb3be5aa676c99d5d1a3d2e86949734fe567",
+    "receipts.json": "d86e3fc9ed8b4286673c585fb9d5fbe77ac481ca7468de75e469f05aad87e3f9",
+    "witness.json": "6a42e526922511ae604d3ec3964385c9e2c740d4e8e3131f6f75a8dfa98d32dd"
+  }
+}
