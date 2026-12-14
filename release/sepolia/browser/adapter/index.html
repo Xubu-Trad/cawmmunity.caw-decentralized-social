@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Counting House · CAW</title>
+<link href="./wallet.css" rel="stylesheet">
+<script src="./entry.js" defer></script>
+</head>
+<body>
+<header><div class="mast"><span class="word">CAW</span><span>A Hunter’s Dream</span></div><span id="badge">Sepolia · Read only</span></header>
+<main>
+<div class="landscape">
+  <div class="overline">The Moonlit Vale &nbsp; / &nbsp; 01</div>
+  <h1>The Counting House</h1>
+  <p id="scope">Check your Sepolia wallet. This preview cannot sign or send a transaction.</p>
+</div>
+<div class="grid">
+<section id="accountPanel">
+  <div class="overline">Ethereum &nbsp; / &nbsp; 11155111</div>
+  <h2>Your wallet</h2>
+  <label id="walletLabel" hidden>Provider<select id="provider"></select></label>
+  <div id="balance">Disconnected</div>
+  <div id="address" class="mono"></div>
+  <div class="row"><button id="connect">Connect wallet</button><button id="switch" class="plain">Switch to Sepolia</button><button id="disconnect" hidden class="plain">Disconnect</button></div>
+  <p id="accountHint">Your address and balance are read through the selected wallet. Connecting never authorizes spending.</p>
+  <div id="accountState" role="status"></div>
+</section>
+<section id="proofPanel">
+  <div class="overline">Proof of balance</div>
+  <h2>Check a block</h2>
+  <p>Enter a recent Sepolia execution block hash from a finality check you trust. This verifies an account against that block’s state root.</p>
+  <label>Trusted block hash<input id="trusted" placeholder="0x…" autocomplete="off" spellcheck="false"></label>
+  <button id="checkProof" disabled>Verify balance</button>
+  <p id="proof" role="status"></p>
+</section>
+<section id="action" hidden>
+  <div class="overline">Funded account &nbsp; / &nbsp; tCAW</div>
+  <h2>New action</h2>
+  <label>Action<select id="op">
+    <option value="claim">Claim test tokens</option><option value="fund">Fund the contract wallet</option>
+    <option value="register">Register username</option><option value="deposit">Deposit to username</option>
+    <option value="stake">Stake</option><option value="unstake">Unstake</option><option value="withdraw">Withdraw</option>
+    <option value="publish">Publish</option><option value="follow">Follow</option>
+    <option value="like">Like</option><option value="recaw">reCAW</option><option value="move">Transfer username NFT</option>
+  </select></label>
+  <label hidden>Username<input id="name" maxlength="64" placeholder="nightjar" autocapitalize="none"></label>
+  <label hidden>Amount in tCAW<input id="amount" inputmode="decimal" placeholder="80000"></label>
+  <label hidden>Post<textarea id="body" rows="3"></textarea></label>
+  <label hidden><span id="targetLabel">Target</span><input id="target" autocapitalize="none" spellcheck="false"></label>
+  <label hidden>New owner<input id="recipient" placeholder="0x…" autocomplete="off" spellcheck="false"></label>
+  <button id="review">Review action</button>
+</section>
+</div>
+<section id="reviewPanel" hidden>
+  <div class="overline">Before you sign</div>
+  <div id="summary"></div>
+  <div class="mono" id="digest"></div>
+  <div id="routes" hidden>
+    <label>Gas payer<select id="route"></select></label>
+    <p id="routeHint"></p>
+  </div>
+  <p id="gas"></p>
+  <div class="row">
+    <button hidden id="sign">Sign authorization</button><button hidden id="submit">Send</button>
+    <button hidden id="estimate">Review my gas</button><button hidden id="recover">Check relay status</button>
+    <button id="cancel" class="plain">Discard</button>
+  </div>
+</section>
+<div id="notice" role="status"></div>
+<section id="result" hidden>
+  <div class="overline">Transaction receipt</div>
+  <h2 id="outcome"></h2><div id="hash" class="mono"></div>
+  <div id="reports"></div><button id="recheck" class="plain">Recheck receipt</button>
+</section>
+<footer>Test assets only <span>◆</span> No mainnet access</footer>
+</main></body></html>

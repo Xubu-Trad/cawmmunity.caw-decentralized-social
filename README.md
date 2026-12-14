@@ -39,6 +39,12 @@ The destination is a system others can reproduce and operate without Xubu's acco
 
 **13 December 2026 · Website alpha live · Funded accounts running locally · Public Sepolia deployment blocked**
 
+**[Try the wallet and relay review package](release/sepolia/browser/adapter/README.md)**
+
+The new wallet preview can read a Sepolia account and check its balance against a block hash you supply. You can build a copy on another host. The preview has no transaction controls.
+
+In the separate local rehearsal, choose who pays for gas. Send from your wallet or choose one of two sponsors. If one goes offline before delivery, switch to the other without signing twice. If the response goes missing after delivery, recover the transaction by checking its status. The walkthrough covers both cases on desktop and a touch viewport, including a sponsor restart. Public funded transactions and independent review of this revision remain outstanding.
+
 **[Sepolia package for independent review](release/sepolia/review/README.md)** · [Proposed rules](release/sepolia/review/rules-v1.md) · [Three-person acceptance test](release/sepolia/review/acceptance.md)
 
 In the funded local wallet and Journal, open a transaction to compare the name’s owner, ownership epoch, available balance, stake and earnings before and after the block. For a like, reCAW or follow you can see both sides of the payment. The wallet can check a saved hash again without another signature. See the [setup instructions](release/sepolia/README.md#reproduce-the-funded-candidate) for the additional browser dependencies.
