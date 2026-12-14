@@ -1,0 +1,62 @@
+{
+  "scope": "HISTORICAL_BEACON_FIRST_REPLAY",
+  "result": "PASS_WITHIN_SCOPE",
+  "digest": "af0868e7f0fbbef97d1c49e565ae93f2c4c17726a8427956b696673d49dbf3ed",
+  "first": "777846c6a685de00d06ee1ce523647ad4e6b5b78a715cd17424b13cd53f92071",
+  "checkpoint": 11795232,
+  "beacon": "0x5537b40071270bc94a9f4a340617aa4e02205eb33c22f256f8879d6940cae3fd",
+  "priorSlot": 11794304,
+  "priorRoot": "0x789fa4cf2bdc45e0666c75ef7b2d5da18779d397d032666c5541af062854badc",
+  "descendant": {
+    "slot": 11795296,
+    "beacon": "0x82b4f32007c0dd28f48eb91ea22102053b18e62be3a1d8fc494cec324c786a47",
+    "block": 12337963,
+    "hash": "0xd26a2c948f65cbb6107774119b533c95f0809ec9e7ce9ef4f63fa7eeb2bf4b04",
+    "participants": 495,
+    "signatureSlot": 11795361,
+    "path": [
+      12337963,
+      12337906
+    ],
+    "confirmedAncestor": "0x5537b40071270bc94a9f4a340617aa4e02205eb33c22f256f8879d6940cae3fd"
+  },
+  "committeeRotations": 337,
+  "minimumParticipants": 365,
+  "origin": "https://ethereum-sepolia-beacon-api.publicnode.com",
+  "observedAt": 1797277969,
+  "completedAt": 1797278138,
+  "offlineTlsProof": false,
+  "operatorIndependenceEstablished": false,
+  "trustlessBootstrap": false,
+  "signingEnabled": false,
+  "publicFundedAccountVerified": false,
+  "blocks": [
+    {
+      "block": 12332195,
+      "transactionsRoot": "0x5056144c5cb7f590917c06ef8e6234d5541be7eee0d581f9e3940eedf644d9a3",
+      "receiptsRoot": "0x5608cf435c531a6a2fea1a5253702688c91f2d254cc9539ab638c25bcc7d04d1",
+      "stateRoot": "0xd045337c7a3924d2bcac1829ffb32a67fa6e44894b17b0188e3cec142ad24170",
+      "transactions": 105,
+      "matched": 105,
+      "reverted": 4,
+      "logs": 285,
+      "receiptDigest": "7999b7ba5ddf5ec2dfd6498066ae2822de094a6a8291e615b5cf9f4aeaff5af4",
+      "accountDigest": "eebaa76ec31aadd6c019b57541a095a0086db7b5da47e8db232617984b6a187e",
+      "readSlots": 4
+    },
+    {
+      "block": 12333044,
+      "transactionsRoot": "0x6f35e44c60e1355f9c02a548ee782e250fd6ed48973a28a4611f6d5ee4863c91",
+      "receiptsRoot": "0x5474c6413a3982b34bb7c3203f2c79465402fa296dfa5d0f3ce64d0e01f39300",
+      "stateRoot": "0x4b211d946d00923c2a317295343235d2eedd285108504b618649fbe5f587e5af",
+      "transactions": 117,
+      "matched": 117,
+      "reverted": 3,
+      "logs": 343,
+      "receiptDigest": "cb6383edc94c1e7c419d775cc64f9673ba4d8ab838c1135912a17bd13b943423",
+      "accountDigest": "fc95180191255cd12911f08f8621e788c6f298fcb0e84de59c5599ce291ab367",
+      "readSlots": 4
+    }
+  ],
+  "ethrex": "bb40d59c656bb707fcbd146fd2eb2d1e6a5b8792f24618fa8188517cb5defeaf"
+}
