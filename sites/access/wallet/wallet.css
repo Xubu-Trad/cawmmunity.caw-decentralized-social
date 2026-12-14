@@ -1,0 +1,25 @@
+#languages{display:inline-flex;gap:3px;border-radius:10px;border:1px solid var(--edge);padding:3px;background:#050c0acc}
+#languages button{min-height:42px;padding:.4rem .85rem;font-size:.95rem;line-height:1.3}
+#languages [aria-pressed=false]{background:transparent;color:#d7ebe0}
+:lang(ja){line-break:strict}
+html:lang(ja) body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;line-height:1.76;letter-spacing:.01em}
+html:lang(ja) :is(h1,h2){font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;letter-spacing:.025em;line-height:1.45;text-wrap:balance}
+html:lang(ja) :is(#badge,.overline,footer){font-size:.85rem;letter-spacing:.06em;line-height:1.6}
+html:lang(ja) h1{font-size:clamp(1.55rem,5.4vw,3.1rem)}
+html:lang(ja) h2{font-size:clamp(1.4rem,3.2vw,1.75rem)}
+.landscape p{max-width:36rem;text-shadow:0 1px 4px #000}
+#summary,#rawReview,.mono,#reports{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#summary{line-height:1.9}
+#summary span{unicode-bidi:isolate}
+#rawReview{white-space:pre-wrap;font-size:.95rem;color:#d9e0d9}
+#reviewPanel p{max-width:70ch}
+#variation,#authorizes,#summary [data-msg="review.loss"]{color:#ffe0a4}
+#source{margin:1rem 0}
+#source summary{display:list-item;cursor:pointer;color:var(--light);padding:.6rem 0}
+#digestLabel{margin-top:1rem;font-weight:650}
+#reviewPanel .row{border-top:1px solid var(--edge);padding-top:1rem}
+@media(max-width:420px){header{display:grid;grid-template-columns:minmax(0,1fr)}#languages{justify-self:start}.row button{flex:1 1 100%}footer{font-size:.87rem}.landscape{background-position:60% 50%}}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes focusReceipt{from{opacity:.28;transform:perspective(1000px) translateY(9px) rotateX(-2deg)}}
+  #reviewPanel:not([hidden]),#result:not([hidden]){animation:focusReceipt .32s ease-out both;transform-origin:50% 0}
+}

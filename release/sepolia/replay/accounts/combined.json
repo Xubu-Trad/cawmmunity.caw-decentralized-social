@@ -1,0 +1,40 @@
+{
+  "result": "PASS_WITHIN_SCOPE",
+  "observation": "97571f9a5d23fd918ee75c5096b39eb7ef908910c0acdc26eb7402ccf6c5af74",
+  "ethrex": "bb40d59c656bb707fcbd146fd2eb2d1e6a5b8792f24618fa8188517cb5defeaf",
+  "blocks": [
+    {
+      "block": 12332195,
+      "matched": 105,
+      "reverted": 4,
+      "logs": 285,
+      "reads": 2,
+      "slots": 4
+    },
+    {
+      "block": 12333044,
+      "matched": 117,
+      "reverted": 3,
+      "logs": 343,
+      "reads": 2,
+      "slots": 4
+    }
+  ],
+  "accountSample": 12337597,
+  "local": {
+    "scope": "LOCAL_PARTIAL_TRIES",
+    "actions": 10,
+    "counts": {
+      "before": 166,
+      "after": 186,
+      "proofs": 120,
+      "slots": 331,
+      "code": 95,
+      "getters": 137,
+      "matched": 352
+    }
+  },
+  "publicFundedAccountVerified": false,
+  "signingEnabled": false,
+  "trustlessBootstrap": false
+}

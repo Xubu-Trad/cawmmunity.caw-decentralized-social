@@ -1,0 +1,28 @@
+{
+  "schema": "community.caw/sepolia/sources/1",
+  "recent": {
+    "url": "https://xrpc.cl/sepolia",
+    "spki": "734fbe0ac678e48fdaa7774c3b574f2295619c3ad49baf91172f31bb59e68e17"
+  },
+  "older": {
+    "url": "https://api.willow.tech/verify/checkpoint.json",
+    "spki": "3e8715d5780885b5c06677bd3942a9762da0814443cfe89844fb572e0f9ebb71"
+  },
+  "authorities": [
+    {
+      "origin": "https://sepolia.drpc.org",
+      "spki": "3b17dcf31f20a418afd8b6a7754ff557be0fb8787c3cc88e472045bfdc0ec40d"
+    },
+    {
+      "origin": "https://sepolia.gateway.tenderly.co",
+      "spki": "2f4dcfbab624fcbb3ac507dbdbe4d70e4fc633d376f13a4fd2ae2ad8f9e1e083"
+    },
+    {
+      "origin": "https://eth-sepolia-testnet.api.pocket.network",
+      "spki": "7b13d8cc4a6ed2a208dc66b1c2849077e5e015ba8c9f79ed9a78f4a2c9f8c6ae"
+    }
+  ],
+  "beacon": "https://lodestar-sepolia.chainsafe.io",
+  "execution": "https://rpc.sepolia.ethpandaops.io",
+  "archive": "https://pub-afa6b160acfb4919bda1d0e2a00b5b77.r2.dev"
+}

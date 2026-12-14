@@ -1,0 +1,17 @@
+html:lang(ja){font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;line-height:1.8;line-break:strict}
+html:lang(ja) :is(h1,h2,h3){font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;letter-spacing:.02em;line-height:1.46}
+html:lang(ja) h1{font-size:clamp(1.65rem,4.6vw,3rem)}
+html:lang(ja) h2{font-size:clamp(1.32rem,3.3vw,2rem)}
+html:lang(ja) .compare thead th{line-height:1.45}
+html:lang(ja) #index a span:not(:first-child){color:inherit;font:inherit}
+html:lang(ja) #choose select{max-width:100%}
+.language,.language div{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}
+.language{margin-bottom:1.3rem;gap:.9rem;color:var(--soft);text-shadow:0 1px 3px #000;font-size:.9rem}
+.language button{appearance:none;border:1px solid #799c90;background:#081013;color:var(--paper);font:inherit;min-height:44px;padding:.56rem .85rem;border-radius:7px;cursor:pointer}
+.language button[aria-pressed=true]{background:#dce8f3;color:#0c1622}
+.language button:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
+.language a{padding:.5rem;background:#06100ed9}
+#index a span+span{color:inherit;font:inherit}
+#choose select,.compare select{min-height:44px;max-width:100%}
+@media(max-width:450px){.language span{flex-basis:100%}.language{gap:.4rem}.language button{padding:.4rem .65rem}html:lang(ja) #choose select{font-size:.92rem;padding-inline:.3rem}}
+@media(prefers-reduced-motion:no-preference){@keyframes turn{from{opacity:.4;transform:translateY(4px)}}article:not([hidden]){animation:turn .23s ease-out}}

@@ -1,0 +1,33 @@
+{
+  "scope": "HISTORICAL_SEPOLIA",
+  "result": "PASS_WITHIN_SCOPE",
+  "digest": "af0868e7f0fbbef97d1c49e565ae93f2c4c17726a8427956b696673d49dbf3ed",
+  "first": "777846c6a685de00d06ee1ce523647ad4e6b5b78a715cd17424b13cd53f92071",
+  "checkpoint": 11795232,
+  "beacon": "0x5537b40071270bc94a9f4a340617aa4e02205eb33c22f256f8879d6940cae3fd",
+  "priorSlot": 11794304,
+  "priorRoot": "0x789fa4cf2bdc45e0666c75ef7b2d5da18779d397d032666c5541af062854badc",
+  "descendant": {
+    "slot": 11795296,
+    "beacon": "0x82b4f32007c0dd28f48eb91ea22102053b18e62be3a1d8fc494cec324c786a47",
+    "block": 12337963,
+    "hash": "0xd26a2c948f65cbb6107774119b533c95f0809ec9e7ce9ef4f63fa7eeb2bf4b04",
+    "participants": 495,
+    "signatureSlot": 11795361,
+    "path": [
+      12337963,
+      12337906
+    ],
+    "confirmedAncestor": "0x5537b40071270bc94a9f4a340617aa4e02205eb33c22f256f8879d6940cae3fd"
+  },
+  "committeeRotations": 337,
+  "minimumParticipants": 365,
+  "origin": "https://ethereum-sepolia-beacon-api.publicnode.com",
+  "observedAt": 1797277969,
+  "completedAt": 1797278138,
+  "offlineTlsProof": false,
+  "operatorIndependenceEstablished": false,
+  "trustlessBootstrap": false,
+  "signingEnabled": false,
+  "publicFundedAccountVerified": false
+}

@@ -1,0 +1,147 @@
+/* The underlying scene rules keep the original crops. No filter is applied to the artwork. */
+:lang(ja) { line-break: strict; word-break: normal }
+html:lang(ja) {
+  --serif: "Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;
+  font-family: "Hiragino Kaku Gothic ProN","Yu Gothic Medium","Noto Sans CJK JP",sans-serif;
+  line-height: 1.8;
+}
+html:lang(ja) :is(h1,h2,h3,h4,summary):lang(ja) {
+  letter-spacing:.025em;
+  line-height:1.42;
+  text-wrap:pretty;
+  overflow-wrap:anywhere;
+}
+html:lang(ja) :is(.reader-banner h1,.mast > h1) { font-size:clamp(1.85rem,4vw,3.25rem) }
+html:lang(ja) .hero h1 { font-family: Georgia, "Times New Roman", serif }
+html:lang(ja) :is(.hero,.mast) p { line-height:1.78; text-wrap:pretty; max-width:min(26em,100%) }
+html:lang(ja) :is(.kicker,.eyebrow,.tag,.hero-meta,.reader-local,.reader-chapter a,.reader-note) {
+  letter-spacing:.055em; text-transform:none;
+}
+[data-entrance] header { column-gap:clamp(.55rem,1.5vw,1.45rem) }
+[data-entrance] header nav { column-gap:clamp(.65rem,1.4vw,1.3rem); row-gap:.125rem }
+[data-entrance] :is(header,footer,.reader,.access-pair) a { text-underline-offset:.23em }
+[data-entrance] .language {
+  display:inline-flex; align-items:center; gap:2px; border:1px solid var(--seam);
+  border-radius:2rem; background:var(--night); padding:2px;
+}
+[data-entrance] .language button {
+  position:static; appearance:none; text-transform:none; letter-spacing:0;
+  border:1px solid transparent; border-radius:2rem; min-height:40px; min-width:4rem;
+  font:500 .92rem/1.3 system-ui,sans-serif; padding:.42rem .7rem; margin:0;
+  color:var(--copy); background:none; cursor:pointer; width:auto;
+}
+[data-entrance] .language button[aria-pressed=true] {
+  color:var(--shine); border-color:var(--seam); background:var(--rule);
+}
+[data-entrance] .language button:hover { text-decoration:underline }
+#caw-intro .language { position:absolute; z-index:3; top:max(1rem,env(safe-area-inset-top)); left:50%; transform:translateX(-50%) }
+:is(header,footer,.commons,.theme-picker,.reader-local,.reader-end) :is(button,select,input:not([type=checkbox])) { min-height:42px }
+header nav a, .reader-end a { min-height:42px; display:inline-flex; align-items:center }
+header #theme-toggle { margin:0; min-height:44px }
+.access-pair, .docs .welcome {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:2rem clamp(1.5rem,6vw,6rem); padding-block:clamp(2rem,4vw,3.9rem);
+  align-items:start; border-top:1px solid var(--seam);
+}
+:is(.access-pair,.docs .welcome) p { color:var(--copy); max-width:56ch; margin-block:.75rem; text-wrap:pretty }
+:is(.access-pair,.docs .welcome) .eyebrow { margin-bottom:.75rem }
+.docs .welcome #reading-mode { margin:0 .8rem; min-height:44px; color:var(--snow); background:var(--tint); border:1px solid var(--seam); padding:.45em }
+.access-detail {
+  border-block:1px solid var(--seam);
+  background:linear-gradient(105deg,var(--tint),transparent 78%); padding-inline:clamp(.85rem,2vw,2rem);
+}
+.access-detail > summary { color:var(--shine); font:500 clamp(1.34rem,2.2vw,2rem)/1.5 var(--serif); padding-block:1rem; cursor:pointer }
+.access-detail > summary::marker { color:var(--gold); font-size:.7em }
+.access-card { border-left:2px solid var(--gold); background:var(--tint); padding:1.35rem }
+.access-card p:last-child { margin-bottom:0 }
+.access-dictionary { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr)); gap:0 2.5rem; padding-bottom:1.6rem }
+.access-dictionary div { padding-block:.6rem; border-top:1px solid var(--rule); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:.75rem }
+.access-dictionary dt { color:var(--gold) }
+.access-dictionary dd { margin:0 }
+.access-pair .choices { grid-template-columns:repeat(auto-fit,minmax(min(100%,12.25rem),1fr)) }
+.access-pair .choices label { gap:.55rem; flex-wrap:wrap; min-height:44px }
+.access-pair .receipt { min-inline-size:0 }
+:focus-visible { outline:3px solid var(--shine); outline-offset:4px }
+html[data-reading] :is(.access-card,.access-detail,.language) { background:transparent }
+html[data-reading] .language button { color:inherit }
+html[data-reading] .language button[aria-pressed=true] { border:1px solid currentColor; font-weight:700 }
+[data-entrance] .hero-meta { flex-wrap:wrap; line-height:1.7; gap:.7rem 1.25rem }
+@media(min-width: 761px) {
+  .docs .mast > :is(h1,p,.actions),html:lang(ja) .docs .mast > p { max-width:55% }
+}
+@media(max-width: 1100px) {
+  [data-entrance] header nav { order:4; width:100%; justify-content:flex-start; column-gap:1.4rem }
+  [data-entrance] header .language { margin-left:auto }
+}
+@media(max-width: 760px) {
+  .access-pair,.docs .welcome { grid-template-columns:100%; gap:1.7rem }
+  [data-entrance] header { row-gap:.37rem; padding-block:.72rem .4rem }
+  [data-entrance] header nav { column-gap:.85rem; font-size:.94rem }
+  [data-entrance] header nav .switch { padding-left:.7rem }
+  [data-entrance] .language button { padding-inline:.54rem; min-width:3.5rem }
+  [data-entrance] .hero-meta { margin-top:.8rem }
+  [data-entrance] .reader-banner { min-width:0 }
+  .reader-banner > h1 { max-width:100%; overflow-wrap:anywhere }
+  html:lang(ja) :is(.reader-local,.reader-chapter a,.guest,.profile-form,.note-actions) { line-height:1.7 }
+  .docs .welcome #reading-mode { margin-left:0 }
+}
+@media(max-width: 473px) {
+  [data-entrance] header .brand { flex:1; font-size:1.04rem; flex-wrap:nowrap }
+  [data-entrance] header .language { order:2; margin-left:auto }
+  [data-entrance] header nav { font-size:.9rem; column-gap:.75rem }
+  [data-entrance] header #theme-toggle { order:3; padding:.42rem .6rem }
+  [data-entrance] header nav .switch { padding-left:0; border:0 }
+  [data-entrance] .actions { gap:.8rem 1rem }
+}
+@media(max-width: 420px) {
+  [data-entrance] header .brand { flex-basis:100% }
+  [data-entrance] header .language { margin-left:0; order:3 }
+  [data-entrance] header #theme-toggle { margin-left:auto }
+  .docs .mast > h1 { font-size:2rem }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion-paused],[data-reading],[data-veil=off]) .access-detail[open] > :not(summary) {
+    animation: access-unfold .36s ease-out both; transform-origin:50% 0;
+  }
+  @keyframes access-unfold { from {opacity:.45; transform:perspective(1000px) rotateX(-3deg) translateY(-5px)} }
+}
+
+/* Short labels keep the common destinations above the art on narrow screens. */
+[data-entrance] .reader .reader-banner h1 {
+  color:var(--snow); opacity:1; background:none; -webkit-text-fill-color:currentColor;
+  text-shadow:0 1px 5px var(--night),0 3px 16px var(--night);
+}
+[data-entrance] .reader .reader-banner h1 > span { -webkit-text-fill-color:currentColor; color:inherit }
+html[data-reading] .reader .reader-banner h1 { color:inherit; text-shadow:none }
+.reader .guest p { font-size:1.02rem; line-height:1.75; max-width:58ch }
+.reader .guest .primary { margin-block:.25rem }
+.reader .guest a { text-underline-offset:.24em }
+[data-entrance] :is(.guest,.note,.note-actions,.reader-local,.reader-index) { min-width:0 }
+@media (max-width:760px) {
+  [data-entrance] header nav { justify-content:space-between; gap:.12rem .5rem }
+  [data-entrance] header nav .switch { padding-left:0; border:0 }
+  [data-entrance] .reader .reader-banner h1 { max-width:78%; font-size:clamp(1.46rem,6vw,2.05rem); line-height:1.35 }
+  [data-entrance] .reader .reader-banner { height:auto; min-height:clamp(9rem,40vw,13rem) }
+  [data-entrance] .reader .reader-banner .kicker { max-width:78% }
+  .reader .guest p { font-size:1rem; line-height:1.66 }
+  .reader .guest { padding:1rem }
+  #theme-toggle::before { display:none }
+}
+@media (max-width:530px) {
+  body[data-entrance] header.wrap {
+    width:94%; display:grid; grid-template-columns:1fr auto auto;
+    gap:.2rem clamp(.24rem,1.7vw,.56rem); padding-block:.55rem .2rem;
+  }
+  body[data-entrance] header .brand { font-size:clamp(.79rem,3.85vw,1.07rem); white-space:nowrap }
+  body[data-entrance] header nav { grid-row:2; grid-column:1 / -1; font-size:clamp(.85rem,3.9vw,.98rem) }
+  body[data-entrance] header .language { order:1; margin:0; padding:1px; gap:0 }
+  body[data-entrance] header .language button { min-width:0; min-height:40px; font-size:.84rem; padding:.4rem clamp(.28rem,1.1vw,.5rem) }
+  body[data-entrance] header #theme-toggle { order:2; font-size:.85rem; padding:.4rem clamp(.25rem,1.45vw,.5rem); letter-spacing:0 }
+}
+
+.guest [data-msg="feed.provider"]{display:block;margin-block-start:.7rem}
+
+.parallel-reading {margin:.7rem 0 1rem; padding:.25rem 1rem .5rem; border-inline-start:2px solid currentColor;}
+.parallel-reading summary {padding:.7rem 0; line-height:1.65; cursor:pointer; text-decoration:underline; text-underline-offset:.25em}
+.parallel-reading p {line-height:1.85}
+.parallel-reading small {font-size:.93rem; line-height:1.6}
