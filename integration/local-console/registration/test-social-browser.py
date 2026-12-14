@@ -18,7 +18,7 @@ endpoint=config["endpoint"]
 from urllib.parse import urlsplit
 assert urlsplit(endpoint).hostname=="127.0.0.1"
 def rpc(q):
- assert q['method'] in ['eth_chainId','eth_getBlockByNumber','eth_call','eth_getBalance','eth_getTransactionCount','eth_estimateGas','eth_gasPrice','eth_sendRawTransaction','eth_getTransactionByHash','eth_getTransactionReceipt','eth_blockNumber','eth_getStorageAt','eth_getLogs']
+ assert q['method'] in ['eth_chainId','eth_getBlockByNumber','eth_call','eth_getBalance','eth_getTransactionCount','eth_estimateGas','eth_gasPrice','eth_sendRawTransaction','eth_getTransactionByHash','eth_getTransactionReceipt','eth_blockNumber','eth_getStorageAt','eth_getLogs','eth_getProof','eth_getCode','eth_getBlockByHash','eth_getRawTransactionByHash']
  data=json.dumps(dict(q,id=1,jsonrpc='2.0')).encode()
  j=json.load(urllib.request.urlopen(urllib.request.Request(endpoint,data,{'Content-Type':'application/json'})))
  if 'error' in j:raise RuntimeError(j['error'])

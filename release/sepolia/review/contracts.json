@@ -1,0 +1,2467 @@
+{
+  "schema": "caw-sepolia-contract-review/1",
+  "chainId": 11155111,
+  "status": "BLOCKED",
+  "deploymentEnabled": false,
+  "fundedBuildSha256": "5c0d85a3069dad23305dd0b7502968ee1da80392a3b4600503e9151cb3dd4f38",
+  "compiler": {
+    "solc": "0.8.30+commit.73712a01.Emscripten.clang",
+    "soljsonSha256": "3bb491a777f76dff9b2fe73ce29ca20e21a971b59a2f2cf8f73415424f00be06",
+    "openZeppelin": "5.4.0",
+    "ethers": "6.16.0",
+    "verifierRevision": "088fee22dcacfc788fbf79bcc1b62daf4f26a5cf",
+    "lockfilesSha256": {
+      "package-lock.json": "4a78268f921ed8f8fd47aef26b7a13391a8816379a8e35a3a85bd398da4a5511",
+      "registration/package-lock.json": "91fee09b4a4929aa1a0a6089b987afedd4d7b1028914d4eb69574ad91951a1e2"
+    }
+  },
+  "profiles": {
+    "token": {
+      "inputSha256": "3879655e1f69306ce8e0ea913cac10d4a12b6c23264e8d529de95b5dc9670dc8",
+      "language": "Solidity",
+      "settings": {
+        "evmVersion": "cancun",
+        "optimizer": {
+          "enabled": true,
+          "runs": 200
+        },
+        "viaIR": false,
+        "metadata": {
+          "bytecodeHash": "none"
+        },
+        "outputSelection": {
+          "*": {
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.immutableReferences"
+            ]
+          }
+        }
+      },
+      "sources": [
+        "TestCaw.sol",
+        "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+        "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+        "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+        "@openzeppelin/contracts/utils/Context.sol",
+        "@openzeppelin/contracts/interfaces/draft-IERC6093.sol"
+      ]
+    },
+    "social": {
+      "inputSha256": "afe2ebd16f175a0b5c0321e53b0a6777107d3505eafd688a4ed8e8a1380f9180",
+      "language": "Solidity",
+      "settings": {
+        "evmVersion": "cancun",
+        "optimizer": {
+          "enabled": true,
+          "runs": 200
+        },
+        "viaIR": true,
+        "metadata": {
+          "bytecodeHash": "none"
+        },
+        "outputSelection": {
+          "*": {
+            "*": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.immutableReferences"
+            ]
+          }
+        }
+      },
+      "sources": [
+        "UsernameTerms.sol",
+        "registration/UsernameRegistration.sol",
+        "registration/CawUsernameRegistration.sol",
+        "registration/StakedNamePosts.sol",
+        "registration/PaidReCAWs.sol",
+        "registration/PaidFollows.sol",
+        "registration/PaidLikes.sol",
+        "registration/quantum/CawPostQuantumCustody.sol",
+        "registration/quantum/CawUsernameCustody.sol",
+        "TestVault.sol",
+        "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+        "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+        "@openzeppelin/contracts/utils/ReentrancyGuard.sol",
+        "mldsa-solidity/src/MLDSA.sol",
+        "mldsa-solidity/src/IMLDSAVerifier.sol",
+        "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+        "@openzeppelin/contracts/token/ERC721/IERC721.sol",
+        "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+        "@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+        "@openzeppelin/contracts/utils/Context.sol",
+        "@openzeppelin/contracts/utils/Strings.sol",
+        "@openzeppelin/contracts/utils/introspection/ERC165.sol",
+        "@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+        "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+        "@openzeppelin/contracts/utils/math/Math.sol",
+        "@openzeppelin/contracts/utils/math/SafeCast.sol",
+        "@openzeppelin/contracts/utils/math/SignedMath.sol",
+        "@openzeppelin/contracts/utils/Panic.sol"
+      ]
+    },
+    "funded": {
+      "inputSha256": "80cabce40e266f75086f8efd1536caff0b9070304d0ed188599580ec3833a144",
+      "language": "Solidity",
+      "settings": {
+        "evmVersion": "cancun",
+        "optimizer": {
+          "enabled": true,
+          "runs": 200
+        },
+        "viaIR": true,
+        "metadata": {
+          "bytecodeHash": "none"
+        },
+        "outputSelection": {
+          "FundedNames.sol": {
+            "FundedNames": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.immutableReferences"
+            ]
+          },
+          "FundedWallet.sol": {
+            "FundedWallet": [
+              "abi",
+              "evm.bytecode.object",
+              "evm.deployedBytecode.object",
+              "evm.deployedBytecode.immutableReferences"
+            ]
+          }
+        }
+      },
+      "sources": [
+        "UsernameTerms.sol",
+        "registration/UsernameRegistration.sol",
+        "registration/CawUsernameRegistration.sol",
+        "registration/StakedNamePosts.sol",
+        "registration/PaidReCAWs.sol",
+        "registration/PaidFollows.sol",
+        "registration/PaidLikes.sol",
+        "registration/quantum/CawPostQuantumCustody.sol",
+        "registration/quantum/CawUsernameCustody.sol",
+        "TestVault.sol",
+        "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+        "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+        "@openzeppelin/contracts/utils/ReentrancyGuard.sol",
+        "mldsa-solidity/src/MLDSA.sol",
+        "mldsa-solidity/src/IMLDSAVerifier.sol",
+        "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+        "@openzeppelin/contracts/token/ERC721/IERC721.sol",
+        "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+        "@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+        "@openzeppelin/contracts/utils/Context.sol",
+        "@openzeppelin/contracts/utils/Strings.sol",
+        "@openzeppelin/contracts/utils/introspection/ERC165.sol",
+        "@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+        "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+        "@openzeppelin/contracts/utils/math/Math.sol",
+        "@openzeppelin/contracts/utils/math/SafeCast.sol",
+        "@openzeppelin/contracts/utils/math/SignedMath.sol",
+        "@openzeppelin/contracts/utils/Panic.sol",
+        "LocalText.sol",
+        "FundedNames.sol",
+        "FundedWallet.sol"
+      ]
+    }
+  },
+  "sourcesSha256": {
+    "TestCaw.sol": "d923430266c3c4754751f9255c3816314edcdf91ad40b4a1514fe7fd308b8636",
+    "@openzeppelin/contracts/token/ERC20/ERC20.sol": "9f906af4cba6e7e091dc12d45e6687e1239cf82d17678198424250fd64ab96bd",
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol": "01b6f5c4fa45fd38822b286ecef6daf983d27306dd6362496fa71b3e4600b72c",
+    "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol": "0b7132f17d14d1d84b41b0bb429be62dafdff00fd3470f68724d8018eb07f57a",
+    "@openzeppelin/contracts/utils/Context.sol": "847fda5460fee70f56f4200f59b82ae622bb03c79c77e67af010e31b7e2cc5b6",
+    "@openzeppelin/contracts/interfaces/draft-IERC6093.sol": "df936240c9a5d342582cbda70dd773b1c1d0e0dda3042b1c17b902ef0c36827b",
+    "UsernameTerms.sol": "22480135334e78b606c2864070fcd25e922205e2e9a25fecf96f9cfa00b7a812",
+    "registration/UsernameRegistration.sol": "56e6733c531f855aa17415f2a10b6dafaeb69fd27d19d1c17148480361d24571",
+    "registration/CawUsernameRegistration.sol": "96553268446d6b77585f69d7e31d3a3de01705dfd5184f77e52e5c4d93b3c8a6",
+    "registration/StakedNamePosts.sol": "addd7a46b93458735761398d06ce34e12ddfeab3ca7362cde58a93880f5ababe",
+    "registration/PaidReCAWs.sol": "289790eda139aad5d492962af50c9f82034ef2c113dc425fe9dc1a7cd260487f",
+    "registration/PaidFollows.sol": "91d07e3b108732c2efbb7d4f996afb825c197796ff99cebac134e828e8160bd3",
+    "registration/PaidLikes.sol": "51591316b2829e4be9f9fc0e38b6169f45906a900cc4c61c9680e026fb18f6e1",
+    "registration/quantum/CawPostQuantumCustody.sol": "3a0fd956f4cc46fe360f3735984ecf49613846fff9cd97a1560667fe2629b4cf",
+    "registration/quantum/CawUsernameCustody.sol": "a2f69b5288d678bcbe6582be1fca9f2e7ef254985174ab58ecb929336a3073be",
+    "TestVault.sol": "1e496515bd72dd1e7a143a26d40a8f8227c1e7714a80676d066b1b1402e7ca80",
+    "@openzeppelin/contracts/token/ERC721/ERC721.sol": "330a87f2bf94083df8ddd341735d712866455042aaca58d33ee1799773e1cae1",
+    "@openzeppelin/contracts/utils/ReentrancyGuard.sol": "32fbb1c908ec1b4de85cc1bb10091aebd5816ffe80dfdd5ca5e084fbea67a462",
+    "mldsa-solidity/src/MLDSA.sol": "7aa95db2f05088da253aea7e255e673129cb0a675542032135fc81edfd0fdc31",
+    "mldsa-solidity/src/IMLDSAVerifier.sol": "3287a2be876246ddb69fea3eb4e6be1464d59cfa345c948daa23393c7eda251c",
+    "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": "eafee3ffdc7cb2fba4bf6bd16fb28f8e5b4679742e81c2ad42a1b1df5c179feb",
+    "@openzeppelin/contracts/token/ERC721/IERC721.sol": "ff0eb9902bf0ac099205615fac90eacf34fae637571b05aab3ea35dea53d5f17",
+    "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol": "33223782ea652dca413702ce92f9f59d91d758a035065b24bbedb7dc60c63a78",
+    "@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol": "f2041b1685dcf0cf6b968d9b8454e5a46068b1df5ab0e82ba0b269fa2f3099a8",
+    "@openzeppelin/contracts/utils/Strings.sol": "2db7d21151644c57f75ed3ab55e87f3cf7fbf587a65345650fd740e2cfd50be3",
+    "@openzeppelin/contracts/utils/introspection/ERC165.sol": "61a2b12c96857aaa35f48aeda67a4281637a42494c0b3795be0ae976aa7b3793",
+    "@openzeppelin/contracts/utils/introspection/IERC165.sol": "9055c2994b37dea1a41b7b7926dcb510f05dbe2540b0aafc5fbee9558fffd0ca",
+    "@openzeppelin/contracts/utils/math/Math.sol": "92fee281fd46a1b058b190cf21d6b1a528f0433a907850ae1c9bcf36c5c0cd98",
+    "@openzeppelin/contracts/utils/math/SafeCast.sol": "9769274bf53f26a7c7896c526ea1980dc9bea5bf5c2a5fd04870008c4afc1de9",
+    "@openzeppelin/contracts/utils/math/SignedMath.sol": "1ed50b1056af886752f0fb48a0165d381e69bb4a4b18b893b066dc144a7e08d7",
+    "@openzeppelin/contracts/utils/Panic.sol": "270fc8401c1a13fae6a7a4a2dd6e381b95d658896701e51f0d3e2688acab3dec",
+    "LocalText.sol": "58db1999f2ff0262469913dd6ae8e8207c0d13f483ff2145802ceddfc7bb7704",
+    "FundedNames.sol": "c9c0251d0db21df25f3bc36d51563f0d477df0c22c2386064373f68f2081a7e6",
+    "FundedWallet.sol": "64643b3d3a053af98d26dac8e6d1251b3a31c018aadac78abf27c4b26e3fa62f"
+  },
+  "creationOrder": [
+    "TestCaw",
+    "CawUsernameRegistration",
+    "FundedNames",
+    "FundedWallet"
+  ],
+  "contracts": {
+    "TestCaw": {
+      "profile": "token",
+      "dependsOn": [],
+      "address": null,
+      "constructor": {
+        "stateMutability": "nonpayable",
+        "encodedBytes": 0,
+        "inputs": []
+      },
+      "creationBytes": 3074,
+      "creationSha256": "382dc1bddea13398d205465a9f87f21103776b4f0774a591acc8b7b6cce00ae9",
+      "creationKeccak256": "0x29c8dc67f3d57c6c97060b0552358c460987d4a7fa75ff11f4b98b46ffd4ce4c",
+      "runtimeTemplateBytes": 2076,
+      "templateSha256": "f459292f7e99bfe8407e99d48f18dd51c63743f381d727d65fee25dda354e478",
+      "templateKeccak256": "0x00509ca7bafaa5dd4b946522dd8c4c6f341eb73306120262525e0c225263c37f",
+      "deployedRuntimeKeccak256": null,
+      "immutables": {},
+      "abiSha256": "78b004d54281724e8e26d7752d47b4b4d055284598cbde9e75292c7a54cfb1a1",
+      "abi": [
+        {
+          "inputs": [],
+          "stateMutability": "nonpayable",
+          "type": "constructor"
+        },
+        {
+          "inputs": [],
+          "name": "AlreadyClaimed",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ClaimsExhausted",
+          "type": "error"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "spender",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "allowance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "needed",
+              "type": "uint256"
+            }
+          ],
+          "name": "ERC20InsufficientAllowance",
+          "type": "error"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "sender",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "balance",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "needed",
+              "type": "uint256"
+            }
+          ],
+          "name": "ERC20InsufficientBalance",
+          "type": "error"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "approver",
+              "type": "address"
+            }
+          ],
+          "name": "ERC20InvalidApprover",
+          "type": "error"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "receiver",
+              "type": "address"
+            }
+          ],
+          "name": "ERC20InvalidReceiver",
+          "type": "error"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "sender",
+              "type": "address"
+            }
+          ],
+          "name": "ERC20InvalidSender",
+          "type": "error"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "spender",
+              "type": "address"
+            }
+          ],
+          "name": "ERC20InvalidSpender",
+          "type": "error"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "owner",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "spender",
+              "type": "address"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "value",
+              "type": "uint256"
+            }
+          ],
+          "name": "Approval",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "from",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "to",
+              "type": "address"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "value",
+              "type": "uint256"
+            }
+          ],
+          "name": "Transfer",
+          "type": "event"
+        },
+        {
+          "inputs": [],
+          "name": "CLAIM_AMOUNT",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "CLAIM_LIMIT",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "owner",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "spender",
+              "type": "address"
+            }
+          ],
+          "name": "allowance",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "spender",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "value",
+              "type": "uint256"
+            }
+          ],
+          "name": "approve",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "account",
+              "type": "address"
+            }
+          ],
+          "name": "balanceOf",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "claim",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "name": "claimed",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "claims",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "decimals",
+          "outputs": [
+            {
+              "internalType": "uint8",
+              "name": "",
+              "type": "uint8"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "name",
+          "outputs": [
+            {
+              "internalType": "string",
+              "name": "",
+              "type": "string"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "symbol",
+          "outputs": [
+            {
+              "internalType": "string",
+              "name": "",
+              "type": "string"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "totalSupply",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "to",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "value",
+              "type": "uint256"
+            }
+          ],
+          "name": "transfer",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "from",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "to",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "value",
+              "type": "uint256"
+            }
+          ],
+          "name": "transferFrom",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        }
+      ]
+    },
+    "CawUsernameRegistration": {
+      "profile": "social",
+      "dependsOn": [
+        "TestCaw"
+      ],
+      "address": null,
+      "constructor": {
+        "stateMutability": "nonpayable",
+        "encodedBytes": 32,
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "token",
+            "type": "address",
+            "source": "TestCaw.address",
+            "value": null
+          }
+        ]
+      },
+      "creationBytes": 6587,
+      "creationSha256": "387bbdff54046a4f05e594f4072d099596b09198a3aa529277927433cc9e9944",
+      "creationKeccak256": "0x0e5b594c82e4d3eb2a10aea5dd5f06ada4b238452e3d8fdf88d5af156db14d08",
+      "runtimeTemplateBytes": 5608,
+      "templateSha256": "bd3ab583217368997aeaccbb9bd6dc7f8aef7ed7aa63f85043031ccfa8d8dd15",
+      "templateKeccak256": "0x28e6d8d8a922e998189416bef8c1e7dafdf6668479539fe806d3a7598a263993",
+      "deployedRuntimeKeccak256": null,
+      "immutables": {
+        "paymentToken": {
+          "file": "registration/UsernameRegistration.sol",
+          "contract": "UsernameRegistration",
+          "name": "paymentToken",
+          "source": "TestCaw.address",
+          "ranges": [
+            {
+              "length": 32,
+              "start": 486
+            },
+            {
+              "length": 32,
+              "start": 3108
+            }
+          ],
+          "value": null
+        }
+      },
+      "abiSha256": "e30fe11fcc24d3687cd32e5453a7fb10f2ed5388c818c37dd7ffe60f08b31f15",
+      "abi": [
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "token",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "constructor"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "sender",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "tokenId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "owner",
+              "type": "address"
+            }
+          ],
+          "name": "ERC721IncorrectOwner",
+          "type": "error"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "operator",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "tokenId",
+              "type": "uint256"
+            }
+          ],
+          "name": "ERC721InsufficientApproval",
+          "type": "error"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "approver",
+              "type": "address"
+            }
+          ],
+          "name": "ERC721InvalidApprover",
+          "type": "error"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "operator",
+              "type": "address"
+            }
+          ],
+          "name": "ERC721InvalidOperator",
+          "type": "error"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "owner",
+              "type": "address"
+            }
+          ],
+          "name": "ERC721InvalidOwner",
+          "type": "error"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "receiver",
+              "type": "address"
+            }
+          ],
+          "name": "ERC721InvalidReceiver",
+          "type": "error"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "sender",
+              "type": "address"
+            }
+          ],
+          "name": "ERC721InvalidSender",
+          "type": "error"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "tokenId",
+              "type": "uint256"
+            }
+          ],
+          "name": "ERC721NonexistentToken",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidName",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidPaymentToken",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "PaymentMismatch",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "ReentrancyGuardReentrantCall",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "Unavailable",
+          "type": "error"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "owner",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "approved",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "tokenId",
+              "type": "uint256"
+            }
+          ],
+          "name": "Approval",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "owner",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "operator",
+              "type": "address"
+            },
+            {
+              "indexed": false,
+              "internalType": "bool",
+              "name": "approved",
+              "type": "bool"
+            }
+          ],
+          "name": "ApprovalForAll",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "from",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "to",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "tokenId",
+              "type": "uint256"
+            }
+          ],
+          "name": "Transfer",
+          "type": "event"
+        },
+        {
+          "inputs": [],
+          "name": "CAW_RUNTIME",
+          "outputs": [
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "SINK",
+          "outputs": [
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "to",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "tokenId",
+              "type": "uint256"
+            }
+          ],
+          "name": "approve",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "accountId",
+              "type": "uint256"
+            }
+          ],
+          "name": "authority",
+          "outputs": [
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "owner",
+              "type": "address"
+            }
+          ],
+          "name": "balanceOf",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "tokenId",
+              "type": "uint256"
+            }
+          ],
+          "name": "getApproved",
+          "outputs": [
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "owner",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "operator",
+              "type": "address"
+            }
+          ],
+          "name": "isApprovedForAll",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "string",
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "name": "lookup",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "price",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "owner",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "name",
+          "outputs": [
+            {
+              "internalType": "string",
+              "name": "",
+              "type": "string"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "tokenId",
+              "type": "uint256"
+            }
+          ],
+          "name": "ownerOf",
+          "outputs": [
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "paymentToken",
+          "outputs": [
+            {
+              "internalType": "contract IERC20",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "string",
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "name": "quote",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "pure",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "string",
+              "name": "name",
+              "type": "string"
+            }
+          ],
+          "name": "register",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "id",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "from",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "to",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "tokenId",
+              "type": "uint256"
+            }
+          ],
+          "name": "safeTransferFrom",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "from",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "to",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "tokenId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes",
+              "name": "data",
+              "type": "bytes"
+            }
+          ],
+          "name": "safeTransferFrom",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "operator",
+              "type": "address"
+            },
+            {
+              "internalType": "bool",
+              "name": "approved",
+              "type": "bool"
+            }
+          ],
+          "name": "setApprovalForAll",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "bytes4",
+              "name": "interfaceId",
+              "type": "bytes4"
+            }
+          ],
+          "name": "supportsInterface",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "symbol",
+          "outputs": [
+            {
+              "internalType": "string",
+              "name": "",
+              "type": "string"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "tokenId",
+              "type": "uint256"
+            }
+          ],
+          "name": "tokenURI",
+          "outputs": [
+            {
+              "internalType": "string",
+              "name": "",
+              "type": "string"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "from",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "to",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "tokenId",
+              "type": "uint256"
+            }
+          ],
+          "name": "transferFrom",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "name": "usernameOf",
+          "outputs": [
+            {
+              "internalType": "string",
+              "name": "",
+              "type": "string"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        }
+      ]
+    },
+    "FundedNames": {
+      "profile": "funded",
+      "dependsOn": [
+        "CawUsernameRegistration",
+        "TestCaw"
+      ],
+      "address": null,
+      "constructor": {
+        "stateMutability": "nonpayable",
+        "encodedBytes": 32,
+        "inputs": [
+          {
+            "internalType": "contract CawUsernameRegistration",
+            "name": "selected",
+            "type": "address",
+            "source": "CawUsernameRegistration.address",
+            "value": null
+          }
+        ]
+      },
+      "creationBytes": 10032,
+      "creationSha256": "5f47a4bc99e2c6332ccf043adf3671b556217ccd7eeecc52e54b5663beaf9bc5",
+      "creationKeccak256": "0xd17fbe84f47feea697f1b1b8375a7afe34962f38a57880f3014a64d3021d1be6",
+      "runtimeTemplateBytes": 9475,
+      "templateSha256": "8fce7aade4ec9e3105a963a03c9dfdd803ebb020266a736b7485d7973140fef0",
+      "templateKeccak256": "0x49a6766a51560fd9667b0f078e431c74056b78927353f48874008f050425a7fd",
+      "deployedRuntimeKeccak256": null,
+      "immutables": {
+        "registry": {
+          "file": "FundedNames.sol",
+          "contract": "FundedNames",
+          "name": "registry",
+          "source": "CawUsernameRegistration.address",
+          "ranges": [
+            {
+              "length": 32,
+              "start": 666
+            },
+            {
+              "length": 32,
+              "start": 1190
+            },
+            {
+              "length": 32,
+              "start": 1530
+            },
+            {
+              "length": 32,
+              "start": 2209
+            }
+          ],
+          "value": null
+        },
+        "token": {
+          "file": "FundedNames.sol",
+          "contract": "FundedNames",
+          "name": "token",
+          "source": "TestCaw.address",
+          "ranges": [
+            {
+              "length": 32,
+              "start": 236
+            },
+            {
+              "length": 32,
+              "start": 2375
+            },
+            {
+              "length": 32,
+              "start": 2782
+            },
+            {
+              "length": 32,
+              "start": 4079
+            }
+          ],
+          "value": null
+        }
+      },
+      "abiSha256": "7bcc14344636652f4134ee1178dffdc2f17f3b39b1c40d7b167ba68be6adf675",
+      "abi": [
+        {
+          "inputs": [
+            {
+              "internalType": "contract CawUsernameRegistration",
+              "name": "selected",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "constructor"
+        },
+        {
+          "inputs": [],
+          "name": "ReentrancyGuardReentrantCall",
+          "type": "error"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "account",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "epoch",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "enum FundedNames.Op",
+              "name": "op",
+              "type": "uint8"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "amount",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "bytes32",
+              "name": "target",
+              "type": "bytes32"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "targetEpoch",
+              "type": "uint256"
+            }
+          ],
+          "name": "Applied",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "recipient",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "amount",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "bool",
+              "name": "staking",
+              "type": "bool"
+            }
+          ],
+          "name": "Paid",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "amount",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "eligibleWeight",
+              "type": "uint256"
+            }
+          ],
+          "name": "PoolReward",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "bytes32",
+              "name": "post",
+              "type": "bytes32"
+            },
+            {
+              "indexed": true,
+              "internalType": "uint256",
+              "name": "account",
+              "type": "uint256"
+            },
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "writer",
+              "type": "address"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "epoch",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "string",
+              "name": "body",
+              "type": "string"
+            }
+          ],
+          "name": "Publish",
+          "type": "event"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "name": "authors",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "account",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "writer",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "epoch",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "account",
+              "type": "uint256"
+            }
+          ],
+          "name": "credit",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "name": "directEarned",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "components": [
+                {
+                  "internalType": "enum FundedNames.Op",
+                  "name": "op",
+                  "type": "uint8"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "account",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "epoch",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "amount",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "bytes32",
+                  "name": "target",
+                  "type": "bytes32"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "targetEpoch",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "string",
+                  "name": "body",
+                  "type": "string"
+                }
+              ],
+              "internalType": "struct FundedNames.Action",
+              "name": "a",
+              "type": "tuple"
+            }
+          ],
+          "name": "execute",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "components": [
+                {
+                  "internalType": "enum FundedNames.Op",
+                  "name": "op",
+                  "type": "uint8"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "account",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "epoch",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "amount",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "bytes32",
+                  "name": "target",
+                  "type": "bytes32"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "targetEpoch",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "string",
+                  "name": "body",
+                  "type": "string"
+                }
+              ],
+              "internalType": "struct FundedNames.Action",
+              "name": "a",
+              "type": "tuple"
+            },
+            {
+              "internalType": "uint256[]",
+              "name": "owned",
+              "type": "uint256[]"
+            }
+          ],
+          "name": "executeWithNames",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "name": "following",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "name": "liked",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "index",
+              "type": "uint256"
+            }
+          ],
+          "name": "memberAt",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "memberCount",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "registry",
+          "outputs": [
+            {
+              "internalType": "contract CawUsernameRegistration",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "name": "reposted",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "sequence",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "name": "stake",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "account",
+              "type": "uint256"
+            }
+          ],
+          "name": "stakingEarned",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "token",
+          "outputs": [
+            {
+              "internalType": "contract IERC20",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "totalCredit",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "totalStake",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        }
+      ]
+    },
+    "FundedWallet": {
+      "profile": "funded",
+      "dependsOn": [
+        "FundedNames",
+        "CawUsernameRegistration",
+        "TestCaw"
+      ],
+      "address": null,
+      "constructor": {
+        "stateMutability": "nonpayable",
+        "encodedBytes": 2080,
+        "inputs": [
+          {
+            "internalType": "bytes",
+            "name": "key",
+            "type": "bytes",
+            "source": "fresh ML-DSA-65 public key (1952 bytes)",
+            "value": null
+          },
+          {
+            "internalType": "bytes32",
+            "name": "domain",
+            "type": "bytes32",
+            "source": "fresh nonzero deployment domain",
+            "value": null
+          },
+          {
+            "internalType": "contract FundedNames",
+            "name": "selected",
+            "type": "address",
+            "source": "FundedNames.address",
+            "value": null
+          }
+        ]
+      },
+      "creationBytes": 17547,
+      "creationSha256": "9628a99fcdbcee1575c5e5cc466f8ffbfca6f1b2e445604c09332b0d7b5921ef",
+      "creationKeccak256": "0x123fcbe74baaebfc7a1a4032090c6d37e1f6e0a7d532aeed484fdb7137730163",
+      "runtimeTemplateBytes": 16666,
+      "templateSha256": "6c11771a74444c0eb024c21396936c0b4ef908f4e413e7bb9d9cf154c09f4206",
+      "templateKeccak256": "0x9768bb595e2889e4c0f1c3c337842e9b5cbbb09f94d5b98db937ee7a7728bf01",
+      "deployedRuntimeKeccak256": null,
+      "immutables": {
+        "ledger": {
+          "file": "FundedWallet.sol",
+          "contract": "FundedWallet",
+          "name": "ledger",
+          "source": "FundedNames.address",
+          "ranges": [
+            {
+              "length": 32,
+              "start": 1913
+            },
+            {
+              "length": 32,
+              "start": 2128
+            },
+            {
+              "length": 32,
+              "start": 2816
+            },
+            {
+              "length": 32,
+              "start": 4204
+            }
+          ],
+          "value": null
+        },
+        "registry": {
+          "file": "FundedWallet.sol",
+          "contract": "FundedWallet",
+          "name": "registry",
+          "source": "CawUsernameRegistration.address",
+          "ranges": [
+            {
+              "length": 32,
+              "start": 449
+            },
+            {
+              "length": 32,
+              "start": 1053
+            },
+            {
+              "length": 32,
+              "start": 2400
+            },
+            {
+              "length": 32,
+              "start": 2991
+            },
+            {
+              "length": 32,
+              "start": 4158
+            }
+          ],
+          "value": null
+        },
+        "CAW": {
+          "file": "registration/quantum/CawPostQuantumCustody.sol",
+          "contract": "CawPostQuantumCustody",
+          "name": "CAW",
+          "source": "TestCaw.address",
+          "ranges": [
+            {
+              "length": 32,
+              "start": 195
+            },
+            {
+              "length": 32,
+              "start": 1255
+            },
+            {
+              "length": 32,
+              "start": 1514
+            },
+            {
+              "length": 32,
+              "start": 2200
+            },
+            {
+              "length": 32,
+              "start": 2642
+            },
+            {
+              "length": 32,
+              "start": 3371
+            },
+            {
+              "length": 32,
+              "start": 4250
+            }
+          ],
+          "value": null
+        },
+        "keyHash": {
+          "file": "registration/quantum/CawPostQuantumCustody.sol",
+          "contract": "CawPostQuantumCustody",
+          "name": "keyHash",
+          "source": "keccak256(key)",
+          "ranges": [
+            {
+              "length": 32,
+              "start": 2760
+            },
+            {
+              "length": 32,
+              "start": 3867
+            }
+          ],
+          "value": null
+        },
+        "deploymentDomain": {
+          "file": "registration/quantum/CawPostQuantumCustody.sol",
+          "contract": "CawPostQuantumCustody",
+          "name": "deploymentDomain",
+          "source": "domain",
+          "ranges": [
+            {
+              "length": 32,
+              "start": 2886
+            },
+            {
+              "length": 32,
+              "start": 3314
+            },
+            {
+              "length": 32,
+              "start": 4101
+            }
+          ],
+          "value": null
+        }
+      },
+      "abiSha256": "46bbe9b6586e2b1942fa624fcf528aa1397455b1cfeb3cc749aced2b4625a055",
+      "abi": [
+        {
+          "inputs": [
+            {
+              "internalType": "bytes",
+              "name": "key",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "domain",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "contract FundedNames",
+              "name": "selected",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "constructor"
+        },
+        {
+          "inputs": [],
+          "name": "AuthorizationExpired",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "AuthorizationNotYetValid",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidAuthorization",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidAuthorizationWindow",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "TransferFailed",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "WrongFixture",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "CAW",
+          "outputs": [
+            {
+              "internalType": "contract IERC20",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "MAX_AUTHORIZATION_LIFETIME",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "deploymentDomain",
+          "outputs": [
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "components": [
+                {
+                  "internalType": "enum FundedNames.Op",
+                  "name": "op",
+                  "type": "uint8"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "account",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "epoch",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "amount",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "bytes32",
+                  "name": "target",
+                  "type": "bytes32"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "targetEpoch",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "string",
+                  "name": "body",
+                  "type": "string"
+                }
+              ],
+              "internalType": "struct FundedNames.Action",
+              "name": "action",
+              "type": "tuple"
+            },
+            {
+              "internalType": "uint256",
+              "name": "start",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "end",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes",
+              "name": "key",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes",
+              "name": "signature",
+              "type": "bytes"
+            }
+          ],
+          "name": "execute",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "keyHash",
+          "outputs": [
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "ledger",
+          "outputs": [
+            {
+              "internalType": "contract FundedNames",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "account",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "epoch",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "recipient",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "start",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "end",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes",
+              "name": "key",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes",
+              "name": "signature",
+              "type": "bytes"
+            }
+          ],
+          "name": "move",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "nonce",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes",
+              "name": "",
+              "type": "bytes"
+            }
+          ],
+          "name": "onERC721Received",
+          "outputs": [
+            {
+              "internalType": "bytes4",
+              "name": "",
+              "type": "bytes4"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "string",
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "internalType": "uint256",
+              "name": "fee",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "start",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "end",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes",
+              "name": "key",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes",
+              "name": "signature",
+              "type": "bytes"
+            }
+          ],
+          "name": "register",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "registry",
+          "outputs": [
+            {
+              "internalType": "contract CawUsernameRegistration",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "recipient",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "amount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "validAfter",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "deadline",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes",
+              "name": "publicKey",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes",
+              "name": "signature",
+              "type": "bytes"
+            }
+          ],
+          "name": "transfer",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "recipient",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "amount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "validAfter",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "deadline",
+              "type": "uint256"
+            }
+          ],
+          "name": "transferDigest",
+          "outputs": [
+            {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        }
+      ]
+    }
+  }
+}

@@ -101,7 +101,7 @@
       "integration/local-console/registration/sepolia/test-registration.mjs": "42586739b4f20eba0e7677cee90cc17332aeb4b7c2996b38567004357699f564",
       "integration/local-console/registration/sepolia/test-social.mjs": "54031b8cf116b092227712283f2c142609995145022e0a6d95017f3ea296a291"
     },
-    "fundedInputsSha256": "ba4554a7a5e0862dc40d35e9193467ed5c15d56fede0221b05f4971122b3997a"
+    "fundedInputsSha256": "b7a725975e973d230fd0afa554fd04435bc6f7f468a153fcb30c05de47032f7f"
   },
   "rehearsal": {
     "chainId": 11155111,

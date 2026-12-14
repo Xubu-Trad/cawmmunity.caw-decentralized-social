@@ -20,3 +20,14 @@
   .name-funds > div { padding:.6rem }
   #funded .actions button { flex:1 1 40% }
 }
+.account-change { margin:.9rem 0; padding:.8rem; border:1px solid #889e943d; background:#081210cf;
+  border-radius:.6rem; overflow-wrap:anywhere; color:#dae6e0; min-width:0; font-size:.92rem }
+.account-change summary { cursor:pointer; line-height:1.5; color:var(--accent,#afffd9); font-weight:600 }
+.account-change[data-state=failed] summary { color:#ffcf91 }
+.account-change section,.account-change label { display:block; margin-top:1rem }
+.account-change input { width:100%; min-width:0; margin:.25rem 0 .6rem }
+.account-change table { width:100%; table-layout:fixed; font-variant-numeric:tabular-nums; border-collapse:collapse }
+.account-change th,.account-change td { padding:.45rem .18rem; text-align:right; border-bottom:1px solid #8eb4ab36; font-size:clamp(.75rem,2vw,.88rem) }
+.account-change th:first-child { width:30%; text-align:left }
+.account-change .proof-address { color:#a6bdb5; font: .78rem/1.5 monospace }
+.account-change small { color:#c4d0c8 }

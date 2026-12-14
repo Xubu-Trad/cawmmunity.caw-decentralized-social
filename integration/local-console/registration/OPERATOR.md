@@ -12,6 +12,14 @@ npm ci --prefix integration/local-console --ignore-scripts --no-audit --no-fund
 npm ci --prefix "$b" --ignore-scripts --no-audit --no-fund
 ```
 
+For the funded portal (`npm run social`), also install its read-only transaction verifier. The [review instructions](../../../release/sepolia/review/README.md) use Node 24.20.0, Anvil 1.5.1 and a separate browser lockfile.
+
+```sh
+npm ci --prefix release/sepolia/browser --ignore-scripts --no-audit --no-fund
+```
+
+After a mined action open **Verified local change** for the before and after account values. The connected test provider needs raw transactions, block headers, code and historical state proofs. A missing proof can be checked again in **Username account** using the transaction hash. No second payment is needed.
+
 For a paid action, compare the token address, spender and CAW amount on the approval screen with your deployment. The next signature sends the action to its own contract. Withdrawals require only the action signature.
 
 ## Check the combined disposable deployment by block hash

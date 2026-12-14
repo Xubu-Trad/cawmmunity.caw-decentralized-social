@@ -267,6 +267,7 @@ export function mountHandoff(root,api){
     result.textContent='Transfer verified · '+tx+'\n@'+before.name+' now belongs to '+to+
       '. '+amount(proof.credit)+(config.actions.funded?' available and '+amount(proof.stake)+' staked.':' remains with the name.')+' The relay accepted '+confirmed.count+' encrypted message keys.';
     el('handoff-code').value='';
+    void api.changes?.verify(result,tx,[before.name]);
     if(api.getName()===before.name)api.setName('');
     void api.refreshBalance();
   }
@@ -286,6 +287,7 @@ export function mountHandoff(root,api){
     result.textContent='Confirm the username transfer in your wallet.';
     try{
       parcel.hash=await submitTransfer(session.request,config,before,to);
+      api.changes?.submitted(result,before.name,parcel.hash);
     }catch(error){
       if(error.code===4001)localStorage.removeItem(session.key);
       throw error;

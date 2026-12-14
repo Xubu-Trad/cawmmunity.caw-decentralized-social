@@ -10,15 +10,18 @@ const inputs = [
   ...prefix('release/sepolia/',`
     funded-build.mjs funded-build.json funded-inputs.mjs funded-rehearsal.mjs
     replay/execute.mjs replay/selection.mjs capture-mixed-post.mjs verify-mixed-post.mjs
+    replay/account-change.mjs observer/deployment.mjs observer/state.mjs observer/headers.mjs observer/finality.mjs
+    browser/package.json browser/package-lock.json browser/build.mjs browser/bytes.mjs browser/transaction.mjs
   `),
   ...prefix('public/', 'bounded-json.mjs website.css styles.css'),
-  ...prefix('reference/', 'keccak256.mjs ethereum-block-receipts.mjs ethereum-execution-header.mjs'),
+  ...prefix('reference/', 'keccak256.mjs ethereum-block-receipts.mjs ethereum-execution-header.mjs ethereum-state-proof.mjs ethereum-block-transactions.mjs'),
   ...prefix('integration/local-console/', 'package.json local-rpc.mjs read-proof-file.mjs'),
   ...prefix('integration/local-console/registration/',`
     package.json lifecycle/FundedNames.sol lifecycle/FundedWallet.sol
     lifecycle/compile.mjs lifecycle/runtime.mjs lifecycle/reader.mjs lifecycle/seed.mjs
     lifecycle/test-funded.mjs lifecycle/test-many.mjs lifecycle/test-reader.mjs
     funded-actions.mjs runtime-actions.mjs runtime-authority.mjs payment-evidence.mjs
+    disposable-runtime.json changes.mjs verified-funds.mjs single-post-proof.mjs
     mined-receipt.mjs social-reader.mjs wallet-server.mjs wallet.mjs wallet.html
     quantum/transfer-ui.mjs quantum/transfer.html exercise-caw-actions.mjs
     checkpoint-portal.mjs checkpoint-ui.mjs checkpoint.html following-watch.mjs following-watch.html

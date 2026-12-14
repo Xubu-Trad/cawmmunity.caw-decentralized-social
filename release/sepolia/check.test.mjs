@@ -22,8 +22,8 @@ test('the reviewed input set reproduces a blocked report with the historical mis
   const report = checkCandidate(bytes);
   assert.equal(report.sepolia, 'BLOCKED');
   assert.equal(report.deploymentEnabled, false);
-  assert.equal(report.localInputsChecked, 132);
-  assert.equal(report.fundedInputsChecked, 105);
+  assert.equal(report.localInputsChecked, 148);
+  assert.equal(report.fundedInputsChecked, 121);
   assert.equal(report.compiledArtifactsChecked, false);
   assert.equal(report.capturedTokenRuntimeKeccak256, plan.localOnly.capturedTokenRuntimeKeccak256);
   assert.equal(report.exactUnpatchedRuntimeMatch, false);
@@ -87,9 +87,10 @@ test('funded input list binds ledger, wallet, wallet server, browser UI, reader 
   const raw = readFileSync(new URL('./funded-inputs.json',import.meta.url));
   assert.equal(plan.localOnly.fundedInputsSha256,createHash('sha256').update(raw).digest('hex'));
   const names = Object.keys(JSON.parse(raw));
-  assert.equal(names.length,105);
+  assert.equal(names.length,121);
   for (const name of ['FundedNames.sol','FundedWallet.sol','wallet-server.mjs','wallet.html','social.mjs',
-    'funded-actions.mjs','lifecycle/reader.mjs','funded-build.json','funded-rehearsal.mjs','replay/execute.mjs'])
+    'funded-actions.mjs','lifecycle/reader.mjs','funded-build.json','funded-rehearsal.mjs','replay/execute.mjs',
+    'changes.mjs','browser/transaction.mjs','replay/account-change.mjs','verified-funds.mjs'])
     assert.ok(names.some(path=>path.endsWith('/'+name)),name);
   reject(p => { delete p.localOnly.fundedInputsSha256; });
   reject(p => { p.localOnly.fundedInputsSha256='../../unknown'; });

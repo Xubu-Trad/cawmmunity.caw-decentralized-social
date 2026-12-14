@@ -15,6 +15,8 @@ if(config.persistent){
 }
 let socialUI;
 const funded=config.actions?.funded ? await import('/funded-actions.mjs') : null;
+const changes=funded?(await import('/changes.mjs')).mountChanges(config,()=>wallet):null;
+const actionTarget=()=>$('wallet-page').hidden?$('feedback'):$('action-receipt');
 let fundsRequest=0,fundsTimer;
 async function refreshFunds(){
   if(!funded)return;
@@ -169,6 +171,7 @@ async function balances(){
 function invalidate(){epoch++;actionReview=null;$('original').hidden=true;$('original-body').textContent='';$('action-status').textContent='';$('terms').textContent='';review=null;$('quote').textContent='';refresh();}
 function reset(){
   walletVersion++;
+  changes?.clear();
   account=null;
   void refreshFunds();
   $('balance').textContent='—';
@@ -290,7 +293,13 @@ async function submit(kind){
   const hash=await wallet.request({method:'eth_sendTransaction',params:[{from:r.account,to:target.target,data,chainId:'0x539'}]});
   if(version!==walletVersion)return;
   $('status').textContent='Submitted '+hash;
-  if(!approve){const record={hash,name:r.name,account:r.account};clearOffer();localStorage.setItem(key,JSON.stringify(record));invalidate();await verify(record);return;}
+  if(!approve)changes?.submitted($('receipt'),r.name,hash);
+  if(!approve){
+    const record={hash,name:r.name,account:r.account};
+    clearOffer();localStorage.setItem(key,JSON.stringify(record));invalidate();
+    try{await verify(record);}catch(error){if(version===walletVersion)changes?.clear();throw error;}
+    return;
+  }
   const receipt=await minedReceipt(provider,hash);
   if(version!==walletVersion)return;
   if(receipt?.status!==1)throw Error('Approval pending or unsuccessful. Review again.');
@@ -333,8 +342,10 @@ async function verify(record){
   if($('name').value===record.name)$('identity-state').textContent='Registered';
   $('receipt').textContent=['@'+record.name,payment,'Owner: '+record.account,'Transaction: '+record.hash,'Block '+rc.blockNumber+': '+rc.blockHash].join('\n');
   $('status').textContent='NFT ownership verified at the mined block.';
+  void changes?.verify($('receipt'),record.hash,[record.name],{sender:record.account,to:config.registry,
+    data:iface.encodeFunctionData('register',[record.name])});
 }
-action('recheck',async()=>{if(!saved())throw Error('No saved registration.');await verify(saved());});
+action('recheck',async()=>{changes?.clear();if(!saved())throw Error('No saved registration.');await verify(saved());});
 refresh();
 void refreshFunds();
 
@@ -417,10 +428,15 @@ if(config.actions){
     }
     $('action-receipt').textContent=(approval?'Approval mined. Review the action again.':'Action mined.')+' '+hash+'\n'+evidence+' · block '+rc.blockNumber+'\nWallet '+sender;
     $('status').textContent='';
+    if(record.payment?.funded && !approval){
+      const {name,payee}=record.payment;
+      void changes.verify(actionTarget(),hash,payee?[name,payee]:[name],record);
+    }else changes?.clear();
     return {hash,evidence,approval,block:rc.blockNumber};
   }
-  $('action-history').onchange=()=>{$('action-receipt').textContent='';refresh();};
+  $('action-history').onchange=()=>{changes?.clear();$('action-receipt').textContent='';refresh();};
   action('recover-action',async()=>{
+    changes?.clear();
     const version=walletVersion,p=provider,hash=$('action-history').value,sender=account;
     $('action-receipt').textContent='';
     await check();
@@ -441,8 +457,10 @@ if(config.actions){
     if(version!==walletVersion)return;
     loadHistory(hash);
     $('action-receipt').textContent='Submitted '+hash;
+    if(!record.approval && record.payment?.funded)changes.submitted(actionTarget(),record.payment.name,hash);
     try{return await showReceipt(record,p,version,true);}
     catch(e){
+      if(version===walletVersion)changes?.clear();
       if(version===walletVersion && e.code==='TIMEOUT'){
         $('status').textContent='Timed out waiting for receipt. Recheck the saved hash.';
         return;
@@ -457,7 +475,7 @@ if(config.actions){
     $('name').dispatchEvent(new Event('input'));
   };
   const api={
-    config,getAccount:()=>account,getWallet:()=>wallet,getName:()=>$('name').value,
+    config,changes,getAccount:()=>account,getWallet:()=>wallet,getName:()=>$('name').value,
     getBalance:()=>$('balance').textContent,refreshBalance:balances,setName,actionInfo,
     beginHandoff(){
       if(busy)return false;

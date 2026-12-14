@@ -136,7 +136,8 @@ for(const theme of ['xubu','eileen','cipher','gilgamesh','enkidu','shiba']){
 files.set('/panorama.css',['text/css','./panorama.css']);
 files.set('/night.css',['text/css','./night.css']);
 files.set('/social.css',['text/css','./social.css']);
-let transferBundle,media;
+files.set('/changes.mjs',['text/javascript','./changes.mjs']);
+let transferBundle,media,accountBundle;
 const server=http.createServer(async (req,res) => {
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
@@ -170,6 +171,13 @@ const server=http.createServer(async (req,res) => {
     if(actions && req.url.startsWith('/direct/')){
       const {serveDirect}=await import('./direct-relay.mjs');
       await serveDirect(req,res,config,{send:rpc},history,relayPort,checkChain);return;
+    }
+    if(actions?.funded && req.method==='GET' && req.url==='/account-proof.js'){
+      if(!accountBundle){
+        const {transactionBundle}=await import('../../../release/sepolia/browser/build.mjs');
+        accountBundle=await transactionBundle(true);
+      }
+      res.setHeader('Content-Type','text/javascript');res.end(accountBundle);return;
     }
     if(req.method==='GET' && req.url==='/quantum-transfer.js'){
       transferBundle ??= (await build({entryPoints:[fileURLToPath(new URL('./quantum/transfer-ui.mjs',import.meta.url))],

@@ -39,6 +39,12 @@ The destination is a system others can reproduce and operate without Xubu's acco
 
 **13 December 2026 · Website alpha live · Funded accounts running locally · Public Sepolia deployment blocked**
 
+**[Sepolia package for independent review](release/sepolia/review/README.md)** · [Proposed rules](release/sepolia/review/rules-v1.md) · [Three-person acceptance test](release/sepolia/review/acceptance.md)
+
+In the funded local wallet and Journal, open a transaction to compare the name’s owner, ownership epoch, available balance, stake and earnings before and after the block. For a like, reCAW or follow you can see both sides of the payment. The wallet can check a saved hash again without another signature. See the [setup instructions](release/sepolia/README.md#reproduce-the-funded-candidate) for the additional browser dependencies.
+
+The [review manifest](release/sepolia/review/manifest.json) binds this revision’s contract records, browser checks and replay evidence. The public verifier was tested separately with a historical Sepolia block. No public CAW contract has been approved. The [review stages](release/sepolia/review/stages.md) keep previous local results separate from public acceptance.
+
 You can read the [Journal](https://cawmmunity.tech/#journal) without an account. Sign in with ChatGPT to choose a website name, share pictures, follow someone or reply on the [Boards](https://cawmmunity.tech/#boards). Posts are public, including discussions on the Whispers board. A website name stays in the hosting database. It costs no CAW and reserves no NFT.
 
 The new default, **The Moonlit Vale**, follows twelve landscapes from the workshop garden to the cathedral. Open **Theme** to return to a character collection or save your own cover. [Preview the landscapes](https://cawmmunity.tech/?theme=vale#boards) · [See the original Dream](https://cawmmunity.tech/?theme=dream)

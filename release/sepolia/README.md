@@ -10,6 +10,12 @@
 
 Neither [site package](../../sites/README.md) needs wallet access. Reproduction works independently of both hosts.
 
+## Independent review · 13 December 2026
+
+Start with the [unified package and reproduction checklist](review/README.md). It binds the proposed [trial rules](review/rules-v1.md), four [contract builds](review/contracts.md), browser transaction checks and [staged evidence requirements](review/stages.md). The [three-person acceptance exercise](review/acceptance.md) has **0/12 public checks run**. Earlier reproductions at `bcc12d85` remain separate.
+
+In the funded local app, open **Verified local change** beneath a receipt. The browser reconstructs the two block commitments and checks ownership, credit, stake and both earnings counters against the parent and child state roots. To recheck without another signature use **Username account → Check a past account change**. The public verifier requires independently selected deployment information and finality evidence. Public transactions are disabled.
+
 ## Reader progress · 13 December 2026
 
 The [independent funded account review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73) targets `bcc12d85cbf25e247ce39b58ae5bcf39ae42afaa`. Keep that checkout separate from this [read-only observer](observer/README.md). The new reader can compare two live sources and check a separately supplied deployment record. The four-contract comparison has been exercised on two local nodes only. No addresses have been approved for public use. Header agreement cannot resolve which issuer to trust, prove finality or enable the app.
@@ -36,7 +42,7 @@ The browser still needs a public network adapter and independently verified depl
 
 ## Reproduce the funded candidate
 
-Start from the reviewed commit on Linux with Node 24.20.0 and Anvil 1.5.1. The two lockfiles pin the compiler and libraries. Use a fresh directory for the external verifier. The harness verifies both imported verifier source hashes before compilation. It starts its own loopback node, uses temporary accounts and takes no private key or remote RPC arguments.
+Start from the reviewed commit on Linux with Node 24.20.0 and Anvil 1.5.1. The console, registration and browser lockfiles pin the compiler and libraries. Use a fresh directory for the external verifier. The harness verifies both imported verifier source hashes before compilation. It starts its own loopback node, uses temporary accounts and takes no private key or remote RPC arguments.
 
 ~~~sh
 git rev-parse HEAD
@@ -47,13 +53,14 @@ node release/sepolia/check.mjs
 b=integration/local-console/registration
 npm ci --prefix integration/local-console --ignore-scripts
 npm ci --prefix "$b" --ignore-scripts
+npm ci --prefix release/sepolia/browser --ignore-scripts
 verifier_dir=$(mktemp -d)
 git clone --quiet https://github.com/skalenetwork/mldsa-solidity.git "$verifier_dir"
 git -C "$verifier_dir" checkout --quiet 088fee22dcacfc788fbf79bcc1b62daf4f26a5cf
 node release/sepolia/funded-rehearsal.mjs "$verifier_dir" > funded-run.json
 ~~~
 
-The [source gate](check.mjs) checks 27 shared and legacy inputs plus [105 funded inputs](funded-inputs.json). The second list covers the contract, local runtime, reader, signing interface, browser application code, styles and rehearsal scripts. Artwork and installed package files are outside this list. Use the locked installs and a checkout preserving LF line endings. Record the reported candidate SHA-256 alongside the Git revision.
+The [source gate](check.mjs) checks 27 shared and legacy inputs plus [121 funded inputs](funded-inputs.json). The second list covers the contract, local runtime, reader, signing interface, browser application code, styles and rehearsal scripts. Artwork and installed package files are outside this list. Use the locked installs and a checkout preserving LF line endings. Record the reported candidate SHA-256 alongside the Git revision.
 
 The rehearsal calls [the compiler checker](funded-build.mjs) before starting the chains. To check the compiler alone, run `node release/sepolia/funded-build.mjs "$verifier_dir"`. For each of the four contracts, compare SHA-256 over the raw creation bytes without constructor arguments, the zero-filled runtime template and the compact JSON ABI. Check every immutable offset and length against [the build record](funded-build.json). The rehearsal separately inspects deployed code and constructor bindings. The source gate alone never marks compiler outputs as verified.
 

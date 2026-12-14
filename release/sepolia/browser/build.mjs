@@ -17,6 +17,8 @@ function adapt(source,...changes){
   return source;
 }
 const adapters={
+  'account-change.mjs':s=>adapt(s,['import {createRequire}',"import {inspectFundsAt}"],
+    ['const {Interface','const events',"import {Interface,getAddress,id,parseEther,ZeroAddress,keccak256,concat} from 'ethers';\n"]),
   'finality.mjs':s=>adapt(s,
     ['import {createHash}',"import {verifySepoliaHeader}",`import {sha256} from '@noble/hashes/sha256';
     import {bls12_381 as bls} from '@noble/curves/bls12-381';\n`],
@@ -34,17 +36,50 @@ const adapters={
     ['const coder','// Solc'],
     ['const height','export function checkRuntime'],['function receiptRecord'])
 };
+// Compile the portal against its own exact runtime pins. This adapter is
+// unavailable to the hosted reader and to the public transaction bundle.
+function disposable(s) {
+  return adapt(adapters['verified-funds.mjs'](s),
+    ["import {checkRuntime}",'const mapping',`function checkRuntime(role,code,c) {
+      if(keccak256(code)!==c.runtimeKeccak256)throw Error('Local code mismatch '+role);
+    }\n`],
+    ['record.chainId===11155111',' && typeof name','record.chainId===1337']);
+}
 const options={
   absWorkingDir:dir,entryPoints:['worker.mjs'],platform:'browser',format:'iife',bundle:true,
   minify:true,write:false,legalComments:'inline',target:'es2022',
   alias:{'node:buffer':'buffer'},inject:['./bytes.mjs'],nodePaths:[dir+'node_modules'],
   plugins:[{name:'read-only',setup(ctx){
+    // The console and reader each lock ethers. Resolve only one copy, even
+    // when both projects are installed next to a review checkout.
+    ctx.onResolve({filter:/^ethers$/},args=>{
+      if(!args.pluginData?.reader)return ctx.resolve(args.path,{
+        kind:args.kind,resolveDir:dir,pluginData:{reader:true}});
+    });
     ctx.onLoad({filter:/\.mjs$/},({path})=>{
-      const transform=adapters[path.split(/[\\/]/).pop()];
+      const file=path.split(/[\\/]/).pop();
+      const transform=ctx.initialOptions.define?.__CAW_DISPOSABLE__==='true' && file==='verified-funds.mjs'
+        ? disposable : adapters[file];
       if(transform) return {contents:transform(readFileSync(path,'utf8')),loader:'js'};
     });
   }}]
 };
 export async function bundle(entry='worker.mjs'){
   return (await build({...options,entryPoints:[entry]})).outputFiles[0].contents;
+}
+
+export async function transactionBundle(local=false){
+  let pins=null;
+  if(local===true){
+    const {contracts,chainId}=JSON.parse(readFileSync(new URL(
+      '../../../integration/local-console/registration/disposable-runtime.json',import.meta.url)));
+    if(chainId!=='0x539')throw Error('Unexpected local deployment');
+    pins={chainId:1337,contracts:{
+      CawUsernameRegistration:contracts.registry,TestCaw:contracts.token,
+      FundedNames:{address:'0x9A676e781A523b5d0C0e43731313A708CB607508',
+        runtimeKeccak256:'0xb03657c56408285bc07b1b57ac6daa37253018746c1b2276fd9b2f80976914f9'}
+    }};
+  }
+  return (await build({...options,entryPoints:['transaction.mjs'],format:'esm',
+    define:{__CAW_DISPOSABLE__:String(local===true),__CAW_PINS__:JSON.stringify(pins)}})).outputFiles[0].contents;
 }

@@ -103,6 +103,22 @@ def wallet(page, name):
     page.fill('#name', name)
 
 
+def proof(page, op):
+    panel = page.locator('#account-change')
+    expect(panel).to_have_attribute('data-state', re.compile('verified|failed'), timeout=50000)
+    assert panel.get_attribute('data-state') == 'verified', panel.text_content()
+    assert 'Verified local change · ' + op + ' ·' in panel.text_content(), panel.text_content()
+    assert 'No Sepolia finality' in panel.text_content()
+    assert panel.locator('tr[data-field]').count() >= 4
+    if op in ('follow', 'like', 'reCAW'):
+        author = panel.locator('[data-name="evergreen"]')
+        assert author.locator('[data-field=direct] td').last.text_content() == {
+            'follow': '+24000', 'like': '+1600', 'reCAW': '+2000'}[op]
+        assert author.locator('[data-field=rewards] td').last.text_content().startswith('+')
+    print('PASS browser account proofs', op, flush=True)
+    return panel
+
+
 def wallet_action(page, op, amount):
     page.select_option('#operation', op)
     page.fill('#argument', str(amount))
@@ -120,6 +136,7 @@ def wallet_action(page, op, amount):
         expect(page.locator('#inspect-action')).to_be_enabled()
         assert int(nonce(page), 16) == prior + 1
         assert HASH.search(page.locator('#action-receipt').inner_text())
+    proof(page, op)
 
 
 def amount_pattern(amount):
@@ -143,6 +160,7 @@ def pay(page, fee):
     activate(page, '#confirm-send')
     expect(page.locator('#confirm')).to_be_hidden(timeout=65000)
     expect(page.locator('#feedback')).to_contain_text(f'{fee:,} CAW paid')
+    proof(page, {5000:'publish', 30000:'follow', 2000:'like', 4000:'reCAW'}[fee])
     assert int(nonce(page), 16) == prior + 1, 'Paid social actions must use NFT credit without another approval'
 
 
@@ -240,6 +258,13 @@ def handoff(seller, buyer, recipient):
     with seller.expect_request('**/direct/deliver', timeout=65000) as sent:
         activate(seller, '#send-name')
     expect(seller.locator('#handoff-result')).to_contain_text('Transfer verified', timeout=45000)
+    panel = proof(seller, 'transfer')
+    activate(seller, panel.locator('summary'))
+    expect(panel).to_contain_text(recipient)
+    for key, value in [('credit','104400'),('stake','100'),('direct','24000'),('rewards','5500')]:
+        assert panel.locator('[data-field='+key+'] td').all_text_contents() == [value, value, '0']
+    fits(seller)
+    capture(seller, 'account-proof', '#account-change')
     tx = sent.value.post_data_json['parcel']['hash']
     assert HASH.fullmatch(tx)
     assert int(nonce(seller), 16) == prior + 1
@@ -282,6 +307,7 @@ def old_owner_denied(page):
 def flow(browser, fixture, width):
     profiles = Profiles(browser, width)
     seller = fixture.participant(profiles, AUTHOR, width)
+    proof(seller, 'register')
     wallet(seller, AUTHOR)
     wallet_action(seller, 'deposit', 80000)
     wallet_action(seller, 'stake', 100)
@@ -292,6 +318,7 @@ def flow(browser, fixture, width):
     account(seller, 74900, 100, 0, 0, 20000)
 
     peer = fixture.participant(profiles, PEER, width)
+    proof(peer, 'register')
     wallet(peer, PEER)
     wallet_action(peer, 'deposit', 60000)
     account(peer, 60000, 0, 0, 0, 40000)
@@ -361,6 +388,30 @@ def flow(browser, fixture, width):
     account(buyer, 0, 0, 27600, 6700, 1204300)
     check_balances(buyer, accounts, original, epoch=2, author=0, stake=0, peer=19000, seed=21700, buyer=1204300)
     print('PASS', width, 'buyer posted, unstaked and withdrew inherited earnings and principal', flush=True)
+    saved = buyer.input_value('#change-hash')
+    prior = nonce(buyer)
+    buyer.reload()
+    expect(buyer.locator('#wallet-page')).to_be_visible()
+    expect(buyer.locator('#account-change')).to_have_count(0)
+    wallet(buyer, AUTHOR)
+    activate(buyer, '#connect')
+    expect(buyer.locator('#account')).to_contain_text(accounts[2])
+    activate(buyer, '#funded details > summary')
+    expect(buyer.locator('#change-hash')).to_have_value(saved)
+    activate(buyer, '#check-change')
+    proof(buyer, 'withdraw')
+    buyer.fill('#change-name', PEER)
+    expect(buyer.locator('#account-change')).to_have_count(0)
+    activate(buyer, '#check-change')
+    expect(buyer.locator('#account-change')).to_have_attribute('data-state', 'failed', timeout=45000)
+    expect(buyer.locator('#account-change table')).to_have_count(0)
+    buyer.fill('#change-name', AUTHOR)
+    buyer.fill('#change-hash', tx)
+    activate(buyer, '#check-change')
+    proof(buyer, 'transfer')
+    assert nonce(buyer) == prior
+    fits(buyer)
+    print('PASS reload, rejected unrelated name and rechecked historical transfer without signing', flush=True)
 
 
 if __name__ == '__main__':
