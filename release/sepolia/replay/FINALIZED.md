@@ -33,13 +33,41 @@ anchor=0xcb039f9f97e8da8b189d6640c936936c81e97c5d69f0adff6a3045664c646990
 ok=0x8fb2d522842ac266882d5c2928ef05fafe9679f21158c8cfc27a9f588309b430
 failed=0xfeddbed75e044d67f39d8bdb6e3b29152642aee2a0030db831fdbde28b4aa66b
 export CAW_CAPTURE="$(mktemp -d)/block"
-node "$r/replay-finalized.mjs" example "$CAW_CAPTURE" "$anchor" "$ok"
-node "$r/replay-finalized.mjs" verify "$CAW_CAPTURE" "$anchor" "$failed"
-node --test "$r/replay-finalized.test.mjs"
+node "$r/replay-finalized.mjs" example "$CAW_CAPTURE" "$anchor" "$ok" --beacon
+node "$r/replay-finalized.mjs" verify "$CAW_CAPTURE" "$anchor" "$failed" --beacon
+CAW_STORAGE_FIXTURE=1 node --test "$r/replay-finalized.test.mjs"
 (cd "$r/geth" && go test -count=1 -v -mod=readonly .)
 ```
 
 The first run combines the recorded [bootstrap](../observer/previous-period.json), [rotation](../observer/rotation.json) and [tip](sepolia-tip.json). The second rechecks the saved evidence offline. Both use the recorded time and report `historical: true`. Keep all four files together. An absent transaction must return nonzero with no receipt. Setting `CAW_CAPTURE` is essential for the fixture tests. Review the test output for skips. The cases include both statuses, an absent hash, corrupted labels, altered receipt and log fields, missing witness data, and broken finality links.
+
+With `--beacon` there is a fifth file, `storage.json`. Keep it alongside the four replay inputs. Its requests must exactly match the locally derived lookup and the proof is reverified against the authenticated block. A failed receipt can coexist with a correct block-level storage proof. The beacon contract is a control for the proof path and the selected transfer does not cause the beacon update.
+
+## Follow a username through a receipt
+
+Use the same command with `TX_HASH --account REVIEWED_RECORD USERNAME` instead of `TX_HASH --beacon`. Supply an independently checked [deployment record](../observer/deployment.md). The account option sends public addresses and derived lookup keys to ethPandaOps. A local record or fabricated address cannot establish a public deployment. No CAW deployment has been approved for this public test.
+
+The [reader](account-change.mjs) accepts only a successful transaction selected by its full hash. It decodes events from the pinned ledger and registry, verifies the runtime templates and proves the name’s state at the authenticated parent and child. It checks the ownership epoch, liquid credit including pending rewards, staked principal, direct earnings and lifetime staking earnings. Earnings describe history and must never be added a second time. A transfer changes the owner and increments the epoch while carrying all four amounts. An account’s first registration requires proof of unoccupied slots in the parent.
+
+The reader refuses ambiguous attribution. Another transaction emitting from the registry or ledger prevents a block-level change being credited to a single receipt. A batch with several actions in the selected receipt is also unsupported. Other unrelated transactions are allowed. The command always verifies the block itself. A saved summary passed to the low-level helper is not proof.
+
+On public Sepolia at [block 12,332,378](https://sepolia.etherscan.io/block/12332378), slot 11,789,440, the observer verified 495 of 512 signatures relative to the supplied anchor. Local replay matched 89 receipts. Geth recorded the actual sender at transaction start and end. A [successful transaction](https://sepolia.etherscan.io/tx/0x2b6523677cc29ce018f779744fcfd300b1ea8c46e107bdfe827e70d3de3ec880) changed its sender’s balance from 771164657794210286 to 765139575106519854 wei and nonce from 98 to 99. A [failed transaction](https://sepolia.etherscan.io/tx/0xbc07c58439bb726c899d4360b3e9a220b84e9336623f7bc7b97590e934dd3ad6) changed its sender’s nonce from 6410 to 6411. Both selected receipts were checked against the same block as the beacon state. Neither transaction proves a CAW operation.
+
+For the funded CAW exercise, follow the [two-node instructions](../observer/README.md) with the pinned verifier. Run from the checkout root.
+
+```sh
+node release/sepolia/observer/deployment-local.mjs "$verifier_dir" > local-proof.json
+node -e 'console.table(require("./local-proof.json").state.linked.map(x=>[x.operation,x.name,x.after.epoch,x.after.credit,x.after.stake,x.after.direct,x.after.rewards]))'
+```
+
+The [local adapter](local-change.mjs) verifies signed transaction bytes, header linkage and both singleton trie roots on each of two disposable Anvil nodes. Both use the same operator. It checks the same account logic without asserting public consensus. Thirteen receipts cover registration, deposit, stake, follow, transfer, publish, unstake, like, reCAW and withdrawal. Eleven adverse cases include swapped state roots, a different name, a competing ledger transaction and a false emitter.
+
+| nightjar | Owner epoch | Available tCAW | Staked | Direct earned | Staking earned |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| After follow | 1 | 109,900 | 100 | 24,000 | 6,000 |
+| After transfer | 2 | 109,900 | 100 | 24,000 | 6,000 |
+| After the next publication | 2 | 114,900 | 100 | 24,000 | 11,000 |
+| After unstaking | 2 | 115,000 | 0 | 24,000 | 11,000 |
 
 ## Use a fresh checkpoint
 

@@ -6,7 +6,7 @@ import {runInNewContext} from 'node:vm';
 const intro = readFileSync(new URL('intro.js', import.meta.url), 'utf8')
   .replace('const draw = sequence(ink);', 'const draw = () => {};');
 
-function visit({saved=new Map(),blocked=false,hash='',reduce=false,reading}={}){
+function visit({saved=new Map(),blocked=false,hash='',reduce=false,reading,AudioContext}={}){
   const events = {}, tracks = [];
   const listen = (type, handler) => events[type] = handler;
   const media = {matches:reduce,addEventListener:listen};
@@ -24,7 +24,7 @@ function visit({saved=new Map(),blocked=false,hash='',reduce=false,reading}={}){
   runInNewContext(intro,{
     document:{documentElement:{dataset:{reading}},querySelector:id => id === '#caw-intro' ? dialog : replay,body:{dataset:{}},
       currentScript:{src:'https://example.test/assets/intro.js'}},
-    window:{Path2D:true,addEventListener:listen,Audio:Recording},URL,
+    window:{Path2D:true,addEventListener:listen,Audio:Recording,AudioContext},URL,
     location:{hash},matchMedia:()=>media,performance:{now:()=>0},
     localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},
     getComputedStyle:()=>({getPropertyValue:()=>'#aceace'}),
@@ -72,4 +72,29 @@ assert.equal(visit({saved}).tracks.length,1);
 assert.equal(visit({reading:'light'}).tracks.length,0);
 assert.equal(visit({reduce:true}).tracks.length,0);
 assert.equal(visit({hash:'#journal'}).tracks.length,0);
-console.log('Recorded calls, browser autoplay block, tap, mute persistence, keyboard and exit paths passed.');
+const rooms=[];
+function node() {return {connect(next){return next;}};}
+class Room {
+  constructor(){this.state='running'; this.delays=[]; rooms.push(this);}
+  createMediaElementSource(element){this.element=element; return node();}
+  createDelay(){const delayTime={};this.delays.push(delayTime); return {...node(),delayTime};}
+  createBiquadFilter(){return {...node(),frequency:{}};}
+  createGain(){return {...node(),gain:{}};}
+  createStereoPanner(){return {...node(),pan:{}};}
+  async close(){this.state='closed';}
+}
+const withRoom=visit({AudioContext:Room});
+await Promise.resolve();
+assert.equal(rooms[0].element,withRoom.tracks[0]);
+assert.deepEqual(rooms[0].delays.map(d=>d.value),[.29,.56]);
+withRoom.sound.click();
+assert.equal(rooms[0].state,'closed');
+withRoom.sound.click();
+await Promise.resolve();
+withRoom.skip.onclick();
+assert.equal(rooms[1].state,'closed');
+const interrupted=visit({AudioContext:Room});
+interrupted.skip.onclick();
+await Promise.resolve();
+assert.equal(rooms.length,2);
+console.log('Recorded calls, echoes, browser autoplay block, tap, mute persistence, keyboard and exits passed.');

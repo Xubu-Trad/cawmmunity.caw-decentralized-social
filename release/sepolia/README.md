@@ -18,6 +18,8 @@ The [browser review package](browser/review.md) now binds the production reader 
 
 ## What changed
 
+The [receipt-to-account check](replay/FINALIZED.md#follow-a-username-through-a-receipt) now verifies a name at both sides of an isolated action. It binds the transfer, ownership epoch, available credit, stake and both earnings counters. Two local nodes reproduced the CAW actions. The separate public Sepolia check authenticated transaction sender balance and nonce changes plus beacon storage. CAW deployment records are still unavailable on the public network.
+
 The proposed deployment has four contracts. Deploy **TestCaw**, then **CawUsernameRegistration** with the test token, then **FundedNames** with that registry. Each **FundedWallet** binds its public key and fresh deployment domain to the selected ledger. Funded operations use `FundedNameTrialV1`. The inherited token transfer uses `CommunityCawTransferV4`. The maximum authorization window is one day.
 
 The ledger records a post's author when it publishes the post. It credits later reactions to the same NFT account while preserving the historical writer. The account carries its liquid credit, staked principal and lifetime earnings through a sale. The earnings are already included in credit until spent, staked or withdrawn. Counting them a second time overstates the account.

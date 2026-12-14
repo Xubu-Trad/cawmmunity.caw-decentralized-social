@@ -30,7 +30,7 @@ for (const id of ['xubu','eileen','cipher','gilgamesh','enkidu','shiba']) {
 for (const p of [0,1,2]) native.set('scene-relic'+(p||''),'relic'+p);
 const assets = ['crow.svg', 'ledger.svg', 'mark.svg', 'style.css', 'tools.js',
   'journal.js', 'journal.css', 'intro.js', 'intro.css', 'scenes.js', 'scenes.css',
-  'social.js', 'town.css', 'cinzel.woff2', 'cinzel-license.txt', 'hooded-crow.mp3',
+  'social.js', 'town.css', 'motion.css', 'motion.js', 'cinzel.woff2', 'cinzel-license.txt', 'hooded-crow.mp3',
   ...Array.from(native.keys()).filter(id=>id.startsWith('scene-')).map(id=>id+'.webp')];
 for (const site of names) {
   for (const preset of ['vale', 'dream', 'hunter', 'punk', 'xubu', 'eileen', 'cipher', 'gilgamesh', 'enkidu', 'shiba']) {

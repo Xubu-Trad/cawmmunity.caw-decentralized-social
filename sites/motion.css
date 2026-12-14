@@ -1,0 +1,80 @@
+/* Keep the seal behind the title. Banners use the same etched seal as the entrance. */
+html:not([data-reading]) :is(.hero > div, .mast, .reader-banner, .passage)::before {
+  content:""; pointer-events:none; position:absolute; z-index:-1;
+  background:center/contain no-repeat url(mark.svg);
+  filter:var(--seal-filter,hue-rotate(var(--seal-angle,0deg)));
+  width:min(64%,20rem); aspect-ratio:1; left:26%; top:50%;
+  opacity:.055; translate:-50% -50%
+}
+html:not([data-reading]) .hero > div::before { left:31%; width:min(65%,20rem) }
+html:not([data-reading]) .mast::before { left:21%; width:min(38%,18rem) }
+html:not([data-reading]) .reader-banner::before { left:21%; width:clamp(8rem,17vw,14rem) }
+html:not([data-reading]) .passage::before { left:16%; width:7.5rem }
+html[data-reading] .hero > div::before, html[data-reading] .mast::before { display:none }
+@media (max-width:795px) {
+  html:not([data-reading]) .hero > div::before { left:43%; width:min(73%,16rem); top:40% }
+  html:not([data-reading]) .mast::before { left:42%; top:auto; bottom:3rem; translate:-50% 0; width:min(62%,15rem) }
+}
+.motion-sky {
+  position:absolute; inset:0; width:100%; height:100%; display:block;
+  z-index:1; pointer-events:none
+}
+.motion-toggle {
+  position:absolute; right:.2rem; top:.45rem; z-index:3; width:42px; height:42px;
+  padding:0; border:0; border-radius:50%; background:transparent;
+  display:grid; place-items:center; cursor:pointer; color:var(--shine);
+  touch-action:manipulation
+}
+.motion-toggle::before,.motion-toggle::after { content:""; position:absolute }
+.motion-toggle::before {
+  width:29px; height:29px; border:1px solid var(--seam); border-radius:50%;
+  background:#0009; box-shadow:0 0 16px #0006
+}
+.motion-toggle::after { width:4px; height:10px; border-inline:2px solid }
+[data-motion-paused] .motion-toggle::after {
+  margin-left:3px; width:0; height:0; border:6px solid transparent;
+  border-right:none; border-left:9px solid currentColor
+}
+.motion-toggle:is(:hover,:focus-visible)::before { border-color:var(--shine) }
+html[data-reading] :is(.motion-sky,.motion-toggle),
+html[data-custom-banner] :is(.hero,.mast) .motion-sky { display:none }
+html[data-theme=xubu] .reader-art img { filter:contrast(1.04) saturate(1.11) }
+/* Xubu's new 3:1 paintings have enough detail to fill the full desktop mast. */
+@media (min-width:796px) {
+  html[data-theme=xubu] .scene img[data-scene-art]:not([data-personal]) {
+    height:100%; object-position:72% center
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-reading],[data-motion-paused]) :is(.hero > div,.mast,.reader-banner,.passage)::before {
+    animation:caw-tide 11s ease-in-out infinite alternate
+  }
+  @keyframes caw-tide {
+    0% { opacity:.045; rotate:-3deg; scale:.96 }
+    100% { opacity:.083; rotate:3deg; scale:1.035 }
+  }
+  html:not([data-reading],[data-motion-paused]) :is(.passage img, .visions img, .cover-sample img,
+    .reader-art .reader-cell) { transition:scale .85s cubic-bezier(.2,.72,.2,1),filter .5s }
+  html:not([data-reading],[data-motion-paused]) :is(.passage,.visions button,.cover-sample):is(:hover,:active,:focus-visible) img {
+    scale:1.065; filter:brightness(1.12)
+  }
+  .reader-plate .reader-art { pointer-events:auto }
+  html:not([data-reading],[data-motion-paused]) :is(.reader-chapter h2,.reader [data-topic],.reader-plate,.reader-banner):is(:hover,:focus-within,:active) .reader-art .reader-cell {
+    scale:1.038
+  }
+  html:not([data-reading],[data-motion-paused]) .reader-chapter a:is(:hover,:focus-visible,:active) .reader-art .reader-cell {
+    scale:1.18
+  }
+  html:not([data-reading],[data-motion-paused]) :is(.reader-chapter h2,.reader-plate,.reader [data-topic]) .reader-art::before {
+    content:""; position:absolute; pointer-events:none; inset:0; z-index:1;
+    background:linear-gradient(116deg,transparent 35%,#ffffff3a,transparent 65%);
+    translate:-110% 0; transition:translate .9s ease-out
+  }
+  html:not([data-reading],[data-motion-paused]) :is(.reader-chapter h2,.reader-plate,.reader [data-topic]):is(:hover,:focus-within,:active) .reader-art::before {
+    translate:110% 0
+  }
+  html:not([data-reading],[data-custom-banner],[data-motion-paused]) .scene,
+  html:not([data-reading],[data-motion-paused]) .reader-banner { cursor:crosshair }
+}
+html[data-motion-paused] .reader-blackout { display:none }
+@media (prefers-reduced-motion:reduce) { .motion-sky,.motion-toggle { display:none } }

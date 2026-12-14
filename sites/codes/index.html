@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; worker-src 'self'; connect-src https://lodestar-sepolia.chainsafe.io https://ethereum-sepolia-rpc.publicnode.com https://rpc.sepolia.ethpandaops.io https://sepolia.gateway.tenderly.co; base-uri 'none'; form-action 'none'">
-  <meta name="theme-color" content="#060c0d">
+  <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://cawmmunity.codes/">
   <meta name="description" content="Run the community.CAW simulation, inspect receipt evidence and reproduce the static sites. Sepolia preparation branch.">
   <title>Developer guide · community.CAW</title>
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../town.css">
+  <link rel="stylesheet" href="../motion.css">
   <script src="../tools.js" defer></script>
+  <script src="../motion.js" defer></script>
 </head>
 <body id="top" class="docs">
   <a class="skip" href="#main">Skip to content</a>
@@ -174,7 +176,9 @@ printf '%s  %s\n' "$hash" "$packet" | sha256sum -c -</code></pre>
             <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/release/sepolia/README.md">Sepolia preparation</a> <span class="tag">Blocked</span></dt>
             <dd><code>research/deployment-bound-sepolia</code> is a working branch. The local rehearsal uses a <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/integration/local-console/registration/sepolia/TestCaw.sol">test token</a>. The public CAW contracts still await deployment and review. The proposed entrance is <code>testnet.cawmmunity.tech</code>.</dd>
             <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/release/sepolia/replay/FINALIZED.md">Replay a finalized Sepolia block</a> <span class="tag">Read only</span></dt>
-            <dd>At block 12,332,195 the local replay matched all 105 receipts, including four failed transactions. The command-line tool checks the block against a starting root you supply. This exercise used public Sepolia activity.</dd>
+            <dd>At Sepolia block 12,332,378 the reader checked sender balances and nonces for a successful transaction and a failed one. It also checked the beacon contract’s storage at that same block. Supply your own starting root when using the command-line reader.</dd>
+            <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/release/sepolia/replay/FINALIZED.md#follow-a-username-through-a-receipt">Follow the money through a name transfer</a> <span class="tag">Local only</span></dt>
+            <dd>Two local nodes verified that nightjar kept 109,900 available and 100 staked when its owner changed. The next post added 5,000 to its available balance. Lifetime earnings already count toward the balance.</dd>
             <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/release/sepolia/browser/review.md">Reproduce the browser checks</a></dt>
             <dd>Compare the packaged reader with its source and run the tests with altered signatures, headers and storage proofs. Independent review of this build is pending.</dd>
             <dt id="rehearsal"><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/research/deployment-bound-sepolia/release/sepolia/replay">Earlier two-node rehearsal</a> <span class="tag">Historical</span></dt>

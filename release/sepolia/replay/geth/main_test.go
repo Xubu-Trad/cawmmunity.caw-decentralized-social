@@ -57,6 +57,10 @@ func TestSepoliaReceipts(t *testing.T) {
 				t.Fatalf("unexpected gas totals: block %d, cumulative %d", got.BlockGasUsed, got.ReceiptCumulativeGas)
 			}
 			r := got.Selected
+			if got.ParentHash == (common.Hash{}) || got.Sender == nil || got.Sender.Before == got.Sender.After ||
+				got.Sender.NonceAfter != got.Sender.NonceBefore+1 || len(got.OtherEmitters) == 0 {
+				t.Fatal("missing transaction sender, parent or competing emitter data")
+			}
 			if r == nil || r.TxHash != tc.tx || r.TransactionIndex != tc.index || r.Status != tc.status ||
 				r.GasUsed != tc.gas || len(r.Logs) != tc.logs {
 				t.Fatalf("unexpected selected receipt: %+v", r)

@@ -386,3 +386,51 @@ td { color: var(--shine) }
 #account-proof summary { cursor:pointer; color:var(--shine) }
 #account-proof output { display:block; white-space:pre-wrap; overflow-wrap:anywhere; font: .9rem/1.7 var(--mono); color:var(--shine) }
 #account-proof #proof-reset { color:var(--shine); background:transparent; margin-left:.35rem }
+
+/* The Moonlit Vale uses black paper with moon-silver lettering. A personal
+   design can override either color without changing the chosen artwork. */
+html[data-theme=vale], .visions [data-preset=vale] {
+  --night:#000000;
+  --neon:#ccd8e6;
+  --gold:#d9c9a8;
+  --seal-filter:grayscale(1) brightness(1.18);
+}
+html[data-theme=vale] body { background:var(--night) }
+.theme-picker #preset-heading {
+  color:var(--gold); font: .77rem/1.5 var(--mono); letter-spacing:.15em;
+  text-transform:uppercase; display:flex; align-items:center; gap:.8rem; margin:1.15rem 0 .8rem;
+}
+.theme-picker #preset-heading::after {
+  content:""; height:1px; flex:1; background:linear-gradient(90deg,var(--seam),transparent)
+}
+.theme-picker .visions { margin-top:0 }
+.theme-picker .visions [data-preset=punk] { grid-column:auto }
+.theme-picker .visions [data-preset=vale]:not([aria-pressed=true])::after {
+  content:"Default"; position:absolute; top:.55rem; left:.65rem; color:var(--neon);
+  font:.72rem/1.3 var(--mono); padding:.1rem .4rem; background:#000b; border:1px solid #fff3
+}
+.theme-picker .cover-sample {
+  isolation:isolate; aspect-ratio:auto; height:clamp(7rem,22vw,11rem);
+  border-color:var(--seam); border-radius:.25rem;
+}
+.theme-picker .cover-sample strong { z-index:1 }
+.theme-picker .studio .cover-options:not([hidden]) {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem 1rem;
+  border-block:1px solid var(--seam); padding:.8rem 0;
+}
+.theme-picker :is(#banner-hint,#motion-note) {
+  grid-column:1/-1; font-size:.84rem; line-height:1.45;
+}
+.theme-picker .customize [role=status] { display:block; font-size:.87rem }
+.theme-picker .customize [type=file] { height:auto; min-height:44px }
+.theme-picker .cover-options input[type=range] { margin:0 }
+.custom-fx {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none; mix-blend-mode:screen;
+}
+.scene .custom-fx { mask-image:linear-gradient(0deg, transparent, black 22%, black 88%, transparent) }
+@media (max-width:560px) {
+  .theme-picker .studio .cover-options:not([hidden]) { grid-template-columns:minmax(0,1fr) }
+  .theme-picker .customize :is(input,select) { font-size:1rem }
+  .theme-picker .customize input[type=file] { font-size:.84rem }
+}
+@media (prefers-reduced-motion:reduce) { .custom-fx { display:none } }

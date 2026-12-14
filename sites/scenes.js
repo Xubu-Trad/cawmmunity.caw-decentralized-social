@@ -34,7 +34,7 @@
 
   // Compute cover on the *single row*, never the whole atlas. Percentage offsets
   // and container units also work while a mobile filter temporarily hides a card.
-  function crop(node, file, ratio, cells, upper, lower, x, y) {
+  function crop(node, file, ratio, cells, upper, lower, x, y, zoom = 1) {
     const url = new URL(file + '.webp', base).href;
     if (node.tagName === 'IMG') {
       if (node.src !== url) node.src = url;
@@ -43,16 +43,22 @@
     }
     const origin = (upper + y * (lower - upper)) / cells;
     const width = ratio * cells / (lower - upper);
-    node.style.width = 'max(101cqw, ' + (width * 100).toFixed(4) + 'cqh)';
+    node.style.width = 'max(' + (101 * zoom) + 'cqw, ' + (width * 100 * zoom).toFixed(4) + 'cqh)';
     node.style.aspectRatio = String(ratio);
     node.style.top = (y * 100) + '%';
     node.style.left = (x * 100) + '%';
     node.style.transform = 'translate(' + (-100 * x) + '%, ' + (-origin * 100).toFixed(6) + '%)';
   }
 
-  function scene(node, theme, i) {
+  function scene(node, theme, i, face = false) {
     const y = focus[theme]?.[i] ?? (i === 2 ? .32 : .45);
-    if (theme === 'vale') {
+    if (face && (theme === 'gilgamesh' || theme === 'shiba')) {
+      // The close portraits are on the top panel, the market scenes on the
+      // bottom. Only the Boards and Visions headings use the closer framing.
+      const king = theme === 'gilgamesh';
+      crop(node, 'scene-' + theme + '1', 1145/1374, 1374, 5, 222,
+        king ? .908 : .808, king ? .30 : .34, king ? 1.18 : 1.29);
+    } else if (theme === 'vale') {
       const file = i === 0 ? 'tech-vale' : i === 11 ? 'codes-vale' : 'scene-vale' + i;
       crop(node, file, 1254 / 402, 1, 0, 1, .66, y);
     } else if (theme === 'hunter' || theme === 'punk') {
@@ -102,7 +108,10 @@
     img.dataset.scene = name;
     frame.querySelector('.reader-detail')?.remove();
     frame.querySelector('.reader-blackout')?.remove();
-    scene(img, theme, i);
+    const face = (id === 'forum' || id === 'boards') && ['xubu','gilgamesh','shiba'].includes(theme);
+    if (face) frame.dataset.face = theme;
+    else delete frame.dataset.face;
+    scene(img, theme, i, face);
     const portrait = theme === 'hunter' || theme === 'punk';
     if (theme !== 'vale' && (inset !== undefined || (portrait && i > 0 && i < 11))) {
       const detail = span('reader-detail');
@@ -117,13 +126,16 @@
       detail.append(strip);
       frame.append(detail);
     }
-    if (theme === 'xubu' && id === 'forum') {
-      // The eye windows track the last painting on Xubu's second sheet.
+    if (face) {
+      // Keep both layers registered through viewport changes and touch zoom.
       const blackout = span('reader-blackout');
       const eyes = span('reader-cell');
-      scene(eyes, theme, i);
+      scene(eyes, theme, i, face);
       blackout.append(eyes);
       frame.append(blackout);
+    }
+    if (frame.parentElement.matches('.reader-banner')) {
+      document.dispatchEvent(new CustomEvent('caw:banner', {detail:frame}));
     }
   }
 

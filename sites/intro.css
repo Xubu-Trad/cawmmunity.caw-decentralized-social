@@ -4,7 +4,7 @@
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   body:not([data-intro-ready])::after {
     content: ""; position: fixed; inset: 0; z-index: 5; pointer-events: none;
-    background: #03060b; animation: clear-veil .2s 1.5s forwards;
+    background: #010307; animation: clear-veil .2s 1.5s forwards;
   }
   @keyframes clear-veil { to { visibility: hidden; opacity: 0 } }
 }
@@ -12,7 +12,7 @@ html:has(#caw-intro[open]) { overflow: hidden }
 #caw-intro {
   position: fixed; inset: 0; margin: 0; padding: 0; border: 0;
   max-width: none; max-height: none; width: 100%; height: 100%; height: 100dvh;
-  overflow: hidden; background: transparent;
+  overflow: hidden; background: transparent; isolation: isolate;
 }
 #caw-intro::backdrop { background: transparent; backdrop-filter: none }
 #caw-intro canvas { width: 100%; height: 100%; display: block }
@@ -22,13 +22,18 @@ html:has(#caw-intro[open]) { overflow: hidden }
 }
 #skip-intro, #intro-audio {
   position: absolute; bottom: max(1.5rem,env(safe-area-inset-bottom));
-  background: #050910d9; border: 1px solid var(--seam); border-radius: 2px; padding: .7rem 1rem;
+  background: #04070be0; border: 1px solid var(--seam); border-radius: 3px; padding: .7rem 1rem;
 }
-#skip-intro { right: max(5%,env(safe-area-inset-right)) }
+#skip-intro {
+  right: max(4%,env(safe-area-inset-right));
+  letter-spacing: .12em; text-transform: uppercase; font-size: .73rem;
+  min-height: 44px; box-shadow: inset 0 0 20px var(--tint);
+}
+#skip-intro:focus-visible { outline: 1px solid var(--shine); outline-offset: 3px }
 #intro-audio {
   left: max(4%,env(safe-area-inset-left)); width: 44px; height: 44px;
-  padding: 0; border: none; border-radius: 50%; background: #02050c5e;
-  color: var(--shine); font-size: 0; opacity: .7;
+  padding: 0; border-radius: 50%; background: #04070be0;
+  color: var(--shine); font-size: 0; opacity: .85;
 }
 #intro-audio::before {
   content: ""; display: block; margin: auto; width: 21px; height: 21px;

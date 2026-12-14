@@ -22,6 +22,7 @@ import (
 	"github.com/ethereum/go-ethereum/core"
 	"github.com/ethereum/go-ethereum/core/state"
 	"github.com/ethereum/go-ethereum/core/stateless"
+	"github.com/ethereum/go-ethereum/core/tracing"
 	"github.com/ethereum/go-ethereum/core/types"
 	"github.com/ethereum/go-ethereum/core/vm"
 	"github.com/ethereum/go-ethereum/crypto"
@@ -98,12 +99,22 @@ type receiptLabel struct {
 	Status, TransactionIndex *hexutil.Uint64
 }
 type summary struct {
+	ParentHash                                                   common.Hash
+	Sender                                                       *senderChange `json:",omitempty"`
+	OtherEmitters                                                []common.Address
 	Block                                                        uint64
 	Hash, ParentState, StateRoot, TransactionsRoot, ReceiptsRoot common.Hash
 	Transactions, Successful, Reverted, Logs                     int
 	BlockGasUsed, ReceiptCumulativeGas                           uint64
 	RequiresExternalFinality                                     bool
 	Selected                                                     *types.Receipt `json:",omitempty"`
+}
+
+// These are transaction boundaries, not a comparison of two block tips.
+type senderChange struct {
+	Address                 common.Address
+	Before, After           string
+	NonceBefore, NonceAfter uint64
 }
 
 func replay(dir string, expected common.Hash, selected *common.Hash) (summary, error) {
@@ -225,7 +236,27 @@ func replay(dir string, expected common.Hash, selected *common.Hash) (summary, e
 	chain := history{w.Headers, beacon.New(ethash.NewFaker())}
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
-	result, err := core.NewStateProcessor(chain).Process(ctx, block, s, nil, nil, vm.Config{DisableParallelExecution: true}, nil, nil)
+	var change *senderChange
+	config := vm.Config{DisableParallelExecution: true}
+	if selected != nil {
+		var active bool
+		config.Tracer = &tracing.Hooks{
+			OnTxStart: func(_ *tracing.VMContext, tx *types.Transaction, from common.Address) {
+				active = tx.Hash() == *selected
+				if active {
+					change = &senderChange{Address: from, Before: s.GetBalance(from).Dec(), NonceBefore: s.GetNonce(from)}
+				}
+			},
+			OnTxEnd: func(_ *types.Receipt, _ error) {
+				if active {
+					change.After = s.GetBalance(change.Address).Dec()
+					change.NonceAfter = s.GetNonce(change.Address)
+					active = false
+				}
+			},
+		}
+	}
+	result, err := core.NewStateProcessor(chain).Process(ctx, block, s, nil, nil, config, nil, nil)
 	if err != nil {
 		return out, err
 	}
@@ -239,6 +270,9 @@ func replay(dir string, expected common.Hash, selected *common.Hash) (summary, e
 		return out, errors.New("receipt count mismatch")
 	}
 	out = summary{RequiresExternalFinality: true, Block: block.NumberU64(), Hash: expected, ParentState: w.Root(), StateRoot: header.Root, TransactionsRoot: header.TxHash, ReceiptsRoot: header.ReceiptHash, Transactions: len(txs), Logs: int(logIndex), BlockGasUsed: result.GasUsed, ReceiptCumulativeGas: cumulative}
+	out.ParentHash = header.ParentHash
+	out.OtherEmitters = []common.Address{}
+	seen := make(map[common.Address]bool)
 	for i, got := range result.Receipts {
 		want := supplied[i]
 		a, ea := got.MarshalBinary()
@@ -253,6 +287,17 @@ func replay(dir string, expected common.Hash, selected *common.Hash) (summary, e
 		}
 		if selected != nil && got.TxHash == *selected {
 			out.Selected = got
+			if change == nil || change.After == "" || change.Address != labels.Transactions[i].From {
+				return out, errors.New("missing replay sender boundaries")
+			}
+			out.Sender = change
+		} else if selected != nil {
+			for _, log := range got.Logs {
+				if !seen[log.Address] {
+					out.OtherEmitters = append(out.OtherEmitters, log.Address)
+					seen[log.Address] = true
+				}
+			}
 		}
 	}
 	if selected != nil && out.Selected == nil {

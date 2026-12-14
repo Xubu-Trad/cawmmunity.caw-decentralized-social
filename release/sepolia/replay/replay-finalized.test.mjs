@@ -60,6 +60,8 @@ test('offline receipt selection, failed status and absence',{skip:!capture},t=>{
     assert.equal(out.execution.Hash,hash);
     assert.equal(out.execution.Selected.transactionHash,tx);
     assert.equal(out.execution.Selected.status,status);
+    assert.ok(out.execution.Sender.Before!==out.execution.Sender.After);
+    assert.equal(out.execution.Sender.NonceAfter,out.execution.Sender.NonceBefore+1);
     assert.equal(out.publicCawDeploymentVerified,false);
     assert.equal(out.deploymentEnabled,false);
   }
@@ -68,3 +70,26 @@ test('offline receipt selection, failed status and absence',{skip:!capture},t=>{
   assert.match(absent.stderr,/selected transaction absent/);
   assert.equal(absent.stdout,'');
 });
+
+test('same-block storage is rechecked each time, including on a failed receipt',
+  {skip:!capture || !process.env.CAW_STORAGE_FIXTURE}, t=>{
+    const dir=scratch(t);
+    for(const name of ['block.json','receipts.json','witness.json','finality.json','storage.json'])
+      copyFileSync(join(capture,name),join(dir,name));
+    const check=()=>spawnSync(process.execPath,[cli,'verify',dir,root,failed,'--beacon'],
+      {encoding:'utf8',timeout:180000});
+    const result=check();
+    assert.equal(result.status,0,result.stderr);
+    const out=JSON.parse(result.stdout);
+    assert.equal(out.sameBlockBeacon.hash,hash);
+    assert.equal(out.execution.Selected.status,'0x0');
+    assert.equal(out.sameBlockBeacon.beaconStorageVerified,true);
+    assert.equal(out.publicCawDeploymentVerified,false);
+    const path=join(dir,'storage.json'), tape=JSON.parse(readFileSync(path));
+    tape[0].response.storageProof[0].value='0x0';
+    writeFileSync(path,JSON.stringify(tape));
+    const bad=check();
+    assert.equal(bad.status,1);
+    assert.equal(bad.stdout,'');
+    assert.match(bad.stderr,/CLAIM/);
+  });

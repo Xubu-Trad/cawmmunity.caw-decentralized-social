@@ -31,10 +31,10 @@ const inputs=[
   'public/bounded-json.mjs','reference/ethereum-state-proof.mjs','reference/keccak256.mjs',
   ...paths('sites/',`
     build.mjs build-worker.mjs SHA256SUMS codes/index.html observer.js tools.js
-    style.css town.css test-observer.py
+    style.css town.css motion.css motion.js test-observer.py
   `)
 ];
-const outputs=paths('sites/dist/cawmmunity.codes/','index.html tools.js proof-reader.js style.css town.css');
+const outputs=paths('sites/dist/cawmmunity.codes/','index.html tools.js proof-reader.js style.css town.css motion.css motion.js');
 
 function hashes(files) {
   return Object.fromEntries(files.slice().sort().map(file=>{

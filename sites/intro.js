@@ -1,7 +1,7 @@
 'use strict';
 
-// All artwork is generated locally from the same three birds as mark.svg.
-// Render the two materials once. Only the transition mask changes per frame.
+// One flight cycle and two materials are painted once per opening. No external
+// imagery or per-bird canvas allocation in the animation loop.
 (() => {
   const screen = document.querySelector('#caw-intro');
   const canvas = screen.querySelector('canvas');
@@ -35,12 +35,13 @@
     const bird = new Path2D('M-360 -304L-141 -284Q-80 -280 -40 -329L-69 -442Q0 -452 69 -442L40 -329Q80 -280 141 -284L360 -304L242 -141L152 -132Q94 -126 43 -164L0 -62L-43 -164Q-94 -126 -152 -132L-242 -141Z');
     const seal = new Path2D();
     for (let i = 0; i < 3; i++) {
-      seal.addPath(bird, new DOMMatrix().translate(half, half).scale(.48).rotate(120 * i));
+      seal.addPath(bird, new DOMMatrix().translate(half, half).scale(.5).rotate(120 * i));
     }
-    seal.moveTo(half + 276, half);
-    seal.arc(half, half, 276, 0, TAU);
-    seal.moveTo(half + 254, half);
-    seal.arc(half, half, 254, TAU, 0, true);
+    // Match the r=552, stroke-width=45 circle in mark.svg at the same scale.
+    seal.moveTo(half + 287.25, half);
+    seal.arc(half, half, 287.25, 0, TAU);
+    seal.moveTo(half + 264.75, half);
+    seal.arc(half, half, 264.75, TAU, 0, true);
     return seal;
   }
 
@@ -104,8 +105,8 @@
     g.strokeStyle = '#f5ffff';
     g.lineWidth = 1.7;
     g.stroke(seal);
-    ring(g, 286, ink + '8a', 1);
-    ring(g, 244, ink + '70', 1);
+    ring(g, 296, ink + '8a', .8);
+    ring(g, 255, ink + '70', .8);
     return g.canvas;
   }
 
@@ -119,11 +120,11 @@
       const grain = field[i];
       const light = 131 - .11 * x - .14 * y + 45 * grain + 68 * (random() - .5);
       const vein = Math.abs(grain + .09 * Math.sin(y / 35));
-      const value = light - 60 * (1 - ease(vein, 0, .024)) - 52 * ease(r, 277, 291);
-      rock.data[4*i] = value * 1.12;
-      rock.data[4*i+1] = value;
-      rock.data[4*i+2] = value * .84;
-      rock.data[4*i+3] = 255 * clamp(293 - r + 9 * grain);
+      const value = light - 60 * (1 - ease(vein, 0, .024)) - 52 * ease(r, 284, 300);
+      rock.data[4*i] = value * .88;
+      rock.data[4*i+1] = value * .95;
+      rock.data[4*i+2] = value;
+      rock.data[4*i+3] = 255 * clamp(300 - r + 9 * grain);
     }
     g.putImageData(rock, 0, 0);
     g.globalCompositeOperation = 'source-atop';
@@ -153,8 +154,8 @@
     g.translate(0, -1.6);
     g.fillStyle = '#27191288';
     g.fill(cuts);
-    ring(g, 282, '#24180d99', 3);
-    ring(g, 284, '#fff3d9b0', 1);
+    ring(g, 293, '#11172499', 3);
+    ring(g, 295, '#fff3d9b0', 1);
     // Deep relief: lit lower bevel, dark interior, upper lip in shadow.
     g.translate(3, 5);
     g.fillStyle = '#fff4d9be';
@@ -227,67 +228,218 @@
     return g.canvas;
   }
 
+  // View looking down the back of a crow. During the return stroke the wrist
+  // bends and the primaries sweep towards the tail, trailing the upper wing.
+  function wingbeat(phase, ink) {
+    const g = layer(192);
+    g.translate(96,96);
+    const beat = Math.sin(phase), fold = .5 - .5 * Math.cos(phase);
+    const wrist = 44 - 21 * fold;
+    const sweep = 18 * Math.sin(phase - .45) + 32 * fold;
+    const body = '#050710';
+    for (const side of [-1,1]) {
+      g.save();
+      g.scale(side,1);
+      // Five long, separated primaries and the shorter trailing vanes.
+      for (let k = 9; k >= 0; k--) {
+        const span = (46 - (k-1.5)**2 * .79) * (1 - .54 * fold);
+        const x = wrist + span, y = -28 + k * 6.8 + sweep;
+        g.beginPath();
+        g.moveTo(wrist-12, -12 + sweep * .46);
+        g.quadraticCurveTo(x-13, y-3-k*.6, x, y);
+        g.quadraticCurveTo(x-8, y+6, wrist-19, 12+sweep*.46);
+        g.fillStyle = body;
+        g.fill();
+        g.strokeStyle = ink + (k<3 ? '77' : '27');
+        g.lineWidth = 1.2;
+        g.stroke();
+      }
+      // Inner flight feathers stay extended as the wrist folds in.
+      g.beginPath();
+      g.moveTo(4,-11);
+      g.quadraticCurveTo(20,-20,wrist,-20+sweep*.46);
+      g.lineTo(wrist+12,-15+sweep*.46);
+      for (let k=0; k<6; k++) {
+        const x = 5+(wrist-1)*(1-k/6);
+        const y = 30-2*k+sweep*.47;
+        g.lineTo(x+6,y-10);
+        g.lineTo(x,y);
+        g.lineTo(x-3,y-6);
+      }
+      g.lineTo(3,12);
+      g.closePath();
+      g.fillStyle=body;
+      g.fill();
+      g.beginPath();
+      g.moveTo(5,-11);
+      g.quadraticCurveTo(20,-20,wrist,-20+sweep*.46);
+      g.strokeStyle = ink+'ac';
+      g.lineWidth = 1.65;
+      g.stroke();
+      g.beginPath();
+      g.moveTo(8,-4);
+      g.quadraticCurveTo(19,-12,wrist,-11+sweep*.5);
+      g.lineTo(wrist+6,1+sweep*.55);
+      g.quadraticCurveTo(19,-4,7,10);
+      g.fillStyle='#1b2331';
+      g.fill();
+      g.strokeStyle = ink+'44';
+      g.stroke();
+      g.restore();
+    }
+    g.translate(0,2*beat);
+    g.fillStyle=body;
+    g.strokeStyle=ink+'69';
+    g.lineWidth=1.2;
+    g.beginPath();
+    g.moveTo(-6,12);
+    g.lineTo(-15,43);
+    g.lineTo(-10,43);
+    g.lineTo(-10,47);
+    g.lineTo(-5,47);
+    g.lineTo(-5,49);
+    g.lineTo(4,49);
+    g.lineTo(4,47);
+    g.lineTo(10,47);
+    g.lineTo(10,44);
+    g.lineTo(15,43);
+    g.lineTo(6,12);
+    g.fill();
+    g.stroke();
+    g.beginPath();
+    g.moveTo(4,-55);
+    g.quadraticCurveTo(5,-49,5,-39);
+    g.quadraticCurveTo(13,-34,9,-22);
+    g.bezierCurveTo(15,-6,19,16,0,31);
+    g.bezierCurveTo(-16,20,-14,-6,-8,-22);
+    g.quadraticCurveTo(-11,-34,-3,-40);
+    g.closePath();
+    g.fill();
+    g.stroke();
+    g.fillStyle=ink;
+    g.fillRect(-7,-33,3,2);
+    g.fillRect(5,-33,3,2);
+    g.beginPath();
+    g.moveTo(-5,-22);
+    g.quadraticCurveTo(-15,2,-2,19);
+    g.quadraticCurveTo(-9,2,-5,-22);
+    g.fillStyle=ink+'55';
+    g.fill();
+    return g.canvas;
+  }
+
+  // Sample the exact paths from the seal, including the three rotated birds.
+  // A different starting bearing and distance for each crow keep the flock
+  // curved but coherent. Positions in the seal stay fixed on viewport changes.
+  function murmuration(seal, ink) {
+    const sprites = Array.from({length:24}, (_,i)=>wingbeat(i*TAU/24,ink));
+    const flock = [];
+    function place(x,y) {
+      const bearing = Math.atan2(y,x) + .66 * (random()-.5);
+      const depth = random();
+      flock.push({x,y,bearing,depth,span:59+165*depth**4,beat:random(),
+        arrival:1.14+depth*.26+random()*.24, run:1.07+random()*.66});
+    }
+    const stencil=layer();
+    for(let y=-220; y<230; y+=17) {
+      for(let x=-220; x<230; x+=17) {
+        const u=x+random()*11, v=y+random()*11;
+        if(stencil.isPointInPath(seal,half+u,half+v)) place(u,v);
+      }
+    }
+    for(let i=0; i<104; i++) place(276*Math.cos(i*TAU/104),276*Math.sin(i*TAU/104));
+    flock.sort((a,b)=>a.depth-b.depth);
+
+    return (t,w,h)=>{
+      // Distances from the centre to each viewport edge in seal coordinates.
+      const rx=w/2, ry=h/2;
+      for(const bird of flock) {
+        const {x,y,bearing,arrival,run,beat,span,depth}=bird;
+        const remaining=(arrival-t)/run;
+        if(remaining>1.24) continue;
+        const r=Math.max(0,remaining);
+        const a=bearing+.82*r;
+        const cos=Math.cos(a), sin=Math.sin(a);
+        const dist=r**1.32;
+        const dx=rx*dist*cos, dy=ry*dist*sin;
+        // Derivative of the arc aligns the beak with the flight path.
+        const direction=Math.atan2(-ry*(1.32*sin + .82*r*cos),-rx*(1.32*cos-.82*r*sin));
+        const frame=Math.floor((t*(2.4+beat)+beat)*sprites.length)%sprites.length;
+        const width=36+(span-36)*Math.min(1,dist);
+        ctx.save();
+        ctx.translate(x+dx,y+dy);
+        ctx.rotate(direction+Math.PI/2);
+        ctx.globalAlpha=(.86+.14*depth)*(1-ease(t,1.55+beat*.12,1.9+beat*.12));
+        ctx.drawImage(sprites[frame],-width/2,-width/2,width,width);
+        ctx.restore();
+      }
+    };
+  }
+
   function sequence(ink) {
     const seal = emblem();
+    const fly = murmuration(seal,ink);
     const hologram = digital(seal, ink);
     const stone = tablet(seal, ink);
     const mask = transitionMask(), blend = layer();
     const clouds = [plume(ink), plume(ink), plume(ink)];
+    // Composite once. Repainting seven viewport-sized translucent clouds
+    // per frame can overwhelm software-rendered browsers.
+    const mist=layer(512);
+    for(let i=0; i<7; i++){
+      const angle=i*TAU/7;
+      mist.drawImage(clouds[i%3],121+Math.sin(angle)*149,121+Math.cos(angle)*149,270,270);
+    }
     const motes = Array.from({length:490}, (_, i) => {
       const a = random() * TAU, r = Math.sqrt(random()) * 285;
       return {x:r * Math.cos(a), y:r * Math.sin(a), a, speed:random(), index:i};
     });
     const haze = layer(320);
     const glow = haze.createRadialGradient(160,160,0,160,160,160);
-    glow.addColorStop(0, ink + '10');
-    glow.addColorStop(.46, ink + '31');
+    glow.addColorStop(0, '#ecfffe');
+    glow.addColorStop(.1, ink + 'cf');
+    glow.addColorStop(.38, ink + '81');
+    glow.addColorStop(.62, ink + '29');
     glow.addColorStop(1, ink + '00');
     haze.fillStyle = glow;
     haze.fillRect(0, 0, 320, 320);
 
     return t => {
       const w = screen.clientWidth, h = screen.clientHeight;
-      const dpr = Math.min(devicePixelRatio, 2, Math.sqrt(2300000 / (w*h)));
+      const dpr = Math.min(devicePixelRatio, 2, Math.sqrt(1620000 / (w*h)));
       const width = Math.round(w * dpr), height = Math.round(h * dpr);
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
       }
-      const start = ease(t, -.18, .66);
-      const solid = ease(t, 1.18, 2.24);
-      const ash = ease(t, 2.65, 4.16);
-      const reveal = ease(t, 3.42, 4.85);
-      const phase = t < 1.92 ? 'digital' : t < 3.22 ? 'stone' : 'smoke';
+      const start = ease(t, 1.45, 1.97);
+      const solid = ease(t, 2.2, 2.83);
+      const ash = ease(t, 2.96, 4.17);
+      const reveal = ease(t, 3.66, 4.87);
+      const phase = t < .82 ? 'flock' : t < 2.44 ? 'digital' : t < 3.22 ? 'stone' : 'smoke';
       if (screen.dataset.phase !== phase) screen.dataset.phase = phase;
 
       ctx.resetTransform();
       ctx.clearRect(0, 0, width, height);
       ctx.globalAlpha = 1 - reveal;
-      ctx.fillStyle = '#03060b';
+      ctx.fillStyle = '#010307';
       ctx.fillRect(0, 0, width, height);
       ctx.translate(width / 2, height / 2);
-      const scale = Math.min(width * .93, height * .79, 770 * dpr) / size;
+      const scale = Math.min(width * .94, height * .78) / size;
       ctx.scale(scale, scale);
-      ctx.globalAlpha = start * (1 - reveal);
-      ctx.drawImage(haze.canvas, -580,-580,1160,1160);
+      const vw=width/scale, vh=height/scale;
+      ctx.globalAlpha = (.48+.49*ease(t,0,.54)-.67*start) * (1 - reveal);
+      ctx.drawImage(haze.canvas, -677,-677,1354,1354);
 
-      // Fine rotating instrument scale around the digital seal.
-      ctx.save();
-      ctx.globalAlpha *= 1 - solid;
-      ctx.rotate(t * .14);
-      ctx.strokeStyle = ink + 'ab';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      for (let i = 0; i < 180; i++) {
-        ctx.rotate(TAU / 180);
-        ctx.moveTo(0, 297);
-        ctx.lineTo(0, i%15 === 0 ? 322 : i%5 === 0 ? 310 : 301);
+      // Mist behind the silhouettes drifts through the full screen, including
+      // both ends of a portrait phone and the sides of a wide monitor.
+      if (t<3.9) {
+        ctx.globalAlpha=(.26-.18*start)*(1-ease(t,2.9,3.9));
+        ctx.drawImage(mist.canvas,-vw*.6+14*t,-vh*.6-16*t,vw*1.2,vh*1.2);
       }
-      ctx.stroke();
-      ctx.restore();
 
       ctx.save();
-      const push = .89 + .11 * start + t * .006;
+      const push = 1 + .018 * solid;
       ctx.scale(push,push);
       ctx.globalAlpha = start;
       if (solid < 1) ctx.drawImage(hologram, -half, -half);
@@ -302,28 +454,29 @@
       }
       ctx.restore();
 
+      if (t<2.02) fly(t,vw,vh);
       ctx.globalCompositeOperation = 'lighter';
       ctx.fillStyle = ink;
       for (const {x,y,a,speed,index} of motes) {
-        const age = clamp((t - 2.65 - (y + 290) / 875 - speed * .45) / 1.25);
+        const age = clamp((t - 2.94 - (y + 290) / 875 - speed * .32) / 1.16);
         const flicker = Math.sin(a + 3 * t);
-        const spread = 1 + speed * 3 * (1 - start);
+        const spread = 1 + speed * 2 * (1 - start);
         const drift = Math.sin(a + age * 4) * 140 * age;
         const dx = x * spread + drift + x * age * .42;
         const dy = y * spread - age * (90 + speed * 320);
-        if (index < 84 && age > 0 && age < 1) {
+        if (index < 48 && age > 0 && age < 1) {
           const diameter = 60 + age * (240 + speed * 310);
           ctx.save();
           ctx.translate(dx, dy);
           ctx.rotate(a + age * flicker);
-          ctx.globalAlpha = .31 * Math.sin(age * Math.PI) * (1 - reveal);
+          ctx.globalAlpha = .32 * Math.sin(age * Math.PI) * (1 - reveal);
           ctx.drawImage(clouds[index % 3], -diameter/2, -diameter/2, diameter, diameter);
           ctx.restore();
         }
         ctx.globalAlpha = (1 - reveal) * (.36 + .25 * flicker);
-        ctx.fillRect(4*x, 3*y - 27*t*speed, 1.1 + speed, 1.1 + speed);
-        ctx.globalAlpha = (1 - solid) * (.42 + .32*flicker) + .85 * Math.sin(age * Math.PI);
-        ctx.fillRect(dx, dy, speed * 3 + 1, age ? 2 : 2 + 14*(1-start));
+        ctx.fillRect(vw*x/480, vh*y/480 - 27*t*speed, 1.1 + speed, 1.1 + speed);
+        ctx.globalAlpha = (1 - solid) * (.28+.54*speed+.18*flicker) + .85 * Math.sin(age * Math.PI);
+        ctx.fillRect(dx, dy, speed * 2 + 1, age ? 2 : 2 + 4*(1-start));
       }
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
@@ -336,7 +489,37 @@
   const sound = screen.querySelector('#intro-audio');
   const muteKey = 'caw-intro-muted';
   const track = new URL('hooded-crow.mp3', document.currentScript.src).href;
-  let player = null, muted = false, blocked = false;
+  let player = null, muted = false, blocked = false, valley = null;
+  // Use only one copy of the field recording. Two quiet, progressively
+  // darker reflections return from opposite sides of the valley. When Web
+  // Audio is unavailable, the recording retains its own outdoor reflections.
+  function echoes(current) {
+    if (current !== player || !window.AudioContext) return;
+    let room;
+    try {
+      room = new window.AudioContext();
+      if (room.state !== 'running') {
+        room.close().catch(()=>{});
+        return;
+      }
+      const returns = [[.29,.21,2600,-.65],[.56,.105,1550,.56]].map(([time,level,hz,side])=>{
+        const delay=room.createDelay(), tone=room.createBiquadFilter();
+        const gain=room.createGain(), pan=room.createStereoPanner();
+        delay.delayTime.value=time;
+        tone.frequency.value=hz;
+        gain.gain.value=level;
+        pan.pan.value=side;
+        delay.connect(tone).connect(gain).connect(pan).connect(room.destination);
+        return delay;
+      });
+      const source=room.createMediaElementSource(current);
+      source.connect(room.destination);
+      for (const delay of returns) source.connect(delay);
+      valley=room;
+    } catch {
+      if (room) room.close().catch(()=>{});
+    }
+  }
   try { muted = localStorage.getItem(muteKey) === '1'; } catch {}
   function soundState() {
     sound.hidden = !window.Audio;
@@ -351,6 +534,8 @@
     const current = player;
     player = null;
     if (current) current.pause();
+    if (valley) valley.close().catch(()=>{});
+    valley=null;
     blocked = false;
     soundState();
   }
@@ -362,12 +547,12 @@
     soundState();
     const unavailable = () => {
       if (current !== player) return;
-      player = null;
+      silence();
       blocked = true;
       soundState();
     };
     current.onerror = unavailable;
-    current.play().catch(unavailable);
+    current.play().then(()=>echoes(current),unavailable);
   }
   sound.onclick = () => {
     muted = !blocked && !muted;
@@ -396,13 +581,16 @@
   }
   function play() {
     if (screen.open) return;
-    const ink = getComputedStyle(document.documentElement).getPropertyValue('--neon').trim();
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--neon').trim();
+    const ink = /^#[0-9a-f]{6}$/i.test(accent) ? accent : '#d3e4ff';
     const draw = sequence(ink);
     screen.showModal();
     const start = performance.now();
     timer = setTimeout(stop, 6000);
     function animate(now) {
-      const seconds = (now - start) / 1000;
+      // The first frame timestamp can precede the dialog opening within
+      // the very same paint. Keep wingbeat indices non-negative.
+      const seconds = Math.max(0, now - start) / 1000;
       if (seconds >= 4.9) return stop();
       draw(seconds);
       frame = requestAnimationFrame(animate);

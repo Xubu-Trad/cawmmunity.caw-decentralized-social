@@ -7,6 +7,9 @@
 .reader-art .reader-cell {
   display:block; position:absolute; inset:auto; max-width:none; height:auto;
   object-fit:fill; mask-image:none; background-size:100% 100%; z-index:0;
+  /* The cell's translate moves the chosen subject to the origin before the
+     individual scale property is applied. Never zoom about the atlas centre. */
+  transform-origin:0 0;
 }
 .reader-detail, .reader-blackout {
   position:absolute; inset:0; display:block; overflow:hidden;
@@ -81,15 +84,30 @@
 }
 .reader-blackout { display:none }
 @media (prefers-reduced-motion:no-preference) {
-  .reader-plate .reader-blackout {
+  .reader-plate .reader-blackout, .reader-banner .reader-art.is-awake .reader-blackout {
     display:block; background:black;
     animation:reader-nightfall 4.3s cubic-bezier(.45,0,.4,1) both;
+    z-index:2;
   }
   .reader-blackout .reader-cell {
     mask-image:radial-gradient(ellipse 5.7% 1.1% at 68.05% 95.96%,black 52%,transparent 100%),
       radial-gradient(ellipse 5.7% 1.1% at 84.48% 95.96%,black 52%,transparent 100%);
     animation:reader-afterglow 4.3s ease-in-out both;
   }
+  [data-face=gilgamesh] .reader-blackout .reader-cell {
+    mask-image:radial-gradient(ellipse 2.1% .9% at 83.8% 3.9%,black 40%,transparent),
+      radial-gradient(ellipse 2% .95% at 90.4% 6.4%,black 36%,transparent),
+      radial-gradient(circle at 67.3% 4.5%,black .3%,transparent 1.1%);
+    filter:brightness(1.45) saturate(1.25)
+  }
+  [data-face=shiba] .reader-blackout .reader-cell {
+    mask-image:radial-gradient(ellipse 2.1% 1.15% at 76.3% 5.1%,black 40%,transparent),
+      radial-gradient(ellipse 1% .7% at 82% 5.7%,black 36%,transparent),
+      radial-gradient(circle at 61.2% 3.7%,black .28%,transparent 1.1%);
+    filter:brightness(2.1) saturate(1.75)
+  }
+  .reader-banner .reader-art.is-awake .reader-blackout { animation-duration:2.9s }
+  .reader-banner .reader-art.is-awake .reader-blackout .reader-cell { animation-duration:2.9s }
   @keyframes reader-nightfall { 0%,10%,100% { opacity:0 } 34%,80% { opacity:1 } }
   @keyframes reader-afterglow { 0%,58% { opacity:1 } 72%,100% { opacity:0 } }
 }

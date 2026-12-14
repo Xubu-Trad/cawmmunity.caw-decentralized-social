@@ -416,7 +416,7 @@ def opening(browser, width, height, screenshots, preset):
     }""")
     frames = set()
     prior = 0
-    for phase, ms in (("digital", 900), ("stone", 2500), ("smoke", 3580)):
+    for phase, ms in (("flock", 490), ("digital", 2100), ("stone", 2750), ("smoke", 3580)):
         page.clock.fast_forward(ms - prior)
         prior = ms
         expect(intro).to_have_attribute("data-phase", phase, timeout=7000)
@@ -437,8 +437,10 @@ def opening(browser, width, height, screenshots, preset):
         frames.add(sha256(frame).hexdigest())
         if screenshots:
             (screenshots / f"tech-{width}-{preset}-{phase}.png").write_bytes(frame)
-    assert len(frames) == 3
-    page.clock.resume()
+    assert len(frames) == 4
+    # Cross the natural 4.9 s exit before the 6 s fail-safe, then keep the
+    # replay paused so a slow renderer cannot outrun the mute and skip taps.
+    page.clock.fast_forward(5100 - prior)
     expect(intro).to_be_hidden(timeout=7000)
     scene(page, preset)
     press(page.locator("#replay-intro"), width)
