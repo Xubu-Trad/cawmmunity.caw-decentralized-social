@@ -1,0 +1,20 @@
+{
+  "Source": "0x48a89c9ea7ba19de2931797974cf8722344ab231c0edada278b108ef74125478",
+  "Beacon": "0xf89c36985e444f5969e2866fdc10ca61834c8cdc2c3f4e1920154f984bc7a643",
+  "Start": 9032384,
+  "Slot": 11792544,
+  "SignatureSlot": 11792609,
+  "Rotations": 337,
+  "MinParticipants": 365,
+  "Participants": 495,
+  "execution": "0x8b970326663d654d24427afb5704ff7e20ce524c0a487b301e7652f0b790bf37",
+  "startingRoot": "0xcb039f9f97e8da8b189d6640c936936c81e97c5d69f0adff6a3045664c646990",
+  "targets": {
+    "12332195": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+    "12333044": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4",
+    "12333260": "0x8e4ae2e2a17a63697c1faf9d26788906480f42993db5ab887b5e6255dfb7ca52"
+  },
+  "scope": "HISTORICAL_CONTINUITY",
+  "initialTrustEstablished": false,
+  "signingEnabled": false
+}
