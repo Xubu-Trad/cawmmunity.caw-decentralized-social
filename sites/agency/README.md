@@ -17,6 +17,8 @@ set -eu
 out=$(mktemp -d)
 node sites/build.mjs
 node sites/agency/build.mjs "$out/run"
+node sites/agency/artwork.mjs
+node sites/agency/artwork.mjs "$out/run/preview"
 (cd "$out/run/preview" && sha256sum -c SHA256SUMS)
 python3 -B sites/agency/test.py "$out/run" "$out"
 ~~~
@@ -26,3 +28,9 @@ The builder first creates a fresh Lantern preview and checks the three source di
 The browser checks cover 390 and 1440 pixels on both sites, with additional 320 and 820 cases on the developer site. They verify navigation, monetary examples, original wording controls, document width, script errors and zero subrequests from the reader. A separate 320 case disables scripting. The script only switches questions and scales visible examples. The content policy disables connections and restricts script and style to their build-time hashes.
 
 The reader uses URL fragments, which can remain in browser history. A host can observe the initial page request if someone serves it over HTTP. Local offline use requires no host. These checks establish neither a community decision nor public deployment readiness.
+
+## Artwork count correction · 74-R01-F01
+
+[ahdmesh reproduced 183 paths](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/74#issuecomment-7686457096). The old baseline scanned the registration directory as well as its web-art subdirectory. The author's local registration directory contained 26 extra PNG originals outside the published Git trees. This accounts for the earlier 209. Use **183 paths and 67 distinct content hashes** for the shared comparison on #74 and #75. Each domain packages its own copies.
+
+The count is 38 under `integration/local-console/registration/web-art`, 29 at the top of `sites` and 58 in each domain build. The checker reports top-level registration images separately. It hashes the sorted paths and bytes of the shared inventory and rejects any discrepancy. The baseline framing and pixel checks have their own counts. Do not add those to this inventory.
