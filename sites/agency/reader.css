@@ -1,0 +1,106 @@
+@font-face {
+  font-family: Cinzel;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("data:font/woff2;base64,@FONT@") format("woff2");
+}
+:root {
+  color-scheme: dark;
+  --paper: #f6f1e6;
+  --gold: #e8c990;
+  --jade: #88f9bc;
+  --line: #2b403b;
+  --ink: #080d10;
+  --soft: #afc1be;
+  --serif: Cinzel, Georgia, serif;
+  --mono: 'Cascadia Mono', Consolas, monospace;
+  background: var(--ink);
+  color: var(--paper);
+  font: 16px/1.55 'Segoe UI', system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, p, h1, h2, h3, dd, dl, figure, blockquote { margin: 0 }
+a { color: var(--jade); text-underline-offset: .22em }
+a:hover, summary:hover { color: white; text-decoration: underline }
+a:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px }
+header {
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg,#070d0ef7 15%,#070d0ecc 39%,#070d0e0d 83%),
+    linear-gradient(0deg,#080d1090,transparent 50%),url("data:image/webp;base64,@VALE@") center 51% / cover;
+}
+header > div, main, footer { width: min(91%, 1130px); margin-inline: auto }
+header > div { padding-block: clamp(1.5rem, 4vw, 3rem) }
+.tag, figcaption { display: flex; align-items: center; gap: .7rem; font: 600 .79rem/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold) }
+article .tag:before { content: '◆'; color: var(--jade); font-size: .65rem }
+h1, h2 { font: 500 clamp(2rem, 3.4vw, 2.6rem)/1.16 var(--serif); text-wrap: balance; letter-spacing: -.04em }
+h1 { font-size: clamp(2rem, 4.5vw, 3.6rem); margin-block: .38em .18em }
+header p { max-width: 31rem; text-shadow: 0 1px 5px #000 }
+main { display: grid; grid-template-columns: minmax(16rem, 31%) minmax(0,1fr); gap: min(4.5vw, 3.25rem); padding-block: 2.35rem }
+#index { align-self: start; display: flex; flex-direction: column }
+#index a { color: #c6d4d2; display: flex; align-items: center; gap: .85rem; font-size: .93rem; line-height: 1.42; padding: .71rem .7rem; min-height: 46px; text-decoration: none; border-bottom: 1px solid #22312f; border-left: 2px solid transparent }
+#index span { font: .82rem var(--mono); color: var(--soft) }
+#index a[aria-current] { background: linear-gradient(90deg,#174034aa,transparent); border-left-color: var(--jade) }
+#index a:hover { text-decoration: underline }
+#index a[aria-current], #index a[aria-current] span { color: var(--jade) }
+#choose { display: none }
+article { outline: 0; scroll-margin-top: 1rem }
+main:has(#choose:not([hidden])) article { scroll-margin-top: 100vh }
+h2 { margin-block: .35em .42em }
+article p { color: #d3dfdf }
+h3 { font: 600 1.05rem/1.36 'Segoe UI', system-ui, sans-serif; color: var(--jade) }
+.compare { margin: 1.45rem 0; padding: clamp(.85rem,2vw,1.4rem); background: linear-gradient(125deg,#0c211eee,#0a1518); border: 1px solid #31544a; border-radius: 4px }
+.compare h3 { display: inline-block; line-height: 1.6; color: var(--paper); margin: .45rem 0 }
+label { font-size: .92rem; color: var(--soft) }
+.compare label { display: inline-flex; align-items: center; gap: .65rem; float: right }
+.compare > p, .compare > div { clear: both }
+select { cursor: pointer; font: inherit; padding: .5rem; color: var(--paper); background: #081210; border: 1px solid #547169; border-radius: 4px; min-height: 44px; max-width: 100% }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-bottom: .65rem }
+caption { text-align: left; padding-block: .2rem .75rem }
+th, td { border-block-end: 1px solid var(--line); text-align: right; padding: .4rem 0 .4rem .25rem; font-weight: 500 }
+th:first-child { text-align: left; padding-left: 0 }
+thead th { color: var(--soft); font-size: .9rem }
+strong { color: var(--gold) }
+small { display: block; margin-top: .6rem; color: var(--soft); font-size: .88rem }
+dt { color: var(--soft); margin-top: .8rem }
+dd { margin-bottom: .8rem }
+code { font: .9rem var(--mono); color: var(--jade) }
+aside { margin-block: 1.35rem; padding-left: 1rem; border-left: 2px solid var(--gold) }
+aside h3 { color: var(--gold); margin-bottom: .25rem }
+details { border-top: 1px solid var(--line) }
+summary { cursor: pointer; color: var(--jade); padding-block: .8rem }
+details[open] { padding-bottom: .7rem }
+details p, figure { margin-bottom: .8rem }
+blockquote { margin-top: .4rem; white-space: pre-line; font: 1.08rem/1.55 Georgia,serif }
+pre { white-space: pre-wrap }
+article nav { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line) }
+article nav a { padding-block: 1rem }
+footer { padding: 1.5rem 0 2.8rem; border-top: 1px solid var(--line); color: #ccdad6 }
+footer p { max-width: 75ch; margin: .45rem 0 1.25rem }
+@media(max-width: 820px) {
+  header { background-position: center,center,68% 52%; background-color: #050b0d77; background-blend-mode: normal,normal,multiply }
+  header > div { padding-block: 1.25rem }
+  header p { color: white; font-size: .94rem }
+  main { display: block; padding-block: 1.25rem }
+  #choose { display: block; margin-bottom: 1.5rem }
+  #choose select { display: block; margin-top: .26rem; width: 100%; font-size: 1rem }
+  main:has(#choose:not([hidden])) #index { display: none }
+  .compare label { display: flex; justify-content: space-between; float: none; margin-bottom: .55rem; flex-wrap: wrap }
+  caption { font-size: .94rem }
+  h2 { font-size: 1.72rem }
+}
+@media(max-width: 445px) {
+  table, thead th { font-size: .85rem }
+  th:first-child { width: 38% }
+  .tag { letter-spacing: .07em; font-size: .75rem }
+}
+@media print {
+  :root { color-scheme: light }
+  header, .compare { background: white }
+  * { color: black !important; text-shadow: none !important }
+  main { display: block }
+  #index, #choose, article nav { display: none }
+  .compare, aside, figure { break-inside: avoid }
+}
