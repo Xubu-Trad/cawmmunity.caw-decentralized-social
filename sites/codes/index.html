@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; worker-src 'self'; connect-src https://lodestar-sepolia.chainsafe.io https://ethereum-sepolia-rpc.publicnode.com https://rpc.sepolia.ethpandaops.io; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; worker-src 'self'; connect-src https://lodestar-sepolia.chainsafe.io https://ethereum-sepolia-rpc.publicnode.com https://rpc.sepolia.ethpandaops.io https://sepolia.gateway.tenderly.co; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#060c0d">
   <link rel="canonical" href="https://cawmmunity.codes/">
   <meta name="description" content="Run the community.CAW simulation, inspect receipt evidence and reproduce the static sites. Sepolia preparation branch.">
@@ -136,7 +136,12 @@ printf '%s  %s\n' "$hash" "$packet" | sha256sum -c -</code></pre>
               <label for="proof-name">NFT username without @</label>
               <input id="proof-name" autocomplete="off" autocapitalize="none" maxlength="64">
             </details>
-            <p class="notice">Lodestar and ethPandaOps see your IP and the requested data, including account lookup keys. Your file stays in the browser. This snapshot cannot authorize payments.</p>
+            <label for="proof-provider">Execution provider</label>
+            <select id="proof-provider">
+              <option value="panda">ethPandaOps</option>
+              <option value="publicnode">PublicNode</option>
+            </select>
+            <p class="notice">Lodestar and your selected provider see your IP and the requests sent to each. Account lookup keys go to the execution provider. Your file stays in the browser. A snapshot cannot authorize payments.</p>
             <button type="button" id="proof-check">Verify state</button>
             <button type="button" id="proof-reset">Clear</button>
             <p id="proof-status" role="status">No state checked yet.</p>
@@ -145,8 +150,13 @@ printf '%s  %s\n' "$hash" "$packet" | sha256sum -c -</code></pre>
           <div class="observer">
             <div class="eyebrow">Sepolia &nbsp; / &nbsp; Read only</div>
             <h3>Compare two views of the chain</h3>
-            <p>Do PublicNode and ethPandaOps report the same finalized block? Check both headers and their link to the previous block in this browser.</p>
-            <p class="notice">Only the button contacts the two providers. Both can see your IP address. No wallet or account required.</p>
+            <p>Do two providers report the same finalized block? Check both headers and their link to the previous block in this browser.</p>
+            <label for="comparison-provider">Compare PublicNode with</label>
+            <select id="comparison-provider">
+              <option value="panda">ethPandaOps</option>
+              <option value="tenderly">Tenderly</option>
+            </select>
+            <p class="notice">Only the button contacts the selected pair. Both can see your IP address. If a provider is unavailable, choose another pair and check again.</p>
             <button type="button" id="check-sepolia" hidden>Compare blocks</button>
             <p role="status" id="observation-status">Open the Sepolia section on cawmmunity.codes to run this check, or use the command below.</p>
             <div id="observation-details" hidden>
@@ -162,7 +172,11 @@ printf '%s  %s\n' "$hash" "$packet" | sha256sum -c -</code></pre>
             <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73">Reproduce the funded account rehearsal</a> <span class="tag">Local</span></dt>
             <dd>Use the frozen revision in the review request. Follow a funded username through its sale, then check who earns rewards and who can withdraw on a second local node.</dd>
             <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/release/sepolia/README.md">Sepolia preparation</a> <span class="tag">Blocked</span></dt>
-            <dd><code>research/deployment-bound-sepolia</code> is a working branch. The local rehearsal uses a <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/integration/local-console/registration/sepolia/TestCaw.sol">test token</a>. Public deployment and independent execution replay remain pending. The proposed entrance is <code>testnet.cawmmunity.tech</code>.</dd>
+            <dd><code>research/deployment-bound-sepolia</code> is a working branch. The local rehearsal uses a <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/integration/local-console/registration/sepolia/TestCaw.sol">test token</a>. The public CAW contracts still await deployment and review. The proposed entrance is <code>testnet.cawmmunity.tech</code>.</dd>
+            <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/release/sepolia/replay/FINALIZED.md">Replay a finalized Sepolia block</a> <span class="tag">Read only</span></dt>
+            <dd>At block 12,332,195 the local replay matched all 105 receipts, including four failed transactions. The command-line tool checks the block against a starting root you supply. This exercise used public Sepolia activity.</dd>
+            <dt><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/release/sepolia/browser/review.md">Reproduce the browser checks</a></dt>
+            <dd>Compare the packaged reader with its source and run the tests with altered signatures, headers and storage proofs. Independent review of this build is pending.</dd>
             <dt id="rehearsal"><a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/research/deployment-bound-sepolia/release/sepolia/replay">Earlier two-node rehearsal</a> <span class="tag">Historical</span></dt>
             <dd>A fresh Anvil node replayed 134 signed transactions, including one expected revert. State, transaction and receipt roots matched across 132 blocks. A separate reader selected block 130 from both nodes and checked the second transaction in block 24 against it. Both nodes used the same operator and software.</dd>
             <dd>Use Node.js 24.20.0 from the checkout root to check the preparation record offline. Expect <code>BLOCKED</code> and <code>deploymentEnabled: false</code>. A successful check means the record matches the local inputs.</dd>

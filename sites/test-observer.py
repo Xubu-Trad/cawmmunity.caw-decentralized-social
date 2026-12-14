@@ -25,6 +25,7 @@ GENESIS = {
 BLOCKS = {"0x0": GENESIS, "finalized": HEADER, HEADER["number"]: HEADER, PARENT["number"]: PARENT}
 ORIGIN = "https://cawmmunity.codes"
 PROVIDERS = ("ethereum-sepolia-rpc.publicnode.com", "rpc.sepolia.ethpandaops.io")
+ALTERNATE = (PROVIDERS[0], "sepolia.gateway.tenderly.co")
 CORS = {
     "Access-Control-Allow-Origin": ORIGIN,
     "Access-Control-Allow-Headers": "content-type",
@@ -56,7 +57,8 @@ def run(browser, width, height):
             errors.append((reason, request.method, target.netloc, target.path))
             route.abort()
 
-        if (phase == "load" or target.scheme != "https" or target.netloc not in PROVIDERS
+        pair = ALTERNATE if phase == "alternate" else PROVIDERS
+        if (phase == "load" or target.scheme != "https" or target.netloc not in pair
                 or target.path != "/" or target.query or target.fragment):
             return refuse("Unrequested connection")
         if request.method == "OPTIONS":
@@ -79,6 +81,8 @@ def run(browser, width, height):
         else:
             return refuse("Unexpected RPC method or block selection")
         calls.append((phase, target.netloc, key))
+        if phase == "busy" and target.netloc == PROVIDERS[1]:
+            return route.fulfill(status=429, headers=CORS, body="ignore remote text")
         result = {"jsonrpc": "2.0", "id": message["id"], "result": value}
         # Leave one request in flight so the previously successful observation
         # cannot be downloaded while a replacement is being checked.
@@ -109,13 +113,13 @@ def run(browser, width, height):
         def viewport():
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
 
-        def success():
+        def success(pair=PROVIDERS):
             expect(status).to_contain_text(re.compile(r"\bagree\b", re.I))
             expect(button).to_be_enabled()
             expect(details).to_be_visible()
             expect(details).to_contain_text(HEADER["hash"])
             expect(save).to_be_visible()
-            for host in PROVIDERS:
+            for host in pair:
                 read = {key for step, origin, key in calls if step == phase and origin == host}
                 assert {"chain", "0x0", "finalized", HEADER["number"], PARENT["number"]} <= read, calls
             viewport()
@@ -162,6 +166,24 @@ def run(browser, width, height):
         press(button)
         success()
         assert len(downloads) == 1
+        phase = "busy"
+        press(button)
+        expect(status).to_contain_text("eth_chainId response. HTTP 429")
+        expect(status).not_to_contain_text("ignore remote text")
+        expect(save).to_be_hidden()
+        selector=page.locator("#comparison-provider")
+        selector.select_option("tenderly")
+        phase = "alternate"
+        press(button)
+        success(ALTERNATE)
+        with page.expect_download() as alternate:
+            press(save)
+        data=json.loads(alternate.value.path().read_text(encoding="utf-8"))
+        assert data["sources"] == ["https://"+host for host in ALTERNATE]
+        selector.select_option("panda")
+        expect(details).to_be_hidden()
+        expect(save).to_be_hidden()
+        assert not errors, errors
         print(f"PASS {width}×{height} observer, explicit two-provider reads, report, wrong chain and retry")
     finally:
         context.close()

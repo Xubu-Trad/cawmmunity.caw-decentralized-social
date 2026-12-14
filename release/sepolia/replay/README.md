@@ -1,5 +1,7 @@
 # Local execution replay and checkpoint selection
 
+For the separate public network exercise, see [finalized Sepolia block replay and receipt verification](FINALIZED.md).
+
 [Recorded run](local.json) · [Selection rule](selection.md) · [Rehearsal setup](../README.md#reproduce)
 
 Two fresh Anvil processes agreed through block 132. One executed the social rehearsal. The second executed the resulting signed transactions again from a clean genesis. A separate reader selected block 130 from the two observed histories and verified the publication against that checkpoint.

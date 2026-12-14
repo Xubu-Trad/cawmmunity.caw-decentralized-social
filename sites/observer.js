@@ -6,20 +6,26 @@ const save = document.getElementById('download-observation');
 const height = document.getElementById('observation-height');
 const time = document.getElementById('observation-time');
 const hash = document.getElementById('observation-hash');
+const comparison = document.getElementById('comparison-provider');
 let report = null;
 if (location.protocol==='https:') {
   check.hidden = false;
   status.textContent = 'No check run yet.';
 }
-check.addEventListener('click',async () => {
-  if (check.disabled) return;
-  check.disabled = true;
+function clearComparison(){
   save.hidden = details.hidden = true;
   height.textContent = time.textContent = hash.textContent = '';
   report = null;
+  status.textContent='No check run yet.';
+}
+comparison.onchange=clearComparison;
+check.addEventListener('click',async () => {
+  if (check.disabled) return;
+  check.disabled = comparison.disabled = true;
+  clearComparison();
   status.textContent = 'Checking Sepolia with both providers…';
   try {
-    const observed = await observeCheckpoint();
+    const observed = await observeCheckpoint({choice:comparison.value});
     const date = new Date(observed.observedAt*1000).toISOString();
     height.textContent = 'Block ' + observed.number.toLocaleString('en-US');
     time.dateTime = date;
@@ -31,11 +37,11 @@ check.addEventListener('click',async () => {
   } catch (error) {
     const hint = error.code?.startsWith('SEPOLIA_HEADER_')
       ? 'A header failed the time, format or hash check. Check your clock and try again.'
-      : /^(Finalized reports differ|Unexpected chain ID|Unexpected genesis|[a-z.]+ could not supply a valid eth_)/.test(error.message)
+      : /^(Finalized reports differ|Unexpected chain ID|Unexpected genesis|[a-z.-]+ could not supply a valid eth_)/.test(error.message)
         ? error.message : 'A response could not be verified. Check connectivity and try again.';
     status.textContent = 'No match recorded. ' + hint;
   } finally {
-    check.disabled = false;
+    check.disabled = comparison.disabled = false;
     check.textContent = 'Check again';
   }
 });
@@ -52,6 +58,7 @@ save.addEventListener('click',()=>{
 const field=id=>document.getElementById('proof-'+id);
 const root=field('root'), record=field('record'), name=field('name');
 const run=field('check'), message=field('status'), result=field('result');
+const provider=field('provider');
 let worker,timer;
 function clearProof(note='No state checked yet.'){
   clearTimeout(timer);
@@ -61,7 +68,8 @@ function clearProof(note='No state checked yet.'){
   result.replaceChildren();
   message.textContent=note;
 }
-for(const el of [root,record,name]) el.oninput=()=>clearProof();
+for(const el of [root,record,name,provider]) el.oninput=()=>clearProof();
+provider.onchange=()=>clearProof();
 field('reset').onclick=()=>{
   root.value=name.value=record.value='';
   clearProof();
@@ -93,6 +101,6 @@ run.onclick=()=>{
       result.textContent=data.lines.join('\n');
       timer=setTimeout(()=>clearProof('Checkpoint expired. Verify again.'),remaining);
     };
-    task.postMessage({root:key,name:user,file});
+    task.postMessage({root:key,name:user,file,provider:provider.value});
   } catch { clearProof('Could not start verification.'); }
 };

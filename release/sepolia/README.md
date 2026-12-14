@@ -5,7 +5,7 @@
 | Host | Purpose |
 | --- | --- |
 | `cawmmunity.tech` | Hosted Journal, public boards and fee calculator. Website accounts and posts use the hosting database. |
-| `cawmmunity.codes` | Developer guide, local receipt file checker and opt-in Sepolia header comparison |
+| `cawmmunity.codes` | Developer guide, local receipt file checker, opt-in Sepolia header comparison and verified account reader |
 | `testnet.cawmmunity.tech` | Proposed application host, unconfigured |
 
 Neither [site package](../../sites/README.md) needs wallet access. Reproduction works independently of both hosts.
@@ -13,6 +13,8 @@ Neither [site package](../../sites/README.md) needs wallet access. Reproduction 
 ## Reader progress · 13 December 2026
 
 The [independent funded account review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73) targets `bcc12d85cbf25e247ce39b58ae5bcf39ae42afaa`. Keep that checkout separate from this [read-only observer](observer/README.md). The new reader can compare two live sources and check a separately supplied deployment record. The four-contract comparison has been exercised on two local nodes only. No addresses have been approved for public use. Header agreement cannot resolve which issuer to trust, prove finality or enable the app.
+
+The [browser review package](browser/review.md) now binds the production reader to its source, adapter, recorded rejection tests and site outputs. Independent reproduction is pending. The [separate Sepolia replay](replay/FINALIZED.md) matched 228 receipts across two finalized public blocks relative to a supplied beacon root. These were public testnet transactions. The funded CAW contracts still need approved deployment information and an independently reproduced account journey. The blocked release gate is unchanged.
 
 ## What changed
 

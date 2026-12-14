@@ -381,7 +381,7 @@ td { color: var(--shine) }
   .histories input:checked + label { text-decoration: underline }
 }
 
-#account-proof input { display:block; width:100%; min-width:0; max-width:100%; margin:.5rem 0 1rem; padding:.65rem; color:var(--snow); background:var(--night); border:1px solid var(--seam); font: .92rem var(--mono) }
+#account-proof input, #proof-provider, #comparison-provider { display:block; width:100%; min-width:0; max-width:100%; margin:.5rem 0 1rem; padding:.65rem; color:var(--snow); background:var(--night); border:1px solid var(--seam); font: .92rem var(--mono) }
 #account-proof details { margin:1rem 0 }
 #account-proof summary { cursor:pointer; color:var(--shine) }
 #account-proof output { display:block; white-space:pre-wrap; overflow-wrap:anywhere; font: .9rem/1.7 var(--mono); color:var(--shine) }
