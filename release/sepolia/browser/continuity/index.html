@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Archive · CAW</title>
+<link rel="stylesheet" href="./archive.css">
+<link rel="stylesheet" href="./veil.css">
+<script src="./veil.js" defer></script>
+<script src="./archive.js" defer></script>
+</head><body data-caw-surface="wallet">
+<header><div class="brand"><img src="./mark.svg" alt="" width="31" height="31"> CAW <span>A Hunter’s Dream</span></div>
+<details><summary>Appearance</summary><div data-caw-preferences></div></details></header>
+<main>
+<div class="hero">
+<div class="kicker">The Moonlit Vale &nbsp; / &nbsp; Local rehearsal</div>
+<h1>The Archive</h1>
+<p>Did your transaction go through? Check the original authorization against a saved copy of the chain evidence.</p>
+</div>
+<div class="layout">
+<section class="panel">
+<h2>Recover a receipt</h2>
+<p>This reader works without a wallet or a relay. Your evidence stays on this device.</p>
+<form id="lookup" autocomplete="off">
+<label for="file">Chain evidence <small>JSON · up to 1 MiB</small></label>
+<input id="file" type="file" accept=".json,application/json" required>
+<label for="digest">Original authorization digest</label>
+<input id="digest" placeholder="0x…" maxlength="66" pattern="0x[a-fA-F0-9]{64}" required spellcheck="false" autocapitalize="none" aria-describedby="source">
+<label for="anchor">Trusted local block hash</label>
+<input id="anchor" placeholder="0x…" maxlength="66" pattern="0x[a-fA-F0-9]{64}" required spellcheck="false" autocapitalize="none" aria-describedby="source">
+<p id="source">Use the digest shown before signing and a block hash obtained independently. Never enter a private key or recovery phrase.</p>
+<div class="buttons"><button id="verify">Check receipt</button><button class="plain" type="reset">Clear</button></div>
+</form>
+</section>
+<section class="panel result" aria-labelledby="title">
+<div class="kicker">Local Anvil &nbsp; / &nbsp; 11155111</div>
+<h2 id="title">Delivery status</h2>
+<div role="status" aria-live="polite" id="status">Awaiting evidence</div>
+<div id="details">
+<p>After a lost response, check the receipt before sending anything else. A missing record does not mean a transaction failed.</p>
+<ol><li>Match the signature and the exact action</li><li>Check block ancestry and inclusion</li><li>Compare ownership, balances and earnings</li></ol>
+</div>
+<p class="boundary">Historical evidence only. This is not public Sepolia finality or permission to spend.</p>
+</section>
+</div>
+</main>
+<dialog aria-labelledby="evidence-title"><form method="dialog"><button class="plain">Close</button></form>
+<h2 id="evidence-title">What was signed</h2><div id="terms"></div></dialog>
+<footer>CAW &nbsp; ◆ &nbsp; Read only &nbsp; / &nbsp; No network requests during verification</footer>
+</body></html>
