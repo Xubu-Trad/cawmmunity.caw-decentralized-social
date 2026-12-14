@@ -1,0 +1,27 @@
+{
+  "root": "0x82d9ca5d51d6fd077fda6bdc481b2469ee9ba4279087d20e2bcecdde6f2b9ae1",
+  "slot": 11793120,
+  "source": "https://xrpc.cl",
+  "authorities": [
+    {
+      "origin": "https://sepolia.drpc.org",
+      "spki": "3b17dcf31f20a418afd8b6a7754ff557be0fb8787c3cc88e472045bfdc0ec40d"
+    },
+    {
+      "origin": "https://sepolia.gateway.tenderly.co",
+      "spki": "2f4dcfbab624fcbb3ac507dbdbe4d70e4fc633d376f13a4fd2ae2ad8f9e1e083"
+    },
+    {
+      "origin": "https://eth-sepolia-testnet.api.pocket.network",
+      "spki": "7b13d8cc4a6ed2a208dc66b1c2849077e5e015ba8c9f79ed9a78f4a2c9f8c6ae"
+    }
+  ],
+  "beacon": "https://lodestar-sepolia.chainsafe.io",
+  "execution": "https://rpc.sepolia.ethpandaops.io",
+  "archive": "https://pub-afa6b160acfb4919bda1d0e2a00b5b77.r2.dev",
+  "prior": {
+    "source": "https://api.willow.tech",
+    "slot": 11792000,
+    "root": "0xad337176ed58773e5913430ff6acb3102f43da243dde8f7227ac833a00baaa22"
+  }
+}
