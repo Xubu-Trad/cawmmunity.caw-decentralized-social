@@ -1,8 +1,8 @@
-# International reading release 1
+# International reading release 2
 
 **Publication on hold.** This is a separate release of the community website and developer guide. The sites can be built, reviewed and released independently of the funded pilot. Neither site asks a wallet to sign. No DNS change, public testnet, contract deployment, fee collection, shared test identity or migration is in this package.
 
-[Reproduction](#reproduce-the-reading-sites) · [Translation and review](TRANSLATING.md) · [Test record](QA.md) · [Release checks](#release-one-site-at-a-time) · [Exact bytes](candidate.json)
+[Reproduction](#reproduce-the-reading-sites) · [Translation and review](TRANSLATING.md) · [Test record](QA.md) · [Release checks](#release-one-site-at-a-time) · [Exact bytes](candidate.json) · [Offline comments and Apple review](../reader-review/README.md)
 
 ## What readers can try
 
@@ -17,7 +17,7 @@ There are 925 IDs per installed catalog. This includes all 871 existing IDs. Twe
 
 ## Reproduce the reading sites
 
-Use a fresh LF checkout. These commands run from the repository root. The base is the unchanged #82 head `33f64c8aff428106cf64d8d8c50bf042dec5d27e`. Use the reading PR head, which adds this directory. Keep a clean source copy to compare. Use Node 24.20.0 and Python 3.10.12 for exact comparison. Check the dependency locks before installation. No real account, node endpoint or compiled contracts are required.
+Use a fresh LF checkout. These commands run from the repository root. The base is the unchanged #82 head `33f64c8aff428106cf64d8d8c50bf042dec5d27e`. The previous website release is #84 at `d1f611c71b8ab2c88b5f30213e27316e57592f52`. Use this review’s exact head for release 2. The two revisions preserve the same language catalogs, media and independent Ledger. This revision distinguishes the Journal navigation from related links, labels the reading controls and keeps supplementary information inside its parent region. Keep a clean source copy to compare. Use Node 24.20.0 and Python 3.10.12 for exact comparison. Check the dependency locks before installation. No real account, node endpoint or compiled contracts are required.
 
 ~~~sh
 set -eu

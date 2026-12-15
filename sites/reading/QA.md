@@ -1,16 +1,19 @@
-# Reading release 1 · review record
+# Reading release 2 · review record
 
-15 December 2026 · Candidate manifest SHA-256 `da2064191784bc20870d468746dfc12b15ffbd13912168bcb824b1238d0a970a` · **Unpublished**.
+15 December 2026 · Candidate manifest SHA-256 `0f3767c570cb72cc0645b5846ff9892a0745ab52737e32ed352e8b09bfeefa3a` · **Unpublished**.
 
-One builder, one Linux environment, separate clean outputs. Browser widths describe CSS pixels. A test in a narrow desktop browser is useful evidence for layout. It does not establish behavior on a physical phone.
+One builder produced clean Linux outputs and compared them with the separately built Windows workers. This revision supersedes the unpublished guide v15 and community v12. Browser widths describe CSS pixels. A test in a narrow desktop browser is useful evidence for layout. It does not establish behavior on a physical phone.
 
 | Reading check | Result | Coverage |
 | --- | --- | --- |
-| Rebuild and compare | PASS_WITHIN_SCOPE | Rebuilt 200 entries including all original media, both host workers, the ZIP and the Ledger CAR. The two site inventories combined hash to `f15b2a461d915d4c47186e0b5fe559364f8470dcc4bb86dfcc3364dc067dfd0b`. |
+| Rebuild and compare | PASS_WITHIN_SCOPE | Rebuilt 200 entries including all original media, both host workers, the ZIP and the Ledger CAR. The two site inventories combined hash to `a958394f6dcf634ba0d708a23ecf5b5cc9e81592f3131cd9fe180379dec5d7ad`. |
 | Catalog checks | PASS_WITHIN_SCOPE | Six local tests. Verify legacy pairs, missing and duplicate keys, substitution names, digits, the status correction, exact arithmetic and held review. |
 | Language coverage | INCOMPLETE | 925/925 IDs in English, Japanese, Spanish and Persian. The last three carry visible draft labels. 25 further languages have 925 missing IDs each. Native Japanese comments address an earlier version. No approval inferred for the new wording. |
 | Screens | PASS_WITHIN_SCOPE | 4 routes × 4 widths × 3 engines, each checked in all four languages. The checks include visible control names, minimum button size, truncation, scrolling, dialog focus, native search and return to the same fragment. |
-| Interaction | PASS_WITHIN_SCOPE | At 390 and 1440 each engine exercised the calculator, offline proof reader, hosted-style Journal fixture and themes. Firefox first timed out on the desktop fee table. A complete separate rerun passed the same eight checks with the same timeout. Cause unconfirmed. |
+| Interaction | PASS_WITHIN_SCOPE | At 390 and 1440 each engine exercised the calculator, offline proof reader, hosted-style Journal fixture and themes. Two WebKit attempts stopped at different steps of the desktop theme sweep. One timed out on the language control after scrolling and one while waiting for Journal content. The isolated timed sweep passed. A fresh uninstrumented run of all eight WebKit combinations passed without changing any test limit. Both earlier failures remain unexplained. The separate Firefox fee-table timeout in release 1 also passed on repeat. Include slower devices in the Apple review. |
+| Screen landmarks | PASS_WITHIN_SCOPE | The earlier markup produced 56 repeat flags in three groups. The revised controls have a region name, Journal links are distinct from its navigation and supplementary notes sit within the right region. All 80 Chromium states reported zero axe violations. Inconclusive checks, contrast over artwork and actual assistive technology need human review. |
+| Offline comments | PASS_WITHIN_SCOPE | Six narrow and wide sessions across three engines used all four languages and exported local suggestions. No notes are transmitted. See the [review tools](../reader-review/README.md). |
+| Stored packages | PASS_WITHIN_SCOPE | The guide v16 and community v13 were saved without publication. The two workers and the sorted archive representation match the review. A wrong hash and the earlier worker were both refused for each site. The compressed input and stored tar have different digests. |
 | Assets and access | PASS_WITHIN_SCOPE | All ten presets, public home, guide and board artwork, topic routes, reading modes, foreground help, mixed-script text, identifiers and document direction. |
 | Fee controls | PASS_WITHIN_SCOPE | 16 choices per language, direct and stake split, alternate interpretation, one smallest unit and over-precision. The calculator provides examples only. |
 | Local proof | PASS_WITHIN_SCOPE | Deterministic test account. Wrong chain, balance, header, malformed file, oversize file, wrong anchor, wrong account, expired evidence and missing signed head all clear the result. No wallet discovery or RPC required. |
@@ -24,7 +27,7 @@ One builder, one Linux environment, separate clean outputs. Browser widths descr
 
 ## Repeat the browser checks
 
-After [rebuilding](README.md#reproduce-the-reading-sites), keep `work` pointing to the temporary parent directory. Use Python Playwright 1.58.0 and installed Chromium 145.0.7632.6, Firefox 146.0.1 and WebKit GTK 26.0 with fonts supporting all four scripts. Keep outputs from failures and reruns in separate directories. The fixture has no path to a production database.
+See the [offline review instructions](../reader-review/README.md) for the reader form, saved archive and accessibility scans. After [rebuilding](README.md#reproduce-the-reading-sites), keep `work` pointing to the temporary parent directory. Use Python Playwright 1.58.0 and installed Chromium 145.0.7632.6, Firefox 146.0.1 and WebKit GTK 26.0 with fonts supporting all four scripts. Keep outputs from failures and reruns in separate directories. The fixture has no path to a production database.
 
 ~~~sh
 g=sites/reading
@@ -40,7 +43,7 @@ An optional, separate local Anvil check uses `four.json` rebuilt and checked as 
 python3 -B "$g/trial.py" chromium "$work/four.json" --shots "$work/trial-chromium"
 ~~~
 
-The first Chromium test expected the block number in a different warning element. It stopped before completing the flow. We corrected the test to check the isolated identifier in `review.adjust` and repeated both widths. The two Chromium runs at 390 and 1440 then completed. The independent-reproduction requirement remains open.
+The first Chromium test expected the block number in a different warning element. It stopped before completing the flow. We corrected the test to check the isolated identifier in `review.adjust` and repeated both widths. With that correction, all six flows in Chromium, Firefox and Linux WebKit passed at 390 and 1440 for the prior release. Release 2 leaves the Ledger archive and catalogs unchanged. Keep the funded test evidence tied to the actual earlier run. The independent-reproduction requirement remains open.
 
 ## Review on Apple devices
 
