@@ -1,5 +1,6 @@
 // Each engine exports RLP-encoded values in transaction order and independently
 // rebuilds the trie. Compare the actual bytes, not just their two claimed roots.
+import {requireCommitments} from './ordered.mjs';
 import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {resolve} from 'node:path';
@@ -85,6 +86,8 @@ export function compare(input,header,geth,eels,rust){
     if(parsed.successful)success++;
     ordered.push([id,a.receipt]);
   }
+  // Do not accept matching labels as proof of either byte sequence.
+  requireCommitments(header,transactions,ordered.map(([,value])=>value));
   // Amsterdam accounts for state and execution gas separately. The header
   // uses the larger total. The receipts accumulate transaction charges.
   const {executionGas,stateGas,cumulativeGas}=eels;

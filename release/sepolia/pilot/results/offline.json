@@ -1,0 +1,216 @@
+{
+  "result": "PASS_WITHIN_SCOPE",
+  "scope": "HISTORICAL_PUBLIC_FUNDING_ONLY",
+  "reports": [
+    {
+      "result": "PASS_WITHIN_SCOPE",
+      "scope": "SEPOLIA_FINALIZED_SNAPSHOT",
+      "chainId": 11155111,
+      "address": "0x96a410ea1f13b954a8657ae9fe32c4eb8d6a7cd0",
+      "block": 12339373,
+      "hash": "0x2935fa9e1a67d7f4243388f39095ba6a4ce1999dfebaeb50d63bf09d213a212b",
+      "stateRoot": "0x51d0d6d017990b26d6a3e26985fc82cedbf228af55554837cb768c86bce018d5",
+      "timestamp": 1797294804,
+      "baseFeeWei": "999034",
+      "checkpoint": {
+        "slot": 11796704,
+        "root": "0x0e76d28b81a2976021ad1d49589039e04c1b75a040ef56be923fe7b93c4c966b",
+        "digest": "70abf71d45a94c9503e7bb0804cc59454e18f2cd6bf91c7692639fb0b4fd0eb7",
+        "rotations": 338,
+        "participants": 499,
+        "minimumParticipants": 365,
+        "observedAt": 1797295783
+      },
+      "proofSha256": "852d59f580ee7a27ce30f98657c6a6de72e0a3fe5d01e55930087ac33ee202b8",
+      "funding": {
+        "deposit": {
+          "index": 5,
+          "sender": "0x6Cc9397c3B38739daCbfaA68EaD5F5D77Ba5F455",
+          "amountWei": "2500000000000000000",
+          "hash": "0x6b6327b497c1f7ed79c8d2ca9193a97f287d7531414ff5905f94e54d5be82a2c",
+          "success": true
+        },
+        "height": 12339359,
+        "hash": "0x13fa71601e1124af3b8fc4e8765422273a45710a3894ed6e916f11742a2f8aaa",
+        "transactionsRoot": "0x041cdb952cfebc5970b35cb5a26f8e4fb2331f1314c71f51e13d5cd7ca2fea97",
+        "receiptsRoot": "0x3cce60c356684744b65e441d0200e0e8f98609f8f47a173589e6355c82158041",
+        "receipts": 162,
+        "reverts": 13,
+        "logs": 459,
+        "receiptBytes": 133064,
+        "orderedSha256": "db5203cf0885886c05eb77e991a5ec70302060140b0ce0c52266c13018842bce",
+        "headerGas": "95335830",
+        "cumulativeReceiptGas": "122392111",
+        "independentReceiptEncoding": true,
+        "executionReplayed": false
+      },
+      "before": {
+        "exists": false,
+        "wei": "0",
+        "nonce": "0",
+        "codeHash": null
+      },
+      "after": {
+        "exists": true,
+        "wei": "2500000000000000000",
+        "nonce": "0",
+        "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+      },
+      "final": {
+        "exists": true,
+        "wei": "2500000000000000000",
+        "nonce": "0",
+        "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+      },
+      "independentOperatorProven": false,
+      "trustlessBootstrap": false,
+      "publicFundedCaw": false,
+      "signingEnabled": false,
+      "broadcastEnabled": false
+    },
+    {
+      "result": "PASS_WITHIN_SCOPE",
+      "scope": "SEPOLIA_FINALIZED_SNAPSHOT",
+      "chainId": 11155111,
+      "address": "0x96a410ea1f13b954a8657ae9fe32c4eb8d6a7cd0",
+      "block": 12339436,
+      "hash": "0xcaf6a41a7ca5c1d58740bb73e786cac00fb435eb8a742e66b5adef25a0b8eff1",
+      "stateRoot": "0x7d2661a9ada84c1f882aa69a309ffc7dc6ac6d588902f05cc79b504c25f57813",
+      "timestamp": 1797295572,
+      "baseFeeWei": "941808",
+      "checkpoint": {
+        "slot": 11796768,
+        "root": "0xb09cd9a0625e4708197d0c1ee0e0c8a6166e2d6de9cc556b606c920094789a5a",
+        "digest": "8c58405eddbd937a23f4e5ad1f13b72149876ea78e4dc343c5a9a83b663ffcd8",
+        "rotations": 338,
+        "participants": 499,
+        "minimumParticipants": 365,
+        "observedAt": 1797296599
+      },
+      "proofSha256": "3bdb4dc19dad20d4c195592d07e426514e24861156a8b76321a584ff37ab4212",
+      "funding": {
+        "deposit": {
+          "index": 5,
+          "sender": "0x6Cc9397c3B38739daCbfaA68EaD5F5D77Ba5F455",
+          "amountWei": "2500000000000000000",
+          "hash": "0x6b6327b497c1f7ed79c8d2ca9193a97f287d7531414ff5905f94e54d5be82a2c",
+          "success": true
+        },
+        "height": 12339359,
+        "hash": "0x13fa71601e1124af3b8fc4e8765422273a45710a3894ed6e916f11742a2f8aaa",
+        "transactionsRoot": "0x041cdb952cfebc5970b35cb5a26f8e4fb2331f1314c71f51e13d5cd7ca2fea97",
+        "receiptsRoot": "0x3cce60c356684744b65e441d0200e0e8f98609f8f47a173589e6355c82158041",
+        "receipts": 162,
+        "reverts": 13,
+        "logs": 459,
+        "receiptBytes": 133064,
+        "orderedSha256": "db5203cf0885886c05eb77e991a5ec70302060140b0ce0c52266c13018842bce",
+        "headerGas": "95335830",
+        "cumulativeReceiptGas": "122392111",
+        "independentReceiptEncoding": true,
+        "executionReplayed": false
+      },
+      "before": {
+        "exists": false,
+        "wei": "0",
+        "nonce": "0",
+        "codeHash": null
+      },
+      "after": {
+        "exists": true,
+        "wei": "2500000000000000000",
+        "nonce": "0",
+        "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+      },
+      "final": {
+        "exists": true,
+        "wei": "2500000000000000000",
+        "nonce": "0",
+        "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+      },
+      "independentOperatorProven": false,
+      "trustlessBootstrap": false,
+      "publicFundedCaw": false,
+      "signingEnabled": false,
+      "broadcastEnabled": false
+    },
+    {
+      "result": "PASS_WITHIN_SCOPE",
+      "scope": "SEPOLIA_FINALIZED_SNAPSHOT",
+      "chainId": 11155111,
+      "address": "0x96a410ea1f13b954a8657ae9fe32c4eb8d6a7cd0",
+      "block": 12339712,
+      "hash": "0x910936fc99f69c3d77de41371aad4341b8d93cad5ce01e5c9b10ea775c3d63c9",
+      "stateRoot": "0x5c480e4a8fb5732cc99fb1cccefa3509e683f18706ba8037d59501d15b0b9369",
+      "timestamp": 1797299028,
+      "baseFeeWei": "979130",
+      "checkpoint": {
+        "slot": 11797056,
+        "root": "0x155d5db86e0ae454b8d132e326ca7b33fa9bd642e13f1dfe6ea24a225000cec9",
+        "digest": "c69663160496fd46eaf5a20db22d333e71aa8c7bd98f2b1d4400be731061bdde",
+        "rotations": 338,
+        "participants": 499,
+        "minimumParticipants": 365,
+        "observedAt": 1797299974
+      },
+      "proofSha256": "ebeffe9cc0323a9b86e6ff7a3d5707e8e2a2de950f4a8ce31e98d7c1ac25adbc",
+      "funding": {
+        "deposit": {
+          "index": 5,
+          "sender": "0x6Cc9397c3B38739daCbfaA68EaD5F5D77Ba5F455",
+          "amountWei": "2500000000000000000",
+          "hash": "0x6b6327b497c1f7ed79c8d2ca9193a97f287d7531414ff5905f94e54d5be82a2c",
+          "success": true
+        },
+        "height": 12339359,
+        "hash": "0x13fa71601e1124af3b8fc4e8765422273a45710a3894ed6e916f11742a2f8aaa",
+        "transactionsRoot": "0x041cdb952cfebc5970b35cb5a26f8e4fb2331f1314c71f51e13d5cd7ca2fea97",
+        "receiptsRoot": "0x3cce60c356684744b65e441d0200e0e8f98609f8f47a173589e6355c82158041",
+        "receipts": 162,
+        "reverts": 13,
+        "logs": 459,
+        "receiptBytes": 133064,
+        "orderedSha256": "db5203cf0885886c05eb77e991a5ec70302060140b0ce0c52266c13018842bce",
+        "headerGas": "95335830",
+        "cumulativeReceiptGas": "122392111",
+        "independentReceiptEncoding": true,
+        "executionReplayed": false
+      },
+      "before": {
+        "exists": false,
+        "wei": "0",
+        "nonce": "0",
+        "codeHash": null
+      },
+      "after": {
+        "exists": true,
+        "wei": "2500000000000000000",
+        "nonce": "0",
+        "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+      },
+      "final": {
+        "exists": true,
+        "wei": "2500000000000000000",
+        "nonce": "0",
+        "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+      },
+      "independentOperatorProven": false,
+      "trustlessBootstrap": false,
+      "publicFundedCaw": false,
+      "signingEnabled": false,
+      "broadcastEnabled": false
+    }
+  ],
+  "commonBeforeAndAfterSource": true,
+  "historyIndex": "cd0eb02bff4c545936db044cbb76f799b26bf21de9f094b6c9a8455cec488e16",
+  "possibleAddressesIfNonceRemainedZero": {
+    "TestCaw": "0xa5C79CD801A0b0461663056a5FBf332606847c04",
+    "CawUsernameRegistration": "0xe6E980EF2d2949ce976DC6EfcD8D81e6f240b6Be",
+    "FundedNames": "0x77e8268a8627294F3D953b797526D21A03D33886"
+  },
+  "currentBalance": false,
+  "backupChecked": false,
+  "independentOperatorProven": false,
+  "approvedWei": "0",
+  "broadcastEnabled": false
+}

@@ -1,0 +1,30 @@
+{
+  "result": "PASS_WITHIN_SCOPE",
+  "scope": "OFFLINE_REPEAT_OF_FIXED_PUBLIC_INPUTS",
+  "localBinarySha256": "bb40d59c656bb707fcbd146fd2eb2d1e6a5b8792f24618fa8188517cb5defeaf",
+  "referenceBinarySha256": "bb40d59c656bb707fcbd146fd2eb2d1e6a5b8792f24618fa8188517cb5defeaf",
+  "sameBinary": true,
+  "funding": {
+    "block": 12339359,
+    "hash": "0x13fa71601e1124af3b8fc4e8765422273a45710a3894ed6e916f11742a2f8aaa",
+    "receiptCount": 162,
+    "transaction": "0x6b6327b497c1f7ed79c8d2ca9193a97f287d7531414ff5905f94e54d5be82a2c",
+    "historicalBalanceWei": "2500000000000000000",
+    "startingRootIndependentlyAuthenticated": false
+  },
+  "preflightBlock": 12339930,
+  "checkedRoots": 4,
+  "latestNonce": "0",
+  "addressesAbsent": true,
+  "publicCawDeploymentVerified": false,
+  "independentOperatorProven": false,
+  "liveBalance": false,
+  "pendingNonceChecked": false,
+  "signatureRequested": false,
+  "broadcast": false,
+  "results": {
+    "offline": "518d689fd8302a88f12137af449f5f32072b6bb92449f0eb2fb88fbb8c8c7fba",
+    "preflight": "c184ae9674cfc520ae8620d3a77b56d6916fa04d786d09bd224fe050112608ea",
+    "execution": "3fae3f0a0813d09f62558a5c2fa82d8f1b30cb92259be123285a154c0c591fff"
+  }
+}

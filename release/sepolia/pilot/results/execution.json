@@ -1,0 +1,87 @@
+{
+  "result": "PASS_WITHIN_SCOPE",
+  "scope": "ONE_HISTORICAL_SEPOLIA_FUNDING_BLOCK",
+  "chainId": 11155111,
+  "checkpoint": 11796768,
+  "descendant": 12339436,
+  "block": 12339359,
+  "hash": "0x13fa71601e1124af3b8fc4e8765422273a45710a3894ed6e916f11742a2f8aaa",
+  "source": {
+    "hash": "0x13fa71601e1124af3b8fc4e8765422273a45710a3894ed6e916f11742a2f8aaa",
+    "batch": "12339300-12339399.tar.zst",
+    "length": 87024052,
+    "sha256": "baf0897d43ba92229b25f265476e339d826bdbe39e8e06201534803c0458621d",
+    "bytes": 8934376,
+    "digest": "7a06031ce6acb17afe82d11e66cad2afeced228b7a8bc6839ec7b9c66c834009",
+    "ssz": "e628f64abf1b9071ba0e586f0049f9dfef2603315b55b9863a84992581b427bd"
+  },
+  "stateRoot": "0x5e2e04ba9113ebe54c45eaa5d3622534e4c09b99216912d58de820c00be40584",
+  "receiptsRoot": "0x3cce60c356684744b65e441d0200e0e8f98609f8f47a173589e6355c82158041",
+  "transactionsRoot": "0x041cdb952cfebc5970b35cb5a26f8e4fb2331f1314c71f51e13d5cd7ca2fea97",
+  "address": "0x96a410ea1f13b954a8657ae9fe32c4eb8d6a7cd0",
+  "deposit": {
+    "index": 5,
+    "sender": "0x6Cc9397c3B38739daCbfaA68EaD5F5D77Ba5F455",
+    "amountWei": "2500000000000000000",
+    "hash": "0x6b6327b497c1f7ed79c8d2ca9193a97f287d7531414ff5905f94e54d5be82a2c",
+    "success": true
+  },
+  "delta": {
+    "anchors": [
+      [
+        "0x44d577de1e735bca9c979a8f89c2bcc7f51971acad6e83ea87e42f702e0a2f92",
+        "0xe323c86cdc376ff3b6b47b7deb3fa4483f0812762ad6baab808dae0511246884"
+      ],
+      [
+        "0x13fa71601e1124af3b8fc4e8765422273a45710a3894ed6e916f11742a2f8aaa",
+        "0x5e2e04ba9113ebe54c45eaa5d3622534e4c09b99216912d58de820c00be40584"
+      ]
+    ],
+    "validationResult": "8a6abd5fcc0c46784567cc84ac3ceab66cc791ea135f70abce7de905f3f6233301a736aa00000000000115",
+    "before": null,
+    "after": {
+      "wei": "2500000000000000000",
+      "nonce": "0",
+      "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+      "storageRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
+    }
+  },
+  "externalReceiptSetMatched": true,
+  "engines": [
+    "Geth",
+    "Ethrex",
+    "EELS"
+  ],
+  "requestRoot": "0x8a6abd5fcc0c46784567cc84ac3ceab66cc791ea135f70abce7de905f3f62333",
+  "validationResult": "8a6abd5fcc0c46784567cc84ac3ceab66cc791ea135f70abce7de905f3f6233301a736aa00000000000115",
+  "binarySha256": "bb40d59c656bb707fcbd146fd2eb2d1e6a5b8792f24618fa8188517cb5defeaf",
+  "receiptEngines": [
+    "Geth",
+    "EELS"
+  ],
+  "receipts": {
+    "matched": 162,
+    "successful": 149,
+    "reverted": 13,
+    "logs": 459,
+    "executionGas": "30238372",
+    "stateGas": "95335830",
+    "cumulativeGas": "122392111",
+    "blockGas": "95335830",
+    "countsByType": [
+      23,
+      0,
+      127,
+      12,
+      0
+    ],
+    "orderedSha256": "db5203cf0885886c05eb77e991a5ec70302060140b0ce0c52266c13018842bce",
+    "consensusReceiptsVerified": true
+  },
+  "accountRpcProofUsed": false,
+  "independentOperatorProven": false,
+  "publicCawDeploymentVerified": false,
+  "currentBalance": false,
+  "signingEnabled": false,
+  "broadcastEnabled": false
+}

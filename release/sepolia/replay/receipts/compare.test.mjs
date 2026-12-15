@@ -56,6 +56,25 @@ for(const prev of previous)test('full receipt comparison and altered evidence at
   assert.equal(result.successful,prev.successful);
   assert.equal(result.blockGas,BigInt(header.gasUsed).toString());
   assert.notEqual(result.blockGas,result.cumulativeGas);
+  // The two engine outputs are separate inputs. Make the same change
+  // on both while keeping the original claimed roots and block labels.
+  const index=geth.receipts.findIndex(({receipt},i)=>i>0 && i<geth.receipts.length-1 &&
+    receipt.startsWith('0x02') && decodeRlp('0x'+receipt.slice(4))[3].length>0);
+  assert.ok(index>0);
+  for(const mutate of [
+    f=>f[0]=f[0]==='0x'?'0x01':'0x',
+    f=>{const v=BigInt(f[1])+1n,s=v.toString(16);f[1]='0x'+s.padStart(s.length+s.length%2,'0');},
+    f=>f[2]='0x'+'ff'.repeat(256),f=>f[3][0][0]='0x'+'ff'.repeat(20),
+    f=>{const t=f[3][0][1];t[0]=t[0]===bad?'0x'+'00'.repeat(32):bad;},
+    f=>f[3][0][2]+='ff',f=>f[3].pop()
+  ]){
+    const a=structuredClone(geth),b=structuredClone(eels);
+    const fields=decodeRlp('0x'+a.receipts[index].receipt.slice(4));
+    mutate(fields);
+    a.receipts[index].receipt=b.receipts[index].receipt='0x02'+encodeRlp(fields).slice(2);
+    assert.throws(()=>compare(raw,header,a,b,rust),/ordered receipt root/);
+  }
+  assert.throws(()=>compare(raw,{...header,transactionsRoot:bad},geth,eels,rust),/ordered transaction root/);
   const reject=mutate=>{
     const copy=structuredClone(eels);
     mutate(copy);

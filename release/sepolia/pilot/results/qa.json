@@ -1,0 +1,729 @@
+{
+  "schema": "community-caw-pilot-checks/1",
+  "scope": "One builder. Several groups share fixtures and tests. No aggregate total or independent sign-off.",
+  "beforeAddingThisRecord": {
+    "gitSourceTree": "12fa7783e56f16556b34086d64e905cfd9e1bf64",
+    "files": 3508,
+    "sha256Inventory": "f3276cf0071370ccc0848e4c7b2e9fa87676e85a74df70fc0de1e448b25731ad"
+  },
+  "runtime": {
+    "node": "24.20.0",
+    "anvil": "1.5.1-stable",
+    "go": "1.27.5",
+    "geth": "1.17.11",
+    "eels": "21.0.7",
+    "python": "3.10.12",
+    "playwright": "1.58.0",
+    "kubo": "0.43.2",
+    "environment": "Linux on WSL. Linux WebKit GTK. No real Apple or Android devices."
+  },
+  "reproduction": "../RUN.md",
+  "logPolicy": "Run digests identify local logs including timing. Compare named outcomes and fixed evidence, not the timing or terminal bytes. Local originals and negative runs retained separately.",
+  "checks": [
+    {
+      "scope": "Earlier release and review gates",
+      "result": "PASS_WITHIN_SCOPE",
+      "tests": 23,
+      "pass": 23,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "runLogSha256": "b413540a91c228ec374718167e95cc38b1ef3007ef943fcc2af7cc96bb7e1453"
+    },
+    {
+      "scope": "Historical Beacon, account, receipt, EELS, archive and recovery inputs",
+      "result": "PASS_WITHIN_SCOPE",
+      "tests": 184,
+      "pass": 184,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "runLogSha256": "60f446bf133034a859b5c30f6e849c67ff2fe3b8c26ef0f9e6ff736e7ff4f9ea"
+    },
+    {
+      "scope": "Observer, replay and mixed publication",
+      "result": "PASS_WITHIN_SCOPE",
+      "tests": 138,
+      "pass": 138,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "runLogSha256": "b95f1e3ae8a316dc756bbd8b94dc70c82179f3729f2859175119df508118a5c2"
+    },
+    {
+      "scope": "Browser, wallet adapter and transfer",
+      "result": "PASS_WITHIN_SCOPE",
+      "tests": 68,
+      "pass": 68,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "runLogSha256": "b2c7e6df608db879a3868ee096c8f5240470c796c6c32c692ee3a9d71541ba1d"
+    },
+    {
+      "scope": "Combined observer and client rerun with the same-block storage path",
+      "result": "PASS_WITHIN_SCOPE",
+      "tests": 206,
+      "pass": 206,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "runLogSha256": "170bf641237c345acddd49b76a5355687c3693baf90eeb6fe9791159c7fd9c80"
+    },
+    {
+      "scope": "Prior bilingual access checks",
+      "result": "PASS_WITHIN_SCOPE",
+      "tests": 35,
+      "pass": 35,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "runLogSha256": "d8c1d0a9150a4c0dcaca7deb114c0fff27ffb53a7dccdf7518b8b52b1fa0b976"
+    },
+    {
+      "scope": "Historical token, supply, bytecode, amount tiers and offline transfer controls",
+      "result": "PASS_WITHIN_SCOPE",
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "runLogSha256": "ec5afa411d7aa85bd842b1e5743d5cf94b28d4c8981235d971bada01494507c6"
+    },
+    {
+      "scope": "Trial decisions and economic comparison",
+      "result": "PASS_WITHIN_SCOPE",
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "runLogSha256": "12c98181ddb8db61c416e13e3b8bc638cc4e599335a3181bf0f7788fcab2e883"
+    },
+    {
+      "scope": "Four-contract authority inventory",
+      "result": "PASS_WITHIN_SCOPE",
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "runLogSha256": "f050c695e1004cf91daeb4e49e1a978a99104dc73d7cdbc200a4670c9b6b343e"
+    },
+    {
+      "scope": "Reading copy and bilingual catalog integrity",
+      "result": "PASS_WITHIN_SCOPE",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "runLogSha256": "e16efff9cc86262d0d6901c64751b85afbb95ae12548ecb14639d6ad6d1b2758"
+    },
+    {
+      "scope": "Transfer components and consent arithmetic",
+      "result": "PASS_WITHIN_SCOPE",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "runLogSha256": "4faa0a2ee95710be755f39d3177cd74713b48b09c3395d52ec4019c2980d3e9e"
+    },
+    {
+      "scope": "Non-authorizing pending RPC samples and stored observations",
+      "result": "PASS_WITHIN_SCOPE",
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "runLogSha256": "63ecb12dcef352d549c97ac7c48dd0039ea75bbf2f996442bfb957e1175203b4"
+    },
+    {
+      "scope": "Source inventory and package reconciliation",
+      "result": "PASS_WITHIN_SCOPE",
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "runLogSha256": "f89ee32691ab2f35919c555755a1dcac8e8c8f5352ba73e3bf9913d85912de4c"
+    },
+    {
+      "scope": "Separate archive fixtures under the revised reproduction instructions",
+      "result": "PASS_WITHIN_SCOPE",
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "runLogSha256": "0d1219e71af77629b136d3cd00d83b80a8c84170a69d1c4a4445aec4313c954d"
+    },
+    {
+      "scope": "Integrated pilot, Ledger, edition artifacts and full receipt regression",
+      "result": "PASS_WITHIN_SCOPE",
+      "tests": 103,
+      "pass": 103,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "runLogSha256": "7af63ade5f4796c6fe2f40e1f0ec4bd0d2086f5dca71f2699bef4a34c023b8bc"
+    }
+  ],
+  "indices": {
+    "independent": {
+      "checked": 17,
+      "index": "204240344d76a93c805177b9d8edaa73e5bb2b20bc5e6107a82880c24b724032"
+    },
+    "accounts": {
+      "checked": 24,
+      "index": "2c1fcbc943ad1ea2146029f8f6b287f65c1d1122e5166e2ce563840ba96b5f37"
+    },
+    "receipts": {
+      "checked": 16,
+      "index": "7ce2251563cf6b3753350fce1b726602b8fdde2ecb8777c214458c3f5ac702fd"
+    }
+  },
+  "publicSepolia": {
+    "fundingBlock": 12339359,
+    "offlineReplaySha256": "3f1e626d6360e071c5cb72192054235c410a82af53c900f818e4a41a47b08abc",
+    "recordedHeadBlocks": [
+      12339373,
+      12339436,
+      12339712,
+      12339930,
+      12340203
+    ],
+    "recheckProofHashes": {
+      "panda": "2623de46f0a70c7f5165fea627994e8a43680f2f6a8a6fbfe10b73abcc7420fa",
+      "tenderly": "dfdcedbed606fd6836903dacd634cb20361b8698c683f8cbd3e60f112ca030f7"
+    },
+    "pendingHints": "Two reported matches around 12340302, unverified",
+    "pendingSha256": "b1d37ab4335a6a1aafaec6c9db32aaf20d0111eb169b714a140c1357c5ac4c59",
+    "trust": "Conditional on the initial anchor. Source independence not established. No public CAW execution."
+  },
+  "local": {
+    "seeds": [
+      731,
+      1653,
+      20261214
+    ],
+    "threeNameRuns": 3,
+    "gasTrials": 3,
+    "handoffRuns": 3,
+    "handoffSha256": "de8e66741a5139f42e624b183006a5fc0da13c9995959ff0de21b52fa7d762f2",
+    "handoffConditionsEnforced": false
+  },
+  "sites": {
+    "widths": [
+      320,
+      375,
+      390,
+      820,
+      1280,
+      1440
+    ],
+    "cases": [
+      "deferred",
+      "tour",
+      "guest",
+      "member",
+      "art",
+      "decisions",
+      "motion",
+      "storage",
+      "profile",
+      "origin"
+    ],
+    "originModes": [
+      "regular",
+      "blocked storage"
+    ],
+    "casesByEngine": {
+      "chromium": {
+        "engine": "chromium 145.0.7632.6",
+        "result": "PASS_WITHIN_SCOPE",
+        "passed": 60,
+        "runLogSha256": "5bdcba1a37dba530b0b112f0de262f606f289bcad2e3dfd39fb37e4320a9538a",
+        "headlessObservationOnly": [
+          {
+            "width": 320,
+            "frames": 97,
+            "elapsed": 1617,
+            "longest": 17,
+            "visible": 2,
+            "heap": 10000000
+          },
+          {
+            "width": 375,
+            "frames": 96,
+            "elapsed": 1600,
+            "longest": 17,
+            "visible": 2,
+            "heap": 10600000
+          },
+          {
+            "width": 390,
+            "frames": 96,
+            "elapsed": 1600,
+            "longest": 17,
+            "visible": 2,
+            "heap": 10600000
+          },
+          {
+            "width": 820,
+            "frames": 97,
+            "elapsed": 1617,
+            "longest": 17,
+            "visible": 3,
+            "heap": 10000000
+          },
+          {
+            "width": 1280,
+            "frames": 97,
+            "elapsed": 1617,
+            "longest": 17,
+            "visible": 3,
+            "heap": 10000000
+          },
+          {
+            "width": 1440,
+            "frames": 97,
+            "elapsed": 1617,
+            "longest": 17,
+            "visible": 3,
+            "heap": 10000000
+          }
+        ]
+      },
+      "firefox": {
+        "engine": "firefox 146.0.1",
+        "result": "PASS_WITHIN_SCOPE",
+        "passed": 60,
+        "runLogSha256": "eab9f0250aad0a9a8ddb4dfc536114d71bcb5073cefec29cfcb24aae15b710fa",
+        "headlessObservationOnly": [
+          {
+            "width": 320,
+            "frames": 97,
+            "elapsed": 1617,
+            "longest": 17,
+            "visible": 2,
+            "heap": null
+          },
+          {
+            "width": 375,
+            "frames": 97,
+            "elapsed": 1617,
+            "longest": 17,
+            "visible": 2,
+            "heap": null
+          },
+          {
+            "width": 390,
+            "frames": 96,
+            "elapsed": 1600,
+            "longest": 17,
+            "visible": 2,
+            "heap": null
+          },
+          {
+            "width": 820,
+            "frames": 34,
+            "elapsed": 1749,
+            "longest": 249,
+            "visible": 3,
+            "heap": null
+          },
+          {
+            "width": 1280,
+            "frames": 26,
+            "elapsed": 1733,
+            "longest": 184,
+            "visible": 3,
+            "heap": null
+          },
+          {
+            "width": 1440,
+            "frames": 32,
+            "elapsed": 1617,
+            "longest": 117,
+            "visible": 3,
+            "heap": null
+          }
+        ]
+      },
+      "webkit": {
+        "engine": "webkit 26.0",
+        "result": "PASS_WITHIN_SCOPE",
+        "passed": 60,
+        "runLogSha256": "cf8b26dd970296e402b1ea9b19c136868515ec0628befacbc226b15fc792a900",
+        "headlessObservationOnly": [
+          {
+            "width": 320,
+            "frames": 85,
+            "elapsed": 1601,
+            "longest": 35,
+            "visible": 2,
+            "heap": null
+          },
+          {
+            "width": 375,
+            "frames": 94,
+            "elapsed": 1606,
+            "longest": 35,
+            "visible": 2,
+            "heap": null
+          },
+          {
+            "width": 390,
+            "frames": 99,
+            "elapsed": 1616,
+            "longest": 18,
+            "visible": 2,
+            "heap": null
+          },
+          {
+            "width": 820,
+            "frames": 56,
+            "elapsed": 1605,
+            "longest": 37,
+            "visible": 4,
+            "heap": null
+          },
+          {
+            "width": 1280,
+            "frames": 46,
+            "elapsed": 1607,
+            "longest": 42,
+            "visible": 3,
+            "heap": null
+          },
+          {
+            "width": 1440,
+            "frames": 38,
+            "elapsed": 1611,
+            "longest": 48,
+            "visible": 3,
+            "heap": null
+          }
+        ]
+      }
+    },
+    "additionalDelayedLanguageCases": {
+      "chromium": {
+        "engine": "chromium 145.0.7632.6",
+        "result": "PASS_WITHIN_SCOPE",
+        "passed": 4,
+        "runLogSha256": "16a45194859746aaac02fc4d96e6d6a02aca979fd083aff8155301d2c000e347"
+      },
+      "firefox": {
+        "engine": "firefox 146.0.1",
+        "result": "PASS_WITHIN_SCOPE",
+        "passed": 4,
+        "runLogSha256": "2eb8fc83b93030974e0bb52c9a27f03bee6d3f7e25aca3eed864c3825fc2d87b"
+      },
+      "webkit": {
+        "engine": "webkit 26.0",
+        "result": "PASS_WITHIN_SCOPE",
+        "passed": 4,
+        "runLogSha256": "e3cc2d6ef8890b9e5021573ecb7c4f6d7684148c414172c6e9af6f59b7e5da57"
+      }
+    },
+    "archiveSha256": "dd318423f7b33c90e5e63dd03a6e28957d3e6ced753457bf0a815237ffdbcd3e",
+    "note": "Measured frames depend on headless software rendering, system load and concurrent builds. Not a performance guarantee.",
+    "language": {
+      "pairs": 871,
+      "pairsSha256": "e305e65b22911a4b6f17f389a6d796934e79d27997f596af367821b35c0528c3",
+      "htmlSha256": "341fa0f34f3535b07f7babb39a052d1dec01c4c8b59cb6dac86537a9d0b94bd6",
+      "fluentReview": "PENDING",
+      "criticalReview": "PENDING",
+      "readyToPublish": false
+    },
+    "readingCopyWidths": [
+      320,
+      390,
+      820,
+      1440
+    ],
+    "readingCopyLogSha256": "d3b43e970945d366e6bcf888b68eadf47828f63a2af1d4409bb12b2a0b58f27a",
+    "artwork": {
+      "paths": 183,
+      "distinctFiles": 67,
+      "inventorySha256": "f9a2f9c2152f52fcfe6c98f8ac791d0b0e241216db7e4d807093308651aea3dc",
+      "sampledPublicMatches": 116,
+      "sampledPublicDifferences": 0,
+      "limits": "Public paths, source paths, and unique bytes are different scopes. No original illustration modified."
+    }
+  },
+  "ledger": {
+    "historicalBlock": 12339436,
+    "historicalWidths": [
+      320,
+      375,
+      390,
+      820,
+      1280,
+      1440
+    ],
+    "localWidths": [
+      390,
+      1440
+    ],
+    "casesByEngine": {
+      "chromium": {
+        "historical": {
+          "engine": "chromium 145.0.7632.6",
+          "result": "PASS_WITHIN_SCOPE",
+          "passed": 6,
+          "runLogSha256": "f4dc4cab3aa9241b8088a137c3bfa0103d3368bac6045386f6dc604f39b853a6"
+        },
+        "local": {
+          "engine": "chromium 145.0.7632.6",
+          "result": "PASS_WITHIN_SCOPE",
+          "passed": 2,
+          "runLogSha256": "22c3cc50bae8e94a5e2c8d4a77d95218f324ad293949d3aaf2ef55e81a284ad4"
+        }
+      },
+      "firefox": {
+        "historical": {
+          "engine": "firefox 146.0.1",
+          "result": "PASS_WITHIN_SCOPE",
+          "passed": 6,
+          "runLogSha256": "ae10173e1569d5ef266dc1c9d2a0898e4aa2c460c7c1d0f3f6eb260cd25400dd"
+        },
+        "local": {
+          "engine": "firefox 146.0.1",
+          "result": "PASS_WITHIN_SCOPE",
+          "passed": 2,
+          "runLogSha256": "bae8d9f93671fc0151b073561aeb69fe2134e9f33510668c9fbd45c5ebbaa135"
+        }
+      },
+      "webkit": {
+        "historical": {
+          "engine": "webkit 26.0",
+          "result": "PASS_WITHIN_SCOPE",
+          "passed": 6,
+          "runLogSha256": "b38b82727d6392fa81e59a6bffc18cb56cdd6c6d1eaaf13a94951b61aaa07d98"
+        },
+        "local": {
+          "engine": "webkit 26.0",
+          "result": "PASS_WITHIN_SCOPE",
+          "passed": 2,
+          "runLogSha256": "2af8ea5c8490aae08accae8933aa6d08f21a0a6eb91687f5a231fd98f5f07112"
+        }
+      }
+    },
+    "carVerifiedOffline": true,
+    "uploaded": false
+  },
+  "earlierRunObservations": [
+    {
+      "scope": "Initial run with missing inputs and reader setup failures",
+      "supersededBy": "allArchives, fixedSaved",
+      "runLogSha256": "d5f7bf90d5c5afcc9b279e76b72a96bd5d1b4c9910632ebbdb271621fcef8598",
+      "tests": 155,
+      "pass": 133,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 20,
+      "todo": 0,
+      "result": "FAIL"
+    },
+    {
+      "scope": "Optional archive fixtures missing",
+      "supersededBy": "allArchives",
+      "runLogSha256": "cf1b4feae5ebe520abebda6d97e23b2a5cc82216256e6cb72c870465992bbd77",
+      "tests": 184,
+      "pass": 164,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 20,
+      "todo": 0,
+      "result": "INCOMPLETE"
+    },
+    {
+      "scope": "Rejection reason differed on the second receipt fixture, three missing controls",
+      "supersededBy": "allArchives",
+      "runLogSha256": "9a7245715e43d698523060675e6fd3a4a0de80f42f0d07554815f644c2d332f1",
+      "tests": 184,
+      "pass": 180,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 3,
+      "todo": 0,
+      "result": "FAIL"
+    },
+    {
+      "scope": "Needed all original archives",
+      "supersededBy": "allArchives",
+      "runLogSha256": "9cc5a611fccae23f16ff7ea043104899feb1d6d24ab99595b9f0f406225cbd34",
+      "tests": 184,
+      "pass": 181,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 3,
+      "todo": 0,
+      "result": "INCOMPLETE"
+    },
+    {
+      "scope": "An early receipt assertion expected the later root comparison to run first",
+      "supersededBy": "matched2, allArchives",
+      "runLogSha256": "1284669697d069a53a4cc97c449916748ea081f0fb715c55f5f0133e2b16e8de",
+      "tests": 4,
+      "pass": 3,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "result": "FAIL"
+    },
+    {
+      "scope": "Recovery lacked the needed inputs",
+      "supersededBy": "independent-clean, allArchives",
+      "runLogSha256": "74259f0811f5f23eabcd0fa197cbfccd09180a8a8ed14a44dbc68e065db5405e",
+      "tests": 7,
+      "pass": 6,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "result": "FAIL"
+    },
+    {
+      "scope": "Missing saved recovery data",
+      "supersededBy": "clientComplete",
+      "runLogSha256": "c4faf70a7133069af8bda6bb91a1b3016265a38610f166237e6a385ccd8e2844",
+      "tests": 68,
+      "pass": 67,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0,
+      "result": "INCOMPLETE"
+    },
+    {
+      "scope": "Incomplete saved input selection",
+      "supersededBy": "observerComplete",
+      "runLogSha256": "b83001f331139e17c8aeb4abbe395132dcc1d6a601d7ed5f97372f21182f9c43",
+      "tests": 138,
+      "pass": 136,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 2,
+      "todo": 0,
+      "result": "INCOMPLETE"
+    },
+    {
+      "scope": "Multi-height storage recording did not meet the one-block requirement",
+      "supersededBy": "fixedSaved",
+      "runLogSha256": "166bdf32388e4d2c4445710b6bf96627496b67c29f5f4139c7af82a4f22838d0",
+      "tests": 206,
+      "pass": 205,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "result": "FAIL"
+    },
+    {
+      "scope": "Linked development dependencies rejected by source inventory",
+      "supersededBy": "pkg31",
+      "runLogSha256": "c6d9bf53e3e0bee547d05e4abcad9c51d3826f4ed1855cc2b83cacf11c07cb30",
+      "tests": 72,
+      "pass": 71,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "result": "FAIL"
+    },
+    {
+      "scope": "Reading copy link assertion",
+      "supersededBy": "human27",
+      "runLogSha256": "8bcb7b93c2595c26b143bbdc5a746d58815e62da843781460ec4c8e3b18249bb",
+      "tests": 9,
+      "pass": 8,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "result": "FAIL"
+    },
+    {
+      "scope": "Reading copy link assertion",
+      "supersededBy": "human27",
+      "runLogSha256": "3c96a1145e8145e4d309d917ea94c482bac1247fb5e9cdb5eec576d809aaa84b",
+      "tests": 9,
+      "pass": 8,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "result": "FAIL"
+    },
+    {
+      "scope": "WPE launcher closed during the run. Switched to Playwright GTK and kept restrictions.",
+      "supersededBy": "Linux WebKit GTK",
+      "runLogSha256": "940c01d6a2aa39781606fa419a9943fb7d15cf95601d5083bbb322ce35470dd7",
+      "result": "FAIL",
+      "passed": 1,
+      "errors": 1
+    },
+    {
+      "scope": "820px guide language control failed the target-size check",
+      "supersededBy": "Final site matrix",
+      "runLogSha256": "e75e9ce85f59bcf334daf9e2127b10bb337d5abacba64e35f9051f84b98d838a",
+      "result": "FAIL",
+      "passed": 53,
+      "errors": 1
+    },
+    {
+      "scope": "An early first tap reached the English control before the language script was ready",
+      "supersededBy": "Held language request and final site matrix",
+      "runLogSha256": "a6cd0a2980083806a1733785d2940bf69e4ef6b254878016aa3af6708561a749",
+      "result": "FAIL",
+      "passed": 2,
+      "errors": 1
+    },
+    {
+      "scope": "Earlier build stopped after replacing the site build",
+      "supersededBy": "Final site matrix",
+      "runLogSha256": "bdcf5471bea01e68b160f4d755222da97c626aac739a42c5c24f47c6dbb28bed",
+      "result": "FAIL",
+      "passed": 18,
+      "errors": 3
+    }
+  ],
+  "otherLimits": [
+    "The initial contract comparison used a 124-byte status line instead of --print. The earlier default mode successfully compared the stored contract JSON internally.",
+    "A 107000 gas allowance was too small to exercise one intended local rejection. Tested an explicit 500000 minimum for revert cases.",
+    "Earlier archive recovery and an older account query were unavailable or incomplete. Old paths used in recovery remain identified. Each successful retry has a separate record.",
+    "A fresh 11797568 acquisition initially gave incomplete evidence. A new directory passed. The first result remains INCOMPLETE.",
+    "The original WebKit launcher closed during tests. The replacement Linux GTK engine ran separately. No Safari certification.",
+    "Full Japanese, bilingual financial and privacy reading, real devices, assistive technology, project restore and third-party operation are pending."
+  ],
+  "publicTestnet": {
+    "stage": "PREPARATION",
+    "deployment": "BLOCKED",
+    "publicAcceptance": "0/12 NOT_RUN",
+    "signed": false,
+    "walletSpendApprovedWei": "0",
+    "publication": false
+  }
+}

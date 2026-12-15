@@ -1,0 +1,282 @@
+{
+  "first": [
+    "First steps",
+    "はじめに"
+  ],
+  "view": [
+    "Reading view",
+    "表示"
+  ],
+  "plain": [
+    "Plain",
+    "文字中心"
+  ],
+  "art": [
+    "Illustrated",
+    "イラストあり"
+  ],
+  "japanese": [
+    "日本語",
+    "日本語"
+  ],
+  "english": [
+    "English",
+    "English"
+  ],
+  "open": [
+    "Read the guide",
+    "ガイドを読む"
+  ],
+  "close": [
+    "Close",
+    "閉じる"
+  ],
+  "continue": [
+    "Continue",
+    "次へ"
+  ],
+  "start": [
+    "Begin here",
+    "最初の一歩"
+  ],
+  "network": [
+    "How CAW works",
+    "CAW の仕組み"
+  ],
+  "manifesto": [
+    "From the manifesto",
+    "マニフェストを読む"
+  ],
+  "ledger": [
+    "Hunter’s Ledger",
+    "狩人の台帳"
+  ],
+  "proof": [
+    "Check a receipt",
+    "取引記録を確認"
+  ],
+  "preview": [
+    "View the wallet preview",
+    "ウォレットのプレビューを開く"
+  ],
+  "permission": [
+    "Opens a separate read-only preview. Connecting there shows your public address to that page and its wallet provider. You can read the Journal without it.",
+    "閲覧専用の別ページが開きます。そこで接続すると、そのページとウォレットのプロバイダーに公開アドレスが伝わります。接続しなくてもジャーナルは読めます。"
+  ],
+  "settle": [
+    "A change of hands",
+    "名前を譲るとき"
+  ],
+  "where": [
+    "Where does the CAW go?",
+    "CAW はどこへ？"
+  ],
+  "social": [
+    "Start a conversation",
+    "会話を始める"
+  ],
+  "intro1": [
+    "Read before you sign in",
+    "ログインせずに読む"
+  ],
+  "intro2": [
+    "Open the Journal for recent posts. Boards group conversations by topic. Choose General discussion to introduce yourself or ask a question.",
+    "ジャーナルには新しい投稿が並びます。話題ごとに読むには掲示板を開きます。自己紹介や質問は「雑談・質問」からどうぞ。"
+  ],
+  "intro3": [
+    "A reply here is public",
+    "ここでの返信は公開されます"
+  ],
+  "intro4": [
+    "There is no fee for posting here. A Journal profile belongs to this service. It cannot spend tokens or claim a name on Ethereum.",
+    "このサイトでの投稿は無料です。ジャーナルのプロフィールはこのサービス内のもので、トークンの支払いや Ethereum 上の名前の取得には使えません。"
+  ],
+  "intro5": [
+    "Keep a copy",
+    "手元に記録を残す"
+  ],
+  "intro6": [
+    "Export your profile before leaving. Other people may retain public posts. Even the Whispers board is public.",
+    "退会前にプロフィールを書き出してください。公開した投稿は他の人の手元に残ることがあります。「ささやき」掲示板も公開されています。"
+  ],
+  "name1": [
+    "Keep the name when you change apps",
+    "アプリを替えても名前はそのまま"
+  ],
+  "name2": [
+    "The proposal lets different apps read the same public records. Control follows ownership of a username NFT. The hosted Journal is separate.",
+    "提案では、別のアプリからも同じ公開記録を読めます。ユーザー名 NFT の所有者がその名前を管理します。このサイトのジャーナルは別の仕組みです。"
+  ],
+  "name3": [
+    "What a transfer includes",
+    "譲渡するもの"
+  ],
+  "name4": [
+    "In the local trial the available credit, stake and earnings record go with the name. Your personal wallet stays yours. Past posts still belong to their original authors.",
+    "ローカル試験では名前に利用可能残高、ステーキング元本、収益記録が紐づき、まとめて移ります。個人のウォレットは移りません。譲渡しても過去の投稿の作者は変わりません。"
+  ],
+  "name5": [
+    "What remains open",
+    "まだ決まっていないこと"
+  ],
+  "name6": [
+    "The split for likes and reCAWs needs a public decision. The trial also leaves questions about historical messages, account recovery and how people can leave.",
+    "「いいね」と再 CAW の配分は、公開の場での検討が必要です。過去のメッセージ、口座の復旧、サービスからの離脱にも課題が残っています。"
+  ],
+  "route1": [
+    "Read the proposed action",
+    "操作の内容を読む"
+  ],
+  "route2": [
+    "Check the network, name, current owner, recipient and expiry. Read the full cost before signing. A sponsor may pay network gas separately.",
+    "署名前にネットワーク、名前、現在の所有者、受取人、有効期限、費用の総額を確認します。ガス代はスポンサーが別に負担する場合があります。"
+  ],
+  "route3": [
+    "Send once",
+    "送信は一度だけ"
+  ],
+  "route4": [
+    "Save the review reference. If the reply disappears, check the chain before doing anything else. A missing reply does not tell you whether the action succeeded.",
+    "確認画面の照合番号を保管します。応答がなければ、再送せず、まずチェーンを確認してください。応答がなくても処理が成立していることがあります。"
+  ],
+  "route5": [
+    "Check who was paid",
+    "支払先を確認"
+  ],
+  "route6": [
+    "A receipt shows the recorded outcome. Compare the balances before and after the action and verify which chain was finalized.",
+    "取引記録には処理結果が残ります。処理前後の残高を比較し、どのチェーンが確定したかを確認します。"
+  ],
+  "proof1": [
+    "Choose an independent checkpoint",
+    "別の手段でチェックポイントを確認"
+  ],
+  "proof2": [
+    "Use a trusted recent beacon checkpoint and verify the signed updates. A block marked final by a single provider is only that provider’s report.",
+    "信頼できる最近のビーコンチェーンのチェックポイントを選び、署名付きの更新を検証します。ひとつのプロバイダーが「確定」と表示するだけでは独立した確認になりません。"
+  ],
+  "proof3": [
+    "Rebuild the record",
+    "取引記録を再構成する"
+  ],
+  "proof4": [
+    "Match the signed transaction to the receipt at the same index. Rebuild both roots and compare them to the execution header. A transaction can be included and still revert.",
+    "署名済み取引と同じ位置の取引記録を照合します。両方のルートを再計算して実行ブロックのヘッダーと比較します。ブロックに含まれていても処理が取り消される場合があります。"
+  ],
+  "proof5": [
+    "Read the account twice",
+    "処理前後の口座を照合する"
+  ],
+  "proof6": [
+    "Check contract code, owner, ownership epoch, credit and stake against authenticated state. If several calls changed the account, a block difference alone cannot explain one call.",
+    "検証した状態に対してコントラクトのコード、所有者、所有者の変更を示す番号、利用可能残高、元本を照合します。同じブロックで複数の操作があった場合、ブロック前後の差だけでは個別の操作を説明できません。"
+  ],
+  "split": [
+    "Payment details",
+    "支払いの内訳"
+  ],
+  "appendix": [
+    "Appendix",
+    "付録案"
+  ],
+  "main": [
+    "Main text",
+    "本文案"
+  ],
+  "personal": [
+    "To recipients",
+    "受取人へ"
+  ],
+  "pool": [
+    "To other stakers",
+    "他のステーカーへ"
+  ],
+  "gross": [
+    "Total",
+    "合計"
+  ],
+  "same": [
+    "The total stays the same. The recipient changes.",
+    "総額は同じですが、配分が異なります。"
+  ],
+  "sameNow": [
+    "These choices have the same split in both readings.",
+    "今選んでいる操作はどちらの案でも配分が同じです。"
+  ],
+  "trial": [
+    "The local trial follows the appendix. The author does not share in the fee for their own post. No test tokens move in this calculator.",
+    "ローカル試験では付録案を使います。自分の投稿手数料からは報酬を受け取れません。この試算でテスト用トークンが移動することはありません。"
+  ],
+  "advice": [
+    "How to check a payment",
+    "支払いの確認方法"
+  ],
+  "title": [
+    "Compare the two readings",
+    "2 つの案を比較"
+  ],
+  "see": [
+    "Show the arithmetic",
+    "計算の内訳を見る"
+  ],
+  "actions": [
+    "Selected actions",
+    "選択した操作"
+  ],
+  "none": [
+    "Select an action to see each share.",
+    "操作を選ぶと配分が表示されます。"
+  ],
+  "prompt": [
+    "How is it different from the Journal?",
+    "ジャーナルとの違いは？"
+  ],
+  "language": [
+    "Language",
+    "言語"
+  ],
+  "try": [
+    "Try the fee calculator",
+    "手数料を試算"
+  ],
+  "terms": [
+    "Review the 14 open questions",
+    "未決の 14 項目を確認"
+  ],
+  "feedback": [
+    "Join General discussion",
+    "雑談・質問に参加"
+  ],
+  "vault": [
+    "Read-only Sepolia preview",
+    "Sepolia の閲覧専用プレビュー"
+  ],
+  "detail": [
+    "About the preview",
+    "プレビューについて"
+  ],
+  "ledger1": [
+    "Only you can start the check",
+    "自分で確認を始める"
+  ],
+  "ledger2": [
+    "On the separate page, choose an Ethereum Sepolia wallet. This preview cannot sign, submit or approve transactions.",
+    "別ページで Ethereum Sepolia のウォレットを選択します。このプレビューで署名、送信、取引の承認はできません。"
+  ],
+  "ledger3": [
+    "Bring a recent block hash",
+    "最近のブロックハッシュを用意"
+  ],
+  "ledger4": [
+    "Use an execution block hash from a finality check you trust. The preview checks the ETH proof against it. The source of the hash matters.",
+    "信頼できる方法で確定を確認した実行ブロックのハッシュを使ってください。プレビューはその値に照らして ETH の残高証明を検証します。ハッシュの入手先が重要です。"
+  ],
+  "ledger5": [
+    "No public CAW balances yet",
+    "公開版 CAW の残高はまだ表示できません"
+  ],
+  "ledger6": [
+    "There is no reviewed public CAW deployment. The local trial and its credits are separate. Do not send funds to participate.",
+    "審査済みの公開版 CAW はまだデプロイされていません。ローカル試験とその残高は別のものです。参加のために送金しないでください。"
+  ]
+}

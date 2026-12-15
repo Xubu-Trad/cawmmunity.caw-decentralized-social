@@ -13,7 +13,16 @@ const check=ok=>{if(!ok)throw Error('Incomplete batch');};
 
 export async function extract(block,path,destination){
   check(Object.hasOwn(fixtures,block));
-  const pin=fixtures[block];
+  return extractMember(block,path,destination,fixtures[block]);
+}
+
+// Additional fixed vectors may opt in with independently reviewed byte pins.
+// Existing CLI and reference list remain restricted to the original pair.
+export async function extractMember(block,path,destination,pin){
+  check(/^[1-9][0-9]{0,11}$/.test(String(block)) && /^0x[0-9a-f]{64}$/.test(pin.hash) &&
+    Number.isSafeInteger(pin.length) && pin.length>0 && pin.length<=90000000 &&
+    Number.isSafeInteger(pin.bytes) && pin.bytes>0 && pin.bytes<=20*1048576 &&
+    [pin.sha256,pin.digest].every(x=>typeof x==='string' && /^[a-f0-9]{64}$/.test(x)));
   const bytes=snapshot(path,pin.length);
   check(bytes.length===pin.length && sha(bytes)===pin.sha256);
   const name='blockchain_tests_engine/'+String(Math.floor(block/1000)).padStart(6,'0')+

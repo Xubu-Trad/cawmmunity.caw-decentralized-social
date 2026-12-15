@@ -1,0 +1,366 @@
+{
+  "title": [
+    "Hunter’s Ledger",
+    "狩人の台帳"
+  ],
+  "chapter": [
+    "01  /  Accounts",
+    "01  /  口座"
+  ],
+  "balance": [
+    "Wallet and name balances",
+    "残高の内訳"
+  ],
+  "read": [
+    "View only",
+    "閲覧専用"
+  ],
+  "source": [
+    "Evidence",
+    "検証の根拠"
+  ],
+  "details": [
+    "Account details",
+    "口座の詳細"
+  ],
+  "name": [
+    "NFT username",
+    "ユーザー名 NFT"
+  ],
+  "check": [
+    "Check account",
+    "口座を照合"
+  ],
+  "eth": [
+    "Gas balance",
+    "ガス代に使える残高"
+  ],
+  "chain": [
+    "Network · chain ID",
+    "ネットワーク・チェーン ID"
+  ],
+  "domain": [
+    "Deployment domain",
+    "デプロイ識別子"
+  ],
+  "height": [
+    "Block",
+    "ブロック"
+  ],
+  "stamp": [
+    "Snapshot time",
+    "記録時刻"
+  ],
+  "personal": [
+    "Wallet tCAW",
+    "ウォレット内の tCAW"
+  ],
+  "custody": [
+    "Contract wallet tCAW",
+    "コントラクトウォレット内の tCAW"
+  ],
+  "address": [
+    "Contract wallet",
+    "コントラクトウォレット"
+  ],
+  "owner": [
+    "Current NFT owner",
+    "現在の NFT 所有者"
+  ],
+  "epoch": [
+    "Ownership epoch",
+    "所有者の変更を示す番号"
+  ],
+  "nonce": [
+    "Next contract nonce",
+    "コントラクトの次のノンス"
+  ],
+  "available": [
+    "Available with this name",
+    "この名前で使える残高"
+  ],
+  "stake": [
+    "Staked principal",
+    "ステーキング中の元本"
+  ],
+  "unsettled": [
+    "Of which unsettled",
+    "うち未精算の報酬"
+  ],
+  "past": [
+    "Lifetime earnings",
+    "累計収益"
+  ],
+  "retained": [
+    "Only the username’s credit, stake and earnings record move with the NFT. Both wallets stay separate.",
+    "NFT と一緒に移るのは、名前に紐づく利用可能残高、ステーキング元本、収益記録です。両方のウォレットの資産は移りません。"
+  ],
+  "explain": [
+    "Available credit includes unsettled rewards. Staked principal must be unstaked first. Lifetime earnings are historical and already accounted for.",
+    "利用可能残高には未精算の報酬が含まれます。ステーキング元本を使うには、先に解除してください。累計収益は過去の記録で、残高に加算するものではありません。"
+  ],
+  "token": [
+    "Test assets only. There is no sale or swap.",
+    "テスト用資産のみです。購入や交換はできません。"
+  ],
+  "gasHelp": [
+    "How to obtain Sepolia ETH",
+    "Sepolia ETH の入手方法"
+  ],
+  "gasTip": [
+    "Select Ethereum Sepolia in a separate test wallet. Use a Sepolia faucet listed on ethereum.org with only a public test address. Never give anyone a recovery phrase. No ETH is needed to read the Journal.",
+    "テスト専用ウォレットで Ethereum Sepolia を選び、ethereum.org に掲載された Sepolia フォーセットにテスト用の公開アドレスだけを入力します。復元用の単語列は誰にも教えないでください。ジャーナルを読むだけなら ETH は不要です。"
+  ],
+  "claim": [
+    "Claim test CAW",
+    "テスト用 CAW を受け取る"
+  ],
+  "local": [
+    "Local Anvil · 11155111",
+    "ローカル Anvil・11155111"
+  ],
+  "public": [
+    "Ethereum Sepolia · 11155111",
+    "Ethereum Sepolia・11155111"
+  ],
+  "guide": [
+    "This browser and the selected provider can see your public address. Disconnecting clears this page, not permissions in your wallet.",
+    "このブラウザと選択したプロバイダーに公開アドレスが伝わります。ページで接続を切っても、ウォレット側の権限は残ります。"
+  ],
+  "noAccount": [
+    "No reviewed public CAW deployment. Token, username and transaction actions are unavailable.",
+    "公開版 CAW のデプロイは未審査です。トークンやユーザー名の操作、取引は利用できません。"
+  ],
+  "unknown": [
+    "Unavailable",
+    "取得できません"
+  ],
+  "blocked": [
+    "Read only · no deployment approved",
+    "閲覧専用・デプロイ未承認"
+  ],
+  "waiting": [
+    "Checking the selected block…",
+    "指定されたブロックを確認中…"
+  ],
+  "verified": [
+    "Local block checked · not public finality",
+    "ローカルのブロックを照合済み・公開ネットワークの確定ではありません"
+  ],
+  "header": [
+    "Matched your block hash · finality depends on your source",
+    "入力したブロックハッシュと一致・確定の判定は情報源に依存します"
+  ],
+  "inactive": [
+    "No account selected",
+    "口座未選択"
+  ],
+  "unverified": [
+    "Cannot verify this snapshot. Check the name, network and block, then refresh.",
+    "この記録は検証できません。名前、ネットワーク、ブロックを確認してから再度お試しください。"
+  ],
+  "stale": [
+    "Snapshot expired. Check again.",
+    "記録が古くなりました。もう一度確認してください。"
+  ],
+  "moved": [
+    "Owned by a different address. The amount is no longer yours to spend.",
+    "所有者は別のアドレスです。この残高は使用できません。"
+  ],
+  "status": [
+    "Delivery record",
+    "送信の記録"
+  ],
+  "blank": [
+    "No recorded submission",
+    "送信記録なし"
+  ],
+  "pending": [
+    "Delivery uncertain. Do not send again. Check the chain using the original reference.",
+    "送信結果が不明です。再送せずに元の照合番号でチェーンを確認してください。"
+  ],
+  "included": [
+    "Included · checked locally",
+    "ブロックに記録済み・ローカルで照合"
+  ],
+  "reverted": [
+    "Reverted. This does not rule out other attempts.",
+    "取引は取り消されました。別の送信が成立した可能性は残ります。"
+  ],
+  "notFinal": [
+    "No public finality check for this local chain",
+    "このローカルチェーンでは公開ネットワークの確定は検証できません"
+  ],
+  "lookup": [
+    "Find my receipt",
+    "取引の記録を探す"
+  ],
+  "input": [
+    "Original reference or authorization digest",
+    "元の照合番号または承認ダイジェスト"
+  ],
+  "scan": [
+    "Check the last 64 blocks",
+    "直近 64 ブロックを確認"
+  ],
+  "help": [
+    "Keep this reference until you verify inclusion. This device saves a recovery reference and the latest checked block and transaction hashes. It never saves a signature or a draft here. A search cannot send anything.",
+    "取引を確認するまで照合番号を保管してください。この端末には復旧用の番号と、最後に照合したブロックと取引のハッシュを保存します。ここに署名や下書きは保存しません。検索で取引が送信されることはありません。"
+  ],
+  "missing": [
+    "No verified match. The search is bounded. Do not send again.",
+    "範囲内で一致を確認できませんでした。再送しないでください。"
+  ],
+  "trouble": [
+    "This browser cannot safely record delivery. Check storage and Web Locks before sending.",
+    "このブラウザでは送信記録を安全に保存できません。送信前にストレージと Web Locks を確認してください。"
+  ],
+  "again": [
+    "Review again. The network fee or wallet nonce may have changed.",
+    "ネットワーク手数料またはノンスが変わった可能性があります。もう一度確認してください。"
+  ],
+  "personalNotice": [
+    "Check the sender, network and wallet prompts. This rehearsal only uses disposable accounts.",
+    "送信元、ネットワーク、ウォレットの表示を確認してください。このリハーサルでは使い捨ての口座だけを使用します。"
+  ],
+  "direct": [
+    "Direct earnings · historical",
+    "直接受け取った累計収益"
+  ],
+  "pool": [
+    "Staking earnings · historical",
+    "ステーキングの累計収益"
+  ],
+  "when": [
+    "Freshness",
+    "記録の鮮度"
+  ],
+  "minutes": [
+    "Snapshot · {seconds} s old",
+    "記録時点・{seconds} 秒前"
+  ],
+  "blockHash": [
+    "Execution block hash",
+    "実行ブロックのハッシュ"
+  ],
+  "fresh": [
+    "Check again",
+    "もう一度確認"
+  ],
+  "disconnect": [
+    "Disconnect locally",
+    "このページで接続を切る"
+  ],
+  "raw": [
+    "Exact transaction",
+    "取引の詳細"
+  ],
+  "exact": [
+    "Maximum gas · price per gas · sender nonce",
+    "ガス上限・ガス単価・送信元のノンス"
+  ],
+  "saved": [
+    "Recovery reference",
+    "復旧用の照合番号"
+  ],
+  "fromHash": [
+    "Use a hash you checked independently. Your wallet supplies account data. It cannot enable signing here.",
+    "別の手段で確認したハッシュを使用してください。口座データはウォレットから取得します。ここで署名はできません。"
+  ],
+  "readOnly": [
+    "The provider reports your balance. Verify it against an independently chosen block before relying on it.",
+    "表示額はプロバイダーの報告値です。別の手段で確認したブロックと照合してからご利用ください。"
+  ],
+  "statement": [
+    "Account record",
+    "口座の記録"
+  ],
+  "ethProof": [
+    "ETH checked at a block",
+    "ブロックと照合した ETH"
+  ],
+  "view": [
+    "Show details",
+    "詳細を表示"
+  ],
+  "localOnly": [
+    "Separate rehearsal · no public assets",
+    "独立したリハーサル・公開ネットワークの資産は使用しません"
+  ],
+  "localHint": [
+    "This local test uses a simulated wallet and disposable tCAW. Nothing is sent to Sepolia.",
+    "シミュレーション用のウォレットと使い捨ての tCAW を使用します。Sepolia への送信はありません。"
+  ],
+  "payer": [
+    "Gas payer",
+    "ガス代を負担するアドレス"
+  ],
+  "confirm": [
+    "Included transaction",
+    "ブロックに記録された取引"
+  ],
+  "ownerCheck": [
+    "Make sure the recipient knows that the name transfers with its credit, stake and earnings record.",
+    "利用可能残高、ステーキング元本、収益記録が名前と一緒に移ることを受取人に確認してください。"
+  ],
+  "limit": [
+    "Time-limited gas quote · review again after 2 minutes",
+    "ガス代の見積もりは 2 分間有効です。期限後は再確認してください。"
+  ],
+  "providerProof": [
+    "Wallet provider · block proof",
+    "ウォレットのプロバイダー・ブロック証明"
+  ],
+  "final": [
+    "Finality",
+    "取引の確定"
+  ],
+  "unable": [
+    "Delivery cannot be confirmed. Keep your reference and check the chain.",
+    "送信を確認できません。照合番号を保管してチェーンを確認してください。"
+  ],
+  "strong": [
+    "Verify a signed checkpoint",
+    "署名付きチェックポイントの検証"
+  ],
+  "requireSeal": [
+    "Require committee signatures for this balance",
+    "この残高の確認に同期委員会の署名を必須とする"
+  ],
+  "sealHint": [
+    "Obtain the Sepolia beacon root separately from a source you trust. Choose the matching light client proof file. It stays here. This checks finality relative to your root. It cannot establish who supplied a trustworthy root.",
+    "信頼できる別の情報源から Sepolia のビーコンルートを入手し、対応するライトクライアントの証明ファイルを選んでください。ファイルは外部に送られません。入力したルートを起点に確定を検証します。ルート自体の信頼性は検証できません。"
+  ],
+  "checkpoint": [
+    "Trusted beacon root",
+    "信頼するビーコンルート"
+  ],
+  "witness": [
+    "Light client proof · JSON, up to 512 KiB",
+    "ライトクライアントの証明 · JSON、512 KiB まで"
+  ],
+  "signed": [
+    "Balance proved at a finalized block relative to your beacon root",
+    "入力したビーコンルートを起点に、確定したブロックで残高を検証しました"
+  ],
+  "sealed": [
+    "Slot {slot} · {count} of 512 committee signatures checked. Initial root trusted separately.",
+    "スロット {slot} · 同期委員会の 512 枠のうち {count} 枠分の署名を検証しました。起点のルートは別途確認してください。"
+  ],
+  "rejected": [
+    "Unable to verify the signed checkpoint and account. Check the root, file, clock and wallet proof support. No fallback was used.",
+    "署名付きチェックポイントとアカウントを検証できません。ルート、ファイル、端末の時刻とウォレットの証明対応を確認してください。他の方法による代替は行っていません。"
+  ],
+  "discover": [
+    "Find by username",
+    "ユーザー名から探す"
+  ],
+  "without": [
+    "Lost the reference? Enter the username above to find its latest matching action from this funded wallet in the last 64 local blocks. A missing match does not mean it is safe to resend.",
+    "照合番号をなくした場合は、上の欄にユーザー名を入力してください。このウォレットから行った直近の操作をローカルチェーンの過去64ブロックで探します。見つからなくても再送しないでください。"
+  ],
+  "back": [
+    "Back to the site",
+    "サイトに戻る"
+  ]
+}

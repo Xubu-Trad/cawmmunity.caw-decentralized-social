@@ -1,0 +1,131 @@
+{
+  "result": "PASS_WITHIN_SCOPE",
+  "scope": "SIX_LOCAL_APPROVED_OPERATOR_TRANSFERS",
+  "chain": "isolated Anvil",
+  "decimals": 18,
+  "sameSignedTransfer": true,
+  "bindingTermsEnforced": false,
+  "independentParticipants": false,
+  "reviewed": {
+    "credit": "79900000000000000000000",
+    "stake": "100000000000000000000",
+    "direct": "0",
+    "earned": "0"
+  },
+  "outcomes": [
+    {
+      "name": "unchanged",
+      "actual": {
+        "credit": "79900000000000000000000",
+        "stake": "100000000000000000000",
+        "direct": "0",
+        "earned": "0"
+      },
+      "withdrawn": "80000000000000000000000",
+      "delta": "0",
+      "creditDelta": "0",
+      "stakeDelta": "0",
+      "receiverTotalFloor": true,
+      "senderTotalCap": true,
+      "bothTotals": true,
+      "receiverComponentFloors": true,
+      "bothComponents": true,
+      "sameHistory": true
+    },
+    {
+      "name": "reward",
+      "actual": {
+        "credit": "84900000000000000000000",
+        "stake": "100000000000000000000",
+        "direct": "0",
+        "earned": "5000000000000000000000"
+      },
+      "withdrawn": "85000000000000000000000",
+      "delta": "5000000000000000000000",
+      "creditDelta": "5000000000000000000000",
+      "stakeDelta": "0",
+      "receiverTotalFloor": true,
+      "senderTotalCap": false,
+      "bothTotals": false,
+      "receiverComponentFloors": true,
+      "bothComponents": false,
+      "sameHistory": false
+    },
+    {
+      "name": "withdraw",
+      "actual": {
+        "credit": "75900000000000000000000",
+        "stake": "100000000000000000000",
+        "direct": "0",
+        "earned": "0"
+      },
+      "withdrawn": "76000000000000000000000",
+      "delta": "-4000000000000000000000",
+      "creditDelta": "-4000000000000000000000",
+      "stakeDelta": "0",
+      "receiverTotalFloor": false,
+      "senderTotalCap": true,
+      "bothTotals": false,
+      "receiverComponentFloors": false,
+      "bothComponents": false,
+      "sameHistory": true
+    },
+    {
+      "name": "stake",
+      "actual": {
+        "credit": "75900000000000000000000",
+        "stake": "4100000000000000000000",
+        "direct": "0",
+        "earned": "0"
+      },
+      "withdrawn": "80000000000000000000000",
+      "delta": "0",
+      "creditDelta": "-4000000000000000000000",
+      "stakeDelta": "4000000000000000000000",
+      "receiverTotalFloor": true,
+      "senderTotalCap": true,
+      "bothTotals": true,
+      "receiverComponentFloors": false,
+      "bothComponents": false,
+      "sameHistory": true
+    },
+    {
+      "name": "unstake",
+      "actual": {
+        "credit": "80000000000000000000000",
+        "stake": "0",
+        "direct": "0",
+        "earned": "0"
+      },
+      "withdrawn": "80000000000000000000000",
+      "delta": "0",
+      "creditDelta": "100000000000000000000",
+      "stakeDelta": "-100000000000000000000",
+      "receiverTotalFloor": true,
+      "senderTotalCap": true,
+      "bothTotals": true,
+      "receiverComponentFloors": false,
+      "bothComponents": false,
+      "sameHistory": true
+    },
+    {
+      "name": "reward then withdraw",
+      "actual": {
+        "credit": "79900000000000000000000",
+        "stake": "100000000000000000000",
+        "direct": "0",
+        "earned": "5000000000000000000000"
+      },
+      "withdrawn": "80000000000000000000000",
+      "delta": "0",
+      "creditDelta": "0",
+      "stakeDelta": "0",
+      "receiverTotalFloor": true,
+      "senderTotalCap": true,
+      "bothTotals": true,
+      "receiverComponentFloors": true,
+      "bothComponents": true,
+      "sameHistory": false
+    }
+  ]
+}
