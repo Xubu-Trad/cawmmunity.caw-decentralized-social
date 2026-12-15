@@ -1,0 +1,551 @@
+{
+  "result": "PASS_WITHIN_SCOPE",
+  "scope": "FIXED_HISTORICAL_SEPOLIA_BRANCH_AND_REPLAY",
+  "currentTrustEstablished": false,
+  "operatorIndependenceEstablished": false,
+  "publicCawVerified": false,
+  "walletInteraction": false,
+  "deploymentEnabled": false,
+  "checked": {
+    "result": "PASS_WITHIN_SCOPE",
+    "scope": "SIGNED_HISTORICAL_SEPOLIA_RELATIVE_TO_GETH_REFERENCE",
+    "proofSha256": "dfa413f01fc44712339f247d2e6e8ebf931c8c145cc2d2d70e7f2c9499b4f3b3",
+    "sampledAt": 1797352348,
+    "linked": {
+      "scope": "HISTORICAL_SEPOLIA",
+      "chainId": 11155111,
+      "beacon": "0x3ae7428fc36e13d2e9b01202c3cda423298612a7528c35d648e49dd4aa2682ab",
+      "execution": "0xfe93c793f99f24761fc76702e1c1d8ab1eaa05a37ac9523d7838a7b70fa58816",
+      "checkpoint": 11801472,
+      "route": [
+        12343878,
+        12335687,
+        12331887
+      ],
+      "slot": 11788928,
+      "startingRoot": "0xe0cf20ec48ef7b2227d9e77af99a38dd7084b4648af71d52cd211ce34689ee8e",
+      "blocks": {
+        "12339356": "0xbea61d7e41b3fc876663517c22d71995389db0330414dc287633c28c8dd882bb",
+        "12339357": "0x28c589e44c957cf7e6ef95b7b110c978fd5e863786efc77422e1855b215c193d",
+        "12339358": "0x44d577de1e735bca9c979a8f89c2bcc7f51971acad6e83ea87e42f702e0a2f92",
+        "12339359": "0x13fa71601e1124af3b8fc4e8765422273a45710a3894ed6e916f11742a2f8aaa"
+      },
+      "historicalLinkVerified": true,
+      "initialTrustEstablished": false,
+      "signingEnabled": false
+    },
+    "observed": {
+      "Source": "0x48a89c9ea7ba19de2931797974cf8722344ab231c0edada278b108ef74125478",
+      "Beacon": "0x3ae7428fc36e13d2e9b01202c3cda423298612a7528c35d648e49dd4aa2682ab",
+      "Start": 9032384,
+      "Slot": 11801472,
+      "SignatureSlot": 11801537,
+      "Rotations": 338,
+      "MinParticipants": 365,
+      "Participants": 499,
+      "execution": "0xfe93c793f99f24761fc76702e1c1d8ab1eaa05a37ac9523d7838a7b70fa58816",
+      "startingRoot": "0xe0cf20ec48ef7b2227d9e77af99a38dd7084b4648af71d52cd211ce34689ee8e",
+      "targets": {
+        "12339356": "0xbea61d7e41b3fc876663517c22d71995389db0330414dc287633c28c8dd882bb",
+        "12339357": "0x28c589e44c957cf7e6ef95b7b110c978fd5e863786efc77422e1855b215c193d",
+        "12339358": "0x44d577de1e735bca9c979a8f89c2bcc7f51971acad6e83ea87e42f702e0a2f92",
+        "12339359": "0x13fa71601e1124af3b8fc4e8765422273a45710a3894ed6e916f11742a2f8aaa"
+      },
+      "scope": "HISTORICAL_CONTINUITY",
+      "initialTrustEstablished": false,
+      "signingEnabled": false
+    },
+    "js": {
+      "chainId": 11155111,
+      "trustedRoot": "0xe0cf20ec48ef7b2227d9e77af99a38dd7084b4648af71d52cd211ce34689ee8e",
+      "bootstrapSlot": 11788928,
+      "signatureSlot": 11801537,
+      "attestedSlot": 11801536,
+      "participants": 499,
+      "committeeSize": 512,
+      "finalizedSlot": 11801472,
+      "finalizedBeaconRoot": "0x3ae7428fc36e13d2e9b01202c3cda423298612a7528c35d648e49dd4aa2682ab",
+      "executionBlock": 12343878,
+      "executionHash": "0xfe93c793f99f24761fc76702e1c1d8ab1eaa05a37ac9523d7838a7b70fa58816",
+      "stateRoot": "0x3d60058b52689cbc97bce46b2362aaa33e766024fcf129ad574b1db580d23ae8",
+      "executionTime": 1797351252,
+      "parentBeaconBlockRoot": "0x12317538a15d38d7dc1dce39ced726415d9b9c996c3f89297a68daab205f681d",
+      "committeeSignatureVerified": true,
+      "lightClientFinalityRelativeToRoot": true,
+      "initialTrustEstablished": false,
+      "executionReplayed": false,
+      "deploymentEnabled": false,
+      "rotations": [
+        {
+          "from": 1439,
+          "to": 1440,
+          "signatureSlot": 11795714,
+          "participants": 497,
+          "finalizedSlot": 11795647,
+          "finalizedRoot": "0x38c8b50bd78cb73e2986ac73d67be9bbc40da5eab8e86fedb0280edf69c49307"
+        }
+      ]
+    },
+    "initialTrustEstablished": false,
+    "currentFinalityVerified": false,
+    "operatorIndependenceEstablished": false,
+    "signingEnabled": false
+  },
+  "replay": {
+    "result": "PASS_WITHIN_SCOPE",
+    "scope": "FOUR_LINKED_HISTORICAL_SEPOLIA_BLOCKS",
+    "observer": "b8de209b99eed81887318a874c4b4d8bddd83c2c",
+    "ethrexPayloadOnly": "bb40d59c656bb707fcbd146fd2eb2d1e6a5b8792f24618fa8188517cb5defeaf",
+    "source": "four public witnesses and pinned historical child",
+    "separatePayloadCompared": false,
+    "historyFundingExample": "absent to 2500000000000000000 wei, nonce zero",
+    "signaturesVerifiedHere": false,
+    "initialTrustEstablished": false,
+    "operatorIndependenceEstablished": false,
+    "publicCawVerified": false,
+    "walletInteraction": false,
+    "deploymentEnabled": false,
+    "totals": {
+      "blocks": 4,
+      "uniqueAccounts": 1021,
+      "accountObservations": 3104,
+      "wordObservations": 10958,
+      "proofPages": 3988,
+      "receipts": 806,
+      "reverted": 39,
+      "logs": 1827,
+      "linkedAccounts": 439,
+      "linkedWords": 777
+    },
+    "checks": [
+      {
+        "block": 12339356,
+        "hash": "0xbea61d7e41b3fc876663517c22d71995389db0330414dc287633c28c8dd882bb",
+        "parent": "0x5c048384217df52817a5f23720453f063c98f01c846c75f43ce42debd0789c3e",
+        "carried": false,
+        "anchors": [
+          "0x0d93dc98c87c3815c2a9aa0c039c67b6d424e8fec7e85c8a977d0aec6ec6a036",
+          "0x81983da4ee61b915ec9c4f26e1020c56643b32678958a4752791e2445b435a27"
+        ],
+        "parentGas": 137319030,
+        "baseFeeWei": "911433",
+        "inputSha256": "d5b8854d654ca74c32a903f954ac22c66904377e244da2ad3280b29f247c6f2e",
+        "accessHash": "0xe1af4d64cbe4cdb49ccfbc14a9d7b8515079f0adbebdde9d2d58b8cde376c269",
+        "transactionsRoot": "0xcf3ef704aed46b29bb792c9c898f0181fd6ee56efd1d9139699d0294f6802399",
+        "receiptsRoot": "0xfb33f8ea4940bd23c75d6b037596fde9a47eba49c78d14eb8ebb3f3479c3bbdd",
+        "state": {
+          "report": {
+            "accounts": 302,
+            "keys": 1017,
+            "changedAccounts": 188,
+            "changedBalances": 106,
+            "changedNonces": 98,
+            "changedCodeHashes": 0,
+            "changedStorageRoots": 79,
+            "created": 6,
+            "removed": 0,
+            "changedWords": 536,
+            "clearedWords": 4,
+            "parentSha256": "09c9d9edf1fc4fad58f53c2265cc74d67ec8371b321a03b74829b57e97951d65",
+            "afterSha256": "ff36168191445362f8a7eab97f12a4a398afca961dcf9a204d77fdeb695f98ec",
+            "querySha256": "6161b3c71e7a1ceccfe813aeac03692bfa156ad6e269484592e997c45e722a29"
+          },
+          "nodes": 8289,
+          "proofPages": [
+            388,
+            388
+          ],
+          "writes": 536,
+          "batches": [
+            [
+              302,
+              1017
+            ]
+          ]
+        },
+        "linked": {
+          "accounts": 0,
+          "words": 0,
+          "adjacent": 0,
+          "adjacentWords": 0,
+          "observationsSha256": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726"
+        },
+        "receipts": {
+          "matched": 109,
+          "successful": 100,
+          "reverted": 9,
+          "logs": 475,
+          "executionGas": "21678732",
+          "stateGas": "91769400",
+          "cumulativeGas": "110295741",
+          "blockGas": "91769400",
+          "countsByType": [
+            12,
+            0,
+            88,
+            9,
+            0
+          ],
+          "orderedSha256": "e792340e130e459e2ffed2dec7030bf31351e11db281b8949c4182caee71b4cd",
+          "consensusReceiptsVerified": true,
+          "gasRowsSha256": "b1f0504e02d97998c4301b9d353db9b83746fa700ad18984ef5bc71a2eb0663c",
+          "independentlyComputedCharges": true
+        },
+        "negative": {
+          "refused": [
+            "parent root for post-state",
+            "missing account node",
+            "missing storage node",
+            "balance plus one",
+            "nonce plus one",
+            "changed word"
+          ],
+          "continuity": [],
+          "gas": {
+            "smaller": "executionGas",
+            "originalPlusOne": "ACCEPTED_AS_SUPPLEMENTAL",
+            "twoEnginePlusOne": "REJECTED",
+            "perEngineChangesRejected": 6,
+            "prefixDrift": true,
+            "noncanonical": true,
+            "missing": true,
+            "extra": true,
+            "reordered": true
+          }
+        }
+      },
+      {
+        "block": 12339357,
+        "hash": "0x28c589e44c957cf7e6ef95b7b110c978fd5e863786efc77422e1855b215c193d",
+        "parent": "0xbea61d7e41b3fc876663517c22d71995389db0330414dc287633c28c8dd882bb",
+        "carried": true,
+        "anchors": [
+          "0x81983da4ee61b915ec9c4f26e1020c56643b32678958a4752791e2445b435a27",
+          "0x5e63bf25f82cda3dd387209ccb787d179a033a888d1ea68fc35974104abbcd67"
+        ],
+        "parentGas": 91769400,
+        "baseFeeWei": "902056",
+        "inputSha256": "f8d3b3be979c137a8c40e0d8ebba3f8c5e61cda4b024e178da40a3deae93ce8d",
+        "accessHash": "0x6332092c9cb464c3dff91bd80a9cb40a4453a0d0cd148a3bf7737bf272ae1b78",
+        "transactionsRoot": "0xc7fe0be7190a5fef87cd2b6503e705b277ae9fc32a909e0b7ab7bcded68afca4",
+        "receiptsRoot": "0x7b76d4a66f6c6f017bf38bbbbc34e902715677f315bb269867d7ab6450d47d29",
+        "state": {
+          "report": {
+            "accounts": 456,
+            "keys": 1532,
+            "changedAccounts": 260,
+            "changedBalances": 153,
+            "changedNonces": 143,
+            "changedCodeHashes": 0,
+            "changedStorageRoots": 103,
+            "created": 9,
+            "removed": 0,
+            "changedWords": 687,
+            "clearedWords": 17,
+            "parentSha256": "ab81ae3bdf4bb4469b49421ecb6104c917bb44b2cb8daa750d9e320a66cea7ec",
+            "afterSha256": "b5b803c276567690298862a0e8a10ebe658aa3afedbb79afda82d11727af6597",
+            "querySha256": "a75ae42c91ed3024bcf6547af527478d1c951b2f1f17ffea172eaa1a6ef6ec02"
+          },
+          "nodes": 11125,
+          "proofPages": [
+            572,
+            572
+          ],
+          "writes": 687,
+          "batches": [
+            [
+              400,
+              1377
+            ],
+            [
+              56,
+              155
+            ]
+          ]
+        },
+        "linked": {
+          "accounts": 125,
+          "words": 169,
+          "adjacent": 125,
+          "adjacentWords": 169,
+          "observationsSha256": "5961667cf892541e813f646b34fde68dd89b84d6d2eaf94c032bbf51d7a7659b"
+        },
+        "receipts": {
+          "matched": 160,
+          "successful": 155,
+          "reverted": 5,
+          "logs": 459,
+          "executionGas": "34155648",
+          "stateGas": "138174300",
+          "cumulativeGas": "168113958",
+          "blockGas": "138174300",
+          "countsByType": [
+            5,
+            0,
+            144,
+            11,
+            0
+          ],
+          "orderedSha256": "312db84f15989cac96c8d5699a9f579f95072cc05e821cf954bb4ef1f3c97467",
+          "consensusReceiptsVerified": true,
+          "gasRowsSha256": "706eb371b2d07035e66d20f762f9c03047620c4b774725221dc0ea730267a290",
+          "independentlyComputedCharges": true
+        },
+        "negative": {
+          "refused": [
+            "parent root for post-state",
+            "missing account node",
+            "missing storage node",
+            "balance plus one",
+            "nonce plus one",
+            "changed word"
+          ],
+          "continuity": [
+            "wrong existence",
+            "changed carried word",
+            "skipped block"
+          ],
+          "gas": {
+            "smaller": "executionGas",
+            "originalPlusOne": "ACCEPTED_AS_SUPPLEMENTAL",
+            "twoEnginePlusOne": "REJECTED",
+            "perEngineChangesRejected": 6,
+            "prefixDrift": true,
+            "noncanonical": true,
+            "missing": true,
+            "extra": true,
+            "reordered": true
+          },
+          "prior": [
+            "stale height",
+            "wrong root",
+            "wrong measured gas",
+            "receipt total as gas parent",
+            "missing ancestor",
+            "missing state"
+          ]
+        }
+      },
+      {
+        "block": 12339358,
+        "hash": "0x44d577de1e735bca9c979a8f89c2bcc7f51971acad6e83ea87e42f702e0a2f92",
+        "parent": "0x28c589e44c957cf7e6ef95b7b110c978fd5e863786efc77422e1855b215c193d",
+        "carried": true,
+        "anchors": [
+          "0x5e63bf25f82cda3dd387209ccb787d179a033a888d1ea68fc35974104abbcd67",
+          "0xe323c86cdc376ff3b6b47b7deb3fa4483f0812762ad6baab808dae0511246884"
+        ],
+        "parentGas": 138174300,
+        "baseFeeWei": "945100",
+        "inputSha256": "b48786fa60b5169a81491df39e6079df91ed4a9e293c966a6d5cc974243c742d",
+        "accessHash": "0xecbd835b260da096809c7914dfc3eb8a5dc5517e0f7e8e77e8ff12bd8b3c1828",
+        "transactionsRoot": "0x30a132a492c10c16255fb248d210e0964df43573ce2e62a1587e042e5b18a736",
+        "receiptsRoot": "0x2536ae3d2b58f6d331b36152d8a9c87a70cd44c4a2890d678966947879d06459",
+        "state": {
+          "report": {
+            "accounts": 404,
+            "keys": 1486,
+            "changedAccounts": 232,
+            "changedBalances": 153,
+            "changedNonces": 137,
+            "changedCodeHashes": 0,
+            "changedStorageRoots": 83,
+            "created": 2,
+            "removed": 0,
+            "changedWords": 649,
+            "clearedWords": 29,
+            "parentSha256": "2a77c0a2b3de89040966995c58e70c803898bf9154f339d043c5aa6a598ee467",
+            "afterSha256": "3a564041bfa4c29595c42c33896e7443f7f1f4aa4763b7a181db1f328d8eb559",
+            "querySha256": "32a77f8d31c86cf422800b0a0658040e691cf690b706af367bca7ae935205cae"
+          },
+          "nodes": 11288,
+          "proofPages": [
+            529,
+            529
+          ],
+          "writes": 649,
+          "batches": [
+            [
+              400,
+              1484
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        "linked": {
+          "accounts": 201,
+          "words": 397,
+          "adjacent": 163,
+          "adjacentWords": 316,
+          "observationsSha256": "6d19ee5124f282f812225bc10d9ca605a924749f418a925ff788688888b5bc11"
+        },
+        "receipts": {
+          "matched": 375,
+          "successful": 363,
+          "reverted": 12,
+          "logs": 434,
+          "executionGas": "30421112",
+          "stateGas": "94664160",
+          "cumulativeGas": "122056436",
+          "blockGas": "94664160",
+          "countsByType": [
+            17,
+            0,
+            341,
+            17,
+            0
+          ],
+          "orderedSha256": "15500897b7384fc261971da430df984a327d6231900ebfd9891c58669c4be273",
+          "consensusReceiptsVerified": true,
+          "gasRowsSha256": "dec1a561624445e2e407135482c750d30d6530f03d312028dea4817a7647dfe2",
+          "independentlyComputedCharges": true
+        },
+        "negative": {
+          "refused": [
+            "parent root for post-state",
+            "missing account node",
+            "missing storage node",
+            "balance plus one",
+            "nonce plus one",
+            "changed word"
+          ],
+          "continuity": [
+            "wrong existence",
+            "changed carried word",
+            "skipped block"
+          ],
+          "gas": {
+            "smaller": "executionGas",
+            "originalPlusOne": "ACCEPTED_AS_SUPPLEMENTAL",
+            "twoEnginePlusOne": "REJECTED",
+            "perEngineChangesRejected": 6,
+            "prefixDrift": true,
+            "noncanonical": true,
+            "missing": true,
+            "extra": true,
+            "reordered": true
+          },
+          "prior": [
+            "stale height",
+            "wrong root",
+            "wrong measured gas",
+            "receipt total as gas parent",
+            "missing ancestor",
+            "missing state"
+          ]
+        }
+      },
+      {
+        "block": 12339359,
+        "hash": "0x13fa71601e1124af3b8fc4e8765422273a45710a3894ed6e916f11742a2f8aaa",
+        "parent": "0x44d577de1e735bca9c979a8f89c2bcc7f51971acad6e83ea87e42f702e0a2f92",
+        "carried": true,
+        "anchors": [
+          "0xe323c86cdc376ff3b6b47b7deb3fa4483f0812762ad6baab808dae0511246884",
+          "0x5e2e04ba9113ebe54c45eaa5d3622534e4c09b99216912d58de820c00be40584"
+        ],
+        "parentGas": 94664160,
+        "baseFeeWei": "938906",
+        "inputSha256": "e628f64abf1b9071ba0e586f0049f9dfef2603315b55b9863a84992581b427bd",
+        "accessHash": "0x23a0e9e1614959ae770c2518a3bbf294f0dbb966506f3c6dc737c08e6a817a7b",
+        "transactionsRoot": "0x041cdb952cfebc5970b35cb5a26f8e4fb2331f1314c71f51e13d5cd7ca2fea97",
+        "receiptsRoot": "0x3cce60c356684744b65e441d0200e0e8f98609f8f47a173589e6355c82158041",
+        "state": {
+          "report": {
+            "accounts": 390,
+            "keys": 1444,
+            "changedAccounts": 229,
+            "changedBalances": 131,
+            "changedNonces": 122,
+            "changedCodeHashes": 0,
+            "changedStorageRoots": 99,
+            "created": 5,
+            "removed": 0,
+            "changedWords": 646,
+            "clearedWords": 18,
+            "parentSha256": "74275818899af341a8b012c93ce5fec9e12dd9a820d91d2e0a6954d2783c593c",
+            "afterSha256": "e90c6c422096e1ccc055d89e2ebff1cf8d3f306dfdff470cbbffc29e98a09439",
+            "querySha256": "62cbe3a293cd9eac1b127e65b61c631d957f6548ad3fe8de0a416aebaaa525e9"
+          },
+          "nodes": 11256,
+          "proofPages": [
+            505,
+            505
+          ],
+          "writes": 647,
+          "batches": [
+            [
+              390,
+              1444
+            ]
+          ]
+        },
+        "linked": {
+          "accounts": 205,
+          "words": 408,
+          "adjacent": 151,
+          "adjacentWords": 292,
+          "observationsSha256": "a162e7105dfc98a53f24c20c4f8f2c73cc7cec6457e2f905c30582a89f4327a9"
+        },
+        "receipts": {
+          "matched": 162,
+          "successful": 149,
+          "reverted": 13,
+          "logs": 459,
+          "executionGas": "30238372",
+          "stateGas": "95335830",
+          "cumulativeGas": "122392111",
+          "blockGas": "95335830",
+          "countsByType": [
+            23,
+            0,
+            127,
+            12,
+            0
+          ],
+          "orderedSha256": "db5203cf0885886c05eb77e991a5ec70302060140b0ce0c52266c13018842bce",
+          "consensusReceiptsVerified": true,
+          "gasRowsSha256": "39166a3f408541dcc107f70dcb7e2a8bdca4bd1fe009a4a50c8fdb27f3382828",
+          "independentlyComputedCharges": true
+        },
+        "negative": {
+          "refused": [
+            "parent root for post-state",
+            "missing account node",
+            "missing storage node",
+            "balance plus one",
+            "nonce plus one",
+            "changed word"
+          ],
+          "continuity": [
+            "wrong existence",
+            "changed carried word",
+            "skipped block"
+          ],
+          "gas": {
+            "smaller": "executionGas",
+            "originalPlusOne": "ACCEPTED_AS_SUPPLEMENTAL",
+            "twoEnginePlusOne": "REJECTED",
+            "perEngineChangesRejected": 6,
+            "prefixDrift": true,
+            "noncanonical": true,
+            "missing": true,
+            "extra": true,
+            "reordered": true
+          },
+          "prior": [
+            "stale height",
+            "wrong root",
+            "wrong measured gas",
+            "receipt total as gas parent",
+            "missing ancestor",
+            "missing state"
+          ]
+        }
+      }
+    ]
+  }
+}
