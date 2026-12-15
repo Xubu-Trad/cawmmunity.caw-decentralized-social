@@ -1,0 +1,595 @@
+{
+  "runtime": "0x00509ca7bafaa5dd4b946522dd8c4c6f341eb73306120262525e0c225263c37f",
+  "attempts": 164,
+  "refusals": 47,
+  "isolatedNodes": 2,
+  "independentOperators": false,
+  "publicTransactions": 0,
+  "result": {
+    "names": {
+      "sink": "0xdEAD000000000000000042069420694206942069",
+      "tiers": [
+        {
+          "length": 1,
+          "quoted": "1000000000000000000000000000000",
+          "debited": "1000000000000000000000000000000",
+          "sinkGain": "1000000000000000000000000000000",
+          "supplyChange": "0",
+          "clientLengthAllowed": true
+        },
+        {
+          "length": 2,
+          "quoted": "240000000000000000000000000000",
+          "debited": "240000000000000000000000000000",
+          "sinkGain": "240000000000000000000000000000",
+          "supplyChange": "0",
+          "clientLengthAllowed": true
+        },
+        {
+          "length": 3,
+          "quoted": "60000000000000000000000000000",
+          "debited": "60000000000000000000000000000",
+          "sinkGain": "60000000000000000000000000000",
+          "supplyChange": "0",
+          "clientLengthAllowed": true
+        },
+        {
+          "length": 4,
+          "quoted": "6000000000000000000000000000",
+          "debited": "6000000000000000000000000000",
+          "sinkGain": "6000000000000000000000000000",
+          "supplyChange": "0",
+          "clientLengthAllowed": true
+        },
+        {
+          "length": 5,
+          "quoted": "200000000000000000000000000",
+          "debited": "200000000000000000000000000",
+          "sinkGain": "200000000000000000000000000",
+          "supplyChange": "0",
+          "clientLengthAllowed": true
+        },
+        {
+          "length": 6,
+          "quoted": "20000000000000000000000000",
+          "debited": "20000000000000000000000000",
+          "sinkGain": "20000000000000000000000000",
+          "supplyChange": "0",
+          "clientLengthAllowed": true
+        },
+        {
+          "length": 7,
+          "quoted": "10000000000000000000000000",
+          "debited": "10000000000000000000000000",
+          "sinkGain": "10000000000000000000000000",
+          "supplyChange": "0",
+          "clientLengthAllowed": true
+        },
+        {
+          "length": 8,
+          "quoted": "1000000000000000000000000",
+          "debited": "1000000000000000000000000",
+          "sinkGain": "1000000000000000000000000",
+          "supplyChange": "0",
+          "clientLengthAllowed": true
+        },
+        {
+          "length": 9,
+          "quoted": "1000000000000000000000000",
+          "debited": "1000000000000000000000000",
+          "sinkGain": "1000000000000000000000000",
+          "supplyChange": "0",
+          "clientLengthAllowed": true
+        },
+        {
+          "length": 63,
+          "quoted": "1000000000000000000000000",
+          "debited": "1000000000000000000000000",
+          "sinkGain": "1000000000000000000000000",
+          "supplyChange": "0",
+          "clientLengthAllowed": true
+        },
+        {
+          "length": 64,
+          "quoted": "1000000000000000000000000",
+          "debited": "1000000000000000000000000",
+          "sinkGain": "1000000000000000000000000",
+          "supplyChange": "0",
+          "clientLengthAllowed": true
+        },
+        {
+          "length": 65,
+          "quoted": "1000000000000000000000000",
+          "debited": "1000000000000000000000000",
+          "sinkGain": "1000000000000000000000000",
+          "supplyChange": "0",
+          "clientLengthAllowed": false
+        }
+      ],
+      "zeroRoutesRefused": 2,
+      "duplicateRefused": true,
+      "otherOwnerRefused": true,
+      "insufficientAllowanceRefused": true,
+      "overapprovalRemaining": "1",
+      "overapprovalCleared": true,
+      "invalidRefused": [
+        [],
+        [
+          65,
+          48,
+          98,
+          49,
+          99,
+          97,
+          119,
+          101
+        ],
+        [
+          1072,
+          48,
+          98,
+          49,
+          99,
+          97,
+          119,
+          101
+        ],
+        [
+          97,
+          65296,
+          98,
+          49,
+          99,
+          97,
+          119,
+          101
+        ],
+        [
+          97,
+          48,
+          98,
+          49,
+          99,
+          97,
+          119,
+          101,
+          32
+        ],
+        [
+          97,
+          48,
+          98,
+          49,
+          8205,
+          99,
+          97,
+          119,
+          101
+        ],
+        [
+          97,
+          48,
+          98,
+          49,
+          95,
+          99,
+          97,
+          119
+        ],
+        [
+          129718
+        ]
+      ],
+      "comparison": [
+        {
+          "path": "trial nonzero balance",
+          "payerDebit": "1000000000000000000000000",
+          "sinkGain": "1000000000000000000000000",
+          "zeroGain": "0",
+          "supplyDelta": "0",
+          "scope": "CHECK_ON_LOCAL_EVM"
+        },
+        {
+          "path": "CAW zero transfer rejected",
+          "payerDebit": "0",
+          "sinkGain": "0",
+          "zeroGain": "0",
+          "supplyDelta": "0",
+          "scope": "HISTORICAL_RUNTIME_ON_GENERATED_STATE"
+        },
+        {
+          "path": "literal zero if supported",
+          "payerDebit": "1000000000000000000000000",
+          "sinkGain": "0",
+          "zeroGain": "1000000000000000000000000",
+          "supplyDelta": "0",
+          "scope": "ARITHMETIC_ONLY"
+        },
+        {
+          "path": "supply reduction",
+          "payerDebit": "1000000000000000000000000",
+          "sinkGain": "0",
+          "zeroGain": "0",
+          "supplyDelta": "-1000000000000000000000000",
+          "scope": "ARITHMETIC_ONLY"
+        }
+      ]
+    },
+    "shares": {
+      "availability": {
+        "emptyRefused": true,
+        "selfOnlyRefused": true,
+        "unlockedWithdrawal": "7000000000000000000",
+        "authorStakeNeeded": false,
+        "firstBeneficiary": "5000000000000000000000",
+        "options": [
+          {
+            "rule": "NO_ELIGIBLE_STAKE",
+            "debit": "0",
+            "earmarked": "0",
+            "published": false,
+            "scope": "CHECK_ON_LOCAL_EVM"
+          },
+          {
+            "rule": "HYPOTHETICAL_DEFER",
+            "debit": "5000000000000000000000",
+            "earmarked": "5000000000000000000000",
+            "published": true,
+            "scope": "ARITHMETIC_ONLY",
+            "unresolved": [
+              "eligible time",
+              "future beneficiary",
+              "refund if no stake appears",
+              "carry and withdrawal"
+            ]
+          }
+        ]
+      },
+      "allocation": [
+        {
+          "order": [
+            "writer",
+            "other"
+          ],
+          "steps": [
+            [
+              "1666666666666666666666",
+              "3333333333333333333334"
+            ],
+            [
+              "3333333333333333333333",
+              "6666666666666666666667"
+            ],
+            [
+              "5000000000000000000000",
+              "10000000000000000000000"
+            ]
+          ],
+          "afterExit": [
+            "5000000000000000000000",
+            "15000000000000000000000"
+          ]
+        },
+        {
+          "order": [
+            "other",
+            "writer"
+          ],
+          "steps": [
+            [
+              "1666666666666666666667",
+              "3333333333333333333333"
+            ],
+            [
+              "3333333333333333333334",
+              "6666666666666666666666"
+            ],
+            [
+              "5000000000000000000000",
+              "10000000000000000000000"
+            ]
+          ],
+          "afterExit": [
+            "5000000000000000000000",
+            "15000000000000000000000"
+          ]
+        }
+      ],
+      "forced": {
+        "settledAfterEachPost": true,
+        "unitsWithdrawn": 3,
+        "steps": [
+          [
+            "1666666666666666666666",
+            "3333333333333333333334"
+          ],
+          [
+            "3333333333333333333333",
+            "6666666666666666666667"
+          ],
+          [
+            "5000000000000000000000",
+            "10000000000000000000000"
+          ]
+        ]
+      },
+      "changing": {
+        "payerAlsoStakes": true,
+        "steps": [
+          [
+            "1666666666666666666666",
+            "3333333333333333333334"
+          ],
+          [
+            "3333333333333333333332",
+            "6666666666666666666668"
+          ],
+          [
+            "4999999999999999999998",
+            "10000000000000000000002"
+          ]
+        ],
+        "difference": [
+          "-2",
+          "2"
+        ]
+      },
+      "text": {
+        "unchanged": [
+          {
+            "scalars": 1,
+            "bytes": 1,
+            "content": "0x3ac225168df54212a25c1c01fd35bebfea408fdac2e31ddd6f80a4bbf9a5f1cb",
+            "fixtureDigest": "0x12327fab7b0d2b2a124d9f89f5bca5e07574447138e3801de329d6b93500301a"
+          },
+          {
+            "scalars": 420,
+            "bytes": 420,
+            "content": "0x748025a1f2172a029ab56c7dfffb59eab75488fa8502654783e803efc402315f",
+            "fixtureDigest": "0x04cbe852d49dc7245d6d103958850f7801817d00d449e0ccd678b3a4426cde75"
+          },
+          {
+            "scalars": 420,
+            "bytes": 1680,
+            "content": "0xc3f950795834055fc99bf328c39c3cc621480fb2dbf1590fd96a58e541547bf5",
+            "fixtureDigest": "0xd4d1b95d7ec41c6813affc82c48922b2456f150203d4ed087a10eb050f88a7dc"
+          },
+          {
+            "scalars": 420,
+            "bytes": 630,
+            "content": "0x2af3961636136469d914f4cf0bc4679b6dd94d5ec8ed908e787052bb001bb2aa",
+            "fixtureDigest": "0x60eeb9f496e16eec4d307cc09a8bf3d5d863bec24b43729a4aac69b99add200c"
+          },
+          {
+            "scalars": 420,
+            "bytes": 840,
+            "content": "0xc821dd9addcca94e367f5b8cae377eee118e81759d84a712d6b92c873341f1bd",
+            "fixtureDigest": "0x93c5bff3c8b2f6bb34d02576ea136e46fcfb62ce895d5c7731699b8cd8f9d418"
+          },
+          {
+            "scalars": 420,
+            "bytes": 830,
+            "content": "0xf4b16266e7d80959f8f980624e0b6dcdd8a99cf6e8ab0dbd00741bb8af0fc63f",
+            "fixtureDigest": "0xf55b1fc2ab1be75a01715ae665a48454ccd6062bc14e74007b8cb99285909a8c"
+          }
+        ],
+        "refused": [
+          [
+            0,
+            0
+          ],
+          [
+            421,
+            421
+          ],
+          [
+            421,
+            421
+          ],
+          [
+            421,
+            1684
+          ],
+          [
+            421,
+            631
+          ],
+          [
+            421,
+            832
+          ]
+        ],
+        "unpairedSurrogatesBrowserOnly": 2,
+        "normalizationApplied": false
+      },
+      "multi": {
+        "beforeMove": [
+          "0",
+          "0",
+          "0",
+          "10000000000000000000000"
+        ],
+        "afterMove": [
+          "0",
+          "0",
+          "3333333333333333333333",
+          "11666666666666666666667"
+        ],
+        "siblingEpoch": "2",
+        "eligibility": "address only",
+        "independentPersonEstablished": false
+      },
+      "transfer": {
+        "payerMoved": {
+          "bothEpochs": 2,
+          "followRetained": true,
+          "repeatChargesRefused": 3
+        },
+        "transferPriceTested": false,
+        "retainedFollow": true,
+        "followTarget": "25500000000000000000000",
+        "followOther": "4500000000000000000000",
+        "duplicateCharges": 0,
+        "emptyPoolDirectDebits": 0,
+        "routes": [
+          {
+            "op": "like",
+            "initialWriterEpoch": 1,
+            "receivingEpoch": 2,
+            "observed": {
+              "policy": "appendix to name",
+              "payerDebit": "2000000000000000000000",
+              "nameDirect": "1600000000000000000000",
+              "currentName": "1700000000000000000000",
+              "formerWriterWallet": "0",
+              "authorStakeShare": "100000000000000000000",
+              "otherStakeShare": "300000000000000000000",
+              "pool": "400000000000000000000",
+              "scope": "LOCAL_EVM",
+              "delta": [
+                "1700000000000000000000",
+                "-2000000000000000000000",
+                "0",
+                "300000000000000000000"
+              ]
+            },
+            "counterfactuals": [
+              {
+                "policy": "all to name",
+                "payerDebit": "2000000000000000000000",
+                "nameDirect": "2000000000000000000000",
+                "currentName": "2000000000000000000000",
+                "formerWriterWallet": "0",
+                "authorStakeShare": "0",
+                "otherStakeShare": "0",
+                "pool": "0",
+                "scope": "ARITHMETIC_ONLY"
+              },
+              {
+                "policy": "appendix to initial writer",
+                "payerDebit": "2000000000000000000000",
+                "nameDirect": "0",
+                "currentName": "100000000000000000000",
+                "formerWriterWallet": "1600000000000000000000",
+                "authorStakeShare": "100000000000000000000",
+                "otherStakeShare": "300000000000000000000",
+                "pool": "400000000000000000000",
+                "scope": "ARITHMETIC_ONLY"
+              },
+              {
+                "policy": "all to initial writer",
+                "payerDebit": "2000000000000000000000",
+                "nameDirect": "0",
+                "currentName": "0",
+                "formerWriterWallet": "2000000000000000000000",
+                "authorStakeShare": "0",
+                "otherStakeShare": "0",
+                "pool": "0",
+                "scope": "ARITHMETIC_ONLY"
+              }
+            ]
+          },
+          {
+            "op": "recaw",
+            "initialWriterEpoch": 1,
+            "receivingEpoch": 2,
+            "observed": {
+              "policy": "appendix to name",
+              "payerDebit": "4000000000000000000000",
+              "nameDirect": "2000000000000000000000",
+              "currentName": "2500000000000000000000",
+              "formerWriterWallet": "0",
+              "authorStakeShare": "500000000000000000000",
+              "otherStakeShare": "1500000000000000000000",
+              "pool": "2000000000000000000000",
+              "scope": "LOCAL_EVM",
+              "delta": [
+                "2500000000000000000000",
+                "-4000000000000000000000",
+                "0",
+                "1500000000000000000000"
+              ]
+            },
+            "counterfactuals": [
+              {
+                "policy": "all to name",
+                "payerDebit": "4000000000000000000000",
+                "nameDirect": "4000000000000000000000",
+                "currentName": "4000000000000000000000",
+                "formerWriterWallet": "0",
+                "authorStakeShare": "0",
+                "otherStakeShare": "0",
+                "pool": "0",
+                "scope": "ARITHMETIC_ONLY"
+              },
+              {
+                "policy": "appendix to initial writer",
+                "payerDebit": "4000000000000000000000",
+                "nameDirect": "0",
+                "currentName": "500000000000000000000",
+                "formerWriterWallet": "2000000000000000000000",
+                "authorStakeShare": "500000000000000000000",
+                "otherStakeShare": "1500000000000000000000",
+                "pool": "2000000000000000000000",
+                "scope": "ARITHMETIC_ONLY"
+              },
+              {
+                "policy": "all to initial writer",
+                "payerDebit": "4000000000000000000000",
+                "nameDirect": "0",
+                "currentName": "0",
+                "formerWriterWallet": "4000000000000000000000",
+                "authorStakeShare": "0",
+                "otherStakeShare": "0",
+                "pool": "0",
+                "scope": "ARITHMETIC_ONLY"
+              }
+            ]
+          }
+        ],
+        "linkedWithdrawal": "124700000000000000000000",
+        "historyCounters": [
+          "27600000000000000000000",
+          "2100000000000000000000"
+        ],
+        "formerWriterWalletDelta": "0"
+      },
+      "refusals": [
+        "NO_ELIGIBLE_STAKE",
+        "NO_ELIGIBLE_STAKE",
+        "TEXT_LENGTH",
+        "TEXT_LENGTH",
+        "TEXT_LENGTH",
+        "TEXT_LENGTH",
+        "TEXT_LENGTH",
+        "TEXT_LENGTH",
+        "POST_FEE",
+        "POST_FEE",
+        "NO_ELIGIBLE_STAKE",
+        "NO_ELIGIBLE_STAKE",
+        "OWNED_COUNT",
+        "OWNED_ORDER",
+        "OWNED_ORDER",
+        "OWNED_NAME",
+        "OWNED_COUNT",
+        "FOLLOW",
+        "FOLLOW",
+        "FOLLOW",
+        "OWNER_EPOCH",
+        "NO_ELIGIBLE_STAKE",
+        "NO_ELIGIBLE_STAKE",
+        "TARGET_OWNER_EPOCH",
+        "LIKE",
+        "LIKE",
+        "LIKE",
+        "TARGET_OWNER_EPOCH",
+        "RECAW",
+        "RECAW",
+        "RECAW",
+        "FOLLOW",
+        "LIKE",
+        "RECAW"
+      ]
+    }
+  }
+}
