@@ -1,0 +1,376 @@
+{
+  "scope": "TWO_DISPOSABLE_EXAMPLES_ONLY",
+  "units": "raw gas and wei on local Anvil",
+  "stable": {
+    "minGas": 32063,
+    "maxGas": 124719,
+    "costs": [
+      {
+        "label": "missing acceptance",
+        "gas": "47742",
+        "gasPriceWei": "50329405",
+        "submitterPaidWei": "2402826453510"
+      },
+      {
+        "label": "reward exceeds exact",
+        "gas": "81382",
+        "gasPriceWei": "38619615",
+        "submitterPaidWei": "3142941507930"
+      },
+      {
+        "label": "debit below exact",
+        "gas": "81353",
+        "gasPriceWei": "29614339",
+        "submitterPaidWei": "2409215320667"
+      },
+      {
+        "label": "same total different credit",
+        "gas": "81353",
+        "gasPriceWei": "22709810",
+        "submitterPaidWei": "1847511172930"
+      },
+      {
+        "label": "same total different stake",
+        "gas": "72638",
+        "gasPriceWei": "17414177",
+        "submitterPaidWei": "1264930988926"
+      },
+      {
+        "label": "same balances different history",
+        "gas": "89037",
+        "gasPriceWei": "11707229",
+        "submitterPaidWei": "1042376548473"
+      },
+      {
+        "label": "buyer floor blocks less",
+        "gas": "81885",
+        "gasPriceWei": "3109846",
+        "submitterPaidWei": "254649739710"
+      },
+      {
+        "label": "seller cap blocks more",
+        "gas": "81544",
+        "gasPriceWei": "1404517",
+        "submitterPaidWei": "114529934248"
+      },
+      {
+        "label": "cancelled by sender",
+        "gas": "38351",
+        "gasPriceWei": "219577",
+        "submitterPaidWei": "8420997527"
+      },
+      {
+        "label": "recipient refusal",
+        "gas": "38351",
+        "gasPriceWei": "86458",
+        "submitterPaidWei": "3315750758"
+      },
+      {
+        "label": "third party cannot cancel",
+        "gas": "32063",
+        "gasPriceWei": "38886",
+        "submitterPaidWei": "1246801818"
+      },
+      {
+        "label": "missing payment approval",
+        "gas": "121108",
+        "gasPriceWei": "29790",
+        "submitterPaidWei": "3607807320"
+      },
+      {
+        "label": "no specific approval",
+        "gas": "63799",
+        "gasPriceWei": "22841",
+        "submitterPaidWei": "1457232959"
+      },
+      {
+        "label": "standing approval cannot replace per-name approval",
+        "gas": "63799",
+        "gasPriceWei": "15323",
+        "submitterPaidWei": "977592077"
+      },
+      {
+        "label": "replacement approval",
+        "gas": "63799",
+        "gasPriceWei": "11743",
+        "submitterPaidWei": "749191657"
+      },
+      {
+        "label": "standing operator transferred first",
+        "gas": "60616",
+        "gasPriceWei": "7881",
+        "submitterPaidWei": "477714696"
+      },
+      {
+        "label": "return to seller under a new epoch",
+        "gas": "60641",
+        "gasPriceWei": "4631",
+        "submitterPaidWei": "280828471"
+      },
+      {
+        "label": "bound signature against a second comparator",
+        "gas": "48523",
+        "gasPriceWei": "3108",
+        "submitterPaidWei": "150809484"
+      },
+      {
+        "label": "different chain domain",
+        "gas": "48523",
+        "gasPriceWei": "2721",
+        "submitterPaidWei": "132031083"
+      },
+      {
+        "label": "different registry in terms",
+        "gas": "38568",
+        "gasPriceWei": "2382",
+        "submitterPaidWei": "91868976"
+      },
+      {
+        "label": "different payment token in terms",
+        "gas": "38672",
+        "gasPriceWei": "2086",
+        "submitterPaidWei": "80669792"
+      },
+      {
+        "label": "mismatched offer and acceptance",
+        "gas": "52478",
+        "gasPriceWei": "1826",
+        "submitterPaidWei": "95824828"
+      },
+      {
+        "label": "competing deals",
+        "gas": "60616",
+        "gasPriceWei": "1076",
+        "submitterPaidWei": "65222816"
+      },
+      {
+        "label": "repeated order",
+        "gas": "38351",
+        "gasPriceWei": "635",
+        "submitterPaidWei": "24352885"
+      },
+      {
+        "label": "601 second interval",
+        "gas": "44473",
+        "gasPriceWei": "556",
+        "submitterPaidWei": "24726988"
+      },
+      {
+        "label": "not yet active",
+        "gas": "44522",
+        "gasPriceWei": "487",
+        "submitterPaidWei": "21682214"
+      },
+      {
+        "label": "expired by one second",
+        "gas": "44549",
+        "gasPriceWei": "374",
+        "submitterPaidWei": "16661326"
+      },
+      {
+        "label": "insufficient buyer cash",
+        "gas": "124719",
+        "gasPriceWei": "195",
+        "submitterPaidWei": "24320205"
+      },
+      {
+        "label": "double declines delivery",
+        "gas": "109344",
+        "gasPriceWei": "104",
+        "submitterPaidWei": "11371776"
+      },
+      {
+        "label": "double reports changed credit",
+        "gas": "115357",
+        "gasPriceWei": "57",
+        "submitterPaidWei": "6575349"
+      }
+    ]
+  },
+  "versioned": {
+    "minGas": 32063,
+    "maxGas": 124707,
+    "costs": [
+      {
+        "label": "missing acceptance",
+        "gas": "47742",
+        "gasPriceWei": "50329400",
+        "submitterPaidWei": "2402826214800"
+      },
+      {
+        "label": "reward exceeds exact",
+        "gas": "81370",
+        "gasPriceWei": "38619611",
+        "submitterPaidWei": "3142477747070"
+      },
+      {
+        "label": "debit below exact",
+        "gas": "81341",
+        "gasPriceWei": "29614332",
+        "submitterPaidWei": "2408859379212"
+      },
+      {
+        "label": "same total different credit",
+        "gas": "81341",
+        "gasPriceWei": "22709802",
+        "submitterPaidWei": "1847238004482"
+      },
+      {
+        "label": "same total different stake",
+        "gas": "72614",
+        "gasPriceWei": "17414169",
+        "submitterPaidWei": "1264512467766"
+      },
+      {
+        "label": "same balances different history",
+        "gas": "89025",
+        "gasPriceWei": "11707222",
+        "submitterPaidWei": "1042235438550"
+      },
+      {
+        "label": "buyer floor blocks less",
+        "gas": "81897",
+        "gasPriceWei": "3109844",
+        "submitterPaidWei": "254686894068"
+      },
+      {
+        "label": "seller cap blocks more",
+        "gas": "81544",
+        "gasPriceWei": "1404516",
+        "submitterPaidWei": "114529852704"
+      },
+      {
+        "label": "cancelled by sender",
+        "gas": "38339",
+        "gasPriceWei": "219576",
+        "submitterPaidWei": "8418324264"
+      },
+      {
+        "label": "recipient refusal",
+        "gas": "38339",
+        "gasPriceWei": "86457",
+        "submitterPaidWei": "3314674923"
+      },
+      {
+        "label": "third party cannot cancel",
+        "gas": "32063",
+        "gasPriceWei": "38886",
+        "submitterPaidWei": "1246801818"
+      },
+      {
+        "label": "missing payment approval",
+        "gas": "121096",
+        "gasPriceWei": "29790",
+        "submitterPaidWei": "3607449840"
+      },
+      {
+        "label": "no specific approval",
+        "gas": "63787",
+        "gasPriceWei": "22841",
+        "submitterPaidWei": "1456958867"
+      },
+      {
+        "label": "standing approval cannot replace per-name approval",
+        "gas": "63787",
+        "gasPriceWei": "15323",
+        "submitterPaidWei": "977408201"
+      },
+      {
+        "label": "replacement approval",
+        "gas": "63787",
+        "gasPriceWei": "11743",
+        "submitterPaidWei": "749050741"
+      },
+      {
+        "label": "standing operator transferred first",
+        "gas": "60604",
+        "gasPriceWei": "7881",
+        "submitterPaidWei": "477620124"
+      },
+      {
+        "label": "return to seller under a new epoch",
+        "gas": "60629",
+        "gasPriceWei": "4631",
+        "submitterPaidWei": "280772899"
+      },
+      {
+        "label": "bound signature against a second comparator",
+        "gas": "48511",
+        "gasPriceWei": "3108",
+        "submitterPaidWei": "150772188"
+      },
+      {
+        "label": "different chain domain",
+        "gas": "48511",
+        "gasPriceWei": "2721",
+        "submitterPaidWei": "131998431"
+      },
+      {
+        "label": "different registry in terms",
+        "gas": "38568",
+        "gasPriceWei": "2382",
+        "submitterPaidWei": "91868976"
+      },
+      {
+        "label": "different payment token in terms",
+        "gas": "38672",
+        "gasPriceWei": "2086",
+        "submitterPaidWei": "80669792"
+      },
+      {
+        "label": "mismatched offer and acceptance",
+        "gas": "52466",
+        "gasPriceWei": "1826",
+        "submitterPaidWei": "95802916"
+      },
+      {
+        "label": "competing deals",
+        "gas": "60628",
+        "gasPriceWei": "1076",
+        "submitterPaidWei": "65235728"
+      },
+      {
+        "label": "repeated order",
+        "gas": "38339",
+        "gasPriceWei": "635",
+        "submitterPaidWei": "24345265"
+      },
+      {
+        "label": "601 second interval",
+        "gas": "44473",
+        "gasPriceWei": "556",
+        "submitterPaidWei": "24726988"
+      },
+      {
+        "label": "not yet active",
+        "gas": "44510",
+        "gasPriceWei": "487",
+        "submitterPaidWei": "21676370"
+      },
+      {
+        "label": "expired by one second",
+        "gas": "44537",
+        "gasPriceWei": "374",
+        "submitterPaidWei": "16656838"
+      },
+      {
+        "label": "insufficient buyer cash",
+        "gas": "124707",
+        "gasPriceWei": "195",
+        "submitterPaidWei": "24317865"
+      },
+      {
+        "label": "double declines delivery",
+        "gas": "109344",
+        "gasPriceWei": "104",
+        "submitterPaidWei": "11371776"
+      },
+      {
+        "label": "double reports changed credit",
+        "gas": "115357",
+        "gasPriceWei": "57",
+        "submitterPaidWei": "6575349"
+      }
+    ]
+  }
+}
