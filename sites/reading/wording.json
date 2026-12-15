@@ -1,0 +1,398 @@
+{
+  "home.status": [
+    "Sepolia testnet · Preparation on hold",
+    "Sepoliaテストネット・公開準備は保留中",
+    "Red de pruebas Sepolia · Preparativos en pausa",
+    "شبکهٔ آزمایشی Sepolia · آماده‌سازی برای انتشار فعلاً متوقف است"
+  ],
+  "home.lead": [
+    "Discover CAW, read the Journal and join a conversation. You don’t need a wallet here.",
+    "CAWを知る。語り合う。そして、新しい可能性を見つける。ここではウォレットは必要ありません。",
+    "Descubre CAW, lee el Diario y participa en la conversación. Aquí no necesitas una billetera.",
+    "با CAW آشنا شوید، ژورنال را بخوانید و در گفت‌وگوها شرکت کنید. اینجا به کیف پول نیازی ندارید."
+  ],
+  "nav.preview": [
+    "Translations are drafts. Please tell us if anything is unclear.",
+    "翻訳は確認中です。分かりにくい表現があれば、ぜひお知らせください。",
+    "Las traducciones son borradores. Cuéntanos si algo no queda claro.",
+    "ترجمه‌ها پیش‌نویس هستند. اگر عبارتی روشن نیست، به ما بگویید."
+  ],
+  "privacy.signin": [
+    "When you sign in, ChatGPT may share your name and email with this service for authentication. The Journal doesn’t add them to your public profile. It recognizes you by a hash of your sign-in ID. We haven’t verified everything the host or ChatGPT keeps.",
+    "ログイン時に、認証のためChatGPTから当サイトに氏名やメールアドレスが共有される場合があります。これらが自動的に公開プロフィールに載ることはありません。「みんなの投稿」ではログイン元のIDをハッシュ化して利用者を識別します。ChatGPTやホスティング事業者での情報の取り扱いは、すべてを確認できているわけではありません。",
+    "Al iniciar sesión, ChatGPT puede compartir tu nombre y correo con este servicio para verificar tu identidad. El Diario no los añade a tu perfil público. Te reconoce mediante un hash de tu identificador de acceso. No hemos verificado todo lo que conservan el proveedor de alojamiento y ChatGPT.",
+    "هنگام ورود، ممکن است ChatGPT برای احراز هویت نام و ایمیل شما را به این سرویس بدهد. ژورنال آن‌ها را به نمایهٔ عمومی شما اضافه نمی‌کند و شما را با هش شناسهٔ ورودتان می‌شناسد. همهٔ اطلاعاتی را که میزبان یا ChatGPT نگه می‌دارند تأیید نکرده‌ایم."
+  ],
+  "feed.provider": [
+    "ChatGPT may share your name and email for sign-in. They aren’t added to your public profile. Using a nickname doesn’t guarantee anonymity.",
+    "ログインのためにChatGPTから氏名やメールアドレスが共有される場合があります。公開プロフィールには自動で表示されません。ハンドルネームでも匿名性は保証されません。",
+    "ChatGPT puede compartir tu nombre y correo para iniciar sesión. No se añaden a tu perfil público. Usar un alias no garantiza el anonimato.",
+    "ممکن است ChatGPT برای ورود، نام و ایمیل شما را در اختیار سرویس بگذارد. این اطلاعات به نمایهٔ عمومی شما اضافه نمی‌شود. نام مستعار ناشناس ماندن را تضمین نمی‌کند."
+  ],
+  "privacy.identity": [
+    "A nickname doesn’t guarantee anonymity. Only your original ChatGPT sign-in opens this profile. A website handle gives no rights over a username NFT or funds.",
+    "ハンドルネームを使っても匿名性は保証されません。このプロフィールを開けるのは登録時のChatGPTアカウントだけです。サイト上の名前にユーザー名NFTや資金を管理する権限はありません。",
+    "Un alias no garantiza el anonimato. Solo puedes entrar a tu perfil con la cuenta original de ChatGPT. El nombre del sitio no da derechos sobre un NFT de nombre de usuario ni sobre fondos.",
+    "نام مستعار ناشناس ماندن را تضمین نمی‌کند. تنها با همان حساب ChatGPT که بار اول استفاده کردید به این نمایه دسترسی دارید. نام کاربری سایت هیچ اختیاری بر NFT نام کاربری یا دارایی‌ها نمی‌دهد."
+  ],
+  "guide.rules": [
+    "Questions still under discussion",
+    "現在議論されているテーマ",
+    "Temas en debate",
+    "موضوعات در دست بررسی"
+  ],
+  "guide.rulesBody": [
+    "All 14 choices are still open. For example, where should registration fees go? Who should receive the fees for likes and reCAWs? Compare the proposal and trial, then share your view.",
+    "CAWの仕組みや利用ルールについて、現在検討している14のテーマです。いずれもまだ決定していません。登録料の行き先や、いいね・reCAWの手数料を誰が受け取るかなど、原文と試作版を比べてご意見をお寄せください。",
+    "Las 14 decisiones siguen abiertas. ¿A dónde debería ir la tarifa de registro? ¿Quién debería recibir las tarifas de los Me gusta y los reCAW? Compara la propuesta con la prueba y comparte tu opinión.",
+    "هنوز دربارهٔ هیچ‌یک از 14 موضوع تصمیم نهایی گرفته نشده است. مثلاً کارمزد ثبت‌نام به کجا برود؟ چه کسی کارمزد پسندیدن و reCAW را بگیرد؟ پیشنهاد را با نسخهٔ آزمایشی مقایسه کنید و نظرتان را بگویید."
+  ],
+  "review.adjust": [
+    "Local block {number} · This signature transfers control of the username NFT and its linked account. Amounts may change before inclusion.",
+    "ローカルのブロック {number} 時点の金額です。この署名で承認するのは、ユーザー名NFTと、それに紐づく残高などの管理権をまとめて譲渡することです。取引が取り込まれるまでに金額が変わることがあります。",
+    "Bloque local {number} · La firma transfiere el control del NFT de nombre de usuario y su cuenta vinculada. Los importes pueden cambiar antes de la inclusión.",
+    "بلوک محلی {number} · با این امضا اختیار NFT نام کاربری و حساب وابسته به آن را واگذار می‌کنید. ممکن است مبلغ‌ها تا زمان ثبت تراکنش در بلوک تغییر کنند."
+  ],
+  "post.prompt": [
+    "For example, “Hi, it’s my first time here. How did you find CAW?”",
+    "例：はじめまして。今日初めてこのサイトを訪れました。皆さんはどうやってCAWを知りましたか？",
+    "Por ejemplo, «Hola, es mi primera visita. ¿Cómo conocieron CAW?»",
+    "مثلاً «سلام، اولین بار است که اینجا هستم. شما چطور با CAW آشنا شدید؟»"
+  ],
+  "home.statusDetail": [
+    "Public testing hasn’t started. All 14 decisions are still open. None of the 12 public checks has run. You don’t need a wallet, deposit or payment here.",
+    "一般公開テストは始まっていません。14項目はすべて検討中で、12項目の公開テストはまだ実施していません。このサイトではウォレットの接続や入金、支払いは不要です。",
+    "La prueba pública aún no ha comenzado. Las 14 decisiones siguen abiertas. Ninguna de las 12 comprobaciones públicas se ha realizado. Aquí no necesitas conectar una billetera, depositar ni pagar.",
+    "آزمایش عمومی هنوز شروع نشده است. هر 14 تصمیم در دست بررسی است و هیچ‌یک از 12 بررسی عمومی انجام نشده است. اینجا نیازی به اتصال کیف پول، واریز یا پرداخت نیست."
+  ],
+  "feed.notice": [
+    "All boards are public, including Whispers. Posting here is free. This Journal cannot send private messages or transfer a username NFT.",
+    "「ささやき」を含むすべての掲示板が公開されています。投稿は無料です。ここではダイレクトメッセージの送信やユーザー名NFTの譲渡はできません。",
+    "Todos los foros son públicos, incluso Susurros. Publicar aquí es gratis. Este Diario no permite enviar mensajes privados ni transferir un NFT de nombre de usuario.",
+    "همهٔ تالارها، حتی نجواها، عمومی هستند. ارسال مطلب رایگان است. از این ژورنال نمی‌توان پیام خصوصی فرستاد یا NFT نام کاربری را منتقل کرد."
+  ],
+  "globe.search": [
+    "Find a language",
+    "言語を検索",
+    "Buscar idioma",
+    "جست‌وجوی زبان"
+  ],
+  "globe.none": [
+    "No match. Try a language name in its own script.",
+    "見つかりません。言語名をその言語の表記で入力してみてください。",
+    "Sin resultados. Prueba a escribir el nombre en su idioma original.",
+    "زبانی پیدا نشد. نام زبان را به خط خودش جست‌وجو کنید."
+  ],
+  "globe.draft": [
+    "Translation draft",
+    "翻訳確認中",
+    "Traducción en revisión",
+    "پیش‌نویس ترجمه"
+  ],
+  "globe.source": [
+    "Source language",
+    "表示の原文",
+    "Idioma de origen",
+    "زبان مبدأ"
+  ],
+  "globe.planned": [
+    "Awaiting translations",
+    "翻訳を募集中",
+    "Sin traducir aún",
+    "در انتظار ترجمه"
+  ],
+  "globe.note": [
+    "Your choice stays in this browser. Drafts still need native, financial and privacy review.",
+    "設定はこのブラウザーに保存されます。翻訳は母語話者の確認と、金額やプライバシーに関する独立した確認を待っています。",
+    "Tu elección se guarda en este navegador. Faltan revisiones de hablantes nativos, de importes y de privacidad.",
+    "انتخابتان در همین مرورگر می‌ماند. پیش‌نویس‌ها همچنان به بازبینی گویشوران بومی و بررسی مالی و حریم خصوصی نیاز دارند."
+  ],
+  "globe.help": [
+    "Help translate CAW",
+    "CAWの翻訳に協力する",
+    "Colabora con la traducción",
+    "همکاری در ترجمهٔ CAW"
+  ],
+  "globe.privacy": [
+    "You can read without signing in. Choose a nickname to take part.",
+    "読むだけならログイン不要です。ハンドルネームで参加できます。",
+    "Puedes leer sin iniciar sesión y usar un alias para participar.",
+    "برای خواندن نیازی به ورود نیست. با یک نام مستعار شرکت کنید."
+  ],
+  "globe.details": [
+    "How we handle sign-in information",
+    "ログイン情報の取り扱いについて",
+    "Datos de inicio de sesión",
+    "نحوهٔ استفاده از اطلاعات ورود"
+  ],
+  "globe.exit": [
+    "What deletion removes and what can remain",
+    "削除されるデータと残る可能性のある情報",
+    "Qué se elimina y qué puede quedar",
+    "چه چیزهایی حذف می‌شود و چه چیزهایی ممکن است بماند"
+  ],
+  "globe.leave": [
+    "Download a copy before deleting your profile. Deletion is permanent. Other people’s copies can remain.",
+    "削除する前にデータを保存してください。削除を取り消すことはできません。他の人の手元にコピーが残る場合があります。",
+    "Descarga una copia antes de eliminar tu perfil. La eliminación es irreversible. Pueden quedar copias en manos de otras personas.",
+    "پیش از حذف نمایه نسخه‌ای از داده‌هایتان دریافت کنید. حذف بازگشت‌ناپذیر است و نسخه‌های دیگران ممکن است باقی بمانند."
+  ],
+  "globe.translate": [
+    "Translate",
+    "翻訳する",
+    "Traducir",
+    "ترجمه"
+  ],
+  "globe.original": [
+    "Show original",
+    "原文を表示",
+    "Mostrar original",
+    "نمایش متن اصلی"
+  ],
+  "globe.translated": [
+    "On-device translation · May contain errors",
+    "端末上の翻訳です。誤りが含まれる場合があります。",
+    "Traducción en el dispositivo · Puede contener errores",
+    "ترجمه روی دستگاه انجام شده و ممکن است خطا داشته باشد"
+  ],
+  "globe.local": [
+    "No local translator for this language pair. The original stays here.",
+    "この言語の組み合わせに対応した端末内の翻訳機能がありません。原文を表示したままにします。",
+    "No hay traductor local para estos idiomas. Se conserva el original.",
+    "ترجمهٔ محلی برای این دو زبان در دسترس نیست. متن اصلی باقی می‌ماند."
+  ],
+  "globe.busy": [
+    "Translating on this device…",
+    "端末で翻訳中…",
+    "Traduciendo en este dispositivo…",
+    "در حال ترجمه روی این دستگاه…"
+  ],
+  "globe.from": [
+    "Original language",
+    "原文の言語",
+    "Idioma original",
+    "زبان اصلی متن"
+  ],
+  "globe.to": [
+    "Translate into",
+    "翻訳先",
+    "Traducir al",
+    "ترجمه به"
+  ],
+  "globe.private": [
+    "Only this public post will be translated, using languages already installed in your browser.",
+    "この公開投稿だけを、ブラウザーにインストール済みの言語で翻訳します。",
+    "Solo se traducirá esta publicación pública con los idiomas ya instalados en tu navegador.",
+    "فقط همین مطلب عمومی با زبان‌های نصب‌شده در مرورگرتان ترجمه می‌شود."
+  ],
+  "globe.account": [
+    "Before you transfer a name",
+    "ユーザー名を譲渡する前に",
+    "Antes de transferir un nombre",
+    "پیش از انتقال نام"
+  ],
+  "globe.who": [
+    "Who will receive it?",
+    "誰に譲渡するのか",
+    "¿Quién lo recibirá?",
+    "چه کسی آن را دریافت می‌کند؟"
+  ],
+  "globe.what": [
+    "What goes with it?",
+    "何が引き継がれるのか",
+    "¿Qué se transfiere?",
+    "چه چیزی منتقل می‌شود؟"
+  ],
+  "globe.keep": [
+    "What stays yours?",
+    "自分の手元に何が残るのか",
+    "¿Qué conservas?",
+    "چه چیزی برای شما می‌ماند؟"
+  ],
+  "globe.vary": [
+    "Can the amount change?",
+    "金額が変わる可能性はあるのか",
+    "¿Puede cambiar el importe?",
+    "آیا مبلغ می‌تواند تغییر کند؟"
+  ],
+  "globe.undo": [
+    "Can you undo it?",
+    "譲渡後に取り消せるのか",
+    "¿Se puede deshacer?",
+    "آیا می‌توان آن را برگرداند؟"
+  ],
+  "globe.whoText": [
+    "Check the full recipient address. The person controlling that address will control the name.",
+    "受取人のアドレス全体を確認してください。そのアドレスを管理する人がユーザー名を管理します。",
+    "Comprueba la dirección completa. Quien controle esa dirección controlará el nombre.",
+    "نشانی کامل گیرنده را بررسی کنید. اختیار نام به کسی می‌رسد که آن نشانی را کنترل می‌کند."
+  ],
+  "globe.whatText": [
+    "The username NFT carries control of available credit, stake and unpaid rewards. Don’t add lifetime earnings again. The funded trial excludes private messages.",
+    "ユーザー名NFTと一緒に、利用可能な残高、ステーキング元本、未精算の報酬の管理権が移ります。累計収益は二重に加えません。資金を扱う試作版では非公開メッセージは対象外です。",
+    "Con el NFT pasan el control del saldo disponible, el capital en staking y las recompensas pendientes. No vuelvas a sumar los ingresos históricos. La prueba con fondos excluye los mensajes privados.",
+    "همراه NFT نام کاربری، اختیار اعتبار در دسترس، اصل سهام و پاداش‌های تسویه‌نشده منتقل می‌شود. درآمد کل گذشته را دوباره جمع نکنید. پیام‌های خصوصی در این آزمایش مالی منتقل نمی‌شوند."
+  ],
+  "globe.keepText": [
+    "Your separate wallet assets stay with you. The original author remains on the record.",
+    "個人のウォレットにある別の資産は手元に残り、元の投稿者の記録も変わりません。",
+    "Conservas los activos de tu billetera personal. Se mantiene el registro de la autoría original.",
+    "دارایی‌های جداگانهٔ کیف پول شخصی نزد شما می‌ماند. نام نویسندهٔ اصلی در سابقه حفظ می‌شود."
+  ],
+  "globe.varyText": [
+    "Yes. A reward or withdrawal can change the amount before execution. The trial signature covers control of the account, without fixing its value.",
+    "はい。取引の実行前に報酬や出金で金額が変わることがあります。試作版での署名は管理権の譲渡を承認するもので、金額を固定しません。",
+    "Sí. Una recompensa o un retiro puede cambiar el importe antes de la ejecución. La firma de prueba transfiere el control de la cuenta sin fijar su valor.",
+    "بله. پاداش یا برداشت پیش از اجرا می‌تواند مبلغ را تغییر دهد. امضای آزمایشی برای انتقال اختیار حساب است و ارزش آن را ثابت نمی‌کند."
+  ],
+  "globe.undoText": [
+    "Once final, you cannot reverse the transfer yourself. Getting the name back requires a new transfer by its new owner.",
+    "確定後に自分で取り消すことはできません。元に戻すには、新しい所有者に改めて譲渡してもらう必要があります。",
+    "Una vez confirmada definitivamente, no puedes revertir la transferencia. Para recuperarlo, el nuevo titular tendrá que volver a transferirte el nombre.",
+    "پس از نهایی شدن، خودتان نمی‌توانید انتقال را برگردانید. برای پس گرفتن نام، مالک جدید باید دوباره آن را به شما منتقل کند."
+  ],
+  "globe.proofs": [
+    "Technical details and evidence",
+    "技術情報と検証資料",
+    "Detalles técnicos y pruebas",
+    "جزئیات فنی و شواهد"
+  ],
+  "globe.close": [
+    "Close",
+    "閉じる",
+    "Cerrar",
+    "بستن"
+  ],
+  "globe.back": [
+    "Back to the site",
+    "サイトに戻る",
+    "Volver al sitio",
+    "بازگشت به سایت"
+  ],
+  "globe.notices": [
+    "Public boards only. Whispers is public too.",
+    "「ささやき」を含め、すべての掲示板が公開されています。",
+    "Todos los foros son públicos, incluso Susurros.",
+    "همهٔ تالارها، حتی نجواها، عمومی هستند."
+  ],
+  "globe.budget": [
+    "Try a starting balance (test CAW)",
+    "残高を入力して試す（テスト用CAW）",
+    "Prueba con un saldo inicial (CAW de prueba)",
+    "یک موجودی اولیه را امتحان کنید (CAW آزمایشی)"
+  ],
+  "globe.hint": [
+    "Example only. Enter up to 18 decimal places without digit grouping. Nothing is saved.",
+    "試算専用です。桁区切りなしで小数点以下18桁まで入力できます。内容は保存されません。",
+    "Solo es un ejemplo. Usa hasta 18 decimales sin separar los miles. No se guarda nada.",
+    "فقط برای محاسبهٔ نمونه است. بدون جداکنندهٔ هزارگان و با حداکثر 18 رقم اعشار وارد کنید. چیزی ذخیره نمی‌شود."
+  ],
+  "globe.remaining": [
+    "After these fees",
+    "手数料を引いた残高",
+    "Saldo tras las tarifas",
+    "موجودی پس از کسر کارمزدها"
+  ],
+  "globe.short": [
+    "Amount missing",
+    "不足額",
+    "Cantidad que falta",
+    "مبلغ کسری"
+  ],
+  "globe.invalid": [
+    "Check the decimal separator and number of digits. Don’t use thousands separators.",
+    "小数点と桁数を確認してください。桁区切りは使えません。",
+    "Revisa el separador decimal y el número de cifras. Omite los separadores de miles.",
+    "ممیز و تعداد رقم‌ها را بررسی کنید. از جداکنندهٔ هزارگان استفاده نکنید."
+  ],
+  "globe.quickGuide": [
+    "Guide",
+    "ガイド",
+    "Guía",
+    "راهنما"
+  ],
+  "globe.quickLedger": [
+    "Ledger",
+    "台帳",
+    "Cuentas",
+    "دفتر حساب"
+  ],
+  "globe.quickIntro": [
+    "First steps",
+    "はじめに",
+    "Inicio",
+    "آغاز"
+  ],
+  "globe.quickProof": [
+    "Verify",
+    "検証",
+    "Verificar",
+    "بررسی"
+  ],
+  "globe.smallDraft": [
+    "Draft",
+    "確認中",
+    "Borrador",
+    "پیش‌نویس"
+  ],
+  "globe.offlineScope": [
+    "Check a Sepolia ETH balance using a local proof file. No wallet connection, signing or payment.",
+    "手元の証明ファイルでSepolia ETHの残高を確認できます。ウォレットへの接続、署名、支払いは行いません。",
+    "Comprueba un saldo de ETH de Sepolia con un archivo de prueba local. No se conecta una billetera ni se firman o realizan pagos.",
+    "موجودی ETH در Sepolia را با فایل اثبات روی دستگاهتان بررسی کنید. این صفحه به کیف پول متصل نمی‌شود و امکان امضا یا پرداخت ندارد."
+  ],
+  "globe.offlineHeader": [
+    "Public account",
+    "公開アカウント",
+    "Cuenta pública",
+    "حساب عمومی"
+  ],
+  "globe.offlineAddress": [
+    "Public address",
+    "公開アドレス",
+    "Dirección pública",
+    "نشانی عمومی"
+  ],
+  "globe.offlineSource": [
+    "Account proof file (JSON)",
+    "アカウントの証明ファイル（JSON）",
+    "Archivo de prueba de cuenta (JSON)",
+    "فایل اثبات حساب (JSON)"
+  ],
+  "globe.offlineHelp": [
+    "Use the public block and account proof from your own Sepolia node. Files stay in the tab. Never enter a key or recovery phrase.",
+    "自分のSepoliaノードから取得した公開ブロックとアカウントの証明を使います。ファイルはこのタブ内で処理します。秘密鍵や復元フレーズを入力しないでください。",
+    "Usa el bloque público y la prueba de cuenta de tu propio nodo de Sepolia. El archivo se procesa en esta pestaña. Nunca introduzcas una clave privada ni una frase de recuperación.",
+    "از بلوک عمومی و اثبات حساب گره خودتان در Sepolia استفاده کنید. فایل در همین زبانه پردازش می‌شود. هرگز کلید خصوصی یا عبارت بازیابی را وارد نکنید."
+  ],
+  "globe.offlineGuide": [
+    "Check the block hash through an independent source. Matching a file to its own hash cannot establish finality.",
+    "ブロックハッシュは別の情報源で確認してください。ファイル内のハッシュとの一致だけではファイナリティは確認できません。",
+    "Verifica el hash del bloque con una fuente independiente. Que coincida con el del propio archivo no demuestra la finalidad del bloque.",
+    "هش بلوک را با منبعی مستقل بررسی کنید. تطبیق با هش داخل خود فایل، قطعیت بلوک را اثبات نمی‌کند."
+  ],
+  "globe.offlineFormat": [
+    "File format",
+    "ファイル形式",
+    "Formato del archivo",
+    "ساختار فایل"
+  ],
+  "globe.offlineClear": [
+    "Clear",
+    "クリア",
+    "Borrar",
+    "پاک کردن"
+  ],
+  "globe.offlineRejected": [
+    "No balance verified. Check the file, address and independent block hash. The block must be less than two hours old.",
+    "残高は確認できませんでした。ファイル、アドレス、別途確認したブロックハッシュを確認してください。2時間以内のブロックが必要です。",
+    "No se verificó el saldo. Revisa el archivo, la dirección y el hash del bloque de una fuente independiente. El bloque debe tener menos de dos horas.",
+    "موجودی تأیید نشد. فایل، نشانی و هش بلوک از منبع مستقل را بررسی کنید. از زمان بلوک باید کمتر از دو ساعت گذشته باشد."
+  ],
+  "globe.offlineMatched": [
+    "The ETH balance matches the supplied block hash. Finality depends on your independent source.",
+    "ETHの残高は指定したブロックハッシュと一致しました。ファイナリティの判断は別途確認した情報源に依存します。",
+    "El saldo de ETH coincide con el hash del bloque indicado. La finalidad depende de tu fuente independiente.",
+    "موجودی ETH با هش بلوک واردشده مطابقت دارد. اطمینان از قطعیت به منبع مستقل شما بستگی دارد."
+  ]
+}
