@@ -63,6 +63,10 @@ Record the locale, exact revision and map digest, review date, platform and assi
 4. **Financial and security reviewed** needs an independent bilingual comparison of each critical disclosure, recipient, number, fee, signing scope, recovery warning, privacy claim and error state with the original data and behavior. State any disagreement explicitly.
 5. **Approved for publication** requires the applicable release evidence and a separate decision by the publisher for the exact artifact. Release each locale on its own merits. A change to common code reopens affected checks. A missing critical translation blocks a transaction interface. The website exports have no transaction interface.
 
+## Start with one line
+
+Use the [offline workshop](../reader-review/README.md#contribute-a-few-lines-in-another-language) to propose a single passage, save locally and combine partial suggestions for any of the 25 languages still awaiting their first catalog. The file identifies the exact English text and candidate. Collect conflicting suggestions separately and ask a fluent reader to reconcile them. Do not copy a draft file directly into a published catalog. Use the checks and stages above.
+
 ## Public conversations
 
 Translate applies to visible public text only. Select the source and target. The original and its author remain intact. Show Original discards the view. The adapter checks for a browser translator already available on the device. No remote service, model download or external fallback is requested by this application. If unavailable the reader can keep reading and posting. The automated available-model case uses a local test double. Translation quality and real model availability are separate. No DM text or private keys belong in this feature.

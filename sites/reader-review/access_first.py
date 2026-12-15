@@ -12,7 +12,7 @@ def main():
     preview=Path(sys.argv[1])
     manifest=load_manifest(preview.parent/'separate.json')
     require(manifest['sourceInventory']==check_access.inventory, 'unexpected paired inventory')
-    require(manifest['inventory']=='5aa47862931adec22428a60ca1960038a720caf8e47c5f52bddb4db133b08f14',
+    require(manifest['inventory']=='96db4eb3299879cd224ffc1389f8dde070532f449bad312317334ee4f9924598',
             'unexpected first inventory')
     # The runner hashes SHA256SUMS and all assets before loading a page.
     check_access.inventory=manifest['inventory']

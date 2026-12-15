@@ -1,4 +1,4 @@
-# International reading release 3
+# International reading release 4
 
 **Publication on hold.** This is a separate release of the community website and developer guide. The sites can be built, reviewed and released independently of the funded pilot. Neither site asks a wallet to sign. No DNS change, public testnet, contract deployment, fee collection, shared test identity or migration is in this package.
 
@@ -11,13 +11,13 @@
 - The rectangular panels, foreground guides, topic banners and original themes come through the existing edition build. The builder checks the old inventory, compares every media file and reruns the artwork audit. No images are substituted for another language.
 - Try the fee breakdown with localized numbers. The balance calculation uses integer units down to 10⁻¹⁸ of a token. Invalid precision produces an error. It cannot move any balance.
 - **Every hosted Journal board is public, including Whispers.** A hosted handle is separate from an NFT. Only public post and reply text is eligible for optional translation. Choose the original language and use a browser with a supported local language pair already installed. Otherwise the original stays visible. Show Original restores the text. This path never downloads a model, calls a translation server or handles private messages. Browser support and quality vary.
-- The exported Hunter’s Ledger reads local evidence. A self-consistent file from one provider does not establish a trusted checkpoint. Use an independently authenticated anchor. Test-only funding, sponsorship and recovery remain in the separate loopback rehearsal.
+- The exported Hunter’s Ledger reads local evidence. A self-consistent file from one provider does not establish a trusted checkpoint. Use an independently authenticated anchor. Test-only funding, sponsorship and recovery remain in the separate loopback rehearsal. A block must be **less than two hours old**. A result clears at that limit and is checked again when a page returns to view. The clock belongs to this device. A signed head, when supplied, may expire sooner.
 
 There are 925 IDs per installed catalog. This includes all 871 existing IDs. Twenty-five additional languages have searchable names and no installed text. All new translations are drafts. See [how to correct or add a language](TRANSLATING.md). Primary sources, trial values, hashes and signed bytes stay unchanged.
 
 ## Reproduce the reading sites
 
-Use a fresh LF checkout. These commands run from the repository root. The base is the unchanged #82 head `33f64c8aff428106cf64d8d8c50bf042dec5d27e`. The parent is [#93](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/93) at `5c097ca8fe1f0904e0e502756c5bf51c17d9b8b9`. Use this review’s exact head for release 3. The two paired site inventories differ only in `reading.css`, which adds a desktop scrim behind text. See the [contrast check](../reader-review/ART.md). Keep a clean source copy to compare. Use Node 24.20.0 and Python 3.10.12 for exact comparison. Check the dependency locks before installation. No real account, node endpoint or compiled contracts are required.
+Use a fresh LF checkout. These commands run from the repository root. The base is the unchanged #82 head `33f64c8aff428106cf64d8d8c50bf042dec5d27e`. The parent is [#95](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/95) at `378560011d9d83ee1b6a12033a5866620576fa94`. Use the exact head of this review for release 4. In each 100-file site only `ledger.js`, `i18n.js` and `decisions.html` changed from that paired parent. All artwork, fees and server-side behavior are preserved. See the [contrast check](../reader-review/ART.md). Keep a clean source copy to compare. Use Node 24.20.0 and Python 3.10.12 for exact comparison. Check the dependency locks before installation. No real account, node endpoint or compiled contracts are required.
 
 ~~~sh
 set -eu
@@ -43,7 +43,7 @@ export IPFS_PATH="$work/local-only"
 ipfs --offline init --empty-repo --profile=test
 ipfs --offline dag import --pin-roots=true "$work/first/dist/ledger.car"
 ipfs --offline pin verify --verbose
-cid=bafybeierpe3mjy6p23jwgsg7oncbcbb7t2brnsrvrb7vpe57itsccroa6y
+cid=bafybeicbl5w3d3wgm45v7ajjo3jr65q27sgxp44zsyspe6fu553v623uli
 for file in entry.js index.html vale.webp wallet.css; do
   ipfs --offline cat "/ipfs/$cid/$file" | cmp "$work/first/ledger/$file" -
 done

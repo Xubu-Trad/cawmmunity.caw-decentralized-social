@@ -78,8 +78,8 @@ def offline(browser,origin,width,save):
         data=json.dumps(obj).encode() if isinstance(obj,dict) else obj
         page.locator('#proofFile').set_input_files({'name':'test.json','mimeType':'application/json','buffer':data})
         page.locator('#checkProof').click()
-    def unverified():
-        expect(page.locator('#proof')).to_have_attribute('data-msg','globe.offlineRejected')
+    def unverified(reason='globe.offlineRejected'):
+        expect(page.locator('#proof')).to_have_attribute('data-msg',reason)
         for key in ('eth','address','blockHash','personal','available','stake','owner','epoch'):
             expect(page.locator('#entry-'+key)).to_have_attribute('data-msg','balance.unknown')
     upload(mock)
@@ -105,7 +105,42 @@ def offline(browser,origin,width,save):
     page.locator('#account').fill('0x'+'1'*40)
     upload(mock);unverified()
     page.locator('#account').fill(address)
-    page.evaluate('Date.now=()=>1800007201000')
+    # The old panel kept showing a valid balance at exactly 7200 seconds
+    # while a fresh check of the same file was already refused.
+    def age(seconds):
+        page.evaluate('(ms)=>{Date.now=()=>ms}',(int(mock['block']['timestamp'],16)+seconds)*1000)
+    for lang,wake in [('ja',None),('fa','visibilitychange'),('es','focus'),('en','pageshow')]:
+        switch(page,lang)
+        age(7199)
+        upload(mock)
+        expect(page.locator('#proof')).to_have_attribute('data-msg','globe.offlineMatched')
+        expect(page.locator('#entry-eth')).to_have_text('1.234567890123456789 ETH')
+        age(7200)
+        if wake:
+            page.evaluate("""event=>(event==='visibilitychange'?document:window)
+                         .dispatchEvent(new Event(event))""",wake)
+            assert page.locator('#proof').get_attribute('data-msg')=='balance.stale'
+        unverified('balance.stale')
+        page.locator('#checkProof').click()
+        unverified()
+        if lang=='ja':expect(page.locator('#proof')).to_contain_text('2時間未満')
+    # An input change invalidates the timer. An old callback must not replace
+    # the new result, and returning to a future-dated snapshot clears it.
+    age(7199)
+    upload(mock)
+    expect(page.locator('#proof')).to_have_attribute('data-msg','globe.offlineMatched')
+    page.locator('#trusted').fill('0x'+'5'*64)
+    age(7200)
+    page.evaluate("window.dispatchEvent(new Event('focus'))")
+    expect(page.locator('#proof')).to_be_empty()
+    page.locator('#trusted').fill(chosen)
+    age(0)
+    upload(mock)
+    expect(page.locator('#proof')).to_have_attribute('data-msg','globe.offlineMatched')
+    age(-1)
+    page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    unverified('balance.stale')
+    age(7201)
     upload(mock);unverified()
     page.locator('#seal summary').click()
     page.locator('#signedHead').check()

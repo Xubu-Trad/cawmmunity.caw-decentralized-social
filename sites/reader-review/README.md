@@ -18,6 +18,31 @@ Open the file offline. The selector switches between 日本語, فارسی, Espa
 
 This is an aid for fluent readers. The 29 prioritized messages are not a complete wording review. The compiled language files and script-free comparison under `languages/` remain available as before. Issues, disagreements, incomplete checks and operator limitations all belong in the review.
 
+## Contribute a few lines in another language
+
+The [language register](../reading/languages.json) includes 25 languages with no translations yet. Use the offline workshop for those languages. To suggest a correction in an installed language use the reader above. Both tools use the same 925 English strings. Neither file is installed in the websites.
+
+~~~sh
+a=sites/reader-review
+node --test "$a/contribute.test.mjs"
+node "$a/contribute.mjs" page "$work/CONTRIBUTE.html"
+python3 -B "$a/check_contribute.py" "$work/CONTRIBUTE.html" "$work/contributions.json"
+~~~
+
+Open **CONTRIBUTE.html** locally. Choose the language by its native name. Search for a phrase or text ID. Start with a single passage, then use **Add line**. The script checks fields in braces, number groups, Sepolia, both domains and long hexadecimal identifiers. Select **Unfinished edits** before downloading. Changing language or searching preserves work in this tab. Download each language separately before closing. Open the downloaded JSON here to resume. A differently worded duplicate stops the import and leaves existing lines alone.
+
+Keep private material out of the file. Check the English source, punctuation, subject, amounts, recipient and conditions with another reader. Digit groups alone cannot establish whether an amount is correctly expressed. Leave a disputed line out and record the issue separately. A contribution needs no account or network connection. A recipient can inspect a file without installing the suggestions.
+
+~~~sh
+node sites/reader-review/contribute.mjs inspect "$work/draft.json"
+~~~
+
+Expect status 2 for an incomplete draft with a list of missing IDs. A rejected file returns 1. A complete file that passes the structural checks returns 0. Unchanged lines are listed for human inspection. **Every case remains on hold.** Feedback about the source, local usage, privacy or the fee calculation can be shared separately. See [review stages](../reading/TRANSLATING.md) before preparing a complete catalog.
+
+The earlier Persian example in the manual test sheet was three fractional places short. Check both printed amounts with the parser before an Apple test. No claim of a completed Apple test follows from a correct amount.
+
+The browser exercise downloads and reopens a synthetic line, checks five writing systems or locale variants, restores in-progress edits after changing language and rejects five mismatched or invalid inputs. It compares the file hash at 390 and 1440 CSS pixels in Chromium, Firefox and Linux WebKit. This tests the tool. No browser or human translation claim follows for the empty catalogs.
+
 ## Accessibility tests
 
 After [building in a clean directory](../reading/README.md#reproduce-the-reading-sites) and installing the browser test dependencies, the following commands exercise the offline form and the actual reading pages. Keep outputs from each run. The external library is for local testing only. The site does not load it.
@@ -46,11 +71,21 @@ Complete one line per device, language and website. Keep the before and after re
 | Picker | Search the native name and an accented alias. Type with the native keyboard. Choose the result, cancel a second time, confirm focus and page position. Include a planned language. |
 | Dialog | Open the guide. Confirm usable next and close buttons, no background interaction while open and focus on the trigger after closing. |
 | Text | Zoom to 200%, rotate and use the neutral reading mode. Inspect text over the moon, dark areas and controls. Try reduced motion. Copy the example hash and compare it left to right. |
-| Amounts | Turn on all four example fees. At a starting amount of 41,000 test tokens with one smallest unit added, confirm that one unit remains. Try `41000,000000000000000001` in Spanish and `۴۱۰۰۰٫۰۰۰۰۰۰۰۰۰۰۰۰۰۰۱` in Persian. Switching languages must preserve the amount. Check an extra fraction digit is rejected. |
+| Amounts | Turn on all four example fees. At a starting amount of 41,000 test tokens with one smallest unit added, confirm that one unit remains. Try `41000,000000000000000001` in Spanish and `۴۱۰۰۰٫۰۰۰۰۰۰۰۰۰۰۰۰۰۰۰۰۰۱` in Persian. Switching languages must preserve the amount. Check an extra fraction digit is rejected. |
 | Public Journal | Check every board is described as public, including Whispers. Use synthetic staging text only. Verify Show Original when a local translator is available. |
 | Outcome | PASS_WITHIN_SCOPE, FAIL, INCOMPLETE or NOT_RUN. Include actual reproduction steps and any lost focus, clipping, unreadable labels or mixed-direction text. |
 
 A mobile viewport in a Linux browser is separate evidence from a physical phone. Before releasing either site, see the [per-domain publication checklist](../reading/README.md#release-one-site-at-a-time).
+
+## Estimate the saved identity without a hosting account
+
+A custodian with **previously saved** packages for the two domains can reproduce the expected stored hashes before any new upload. Use the paired and first directories from [the local build](STAGGERED.md). Supply the older guide first. Run from the repository root.
+
+~~~sh
+python3 -B sites/reader-review/estimate.py "$work" "$prior_guide" "$prior_community"
+~~~
+
+Check `priorStoredEstimate` against the hosting service's separate saved record for that older version. A self-computed value alone cannot establish the old version. The estimates reuse only the checked project configuration and the original migration files. They use the new local workers. A changed project, previously saved worker or coordinated change to both copies of either migration must fail. Check that the real data is backed up, recoverable and attached to the intended host separately. Nothing here creates an upload, contacts the service or grants approval. Independent builders can use their own reviewed configurations in a separate build. These pins describe only this pair of hosting projects.
 
 ## Check a saved archive without publishing
 
@@ -60,7 +95,7 @@ Use a local release archive with the exact files reviewed for each hosting proje
 python3 -B sites/reader-review/check_archive.py "$path_to_package" cawmmunity.codes "$saved_content_hash"
 ~~~
 
-Use `cawmmunity.tech` for the community package. Use `predict` for a local estimate before saving. Prediction alone is never a release check. The two copies of each migration must match. The stored representation reconstructed here includes only regular files in name order, with mode 0644, zero timestamps and zero user and group IDs. The uploaded gzip archive has different headers and a different SHA-256. Stop on any unexplained mismatch. Matching these bytes cannot prove which code is serving public requests, establish data recovery or grant consent.
+Use `cawmmunity.tech` for the community package. Use `predict` for a local estimate before saving. Prediction alone is never a release check. The exact project configuration and both copies of each migration must match their prior digests, even if both SQL copies changed together. The stored representation reconstructed here includes only regular files in name order, with mode 0644, zero timestamps and zero user and group IDs. The uploaded gzip archive has different headers and a different SHA-256. Stop on any unexplained mismatch. Matching these bytes cannot prove which code is serving public requests, establish data recovery or grant consent.
 
 ## Journal release evidence
 

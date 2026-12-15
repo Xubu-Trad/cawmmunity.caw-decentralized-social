@@ -12,14 +12,46 @@ def require(condition, detail):
         raise ValueError(detail)
 
 
-def identify(path, domain, candidate):
-    require(path.stat().st_size <= 32_000_000, 'unexpected package size')
-    plan, = (p for p in candidate['sites'] if p['domain'] == domain)
+# Pin the reviewed projects by the digests of their saved configuration files.
+# No host token or project identifier belongs in these public tests.
+PAIR = '0f48b4586ee93bf7cad24f2dafec6e43b89ca66bdc69ff84a773acf7900c2449'
+PROJECT = {
+    'cawmmunity.tech': 'f9cf63af2661a0d931cf6070a85ecc47d8fd031087b12f1b04e6406249aeefe2',
+    'cawmmunity.codes': 'dd1900a292a053ece454f2d14bc2e17e7448c6422f21f51b06e44db40a271309',
+}
+SQL = {
+    '0000_flock.sql': 'fcf7f9898aa39d15987d0b7a5b01be2adb213c0b12f1706db0edd51aa36313dd',
+    '0001_note_photos.sql': 'cf31439f76a722e3faf82c0ed74e2fe297791ce38b743c9632d743e568f9d4c5',
+}
+
+
+def paired():
+    file = Path(__file__).resolve().parents[1] / 'reading' / 'candidate.json'
+    raw = file.read_bytes()
+    require(sha256(raw).hexdigest() == PAIR, 'unexpected paired release')
+    return json.loads(raw)
+
+
+def filenames(domain):
     required = {'dist/.openai/hosting.json', 'dist/server/index.js'}
     if domain == 'cawmmunity.tech':
-        required.update(prefix + filename
-                        for prefix in ('dist/drizzle/', 'dist/.openai/drizzle/')
-                        for filename in ('0000_flock.sql', '0001_note_photos.sql'))
+        required.update(folder + name for folder in ('dist/drizzle/', 'dist/.openai/drizzle/') for name in SQL)
+    return required
+
+
+def check_layout(domain, members):
+    require(set(members) == filenames(domain), 'unexpected package contents')
+    config = members['dist/.openai/hosting.json']
+    require(sha256(config).hexdigest() == PROJECT[domain], 'project or configuration changed')
+    if domain == 'cawmmunity.tech':
+        for name, pin in SQL.items():
+            for folder in ('dist/drizzle/', 'dist/.openai/drizzle/'):
+                require(sha256(members[folder + name]).hexdigest() == pin, 'migration changed')
+
+
+def contents(path, domain):
+    require(path.stat().st_size <= 32_000_000, 'unexpected package size')
+    required = filenames(domain)
     members = {}
     with tarfile.open(path) as package:
         for member in package:
@@ -32,9 +64,13 @@ def identify(path, domain, candidate):
             require(0 < member.size <= limit, 'entry size')
             members[name] = package.extractfile(member).read()
     require(set(members) == required, 'missing file')
-    for name in required:
-        if name.startswith('dist/drizzle/'):
-            require(members[name] == members[name.replace('dist/', 'dist/.openai/')], 'schema mismatch')
+    check_layout(domain, members)
+    return members
+
+
+def compare(domain, candidate, members):
+    check_layout(domain, members)
+    plan, = (p for p in candidate['sites'] if p['domain'] == domain)
     config = json.loads(members['dist/.openai/hosting.json'])
     require(config.get('d1') == plan['database'], 'database binding')
     worker = sha256(members['dist/server/index.js']).hexdigest()
@@ -48,9 +84,13 @@ def identify(path, domain, candidate):
             info.mode = 0o644
             tar.addfile(info, io.BytesIO(data))
     return {'domain': domain, 'worker': worker, 'files': len(members),
-            'upload': 'sha256:' + sha256(path.read_bytes()).hexdigest(),
             'stored': 'sha256:' + sha256(result.getvalue()).hexdigest(),
             'size': result.tell()}
+
+
+def identify(path, domain, candidate):
+    result = compare(domain, candidate, contents(path, domain))
+    return {**result, 'upload': 'sha256:' + sha256(path.read_bytes()).hexdigest()}
 
 
 def main():
@@ -59,8 +99,7 @@ def main():
     p.add_argument('domain', choices=('cawmmunity.tech', 'cawmmunity.codes'))
     p.add_argument('expected', help='sha256:… from the saved version or "predict" before saving')
     args = p.parse_args()
-    manifest = Path(__file__).resolve().parents[1] / 'reading' / 'candidate.json'
-    result = identify(args.archive, args.domain, json.loads(manifest.read_bytes()))
+    result = identify(args.archive, args.domain, paired())
     if args.expected != 'predict':
         require(result['stored'] == args.expected, 'saved representation mismatch')
     print(json.dumps({**result, 'compared': args.expected != 'predict'}))

@@ -385,7 +385,7 @@
   ],
   "globe.offlineRejected": [
     "No balance verified. Check the file, address and independent block hash. The block must be less than two hours old.",
-    "残高は確認できませんでした。ファイル、アドレス、別途確認したブロックハッシュを確認してください。2時間以内のブロックが必要です。",
+    "残高は確認できませんでした。ファイル、アドレス、別途確認したブロックハッシュを確認してください。生成から2時間未満のブロックを指定してください。",
     "No se verificó el saldo. Revisa el archivo, la dirección y el hash del bloque de una fuente independiente. El bloque debe tener menos de dos horas.",
     "موجودی تأیید نشد. فایل، نشانی و هش بلوک از منبع مستقل را بررسی کنید. از زمان بلوک باید کمتر از دو ساعت گذشته باشد."
   ],

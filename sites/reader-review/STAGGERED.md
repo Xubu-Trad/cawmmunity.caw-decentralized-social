@@ -1,6 +1,6 @@
 # Releasing the guide and the community site at different times
 
-**HOLD** · No authorization, migration, wallet action or public release. This directory adds an optional build and review tools to [the reading candidate](../reading/README.md). [Release 3](../reading/README.md) keeps the two link formats from [#93](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/93) and shades the artwork behind text. Use this order for a staggered publication. The earlier instructions for checking one site by itself do not cover the links between versions.
+**HOLD** · No authorization, migration, wallet action or public release. This directory adds an optional build and review tools to [the reading candidate](../reading/README.md). [Release 4](../reading/README.md) keeps the two link formats from [#93](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/93) and the contrast treatment from [#95](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/95). It corrects an expiry mismatch in the Ledger and its Japanese copy. Use this order for a staggered publication. The earlier instructions for checking one site by itself do not cover the links between versions.
 
 People who choose فارسی and follow the guide's Journal link expect to land in the Journal. A paired site sends `#~fa/journal` so the new reader can choose Persian and then open `#journal`. A site still running the previous version does not understand that format. Journal and Boards remain hidden. The account proof section exists on the guide but the marked link fails to address it.
 
@@ -8,16 +8,16 @@ The first site now sends plain section links across domains. When it receives a 
 
 ## Choose a path
 
-The versions below identify immutable saved builds in each site's own project. `A` in the test results means the first site with the compatibility change. `P` indicates the final paired reader. The test names stay independent of hosting numbers. The older drafts, community 12 through 14 and guide 15 through 17, are superseded.
+Only the existing public versions below have hosting numbers. `A` means the first site with the compatibility change. `P` indicates the final paired reader. Guide drafts v15 through v19 and community drafts v12 through v16 are superseded. Never choose those drafts for this release. Match the exact source, worker and stored archive for each new site separately before requesting approval.
 
 | Stage | Guide first · .codes / .tech | Journal first · .codes / .tech |
 | --- | --- | --- |
 | Existing | 14 / 11 | 14 / 11 |
-| First eligible site | **19** / 11 | 14 / **16** |
-| Other site eligible | 19 / **15** | **18** / 16 |
-| Language follows links both ways | **18** / 15 | 18 / **15** |
+| First eligible site | **Guide A** / 11 | 14 / **Community A** |
+| Other site eligible | Guide A / **Community P** | **Guide P** / Community A |
+| Language follows links both ways | **Guide P** / Community P | Guide P / **Community P** |
 
-Select the saved build by project, source and archive hash. The final step intentionally selects an earlier saved version. Never deploy whatever happens to be newest. If only one site has approval, stop after the approved step. Check the other site's current version before each change. If either version has changed, repeat the comparison with the actual pair.
+Select the saved build by project, source and archive hash. A paired version may have a lower saved number than the compatibility version. Never deploy whatever happens to be newest. If only one site has approval, stop after the approved step. Check the other site's current version before each change. If either version has changed, repeat the comparison with the actual pair.
 
 Obtain the site-specific reviews and owner authorization before any change. The [device sheet](README.md) and [review requirements](../reading/QA.md) still apply. The guide has no database. The Journal also requires a private backup and restore on isolated hosting, preserved records, verified login and logout, export, deletion, identity boundary, direct-origin restrictions, provider retention and rollback. Never run these fixtures on hosted data. No operator configuration or private backup belongs in this repository.
 
@@ -25,16 +25,18 @@ For authorized rollback follow the chosen column in reverse. If keeping one site
 
 ## Identify the first release
 
-The only differences from the paired release 3 inventory are the two copies of `i18n.js`. No catalog, fee rule, theme, illustration, ledger file, API or schema change.
+The only differences from the paired release 4 inventory are the two copies of `i18n.js`. No catalog, fee rule, theme, illustration, ledger file, API or schema change.
 
 | SHA-256 | Value |
 | --- | --- |
-| Paired `sites/reading/candidate.json` | `c1193ad07af7e6a9c72ebf1ac54c028c5d3e11766ca963a630cbb00ab507cb9b` |
-| First `separate.json` | `a24b7415e6552c61f989ea3514fc5e9c28a4c31bfbc7a6c1f798aee3cc95df9d` |
-| First `preview/SHA256SUMS` | `5aa47862931adec22428a60ca1960038a720caf8e47c5f52bddb4db133b08f14` |
-| First guide Worker | `315a0687ab8833aee786e1acefbe48e8c80fba93b7dbef159c02de0cb90c6e7f` |
-| First community Worker | `2f8308f65de988ba663717a60efa0e55d89af65038294906bc47559830f41c47` |
-| Expected local transition record | `958af1dee3dcef9ed254421fe643c1f54af42a08bee6ec9fc6dd70f24a55c0cf` |
+| Paired `sites/reading/candidate.json` | `0f48b4586ee93bf7cad24f2dafec6e43b89ca66bdc69ff84a773acf7900c2449` |
+| First `separate.json` | `8a4a9f2b1ace9493c4b0615a080b9f0900bbd63519e11addd5701ede475d6ed8` |
+| First `preview/SHA256SUMS` | `96db4eb3299879cd224ffc1389f8dde070532f449bad312317334ee4f9924598` |
+| First guide Worker | `6a920af0ba699921c73a26dd2d421f9318d5a26a0c64d4cc188a7218fe763c57` |
+| First community Worker | `9985d1773da5b58e13ac9e047c64d6b4c0f66bc65af2da1a66fd17aa9e7a6aeb` |
+| Expected local transition record | `49034ee3e93ef585491170cba3d259f8ec3a52ed87976ea58b3c485764d2d51a` |
+| Paired guide Worker | `82dedde170004e0b19c3375b431a73a625cbbdd7f3395c129eee8e229e3985a6` |
+| Paired community Worker | `0073632b884115c935f732abef69cfb7b8d03f3322c9cfb9f3168e81cf82f060` |
 
 ## Reproduce without a host or real accounts
 

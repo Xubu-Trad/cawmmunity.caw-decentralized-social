@@ -25,7 +25,9 @@ def verify(root):
                 require(key in left,('unknown or duplicate',key))
                 left.remove(key)
                 require(row['engine']==engine and row['version']==versions.setdefault(engine,row['version']),'engine')
-                require(row['servedBy']=='local captures' and not row['additional'] and not row.get('cause'),'capture')
+                require(not row.get('cause'),('incomplete navigation',mode,engine,key,row.get('cause')))
+                require(row.get('servedBy')=='local captures' and row.get('additional')==[],
+                        ('missing or unexpected capture',mode,engine,key))
                 require(row['destinationExists'],'target absent from document')
                 to='https://cawmmunity.'+row['to'][:-2]+'/'
                 goal=row['goal']

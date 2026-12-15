@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-STYLEPIN'; script-src 'sha256-SCRIPTPIN'">
+<title>CAW · Translate a passage</title>
+<style>STYLESHEET</style>
+<header>
+  <div class="rail"><span>CAW &nbsp; / &nbsp; Language workshop</span><span>Offline draft</span></div>
+  <h1>Translate a passage</h1>
+  <p>Help someone read CAW in their language. Start with a single line. Download your work before closing. No account, network or automatic saving.</p>
+</header>
+<main>
+<fieldset id="work">
+  <legend>Choose your text</legend>
+  <div class="controls">
+    <label>Language<select id="language"></select></label>
+    <label>Search text or ID<input id="query" type="search" dir="auto" autocomplete="off"></label>
+    <label>Show<select id="part"><option value="all">All lines</option><option value="open">Not added</option><option value="done">Added</option><option value="editing">Unfinished edits</option></select></label>
+  </div>
+  <label>Text ID<select id="line" dir="ltr"></select></label>
+  <article>
+    <div class="rail"><span>English original</span><bdi id="key" dir="ltr"></bdi></div>
+    <blockquote id="reference" lang="en" dir="ltr"></blockquote>
+    <p id="rule">Preserve the order of digit groups, network names and fields in braces. Keep these fields <bdi id="keep" dir="ltr"></bdi></p>
+    <label for="draft">Your suggestion in <bdi dir="auto" id="locale"></bdi></label>
+    <textarea id="draft" rows="4" maxlength="1600" aria-describedby="rule pending message" spellcheck="false" autocomplete="off"></textarea>
+    <div class="buttons">
+      <button type="button" class="primary" id="add">Add line</button>
+      <button type="button" id="next">Next missing line</button>
+      <button type="button" id="forget">Discard edit or remove line</button>
+    </div>
+    <p role="status" id="message"></p>
+  </article>
+  <div class="rail"><span id="count"></span><progress id="meter" aria-label="Lines added"></progress></div>
+  <p id="pending"></p>
+  <div class="files">
+    <button type="button" id="export" class="primary">Download this language</button>
+    <label>Resume or combine drafts<input id="file" type="file" accept=".json,application/json"></label>
+  </div>
+</fieldset>
+<details>
+  <summary>What is in my file?</summary>
+  <p>Your file includes the chosen language, source hashes, text IDs and your added lines. Open it here again with the same language selected. Identical lines merge. A difference in wording stops the whole import so that you can reconcile it first.</p>
+  <p>Each language has a separate working copy in this tab. Save a separate file for each language. No data is kept here when you leave. Please omit personal data, private messages, wallet details and keys.</p>
+  <p>Check meanings, amounts and recipients with other speakers. Keeping digits does not prove the meaning of a decimal mark. A complete file still needs fluent review, independent financial and privacy checks and tests on real devices. This page has no publication or signing function.</p>
+  <p>English catalog SHA-256</p><code id="hash"></code>
+</details>
+</main>
+<script>APPLICATION</script>
+</html>

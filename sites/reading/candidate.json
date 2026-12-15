@@ -1,14 +1,14 @@
 {
   "format": 1,
-  "name": "international-reading-3",
-  "parent": "5c097ca8fe1f0904e0e502756c5bf51c17d9b8b9",
-  "catalogRegister": "4d4b0a928c15cd800881a5bf1f55256ac5bbc6b17cb61a56237df42cab37790e",
+  "name": "international-reading-4",
+  "parent": "378560011d9d83ee1b6a12033a5866620576fa94",
+  "catalogRegister": "a884e05aea399d681536050d7a1677fb439e9c1fc572d2a717530266d69155bd",
   "sites": [
     {
       "domain": "cawmmunity.codes",
-      "inventory": "8fecdd766b77003a451495860dcc3b762fa147a9bc464d74fdf0883c719cfa86",
+      "inventory": "91155d8a5a192b9d3655d3f4ea0e146b87cfef9e487da0693e93c43e2bc3bf40",
       "assets": 100,
-      "worker": "71887f425798695482eafac6d1917d8a7990ea68043204ba8adc20ccad4de06c",
+      "worker": "82dedde170004e0b19c3375b431a73a625cbbdd7f3395c129eee8e229e3985a6",
       "builder": "6a87b29323eeb16ce0b52f05652acc5802c5497e85de4308a07014d31e3f1092",
       "database": null,
       "upgradedSchema": false,
@@ -17,9 +17,9 @@
     },
     {
       "domain": "cawmmunity.tech",
-      "inventory": "8fecdd766b77003a451495860dcc3b762fa147a9bc464d74fdf0883c719cfa86",
+      "inventory": "91155d8a5a192b9d3655d3f4ea0e146b87cfef9e487da0693e93c43e2bc3bf40",
       "assets": 100,
-      "worker": "1634f4cd55a35f3c89b877daef66c78b1860d5a7372f7d7e34cb8f70f1a50219",
+      "worker": "0073632b884115c935f732abef69cfb7b8d03f3322c9cfb9f3168e81cf82f060",
       "builder": "6a87b29323eeb16ce0b52f05652acc5802c5497e85de4308a07014d31e3f1092",
       "database": "DB",
       "upgradedSchema": false,
@@ -29,18 +29,18 @@
   ],
   "ledger": {
     "blocks": 7,
-    "bytes": 509578,
-    "carSha256": "f583f089c43b0009b8eac3316a09018f4702b2a5866fbaef52b9109ea927901d",
+    "bytes": 510053,
+    "carSha256": "9377457e5a6002c3ae9e2ef9f903927eeb37580f698901bb53a4f767ab31aabe",
     "companion": {
       "files": 203,
-      "inventory": "8fecdd766b77003a451495860dcc3b762fa147a9bc464d74fdf0883c719cfa86",
-      "sha256": "4e94bacd93c2abe4da9d48c42568d698cc6dc7562c2945eddaeb35c8853143a5"
+      "inventory": "91155d8a5a192b9d3655d3f4ea0e146b87cfef9e487da0693e93c43e2bc3bf40",
+      "sha256": "ddcabaf7a5aad71b7b9e6b2d0e7184f0152fd77ab93c2e591a8a4458521ad8a0"
     },
     "files": {
       "entry.js": {
-        "cid": "bafybeiebwxxwwdaw5otakwpvxl444rpeq5wfbwg7yonh3dt3gwqovevnfy",
-        "sha256": "4b03622fc25d563ce27b4b6bf853a53a19aa7edf1f4edd8df6e3ed48e1a6a450",
-        "size": 342427
+        "cid": "bafybeiailc4dttgepckbm4n2oet4bruj47x46agmlo7bokmpmnfxf4ufhq",
+        "sha256": "d42d15b68110d5624d7716143865e186180acc52413ddb3f4389daacbfd18eee",
+        "size": 342902
       },
       "index.html": {
         "cid": "bafkreibm5ptgzletmnlhyl622aoxaobqexf6m32ajlhlic5cdmtzarnkku",
@@ -61,7 +61,7 @@
     "independentOperator": false,
     "independentlyPinned": false,
     "profile": "caw-ledger-unixfs-v1",
-    "root": "bafybeierpe3mjy6p23jwgsg7oncbcbb7t2brnsrvrb7vpe57itsccroa6y",
+    "root": "bafybeicbl5w3d3wgm45v7ajjo3jr65q27sgxp44zsyspe6fu553v623uli",
     "uploaded": false
   },
   "release": "HOLD",
