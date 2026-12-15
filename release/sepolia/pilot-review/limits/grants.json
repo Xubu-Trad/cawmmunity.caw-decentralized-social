@@ -1,0 +1,60 @@
+{
+  "artifact": "7b4032920e82582ff5d5e5cf5957e4f9ead8396e96101a94d823b900efd59bb7",
+  "branches": [
+    {
+      "accepted": 10000,
+      "endRoot": "0x9d024f7cff65f8cb9003882ce938b44023ff8a52fa401ed2971a819e04e86cc6",
+      "finalSum": "20000000000000000000000000000000000",
+      "lastGrantActor": 10000,
+      "lifetimeEarnings": "5000000000000000000000",
+      "receivedAtExit": "40000000000000000000000",
+      "receiverActor": 10001,
+      "receiverClaimed": false,
+      "refused": [
+        "claim/AlreadyClaimed",
+        "claim/ClaimsExhausted",
+        "claim/AlreadyClaimed",
+        "claim/ClaimsExhausted",
+        "claim/AlreadyClaimed",
+        "execute/OWNER_EPOCH",
+        "execute/OWNER_EPOCH",
+        "execute/OWNER_EPOCH",
+        "claim/ClaimsExhausted"
+      ],
+      "registrationSink": "2000000000000000000000000",
+      "remainingCredit": "0",
+      "remainingStake": "0",
+      "stockAfterReturn": "2000000000000000000000000000000"
+    },
+    {
+      "accepted": 10000,
+      "endRoot": "0x5fdada3381b56d7dab9ff594e918cbd3e6d021a3604503c18c5547ff0c5dcc57",
+      "finalSum": "20000000000000000000000000000000000",
+      "lastGrantActor": 10001,
+      "lifetimeEarnings": "5000000000000000000000",
+      "receivedAtExit": "40000000000000000000000",
+      "receiverActor": 10000,
+      "receiverClaimed": false,
+      "refused": [
+        "claim/AlreadyClaimed",
+        "claim/ClaimsExhausted",
+        "claim/AlreadyClaimed",
+        "claim/ClaimsExhausted",
+        "claim/AlreadyClaimed",
+        "execute/OWNER_EPOCH",
+        "execute/OWNER_EPOCH",
+        "execute/OWNER_EPOCH",
+        "claim/ClaimsExhausted"
+      ],
+      "registrationSink": "2000000000000000000000000",
+      "remainingCredit": "0",
+      "remainingStake": "0",
+      "stockAfterReturn": "2000000000000000000000000000000"
+    }
+  ],
+  "offline": true,
+  "sharedGrants": 9999,
+  "sharedRoot": "0x53e3246dd64fcd716138695f96f2ce1725da445b6377cc62ed3599fe68fcd2a5",
+  "testRuntime": "0x00509ca7bafaa5dd4b946522dd8c4c6f341eb73306120262525e0c225263c37f",
+  "unit": "test token base units"
+}
