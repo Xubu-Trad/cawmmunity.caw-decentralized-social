@@ -1,0 +1,533 @@
+{
+  "result": "PASS_WITHIN_SCOPE",
+  "scope": "LOCAL_COST_MODEL",
+  "measuredChain": "local Sepolia rules, Amsterdam",
+  "trials": 3,
+  "rows": [
+    {
+      "label": "TestCaw",
+      "charged": 3877458,
+      "limit": 4966000,
+      "anvil": 609308
+    },
+    {
+      "label": "CawUsernameRegistration",
+      "charged": 9229360,
+      "limit": 11882000,
+      "anvil": 1350604
+    },
+    {
+      "label": "FundedNames",
+      "charged": 14984134,
+      "limit": 19308000,
+      "anvil": 2137282
+    },
+    {
+      "label": "FundedWallet",
+      "charged": 26012895,
+      "limit": 33704000,
+      "anvil": 3688189
+    },
+    {
+      "label": "nightjar grant",
+      "charged": 360756,
+      "limit": 451000,
+      "anvil": 95496
+    },
+    {
+      "label": "nightjar registry approval",
+      "charged": 128321,
+      "limit": 161000,
+      "anvil": 46401
+    },
+    {
+      "label": "nightjar register",
+      "charged": 598761,
+      "limit": 776000,
+      "anvil": 156577
+    },
+    {
+      "label": "nightjar vault approval",
+      "charged": 128321,
+      "limit": 161000,
+      "anvil": 46401
+    },
+    {
+      "label": "nightjar deposit",
+      "charged": 390172,
+      "limit": 515000,
+      "anvil": 123728
+    },
+    {
+      "label": "nightjar stake",
+      "charged": 623232,
+      "limit": 792000,
+      "anvil": 174032
+    },
+    {
+      "label": "daybreak grant",
+      "charged": 262836,
+      "limit": 329000,
+      "anvil": 78396
+    },
+    {
+      "label": "daybreak registry approval",
+      "charged": 128321,
+      "limit": 161000,
+      "anvil": 46401
+    },
+    {
+      "label": "daybreak register",
+      "charged": 500841,
+      "limit": 654000,
+      "anvil": 139477
+    },
+    {
+      "label": "daybreak vault approval",
+      "charged": 128333,
+      "limit": 161000,
+      "anvil": 46413
+    },
+    {
+      "label": "daybreak deposit",
+      "charged": 194344,
+      "limit": 270000,
+      "anvil": 89540
+    },
+    {
+      "label": "daybreak stake",
+      "charged": 757238,
+      "limit": 960000,
+      "anvil": 205618
+    },
+    {
+      "label": "first post",
+      "charged": 550885,
+      "limit": 727000,
+      "anvil": 189805
+    },
+    {
+      "label": "follow",
+      "charged": 463785,
+      "limit": 605000,
+      "anvil": 176125
+    },
+    {
+      "label": "peer publication",
+      "charged": 452241,
+      "limit": 603000,
+      "anvil": 171981
+    },
+    {
+      "label": "handoff",
+      "charged": 161537,
+      "limit": 217000,
+      "anvil": 64233
+    },
+    {
+      "label": "former owner withdrawal",
+      "charged": 37927,
+      "limit": 500000,
+      "anvil": 36327
+    },
+    {
+      "label": "old recipient epoch",
+      "charged": 84932,
+      "limit": 500000,
+      "anvil": 86032
+    },
+    {
+      "label": "like",
+      "charged": 244979,
+      "limit": 344000,
+      "anvil": 133359
+    },
+    {
+      "label": "reCAW",
+      "charged": 244980,
+      "limit": 344000,
+      "anvil": 133360
+    },
+    {
+      "label": "buyer publication",
+      "charged": 9921106,
+      "limit": 12427000,
+      "anvil": 9457106
+    },
+    {
+      "label": "buyer unstake",
+      "charged": 9414396,
+      "limit": 11852000,
+      "anvil": 9352860
+    },
+    {
+      "label": "buyer withdrawal",
+      "charged": 9433237,
+      "limit": 11819000,
+      "anvil": 9327933
+    },
+    {
+      "label": "peer unstake",
+      "charged": 126940,
+      "limit": 199000,
+      "anvil": 79260
+    },
+    {
+      "label": "peer withdrawal",
+      "charged": 85818,
+      "limit": 135000,
+      "anvil": 61178
+    }
+  ],
+  "costs": {
+    "deployer": {
+      "measured": 28090952,
+      "limit": 36156000
+    },
+    "participantWallet": {
+      "measured": 26012895,
+      "limit": 33704000
+    },
+    "seller": {
+      "measured": 2941985,
+      "limit": 3800000
+    },
+    "peer": {
+      "measured": 3590656,
+      "limit": 4765000
+    },
+    "rejectionAllowance": {
+      "measured": 122859,
+      "limit": 1000000
+    },
+    "sponsored": {
+      "measured": 28768739,
+      "limit": 36098000
+    },
+    "creationIncludingOneWallet": {
+      "measured": 54103847,
+      "limit": 69860000
+    },
+    "wholeTrial": {
+      "measured": 89528086,
+      "limit": 115523000
+    },
+    "repeatAfterDeploy": {
+      "measured": 61437134,
+      "limit": 79367000
+    },
+    "threeWithFreshWallets": {
+      "measured": 212402354,
+      "limit": 274257000
+    }
+  },
+  "baseline": "75ef680264974b41949b0d7dce92be7e06fc22109c108e9cb693277c8e4e6bb3",
+  "record": "41a8810c265b92460c09498d1968f6ae54ab891d9711354cf6b1487568939699",
+  "referenceBlock": 12339373,
+  "prices": [
+    {
+      "id": "observed base plus assumed 0.1 gwei tip",
+      "weiPerGas": "100999034",
+      "costWei": {
+        "deployer": {
+          "atMeasured": "2837159016140368",
+          "atLimits": "3651721073304000"
+        },
+        "participantWallet": {
+          "atMeasured": "2627277266543430",
+          "atLimits": "3404071441936000"
+        },
+        "seller": {
+          "atMeasured": "297137643042490",
+          "atLimits": "383796329200000"
+        },
+        "peer": {
+          "atMeasured": "362652787426304",
+          "atLimits": "481260397010000"
+        },
+        "rejectionAllowance": {
+          "atMeasured": "12408640318206",
+          "atLimits": "100999034000000"
+        },
+        "sponsored": {
+          "atMeasured": "2905614848398126",
+          "atLimits": "3645863129332000"
+        },
+        "creationIncludingOneWallet": {
+          "atMeasured": "5464436282683798",
+          "atLimits": "7055792515240000"
+        },
+        "wholeTrial": {
+          "atMeasured": "9042250201868924",
+          "atLimits": "11667711404782000"
+        },
+        "repeatAfterDeploy": {
+          "atMeasured": "6205091185728556",
+          "atLimits": "8015990331478000"
+        },
+        "threeWithFreshWallets": {
+          "atMeasured": "21452432573326036",
+          "atLimits": "27699692067738000"
+        }
+      },
+      "deployerRemainingWei": "2496348278926696000",
+      "combinedCreationHypotheticalRemainingWei": "2492944207484760000"
+    },
+    {
+      "id": "1 gwei",
+      "weiPerGas": "1000000000",
+      "costWei": {
+        "deployer": {
+          "atMeasured": "28090952000000000",
+          "atLimits": "36156000000000000"
+        },
+        "participantWallet": {
+          "atMeasured": "26012895000000000",
+          "atLimits": "33704000000000000"
+        },
+        "seller": {
+          "atMeasured": "2941985000000000",
+          "atLimits": "3800000000000000"
+        },
+        "peer": {
+          "atMeasured": "3590656000000000",
+          "atLimits": "4765000000000000"
+        },
+        "rejectionAllowance": {
+          "atMeasured": "122859000000000",
+          "atLimits": "1000000000000000"
+        },
+        "sponsored": {
+          "atMeasured": "28768739000000000",
+          "atLimits": "36098000000000000"
+        },
+        "creationIncludingOneWallet": {
+          "atMeasured": "54103847000000000",
+          "atLimits": "69860000000000000"
+        },
+        "wholeTrial": {
+          "atMeasured": "89528086000000000",
+          "atLimits": "115523000000000000"
+        },
+        "repeatAfterDeploy": {
+          "atMeasured": "61437134000000000",
+          "atLimits": "79367000000000000"
+        },
+        "threeWithFreshWallets": {
+          "atMeasured": "212402354000000000",
+          "atLimits": "274257000000000000"
+        }
+      },
+      "deployerRemainingWei": "2463844000000000000",
+      "combinedCreationHypotheticalRemainingWei": "2430140000000000000"
+    },
+    {
+      "id": "10 gwei",
+      "weiPerGas": "10000000000",
+      "costWei": {
+        "deployer": {
+          "atMeasured": "280909520000000000",
+          "atLimits": "361560000000000000"
+        },
+        "participantWallet": {
+          "atMeasured": "260128950000000000",
+          "atLimits": "337040000000000000"
+        },
+        "seller": {
+          "atMeasured": "29419850000000000",
+          "atLimits": "38000000000000000"
+        },
+        "peer": {
+          "atMeasured": "35906560000000000",
+          "atLimits": "47650000000000000"
+        },
+        "rejectionAllowance": {
+          "atMeasured": "1228590000000000",
+          "atLimits": "10000000000000000"
+        },
+        "sponsored": {
+          "atMeasured": "287687390000000000",
+          "atLimits": "360980000000000000"
+        },
+        "creationIncludingOneWallet": {
+          "atMeasured": "541038470000000000",
+          "atLimits": "698600000000000000"
+        },
+        "wholeTrial": {
+          "atMeasured": "895280860000000000",
+          "atLimits": "1155230000000000000"
+        },
+        "repeatAfterDeploy": {
+          "atMeasured": "614371340000000000",
+          "atLimits": "793670000000000000"
+        },
+        "threeWithFreshWallets": {
+          "atMeasured": "2124023540000000000",
+          "atLimits": "2742570000000000000"
+        }
+      },
+      "deployerRemainingWei": "2138440000000000000",
+      "combinedCreationHypotheticalRemainingWei": "1801400000000000000"
+    },
+    {
+      "id": "30 gwei",
+      "weiPerGas": "30000000000",
+      "costWei": {
+        "deployer": {
+          "atMeasured": "842728560000000000",
+          "atLimits": "1084680000000000000"
+        },
+        "participantWallet": {
+          "atMeasured": "780386850000000000",
+          "atLimits": "1011120000000000000"
+        },
+        "seller": {
+          "atMeasured": "88259550000000000",
+          "atLimits": "114000000000000000"
+        },
+        "peer": {
+          "atMeasured": "107719680000000000",
+          "atLimits": "142950000000000000"
+        },
+        "rejectionAllowance": {
+          "atMeasured": "3685770000000000",
+          "atLimits": "30000000000000000"
+        },
+        "sponsored": {
+          "atMeasured": "863062170000000000",
+          "atLimits": "1082940000000000000"
+        },
+        "creationIncludingOneWallet": {
+          "atMeasured": "1623115410000000000",
+          "atLimits": "2095800000000000000"
+        },
+        "wholeTrial": {
+          "atMeasured": "2685842580000000000",
+          "atLimits": "3465690000000000000"
+        },
+        "repeatAfterDeploy": {
+          "atMeasured": "1843114020000000000",
+          "atLimits": "2381010000000000000"
+        },
+        "threeWithFreshWallets": {
+          "atMeasured": "6372070620000000000",
+          "atLimits": "8227710000000000000"
+        }
+      },
+      "deployerRemainingWei": "1415320000000000000",
+      "combinedCreationHypotheticalRemainingWei": "404200000000000000"
+    },
+    {
+      "id": "50 gwei",
+      "weiPerGas": "50000000000",
+      "costWei": {
+        "deployer": {
+          "atMeasured": "1404547600000000000",
+          "atLimits": "1807800000000000000"
+        },
+        "participantWallet": {
+          "atMeasured": "1300644750000000000",
+          "atLimits": "1685200000000000000"
+        },
+        "seller": {
+          "atMeasured": "147099250000000000",
+          "atLimits": "190000000000000000"
+        },
+        "peer": {
+          "atMeasured": "179532800000000000",
+          "atLimits": "238250000000000000"
+        },
+        "rejectionAllowance": {
+          "atMeasured": "6142950000000000",
+          "atLimits": "50000000000000000"
+        },
+        "sponsored": {
+          "atMeasured": "1438436950000000000",
+          "atLimits": "1804900000000000000"
+        },
+        "creationIncludingOneWallet": {
+          "atMeasured": "2705192350000000000",
+          "atLimits": "3493000000000000000"
+        },
+        "wholeTrial": {
+          "atMeasured": "4476404300000000000",
+          "atLimits": "5776150000000000000"
+        },
+        "repeatAfterDeploy": {
+          "atMeasured": "3071856700000000000",
+          "atLimits": "3968350000000000000"
+        },
+        "threeWithFreshWallets": {
+          "atMeasured": "10620117700000000000",
+          "atLimits": "13712850000000000000"
+        }
+      },
+      "deployerRemainingWei": "692200000000000000",
+      "combinedCreationHypotheticalRemainingWei": "-993000000000000000"
+    },
+    {
+      "id": "100 gwei",
+      "weiPerGas": "100000000000",
+      "costWei": {
+        "deployer": {
+          "atMeasured": "2809095200000000000",
+          "atLimits": "3615600000000000000"
+        },
+        "participantWallet": {
+          "atMeasured": "2601289500000000000",
+          "atLimits": "3370400000000000000"
+        },
+        "seller": {
+          "atMeasured": "294198500000000000",
+          "atLimits": "380000000000000000"
+        },
+        "peer": {
+          "atMeasured": "359065600000000000",
+          "atLimits": "476500000000000000"
+        },
+        "rejectionAllowance": {
+          "atMeasured": "12285900000000000",
+          "atLimits": "100000000000000000"
+        },
+        "sponsored": {
+          "atMeasured": "2876873900000000000",
+          "atLimits": "3609800000000000000"
+        },
+        "creationIncludingOneWallet": {
+          "atMeasured": "5410384700000000000",
+          "atLimits": "6986000000000000000"
+        },
+        "wholeTrial": {
+          "atMeasured": "8952808600000000000",
+          "atLimits": "11552300000000000000"
+        },
+        "repeatAfterDeploy": {
+          "atMeasured": "6143713400000000000",
+          "atLimits": "7936700000000000000"
+        },
+        "threeWithFreshWallets": {
+          "atMeasured": "21240235400000000000",
+          "atLimits": "27425700000000000000"
+        }
+      },
+      "deployerRemainingWei": "-1115600000000000000",
+      "combinedCreationHypotheticalRemainingWei": "-4486000000000000000"
+    }
+  ],
+  "principalWei": "2500000000000000000",
+  "breakEvenDeployerWeiPerGas": "69144816904",
+  "maximumApprovedWei": "0",
+  "broadcastEnabled": false,
+  "assumptions": [
+    "Independent wallet creation and sponsors do not draw from the deployer.",
+    "Each row takes the highest measured charge and checked limit of three runs.",
+    "Repeats assume new participants, equivalent storage and separate sponsorship. No recovery write is included.",
+    "Sponsorship is one ML-DSA publication, unstake and withdrawal per round. Reserve the full limit at each alternate sponsor.",
+    "Verification reads do not transact. Retries and unrelated transactions need their own review."
+  ],
+  "runSha256": [
+    "643083f15a399e4c92415d915586b7e3db612a41fc398e43a9d186cc68c2b101",
+    "4de8ea0629a5c6b358966fe0003c4095947b0d64b891a4bc44b60906ff5bfbd8",
+    "2bd1f7ded3b481adfe744de7d6f8a7c5d08d1cd62a610685ec585e79e4634941"
+  ]
+}

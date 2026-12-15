@@ -1,0 +1,178 @@
+{
+  "schema": "community-caw-pilot-preparation/1",
+  "sourceCommit": "43e60b5b6f808963944c7a3ae13064eb0fa97d69",
+  "parentCommit": "8db517ff48884b2aa2edaf11fadd989aa448c2f5",
+  "sources": {
+    "tree": "6d4bd13eb77f15b552e2623be63669bf5dbb5912",
+    "files": 3509,
+    "sha256": "23cd36d5861257e305f0fbb4dc714442714f71bceedaff9bbdb8ca9263ddcc8b",
+    "groups": {
+      "(root)": {
+        "files": 10,
+        "sha256": "f1968aad740ef8fae60ac480b4dab2e640dc9fbf0a983588f79d9943a36518ae"
+      },
+      ".github": {
+        "files": 2,
+        "sha256": "d1bdbea5800b33a59b39da6475c71e30d28b232489719f31a77e2218eff11446"
+      },
+      "docs": {
+        "files": 331,
+        "sha256": "082da59a03a05f9e8be602f089508acb4bab10c41fb50a0b3f44439af15acee1"
+      },
+      "evidence": {
+        "files": 1407,
+        "sha256": "a23f4476f7ce775c6d24e7f1e12caa7e4ea46864288fa692a6c2be1ee9903dd6"
+      },
+      "experiments": {
+        "files": 440,
+        "sha256": "9e017adcca36f33823d0fcd20f575086544f24063b87e301021120d44198aec6"
+      },
+      "integration": {
+        "files": 544,
+        "sha256": "b04c877e5b325b6658f904ea58ae23046c4859eb7ed41be29a514b9a3a4df581"
+      },
+      "public": {
+        "files": 23,
+        "sha256": "e3588e9f80cdc87a80ce8eb93680d2128d79cc841d061f792b6a6ae17c647fc9"
+      },
+      "reference": {
+        "files": 75,
+        "sha256": "51ae8edf88cadbbc25f6712433860332c5636a5316e9ee725028207b6ed68eb0"
+      },
+      "release": {
+        "files": 403,
+        "sha256": "fdb919bc3ffd0694b814559182fbd67026cebefe40aaaab522c0c19d8da36e8f"
+      },
+      "scripts": {
+        "files": 17,
+        "sha256": "da346c3ba1d5f8cb26e52f78500ddf4df7142bfc8dddd75370daeb2142f679a1"
+      },
+      "sites": {
+        "files": 153,
+        "sha256": "b8c2a55886be3854cbe4cffca28604d4cb6807ecdb94ded35faca137748ec2be"
+      },
+      "sources": {
+        "files": 7,
+        "sha256": "0f352ef5e0ff04d0735e3c1570cdcfc54c6632f685f1d77076a38a3a17212fa5"
+      },
+      "tests": {
+        "files": 97,
+        "sha256": "8ecde4920fa81ece28fc287cdb58580cdbec90b2082bd4ce726a780915ffcbf8"
+      }
+    },
+    "excludedOutputs": [
+      "release/sepolia/pilot/manifest.json",
+      "release/sepolia/pilot/REPORT.md"
+    ]
+  },
+  "chainId": 11155111,
+  "genesis": "0x25a5cc106eea7138acab33231d7160d69cb777ee0c2c553fcddf5138993e6dd9",
+  "retained": {
+    "funded": "f2008f3e44751403811910d3fd36261bcb1462c26bbc891bd52812476be2c1cc",
+    "wallet": "6c3c37b909a696c3e6f193c6703e15271479a78a44490923686b3b0206ed84c5",
+    "contractRecord": "41a8810c265b92460c09498d1968f6ae54ab891d9711354cf6b1487568939699"
+  },
+  "compiler": {
+    "solc": "0.8.30+commit.73712a01.Emscripten.clang",
+    "soljsonSha256": "3bb491a777f76dff9b2fe73ce29ca20e21a971b59a2f2cf8f73415424f00be06",
+    "openZeppelin": "5.4.0",
+    "ethers": "6.16.0",
+    "verifierRevision": "088fee22dcacfc788fbf79bcc1b62daf4f26a5cf",
+    "lockfilesSha256": {
+      "package-lock.json": "4a78268f921ed8f8fd47aef26b7a13391a8816379a8e35a3a85bd398da4a5511",
+      "registration/package-lock.json": "91fee09b4a4929aa1a0a6089b987afedd4d7b1028914d4eb69574ad91951a1e2"
+    }
+  },
+  "contracts": {
+    "TestCaw": {
+      "creation": "0x29c8dc67f3d57c6c97060b0552358c460987d4a7fa75ff11f4b98b46ffd4ce4c",
+      "template": "0x00509ca7bafaa5dd4b946522dd8c4c6f341eb73306120262525e0c225263c37f",
+      "deployed": null
+    },
+    "CawUsernameRegistration": {
+      "creation": "0x0e5b594c82e4d3eb2a10aea5dd5f06ada4b238452e3d8fdf88d5af156db14d08",
+      "template": "0x28e6d8d8a922e998189416bef8c1e7dafdf6668479539fe806d3a7598a263993",
+      "deployed": null
+    },
+    "FundedNames": {
+      "creation": "0xd17fbe84f47feea697f1b1b8375a7afe34962f38a57880f3014a64d3021d1be6",
+      "template": "0x49a6766a51560fd9667b0f078e431c74056b78927353f48874008f050425a7fd",
+      "deployed": null
+    },
+    "FundedWallet": {
+      "creation": "0x123fcbe74baaebfc7a1a4032090c6d37e1f6e0a7d532aeed484fdb7137730163",
+      "template": "0x9768bb595e2889e4c0f1c3c337842e9b5cbbb09f94d5b98db937ee7a7728bf01",
+      "deployed": null
+    }
+  },
+  "checks": {
+    "funding": {
+      "block": 12339359,
+      "hash": "0x13fa71601e1124af3b8fc4e8765422273a45710a3894ed6e916f11742a2f8aaa",
+      "receiptCount": 162,
+      "transaction": "0x6b6327b497c1f7ed79c8d2ca9193a97f287d7531414ff5905f94e54d5be82a2c",
+      "historicalBalanceWei": "2500000000000000000",
+      "startingRootIndependentlyAuthenticated": false
+    },
+    "fixedRepeatSha256": "3f1e626d6360e071c5cb72192054235c410a82af53c900f818e4a41a47b08abc",
+    "handoff": {
+      "observations": 6,
+      "withdrawals": [
+        "80000000000000000000000",
+        "85000000000000000000000",
+        "76000000000000000000000",
+        "80000000000000000000000",
+        "80000000000000000000000",
+        "80000000000000000000000"
+      ],
+      "compositionChangedAtEqualTotal": 2,
+      "bindingTermsEnforced": false
+    },
+    "addressCheckBlock": 12339930,
+    "gasCeiling": 36156000,
+    "maxApprovedWei": "0",
+    "decisionTable": "61aa278fab184d1daee4861cbdf46e2a151fb413ceaf19b5ee15f4b6d57459a7",
+    "interfaceRights": "924f07b528cff2a985187155186b441069cf08201886b3e3491f0c8a400cf331",
+    "seedChecks": [
+      {
+        "seed": 731,
+        "transactions": 159,
+        "transcript": "ae509710d261893e348100298df5dc8abc88d5ada2fb6cc52b51faca91caea0b"
+      },
+      {
+        "seed": 1653,
+        "transactions": 159,
+        "transcript": "34cbd518528a7239cc57f656ce9fa84bc2c2327780d078ddc6867037d9b4ed3b"
+      },
+      {
+        "seed": 20261214,
+        "transactions": 158,
+        "transcript": "caefe485364681ad0a818fc369a10ceba7ceb9bd6c1bfd009ccf4b81833fc04e"
+      }
+    ],
+    "staticPreview": {
+      "files": 203,
+      "inventory": "e54ff255586da13e1e630e7cd12579a086be93bbdc788e8ac5f5bc47af3792e7",
+      "sha256": "dd318423f7b33c90e5e63dd03a6e28957d3e6ced753457bf0a815237ffdbcd3e"
+    },
+    "readOnlyArchive": {
+      "cid": "bafybeif3ast32hx5dghktbwhxgtojxd4ki3rh3rl4cez2gy3tta5kjnhbm",
+      "sha256": "d931e3285ec4e70c1e05318f590d1db63f42c37a9dd90fa67bcb71da99a95dbe"
+    }
+  },
+  "blockers": [
+    "CANDIDATE_REVIEW_PENDING",
+    "PUBLIC_CLIENT_AND_CHECKPOINT_PENDING",
+    "INDEPENDENT_REPLAY_PENDING",
+    "PUBLIC_DECISIONS_PENDING",
+    "PUBLIC_DEPLOYMENT_MISSING"
+  ],
+  "decisions": "14_OPEN",
+  "publicAcceptance": "0/12 NOT_RUN",
+  "independentReview": "PENDING",
+  "liveWallet": "READ_ONLY",
+  "signatureRequested": false,
+  "publication": false,
+  "deploy": false,
+  "broadcast": false
+}

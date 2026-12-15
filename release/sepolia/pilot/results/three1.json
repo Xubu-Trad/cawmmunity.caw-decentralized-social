@@ -1,0 +1,506 @@
+{
+  "result": "PASS_WITHIN_SCOPE",
+  "scope": "ISOLATED_DIRECT_REHEARSAL",
+  "chainId": 11155111,
+  "submittedPublicly": 0,
+  "independentPeople": 0,
+  "publicAcceptance": "NOT_RUN",
+  "originalStoppedBeforeReplay": true,
+  "localAnvil": true,
+  "replicaSigners": 0,
+  "verifiedTxAndReceiptRoots": 33,
+  "matchingStateRoots": 33,
+  "endAccountProofs": 3,
+  "extraStorageWords": 25,
+  "verifiedLogs": 50,
+  "orderedEventsReexecutedByGeth": true,
+  "recovered": {
+    "names": 3,
+    "posts": 4,
+    "links": 3,
+    "rejections": [
+      29,
+      30
+    ],
+    "moves": 1,
+    "missingTransfer": "REJECTED",
+    "missingStateProof": "REJECTED",
+    "otherAnchor": "REJECTED",
+    "repeatedFromReplica": true
+  },
+  "tableColumns": [
+    "block",
+    "A credit",
+    "B credit",
+    "C credit",
+    "stake",
+    "backing"
+  ],
+  "wholeTestTokens": [
+    [
+      21,
+      79900,
+      79900,
+      79900,
+      300,
+      240000
+    ],
+    [
+      24,
+      79900,
+      79900,
+      79900,
+      300,
+      240000
+    ],
+    [
+      25,
+      49900,
+      106900,
+      82900,
+      300,
+      240000
+    ],
+    [
+      26,
+      47900,
+      108700,
+      83100,
+      300,
+      240000
+    ],
+    [
+      27,
+      43900,
+      111700,
+      84100,
+      300,
+      240000
+    ],
+    [
+      28,
+      43900,
+      111700,
+      84100,
+      300,
+      240000
+    ],
+    [
+      31,
+      38900,
+      114200,
+      86600,
+      300,
+      240000
+    ],
+    [
+      32,
+      38900,
+      114300,
+      86600,
+      200,
+      240000
+    ],
+    [
+      33,
+      38900,
+      0,
+      86600,
+      200,
+      125700
+    ]
+  ],
+  "B": {
+    "direct": 27600,
+    "staking": 11700,
+    "paidToC": 114300,
+    "remaining": 0
+  },
+  "budgets": {
+    "deployer": {
+      "charged": 28090952,
+      "limit": 36156000,
+      "maxWeiAt50Gwei": "1807800000000000000"
+    },
+    "A": {
+      "charged": 4300476,
+      "limit": 5672000,
+      "maxWeiAt50Gwei": "283600000000000000"
+    },
+    "B": {
+      "charged": 2707806,
+      "limit": 4413000,
+      "maxWeiAt50Gwei": "220650000000000000"
+    },
+    "C": {
+      "charged": 2887565,
+      "limit": 3845000,
+      "maxWeiAt50Gwei": "192250000000000000"
+    }
+  },
+  "quote": [
+    {
+      "block": 1,
+      "label": "TestCaw",
+      "ok": true,
+      "anvil": 609308,
+      "charged": 3877458,
+      "execution": 220736,
+      "state": 3751560,
+      "peak": 3877458,
+      "checkedLimit": 4966000
+    },
+    {
+      "block": 2,
+      "label": "CawUsernameRegistration",
+      "ok": true,
+      "anvil": 1350604,
+      "charged": 9229360,
+      "execution": 447616,
+      "state": 9057600,
+      "peak": 9229360,
+      "checkedLimit": 11882000
+    },
+    {
+      "block": 3,
+      "label": "FundedNames",
+      "ok": true,
+      "anvil": 2137282,
+      "charged": 14984134,
+      "execution": 668096,
+      "state": 14778270,
+      "peak": 14984134,
+      "checkedLimit": 19308000
+    },
+    {
+      "block": 4,
+      "label": "claim",
+      "ok": true,
+      "anvil": 95496,
+      "charged": 360756,
+      "execution": 66996,
+      "state": 293760,
+      "peak": 360756,
+      "checkedLimit": 451000
+    },
+    {
+      "block": 5,
+      "label": "registration approval",
+      "ok": true,
+      "anvil": 46401,
+      "charged": 128321,
+      "execution": 30401,
+      "state": 97920,
+      "peak": 128321,
+      "checkedLimit": 161000
+    },
+    {
+      "block": 6,
+      "label": "register",
+      "ok": true,
+      "anvil": 156577,
+      "charged": 598761,
+      "execution": 130777,
+      "state": 489600,
+      "peak": 620377,
+      "checkedLimit": 776000
+    },
+    {
+      "block": 7,
+      "label": "claim",
+      "ok": true,
+      "anvil": 78396,
+      "charged": 262836,
+      "execution": 66996,
+      "state": 195840,
+      "peak": 262836,
+      "checkedLimit": 329000
+    },
+    {
+      "block": 8,
+      "label": "registration approval",
+      "ok": true,
+      "anvil": 46401,
+      "charged": 128321,
+      "execution": 30401,
+      "state": 97920,
+      "peak": 128321,
+      "checkedLimit": 161000
+    },
+    {
+      "block": 9,
+      "label": "register",
+      "ok": true,
+      "anvil": 139477,
+      "charged": 500841,
+      "execution": 130777,
+      "state": 391680,
+      "peak": 522457,
+      "checkedLimit": 654000
+    },
+    {
+      "block": 10,
+      "label": "claim",
+      "ok": true,
+      "anvil": 78396,
+      "charged": 262836,
+      "execution": 66996,
+      "state": 195840,
+      "peak": 262836,
+      "checkedLimit": 329000
+    },
+    {
+      "block": 11,
+      "label": "registration approval",
+      "ok": true,
+      "anvil": 46401,
+      "charged": 128321,
+      "execution": 30401,
+      "state": 97920,
+      "peak": 128321,
+      "checkedLimit": 161000
+    },
+    {
+      "block": 12,
+      "label": "register",
+      "ok": true,
+      "anvil": 139575,
+      "charged": 500939,
+      "execution": 130875,
+      "state": 391680,
+      "peak": 522555,
+      "checkedLimit": 654000
+    },
+    {
+      "block": 13,
+      "label": "deposit approval",
+      "ok": true,
+      "anvil": 46389,
+      "charged": 128309,
+      "execution": 30389,
+      "state": 97920,
+      "peak": 128309,
+      "checkedLimit": 161000
+    },
+    {
+      "block": 14,
+      "label": "deposit",
+      "ok": true,
+      "anvil": 123728,
+      "charged": 390172,
+      "execution": 118028,
+      "state": 293760,
+      "peak": 411788,
+      "checkedLimit": 515000
+    },
+    {
+      "block": 15,
+      "label": "stake",
+      "ok": true,
+      "anvil": 174032,
+      "charged": 623232,
+      "execution": 143632,
+      "state": 489600,
+      "peak": 633232,
+      "checkedLimit": 792000
+    },
+    {
+      "block": 16,
+      "label": "deposit approval",
+      "ok": true,
+      "anvil": 46389,
+      "charged": 128309,
+      "execution": 30389,
+      "state": 97920,
+      "peak": 128309,
+      "checkedLimit": 161000
+    },
+    {
+      "block": 17,
+      "label": "deposit",
+      "ok": true,
+      "anvil": 89528,
+      "charged": 194332,
+      "execution": 118028,
+      "state": 97920,
+      "peak": 215948,
+      "checkedLimit": 270000
+    },
+    {
+      "block": 18,
+      "label": "stake",
+      "ok": true,
+      "anvil": 205618,
+      "charged": 757238,
+      "execution": 179718,
+      "state": 587520,
+      "peak": 767238,
+      "checkedLimit": 960000
+    },
+    {
+      "block": 19,
+      "label": "deposit approval",
+      "ok": true,
+      "anvil": 46389,
+      "charged": 128309,
+      "execution": 30389,
+      "state": 97920,
+      "peak": 128309,
+      "checkedLimit": 161000
+    },
+    {
+      "block": 20,
+      "label": "deposit",
+      "ok": true,
+      "anvil": 89516,
+      "charged": 194320,
+      "execution": 118016,
+      "state": 97920,
+      "peak": 215936,
+      "checkedLimit": 270000
+    },
+    {
+      "block": 21,
+      "label": "stake",
+      "ok": true,
+      "anvil": 213815,
+      "charged": 772635,
+      "execution": 195115,
+      "state": 587520,
+      "peak": 782635,
+      "checkedLimit": 979000
+    },
+    {
+      "block": 22,
+      "label": "post",
+      "ok": true,
+      "anvil": 199966,
+      "charged": 568246,
+      "execution": 216566,
+      "state": 391680,
+      "peak": 608246,
+      "checkedLimit": 761000
+    },
+    {
+      "block": 23,
+      "label": "post",
+      "ok": true,
+      "anvil": 214890,
+      "charged": 597570,
+      "execution": 235890,
+      "state": 391680,
+      "peak": 627570,
+      "checkedLimit": 785000
+    },
+    {
+      "block": 24,
+      "label": "post",
+      "ok": true,
+      "anvil": 207115,
+      "charged": 575395,
+      "execution": 233715,
+      "state": 391680,
+      "peak": 625395,
+      "checkedLimit": 782000
+    },
+    {
+      "block": 25,
+      "label": "follow B",
+      "ok": true,
+      "anvil": 196106,
+      "charged": 498166,
+      "execution": 224406,
+      "state": 293760,
+      "peak": 518166,
+      "checkedLimit": 648000
+    },
+    {
+      "block": 26,
+      "label": "like B",
+      "ok": true,
+      "anvil": 148036,
+      "charged": 266856,
+      "execution": 208936,
+      "state": 97920,
+      "peak": 306856,
+      "checkedLimit": 384000
+    },
+    {
+      "block": 27,
+      "label": "reCAW B",
+      "ok": true,
+      "anvil": 148037,
+      "charged": 266857,
+      "execution": 208937,
+      "state": 97920,
+      "peak": 306857,
+      "checkedLimit": 384000
+    },
+    {
+      "block": 28,
+      "label": "B to C",
+      "ok": true,
+      "anvil": 45761,
+      "charged": 62245,
+      "execution": 73861,
+      "state": 0,
+      "peak": 73861,
+      "checkedLimit": 93000
+    },
+    {
+      "block": 29,
+      "label": "former owner publish",
+      "ok": false,
+      "anvil": 36587,
+      "charged": 38187,
+      "execution": 38187,
+      "state": 0,
+      "peak": 38187,
+      "checkedLimit": 500000
+    },
+    {
+      "block": 30,
+      "label": "former owner withdraw",
+      "ok": false,
+      "anvil": 36327,
+      "charged": 37927,
+      "execution": 37927,
+      "state": 0,
+      "peak": 37927,
+      "checkedLimit": 500000
+    },
+    {
+      "block": 31,
+      "label": "earn after transfer",
+      "ok": true,
+      "anvil": 183340,
+      "charged": 470800,
+      "execution": 217040,
+      "state": 293760,
+      "peak": 510800,
+      "checkedLimit": 639000
+    },
+    {
+      "block": 32,
+      "label": "unstake B",
+      "ok": true,
+      "anvil": 134840,
+      "charged": 238992,
+      "execution": 298740,
+      "state": 0,
+      "peak": 298740,
+      "checkedLimit": 374000
+    },
+    {
+      "block": 33,
+      "label": "withdraw B",
+      "ok": true,
+      "anvil": 68872,
+      "charged": 85818,
+      "execution": 107272,
+      "state": 0,
+      "peak": 107272,
+      "checkedLimit": 135000
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "blocks": 5,
+  "bytes": 392722,
+  "carSha256": "d931e3285ec4e70c1e05318f590d1db63f42c37a9dd90fa67bcb71da99a95dbe",
+  "companion": {
+    "files": 203,
+    "inventory": "e54ff255586da13e1e630e7cd12579a086be93bbdc788e8ac5f5bc47af3792e7",
+    "sha256": "dd318423f7b33c90e5e63dd03a6e28957d3e6ced753457bf0a815237ffdbcd3e"
+  },
+  "files": {
+    "entry.js": {
+      "cid": "bafkreiexgfs2du7eeregdidbmy2ishzy55ezzeojneyofy46hiaxcb4jva",
+      "sha256": "973165a1d3e4244861a0616634891f38ef499c91c96930e2e39e3a01710789a8",
+      "size": 233162
+    },
+    "index.html": {
+      "cid": "bafkreibivyroyy3a2ocllfosbewjel3iybgnx4wjoli6oqgkzb33xetuba",
+      "sha256": "28ae22ec6360d384b595d2092c922f68c04cdbf2c972d1e740cac877bb927408",
+      "size": 1879
+    },
+    "vale.webp": {
+      "cid": "bafkreialvlxc7oaurtclohnavcu3nsrcw3whv3roqdbhmvayb3bwl3hmzy",
+      "sha256": "0baaee2fb8148cc4b71da0a8a9b6ca22b6ec7aee2e80c27654180ec365ececce",
+      "size": 144538
+    },
+    "wallet.css": {
+      "cid": "bafkreib4eiagklnabvhin2rflye232fojeiwpgdd2x5dsqidzlp6cbfkaq",
+      "sha256": "3c2200652da00d4e86ea255e09ade8ae4911679863d5fa394103cadfe104aa04",
+      "size": 12669
+    }
+  },
+  "independentOperator": false,
+  "pinned": false,
+  "profile": "caw-ledger-unixfs-v1",
+  "root": "bafybeif3ast32hx5dghktbwhxgtojxd4ki3rh3rl4cez2gy3tta5kjnhbm",
+  "uploaded": false
+}

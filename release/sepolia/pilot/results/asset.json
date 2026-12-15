@@ -1,0 +1,59 @@
+{
+  "schema": "caw-registration-asset/1",
+  "snapshotSha256": "bf741b09df801a6a5f20574611f1c163672d0070ecfd00efed956eacb3546619",
+  "facts": {
+    "chainId": 1,
+    "base": 15872000,
+    "root": "0xee2e8f6c512ea1039e35ca6c30e540b7452264ca09e65ea212dc3be37370f55c",
+    "verified": [
+      {
+        "sig": 15873157,
+        "att": 15873156,
+        "fin": 15873088,
+        "participants": 512,
+        "finalized": "0xa2434ce6fff2d7177298815125c61ff4028ff888a4c3f0c7d1b9a7ace53a2e74"
+      },
+      {
+        "sig": 15873161,
+        "att": 15873160,
+        "fin": 15873088,
+        "participants": 509,
+        "finalized": "0xa2434ce6fff2d7177298815125c61ff4028ff888a4c3f0c7d1b9a7ace53a2e74"
+      }
+    ],
+    "block": 26632656,
+    "hash": "0x3010a18841a0c2af22642bb813b44bde051ad6b97db87e9a8c7eaa22322e65bc",
+    "stateRoot": "0xc90832cab848f8cf1cb4f805aa86b9966ebebacdad5d13f6fac649247f2aedfb",
+    "token": "0xf3b9569f82b18aef890de263b84189bd33ebe452",
+    "codeHash": "0x6ee560d3e6b1f881a8711e0be0b30a0e8e0cf8b915ce8f75ea05002126c94256",
+    "codeBytes": 2278,
+    "supply": "666666666666666000000000000000000",
+    "supplySlot": 2,
+    "externalRootAuthenticated": false,
+    "live": false
+  },
+  "behavior": {
+    "allowanceAfter": "0",
+    "charge": "1000000000000000000000000",
+    "delegatedZeroRejected": true,
+    "secondDebitRejected": true,
+    "sink": "0xdEAD000000000000000042069420694206942069",
+    "sinkGain": "1000000000000000000000000",
+    "supplyAfter": "666666666666666000000000000000000",
+    "syntheticState": true,
+    "tiersCheckedWholeCAW": [
+      1000000000000,
+      240000000000,
+      60000000000,
+      6000000000,
+      200000000,
+      20000000,
+      10000000,
+      1000000
+    ],
+    "zeroReason": "ERC20: transfer to the zero address",
+    "zeroRejected": true
+  },
+  "publicPayment": false,
+  "ruleAccepted": false
+}

@@ -1,0 +1,232 @@
+{
+  "scope": "HISTORICAL_SEPOLIA",
+  "chainId": 11155111,
+  "checkpoint": {
+    "scope": "HISTORICAL_SEPOLIA",
+    "checkpoint": 11794848,
+    "beacon": "0x9231aa1e0e4d5217b95ec7964922e1eda73a0002587ad2a5c1f3e1a09ca9a62f",
+    "priorSlot": 11794304,
+    "priorRoot": "0x789fa4cf2bdc45e0666c75ef7b2d5da18779d397d032666c5541af062854badc",
+    "policySha256": "cd5af0beaf8360e9b4a4e9c06e48162e97b272459851390433d38664e1733119",
+    "observationSha256": "97571f9a5d23fd918ee75c5096b39eb7ef908910c0acdc26eb7402ccf6c5af74",
+    "executionOrigins": [
+      "https://sepolia.drpc.org",
+      "https://sepolia.gateway.tenderly.co",
+      "https://eth-sepolia-testnet.api.pocket.network"
+    ],
+    "beaconStorageVerified": true,
+    "route": [
+      12337534,
+      12329343,
+      12321152,
+      12315964
+    ],
+    "startingRoot": "0xcb039f9f97e8da8b189d6640c936936c81e97c5d69f0adff6a3045664c646990",
+    "blocks": {
+      "12332195": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+      "12333044": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4"
+    },
+    "committeeRotations": 337,
+    "minimumParticipants": 365,
+    "descendant": {
+      "slot": 11794912,
+      "beacon": "0x4fed9a2c8b2267946b8cad58ce9f34a012ad8713c7fbdca41bc089da5e066817",
+      "block": 12337597,
+      "hash": "0xffe67042d46202a9a550e4585b4b6edda6609fffaed8aba5510374abf7b25e43",
+      "participants": 495,
+      "signatureSlot": 11794977,
+      "path": [
+        12337597,
+        12337536
+      ],
+      "confirmedAncestor": "0x9231aa1e0e4d5217b95ec7964922e1eda73a0002587ad2a5c1f3e1a09ca9a62f"
+    },
+    "operatorIndependenceEstablished": false,
+    "offlineTlsProof": false,
+    "freshTrustFromHistoricalData": false,
+    "signingEnabled": false
+  },
+  "blocks": [
+    {
+      "block": 12332195,
+      "hash": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+      "stateRoot": "0xd045337c7a3924d2bcac1829ffb32a67fa6e44894b17b0188e3cec142ad24170",
+      "transactionsRoot": "0x5056144c5cb7f590917c06ef8e6234d5541be7eee0d581f9e3940eedf644d9a3",
+      "receiptsRoot": "0x5608cf435c531a6a2fea1a5253702688c91f2d254cc9539ab638c25bcc7d04d1",
+      "transactions": 105,
+      "successful": 101,
+      "reverted": 4,
+      "inputSha256": "12ee99a151bb96ca27ecf26e8e7959a1daa717cb1c83fb233f2576f62956ed73",
+      "engines": [
+        "Geth",
+        "Ethrex",
+        "EELS"
+      ],
+      "requestRoot": "0x5a8e4afb5e0f212fbbb69e30b7befb20ee5213848cddb3dad0363061f953e79f",
+      "validationResult": "5a8e4afb5e0f212fbbb69e30b7befb20ee5213848cddb3dad0363061f953e79f01a736aa00000000000115",
+      "binarySha256": "bb40d59c656bb707fcbd146fd2eb2d1e6a5b8792f24618fa8188517cb5defeaf",
+      "receiptEngines": [
+        "Geth",
+        "EELS"
+      ],
+      "receipts": {
+        "matched": 105,
+        "successful": 101,
+        "reverted": 4,
+        "logs": 285,
+        "executionGas": "17974497",
+        "stateGas": "44160390",
+        "cumulativeGas": "60663023",
+        "blockGas": "44160390",
+        "countsByType": [
+          4,
+          0,
+          89,
+          11,
+          1
+        ],
+        "orderedSha256": "7999b7ba5ddf5ec2dfd6498066ae2822de094a6a8291e615b5cf9f4aeaff5af4",
+        "consensusReceiptsVerified": true
+      },
+      "reads": "beacon",
+      "transcriptSha256": "b18d3d75d1eb222e8a056ac76c1651b97ff1faa91a59b2d9bb35fdbf8ed1dafd",
+      "summary": {
+        "previousTime": 1797106272,
+        "previousRoot": "0x8073e88e5594d7331a75c3ef41106b1356c90bce072eab06ea0aa6f83351cf5c",
+        "block": 12332195,
+        "hash": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+        "stateRoot": "0xd045337c7a3924d2bcac1829ffb32a67fa6e44894b17b0188e3cec142ad24170",
+        "timestamp": 1797204564,
+        "parentBeaconBlockRoot": "0xad46d37ad058bc6052902a3ccd8a7af74b1ea609d5ff66d166c8d82a9879a1f9",
+        "beaconStorageVerified": true,
+        "publicCawDeploymentVerified": false
+      },
+      "accounts": {
+        "scope": "BEACON_ROOTS_ONLY",
+        "engines": [
+          "Geth",
+          "EELS"
+        ],
+        "anchors": [
+          [
+            "0x6d6791d496050bdc0fe8e4d1bf11f88d60793274542d7dbd5552bc69d351828f",
+            "0xfb3217d50377fda4cb8366b04bcd21bbffde470e4e1c9db875954f26fb0cda3b"
+          ],
+          [
+            "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+            "0xd045337c7a3924d2bcac1829ffb32a67fa6e44894b17b0188e3cec142ad24170"
+          ]
+        ],
+        "before": 1,
+        "after": 1,
+        "proofs": 2,
+        "slots": 4,
+        "code": 0,
+        "getters": 0,
+        "matched": 2,
+        "orderedSha256": "eebaa76ec31aadd6c019b57541a095a0086db7b5da47e8db232617984b6a187e"
+      }
+    },
+    {
+      "block": 12333044,
+      "hash": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4",
+      "stateRoot": "0x4b211d946d00923c2a317295343235d2eedd285108504b618649fbe5f587e5af",
+      "transactionsRoot": "0x6f35e44c60e1355f9c02a548ee782e250fd6ed48973a28a4611f6d5ee4863c91",
+      "receiptsRoot": "0x5474c6413a3982b34bb7c3203f2c79465402fa296dfa5d0f3ce64d0e01f39300",
+      "transactions": 117,
+      "successful": 114,
+      "reverted": 3,
+      "inputSha256": "9c6de881db021f0730871f7c3eae3f609351354a16992867cf8d91c87eae672d",
+      "engines": [
+        "Geth",
+        "Ethrex",
+        "EELS"
+      ],
+      "requestRoot": "0xfce11d927f03e9c4471920cf61829a3c784f4431685bf5d10d936bc8b9c9226f",
+      "validationResult": "fce11d927f03e9c4471920cf61829a3c784f4431685bf5d10d936bc8b9c9226f01a736aa00000000000115",
+      "binarySha256": "bb40d59c656bb707fcbd146fd2eb2d1e6a5b8792f24618fa8188517cb5defeaf",
+      "receiptEngines": [
+        "Geth",
+        "EELS"
+      ],
+      "receipts": {
+        "matched": 117,
+        "successful": 114,
+        "reverted": 3,
+        "logs": 343,
+        "executionGas": "18720599",
+        "stateGas": "12368520",
+        "cumulativeGas": "30341116",
+        "blockGas": "18720599",
+        "countsByType": [
+          15,
+          1,
+          80,
+          21,
+          0
+        ],
+        "orderedSha256": "cb6383edc94c1e7c419d775cc64f9673ba4d8ab838c1135912a17bd13b943423",
+        "consensusReceiptsVerified": true
+      },
+      "reads": "beacon",
+      "transcriptSha256": "659c6370228ea87041b4f4f4f105db8eb65ed3db99ed9ccd7c2af035e32c76a7",
+      "summary": {
+        "previousTime": 1797117024,
+        "previousRoot": "0x267d73fdf6f282ba1e33aa1112f6e7d841095032159a1e500974ea420316f886",
+        "block": 12333044,
+        "hash": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4",
+        "stateRoot": "0x4b211d946d00923c2a317295343235d2eedd285108504b618649fbe5f587e5af",
+        "timestamp": 1797215316,
+        "parentBeaconBlockRoot": "0x6839d17d809bda984d6f2113ec9c115f2c4e53a2a0ab909d43ec276e72c419c4",
+        "beaconStorageVerified": true,
+        "publicCawDeploymentVerified": false
+      },
+      "accounts": {
+        "scope": "BEACON_ROOTS_ONLY",
+        "engines": [
+          "Geth",
+          "EELS"
+        ],
+        "anchors": [
+          [
+            "0x2e9df447a55e305ebc53c3bc2fe530fb55fd6ecee5b18caf85b4571b93057bc0",
+            "0xa9a3362f8bb218e8b7df148c69f6edf43a906ce3416299784c0939b4146322c6"
+          ],
+          [
+            "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4",
+            "0x4b211d946d00923c2a317295343235d2eedd285108504b618649fbe5f587e5af"
+          ]
+        ],
+        "before": 1,
+        "after": 1,
+        "proofs": 2,
+        "slots": 4,
+        "code": 0,
+        "getters": 0,
+        "matched": 2,
+        "orderedSha256": "fc95180191255cd12911f08f8621e788c6f298fcb0e84de59c5599ce291ab367"
+      }
+    }
+  ],
+  "result": "PASS_WITHIN_SCOPE",
+  "publicCawDeploymentVerified": false,
+  "signingEnabled": false,
+  "deploymentEnabled": false,
+  "source": {
+    "configSha256": "2b7da3daeb7d88a62e0892862a12a49dbd959b66c6968a17322bda0e4d312e11",
+    "sourceSha256": "bc078bbf116f7ceb5d50fa300f5df0015f4d28130546c55455e5895e034f5ac1",
+    "pin": "97571f9a5d23fd918ee75c5096b39eb7ef908910c0acdc26eb7402ccf6c5af74",
+    "slot": 11794848,
+    "root": "0x9231aa1e0e4d5217b95ec7964922e1eda73a0002587ad2a5c1f3e1a09ca9a62f",
+    "finalized": "0xffe67042d46202a9a550e4585b4b6edda6609fffaed8aba5510374abf7b25e43",
+    "earlier": {
+      "root": "0x789fa4cf2bdc45e0666c75ef7b2d5da18779d397d032666c5541af062854badc",
+      "slot": 11794304,
+      "source": "https://api.willow.tech"
+    },
+    "offlineTlsProof": false,
+    "operatorIndependenceEstablished": false,
+    "trustlessBootstrap": false
+  },
+  "publicFundedAccountVerified": false
+}

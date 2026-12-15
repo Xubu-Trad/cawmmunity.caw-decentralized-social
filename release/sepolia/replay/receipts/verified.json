@@ -1,0 +1,165 @@
+{
+  "scope": "HISTORICAL_SEPOLIA",
+  "chainId": 11155111,
+  "checkpoint": {
+    "scope": "HISTORICAL_SEPOLIA",
+    "checkpoint": 11793120,
+    "beacon": "0x82d9ca5d51d6fd077fda6bdc481b2469ee9ba4279087d20e2bcecdde6f2b9ae1",
+    "priorSlot": 11792000,
+    "priorRoot": "0xad337176ed58773e5913430ff6acb3102f43da243dde8f7227ac833a00baaa22",
+    "policySha256": "391b6dfda7ab569ce86ddded6a11e1453182552ab3d43d34fe3453fac10c6d64",
+    "observationSha256": "ad9931ca40e83efc9f1b3c3e6957c6c1ed13a9255cedc66937ebb0308dec9324",
+    "executionOrigins": [
+      "https://sepolia.drpc.org",
+      "https://sepolia.gateway.tenderly.co",
+      "https://eth-sepolia-testnet.api.pocket.network"
+    ],
+    "beaconStorageVerified": true,
+    "route": [
+      12335886,
+      12327695,
+      12319504,
+      12315964
+    ],
+    "startingRoot": "0xcb039f9f97e8da8b189d6640c936936c81e97c5d69f0adff6a3045664c646990",
+    "blocks": {
+      "12332195": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+      "12333044": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4"
+    },
+    "committeeRotations": 337,
+    "minimumParticipants": 365,
+    "descendant": {
+      "slot": 11793248,
+      "beacon": "0x15dfd6291201fc3129df459e2229a696e57bf8a7632bb431abf2597ef5832b1d",
+      "block": 12336004,
+      "hash": "0x207c5ade4ffd1a42e01f305c0e40985bb86a95be6fc01443d12a407b32cfbf7e",
+      "participants": 495,
+      "signatureSlot": 11793313,
+      "path": [
+        12336004,
+        12335888
+      ],
+      "confirmedAncestor": "0x82d9ca5d51d6fd077fda6bdc481b2469ee9ba4279087d20e2bcecdde6f2b9ae1"
+    },
+    "operatorIndependenceEstablished": false,
+    "offlineTlsProof": false,
+    "freshTrustFromHistoricalData": false,
+    "signingEnabled": false
+  },
+  "blocks": [
+    {
+      "block": 12332195,
+      "hash": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+      "stateRoot": "0xd045337c7a3924d2bcac1829ffb32a67fa6e44894b17b0188e3cec142ad24170",
+      "transactionsRoot": "0x5056144c5cb7f590917c06ef8e6234d5541be7eee0d581f9e3940eedf644d9a3",
+      "receiptsRoot": "0x5608cf435c531a6a2fea1a5253702688c91f2d254cc9539ab638c25bcc7d04d1",
+      "transactions": 105,
+      "successful": 101,
+      "reverted": 4,
+      "inputSha256": "12ee99a151bb96ca27ecf26e8e7959a1daa717cb1c83fb233f2576f62956ed73",
+      "engines": [
+        "Geth",
+        "Ethrex",
+        "EELS"
+      ],
+      "requestRoot": "0x5a8e4afb5e0f212fbbb69e30b7befb20ee5213848cddb3dad0363061f953e79f",
+      "validationResult": "5a8e4afb5e0f212fbbb69e30b7befb20ee5213848cddb3dad0363061f953e79f01a736aa00000000000115",
+      "binarySha256": "7c552eee28a78163b6977f9c6e0227c6a38c7cf8687ac578f5a131fb9b1650b0",
+      "receiptEngines": [
+        "Geth",
+        "EELS"
+      ],
+      "receipts": {
+        "matched": 105,
+        "successful": 101,
+        "reverted": 4,
+        "logs": 285,
+        "executionGas": "17974497",
+        "stateGas": "44160390",
+        "cumulativeGas": "60663023",
+        "blockGas": "44160390",
+        "countsByType": [
+          4,
+          0,
+          89,
+          11,
+          1
+        ],
+        "orderedSha256": "7999b7ba5ddf5ec2dfd6498066ae2822de094a6a8291e615b5cf9f4aeaff5af4",
+        "consensusReceiptsVerified": true
+      },
+      "reads": "beacon",
+      "transcriptSha256": "b18d3d75d1eb222e8a056ac76c1651b97ff1faa91a59b2d9bb35fdbf8ed1dafd",
+      "summary": {
+        "previousTime": 1797106272,
+        "previousRoot": "0x8073e88e5594d7331a75c3ef41106b1356c90bce072eab06ea0aa6f83351cf5c",
+        "block": 12332195,
+        "hash": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+        "stateRoot": "0xd045337c7a3924d2bcac1829ffb32a67fa6e44894b17b0188e3cec142ad24170",
+        "timestamp": 1797204564,
+        "parentBeaconBlockRoot": "0xad46d37ad058bc6052902a3ccd8a7af74b1ea609d5ff66d166c8d82a9879a1f9",
+        "beaconStorageVerified": true,
+        "publicCawDeploymentVerified": false
+      }
+    },
+    {
+      "block": 12333044,
+      "hash": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4",
+      "stateRoot": "0x4b211d946d00923c2a317295343235d2eedd285108504b618649fbe5f587e5af",
+      "transactionsRoot": "0x6f35e44c60e1355f9c02a548ee782e250fd6ed48973a28a4611f6d5ee4863c91",
+      "receiptsRoot": "0x5474c6413a3982b34bb7c3203f2c79465402fa296dfa5d0f3ce64d0e01f39300",
+      "transactions": 117,
+      "successful": 114,
+      "reverted": 3,
+      "inputSha256": "9c6de881db021f0730871f7c3eae3f609351354a16992867cf8d91c87eae672d",
+      "engines": [
+        "Geth",
+        "Ethrex",
+        "EELS"
+      ],
+      "requestRoot": "0xfce11d927f03e9c4471920cf61829a3c784f4431685bf5d10d936bc8b9c9226f",
+      "validationResult": "fce11d927f03e9c4471920cf61829a3c784f4431685bf5d10d936bc8b9c9226f01a736aa00000000000115",
+      "binarySha256": "7c552eee28a78163b6977f9c6e0227c6a38c7cf8687ac578f5a131fb9b1650b0",
+      "receiptEngines": [
+        "Geth",
+        "EELS"
+      ],
+      "receipts": {
+        "matched": 117,
+        "successful": 114,
+        "reverted": 3,
+        "logs": 343,
+        "executionGas": "18720599",
+        "stateGas": "12368520",
+        "cumulativeGas": "30341116",
+        "blockGas": "18720599",
+        "countsByType": [
+          15,
+          1,
+          80,
+          21,
+          0
+        ],
+        "orderedSha256": "cb6383edc94c1e7c419d775cc64f9673ba4d8ab838c1135912a17bd13b943423",
+        "consensusReceiptsVerified": true
+      },
+      "reads": "beacon",
+      "transcriptSha256": "659c6370228ea87041b4f4f4f105db8eb65ed3db99ed9ccd7c2af035e32c76a7",
+      "summary": {
+        "previousTime": 1797117024,
+        "previousRoot": "0x267d73fdf6f282ba1e33aa1112f6e7d841095032159a1e500974ea420316f886",
+        "block": 12333044,
+        "hash": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4",
+        "stateRoot": "0x4b211d946d00923c2a317295343235d2eedd285108504b618649fbe5f587e5af",
+        "timestamp": 1797215316,
+        "parentBeaconBlockRoot": "0x6839d17d809bda984d6f2113ec9c115f2c4e53a2a0ab909d43ec276e72c419c4",
+        "beaconStorageVerified": true,
+        "publicCawDeploymentVerified": false
+      }
+    }
+  ],
+  "result": "PASS_WITHIN_SCOPE",
+  "publicCawDeploymentVerified": false,
+  "signingEnabled": false,
+  "deploymentEnabled": false
+}

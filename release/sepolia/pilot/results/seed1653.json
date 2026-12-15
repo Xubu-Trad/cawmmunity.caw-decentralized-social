@@ -1,0 +1,31 @@
+{
+  "result": "PASS_WITHIN_SCOPE",
+  "scope": "SYNTHETIC_LOCAL_FIFO",
+  "seed": 1653,
+  "users": 10,
+  "names": 8,
+  "counters": {
+    "tx": 159,
+    "failures": 2,
+    "blocks": 157,
+    "reads": 7228,
+    "orders": 2,
+    "checks": 115,
+    "moves": 14,
+    "weighted": 62,
+    "publications": 29,
+    "likes": 17,
+    "reposts": 10,
+    "follows": 6,
+    "unstakes": 9,
+    "restakes": 13,
+    "multiName": 1
+  },
+  "trialFees": "399000",
+  "registrationUnits": "8000000",
+  "finalBacking": "0",
+  "finalStake": "0",
+  "finalCredit": "0",
+  "accountingSha256": "34cbd518528a7239cc57f656ce9fa84bc2c2327780d078ddc6867037d9b4ed3b",
+  "independentOperators": false
+}

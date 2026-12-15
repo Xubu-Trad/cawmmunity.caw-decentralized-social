@@ -1,0 +1,1238 @@
+--- a/intro.js
++++ b/intro.js
+@@ -390,7 +390,10 @@
+       const angle=i*TAU/7;
+       mist.drawImage(clouds[i%3],121+Math.sin(angle)*149,121+Math.cos(angle)*149,270,270);
+     }
+-    const motes = Array.from({length:490}, (_, i) => {
++    const compact=matchMedia('(max-width:720px)').matches;
++    // Reduce only the temporary overlay resolution on a stalled compositor.
++    let budget=compact?830000:1620000, previous=null;
++    const motes = Array.from({length:compact?225:490}, (_, i) => {
+       const a = random() * TAU, r = Math.sqrt(random()) * 285;
+       return {x:r * Math.cos(a), y:r * Math.sin(a), a, speed:random(), index:i};
+     });
+@@ -406,7 +409,11 @@
+
+     return t => {
+       const w = screen.clientWidth, h = screen.clientHeight;
+-      const dpr = Math.min(devicePixelRatio, 2, Math.sqrt(1620000 / (w*h)));
++      const frameTime=performance.now();
++      if (previous!==null && frameTime-previous>140) budget=Math.max(245000,Math.floor(budget*.45));
++      previous=frameTime;
++      if(!w || !h) return;
++      const dpr = Math.min(devicePixelRatio, compact?1.6:2, Math.sqrt(budget / (w*h)));
+       const width = Math.round(w * dpr), height = Math.round(h * dpr);
+       if (canvas.width !== width || canvas.height !== height) {
+         canvas.width = width;
+@@ -464,7 +471,7 @@
+         const drift = Math.sin(a + age * 4) * 140 * age;
+         const dx = x * spread + drift + x * age * .42;
+         const dy = y * spread - age * (90 + speed * 320);
+-        if (index < 48 && age > 0 && age < 1) {
++        if (index < (compact?22:48) && age > 0 && age < 1) {
+           const diameter = 60 + age * (240 + speed * 310);
+           ctx.save();
+           ctx.translate(dx, dy);
+@@ -524,9 +531,10 @@
+   function soundState() {
+     sound.hidden = !window.Audio;
+     const live = !muted && !blocked;
+-    const label = live ? 'Mute' : 'Sound on';
++    const t=window.cawLanguage.message;
++    const label = t(live?'theme.mute':'theme.unmute');
+     sound.textContent = label;
+-    sound.title = (blocked ? 'Play crow calls' : label) + ' (M)';
++    sound.title = (blocked ? t('theme.sound') : label) + ' (M)';
+     sound.setAttribute('aria-label',sound.title);
+     sound.setAttribute('aria-pressed', String(live));
+   }
+@@ -586,13 +594,22 @@
+     const draw = sequence(ink);
+     screen.showModal();
+     const start = performance.now();
++    // A slow first paint can skip a whole material on mobile. Reserve one
++    // actual frame for each reveal, without prolonging the six-second exit.
++    let last=-1;
++    const beats=[2.05,2.91,3.85];
+     timer = setTimeout(stop, 6000);
+     function animate(now) {
+       // The first frame timestamp can precede the dialog opening within
+       // the very same paint. Keep wingbeat indices non-negative.
+       const seconds = Math.max(0, now - start) / 1000;
+-      if (seconds >= 4.9) return stop();
+-      draw(seconds);
++      if (seconds>=4.9 && !beats.length) return stop();
++      if (seconds-last>=1/40) {
++        const due=beats.length>0 && seconds>=beats[0];
++        const playhead=due?beats.shift():seconds;
++        draw(playhead);
++        last=playhead;
++      }
+       frame = requestAnimationFrame(animate);
+     }
+     animate(start);
+@@ -606,5 +623,8 @@
+   replay.onclick = play;
+   replay.hidden = false;
+   document.body.dataset.introReady = '';
+-  if (!location.hash && !reduced.matches && !document.documentElement.dataset.reading) play();
++  let optedOut=false;
++  try { optedOut = localStorage.getItem('caw.veil.motion')==='off'; } catch {}
++  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
++  if (!optedOut && !document.hidden && !location.hash && !reduced.matches && !document.documentElement.dataset.reading) play();
+ })();
+--- a/journal.js
++++ b/journal.js
+@@ -23,44 +23,44 @@
+   // Same directory and short codes as the local application. Public links only
+   // open a reading view, a local setup guide, a calculator or the theme picker.
+   const chapters = {
+-    'The Hunt': [
+-      ['jr', 'feed', 'Hunter’s Journal', 'Read the latest posts from every board.', '#journal', 'Open the Journal'],
+-      ['fl', 'following', 'Following', 'Choose Follow beside a name in the Journal to collect their posts and reCAWs in one place.', '#journal/following', 'See who you follow'],
+-      ['th', 'threads', 'Threads', 'Look through the conversations that have already drawn a reply. Pick a post to join its thread.', '#journal/threads', 'Browse conversations'],
+-      ['by', 'conversation', 'By the Lamplight', 'A conversation can branch when someone replies to a reply. Follow @evergreen and @nightowl through a three-post exchange.', '#journal/thread', 'Read the sample conversation'],
+-      ['wd', 'compose', 'Writing Desk', 'A post can be up to 420 characters. The counter above includes spaces and line breaks.', '#journal/receiver-limit', 'Read a 420-character sample'],
+-      ['id', 'profile', 'Hunter’s Record', 'Choose a public name, add a portrait and write a few lines about yourself.', '#journal/profile', 'Open my profile']
++    hunt: [
++      ['jr', 'feed', '#journal'],
++      ['fl', 'following', '#journal/following'],
++      ['th', 'threads', '#journal/threads'],
++      ['by', 'conversation', '#journal/thread'],
++      ['wd', 'compose', '#journal/receiver-limit'],
++      ['id', 'profile', '#journal/profile']
+     ],
+-    'The Workshop': [
+-      ['wk', 'workshop', 'The Workshop', 'The local portal lets you register a name, manage its balance and review transactions on a disposable chain.', 'architecture', 'Read the review version guide'],
+-      ['pm', 'review', 'Payment', 'Review the proposed test fees for posts, likes, reCAWs and follows. The calculator shows how the split changes with each action.', '#explore', 'Try the fee calculator'],
+-      ['cr', 'crossing', 'The Crossing', 'A name can change hands. Before a transfer the sender reviews the recipient, the credit tied to the name and the messages included in the handoff.', '#boards/handoff-review', 'Read the transfer checklist'],
+-      ['ar', 'archive', 'The Archives', 'Explore two saved posts from a local receiver. Open either record to see its transaction hash and the payout split it displayed.', '#journal/receiver', 'Open the saved posts'],
+-      ['wt', 'watch', 'The Watchtower', 'When two versions of a chain disagree, the same signed post can have different payouts. Compare what the two receipts say.', '#receipts', 'Compare the receipts']
++    workshop: [
++      ['wk', 'workshop', 'architecture'],
++      ['pm', 'review', '#explore'],
++      ['cr', 'crossing', '#boards/handoff-review'],
++      ['ar', 'archive', '#journal/receiver'],
++      ['wt', 'watch', '#receipts']
+     ],
+-    'Whispers': [
+-      ['dm', 'messages', 'Whispers', 'This board is public. Discuss how Whispers works here. Encrypted messages are available in the local app.', '#boards/before-transfer', 'See how handoff starts'],
+-      ['bt', 'before-transfer', 'Before transfer', 'The sender checks for locked messages before sealing a snapshot. A relay can withhold messages, so the sender needs to review what the snapshot includes.', '#boards/handoff-review', 'Open transfer review'],
+-      ['fo', 'former-owner', 'Former owner', 'The local client locks the transferred inbox for the former owner. A transfer cannot erase copies someone saved earlier.', '#boards/pending-recovery', 'See the new owner’s view'],
+-      ['no', 'pending-recovery', 'New owner', 'The recipient unlocks the delivery on the receiving device. Moving to a fresh device also requires recovery material.', '#boards/inherited', 'See recovery requirements'],
+-      ['sh', 'shared-history', 'Share history', 'In a new chat, a participant with access to older messages can share their keys with the other participant’s new device.', '#boards/inherited', 'Compare with snapshot recovery'],
+-      ['rc', 'inherited', 'Recovered', 'The current owner uses the wallet and recovery code to open a saved snapshot. Holding the username NFT alone supplies no decryption key.', '#boards/saved', 'See what happens next'],
+-      ['at', 'saved', 'After transfer', 'The new owner checks that the inbox opens and prepares fresh recovery material. A later transfer starts a new handoff.', '#boards/third-owner', 'Follow the next handoff']
++    messages: [
++      ['dm', 'messages', '#boards/before-transfer'],
++      ['bt', 'before-transfer', '#boards/handoff-review'],
++      ['fo', 'former-owner', '#boards/pending-recovery'],
++      ['no', 'pending-recovery', '#boards/inherited'],
++      ['sh', 'shared-history', '#boards/inherited'],
++      ['rc', 'inherited', '#boards/saved'],
++      ['at', 'saved', '#boards/third-owner']
+     ],
+-    'Succession': [
+-      ['tr', 'handoff-review', 'Transfer review', 'Check the recipient address through a second channel. Confirm the username, ownership epoch, balance, message count and destination device before signing.', '#boards/handoff-history', 'See the receiving side'],
+-      ['dr', 'handoff-receipt', 'Delivery retry', 'If delivery stops after the transfer, the sender can retry the encrypted delivery from the original device without transferring the NFT twice.', '#boards/attested', 'Check the delivery'],
+-      ['in', 'handoff-history', 'Inherited inbox', 'The receiving device checks the handoff signatures and original message packets before displaying the delivered history.', '#boards/confirmed', 'See the recipient check'],
+-      ['sr', 'confirmed', 'Signed by recipient', 'After opening the inherited snapshot, the recipient can sign a receipt to confirm the delivery.', '#boards/attested', 'See the sender check'],
+-      ['cs', 'attested', 'Checked by sender', 'The sender can return to the original device and check the last delivery against the recipient’s signed receipt.', '#boards/confirmed', 'See the recipient’s role'],
+-      ['ef', 'archive-recovery', 'Encrypted file', 'A browser-bound backup belongs to its original browser. The portable recovery path uses a separate recovery code on a new device.', '#boards/inherited', 'See recovery requirements'],
+-      ['iii', 'third-owner', 'Third owner', 'Each new owner needs a fresh handoff. After receiving the name, the next owner should check the inbox and make a new backup.', '#boards/before-transfer', 'Review the next transfer']
++    succession: [
++      ['tr', 'handoff-review', '#boards/handoff-history'],
++      ['dr', 'handoff-receipt', '#boards/attested'],
++      ['in', 'handoff-history', '#boards/confirmed'],
++      ['sr', 'confirmed', '#boards/attested'],
++      ['cs', 'attested', '#boards/confirmed'],
++      ['ef', 'archive-recovery', '#boards/inherited'],
++      ['iii', 'third-owner', '#boards/before-transfer']
+     ],
+-    'Visions': [
+-      ['ck', 'flock', 'The flock', 'In the local Journal, tapping the banner replays the flight of three digital crows. The public Journal uses the artwork of your selected theme.', '#journal', 'Visit the Journal'],
+-      ['sk', 'flight', 'In flight', 'The local Journal’s three crows trace the CAW emblem. The newer local app lets you replay their flight across the banner.', '#journal', 'Visit the Journal'],
+-      ['co', 'palette', 'Colors', 'Choose a preset to change the artwork and accent color across the Journal and Boards.', 'theme', 'Choose a theme'],
+-      ['ct', 'custom', 'Custom theme', 'Open Create your own theme to pair an illustration with your choice of paper and accent. Give it a name to save it in this browser.', 'theme', 'Design a theme']
++    visions: [
++      ['ck', 'flock', '#journal'],
++      ['sk', 'flight', '#journal'],
++      ['co', 'palette', 'theme'],
++      ['ct', 'custom', 'theme']
+     ]
+   };
+   return {posts, thread, receiver, chapters};
+@@ -71,13 +71,13 @@
+   const hero = document.querySelector('[data-scene-art]');
+   const companion = document.querySelector('.passage img');
+   const guide = document.querySelector('header .switch');
+-  const homeTitle = document.title;
++  const {label:L, bind, count:formatCount, refresh, title:updateTitle} = window.cawLanguage;
+   const app = 'integration/local-console/registration/';
+   const source = 'https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/8227fafe294509e6207565b59884ed52b2b85e87/';
+   const groups = [
+-    ['journal/samples', 'Sample feed', posts, 'Sample posts from the browser simulation. All three names are fictional.', 'public/fixtures.json'],
+-    ['journal/thread', 'Conversation', thread, 'A scripted conversation from the desktop and mobile app test.'],
+-    ['journal/receiver', 'Saved posts', receiver, 'Two posts captured by a second reader on a local test chain. Payouts reflect that saved history.', app + 'samples/signed-receiver-feed/result.json']
++    ['journal/samples', 'samples', posts, 'public/fixtures.json'],
++    ['journal/thread', 'thread', thread],
++    ['journal/receiver', 'receiver', receiver, app + 'samples/signed-receiver-feed/result.json']
+   ];
+   const views = new Map();
+   for (const id of ['journal', 'boards']) {
+@@ -107,20 +107,20 @@
+   function entry(post, detail = false) {
+     const index = thread.indexOf(post);
+     const reply = index > 0 ? `<span>↳ @${thread[index - 1].author}</span>` : '';
+-    const label = post.payouts ? 'Test chain' : index >= 0 ? 'Test script' : 'Simulation';
++    const label = L(post.payouts ? 'sample.chain' : index >= 0 ? 'sample.script' : 'sample.sim');
+     const full = detail || post.text.length < 420;
+     const record = detail && post.payouts ? `<dl class="reader-record">
+-      <dt>Transaction hash</dt><dd>${post.hash}</dd>
+-      ${post.payouts.map((amount, i) => `<dt>Staker ${i ? 'B' : 'A'}</dt><dd>${amount.toLocaleString('en-US')} test CAW</dd>`).join('')}
+-      </dl>${post === receiver[0] ? '<a href="#receipts">Compare both histories →</a>' : ''}` : '';
++      <dt data-msg="sample.hash"></dt><dd translate="no">${post.hash}</dd>
++      ${post.payouts.map((amount, i) => `<dt>${L('sample.staker',{id:i?'B':'A'})}</dt><dd translate="no">${formatCount(amount)} ${L('sample.testUnit')}</dd>`).join('')}
++      </dl>${post === receiver[0] ? '<a href="#receipts" data-msg="sample.compare"></a>' : ''}` : '';
+     const route = index >= 0 ? 'thread' : post.id;
+     return `<article class="reader-entry" data-entry="${post.id}">
+       <div class="reader-byline">
+         <a href="#journal/author/${post.author}">@${post.author}</a>${reply}<small>${label}</small>
+       </div>
+-      <p dir="auto" data-body="${post.id}"></p>
++      <p dir="auto" lang="en" translate="no" data-body="${post.id}"></p>
+       ${record}
+-      ${!detail ? `<a class="reader-open" href="#journal/${route}">${full ? (post.payouts ? 'View receipt' : index >= 0 ? 'Read conversation' : 'View post') : 'Read all 420 characters'} →</a>` : ''}
++      ${!detail ? `<a class="reader-open" href="#journal/${route}">${L(full ? (post.payouts ? 'sample.receipt' : index >= 0 ? 'sample.conversation' : 'sample.post') : 'sample.all')} →</a>` : ''}
+     </article>`;
+   }
+
+@@ -128,60 +128,59 @@
+     const author = path.startsWith('journal/author/') && path.slice('journal/author/'.length);
+     const group = groups.find(([key, , sample]) => key === path ||
+       sample.some(p => p.author === author || path === 'journal/' + p.id)) || groups[0];
+-    const [key, , items, note, file] = group;
++    const [key, sample, items, file] = group;
+     const post = items.find(p => path === 'journal/' + p.id);
+     const profile = items.filter(p => p.author === author);
+     const visible = post ? [post] : profile.length ? profile : items;
+     const conversation = items === thread && !profile.length;
+-    const title = profile.length ? '@' + profile[0].author : post ? 'Post by @' + post.author : 'Hunter’s Journal';
++    const title = profile.length ? '@' + profile[0].author : post ? L('sample.author',{name:post.author}) : L('feed.title');
+     const tabs = groups.map(([route, label]) =>
+-      `<a href="#${route}" ${route === key ? 'aria-current="page"' : ''}>${label}</a>`).join('');
+-    return [title, `<nav class="reader-tabs" aria-label="Journal samples">${tabs}</nav>
++      `<a href="#${route}" ${route === key ? 'aria-current="page"' : ''} data-msg="sample.${label}"></a>`).join('');
++    return [title, `<nav class="reader-tabs" data-access="feed.samples">${tabs}</nav>
+       <div class="reader-grid">
+         <div class="reader-feed${conversation ? ' reader-thread' : ''}">
+-          <p class="reader-note">${note}</p>
++          <p class="reader-note" data-msg="sample.info.${sample}"></p>
+           ${visible.map(p => entry(p, Boolean(post) || conversation)).join('')}
+         </div>
+         <aside class="reader-aside">
+-          <h2>${conversation ? 'Public replies' : 'About this sample'}</h2>
+-          <p>${conversation ? 'Every reply is a public post that refers to an earlier one. This example has two replies.' :
+-            items === receiver ? 'Open a receipt for the recorded payout in test CAW. The longer post tests the 420-character limit.' :
+-            'These examples are fictional. Return to the public Journal to post or follow someone.'}</p>
+-          ${file ? `<a href="${source + file}">View source on GitHub ↗</a>` : '<a href="#boards/threads">How replies work →</a>'}
+-          <a href="#boards">Browse all boards →</a>
++          <h2 data-msg="sample.title"></h2>
++          <p data-msg="${conversation?'sample.reply':items===receiver?'sample.long':'sample.live'}"></p>
++          ${file ? `<a href="${source + file}" data-msg="sample.source"></a>` : '<a href="#boards/threads" data-msg="sample.how"></a>'}
++          <a href="#boards" data-msg="directory.back"></a>
+         </aside>
+       </div>`];
+   }
+
+-  const directoryLink = ([code, id, title]) =>
+-    `<a data-topic="${id}" href="${id === 'feed' ? '#journal' : '#boards/' + id}"><span>/${code}/</span> ${title}</a>`;
++  const directoryLink = ([code, id]) =>
++    `<a data-code="${code}" data-topic="${id}" href="${id === 'feed' ? '#journal' : '#boards/' + id}"><span> /${code}/ </span> ${L('board.'+id)}</a>`;
+
+   function boards(path) {
+     for (const [chapter, rows] of Object.entries(chapters)) {
+       const topic = rows.find(row => path === 'boards/' + row[1]);
+       if (!topic) continue;
+-      const [code, , title, summary, target, label] = topic;
++      const [code, id, target] = topic;
++      const label = L('link.'+id);
+       const action = target === 'theme' ? `<button type="button" data-reader-theme>${label}</button>` :
+         target.startsWith('#') ? `<a href="${target}">${label} →</a>` :
+         `<a data-guide="${target}">${label} →</a>`;
+-      return [title, `<div class="reader-grid">
++      return [L('board.'+id), `<div class="reader-grid">
+         <div class="reader-topic">
+-          <div class="eyebrow">${chapter} &nbsp; /${code}/</div>
+-          <p>${summary}</p>${action}
+-          <a href="#boards">← All boards</a>
++          <div class="eyebrow">${L('directory.'+chapter)} &nbsp; /${code}/</div>
++          <p data-msg="about.${id}"></p>${action}
++          <a href="#boards" data-msg="directory.back"></a>
+         </div>
+-        <aside class="reader-aside"><h2>More in ${chapter}</h2>
++        <aside class="reader-aside"><h2 data-msg="directory.more"></h2>
+           ${rows.filter(row => row !== topic).map(directoryLink).join('')}
+         </aside></div>`];
+     }
+     const chaptersHtml = Object.entries(chapters).map(([name, rows]) =>
+-      `<section class="reader-chapter"><h2>${name}</h2>${rows.map(directoryLink).join('')}</section>`);
+-    return ['Hunter’s Boards', `<p class="reader-note"><a href="#journal/general">General discussion</a> · New here? Ask a question, offer an idea or tell us what was confusing.</p><div class="reader-search">
+-        <label for="board-search">Find a topic</label>
+-        <input type="search" id="board-search" placeholder="Name or short code" autocomplete="off">
++      `<section class="reader-chapter"><h2>${L('directory.'+name)}</h2>${rows.map(directoryLink).join('')}</section>`);
++    return [L('directory.title'), `<p class="reader-note"><a href="#journal/general" data-msg="nav.general"></a> · ${L('directory.new')}</p><div class="reader-search">
++        <label for="board-search" data-msg="directory.search"></label>
++        <input type="search" id="board-search" data-hint="directory.hint" autocomplete="off">
+         <span role="status"></span>
+       </div>
+-      <nav class="reader-index" aria-label="Topic directory">${chaptersHtml.join('')}</nav>`];
++      <nav class="reader-index" data-access="directory.index">${chaptersHtml.join('')}</nav>`];
+   }
+
+   function filterBoards(input) {
+@@ -191,25 +190,27 @@
+     for (const chapter of panel.querySelectorAll('.reader-chapter')) {
+       let visible = 0;
+       for (const link of chapter.querySelectorAll('a')) {
+-        link.hidden = !link.textContent.toLowerCase().includes(query);
++        link.hidden = !window.cawLanguage.search('board.'+link.dataset.topic, '/' + link.dataset.code + '/', query);
+         if (!link.hidden) visible++;
+       }
+       chapter.hidden = !visible;
+       count += visible;
+     }
+-    panel.querySelector('[role=status]').textContent = count ? count + (count === 1 ? ' topic' : ' topics') : 'No topics found';
++    const result=panel.querySelector('.reader-search [role=status]');
++    if (count) bind(result,'directory.count',{total:formatCount(count)});
++    else bind(result,'directory.none');
+   }
+
+   function localOption(id, path) {
+     const feed = id === 'journal';
+     const topic = Object.values(chapters).flat().find(row => 'boards/' + row[1] === path);
+     const route = feed ? '#feed' : topic ? '#/board/' + topic[1] : '#/boards';
+-    return `<div class="reader-local">
+-      <div><strong>For developers running the app on this device</strong>
+-        <small>First <a data-guide="architecture">set up the local EVM</a>. This link opens your own computer at 127.0.0.1. NFT names, test balances and encrypted messages stay separate from this website.</small></div>
+-      <label>Port <input type="number" min="1024" max="65535" value="34736" id="evm-port"></label>
+-      <a data-evm="${route}" href="http://127.0.0.1:34736/${route}" target="_blank" rel="noopener noreferrer">Open EVM ${feed ? 'Journal' : 'Boards'}</a>
+-    </div>`;
++    return `<details class="developer-link"><summary data-msg="directory.local"></summary>
++      <div class="reader-local"><div><a data-guide="architecture" data-msg="directory.setup"></a>
++      <small data-msg="directory.computer"></small></div>
++      <label>${L('directory.port')} <input type="number" min="1024" max="65535" value="34736" id="evm-port"></label>
++      <a data-evm="${route}" href="http://127.0.0.1:34736/${route}" target="_blank" rel="noopener noreferrer" data-msg="directory.open"></a>
++      </div></details>`;
+   }
+
+   function render() {
+@@ -223,7 +224,7 @@
+     }
+     main.classList.toggle('reading', Boolean(panel));
+     if (!panel) {
+-      document.title = homeTitle;
++      updateTitle();
+       (document.getElementById(path) || document.body).scrollIntoView();
+       return;
+     }
+@@ -232,27 +233,41 @@
+     const live = id === 'journal' && ['', 'post', 'profile', 'u', 'following', 'threads', 'general'].includes(part);
+     const scene = id === 'boards' ? board?.[1] || 'boards' :
+       ({u:'profile',profile:'profile',post:'thread',author:'profile',thread:'thread',threads:'threads',following:'following',receiver:'archive'})[part] || 'feed';
+-    const [title, content] = live ? [part === 'general' ? 'General discussion' : part === 'profile' ? 'Your profile' : part === 'post' ? 'Conversation' : 'Hunter’s Journal', ''] :
++    const [title, content] = live ? [L(part === 'general' ? 'nav.general' : part === 'profile' ? 'profile.title' : part === 'post' ? 'feed.conversation' : 'feed.title'), ''] :
+       id === 'journal' ? journal(path) : boards(path);
+     panel.hidden = false;
+     panel.innerHTML = `<div class="reader-banner">
+         <img alt="" data-topic="${scene}">
+-        <div class="kicker">${id==='journal' && !live ? 'Archive · Test samples' : 'Community · Public alpha'}</div>
++        <div class="kicker" data-msg="${id==='journal' && !live ? 'sample.test' : 'directory.public'}"></div>
+         <h1 tabindex="-1">${title}</h1>
+       </div>
+       ${live || (id === 'boards' && board) ? '<div class="commons" aria-live="polite"></div>' : ''}
+       ${content}
+-      <p class="reader-note"><a href="#welcome">Reading view &amp; first steps</a> · <a href="#privacy">Privacy &amp; leaving</a></p>
++      <p class="reader-note"><a href="#welcome" data-msg="nav.first"></a> · <a href="#privacy" data-msg="nav.privacy"></a></p>
+       ${part==='general' ? '' : localOption(id, path)}
+-      <nav class="reader-end" aria-label="Explore CAW">
+-        <a class="reader-home" href="#top">← Home</a>
+-        <a href="#${id === 'journal' ? 'boards' : 'journal'}">${id === 'journal' ? 'Hunter’s Boards' : 'Hunter’s Journal'}</a>
+-        <a data-guide="architecture">Run the local app ↗</a>
++      <nav class="reader-end" data-access="nav.main">
++        <a class="reader-home" href="#top" data-msg="nav.home"></a>
++        <a href="#${id === 'journal' ? 'boards' : 'journal'}" data-msg="${id === 'journal' ? 'nav.boards' : 'nav.journal'}"></a>
++        <a data-guide="architecture" data-msg="directory.setup"></a>
+       </nav>`;
+     for (const body of panel.querySelectorAll('[data-body]')) {
+       const post = [...posts, ...thread, ...receiver].find(p => p.id === body.dataset.body);
+       body.textContent = post.text.length === 420 && path !== 'journal/' + post.id
+         ? 'A'.repeat(36) + '…' : post.text;
++      // A translation is a separately labeled, closed disclosure. The
++      // original always stays visible. There is no live post lookup here.
++      const reading = window.exampleReading(post);
++      if (reading) {
++        const box = document.createElement('details');
++        box.className='parallel-reading';
++        const title = bind(document.createElement('summary'),'sample.parallel');
++        const second = document.createElement('p');
++        second.lang='ja';
++        second.translate=false;
++        second.textContent=reading;
++        box.append(title, second, bind(document.createElement('small'),'sample.draft'));
++        body.after(box);
++      }
+     }
+     const input = panel.querySelector('#board-search');
+     if (input) {
+@@ -276,7 +291,8 @@
+     if (id === 'boards') window.paintDirectory(panel);
+     const commons = panel.querySelector('.commons');
+     if (commons) window.openJournal(commons, path, id==='boards' ? board[1] : '', Object.values(chapters).flat());
+-    document.title = title + ' · CAW';
++    refresh(panel);
++    updateTitle();
+     panel.querySelector('h1').focus({preventScroll: true});
+     window.scrollTo(0, 0);
+   }
+--- a/lantern.js
++++ b/lantern.js
+@@ -17,11 +17,12 @@
+   }
+   const panel=node('dialog','lantern');
+   const top=node('div','lantern-bar');
+-  const title=node('h2',null,'Conversation');
++  const bind=window.cawLanguage.bind;
++  const title=bind(node('h2'),'feed.conversation');
+   title.id='lantern-title';
+   panel.setAttribute('aria-labelledby',title.id);
+   panel.setAttribute('aria-describedby','lantern-source');
+-  const close=button('Close');
++  const close=bind(button(),'read.close');
+   close.autofocus=true;
+   close.onclick=()=>panel.close();
+   top.append(title,close);
+@@ -29,7 +30,7 @@
+   source.id='lantern-source';
+   const list=node('ol','lantern-list');
+   const steps=node('div','lantern-steps');
+-  const previous=button('Previous'),next=button('Next');
++  const previous=bind(button(),'read.previous'),next=bind(button(),'read.next');
+   const count=node('output');
+   count.setAttribute('aria-live','polite');
+   steps.append(previous,count,next);
+@@ -37,7 +38,7 @@
+   // Mount before motion.js subscribes to dialog changes so the sky rests.
+   document.body.append(panel);
+
+-  const open=button('Read thread');
++  const open=bind(button(),'read.thread');
+   open.setAttribute('aria-haspopup','dialog');
+   let at=0;
+   function select(index){
+@@ -82,14 +83,14 @@
+       const body=row.querySelector(':scope > p[dir=auto]');
+       if(body){
+         const text=node('p',null,body.textContent);
++        text.setAttribute('translate','no');
+         text.dir='auto';
+         item.append(text);
+       }
+-      if(row.querySelector('.note-photos'))item.append(node('small',null,'Photos on the original post'));
++      if(row.querySelector('.note-photos'))item.append(bind(node('small'),'read.viewPhotos'));
+       items.push(item);
+     }
+-    source.textContent=thread.sample?'Scripted sample · Fictional names. No ownership or payments verified.':
+-      'Hosted Journal · Loaded replies only. Site profiles do not prove NFT ownership. Photos and reactions stay on the original posts.';
++    bind(source,thread.sample?'read.example':'read.discussion');
+     list.replaceChildren(...items);
+     panel.showModal();
+     select(0);
+--- a/motion.js
++++ b/motion.js
+@@ -299,7 +299,7 @@
+       return;
+     }
+     if(toggle.parentElement!==host) host.append(toggle);
+-    toggle.title=paused()?'Resume banner motion':'Pause banner motion';
++    toggle.title=window.cawLanguage.message(paused()?'theme.resume':'theme.pause');
+     toggle.setAttribute('aria-label',toggle.title);
+     if(custom) { canvas.remove(); return; }
+     if(canvas.parentElement!==stage) stage.append(canvas);
+@@ -371,6 +371,7 @@
+   document.addEventListener('click',point);
+   document.addEventListener('visibilitychange',sync);
+   reduced.addEventListener('change',sync);
++  document.addEventListener('caw:language',sync);
+   document.addEventListener('caw:banner',event=>activate(event.detail));
+   const current=()=>document.querySelector('.reader:not([hidden]) .reader-banner .reader-art') || hero;
+   window.addEventListener('hashchange',()=>{if(stage!==current())activate(current())});
+--- a/scenes.js
++++ b/scenes.js
+@@ -146,12 +146,12 @@
+   function enlarge(id, label) {
+     const dialog = document.createElement('dialog');
+     dialog.className = 'reader-plate';
+-    dialog.setAttribute('aria-label', label + ' artwork');
++    dialog.setAttribute('aria-label', window.cawLanguage.message('theme.illustration',{name:label}));
+     const picture = new Image();
+     const caption = document.createElement('div');
+     const close = document.createElement('button');
+     close.type = 'button';
+-    close.textContent = 'Close ×';
++    window.cawLanguage.bind(close,'read.close');
+     close.autofocus = true;
+     close.onclick = () => dialog.close();
+     dialog.onclose = () => dialog.remove();
+@@ -167,14 +167,15 @@
+       const first = heading.parentElement.querySelector('[data-topic]');
+       const id = chapters.get(first?.dataset.topic);
+       if (!id || heading.querySelector('.reader-art')) continue;
+-      const label = heading.textContent;
++      const label = heading.querySelector('[data-msg]');
+       const img = new Image();
+       const zoom = document.createElement('button');
+       zoom.type = 'button';
+-      zoom.setAttribute('aria-label', 'Enlarge ' + label + ' illustration');
++      const describe = () => zoom.setAttribute('aria-label',window.cawLanguage.message('theme.zoom',{name:label.textContent}));
++      describe();
+       zoom.setAttribute('aria-haspopup', 'dialog');
+       zoom.className = 'reader-zoom';
+-      zoom.onclick = () => enlarge(id, label);
++      zoom.onclick = () => enlarge(id,label.textContent);
+       heading.prepend(img);
+       heading.append(zoom);
+       paintScene(img, id);
+@@ -194,5 +195,11 @@
+   });
+   changes.observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+   window.paintScene = paintScene;
++  document.addEventListener('caw:language',()=>{
++    for(const zoom of document.querySelectorAll('.reader-zoom')){
++      const name=zoom.parentElement.querySelector('[data-msg]').textContent;
++      zoom.setAttribute('aria-label',window.cawLanguage.message('theme.zoom',{name}));
++    }
++  });
+   window.paintDirectory = paintDirectory;
+ })();
+--- a/social.js
++++ b/social.js
+@@ -2,6 +2,7 @@
+
+ // The web Journal has no token, wallet or relay permissions.
+ (() => {
++  const {message: say, label: L, bind, count} = window.cawLanguage;
+   const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;')
+     .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+   const drafts = new Map();
+@@ -38,7 +39,12 @@
+     a.remove();
+     setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+   }
+-  const date = new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
++  function issue(text) {
++    return window.cawErrors.get(text) || 'error.unknown';
++  }
++  function attr(kind, key, args) {
++    return 'data-' + kind + '="' + key + '" data-values="' + escape(JSON.stringify(args)) + '"';
++  }
+   async function api(params, data) {
+     const response = await fetch('/api/flock?' + params, data ? {
+       method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)
+@@ -98,19 +104,23 @@
+   }
+   function gallery(post) {
+     if (!post.photos?.length) return '';
+-    return '<div class="note-photos" data-photos="'+post.photos.length+'">'+post.photos.map((alt,i)=>
+-      '<button type="button" data-act="enlarge" aria-label="Open image '+(i+1)+' of '+post.photos.length+
+-      (alt?' · '+escape(alt):'')+'"><img loading="lazy" decoding="async" src="/api/photo/'+post.id+'/'+i+
+-      '" alt="'+escape(alt||'Image '+(i+1)+' by @'+post.name)+'"></button>').join('')+'</div>';
++    return '<div class="note-photos" data-photos="'+post.photos.length+'">'+post.photos.map((alt,i)=>{
++      const index=i+1;
++      const info=attr('access','photo.open',{index,total:post.photos.length,alt:alt?' · '+alt:''});
++      const description=alt?'alt="'+escape(alt)+'"':attr('description','photo.item',{index,name:post.name});
++      return `<button type="button" data-act="enlarge" ${info}><img loading="lazy" decoding="async"
++        src="/api/photo/${post.id}/${i}" translate="no" ${description}></button>`;
++    }).join('')+'</div>';
+   }
+   function enlarge(button) {
+     const images = [...button.parentElement.querySelectorAll('img')];
+     let index = images.indexOf(button.querySelector('img'));
+     const viewer = document.createElement('dialog');
+     viewer.className = 'photo-viewer';
+-    viewer.setAttribute('aria-label','Post images');
+-    viewer.innerHTML = '<div><span aria-live="polite"></span><button type="button" autofocus>Close</button></div>'+
+-      '<img alt=""><p dir="auto"></p><div><button type="button">← Previous</button><button type="button">Next →</button></div>';
++    viewer.dataset.access='photo.viewer';
++    viewer.innerHTML = `<div><span aria-live="polite"></span><button type="button" autofocus data-msg="read.close"></button></div>
++      <img alt=""><p dir="auto" translate="no"></p><div><button type="button" data-msg="read.previous"></button>
++      <button type="button" data-msg="read.next"></button></div>`;
+     const [close,back,next] = viewer.querySelectorAll('button');
+     const photo = viewer.querySelector('img');
+     function show(offset) {
+@@ -118,7 +128,7 @@
+       const active=images[index];
+       photo.src=active.src;
+       photo.alt=active.alt;
+-      viewer.querySelector('span').textContent='Image '+(index+1)+' of '+images.length;
++      bind(viewer.querySelector('span'),'photo.position',{index:index+1,total:images.length});
+       viewer.querySelector('p').textContent=active.alt;
+     }
+     close.onclick=()=>viewer.close();
+@@ -156,33 +166,35 @@
+       return drafts.get(key);
+     }
+     const returnTo = encodeURIComponent(location.pathname + location.search + location.hash);
+-    const signIn = '<a class="primary" target="_top" href="/signin-with-chatgpt?return_to=' + returnTo + '">Sign in with ChatGPT</a>';
+-    const buttons = [['journal','Latest'],['journal/general','General discussion'],['journal/following','Following'],['journal/threads','Threads'],['journal/profile','My profile'],['journal/samples','Samples']];
+-    const tabs = '<nav class="reader-tabs" aria-label="Journal">' + buttons.map(([id,name]) =>
+-      '<a href="#'+id+'" '+(path===id?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</nav>';
+-    const label = id => id==='general' ? 'General discussion' : topics.find(row=>row[1]===id)?.[2] || 'Journal';
++    const signIn = `<a class="primary" target="_top" href="/signin-with-chatgpt?return_to=${returnTo}" data-msg="feed.signIn"></a>`;
++    const buttons = [['journal','feed.today'],['journal/general','nav.general'],['journal/following','feed.following'],
++      ['journal/threads','feed.threads'],['journal/profile','feed.profile'],['journal/samples','feed.samples']];
++    const tabs = '<nav class="reader-tabs" data-access="nav.journal">' + buttons.map(([id,key]) =>
++      `<a href="#${id}" ${path===id?'aria-current="page"':''} data-msg="${key}"></a>`).join('')+'</nav>';
++    const label = id => id==='general' ? 'nav.general' :
++      id!=='feed' && topics.some(row=>row[1]===id) ? 'board.'+id : 'nav.journal';
+     function action(kind,id,text,pressed) {
+       return '<button type="button" data-act="'+kind+'" data-key="'+id+'" '+
+         (pressed == null ? '' : 'aria-pressed="'+!!pressed+'"')+'>'+text+'</button>';
+     }
+     function follow(person,id) {
+-      return !state.me || state.me.id===id ? '' : action('follow',id,person.followed?'Following':'Follow',person.followed);
++      return !state.me || state.me.id===id ? '' : action('follow',id,L(person.followed?'feed.followed':'feed.follow'),person.followed);
+     }
+     function note(p) {
+-      if (p.removed) return '<p>This post was removed by its author.</p>';
++      if (p.removed) return '<p data-msg="feed.removed"></p>';
+       const link = '#journal/post/'+p.id, user = '#journal/u/'+p.name;
+       return `<article class="note" data-note="${p.id}">
+-        <div class="by"><a href="${user}">${avatar(p)} @${escape(p.name)}</a>
+-          <time>${escape(date.format(new Date(p.stamp)))}</time>${follow(p,p.author)}</div>
+-        <div class="note-source">${p.parent ? '<a href="#journal/post/'+p.parent+'">↳ Parent post</a> · ' : ''}
+-        <a href="${p.board==='feed'?'#journal':p.board==='general'?'#journal/general':'#boards/'+p.board}">${escape(label(p.board))}</a></div>
+-        ${p.body ? '<p dir="auto">'+escape(p.body)+'</p>' : ''}
++        <div class="by"><a href="${user}" translate="no">${avatar(p)} @${escape(p.name)}</a>
++          <time data-when="${Number(p.stamp)}" datetime="${new Date(p.stamp).toISOString()}"></time>${follow(p,p.author)}</div>
++        <div class="note-source">${p.parent ? '<a href="#journal/post/'+p.parent+'" data-msg="feed.older"></a> · ' : ''}
++          <a href="${p.board==='feed'?'#journal':p.board==='general'?'#journal/general':'#boards/'+p.board}" data-msg="${label(p.board)}"></a></div>
++        ${p.body ? '<p dir="auto" translate="no">'+escape(p.body)+'</p>' : ''}
+         ${gallery(p)}
+         <div class="note-actions">
+-          <a href="${link}">Reply · ${p.replies}</a>
+-          ${state.me ? action('like',p.id,'♡ Like · '+p.likes,p.liked)+action('recaw',p.id,'↻ reCAW · '+p.shares,p.shared)
+-            : '<span>♡ '+p.likes+' &nbsp; ↻ '+p.shares+'</span>'}
+-          ${state.me?.id===p.author ? action('remove',p.id,'Remove') : ''}
++          <a href="${link}">${L('feed.reply')} · ${count(p.replies)}</a>
++          ${state.me ? action('like',p.id,'♡ '+L('feed.like')+' · '+count(p.likes),p.liked)+action('recaw',p.id,'↻ '+L('feed.share')+' · '+count(p.shares),p.shared)
++            : '<span>♡ '+count(p.likes)+' &nbsp; ↻ '+count(p.shares)+'</span>'}
++          ${state.me?.id===p.author ? action('remove',p.id,L('feed.remove')) : ''}
+         </div>
+       </article>`;
+     }
+@@ -190,46 +202,47 @@
+       const p = state.me;
+       if (!state.signedIn) return guest();
+       return `<section class="profile-editor">
+-        <h2>${p ? '@'+escape(p.name) : 'Choose your name'}</h2>
+-        <p class="reader-note">Your picture, name and bio are public. This website profile is separate from a username NFT.</p>
++        <h2>${p ? '@'+escape(p.name) : L('profile.choose')}</h2>
++        <p class="reader-note" data-msg="profile.notice"></p>
+         <div class="portrait-row"><div id="portrait-preview">${avatar(p)}</div>
+-          <label>Profile picture<input type="file" id="portrait-file" accept="image/jpeg,image/png,image/webp"></label>
+-          <button type="button" data-act="clear">Remove picture</button></div>
+-        <label>Username<input id="pen-name" placeholder="2–24 lowercase letters or digits" maxlength="24" autocomplete="off" autocapitalize="none" value="${escape(p?.name || '')}" ${p?'readonly':''}></label>
+-        <label>Bio<textarea id="bio" maxlength="160" rows="2">${escape(p?.about||'')}</textarea></label>
+-        <div class="note-actions"><button class="primary" data-act="profile">${p?'Save profile':'Create profile'}</button>
+-        ${p?'<a href="#journal/u/'+p.name+'">View profile</a>':''}
+-        <a target="_top" href="/signout-with-chatgpt?return_to=%2F">Sign out</a></div>
+-        <p><a href="#privacy">What we keep and how to leave</a></p>
+-        ${p ? `<button data-act="export">Download my data (JSON)</button>
+-          <details class="exit"><summary>Delete my website profile</summary>
+-          <p>This permanently clears your profile, sign-in link, posts, images, reactions and follows from the active Journal. Your name becomes available. Other people’s replies and copies can remain. This does not sign you out or change your ChatGPT account.</p>
+-          <label>Type ${escape(p.name)} to confirm<input id="confirm-name" autocomplete="off" autocapitalize="none"></label>
+-          <button data-act="erase">Delete permanently</button></details>` : ''}</section>`;
++          <label>${L('profile.picture')}<input type="file" id="portrait-file" accept="image/jpeg,image/png,image/webp"></label>
++          <button type="button" data-act="clear" data-msg="profile.clear"></button></div>
++        <label>${L('profile.name')}<input id="pen-name" translate="no" data-hint="profile.hint" maxlength="24" autocomplete="off" autocapitalize="none" value="${escape(p?.name || '')}" ${p?'readonly':''}></label>
++        <label>${L('profile.bio')}<textarea id="bio" translate="no" maxlength="160" rows="2">${escape(p?.about||'')}</textarea></label>
++        <div class="note-actions"><button class="primary" data-act="profile">${L(p?'profile.save':'profile.create')}</button>
++        ${p?'<a href="#journal/u/'+p.name+'" data-msg="profile.view"></a>':''}
++        <a target="_top" href="/signout-with-chatgpt?return_to=%2F" data-msg="feed.signOut"></a></div>
++        <p><a href="#privacy" data-msg="feed.data"></a></p>
++        ${p ? `<button data-act="export" data-msg="profile.export"></button>
++          <details class="exit"><summary data-msg="profile.delete"></summary>
++          <p data-msg="profile.loss"></p>
++          <label>${L('profile.type',{name:p.name})}<input id="confirm-name" translate="no" autocomplete="off" autocapitalize="none"></label>
++          <button data-act="erase" data-msg="profile.erase"></button></details>` : ''}</section>`;
+     }
+     function guest() {
+-      return '<div class="guest"><p>'+(state.signedIn?'Pick a public name before your first post.':'Read freely. Sign in only to post or reply. Posts are public. Your website name is separate from an NFT username. ChatGPT may share your name and email. We link your profile to a hashed ID. <a href="#privacy">Privacy, export &amp; deletion</a>')+'</p>'+
+-        (state.signedIn?'<a href="#journal/profile" class="primary">Create profile</a>':signIn)+'</div>';
++      const disclosure = state.signedIn ? L('feed.new') :
++        `${L('feed.intro')} ${L('feed.provider')} <a href="#privacy" data-msg="feed.data"></a>`;
++      return `<div class="guest"><p>${disclosure}</p>${state.signedIn?'<a href="#journal/profile" class="primary" data-msg="profile.create"></a>':signIn}</div>`;
+     }
+     function composer() {
+       const whispers = (state.focus?.board || board) === 'messages';
+-      const notice = whispers ? '<p class="public-warning" id="public-warning"><strong>This board is public.</strong> Anyone can read posts and replies here. Encrypted messages are available in the local app.</p>' : '';
++      const notice = whispers ? '<p class="public-warning" id="public-warning" data-msg="post.warning"></p>' : '';
+       if (!state.me) return notice + guest();
+       if (view==='post' && !board && (!state.focus || state.focus.removed)) return '';
+       const value = draft().body;
+-      const verb = state.focus ? 'Reply' : 'Post';
++      const verb = state.focus ? 'post.reply' : 'post.publish';
+       return `<div class="writing-desk">
+-        <label for="ink">${avatar(state.me)} @${escape(state.me.name)} <small>${state.focus?'Reply to @'+escape(state.focus.name):'Write in '+escape(label(board||'feed'))}</small></label>
++        <label for="ink">${avatar(state.me)} @${escape(state.me.name)} <small>${state.focus?L('post.to',{name:state.focus.name}):L('post.write')+' · '+L(label(board||'feed'))}</small></label>
+         ${notice}
+-        <textarea rows="3" id="ink" ${whispers ? 'aria-describedby="public-warning"' : ''} placeholder="What’s on your mind?" dir="auto">${escape(value)}</textarea>
++        <textarea rows="3" id="ink" translate="no" aria-describedby="${whispers ? 'public-warning ' : ''}photo-help" data-hint="post.prompt" dir="auto">${escape(value)}</textarea>
+         <div id="attached-photos"></div>
+         <input type="file" id="photo-files" hidden multiple accept="image/jpeg,image/png,image/webp">
+         <div class="note-actions"><button type="button" data-act="attach" aria-describedby="photo-help">
+         <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65">
+           <rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/>
+-          <path d="m3 18 5-4 3 2 5-6 6 7"/></svg> Add images</button><span id="count">${[...value].length} / 420</span>
+-        <button type="button" class="primary" data-act="publish">${verb}</button></div>
+-        <small id="photo-help">Public · No CAW fee · Up to 4 images, 10 MB each</small>
++          <path d="m3 18 5-4 3 2 5-6 6 7"/></svg> ${L('post.attach')}</button><span id="count">${[...value].length} / 420</span>
++        <button type="button" class="primary" data-act="publish" data-msg="${verb}"></button></div>
++        <small id="photo-help" data-msg="post.help"></small>
+         <small class="image-status" role="status"></small></div>`;
+     }
+     function syncComposer() {
+@@ -244,10 +257,10 @@
+       const tray=root.querySelector('#attached-photos');
+       if (!tray) return;
+       tray.innerHTML=draft().photos.map((photo,i)=>
+-        '<div class="photo-draft"><img src="data:image/jpeg;base64,'+photo.data+'" alt="Preview '+(i+1)+'">'+
+-        '<label>Image '+(i+1)+' description<input data-caption="'+i+'" maxlength="240" value="'+escape(photo.alt)+
+-        '" placeholder="Optional alt text"></label><button type="button" data-act="detach" data-key="'+i+
+-        '" aria-label="Remove image '+(i+1)+'">×</button></div>').join('');
++        `<div class="photo-draft"><img src="data:image/jpeg;base64,${photo.data}" ${attr('description','photo.preview',{index:i+1})}>
++          <label>${L('photo.caption',{index:i+1})}<input data-caption="${i}" translate="no" maxlength="240" value="${escape(photo.alt)}"
++           data-hint="photo.optional"></label><button type="button" data-act="detach" data-key="${i}"
++           ${attr('access','photo.remove',{index:i+1})}>×</button></div>`).join('');
+       syncComposer();
+     }
+     async function addPhotos(event) {
+@@ -257,7 +270,7 @@
+       const item=draft();
+       const status=root.querySelector('.image-status');
+       if (files.length+item.photos.length>4) {
+-        status.textContent='Choose up to four images in total.';
++        bind(status,'error.four');
+         return;
+       }
+       preparing=true;
+@@ -265,38 +278,37 @@
+       try {
+         const ready=[];
+         for (const file of files) {
+-          status.textContent='Preparing image '+(ready.length+1)+' of '+files.length+'…';
++          bind(status,'post.preparing',{index:ready.length+1,total:files.length});
+           ready.push(await preparePhoto(file));
+           if (!root.isConnected) return;
+         }
+         item.photos.push(...ready);
+         item.ticket=ticket();
+-        status.textContent='Images ready. Add descriptions for screen readers.';
++        bind(status,'post.ready');
+         previews();
+-      } catch(error) { status.textContent=error.message; }
++      } catch(error) { bind(status,issue(error.message)); }
+       finally { preparing=false; syncComposer(); }
+     }
+     function render() {
+       const {me,posts,author,focus} = state;
+       const person = params.has('profile');
+-      const card = !person ? '' : !author ? '<p>Profile not found.</p>' :
+-        `<div class="person"><div class="by">${avatar(author)}<h2>@${escape(author.name)}</h2>
+-        ${me?.id===author.id ? '<a href="#journal/profile">Edit profile</a>' : follow(author,author.id)}</div>
+-        <p>${escape(author.about)}</p><small>${author.followers} followers · ${author.following} following · Posts and reCAWs</small></div>`;
+-      const center = params.has('post') ? (focus ? note(focus) : '<p>Post unavailable.</p>') : card;
+-      const empty = params.has('following') ? 'Follow a name from the Journal to see their posts here.' :
+-        params.has('threads') ? 'Conversations appear here after the first reply.' :
+-        focus ? 'No replies yet.' : person ? 'No posts yet.' : 'Be the first to write here.';
++      const card = !person ? '' : !author ? '<p data-msg="error.unavailable"></p>' :
++        `<div class="person"><div class="by">${avatar(author)}<h2 translate="no">@${escape(author.name)}</h2>
++        ${me?.id===author.id ? '<a href="#journal/profile" data-msg="profile.edit"></a>' : follow(author,author.id)}</div>
++        <p dir="auto" translate="no">${escape(author.about)}</p><small>${L('profile.summary',{followers:count(author.followers),following:count(author.following)})}</small></div>`;
++      const center = params.has('post') ? (focus ? note(focus) : '<p data-msg="error.post"></p>') : card;
++      const empty = params.has('following') ? 'feed.noFollowing' : params.has('threads') ? 'feed.noThreads' :
++        focus ? 'feed.noReplies' : person ? 'feed.noPosts' : 'feed.first';
+       const list = `<div class="live-grid"><div>${center}${!person ? composer() : ''}
+-        <div class="live-heading"><h2>${focus?'Replies':board?'Board posts':view==='following'?'Following':view==='threads'?'Threads':'Latest posts'}</h2>
+-        <button data-act="refresh">Refresh</button></div>
+-        <div class="notes">${posts.map(note).join('') || '<p class="reader-note">'+empty+'</p>'}</div>
+-        ${state.more?'<button data-act="older">Load older posts</button>':''}</div>
+-        <aside class="reader-aside"><h2>${board?'In this room':'The flock'}</h2>
+-          <p>Posts and pictures are public. This is the free website alpha. NFT actions and private messages run in the local app.</p>
+-          ${me?'<a href="#journal/u/'+me.name+'">My posts &amp; reCAWs</a>':''}
+-          <a href="#boards">Browse 29 boards →</a>
+-          <a href="#journal/thread">Sample conversation →</a>
++        <div class="live-heading"><h2 data-msg="${focus?'feed.replies':board?'feed.inBoard':view==='following'?'feed.following':view==='threads'?'feed.threads':'feed.posts'}"></h2>
++        <button data-act="refresh" data-msg="feed.refresh"></button></div>
++        <div class="notes">${posts.map(note).join('') || '<p class="reader-note" data-msg="'+empty+'"></p>'}</div>
++        ${state.more?'<button data-act="older" data-msg="feed.more"></button>':''}</div>
++        <aside class="reader-aside"><h2 data-msg="${board?'feed.room':'feed.about'}"></h2>
++          <p data-msg="feed.notice"></p>
++          ${me?'<a href="#journal/u/'+me.name+'" data-msg="feed.mine"></a>':''}
++          <a href="#boards" data-msg="feed.boardLink"></a>
++          <a href="#journal/thread" data-msg="feed.example"></a>
+         </aside></div>`;
+       root.innerHTML = (board?'':tabs) + '<p class="flock-message" role="status"></p>' + (edit?profileEditor():list);
+       previews();
+@@ -313,17 +325,17 @@
+           portrait = thumb;
+           const img = new Image();
+           img.src = 'data:image/jpeg;base64,'+portrait;
+-          img.alt = 'New portrait preview';
++          img.dataset.description='profile.preview';
+           img.className = 'portrait';
+           root.querySelector('#portrait-preview').replaceChildren(img);
+-          message('Save your profile to publish this picture.');
+-        } catch { message('Choose a valid PNG, JPG or WebP up to 5 MB.'); }
++          message('profile.ready');
++        } catch { message('error.choose'); }
+         finally { save.disabled = false; }
+       });
+     }
+     function message(text) {
+       const target = root.querySelector('.flock-message');
+-      if (target) target.textContent = text;
++      if (target) bind(target,text);
+     }
+     async function load(older = false) {
+       const search = new URLSearchParams(params);
+@@ -351,7 +363,9 @@
+         const item=draft();
+         item.photos.splice(Number(button.dataset.key),1);
+         item.ticket=ticket();
+-        root.querySelector('.image-status').textContent='';
++        const status = root.querySelector('.image-status');
++        delete status.dataset.msg;
++        status.textContent='';
+         previews();
+         root.querySelector('[data-act=attach]').focus();
+         return;
+@@ -366,23 +380,23 @@
+       let data;
+       if (action==='erase') {
+         const typed=root.querySelector('#confirm-name').value;
+-        if (typed!==state.me.name) return message('Type your website name exactly as shown.');
+-        if (!confirm('Permanently delete @'+typed+' and all your website posts?')) return;
++        if (typed!==state.me.name) return message('error.confirm');
++        if (!confirm(say('profile.confirm',{name:typed}))) return;
+         data={action,id:state.me.id,confirm:typed};
+       } else if (action==='export') {
+         busy=button.disabled=true;
+-        try { message('Preparing your download…'); await downloadProfile(state.me.id); message('Download requested. Check the file before deleting.'); }
+-        catch(error) { message(error.message); }
++        try { message('profile.preparing'); await downloadProfile(state.me.id); message('profile.download'); }
++        catch(error) { message(issue(error.message)); }
+         finally { busy=button.disabled=false; }
+         return;
+       } else if (action === 'profile') {
+         data = {action,name:root.querySelector('#pen-name').value.trim().toLowerCase(),about:root.querySelector('#bio').value,portrait};
+       } else if (action === 'publish') {
+         const {body,photos,ticket}=draft();
+-        if ((!body.trim() && !photos.length) || [...body].length>420) return message('Add an image or write up to 420 characters.');
++        if ((!body.trim() && !photos.length) || [...body].length>420) return message('error.message');
+         data = {action,body,photos,board:state.focus?.board || board || 'feed',parent:state.focus?.id || null,ticket};
+       } else if (action !== 'older' && action !== 'refresh') {
+-        if (action === 'remove' && !confirm('Remove this post from the public website?')) return;
++        if (action === 'remove' && !confirm(say('feed.confirmRemove'))) return;
+         data = {action,id:Number(button.dataset.key),on:button.getAttribute('aria-pressed')!=='true'};
+       }
+       busy=true;
+@@ -397,7 +411,7 @@
+           portrait=null;
+           imageTask++;
+           await load();
+-          message('Website profile removed. You can now sign out.');
++          message('profile.deleted');
+           return;
+         }
+         if (action==='publish' && drafts.get(draftKey())?.ticket===data.ticket) {
+@@ -412,8 +426,8 @@
+           return;
+         }
+         await load(action==='older');
+-        if (action==='publish') message('Published to the website.');
+-      } catch(error) { message(error.message); }
++        if (action==='publish') message('post.sent');
++      } catch(error) { message(issue(error.message)); }
+       finally {
+         button.disabled=false;
+         busy=false;
+@@ -421,9 +435,11 @@
+         syncComposer();
+       }
+     });
+-    root.innerHTML=tabs+'<p role="status">Opening the Journal…</p>';
++    root.innerHTML=tabs+'<p role="status" data-msg="feed.loading"></p>';
+     load().catch(()=>{
+-      root.innerHTML=tabs+'<p class="reader-note">The shared feed is unavailable here. <a href="https://cawmmunity.tech/#journal">Visit the public site</a> or <a href="#journal/samples">open the offline samples</a>.</p>';
++      root.innerHTML= tabs+`<p class="reader-note" role="alert">${L('feed.offline')}
++        <a href="https://cawmmunity.tech/#journal" data-msg="feed.public"></a> ·
++        <a href="#journal/samples" data-msg="feed.example"></a></p>`;
+     });
+   }
+   window.openJournal = openJournal;
+--- a/tools.js
++++ b/tools.js
+@@ -165,6 +165,7 @@
+
+ // A theme changes the illustrations and ink, never the release or calculator inputs.
+ function gallery() {
++  const {message:t, bind} = window.cawLanguage;
+   const presets = new Map([
+     ['vale', 'The Moonlit Vale'], ['dream', 'A Hunter’s Dream'], ['hunter', 'A Hunters Dream 2'], ['xubu', 'Xubu Trad'], ['eileen', 'teh crow'],
+     ['punk', 'Neon Cryptopunk'],
+@@ -180,9 +181,9 @@
+   const modal = document.createElement('dialog');
+   modal.setAttribute('aria-labelledby', 'gallery-title');
+   modal.className='theme-picker';
+-  modal.innerHTML = '<div class="between"><h2 id="gallery-title">Choose a theme</h2>' +
+-    '<button class="close" aria-label="Close themes">×</button></div>' +
+-    '<h3 id="preset-heading">Presets</h3><div class="visions" role="group" aria-labelledby="preset-heading"></div>';
++  modal.innerHTML = '<div class="between"><h2 id="gallery-title" data-msg="theme.choose"></h2>' +
++    '<button class="close" data-access="theme.close">×</button></div>' +
++    '<h3 id="preset-heading" data-msg="theme.presets"></h3><div class="visions" role="group" aria-labelledby="preset-heading"></div>';
+   const choices = modal.querySelector('.visions');
+   const storageKey = 'caw.illustrations.v1';
+   const studioKey = 'caw.studio.v1';
+@@ -260,7 +261,7 @@
+     if (id === 'hunter' && !found.has(id)) {
+       button.dataset.unlock = id;
+       button.innerHTML = '<span class="moon-dots" aria-hidden="true">' + '<i></i>'.repeat(5) +
+-        '</span>Moon silver<span class="moon-hint" aria-live="polite">Press 5 times to unlock</span>';
++        '</span><span data-msg="theme.silver"></span><span class="moon-hint" aria-live="polite" data-msg="theme.lock"></span>';
+     } else {
+       button.dataset.preset = id;
+       button.textContent = name;
+@@ -269,7 +270,7 @@
+       if (button.dataset.unlock) {
+         button.querySelectorAll('i')[presses++].classList.add('lit');
+         if (presses < 5) {
+-          button.querySelector('.moon-hint').textContent = (5 - presses) + ' more to unlock';
++          bind(button.querySelector('.moon-hint'),'theme.unlock',{remaining:5-presses});
+           return;
+         }
+         delete button.dataset.unlock;
+@@ -284,32 +285,38 @@
+   document.body.append(modal);
+   const studio = document.createElement('details');
+   studio.className='customize';
+-  studio.innerHTML='<summary>Create your own theme</summary><div class="studio">'+
+-    '<div class="cover-sample"><img id="design-preview" alt=""><strong id="design-title"></strong></div>'+
+-    '<label>Theme name<input id="design-name" maxlength="40" placeholder="Name this theme"></label>'+
+-    '<label>Base preset<select id="design-art"></select></label>'+
+-    '<label>Accent<input id="design-tint" type="color"></label>'+
+-    '<label>Paper<select id="design-paper"><option value="black">Black</option><option value="night">Midnight</option><option value="violet">Black iris</option><option value="ink">Pine ink</option></select></label>'+
+-    '<label class="cover-field">Add an image or interactive banner<input id="design-file" type="file" accept="image/jpeg,image/png,image/webp,.json" aria-describedby="banner-hint"></label>'+
+-    '<small id="banner-hint">JPEG, PNG or WebP up to 10 MB, or a CAW banner file. Your image stays in this browser.</small>'+
+-    '<div class="cover-options" hidden>'+
+-    '<label>Motion<select id="design-motion"><option value="stars">Constellations</option><option value="embers">Rising embers</option><option value="rain">Silver rain</option><option value="off">Still</option></select></label>'+
+-    '<label>Horizontal focus<input type="range" min="0" max="100" id="design-focus"></label>'+
+-    '<small id="motion-note"></small>'+
+-    '<button type="button" id="design-remove">Use preset art</button>'+
+-    '<button type="button" id="design-export">Download banner file</button></div>'+
+-    '<button type="button" id="design-save">Save &amp; apply</button>'+
+-    '<button type="button" id="design-copy" hidden>Save a copy</button></div>'+
+-    '<small role="status">Saved in this browser. Dark accents lighten for legibility.</small>';
++  studio.innerHTML=`<summary data-msg="theme.make"></summary><div class="studio">
++    <div class="cover-sample"><img id="design-preview" alt=""><strong id="design-title"></strong></div>
++    <label><span data-msg="theme.name"></span><input id="design-name" maxlength="40" data-hint="theme.hint" translate="no"></label>
++    <label><span data-msg="theme.base"></span><select id="design-art"></select></label>
++    <label><span data-msg="theme.tint"></span><input id="design-tint" type="color"></label>
++    <label><span data-msg="theme.paper"></span><select id="design-paper">
++      <option value="black" data-msg="theme.black"></option><option value="night" data-msg="theme.night"></option>
++      <option value="violet" data-msg="theme.violet"></option><option value="ink" data-msg="theme.ink"></option>
++    </select></label>
++    <label class="cover-field"><span data-msg="theme.upload"></span><input id="design-file" type="file" accept="image/jpeg,image/png,image/webp,.json" aria-describedby="banner-hint"></label>
++    <small id="banner-hint" data-msg="theme.file"></small>
++    <div class="cover-options" hidden>
++    <label><span data-msg="theme.motion"></span><select id="design-motion">
++      <option value="stars" data-msg="theme.stars"></option><option value="embers" data-msg="theme.embers"></option>
++      <option value="rain" data-msg="theme.rain"></option><option value="off" data-msg="theme.still"></option>
++    </select></label>
++    <label><span data-msg="theme.position"></span><input type="range" min="0" max="100" id="design-focus"></label>
++    <small id="motion-note"></small>
++    <button type="button" id="design-remove" data-msg="theme.remove"></button>
++    <button type="button" id="design-export" data-msg="theme.export"></button></div>
++    <button type="button" id="design-save" data-msg="theme.save"></button>
++    <button type="button" id="design-copy" hidden data-msg="theme.copy"></button></div>
++    <small role="status" data-msg="theme.local"></small>`;
+   const savedDesigns = document.createElement('div');
+   savedDesigns.className = 'designs';
+   savedDesigns.setAttribute('role','group');
+-  savedDesigns.setAttribute('aria-label','Saved themes');
++  savedDesigns.dataset.access='theme.saved';
+   modal.querySelector('#preset-heading').before(studio,savedDesigns);
+   const field = key => studio.querySelector('#design-'+key);
+   const status=studio.querySelector('[role=status]');
+   const coverOptions=studio.querySelector('.cover-options');
+-  const hint='Changes apply to this browser only. Dark accents lighten for legibility.';
++  const hint='theme.local';
+   const sample=field('preview').parentElement;
+   const previewLights=bannerLights(sample,sample);
+   const focusOf=d=>Number.isInteger(d?.focus) && d.focus>=0 && d.focus<=100 ? d.focus : 60;
+@@ -320,15 +327,14 @@
+     img.style.objectPosition=cover ? field('focus').value+'% center' : '77% 35%';
+     coverOptions.hidden=!cover;
+     const title=field('title');
+-    title.textContent=field('name').value.trim()||'Your theme';
++    title.textContent=field('name').value.trim()||t('theme.cover');
+     title.style.color=accent(field('tint').value);
+     title.parentElement.style.background=papers.get(field('paper').value);
+     const effect=field('motion').value;
+     previewLights(cover ? effect : 'off',title.style.color);
+-    studio.querySelector('#motion-note').textContent=(effect==='off' ? '' :
+-      root.matches('[data-reading],[data-motion-paused]') ? 'Motion is paused. ' :
+-      matchMedia('(prefers-reduced-motion: reduce)').matches ? 'Motion is paused by your device setting. ' :
+-      'Move or tap the preview to stir the light. ')+'The download includes your image and effects.';
++    const stopped=root.matches('[data-reading],[data-motion-paused]') || matchMedia('(prefers-reduced-motion: reduce)').matches;
++    studio.querySelector('#motion-note').textContent=effect==='off' ? t('theme.effects') :
++      stopped ? t('theme.paused')+' '+t('theme.effects') : t('theme.move');
+   }
+   for (const id of ['art','tint','paper','name','focus','motion']) field(id).oninput=renderSample;
+   function busy(flag){
+@@ -336,7 +342,7 @@
+   }
+   field('remove').onclick=()=>{
+     ++revision;
+-    cover=''; field('file').value=''; busy(false); status.textContent=hint; renderSample();
++    cover=''; field('file').value=''; busy(false); bind(status,hint); renderSample();
+   };
+   // Portable banners are data, using the same four rendering choices as the
+   // editor. They contain no executable code, remote media, identity or settings
+@@ -366,7 +372,7 @@
+     const currentRequest=++revision;
+     const interactive=file.type==='application/json' || /\.json$/i.test(file.name);
+     busy(true);
+-    status.textContent='Preparing your banner…';
++    bind(status,'theme.wait');
+     let picture;
+     try {
+       if (file.size>10485760) throw Error();
+@@ -391,7 +397,7 @@
+           }
+           cover=encoded;
+           renderSample();
+-          status.textContent=interactive ? 'Banner loaded. Save to apply the preview.' : hint;
++          bind(status,interactive ? 'theme.loaded' : hint);
+           return;
+         }
+       }
+@@ -399,8 +405,7 @@
+     }catch{
+       if(currentRequest===revision){
+         field('file').value='';
+-        status.textContent=interactive ? 'Choose a CAW banner file downloaded from this editor.' :
+-          'Choose a smaller JPEG, PNG or WebP up to 10 MB and 32 megapixels.';
++        bind(status,interactive ? 'theme.badFile' : 'theme.tooBig');
+       }
+     }finally{
+       picture?.close();
+@@ -417,7 +422,7 @@
+     field('tint').value=current?.tint || getComputedStyle(root).getPropertyValue('--neon').trim();
+     ++revision; busy(false); cover=current?.cover||'';
+     field('focus').value=focusOf(current); field('file').value='';
+-    field('copy').hidden=!current; status.textContent=hint; renderSample();
++    field('copy').hidden=!current; bind(status,hint); renderSample();
+     savedDesigns.replaceChildren();
+     for(const d of designs) {
+       if (d.art==='hunter' && !found.has(d.art)) continue;
+@@ -427,7 +432,9 @@
+       apply.style.color=accent(d.tint);
+       apply.onclick=()=>choose(d.art,d);
+       remove.textContent='×';
+-      remove.setAttribute('aria-label','Delete theme '+d.name);
++      remove.dataset.access='theme.delete';
++      remove.dataset.values=JSON.stringify({name:d.name});
++      remove.setAttribute('aria-label',t('theme.delete',{name:d.name}));
+       remove.onclick=()=>{
+         designs=designs.filter(v=>v!==d);
+         if (d===current) { current=null; select(id,true); }
+@@ -445,11 +452,11 @@
+     if (!name) return field('name').focus();
+     const other=designs.filter(d=>copy || d!==current);
+     if (other.some(d=>d.name===name)) {
+-      studio.querySelector('[role=status]').textContent='Choose a different name. You already have a theme with that name.';
++      bind(status,'theme.duplicate');
+       return;
+     }
+     if (other.length>=8) {
+-      studio.querySelector('[role=status]').textContent='Remove a saved theme to make room for another.';
++      bind(status,'theme.full');
+       return;
+     }
+     const design={name,art:field('art').value,tint:field('tint').value,paper:field('paper').value,
+@@ -459,7 +466,7 @@
+     current=design;
+     if (!saveStudio()) {
+       designs=previous;current=old;
+-      status.textContent='Browser storage is full or disabled. Free space or use a smaller banner.';
++      bind(status,'theme.storage');
+       return;
+     }
+     choose(design.art,design);
+@@ -485,7 +492,7 @@
+     if (!lock) return;
+     presses = 0;
+     lock.querySelectorAll('i').forEach(dot => dot.classList.remove('lit'));
+-    lock.querySelector('.moon-hint').textContent = 'Press 5 times to unlock';
++    bind(lock.querySelector('.moon-hint'),'theme.lock');
+   });
+   modal.querySelector('.close').onclick = () => modal.close();
+   modal.onclick = e => {
+@@ -504,7 +511,17 @@
+   toggle.hidden = false;
+   const companions = Array.from(document.links).filter(a =>
+     (a.protocol === 'https:' && ['cawmmunity.tech','cawmmunity.codes'].includes(a.host) && a.host !== location.host) ||
+-    (a.origin === location.origin && a.pathname !== location.pathname && /\/(tech|codes|index)\.html$/.test(a.pathname)));
++    (a.origin === location.origin && a.pathname !== location.pathname && /\/(tech|codes|index|decisions)\.html$/.test(a.pathname)));
++  function describe(id){
++    const docs=document.body.classList.contains('docs');
++    const key={vale:docs?'guide':'vale',dream:docs?'dreamGuide':'dream',
++      hunter:docs?'hunterGuide':'hunter',punk:'punk'}[id];
++    const name=current?.name || presets.get(id);
++    art.alt=current?.cover ? t('theme.custom',{name}) : key ? t('theme.'+key) :
++      t(docs?'theme.study':'theme.city',{name:presets.get(id)});
++    toggle.setAttribute('aria-label',t('theme.current',{name}));
++  }
++  document.addEventListener('caw:language',()=>describe(root.dataset.theme));
+   function select(id, remember) {
+     document.documentElement.dataset.theme = id;
+     for (const key of ['--neon','--night','--shine','--gold']) root.style.removeProperty(key);
+@@ -520,16 +537,7 @@
+     if (src !== art.src) art.src = src;
+     const other = companionBase + id + '.webp';
+     if (other !== companionArt.src) companionArt.src = other;
+-    art.alt = id === 'vale' ? originalAlt : presets.get(id) +
+-      (document.body.classList.contains('docs') ? ' studying a manuscript by candlelight.' : ' overlooking a moonlit city of spires.');
+-    if (id === 'dream') art.alt = document.body.classList.contains('docs')
+-      ? 'Two hunters consult a ledger beneath a green eclipse in a vaulted library.'
+-      : 'A feathered hunter watches over a moonlit garden of white flowers.';
+-    if (id === 'hunter') art.alt = document.body.classList.contains('docs')
+-      ? 'A dark-haired hunter and a crow study a tablet in a moonlit observatory.'
+-      : 'A dark-haired hunter in a high black collar looks up as pages blow past a ruined abbey.';
+-    if (id === 'punk') art.alt = 'A pixel-art courier and a neon crow against a cathedral of cyan and magenta light.';
+-    if(current?.cover) art.alt=current.name+' personal banner';
++    describe(id);
+     if(current?.cover) {
+       root.dataset.customBanner='true';
+       root.dataset.motion=current.motion || 'stars';
+@@ -541,7 +549,6 @@
+     }
+     const caption=art.closest('.scene').querySelector('figcaption');
+     caption.textContent=current?.name || presets.get(id);
+-    toggle.setAttribute('aria-label', 'Choose a theme. Current theme is ' + caption.textContent);
+     document.querySelector('meta[name="theme-color"]').content=getComputedStyle(root).getPropertyValue('--night').trim();
+     for (const b of choices.children) b.setAttribute('aria-pressed', String(b.dataset.preset === id));
+     document.dispatchEvent(new CustomEvent('caw:theme'));
+--- a/veil.js
++++ b/veil.js
+@@ -17,10 +17,14 @@
+     return node;
+   }
+   function choice(label,key,options){
+-    const wrap=el('label',label);
++    const wrap=el('label');
++    wrap.append(window.cawLanguage.bind(el('span'),'theme.'+key));
+     const select=el('select');
+     select.dataset.veilChoice=key;
+-    for(const [value,title] of options)select.add(new Option(title,value));
++    for(const [value] of options){
++      const keyName={type:'mono',full:'fullMotion'}[value] || value;
++      select.add(window.cawLanguage.bind(new Option('',value),'theme.'+keyName));
++    }
+     try{
+       const value=localStorage.getItem('caw.veil.'+key);
+       if(options.some(([v])=>v===value))select.value=value;
+@@ -49,7 +53,8 @@
+     const paused=quiet || level==='off' || asleep || document.hidden;
+     root.dataset.veil=paused?'off':level;
+     root.dataset.veilType=type.value;
+-    note.textContent=quiet?'Motion is off for your device or reading setting.':'';
++    note.hidden=!quiet;
++    window.cawLanguage.bind(note,'theme.paused');
+     if(!wallet && root.hasAttribute('data-motion-paused')!==paused){
+       root.toggleAttribute('data-motion-paused',paused);
+       // Let the original banner loop stop and start through its normal lifecycle.
+@@ -84,7 +89,8 @@
+   const label=el('small'),title=el('h2'),body=el('p'),status=el('p',null,'veil-status');
+   title.id='veil-author';
+   title.dir=body.dir='auto';
+-  const close=el('button','Close');
++    body.setAttribute('translate','no');
++    const close=window.cawLanguage.bind(el('button'),'read.close');
+   close.type='button';
+   close.autofocus=true;
+   const bar=el('div',null,'veil-bar');
+@@ -106,11 +112,10 @@
+     const post=entry.querySelector(':scope > p[dir=auto]');
+     if(!author || !post)return;
+     trigger=button;
+-    label.textContent=hosted?'Hosted Journal':'Journal sample';
++    window.cawLanguage.bind(label,hosted?'read.hosted':'read.sample');
+     title.textContent=author.textContent.trim();
+     body.textContent=post.textContent;
+-    status.textContent=hosted?'Public website post. This author is a site profile. No NFT ownership or payment was checked.':
+-      'Reading sample only. No live transaction or ownership verification.';
++    window.cawLanguage.bind(status,hosted?'read.public':'read.fiction');
+     reader.showModal();
+     reader.scrollTop=0;
+   }
+@@ -119,7 +124,7 @@
+     const byline=article.querySelector('.reader-byline,.by');
+     const post=article.querySelector(':scope > p[dir=auto]');
+     if(!byline || !post || article.dataset.entry==='receiver-limit' && article.querySelector('.reader-open'))return;
+-    const button=el('button','Focus text','veil-open');
++    const button=window.cawLanguage.bind(el('button',null,'veil-open'),'read.text');
+     button.type='button';
+     button.setAttribute('aria-haspopup','dialog');
+     button.onclick=()=>inspect(button);
+@@ -160,11 +165,11 @@
+   const source=part('div','folio-context');
+   const controls=part('div','folio-controls');
+   const counter=part('output','folio-count');
+-  const previous=part('button','folio-back','Previous');
+-  const next=part('button','folio-forward','Next');
++  const previous=window.cawLanguage.bind(part('button','folio-back'),'read.previous');
++  const next=window.cawLanguage.bind(part('button','folio-forward'),'read.next');
+   previous.type=next.type='button';
+   controls.setAttribute('role','group');
+-  controls.setAttribute('aria-label','Loaded posts');
++  controls.dataset.access='read.loaded';
+   counter.setAttribute('aria-live','polite');
+   controls.append(previous,counter,next);
+   page.tabIndex=0;
+@@ -194,11 +199,12 @@
+     const when=row.querySelector('.by time')?.textContent;
+     date.textContent=[section,when].filter(Boolean).join(' · ');
+     const photos=row.querySelectorAll('.note-photos img').length;
+-    source.textContent=photos?(photos===1?'One photo':photos+' photos')+' on the original post.':'';
++    source.hidden=!photos;
++    window.cawLanguage.bind(source,'read.photos',{count:photos});
+     previous.disabled=index===0;
+     next.disabled=index===entries.length-1;
+     if(entries.length>1&&!controls.isConnected)reader.append(controls);
+-    counter.textContent=(index+1)+' of '+entries.length;
++    window.cawLanguage.bind(counter,'read.count',{index:index+1,total:entries.length});
+     reader.scrollTop=page.scrollTop=0;
+   }
+   // The existing button owns showModal, Escape, hash changes and focus return.
+@@ -208,6 +214,7 @@
+     group=at=null;
+     controls.remove();
+     date.textContent=source.textContent=counter.textContent='';
++    delete source.dataset.msg;delete counter.dataset.msg;
+     page.scrollTop=0;
+     const row=trigger.closest('article.note[data-note]');
+     if(row){group=row.parentElement;show(row);}

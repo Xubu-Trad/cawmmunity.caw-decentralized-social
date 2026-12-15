@@ -1,0 +1,50 @@
+{
+  "scope": "UNVERIFIED_RPC_OBSERVATIONS_ONLY",
+  "chainId": 11155111,
+  "address": "0x96a410ea1f13b954a8657ae9fe32c4eb8d6a7cd0",
+  "compareToBlock": 12340203,
+  "compareToHash": "0x44cd67699c26adc4153e278e29fef5181186acb412eb0243a8d312bd86be26e5",
+  "checks": {
+    "panda": {
+      "status": "SAME_REPORTED_VALUES",
+      "sample": {
+        "first": "12340302",
+        "latest": {
+          "nonce": "0",
+          "wei": "2500000000000000000"
+        },
+        "pending": {
+          "nonce": "0",
+          "wei": "2500000000000000000"
+        },
+        "last": "12340302"
+      }
+    },
+    "tenderly": {
+      "status": "SAME_REPORTED_VALUES",
+      "sample": {
+        "first": "12340302",
+        "latest": {
+          "nonce": "0",
+          "wei": "2500000000000000000"
+        },
+        "pending": {
+          "nonce": "0",
+          "wei": "2500000000000000000"
+        },
+        "last": "12340302"
+      }
+    }
+  },
+  "anyMissingOrChanged": false,
+  "consensusProof": false,
+  "pendingNonceVerified": false,
+  "privateOrderFlowVisible": false,
+  "rootTrustEstablished": false,
+  "independentOperatorProven": false,
+  "approvedWei": "0",
+  "signingEnabled": false,
+  "broadcastEnabled": false,
+  "startedAt": 1797306405,
+  "finishedAt": 1797306407
+}

@@ -1,0 +1,138 @@
+/* No changes to scene sizing, aspect ratio, image pixels or crop rules. */
+.early[hidden]{display:none}
+.early,.trail,.quick-choice,.sheet-head,.sheet-footer,.details-row{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap
+}
+.early{
+  padding:.53rem 0;min-height:58px;border-bottom:1px solid var(--rule);
+  font-size:.92rem;color:var(--copy)
+}
+.quick-choice label{font-size:.86rem;color:var(--fog)}
+.shortcut-mode,.sheet-button,.sheet-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:.8rem;
+  appearance:none;min-height:44px;cursor:pointer;line-height:1.4;max-width:100%;
+  font:inherit;font-weight:550;border:1px solid var(--seam);background:var(--tint);
+  color:var(--shine);border-radius:2px;padding:.6rem .95rem;
+  text-align:start;text-decoration:none;overflow-wrap:anywhere;
+}
+.quick-choice select{appearance:auto;color:var(--snow);font-weight:400}
+.shortcut-mode option{background:var(--night);color:var(--snow)}
+.early :is(select,button){font-size:.88rem;padding:.45rem .86rem}
+.sheet-button[aria-haspopup]::after,.sheet-link::after{
+  content:"";width:.42rem;height:.42rem;transform:rotate(45deg);
+  display:block;border-top:1px solid currentColor;border-right:1px solid currentColor;flex:none;margin-inline-end:.16rem
+}
+.sheet-button:hover,.sheet-link:hover,.shortcut-mode:hover{
+  border-color:var(--shine);background:var(--rule);color:var(--snow);text-decoration:underline;text-underline-offset:.25em
+}
+.details-row{margin-top:1.15rem;justify-content:start}
+#plain-intro{
+  position:absolute;z-index:4;top:calc(4.65rem + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
+  padding:.38rem .85rem;min-height:44px;max-width:90%;line-height:1.5;color:var(--snow);
+  background:var(--night);border:1px solid var(--seam);border-radius:3px;cursor:pointer
+}
+:where(.lit,#project,#receipts) :is(p,a,h2),.guide-sheet{overflow-wrap:anywhere}
+body[data-entrance] .lit:is(.welcome,.access-pair){
+  gap:1.1rem;padding-block:clamp(1.3rem,2.8vw,2.5rem);align-items:stretch;
+}
+.lit:is(.access-pair,.welcome)>:is(div,.receipt){
+  padding:clamp(1.05rem,2.45vw,2.05rem);
+  border:1px solid var(--seam);border-radius:3px;min-width:0;
+}
+html:not([data-reading]) .lit:is(.access-pair,.welcome)>:is(div,.receipt),
+html:not([data-reading]) .note[data-note]{
+  position:relative;isolation:isolate;
+  background:linear-gradient(104deg,var(--tint),color-mix(in srgb,var(--tint) 16%,var(--night)) 84%),
+    var(--night);box-shadow:0 10px 28px #0002,inset 0 1px #ffffff0a;
+}
+html:not([data-reading]) .lit:is(.access-pair,.welcome)>:is(div,.receipt)::before{
+  position:absolute;content:"";top:-1px;left:0;width:30%;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,var(--shine),transparent)
+}
+.lit:is(.access-pair,.welcome) h2{font-size:clamp(1.55rem,2.75vw,2.35rem);text-wrap:balance}
+.lit .eyebrow{line-height:1.65}
+.lit .choices label{padding:.8rem 1rem;min-height:48px}
+.lit .choices label:has(:checked){border-color:var(--shine);background:var(--rule)}
+.fee-table{border-top:1px solid var(--seam);margin-top:1rem;min-width:0}
+.fee-table summary{cursor:pointer;padding:.75rem 0;min-height:44px;font-weight:600;color:var(--shine)}
+.fee-line{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:.6rem;min-width:0;align-items:baseline;
+  font-variant-numeric:tabular-nums;border-bottom:1px solid var(--rule);padding:.5rem 0}
+.fee-line>*{min-width:0;text-align:right;font:inherit;line-height:1.45;overflow-wrap:anywhere}
+.fee-line :first-child{text-align:left}
+.fee-line.legend{color:var(--fog);font-size:.84rem;align-items:end}
+.fee-table h3{font-weight:600;font-size:.92rem;line-height:1.55;color:var(--gold);margin-top:1.35rem}
+.fee-table p.comparison{font-weight:600;color:var(--copy)}
+html:has(dialog.guide-sheet[open]){overflow:hidden;scrollbar-gutter:stable}
+.guide-sheet[open]{
+  display:block;position:fixed;inset:0;margin:auto;width:min(41rem,calc(100% - 2rem));
+  padding:0 clamp(1.1rem,3.5vw,2.2rem);max-height:min(89dvh,54rem);overflow:auto;
+  overscroll-behavior:contain;color:var(--snow);background:var(--night);
+  border:1px solid var(--shine);border-radius:3px;box-shadow:0 12px 85px #0008;
+}
+.guide-sheet::backdrop,.folio::backdrop{background:#020407bc;backdrop-filter:blur(5px)}
+.sheet-head{padding:1rem 0;position:sticky;top:0;background:var(--night);z-index:1;border-bottom:1px solid var(--seam);flex-wrap:nowrap}
+.sheet-head h2{font:500 clamp(1.3rem,3.6vw,2.2rem)/1.22 var(--serif);min-width:0}
+.sheet-head button{flex:none;padding:.45rem .9rem}
+.sheet-body{list-style:none;margin:0;padding:0;counter-reset:step}
+.sheet-body>li{position:relative;counter-increment:step;padding:1.13rem 0 1.13rem 2.85rem;border-bottom:1px solid var(--rule)}
+.sheet-body>li::before{position:absolute;left:0;top:1.4rem;content:counter(step,decimal-leading-zero);font:.86rem var(--mono);color:var(--gold)}
+.sheet-body h3{font:500 1.27rem/1.45 var(--serif);margin:0;color:var(--shine)}
+.sheet-body p,.sheet-footer p{line-height:1.7;color:var(--copy);margin:.5rem 0 0}
+.sheet-footer{padding:1rem 0 1.6rem;gap:.95rem}
+.sheet-link{min-width:min(12rem,100%);justify-content:space-between}
+:where(.note,.reader-entry) .veil-open{min-height:44px}
+.note .note-actions :is(button,a){min-height:44px;display:inline-flex;align-items:center}
+:where(.reader,.note) :is(textarea,button,a):focus-visible,.sheet-button:focus-visible,.sheet-link:focus-visible{
+  outline:3px solid var(--shine);outline-offset:3px
+}
+:is(.note,.reader-entry,.guide-sheet) p[dir=auto]{unicode-bidi:plaintext}
+html[data-reading] :is(.guide-sheet[open],.sheet-button,.sheet-link,.shortcut-mode,.fee-table,.lit){box-shadow:none;background:var(--night);color:var(--snow)}
+html[data-reading] .guide-sheet::backdrop{backdrop-filter:none}
+@media(max-width:690px){
+  .early{gap:.4rem;padding-block:.34rem}
+  .trail,.quick-choice{gap:.26rem}
+  .early :is(select,button){padding:.38rem .55rem;font-size:.84rem}
+  .quick-choice label{font-size:.78rem}
+  .early .sheet-button::after{display:none}
+  .fee-table .fee-line{font-size:.875rem;gap:.34rem}
+  .fee-line strong,.fee-line b{font-size:.86rem}
+  body[data-entrance] .lit:is(.access-pair,.welcome){grid-template-columns:minmax(0,1fr)}
+  .sheet-body>li{padding-inline-start:2.1rem}
+}
+@media(max-width:530px){
+  body[data-entrance] header.wrap{display:flex;flex-wrap:wrap;column-gap:.45rem}
+  body[data-entrance] header.wrap .brand{min-width:max-content;flex:1 0 auto}
+  body[data-entrance] header.wrap .language{flex:0 0 auto}
+  body[data-entrance] header.wrap .language button{white-space:nowrap}
+  body[data-entrance] header.wrap nav{order:4;flex:1 0 100%;min-width:0;justify-content:space-between}
+  .early.wrap{width:94%}
+  .quick-choice{display:grid;gap:.1rem}
+  .quick-choice label{font-size:.75rem;line-height:1.35;color:var(--copy)}
+  .trail{align-self:end}
+  .early{align-items:end}
+  .trail button{letter-spacing:-.015em}
+  .guide-sheet[open]{width:calc(100% - 1.2rem);max-height:92dvh}
+  #explore{padding-inline:0}
+  .access-detail{padding-inline:.6rem}
+  .lit:is(.access-pair,.welcome)>:is(div,.receipt){padding:1rem}
+}
+@media(max-width:360px){
+  .early :is(button,select){font-size:.81rem;padding:.4rem .3rem}
+  .lit:is(.access-pair,.welcome)>.receipt{padding:.8rem}
+  .guide-sheet .sheet-body h3{font-size:1.09rem}
+}
+@media(max-height:435px){.sheet-head{position:static}#plain-intro{left:1rem;transform:none;top:4.1rem}}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes lamplight{0%,100%{opacity:.4}50%{opacity:1}}
+  @keyframes raise-sheet{from{transform:perspective(960px) translateZ(-20px) translateY(7px)}}
+  html[data-veil=full]:not([data-edition-sleep],[data-reading],[data-motion-paused]) .lit.near>:is(div,.receipt)::before{
+    animation:lamplight 7s ease-in-out infinite
+  }
+  html:not([data-reading],[data-motion-paused]) .guide-sheet[open]{animation:raise-sheet .2s ease-out}
+  .lit>div,.sheet-button,.shortcut-mode{transition:border-color .2s,background-color .18s}
+  html:not([data-reading]) .lit>div:focus-within{border-color:var(--shine)}
+}
+@media(prefers-reduced-motion:reduce){.guide-sheet,.guide-sheet *,.lit *,.sheet-button{animation:none!important;transition:none!important}}
+/* Keep a full touch target in both headers even during navigation. */
+body[data-entrance] header.wrap .language button{min-height:44px}
+[data-entrance] .language button:disabled{cursor:progress;opacity:.68}

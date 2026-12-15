@@ -1,0 +1,1582 @@
+[
+  {
+    "path": "dist/cawmmunity.codes/codes-cipher.webp",
+    "sha256": "4ca7697a555eb44c5625e19726f2c0cd372dd524106463caa204203a3802cbcc",
+    "dimensions": [
+      1145,
+      229
+    ],
+    "observed": "4ca7697a555eb44c5625e19726f2c0cd372dd524106463caa204203a3802cbcc"
+  },
+  {
+    "path": "dist/cawmmunity.codes/codes-dream.webp",
+    "sha256": "210c3d98e353083e36a8c1a163c91a888c7ccbed6096aeed020be5d6df3d894d",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "210c3d98e353083e36a8c1a163c91a888c7ccbed6096aeed020be5d6df3d894d"
+  },
+  {
+    "path": "dist/cawmmunity.codes/codes-eileen.webp",
+    "sha256": "7619cb1c0eb37506482432e92db3ccec6a7d4ccf9aac67cf5eaa991b45f0a3c4",
+    "dimensions": [
+      1145,
+      229
+    ],
+    "observed": "7619cb1c0eb37506482432e92db3ccec6a7d4ccf9aac67cf5eaa991b45f0a3c4"
+  },
+  {
+    "path": "dist/cawmmunity.codes/codes-enkidu.webp",
+    "sha256": "e24bcff7ba9cc2e7e6a227054df467177f5a51fac1417d89601a07d1c6ee8dfa",
+    "dimensions": [
+      1145,
+      229
+    ],
+    "observed": "e24bcff7ba9cc2e7e6a227054df467177f5a51fac1417d89601a07d1c6ee8dfa"
+  },
+  {
+    "path": "dist/cawmmunity.codes/codes-gilgamesh.webp",
+    "sha256": "0d9b5c2c6ea3982b3b7fbf56dd666e31190330f0fc8eb12866768318bd54e8a8",
+    "dimensions": [
+      1145,
+      229
+    ],
+    "observed": "0d9b5c2c6ea3982b3b7fbf56dd666e31190330f0fc8eb12866768318bd54e8a8"
+  },
+  {
+    "path": "dist/cawmmunity.codes/codes-hunter.webp",
+    "sha256": "cf31ecf1b144f3f8b37b47534f09768304e0c8fa09d1c4dd6ee5eddb369e2781",
+    "dimensions": [
+      1536,
+      508
+    ],
+    "observed": "cf31ecf1b144f3f8b37b47534f09768304e0c8fa09d1c4dd6ee5eddb369e2781"
+  },
+  {
+    "path": "dist/cawmmunity.codes/codes-punk.webp",
+    "sha256": "71e0b2189efa22c5fcd7d70766f1f4eed516ae2e3ffcb1b09cce8bedbc6ce04c",
+    "dimensions": [
+      1536,
+      508
+    ],
+    "observed": "71e0b2189efa22c5fcd7d70766f1f4eed516ae2e3ffcb1b09cce8bedbc6ce04c"
+  },
+  {
+    "path": "dist/cawmmunity.codes/codes-shiba.webp",
+    "sha256": "cee710e564b1357ba8d32a161ae35bc7950101bebc65ff7193999eb700016c15",
+    "dimensions": [
+      1145,
+      229
+    ],
+    "observed": "cee710e564b1357ba8d32a161ae35bc7950101bebc65ff7193999eb700016c15"
+  },
+  {
+    "path": "dist/cawmmunity.codes/codes-vale.webp",
+    "sha256": "9dd83fa73f94f246b1567d9e7dc8f4e8d5c7b33a8dd0b13b3d74c8bfd372c003",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "9dd83fa73f94f246b1567d9e7dc8f4e8d5c7b33a8dd0b13b3d74c8bfd372c003"
+  },
+  {
+    "path": "dist/cawmmunity.codes/codes-xubu.webp",
+    "sha256": "5eb3284028cc48958dc8d0d22ea5036683c08ccce444d265e6bc9c0ec35da500",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "5eb3284028cc48958dc8d0d22ea5036683c08ccce444d265e6bc9c0ec35da500"
+  },
+  {
+    "path": "dist/cawmmunity.codes/crow.svg",
+    "sha256": "66338c40262952ac17b8c3e2612db0cb3caf6b08d1604de56bbf7532d49e0d87",
+    "dimensions": [
+      620,
+      460
+    ],
+    "observed": "66338c40262952ac17b8c3e2612db0cb3caf6b08d1604de56bbf7532d49e0d87"
+  },
+  {
+    "path": "dist/cawmmunity.codes/ledger.svg",
+    "sha256": "b69e15cfd9fe3b4fd3c898b5d04ad0a8299ffabee145d60b5ab375918746c118",
+    "dimensions": [
+      500,
+      390
+    ],
+    "observed": "b69e15cfd9fe3b4fd3c898b5d04ad0a8299ffabee145d60b5ab375918746c118"
+  },
+  {
+    "path": "dist/cawmmunity.codes/mark.svg",
+    "sha256": "28d42c79683aa9115c0365ef79baf04c4f04d07f32ea55a07497067d51fa2431",
+    "dimensions": [
+      1190,
+      1190
+    ],
+    "observed": "28d42c79683aa9115c0365ef79baf04c4f04d07f32ea55a07497067d51fa2431"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-cipher.webp",
+    "sha256": "92324af4d759c431f230ac988fc39a34e0666b6a37573b8fafe194306ef2c629",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "92324af4d759c431f230ac988fc39a34e0666b6a37573b8fafe194306ef2c629"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-cipher1.webp",
+    "sha256": "84e27d42319fb8d110a7cc6aaa8ca397ebbfb8a5bcf0963bd22cf61ae2d4ad6f",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "84e27d42319fb8d110a7cc6aaa8ca397ebbfb8a5bcf0963bd22cf61ae2d4ad6f"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-dream.webp",
+    "sha256": "4de2f20f1e55bed6fe13dd4f752eec5d69aebf64d6c5e166116eb29f7d89c5e3",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "4de2f20f1e55bed6fe13dd4f752eec5d69aebf64d6c5e166116eb29f7d89c5e3"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-dream1.webp",
+    "sha256": "79450b40ff34f13b321947e4405c6e17bf6ed4fb1ca744951ff91474cf898844",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "79450b40ff34f13b321947e4405c6e17bf6ed4fb1ca744951ff91474cf898844"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-dream2.webp",
+    "sha256": "83fb0ae075365e848826f43e29f7c5787eef428a84318ce8a1739c79f2d72aa2",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "83fb0ae075365e848826f43e29f7c5787eef428a84318ce8a1739c79f2d72aa2"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-dream3.webp",
+    "sha256": "734427ebfadad0128df74b34a51e37f8724da6844c13634e2af0dab7cc34e6c8",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "734427ebfadad0128df74b34a51e37f8724da6844c13634e2af0dab7cc34e6c8"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-dream4.webp",
+    "sha256": "2f2168e4ffb93fedd99b781a6f8312be0d0950de16fb1d694f6481e9936bc8c7",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "2f2168e4ffb93fedd99b781a6f8312be0d0950de16fb1d694f6481e9936bc8c7"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-dream5.webp",
+    "sha256": "74d43bca05f98283260d155422c4591afe215ff882df6b2f193f590cb670287f",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "74d43bca05f98283260d155422c4591afe215ff882df6b2f193f590cb670287f"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-dream6.webp",
+    "sha256": "045f81c90ad172dde0d4217a7a209b2084d4e34d5c6b5cc679e8fe6f367eb285",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "045f81c90ad172dde0d4217a7a209b2084d4e34d5c6b5cc679e8fe6f367eb285"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-dream7.webp",
+    "sha256": "4e07f3525ff669b20fabffdc841388309fe0ca28220ce22de8fad069a4096b8c",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "4e07f3525ff669b20fabffdc841388309fe0ca28220ce22de8fad069a4096b8c"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-dream8.webp",
+    "sha256": "210c3d98e353083e36a8c1a163c91a888c7ccbed6096aeed020be5d6df3d894d",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "210c3d98e353083e36a8c1a163c91a888c7ccbed6096aeed020be5d6df3d894d"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-dream9.webp",
+    "sha256": "232108017615a618693a0b72974aacf5d1782dbf05d5c9e111d828b23f5208bc",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "232108017615a618693a0b72974aacf5d1782dbf05d5c9e111d828b23f5208bc"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-eileen.webp",
+    "sha256": "89638ec7f1bfadfe878ce6ee665b613256020cda8e317dbe16a870067f89da86",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "89638ec7f1bfadfe878ce6ee665b613256020cda8e317dbe16a870067f89da86"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-eileen1.webp",
+    "sha256": "bfa04f1eab28673996f3ab4cbc09fa2ace2267037e7bacce2be9209a3de6f5ca",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "bfa04f1eab28673996f3ab4cbc09fa2ace2267037e7bacce2be9209a3de6f5ca"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-enkidu.webp",
+    "sha256": "da9dc435970d896373f6528e168e1995d28a0031031ab34adbd28bd85859ce8d",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "da9dc435970d896373f6528e168e1995d28a0031031ab34adbd28bd85859ce8d"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-enkidu1.webp",
+    "sha256": "dc41f0209a4ae190a361cf08a471f7870d34633d27d299a7b8f7ca2d8f8bd79c",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "dc41f0209a4ae190a361cf08a471f7870d34633d27d299a7b8f7ca2d8f8bd79c"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-gilgamesh.webp",
+    "sha256": "682b4a1ad343fa2785c4ada1ef7b1252e13ce1889449615370d0a857c84e6efa",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "682b4a1ad343fa2785c4ada1ef7b1252e13ce1889449615370d0a857c84e6efa"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-gilgamesh1.webp",
+    "sha256": "3ae9c4355884d2b404c5c099d724d2fb6665d2563b3ba223e6b9ed4dcacb7bba",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "3ae9c4355884d2b404c5c099d724d2fb6665d2563b3ba223e6b9ed4dcacb7bba"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-relic.webp",
+    "sha256": "2fba6992179e9f67344864315b22cb4108e7fd4444f90e734d5a053f9fbe35dd",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "2fba6992179e9f67344864315b22cb4108e7fd4444f90e734d5a053f9fbe35dd"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-relic1.webp",
+    "sha256": "27be101bb1efba872cae9d2c289e7ac5428f6a582c3c17a8e21087d0daaaede6",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "27be101bb1efba872cae9d2c289e7ac5428f6a582c3c17a8e21087d0daaaede6"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-relic2.webp",
+    "sha256": "c52498111e245f2d6a30289ad3d10ec1f0f073b137403928329ec02e9a278f1a",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "c52498111e245f2d6a30289ad3d10ec1f0f073b137403928329ec02e9a278f1a"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-shiba.webp",
+    "sha256": "c4b7c429230a1deff2c02d1f3b4888a078a72487c96452c395212b7ad4e7e0aa",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "c4b7c429230a1deff2c02d1f3b4888a078a72487c96452c395212b7ad4e7e0aa"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-shiba1.webp",
+    "sha256": "0888e05c073c0b21da920e041e579afc899a96f7595f9d0236ec3b63927fbbd1",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "0888e05c073c0b21da920e041e579afc899a96f7595f9d0236ec3b63927fbbd1"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-vale1.webp",
+    "sha256": "8f8c5a5a599abe65e362e3e80aea4da5874d4f25b7803428b5c7adfba48a5464",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "8f8c5a5a599abe65e362e3e80aea4da5874d4f25b7803428b5c7adfba48a5464"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-vale10.webp",
+    "sha256": "f5e1a644c3d5b663266887752cad8a494921b0ecdc92e338922bb249dc9d7418",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "f5e1a644c3d5b663266887752cad8a494921b0ecdc92e338922bb249dc9d7418"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-vale2.webp",
+    "sha256": "1ccbd7fd5bb1f7b7798fbdb4c87138f1cd1e8edc5c74f68894940f93318bda8b",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "1ccbd7fd5bb1f7b7798fbdb4c87138f1cd1e8edc5c74f68894940f93318bda8b"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-vale3.webp",
+    "sha256": "2ae09f904908beba4f85fb918573dddd707941ac9088a68984a787507dd57f35",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "2ae09f904908beba4f85fb918573dddd707941ac9088a68984a787507dd57f35"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-vale4.webp",
+    "sha256": "d53b9c9c5e689d0c44f8a31c7b79a13e2b3113b3b691614d19f7f47ab22026b6",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "d53b9c9c5e689d0c44f8a31c7b79a13e2b3113b3b691614d19f7f47ab22026b6"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-vale5.webp",
+    "sha256": "f17f0592580d0802b586d7ae5f9ce1294dfb3f99f59976cd4f09b443d50c78fb",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "f17f0592580d0802b586d7ae5f9ce1294dfb3f99f59976cd4f09b443d50c78fb"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-vale6.webp",
+    "sha256": "ea32469c1c545c9072ac292aaf768342474ee72d480ef12ac15146ad47a96a28",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "ea32469c1c545c9072ac292aaf768342474ee72d480ef12ac15146ad47a96a28"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-vale7.webp",
+    "sha256": "4cd2432a2093c1b290c65280094ab9b77fccb87ae7eab5be8272dea5dd747de5",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "4cd2432a2093c1b290c65280094ab9b77fccb87ae7eab5be8272dea5dd747de5"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-vale8.webp",
+    "sha256": "33a089afe33cebf9ba062f38a7248797fb566adea8660b56e61878755f8a3dd8",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "33a089afe33cebf9ba062f38a7248797fb566adea8660b56e61878755f8a3dd8"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-vale9.webp",
+    "sha256": "c52a210fc1931978b492651932c257984f28b3f895d9b46faef7cdcf9aeffb0c",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "c52a210fc1931978b492651932c257984f28b3f895d9b46faef7cdcf9aeffb0c"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-xubu.webp",
+    "sha256": "d226b6919b39778350b55457125f181778bef84ae68edb801c0803ba4f745cc8",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "d226b6919b39778350b55457125f181778bef84ae68edb801c0803ba4f745cc8"
+  },
+  {
+    "path": "dist/cawmmunity.codes/scene-xubu1.webp",
+    "sha256": "f141fd2dd7d3ed258399b67376a7e67572b9f7827b9743b015a7d768c3107188",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "f141fd2dd7d3ed258399b67376a7e67572b9f7827b9743b015a7d768c3107188"
+  },
+  {
+    "path": "dist/cawmmunity.codes/tech-cipher.webp",
+    "sha256": "b85af25bbdd652c29f865bc97237d18acf5819888cd7ec0a404a512c7c23e17c",
+    "dimensions": [
+      1145,
+      228
+    ],
+    "observed": "b85af25bbdd652c29f865bc97237d18acf5819888cd7ec0a404a512c7c23e17c"
+  },
+  {
+    "path": "dist/cawmmunity.codes/tech-dream.webp",
+    "sha256": "abf243b39f41d4a01cd5f523b176c8c02d4b6409c0815e422762ee234e500567",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "abf243b39f41d4a01cd5f523b176c8c02d4b6409c0815e422762ee234e500567"
+  },
+  {
+    "path": "dist/cawmmunity.codes/tech-eileen.webp",
+    "sha256": "9993a5fa25432bcf648c52885c0e7801174c752dcb74741bbfbf29e270a172bf",
+    "dimensions": [
+      1145,
+      227
+    ],
+    "observed": "9993a5fa25432bcf648c52885c0e7801174c752dcb74741bbfbf29e270a172bf"
+  },
+  {
+    "path": "dist/cawmmunity.codes/tech-enkidu.webp",
+    "sha256": "35a8fcfa2eba8db2a06cc9277cc302308d021902b9f240aeb082fb7f27d4759e",
+    "dimensions": [
+      1145,
+      228
+    ],
+    "observed": "35a8fcfa2eba8db2a06cc9277cc302308d021902b9f240aeb082fb7f27d4759e"
+  },
+  {
+    "path": "dist/cawmmunity.codes/tech-gilgamesh.webp",
+    "sha256": "bb23487a9a551c097da1b51027fd843c4da84cf0694c05ab99ca3438aeb653b2",
+    "dimensions": [
+      1145,
+      228
+    ],
+    "observed": "bb23487a9a551c097da1b51027fd843c4da84cf0694c05ab99ca3438aeb653b2"
+  },
+  {
+    "path": "dist/cawmmunity.codes/tech-hunter.webp",
+    "sha256": "6a99f20f91454db7c706416a8018e593e3e927710896adf7b7fc23e03b2d744c",
+    "dimensions": [
+      1536,
+      508
+    ],
+    "observed": "6a99f20f91454db7c706416a8018e593e3e927710896adf7b7fc23e03b2d744c"
+  },
+  {
+    "path": "dist/cawmmunity.codes/tech-punk.webp",
+    "sha256": "400f04a3698849c22ea4209fd21500272c7a13042623e63c0cba9242d1295c6b",
+    "dimensions": [
+      1536,
+      508
+    ],
+    "observed": "400f04a3698849c22ea4209fd21500272c7a13042623e63c0cba9242d1295c6b"
+  },
+  {
+    "path": "dist/cawmmunity.codes/tech-shiba.webp",
+    "sha256": "9b2176df984ed4f46440ad102f86944799612b805ead3461d304603d113288a2",
+    "dimensions": [
+      1145,
+      228
+    ],
+    "observed": "9b2176df984ed4f46440ad102f86944799612b805ead3461d304603d113288a2"
+  },
+  {
+    "path": "dist/cawmmunity.codes/tech-vale.webp",
+    "sha256": "0baaee2fb8148cc4b71da0a8a9b6ca22b6ec7aee2e80c27654180ec365ececce",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "0baaee2fb8148cc4b71da0a8a9b6ca22b6ec7aee2e80c27654180ec365ececce"
+  },
+  {
+    "path": "dist/cawmmunity.codes/tech-xubu.webp",
+    "sha256": "d8dbeec5df6f1a47a508c43fe8b649fc8c5217e160f284c03d3daae7b1242cba",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "d8dbeec5df6f1a47a508c43fe8b649fc8c5217e160f284c03d3daae7b1242cba"
+  },
+  {
+    "path": "dist/cawmmunity.tech/codes-cipher.webp",
+    "sha256": "4ca7697a555eb44c5625e19726f2c0cd372dd524106463caa204203a3802cbcc",
+    "dimensions": [
+      1145,
+      229
+    ],
+    "observed": "4ca7697a555eb44c5625e19726f2c0cd372dd524106463caa204203a3802cbcc"
+  },
+  {
+    "path": "dist/cawmmunity.tech/codes-dream.webp",
+    "sha256": "210c3d98e353083e36a8c1a163c91a888c7ccbed6096aeed020be5d6df3d894d",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "210c3d98e353083e36a8c1a163c91a888c7ccbed6096aeed020be5d6df3d894d"
+  },
+  {
+    "path": "dist/cawmmunity.tech/codes-eileen.webp",
+    "sha256": "7619cb1c0eb37506482432e92db3ccec6a7d4ccf9aac67cf5eaa991b45f0a3c4",
+    "dimensions": [
+      1145,
+      229
+    ],
+    "observed": "7619cb1c0eb37506482432e92db3ccec6a7d4ccf9aac67cf5eaa991b45f0a3c4"
+  },
+  {
+    "path": "dist/cawmmunity.tech/codes-enkidu.webp",
+    "sha256": "e24bcff7ba9cc2e7e6a227054df467177f5a51fac1417d89601a07d1c6ee8dfa",
+    "dimensions": [
+      1145,
+      229
+    ],
+    "observed": "e24bcff7ba9cc2e7e6a227054df467177f5a51fac1417d89601a07d1c6ee8dfa"
+  },
+  {
+    "path": "dist/cawmmunity.tech/codes-gilgamesh.webp",
+    "sha256": "0d9b5c2c6ea3982b3b7fbf56dd666e31190330f0fc8eb12866768318bd54e8a8",
+    "dimensions": [
+      1145,
+      229
+    ],
+    "observed": "0d9b5c2c6ea3982b3b7fbf56dd666e31190330f0fc8eb12866768318bd54e8a8"
+  },
+  {
+    "path": "dist/cawmmunity.tech/codes-hunter.webp",
+    "sha256": "cf31ecf1b144f3f8b37b47534f09768304e0c8fa09d1c4dd6ee5eddb369e2781",
+    "dimensions": [
+      1536,
+      508
+    ],
+    "observed": "cf31ecf1b144f3f8b37b47534f09768304e0c8fa09d1c4dd6ee5eddb369e2781"
+  },
+  {
+    "path": "dist/cawmmunity.tech/codes-punk.webp",
+    "sha256": "71e0b2189efa22c5fcd7d70766f1f4eed516ae2e3ffcb1b09cce8bedbc6ce04c",
+    "dimensions": [
+      1536,
+      508
+    ],
+    "observed": "71e0b2189efa22c5fcd7d70766f1f4eed516ae2e3ffcb1b09cce8bedbc6ce04c"
+  },
+  {
+    "path": "dist/cawmmunity.tech/codes-shiba.webp",
+    "sha256": "cee710e564b1357ba8d32a161ae35bc7950101bebc65ff7193999eb700016c15",
+    "dimensions": [
+      1145,
+      229
+    ],
+    "observed": "cee710e564b1357ba8d32a161ae35bc7950101bebc65ff7193999eb700016c15"
+  },
+  {
+    "path": "dist/cawmmunity.tech/codes-vale.webp",
+    "sha256": "9dd83fa73f94f246b1567d9e7dc8f4e8d5c7b33a8dd0b13b3d74c8bfd372c003",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "9dd83fa73f94f246b1567d9e7dc8f4e8d5c7b33a8dd0b13b3d74c8bfd372c003"
+  },
+  {
+    "path": "dist/cawmmunity.tech/codes-xubu.webp",
+    "sha256": "5eb3284028cc48958dc8d0d22ea5036683c08ccce444d265e6bc9c0ec35da500",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "5eb3284028cc48958dc8d0d22ea5036683c08ccce444d265e6bc9c0ec35da500"
+  },
+  {
+    "path": "dist/cawmmunity.tech/crow.svg",
+    "sha256": "66338c40262952ac17b8c3e2612db0cb3caf6b08d1604de56bbf7532d49e0d87",
+    "dimensions": [
+      620,
+      460
+    ],
+    "observed": "66338c40262952ac17b8c3e2612db0cb3caf6b08d1604de56bbf7532d49e0d87"
+  },
+  {
+    "path": "dist/cawmmunity.tech/ledger.svg",
+    "sha256": "b69e15cfd9fe3b4fd3c898b5d04ad0a8299ffabee145d60b5ab375918746c118",
+    "dimensions": [
+      500,
+      390
+    ],
+    "observed": "b69e15cfd9fe3b4fd3c898b5d04ad0a8299ffabee145d60b5ab375918746c118"
+  },
+  {
+    "path": "dist/cawmmunity.tech/mark.svg",
+    "sha256": "28d42c79683aa9115c0365ef79baf04c4f04d07f32ea55a07497067d51fa2431",
+    "dimensions": [
+      1190,
+      1190
+    ],
+    "observed": "28d42c79683aa9115c0365ef79baf04c4f04d07f32ea55a07497067d51fa2431"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-cipher.webp",
+    "sha256": "92324af4d759c431f230ac988fc39a34e0666b6a37573b8fafe194306ef2c629",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "92324af4d759c431f230ac988fc39a34e0666b6a37573b8fafe194306ef2c629"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-cipher1.webp",
+    "sha256": "84e27d42319fb8d110a7cc6aaa8ca397ebbfb8a5bcf0963bd22cf61ae2d4ad6f",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "84e27d42319fb8d110a7cc6aaa8ca397ebbfb8a5bcf0963bd22cf61ae2d4ad6f"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-dream.webp",
+    "sha256": "4de2f20f1e55bed6fe13dd4f752eec5d69aebf64d6c5e166116eb29f7d89c5e3",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "4de2f20f1e55bed6fe13dd4f752eec5d69aebf64d6c5e166116eb29f7d89c5e3"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-dream1.webp",
+    "sha256": "79450b40ff34f13b321947e4405c6e17bf6ed4fb1ca744951ff91474cf898844",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "79450b40ff34f13b321947e4405c6e17bf6ed4fb1ca744951ff91474cf898844"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-dream2.webp",
+    "sha256": "83fb0ae075365e848826f43e29f7c5787eef428a84318ce8a1739c79f2d72aa2",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "83fb0ae075365e848826f43e29f7c5787eef428a84318ce8a1739c79f2d72aa2"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-dream3.webp",
+    "sha256": "734427ebfadad0128df74b34a51e37f8724da6844c13634e2af0dab7cc34e6c8",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "734427ebfadad0128df74b34a51e37f8724da6844c13634e2af0dab7cc34e6c8"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-dream4.webp",
+    "sha256": "2f2168e4ffb93fedd99b781a6f8312be0d0950de16fb1d694f6481e9936bc8c7",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "2f2168e4ffb93fedd99b781a6f8312be0d0950de16fb1d694f6481e9936bc8c7"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-dream5.webp",
+    "sha256": "74d43bca05f98283260d155422c4591afe215ff882df6b2f193f590cb670287f",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "74d43bca05f98283260d155422c4591afe215ff882df6b2f193f590cb670287f"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-dream6.webp",
+    "sha256": "045f81c90ad172dde0d4217a7a209b2084d4e34d5c6b5cc679e8fe6f367eb285",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "045f81c90ad172dde0d4217a7a209b2084d4e34d5c6b5cc679e8fe6f367eb285"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-dream7.webp",
+    "sha256": "4e07f3525ff669b20fabffdc841388309fe0ca28220ce22de8fad069a4096b8c",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "4e07f3525ff669b20fabffdc841388309fe0ca28220ce22de8fad069a4096b8c"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-dream8.webp",
+    "sha256": "210c3d98e353083e36a8c1a163c91a888c7ccbed6096aeed020be5d6df3d894d",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "210c3d98e353083e36a8c1a163c91a888c7ccbed6096aeed020be5d6df3d894d"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-dream9.webp",
+    "sha256": "232108017615a618693a0b72974aacf5d1782dbf05d5c9e111d828b23f5208bc",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "232108017615a618693a0b72974aacf5d1782dbf05d5c9e111d828b23f5208bc"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-eileen.webp",
+    "sha256": "89638ec7f1bfadfe878ce6ee665b613256020cda8e317dbe16a870067f89da86",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "89638ec7f1bfadfe878ce6ee665b613256020cda8e317dbe16a870067f89da86"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-eileen1.webp",
+    "sha256": "bfa04f1eab28673996f3ab4cbc09fa2ace2267037e7bacce2be9209a3de6f5ca",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "bfa04f1eab28673996f3ab4cbc09fa2ace2267037e7bacce2be9209a3de6f5ca"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-enkidu.webp",
+    "sha256": "da9dc435970d896373f6528e168e1995d28a0031031ab34adbd28bd85859ce8d",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "da9dc435970d896373f6528e168e1995d28a0031031ab34adbd28bd85859ce8d"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-enkidu1.webp",
+    "sha256": "dc41f0209a4ae190a361cf08a471f7870d34633d27d299a7b8f7ca2d8f8bd79c",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "dc41f0209a4ae190a361cf08a471f7870d34633d27d299a7b8f7ca2d8f8bd79c"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-gilgamesh.webp",
+    "sha256": "682b4a1ad343fa2785c4ada1ef7b1252e13ce1889449615370d0a857c84e6efa",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "682b4a1ad343fa2785c4ada1ef7b1252e13ce1889449615370d0a857c84e6efa"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-gilgamesh1.webp",
+    "sha256": "3ae9c4355884d2b404c5c099d724d2fb6665d2563b3ba223e6b9ed4dcacb7bba",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "3ae9c4355884d2b404c5c099d724d2fb6665d2563b3ba223e6b9ed4dcacb7bba"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-relic.webp",
+    "sha256": "2fba6992179e9f67344864315b22cb4108e7fd4444f90e734d5a053f9fbe35dd",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "2fba6992179e9f67344864315b22cb4108e7fd4444f90e734d5a053f9fbe35dd"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-relic1.webp",
+    "sha256": "27be101bb1efba872cae9d2c289e7ac5428f6a582c3c17a8e21087d0daaaede6",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "27be101bb1efba872cae9d2c289e7ac5428f6a582c3c17a8e21087d0daaaede6"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-relic2.webp",
+    "sha256": "c52498111e245f2d6a30289ad3d10ec1f0f073b137403928329ec02e9a278f1a",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "c52498111e245f2d6a30289ad3d10ec1f0f073b137403928329ec02e9a278f1a"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-shiba.webp",
+    "sha256": "c4b7c429230a1deff2c02d1f3b4888a078a72487c96452c395212b7ad4e7e0aa",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "c4b7c429230a1deff2c02d1f3b4888a078a72487c96452c395212b7ad4e7e0aa"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-shiba1.webp",
+    "sha256": "0888e05c073c0b21da920e041e579afc899a96f7595f9d0236ec3b63927fbbd1",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "0888e05c073c0b21da920e041e579afc899a96f7595f9d0236ec3b63927fbbd1"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-vale1.webp",
+    "sha256": "8f8c5a5a599abe65e362e3e80aea4da5874d4f25b7803428b5c7adfba48a5464",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "8f8c5a5a599abe65e362e3e80aea4da5874d4f25b7803428b5c7adfba48a5464"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-vale10.webp",
+    "sha256": "f5e1a644c3d5b663266887752cad8a494921b0ecdc92e338922bb249dc9d7418",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "f5e1a644c3d5b663266887752cad8a494921b0ecdc92e338922bb249dc9d7418"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-vale2.webp",
+    "sha256": "1ccbd7fd5bb1f7b7798fbdb4c87138f1cd1e8edc5c74f68894940f93318bda8b",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "1ccbd7fd5bb1f7b7798fbdb4c87138f1cd1e8edc5c74f68894940f93318bda8b"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-vale3.webp",
+    "sha256": "2ae09f904908beba4f85fb918573dddd707941ac9088a68984a787507dd57f35",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "2ae09f904908beba4f85fb918573dddd707941ac9088a68984a787507dd57f35"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-vale4.webp",
+    "sha256": "d53b9c9c5e689d0c44f8a31c7b79a13e2b3113b3b691614d19f7f47ab22026b6",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "d53b9c9c5e689d0c44f8a31c7b79a13e2b3113b3b691614d19f7f47ab22026b6"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-vale5.webp",
+    "sha256": "f17f0592580d0802b586d7ae5f9ce1294dfb3f99f59976cd4f09b443d50c78fb",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "f17f0592580d0802b586d7ae5f9ce1294dfb3f99f59976cd4f09b443d50c78fb"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-vale6.webp",
+    "sha256": "ea32469c1c545c9072ac292aaf768342474ee72d480ef12ac15146ad47a96a28",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "ea32469c1c545c9072ac292aaf768342474ee72d480ef12ac15146ad47a96a28"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-vale7.webp",
+    "sha256": "4cd2432a2093c1b290c65280094ab9b77fccb87ae7eab5be8272dea5dd747de5",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "4cd2432a2093c1b290c65280094ab9b77fccb87ae7eab5be8272dea5dd747de5"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-vale8.webp",
+    "sha256": "33a089afe33cebf9ba062f38a7248797fb566adea8660b56e61878755f8a3dd8",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "33a089afe33cebf9ba062f38a7248797fb566adea8660b56e61878755f8a3dd8"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-vale9.webp",
+    "sha256": "c52a210fc1931978b492651932c257984f28b3f895d9b46faef7cdcf9aeffb0c",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "c52a210fc1931978b492651932c257984f28b3f895d9b46faef7cdcf9aeffb0c"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-xubu.webp",
+    "sha256": "d226b6919b39778350b55457125f181778bef84ae68edb801c0803ba4f745cc8",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "d226b6919b39778350b55457125f181778bef84ae68edb801c0803ba4f745cc8"
+  },
+  {
+    "path": "dist/cawmmunity.tech/scene-xubu1.webp",
+    "sha256": "f141fd2dd7d3ed258399b67376a7e67572b9f7827b9743b015a7d768c3107188",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "observed": "f141fd2dd7d3ed258399b67376a7e67572b9f7827b9743b015a7d768c3107188"
+  },
+  {
+    "path": "dist/cawmmunity.tech/tech-cipher.webp",
+    "sha256": "b85af25bbdd652c29f865bc97237d18acf5819888cd7ec0a404a512c7c23e17c",
+    "dimensions": [
+      1145,
+      228
+    ],
+    "observed": "b85af25bbdd652c29f865bc97237d18acf5819888cd7ec0a404a512c7c23e17c"
+  },
+  {
+    "path": "dist/cawmmunity.tech/tech-dream.webp",
+    "sha256": "abf243b39f41d4a01cd5f523b176c8c02d4b6409c0815e422762ee234e500567",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "abf243b39f41d4a01cd5f523b176c8c02d4b6409c0815e422762ee234e500567"
+  },
+  {
+    "path": "dist/cawmmunity.tech/tech-eileen.webp",
+    "sha256": "9993a5fa25432bcf648c52885c0e7801174c752dcb74741bbfbf29e270a172bf",
+    "dimensions": [
+      1145,
+      227
+    ],
+    "observed": "9993a5fa25432bcf648c52885c0e7801174c752dcb74741bbfbf29e270a172bf"
+  },
+  {
+    "path": "dist/cawmmunity.tech/tech-enkidu.webp",
+    "sha256": "35a8fcfa2eba8db2a06cc9277cc302308d021902b9f240aeb082fb7f27d4759e",
+    "dimensions": [
+      1145,
+      228
+    ],
+    "observed": "35a8fcfa2eba8db2a06cc9277cc302308d021902b9f240aeb082fb7f27d4759e"
+  },
+  {
+    "path": "dist/cawmmunity.tech/tech-gilgamesh.webp",
+    "sha256": "bb23487a9a551c097da1b51027fd843c4da84cf0694c05ab99ca3438aeb653b2",
+    "dimensions": [
+      1145,
+      228
+    ],
+    "observed": "bb23487a9a551c097da1b51027fd843c4da84cf0694c05ab99ca3438aeb653b2"
+  },
+  {
+    "path": "dist/cawmmunity.tech/tech-hunter.webp",
+    "sha256": "6a99f20f91454db7c706416a8018e593e3e927710896adf7b7fc23e03b2d744c",
+    "dimensions": [
+      1536,
+      508
+    ],
+    "observed": "6a99f20f91454db7c706416a8018e593e3e927710896adf7b7fc23e03b2d744c"
+  },
+  {
+    "path": "dist/cawmmunity.tech/tech-punk.webp",
+    "sha256": "400f04a3698849c22ea4209fd21500272c7a13042623e63c0cba9242d1295c6b",
+    "dimensions": [
+      1536,
+      508
+    ],
+    "observed": "400f04a3698849c22ea4209fd21500272c7a13042623e63c0cba9242d1295c6b"
+  },
+  {
+    "path": "dist/cawmmunity.tech/tech-shiba.webp",
+    "sha256": "9b2176df984ed4f46440ad102f86944799612b805ead3461d304603d113288a2",
+    "dimensions": [
+      1145,
+      228
+    ],
+    "observed": "9b2176df984ed4f46440ad102f86944799612b805ead3461d304603d113288a2"
+  },
+  {
+    "path": "dist/cawmmunity.tech/tech-vale.webp",
+    "sha256": "0baaee2fb8148cc4b71da0a8a9b6ca22b6ec7aee2e80c27654180ec365ececce",
+    "dimensions": [
+      1254,
+      402
+    ],
+    "observed": "0baaee2fb8148cc4b71da0a8a9b6ca22b6ec7aee2e80c27654180ec365ececce"
+  },
+  {
+    "path": "dist/cawmmunity.tech/tech-xubu.webp",
+    "sha256": "d8dbeec5df6f1a47a508c43fe8b649fc8c5217e160f284c03d3daae7b1242cba",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "observed": "d8dbeec5df6f1a47a508c43fe8b649fc8c5217e160f284c03d3daae7b1242cba"
+  },
+  {
+    "path": "integration/local-console/registration/web-art/dream.webp",
+    "sha256": "abf243b39f41d4a01cd5f523b176c8c02d4b6409c0815e422762ee234e500567",
+    "dimensions": [
+      2172,
+      724
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/relic0.webp",
+    "sha256": "2fba6992179e9f67344864315b22cb4108e7fd4444f90e734d5a053f9fbe35dd",
+    "dimensions": [
+      1145,
+      1374
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/relic1.webp",
+    "sha256": "27be101bb1efba872cae9d2c289e7ac5428f6a582c3c17a8e21087d0daaaede6",
+    "dimensions": [
+      1145,
+      1374
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/relic2.webp",
+    "sha256": "c52498111e245f2d6a30289ad3d10ec1f0f073b137403928329ec02e9a278f1a",
+    "dimensions": [
+      1145,
+      1374
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/scene-checkpoint.webp",
+    "sha256": "210c3d98e353083e36a8c1a163c91a888c7ccbed6096aeed020be5d6df3d894d",
+    "dimensions": [
+      2172,
+      724
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/scene-compose.webp",
+    "sha256": "734427ebfadad0128df74b34a51e37f8724da6844c13634e2af0dab7cc34e6c8",
+    "dimensions": [
+      2172,
+      724
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/scene-following.webp",
+    "sha256": "4de2f20f1e55bed6fe13dd4f752eec5d69aebf64d6c5e166116eb29f7d89c5e3",
+    "dimensions": [
+      2172,
+      724
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/scene-messages.webp",
+    "sha256": "74d43bca05f98283260d155422c4591afe215ff882df6b2f193f590cb670287f",
+    "dimensions": [
+      2172,
+      724
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/scene-profile.webp",
+    "sha256": "2f2168e4ffb93fedd99b781a6f8312be0d0950de16fb1d694f6481e9936bc8c7",
+    "dimensions": [
+      2172,
+      724
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/scene-thread.webp",
+    "sha256": "83fb0ae075365e848826f43e29f7c5787eef428a84318ce8a1739c79f2d72aa2",
+    "dimensions": [
+      2172,
+      724
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/scene-threads.webp",
+    "sha256": "79450b40ff34f13b321947e4405c6e17bf6ed4fb1ca744951ff91474cf898844",
+    "dimensions": [
+      2172,
+      724
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/scene-transfer.webp",
+    "sha256": "4e07f3525ff669b20fabffdc841388309fe0ca28220ce22de8fad069a4096b8c",
+    "dimensions": [
+      2172,
+      724
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/scene-wallet.webp",
+    "sha256": "045f81c90ad172dde0d4217a7a209b2084d4e34d5c6b5cc679e8fe6f367eb285",
+    "dimensions": [
+      2172,
+      724
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/scene-watch.webp",
+    "sha256": "232108017615a618693a0b72974aacf5d1782dbf05d5c9e111d828b23f5208bc",
+    "dimensions": [
+      2172,
+      724
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/theme-cipher0.webp",
+    "sha256": "92324af4d759c431f230ac988fc39a34e0666b6a37573b8fafe194306ef2c629",
+    "dimensions": [
+      1145,
+      1374
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/theme-cipher1.webp",
+    "sha256": "84e27d42319fb8d110a7cc6aaa8ca397ebbfb8a5bcf0963bd22cf61ae2d4ad6f",
+    "dimensions": [
+      1145,
+      1374
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/theme-eileen0.webp",
+    "sha256": "89638ec7f1bfadfe878ce6ee665b613256020cda8e317dbe16a870067f89da86",
+    "dimensions": [
+      1145,
+      1374
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/theme-eileen1.webp",
+    "sha256": "bfa04f1eab28673996f3ab4cbc09fa2ace2267037e7bacce2be9209a3de6f5ca",
+    "dimensions": [
+      1145,
+      1374
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/theme-enkidu0.webp",
+    "sha256": "da9dc435970d896373f6528e168e1995d28a0031031ab34adbd28bd85859ce8d",
+    "dimensions": [
+      1145,
+      1374
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/theme-enkidu1.webp",
+    "sha256": "dc41f0209a4ae190a361cf08a471f7870d34633d27d299a7b8f7ca2d8f8bd79c",
+    "dimensions": [
+      1145,
+      1374
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/theme-gilgamesh0.webp",
+    "sha256": "682b4a1ad343fa2785c4ada1ef7b1252e13ce1889449615370d0a857c84e6efa",
+    "dimensions": [
+      1145,
+      1374
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/theme-gilgamesh1.webp",
+    "sha256": "3ae9c4355884d2b404c5c099d724d2fb6665d2563b3ba223e6b9ed4dcacb7bba",
+    "dimensions": [
+      1145,
+      1374
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/theme-shiba0.webp",
+    "sha256": "c4b7c429230a1deff2c02d1f3b4888a078a72487c96452c395212b7ad4e7e0aa",
+    "dimensions": [
+      1145,
+      1374
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/theme-shiba1.webp",
+    "sha256": "0888e05c073c0b21da920e041e579afc899a96f7595f9d0236ec3b63927fbbd1",
+    "dimensions": [
+      1145,
+      1374
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/theme-xubu0.webp",
+    "sha256": "d226b6919b39778350b55457125f181778bef84ae68edb801c0803ba4f745cc8",
+    "dimensions": [
+      1145,
+      1374
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/theme-xubu1.webp",
+    "sha256": "f141fd2dd7d3ed258399b67376a7e67572b9f7827b9743b015a7d768c3107188",
+    "dimensions": [
+      1145,
+      1374
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/vale0.webp",
+    "sha256": "0baaee2fb8148cc4b71da0a8a9b6ca22b6ec7aee2e80c27654180ec365ececce",
+    "dimensions": [
+      1254,
+      402
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/vale1.webp",
+    "sha256": "8f8c5a5a599abe65e362e3e80aea4da5874d4f25b7803428b5c7adfba48a5464",
+    "dimensions": [
+      1254,
+      402
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/vale10.webp",
+    "sha256": "f5e1a644c3d5b663266887752cad8a494921b0ecdc92e338922bb249dc9d7418",
+    "dimensions": [
+      1254,
+      402
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/vale11.webp",
+    "sha256": "9dd83fa73f94f246b1567d9e7dc8f4e8d5c7b33a8dd0b13b3d74c8bfd372c003",
+    "dimensions": [
+      1254,
+      402
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/vale2.webp",
+    "sha256": "1ccbd7fd5bb1f7b7798fbdb4c87138f1cd1e8edc5c74f68894940f93318bda8b",
+    "dimensions": [
+      1254,
+      402
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/vale3.webp",
+    "sha256": "2ae09f904908beba4f85fb918573dddd707941ac9088a68984a787507dd57f35",
+    "dimensions": [
+      1254,
+      402
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/vale4.webp",
+    "sha256": "d53b9c9c5e689d0c44f8a31c7b79a13e2b3113b3b691614d19f7f47ab22026b6",
+    "dimensions": [
+      1254,
+      402
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/vale5.webp",
+    "sha256": "f17f0592580d0802b586d7ae5f9ce1294dfb3f99f59976cd4f09b443d50c78fb",
+    "dimensions": [
+      1254,
+      402
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/vale6.webp",
+    "sha256": "ea32469c1c545c9072ac292aaf768342474ee72d480ef12ac15146ad47a96a28",
+    "dimensions": [
+      1254,
+      402
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/vale7.webp",
+    "sha256": "4cd2432a2093c1b290c65280094ab9b77fccb87ae7eab5be8272dea5dd747de5",
+    "dimensions": [
+      1254,
+      402
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/vale8.webp",
+    "sha256": "33a089afe33cebf9ba062f38a7248797fb566adea8660b56e61878755f8a3dd8",
+    "dimensions": [
+      1254,
+      402
+    ]
+  },
+  {
+    "path": "integration/local-console/registration/web-art/vale9.webp",
+    "sha256": "c52a210fc1931978b492651932c257984f28b3f895d9b46faef7cdcf9aeffb0c",
+    "dimensions": [
+      1254,
+      402
+    ]
+  },
+  {
+    "path": "sites/codes-cipher.webp",
+    "sha256": "4ca7697a555eb44c5625e19726f2c0cd372dd524106463caa204203a3802cbcc",
+    "dimensions": [
+      1145,
+      229
+    ]
+  },
+  {
+    "path": "sites/codes-dream.webp",
+    "sha256": "6d2fa4c36222ff3f7eae83a57bad59f757d301cc1286119d0b21930d8e1f1f8c",
+    "dimensions": [
+      1536,
+      512
+    ]
+  },
+  {
+    "path": "sites/codes-eileen.webp",
+    "sha256": "7619cb1c0eb37506482432e92db3ccec6a7d4ccf9aac67cf5eaa991b45f0a3c4",
+    "dimensions": [
+      1145,
+      229
+    ]
+  },
+  {
+    "path": "sites/codes-enkidu.webp",
+    "sha256": "e24bcff7ba9cc2e7e6a227054df467177f5a51fac1417d89601a07d1c6ee8dfa",
+    "dimensions": [
+      1145,
+      229
+    ]
+  },
+  {
+    "path": "sites/codes-gilgamesh.webp",
+    "sha256": "0d9b5c2c6ea3982b3b7fbf56dd666e31190330f0fc8eb12866768318bd54e8a8",
+    "dimensions": [
+      1145,
+      229
+    ]
+  },
+  {
+    "path": "sites/codes-hunter.webp",
+    "sha256": "cf31ecf1b144f3f8b37b47534f09768304e0c8fa09d1c4dd6ee5eddb369e2781",
+    "dimensions": [
+      1536,
+      508
+    ]
+  },
+  {
+    "path": "sites/codes-punk.webp",
+    "sha256": "71e0b2189efa22c5fcd7d70766f1f4eed516ae2e3ffcb1b09cce8bedbc6ce04c",
+    "dimensions": [
+      1536,
+      508
+    ]
+  },
+  {
+    "path": "sites/codes-shiba.webp",
+    "sha256": "cee710e564b1357ba8d32a161ae35bc7950101bebc65ff7193999eb700016c15",
+    "dimensions": [
+      1145,
+      229
+    ]
+  },
+  {
+    "path": "sites/codes-xubu.webp",
+    "sha256": "5eb3284028cc48958dc8d0d22ea5036683c08ccce444d265e6bc9c0ec35da500",
+    "dimensions": [
+      2172,
+      724
+    ]
+  },
+  {
+    "path": "sites/crow.svg",
+    "sha256": "66338c40262952ac17b8c3e2612db0cb3caf6b08d1604de56bbf7532d49e0d87",
+    "dimensions": [
+      620,
+      460
+    ]
+  },
+  {
+    "path": "sites/ledger.svg",
+    "sha256": "b69e15cfd9fe3b4fd3c898b5d04ad0a8299ffabee145d60b5ab375918746c118",
+    "dimensions": [
+      500,
+      390
+    ]
+  },
+  {
+    "path": "sites/mark.svg",
+    "sha256": "28d42c79683aa9115c0365ef79baf04c4f04d07f32ea55a07497067d51fa2431",
+    "dimensions": [
+      1190,
+      1190
+    ]
+  },
+  {
+    "path": "sites/scene-cipher.webp",
+    "sha256": "ad9e2a80934b177ebe4b97822f1df340c256393b9658458d636defcb8ee5f9a1",
+    "dimensions": [
+      640,
+      1536
+    ]
+  },
+  {
+    "path": "sites/scene-dream.webp",
+    "sha256": "85e5324b2beb4df9eb63ade41d5759ee275f69b694612dacda35cafe5e8805c7",
+    "dimensions": [
+      672,
+      2240
+    ]
+  },
+  {
+    "path": "sites/scene-eileen.webp",
+    "sha256": "e4dc348011011cfe4224d2d1cffebd1afe9f2b58d5edb3fbaa7faa12af7d1fb2",
+    "dimensions": [
+      640,
+      1536
+    ]
+  },
+  {
+    "path": "sites/scene-enkidu.webp",
+    "sha256": "5bba692427bb349654453c740c2face3fec16c77dd24da2b52da427951fecb44",
+    "dimensions": [
+      640,
+      1536
+    ]
+  },
+  {
+    "path": "sites/scene-gilgamesh.webp",
+    "sha256": "8c65783915bab97a4a368c1fedd26d5435d662f6bbf155147972a6024906bb6f",
+    "dimensions": [
+      640,
+      1536
+    ]
+  },
+  {
+    "path": "sites/scene-relic.webp",
+    "sha256": "ac14d08fa9864203f608cece87128613dc70d6f55ae8b73fe3a6ba5ecf4918b4",
+    "dimensions": [
+      592,
+      2132
+    ]
+  },
+  {
+    "path": "sites/scene-shiba.webp",
+    "sha256": "1c3f5d5d730d14b1cc53deb620db0ac628cc43d8c618f48c959f8f6dba12248e",
+    "dimensions": [
+      640,
+      1536
+    ]
+  },
+  {
+    "path": "sites/scene-xubu.webp",
+    "sha256": "60d9506e9502b0d7f3f48a92ee05b0918df01f381ea6aa03f37fb3090adfdfb0",
+    "dimensions": [
+      640,
+      1536
+    ]
+  },
+  {
+    "path": "sites/tech-cipher.webp",
+    "sha256": "b85af25bbdd652c29f865bc97237d18acf5819888cd7ec0a404a512c7c23e17c",
+    "dimensions": [
+      1145,
+      228
+    ]
+  },
+  {
+    "path": "sites/tech-dream.webp",
+    "sha256": "0984037848444e2d2835ae570348de62fb3caf3fafef689e9a9130b930bac9dc",
+    "dimensions": [
+      1536,
+      512
+    ]
+  },
+  {
+    "path": "sites/tech-eileen.webp",
+    "sha256": "9993a5fa25432bcf648c52885c0e7801174c752dcb74741bbfbf29e270a172bf",
+    "dimensions": [
+      1145,
+      227
+    ]
+  },
+  {
+    "path": "sites/tech-enkidu.webp",
+    "sha256": "35a8fcfa2eba8db2a06cc9277cc302308d021902b9f240aeb082fb7f27d4759e",
+    "dimensions": [
+      1145,
+      228
+    ]
+  },
+  {
+    "path": "sites/tech-gilgamesh.webp",
+    "sha256": "bb23487a9a551c097da1b51027fd843c4da84cf0694c05ab99ca3438aeb653b2",
+    "dimensions": [
+      1145,
+      228
+    ]
+  },
+  {
+    "path": "sites/tech-hunter.webp",
+    "sha256": "6a99f20f91454db7c706416a8018e593e3e927710896adf7b7fc23e03b2d744c",
+    "dimensions": [
+      1536,
+      508
+    ]
+  },
+  {
+    "path": "sites/tech-punk.webp",
+    "sha256": "400f04a3698849c22ea4209fd21500272c7a13042623e63c0cba9242d1295c6b",
+    "dimensions": [
+      1536,
+      508
+    ]
+  },
+  {
+    "path": "sites/tech-shiba.webp",
+    "sha256": "9b2176df984ed4f46440ad102f86944799612b805ead3461d304603d113288a2",
+    "dimensions": [
+      1145,
+      228
+    ]
+  },
+  {
+    "path": "sites/tech-xubu.webp",
+    "sha256": "d8dbeec5df6f1a47a508c43fe8b649fc8c5217e160f284c03d3daae7b1242cba",
+    "dimensions": [
+      2172,
+      724
+    ]
+  }
+]

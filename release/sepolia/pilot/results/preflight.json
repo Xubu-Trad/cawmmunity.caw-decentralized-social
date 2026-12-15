@@ -1,0 +1,55 @@
+{
+  "schema": "caw-sepolia-address-review/1",
+  "result": "PASS_WITHIN_SCOPE",
+  "scope": "FINALIZED_ACCOUNT_SNAPSHOT",
+  "evidenceSha256": "7d5db42bf1cccbe1516af8e11f763eaa2a603a72d13670ac6439ab9c170ece6a",
+  "checkpoint": {
+    "slot": 11797280,
+    "root": "0xe6ed57a67cf7a8ee880a098fcb667a76f2ad279203b015bfca6ee61c1eefe8d3",
+    "digest": "74a4713ddc3572c85aa0abfbd1520a50c55cddf27ccffd16c46a632222034712",
+    "rotations": 338
+  },
+  "chainId": 11155111,
+  "genesis": "0x25a5cc106eea7138acab33231d7160d69cb777ee0c2c553fcddf5138993e6dd9",
+  "block": 12339930,
+  "hash": "0xce637d32213f7d6e875d3997afb99b4060ac3eeff077462905ad7ce2f65e4baa",
+  "stateRoot": "0x92a546eec134f1d00fd7dac6aef48fd44af27bdd938ce5d81ea82ef7c35c12ce",
+  "timestamp": 1797301716,
+  "address": "0x96a410ea1f13b954a8657ae9fe32c4eb8d6a7cd0",
+  "wei": "2500000000000000000",
+  "nonce": "0",
+  "targets": [
+    {
+      "role": "TestCaw",
+      "address": "0xa5c79cd801a0b0461663056a5fbf332606847c04",
+      "creationNonce": 0,
+      "absent": true
+    },
+    {
+      "role": "CawUsernameRegistration",
+      "address": "0xe6e980ef2d2949ce976dc6efcd8d81e6f240b6be",
+      "creationNonce": 1,
+      "absent": true
+    },
+    {
+      "role": "FundedNames",
+      "address": "0x77e8268a8627294f3d953b797526d21a03d33886",
+      "creationNonce": 2,
+      "absent": true
+    }
+  ],
+  "allAbsent": true,
+  "gasLimitSum": 36156000,
+  "assumedMaxFeeWei": "50000000000",
+  "maximumModeledWei": "1807800000000000000",
+  "reserveAtLimitsWei": "692200000000000000",
+  "balanceCoversModel": true,
+  "independentOperatorProven": false,
+  "rootTrustEstablished": false,
+  "pendingNonceVerified": false,
+  "approvedWei": "0",
+  "fundingHistoryVerifiedHere": false,
+  "signingEnabled": false,
+  "broadcastEnabled": false,
+  "baseFeeWei": "947694"
+}

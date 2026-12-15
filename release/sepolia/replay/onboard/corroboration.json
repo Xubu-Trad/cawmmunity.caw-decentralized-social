@@ -1,0 +1,45 @@
+{
+  "scope": "HISTORICAL_SEPOLIA",
+  "chainId": 11155111,
+  "observedAt": 1797245369,
+  "checkpoint": 11792544,
+  "beacon": "0xf89c36985e444f5969e2866fdc10ca61834c8cdc2c3f4e1920154f984bc7a643",
+  "execution": "0x8b970326663d654d24427afb5704ff7e20ce524c0a487b301e7652f0b790bf37",
+  "consensus": "https://ethereum-sepolia-beacon-api.publicnode.com",
+  "beaconReportedCanonical": true,
+  "beaconReportedFinalized": true,
+  "beaconReportedOptimistic": false,
+  "heights": [
+    12335338,
+    12335339,
+    12335340
+  ],
+  "views": [
+    {
+      "origin": "https://sepolia.gateway.tenderly.co",
+      "reportedFinalizedHeight": 12335369,
+      "reportedFinalizedHash": "0xc14b27bc031081f8ff005d3d267b35d98c6ea5f8bc59afc7642151f0d8e4ad25",
+      "hashes": [
+        "0x8b970326663d654d24427afb5704ff7e20ce524c0a487b301e7652f0b790bf37",
+        "0xb0c8251635507980df5331c9675d9c5bec541e6676bdb2a55c034ee10e54ab2c",
+        "0xc7c6d803d2a3f456d0c0f6b52954aa3fc6c2c71ef686911da68c11b6d797ac4a"
+      ]
+    },
+    {
+      "origin": "https://sepolia.drpc.org",
+      "reportedFinalizedHeight": 12335369,
+      "reportedFinalizedHash": "0xc14b27bc031081f8ff005d3d267b35d98c6ea5f8bc59afc7642151f0d8e4ad25",
+      "hashes": [
+        "0x8b970326663d654d24427afb5704ff7e20ce524c0a487b301e7652f0b790bf37",
+        "0xb0c8251635507980df5331c9675d9c5bec541e6676bdb2a55c034ee10e54ab2c",
+        "0xc7c6d803d2a3f456d0c0f6b52954aa3fc6c2c71ef686911da68c11b6d797ac4a"
+      ]
+    }
+  ],
+  "adjacentHeadersVerified": true,
+  "externalPinsCorroborated": true,
+  "initialTrustEstablished": false,
+  "operatorIndependenceEstablished": false,
+  "providerFinalityVerified": false,
+  "signingEnabled": false
+}

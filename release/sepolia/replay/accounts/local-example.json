@@ -1,0 +1,478 @@
+{
+  "scope": "LOCAL_PARTIAL_TRIES",
+  "publicDeployment": false,
+  "anvilStateRootsVerified": false,
+  "signingEnabled": false,
+  "cases": [
+    {
+      "op": "register",
+      "tx": "0x0b6ddb300f3be1b5a261f234445410febfefad09d2d52a48836d213fcc720ee3",
+      "index": 0,
+      "counts": {
+        "before": 4,
+        "after": 13,
+        "proofs": 7,
+        "slots": 17,
+        "code": 5,
+        "getters": 5,
+        "matched": 17,
+        "orderedSha256": "672310800175aefe2efc65f90b7a7508f25e1b7cae131a08ee34a12a8c0aafd0"
+      },
+      "accounts": [
+        {
+          "name": "nightjar",
+          "role": "new name",
+          "before": {
+            "owner": "0x0000000000000000000000000000000000000000",
+            "epoch": "0",
+            "availableIncludingPending": "0.0",
+            "staked": "0.0",
+            "total": "0.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "0.0"
+          },
+          "after": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "0.0",
+            "staked": "0.0",
+            "total": "0.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "0.0"
+          },
+          "totalChange": "0.0"
+        }
+      ]
+    },
+    {
+      "op": "deposit",
+      "tx": "0xc3e286447d4873ae450e3ca422229f8c5c66470b9fe7183ae2d2ef3a2282708a",
+      "index": 0,
+      "counts": {
+        "before": 13,
+        "after": 14,
+        "proofs": 8,
+        "slots": 20,
+        "code": 8,
+        "getters": 11,
+        "matched": 27,
+        "orderedSha256": "c9c7cf95dae6843eb424caf146773b592ac05bbcead06d823ee0ac6465cb16be"
+      },
+      "accounts": [
+        {
+          "name": "nightjar",
+          "role": "account",
+          "before": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "0.0",
+            "staked": "0.0",
+            "total": "0.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "0.0"
+          },
+          "after": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "80000.0",
+            "staked": "0.0",
+            "total": "80000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "0.0"
+          },
+          "totalChange": "80000.0"
+        }
+      ]
+    },
+    {
+      "op": "stake",
+      "tx": "0x7a25f56505c0849377d5dc343f7c31fb7226dcc4730c8adb6111778fee35f2c6",
+      "index": 0,
+      "counts": {
+        "before": 13,
+        "after": 15,
+        "proofs": 9,
+        "slots": 24,
+        "code": 8,
+        "getters": 11,
+        "matched": 28,
+        "orderedSha256": "f37c4c9fc7d31b0cbc89cd3f2bbeef66cfe9dfc1090351924299c302e184420d"
+      },
+      "accounts": [
+        {
+          "name": "nightjar",
+          "role": "account",
+          "before": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "80000.0",
+            "staked": "0.0",
+            "total": "80000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "0.0"
+          },
+          "after": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "79900.0",
+            "staked": "100.0",
+            "total": "80000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "0.0"
+          },
+          "totalChange": "0.0"
+        }
+      ]
+    },
+    {
+      "op": "follow",
+      "tx": "0x8a9b2d2139e4591f5a6eaa8b8bf990e2a4f08104638a4d5283fef24b5d58e59d",
+      "index": 0,
+      "counts": {
+        "before": 26,
+        "after": 28,
+        "proofs": 18,
+        "slots": 52,
+        "code": 14,
+        "getters": 22,
+        "matched": 54,
+        "orderedSha256": "c8fc685877a785d2a330bf218be959d1070d9596cbd28c243b3f712c2b5f922a"
+      },
+      "accounts": [
+        {
+          "name": "nightjar",
+          "role": "payer",
+          "before": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "79900.0",
+            "staked": "100.0",
+            "total": "80000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "0.0"
+          },
+          "after": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "49900.0",
+            "staked": "100.0",
+            "total": "50000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "0.0"
+          },
+          "totalChange": "-30000.0"
+        },
+        {
+          "name": "evergreen",
+          "role": "recipient",
+          "before": {
+            "owner": "0xebE01b37FB52b0767C1C5Aa0a5c544D9f02C36Ae",
+            "epoch": "1",
+            "availableIncludingPending": "64900.0",
+            "staked": "100.0",
+            "total": "65000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "0.0"
+          },
+          "after": {
+            "owner": "0xebE01b37FB52b0767C1C5Aa0a5c544D9f02C36Ae",
+            "epoch": "1",
+            "availableIncludingPending": "94900.0",
+            "staked": "100.0",
+            "total": "95000.0",
+            "lifetimeDirect": "24000.0",
+            "lifetimeStaking": "6000.0"
+          },
+          "totalChange": "30000.0"
+        }
+      ]
+    },
+    {
+      "op": "like",
+      "tx": "0xb7124046b897426836004e2b198d287978980323bf7e49dd310cdcb4ebab8731",
+      "index": 0,
+      "counts": {
+        "before": 27,
+        "after": 28,
+        "proofs": 19,
+        "slots": 53,
+        "code": 14,
+        "getters": 22,
+        "matched": 55,
+        "orderedSha256": "2672d423cc45f545ec7a529aa70a945c0a88f1573705ac0151683fecf1b35a5f"
+      },
+      "accounts": [
+        {
+          "name": "nightjar",
+          "role": "payer",
+          "before": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "54900.0",
+            "staked": "100.0",
+            "total": "55000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "5000.0"
+          },
+          "after": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "52900.0",
+            "staked": "100.0",
+            "total": "53000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "5000.0"
+          },
+          "totalChange": "-2000.0"
+        },
+        {
+          "name": "evergreen",
+          "role": "recipient",
+          "before": {
+            "owner": "0xebE01b37FB52b0767C1C5Aa0a5c544D9f02C36Ae",
+            "epoch": "1",
+            "availableIncludingPending": "89900.0",
+            "staked": "100.0",
+            "total": "90000.0",
+            "lifetimeDirect": "24000.0",
+            "lifetimeStaking": "6000.0"
+          },
+          "after": {
+            "owner": "0xebE01b37FB52b0767C1C5Aa0a5c544D9f02C36Ae",
+            "epoch": "1",
+            "availableIncludingPending": "91900.0",
+            "staked": "100.0",
+            "total": "92000.0",
+            "lifetimeDirect": "25600.0",
+            "lifetimeStaking": "6400.0"
+          },
+          "totalChange": "2000.0"
+        }
+      ]
+    },
+    {
+      "op": "recaw",
+      "tx": "0xbe877aa0e41fa9ad3e9058f3f1ddab91eb2088a71ffe877ec75d2d2cffe66954",
+      "index": 0,
+      "counts": {
+        "before": 27,
+        "after": 28,
+        "proofs": 19,
+        "slots": 53,
+        "code": 14,
+        "getters": 22,
+        "matched": 55,
+        "orderedSha256": "8afd18b844b0e0e242f9c80831b6133d67d83e6d8c2e118d04ddcd45c8b0df63"
+      },
+      "accounts": [
+        {
+          "name": "nightjar",
+          "role": "payer",
+          "before": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "52900.0",
+            "staked": "100.0",
+            "total": "53000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "5000.0"
+          },
+          "after": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "48900.0",
+            "staked": "100.0",
+            "total": "49000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "5000.0"
+          },
+          "totalChange": "-4000.0"
+        },
+        {
+          "name": "evergreen",
+          "role": "recipient",
+          "before": {
+            "owner": "0xebE01b37FB52b0767C1C5Aa0a5c544D9f02C36Ae",
+            "epoch": "1",
+            "availableIncludingPending": "91900.0",
+            "staked": "100.0",
+            "total": "92000.0",
+            "lifetimeDirect": "25600.0",
+            "lifetimeStaking": "6400.0"
+          },
+          "after": {
+            "owner": "0xebE01b37FB52b0767C1C5Aa0a5c544D9f02C36Ae",
+            "epoch": "1",
+            "availableIncludingPending": "95900.0",
+            "staked": "100.0",
+            "total": "96000.0",
+            "lifetimeDirect": "27600.0",
+            "lifetimeStaking": "8400.0"
+          },
+          "totalChange": "4000.0"
+        }
+      ]
+    },
+    {
+      "op": "unstake",
+      "tx": "0x0512ff4d4ba4e643f83f507e0afb8d468dda8ebe1add6ab15a3bbf6612495f66",
+      "index": 0,
+      "counts": {
+        "before": 14,
+        "after": 15,
+        "proofs": 10,
+        "slots": 28,
+        "code": 8,
+        "getters": 11,
+        "matched": 29,
+        "orderedSha256": "87b7fe5e0cfbc4050e6d2b33651cd1740a06d6ce9283c0542f0bf06fbb08adfa"
+      },
+      "accounts": [
+        {
+          "name": "nightjar",
+          "role": "account",
+          "before": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "48900.0",
+            "staked": "100.0",
+            "total": "49000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "5000.0"
+          },
+          "after": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "48950.0",
+            "staked": "50.0",
+            "total": "49000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "5000.0"
+          },
+          "totalChange": "0.0"
+        }
+      ]
+    },
+    {
+      "op": "withdraw",
+      "tx": "0x6bf8d7f645487fd1875d0a7629b41dd2c7a32d7d9eb383fa018c3e8fce4629c1",
+      "index": 0,
+      "counts": {
+        "before": 14,
+        "after": 15,
+        "proofs": 10,
+        "slots": 28,
+        "code": 8,
+        "getters": 11,
+        "matched": 29,
+        "orderedSha256": "0a073ee771d2d471de730702b752d44d5a2026b9228377f01917b610211323c8"
+      },
+      "accounts": [
+        {
+          "name": "nightjar",
+          "role": "account",
+          "before": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "48950.0",
+            "staked": "50.0",
+            "total": "49000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "5000.0"
+          },
+          "after": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "43950.0",
+            "staked": "50.0",
+            "total": "44000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "5000.0"
+          },
+          "totalChange": "-5000.0"
+        }
+      ]
+    },
+    {
+      "op": "publish",
+      "tx": "0x5b2953f670628f78df35b0d7c4c2bbedcf08c18f4dc04582e2e11252f5aab93e",
+      "index": 1,
+      "counts": {
+        "before": 14,
+        "after": 15,
+        "proofs": 10,
+        "slots": 28,
+        "code": 8,
+        "getters": 11,
+        "matched": 29,
+        "orderedSha256": "f730630f2e1afe4ef21efd81c5dd074557c2ed1c134ef9a6c7b8ff3899fced48"
+      },
+      "accounts": [
+        {
+          "name": "nightjar",
+          "role": "payer",
+          "before": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "43950.0",
+            "staked": "50.0",
+            "total": "44000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "5000.0"
+          },
+          "after": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "38950.0",
+            "staked": "50.0",
+            "total": "39000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "5000.0"
+          },
+          "totalChange": "-5000.0"
+        }
+      ]
+    },
+    {
+      "op": "move",
+      "tx": "0x4302f584c923f6fbe12ae1492957f97111afea1ff80742bbf2f2916c0663fc14",
+      "index": 0,
+      "counts": {
+        "before": 14,
+        "after": 15,
+        "proofs": 10,
+        "slots": 28,
+        "code": 8,
+        "getters": 11,
+        "matched": 29,
+        "orderedSha256": "82d68d6cfed0d1c068732593817111d95a31266f205305d08da4c0555a91875a"
+      },
+      "accounts": [
+        {
+          "name": "nightjar",
+          "role": "transferred name",
+          "before": {
+            "owner": "0xFCbE3d8e185A2a25A469051f48Ca42CD2a39fe20",
+            "epoch": "1",
+            "availableIncludingPending": "38950.0",
+            "staked": "50.0",
+            "total": "39000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "5000.0"
+          },
+          "after": {
+            "owner": "0xeED6F6f4F80b726601eC8c51C329bcDe6a0Ee12C",
+            "epoch": "2",
+            "availableIncludingPending": "38950.0",
+            "staked": "50.0",
+            "total": "39000.0",
+            "lifetimeDirect": "0.0",
+            "lifetimeStaking": "5000.0"
+          },
+          "totalChange": "0.0"
+        }
+      ]
+    }
+  ],
+  "result": "PASS_WITHIN_SCOPE"
+}
