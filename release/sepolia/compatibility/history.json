@@ -1,0 +1,44 @@
+{
+  "scope": "HISTORICAL_UNDER_STATED_PINS",
+  "checkTime": 1797339709,
+  "chain": 11155111,
+  "observation": "c311acdaab27634fa5520f9cf533008163d113b6be23414d611d92f2a9c29b5b",
+  "rotations": 338,
+  "signed": {
+    "block": 12342872,
+    "hash": "0x3e2d1e84e99e238d525540c96af0e319ab5c6a4662c5ad7a0da9aa8ec70fb146",
+    "timestamp": 1797338580,
+    "slot": 11800415,
+    "gasLimit": 199999428,
+    "gasUsed": 129462480,
+    "baseFeeWei": "965053"
+  },
+  "stateRoot": "0xc900f05d4f0d51d1ce09f40b3fadb8e9b4052f5c848d0c29c56acd5fd48f88b0",
+  "providers": [
+    {
+      "id": "panda",
+      "sha256": "bb8bee4699c1de9133d6c0aef6be95160c7ced7e5afdbf57df9e54931386b039"
+    },
+    {
+      "id": "tenderly",
+      "sha256": "aa1c3038333ca5db6935b9f679b9bf1ab0e5a41b84be6f623f6efadd83cf33cf"
+    }
+  ],
+  "knownAccountWei": "2500000000000000000",
+  "nonce": "0",
+  "absences": 3,
+  "priorAdvisoryOnly": {
+    "block": 12342843,
+    "hash": "0xca10a01864891d6beca08cb1f4fe602d7baa836ef1bb3f6ef1e20d72eb0085fa",
+    "timestamp": 1797338196,
+    "slot": 11800383,
+    "gasLimit": 200000000,
+    "gasUsed": 174814740,
+    "baseFeeWei": "953873"
+  },
+  "initialTrustEstablished": false,
+  "independentControlEstablished": false,
+  "pendingNonceVerified": false,
+  "broadcastEnabled": false,
+  "approvedWei": "0"
+}
