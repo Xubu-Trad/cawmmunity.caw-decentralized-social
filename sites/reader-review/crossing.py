@@ -22,7 +22,7 @@ for path in args.pages.iterdir():
         records[path.name]={k:{'status':v['status'],'headers':v['headers'],'file':path/v['file']} for k,v in source.items()}
 def check(browser,width,source,dest,lang,goal,engine):
     name='https://cawmmunity.'
-    marked=source in ('tech13','codes16')
+    marked=source in ('tech-P','codes-P')
     c=browser.new_context(viewport={'width':width,'height':850},locale='en-US',
                           reduced_motion='reduce',offline=engine=='chromium',
                           proxy={'server':'http://127.0.0.1:1'},service_workers='block')
@@ -77,10 +77,10 @@ def check(browser,width,source,dest,lang,goal,engine):
         c.close()
     return result
 tests={
-  'old':[('codes16','tech11','journal'),('codes16','tech11','boards'),('tech13','codes14','account-proof')],
+  'old':[('codes-P','tech11','journal'),('codes-P','tech11','boards'),('tech-P','codes14','account-proof')],
   'first':[('codes-A','tech11','journal'),('codes-A','tech11','boards'),('tech-A','codes14','account-proof')],
-  'next':[('codes16','tech-A','journal'),('codes16','tech-A','boards'),('tech13','codes-A','account-proof')],
-  'both':[('codes16','tech13','journal'),('codes16','tech13','boards'),('tech13','codes16','account-proof')]}
+  'next':[('codes-P','tech-A','journal'),('codes-P','tech-A','boards'),('tech-P','codes-A','account-proof')],
+  'both':[('codes-P','tech-P','journal'),('codes-P','tech-P','boards'),('tech-P','codes-P','account-proof')]}
 report={'source':'local worker captures only, requests fulfilled or aborted in all engines, loopback-only proxy fallback, offline flag in Chromium','rows':[]}
 with sync_playwright() as p:
     for engine in args.engines:

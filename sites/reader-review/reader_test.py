@@ -14,7 +14,7 @@ def body(pages, key):
 
 def verify(first, pages, paired):
     manifest = load_manifest(first / 'separate.json')
-    for code, version in [('tech', '13'), ('codes', '16')]:
+    for code, version in [('tech', '-P'), ('codes', '-P')]:
         site = 'cawmmunity.' + code
         key = site + '/i18n.js'
         a = inventory(first / 'preview', manifest, site)[key]

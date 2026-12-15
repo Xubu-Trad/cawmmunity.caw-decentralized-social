@@ -1,4 +1,4 @@
-# International reading release 2
+# International reading release 3
 
 **Publication on hold.** This is a separate release of the community website and developer guide. The sites can be built, reviewed and released independently of the funded pilot. Neither site asks a wallet to sign. No DNS change, public testnet, contract deployment, fee collection, shared test identity or migration is in this package.
 
@@ -17,7 +17,7 @@ There are 925 IDs per installed catalog. This includes all 871 existing IDs. Twe
 
 ## Reproduce the reading sites
 
-Use a fresh LF checkout. These commands run from the repository root. The base is the unchanged #82 head `33f64c8aff428106cf64d8d8c50bf042dec5d27e`. The previous website release is #84 at `d1f611c71b8ab2c88b5f30213e27316e57592f52`. Use this review’s exact head for release 2. The two revisions preserve the same language catalogs, media and independent Ledger. This revision distinguishes the Journal navigation from related links, labels the reading controls and keeps supplementary information inside its parent region. Keep a clean source copy to compare. Use Node 24.20.0 and Python 3.10.12 for exact comparison. Check the dependency locks before installation. No real account, node endpoint or compiled contracts are required.
+Use a fresh LF checkout. These commands run from the repository root. The base is the unchanged #82 head `33f64c8aff428106cf64d8d8c50bf042dec5d27e`. The parent is [#93](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/93) at `5c097ca8fe1f0904e0e502756c5bf51c17d9b8b9`. Use this review’s exact head for release 3. The two paired site inventories differ only in `reading.css`, which adds a desktop scrim behind text. See the [contrast check](../reader-review/ART.md). Keep a clean source copy to compare. Use Node 24.20.0 and Python 3.10.12 for exact comparison. Check the dependency locks before installation. No real account, node endpoint or compiled contracts are required.
 
 ~~~sh
 set -eu
@@ -52,6 +52,8 @@ done
 No public pin, availability claim or independent operator follows from these checks. Keep the browser, source and archive reviews distinct. The [older pilot runbook](../../release/sepolia/pilot/RUN.md) still reproduces its original frozen bytes. Do not use this overlay to replace an older pilot checksum.
 
 ## Release one site at a time
+
+**Follow the [two possible publication orders](../reader-review/STAGGERED.md#choose-a-path).** While a partner still runs legacy pages, only the compatibility build can go first. Use the paired version for the second site, then update the first. Repeat the cross-domain checks for any rollback. Keep the saved build number and SHA-256 next to the domain name.
 
 1. Compare the commit, site name, worker SHA-256, saved version and archive against an independently reproduced copy. Keep the active version and its exact bindings available. Verify the native-reader, financial and privacy reviews and real Safari and VoiceOver results for this exact text and interface. `catalog.mjs --production` deliberately stops while those reviews are outstanding. Never change the expected digest to make a failed comparison pass. A changed asset requires a fresh candidate and consent.
 2. For the guide, require an unbound worker. For the community site, require the existing DB and both unchanged migrations. Obtain an owner-controlled backup and restore it into isolated staging. Compare counts and private digests for profiles, posts, replies, pictures and relationships before writing any test record. Confirm scoped hosted identity, direct-origin policy, export, sign-out, deletion, provider retention, logging and rollback through the host. Keep real data out of this repository and other projects. A synthetic restore alone cannot approve this step. The guide has no dependency on the Journal backup.

@@ -1,6 +1,6 @@
 # Reading room for both community sites
 
-The [website changes](../reading/README.md) and the review tools live in separate directories. **Nothing here ships in either website.** The owner can publish one site without deploying a contract or waiting for the other site. Release remains on hold.
+The [website changes](../reading/README.md) and the review tools live in separate directories. **Nothing here ships in either website.** The owner can publish one site without deploying a contract or waiting for the other site. Release remains on hold. Check [which version can go first](STAGGERED.md) and [read the contrast results](ART.md).
 
 ## Compare a sentence
 
@@ -61,3 +61,7 @@ python3 -B sites/reader-review/check_archive.py "$path_to_package" cawmmunity.co
 ~~~
 
 Use `cawmmunity.tech` for the community package. Use `predict` for a local estimate before saving. Prediction alone is never a release check. The two copies of each migration must match. The stored representation reconstructed here includes only regular files in name order, with mode 0644, zero timestamps and zero user and group IDs. The uploaded gzip archive has different headers and a different SHA-256. Stop on any unexplained mismatch. Matching these bytes cannot prove which code is serving public requests, establish data recovery or grant consent.
+
+## Journal release evidence
+
+The [private restore checklist](RESTORE.md) covers the required host-side evidence and an optional offline comparison for two closed SQLite exports. It applies to the community site. Keep all private inputs outside the checkout.

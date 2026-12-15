@@ -17,10 +17,10 @@ const script=fileURLToPath(new URL('./phase.mjs',import.meta.url));
 const workers={
   tech11:'9bc003a43e6b2526f0822ff9e7fbeb5e5ca3c8af7def44fe42e0cab495e5e4ca',
   codes14:'caadb271c66e8e6f72c39cc34ccb7f67c8b6a99c946b9dd40bada710e5d617c2',
-  'tech-A':'e2c0144cf79e71901866dde13b35aabbc6861832d145305615b327b36af800c7',
-  'codes-A':'8bb44e407b5d8ecf823b5b38c50d4ec4f120c79e7a499b8ce4e92e9dfa31ae5f',
-  tech13:'9715cd7c100b223c6df9a2b67338af41cf2185826533b63e6d5957d4d4839f75',
-  codes16:'0eb3ffc5c63c234661df068c45336c5f8a55b5316f86bbbc96787dc4a0c220df'
+  'tech-A':'2f8308f65de988ba663717a60efa0e55d89af65038294906bc47559830f41c47',
+  'codes-A':'315a0687ab8833aee786e1acefbe48e8c80fba93b7dbef159c02de0cb90c6e7f',
+  'tech-P':'1634f4cd55a35f3c89b877daef66c78b1860d5a7372f7d7e34cb8f70f1a50219',
+  'codes-P':'71887f425798695482eafac6d1917d8a7990ea68043204ba8adc20ccad4de06c'
 };
 const photo=readFileSync(join(source,'test-flock.mjs'),'utf8').match(/\/9j\/[A-Za-z0-9+/]{100,}={0,2}/)?.[0];
 assert.equal(sha(photo),'9be9794edce1e67cbe1146fe79aeed9ead62bbc50b408015e69c209769d10efc');
@@ -74,13 +74,13 @@ try{
   mkdirSync(join(out,'pages'));
   separate(preview,temp('first'));
   const packages=readFileSync(temp('first/separate.json'));
-  assert.equal(sha(packages),'7f862414b89c51289b52aa4a7e7387b77b7115ed554e8247e316983c5772a7a7');
+  assert.equal(sha(packages),'a24b7415e6552c61f989ea3514fc5e9c28a4c31bfbc7a6c1f798aee3cc95df9d');
   put(join(out,'separate.json'),packages);
   for(const key of Object.keys(workers)){
     const name='cawmmunity.'+key.slice(0,-2);
     const dir=key.endsWith('-A')?temp('first/'+name):temp(key);
     if(['tech11','codes14'].includes(key))oldSite(name,dir);
-    if(['tech13','codes16'].includes(key))build(preview,name,dir);
+    if(['tech-P','codes-P'].includes(key))build(preview,name,dir);
     await pages(key,name,dir);
   }
   for(const item of ['guide','journal','matched','guideThenJournal','journalThenGuide']){

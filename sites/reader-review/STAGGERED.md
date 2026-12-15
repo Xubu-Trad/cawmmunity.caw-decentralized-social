@@ -1,6 +1,6 @@
 # Releasing the guide and the community site at different times
 
-**HOLD** · No authorization, migration, wallet action or public release. This directory adds an optional build and review tools to [the reading candidate](../reading/README.md). The paired files from [#91](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/91) stay unchanged. Use this order for a staggered publication. The earlier instructions for checking one site by itself do not cover the links between versions.
+**HOLD** · No authorization, migration, wallet action or public release. This directory adds an optional build and review tools to [the reading candidate](../reading/README.md). [Release 3](../reading/README.md) keeps the two link formats from [#93](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/93) and shades the artwork behind text. Use this order for a staggered publication. The earlier instructions for checking one site by itself do not cover the links between versions.
 
 People who choose فارسی and follow the guide's Journal link expect to land in the Journal. A paired site sends `#~fa/journal` so the new reader can choose Persian and then open `#journal`. A site still running the previous version does not understand that format. Journal and Boards remain hidden. The account proof section exists on the guide but the marked link fails to address it.
 
@@ -8,14 +8,14 @@ The first site now sends plain section links across domains. When it receives a 
 
 ## Choose a path
 
-The versions below identify immutable saved builds in each site's own project. `A` in the test results means the first site with the compatibility change. Versions 12 on .tech and 15 on .codes are superseded.
+The versions below identify immutable saved builds in each site's own project. `A` in the test results means the first site with the compatibility change. `P` indicates the final paired reader. The test names stay independent of hosting numbers. The older drafts, community 12 through 14 and guide 15 through 17, are superseded.
 
 | Stage | Guide first · .codes / .tech | Journal first · .codes / .tech |
 | --- | --- | --- |
 | Existing | 14 / 11 | 14 / 11 |
-| First eligible site | **17** / 11 | 14 / **14** |
-| Other site eligible | 17 / **13** | **16** / 14 |
-| Language follows links both ways | **16** / 13 | 16 / **13** |
+| First eligible site | **19** / 11 | 14 / **16** |
+| Other site eligible | 19 / **15** | **18** / 16 |
+| Language follows links both ways | **18** / 15 | 18 / **15** |
 
 Select the saved build by project, source and archive hash. The final step intentionally selects an earlier saved version. Never deploy whatever happens to be newest. If only one site has approval, stop after the approved step. Check the other site's current version before each change. If either version has changed, repeat the comparison with the actual pair.
 
@@ -25,16 +25,16 @@ For authorized rollback follow the chosen column in reverse. If keeping one site
 
 ## Identify the first release
 
-The only differences from the frozen 200-entry website inventory are the two copies of `i18n.js`. No catalog, fee rule, theme, illustration, ledger file, API or schema change.
+The only differences from the paired release 3 inventory are the two copies of `i18n.js`. No catalog, fee rule, theme, illustration, ledger file, API or schema change.
 
 | SHA-256 | Value |
 | --- | --- |
-| Paired `sites/reading/candidate.json` | `0f3767c570cb72cc0645b5846ff9892a0745ab52737e32ed352e8b09bfeefa3a` |
-| First `separate.json` | `7f862414b89c51289b52aa4a7e7387b77b7115ed554e8247e316983c5772a7a7` |
-| First `preview/SHA256SUMS` | `a46149dc8c2a71d73039904e0f3b584cd4c5e505bcdf54db004bfdbecc901249` |
-| First guide Worker | `8bb44e407b5d8ecf823b5b38c50d4ec4f120c79e7a499b8ce4e92e9dfa31ae5f` |
-| First community Worker | `e2c0144cf79e71901866dde13b35aabbc6861832d145305615b327b36af800c7` |
-| Expected local transition record | `ac4023760ef08d8297ff29a8436412f723d9b4a726261734fd6508a58482cbe5` |
+| Paired `sites/reading/candidate.json` | `c1193ad07af7e6a9c72ebf1ac54c028c5d3e11766ca963a630cbb00ab507cb9b` |
+| First `separate.json` | `a24b7415e6552c61f989ea3514fc5e9c28a4c31bfbc7a6c1f798aee3cc95df9d` |
+| First `preview/SHA256SUMS` | `5aa47862931adec22428a60ca1960038a720caf8e47c5f52bddb4db133b08f14` |
+| First guide Worker | `315a0687ab8833aee786e1acefbe48e8c80fba93b7dbef159c02de0cb90c6e7f` |
+| First community Worker | `2f8308f65de988ba663717a60efa0e55d89af65038294906bc47559830f41c47` |
+| Expected local transition record | `958af1dee3dcef9ed254421fe643c1f54af42a08bee6ec9fc6dd70f24a55c0cf` |
 
 ## Reproduce without a host or real accounts
 
