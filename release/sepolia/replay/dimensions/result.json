@@ -1,0 +1,453 @@
+{
+  "result": "PASS_WITHIN_SCOPE",
+  "scope": "FIXED_HISTORICAL_AMSTERDAM_WITNESSES",
+  "chainId": 11155111,
+  "conditionalOnPinnedHeaders": true,
+  "independentOperator": false,
+  "checkpointProvenance": false,
+  "publicCawState": false,
+  "currentBalance": false,
+  "receiptAndChargeEngines": [
+    "Geth",
+    "EELS"
+  ],
+  "additionalPayloadOnly": "Ethrex",
+  "binarySha256": "bb40d59c656bb707fcbd146fd2eb2d1e6a5b8792f24618fa8188517cb5defeaf",
+  "consecutiveBlocks": 4,
+  "carriedTransitions": 3,
+  "totals": {
+    "matched": 1028,
+    "successful": 982,
+    "reverted": 46,
+    "logs": 2455
+  },
+  "blocks": [
+    {
+      "block": 12332195,
+      "hash": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+      "parentHash": "0x6d6791d496050bdc0fe8e4d1bf11f88d60793274542d7dbd5552bc69d351828f",
+      "carried": false,
+      "inputSha256": "12ee99a151bb96ca27ecf26e8e7959a1daa717cb1c83fb233f2576f62956ed73",
+      "parentState": "0xfb3217d50377fda4cb8366b04bcd21bbffde470e4e1c9db875954f26fb0cda3b",
+      "parentGas": "168177600",
+      "baseFeeWei": "21",
+      "stateRoot": "0xd045337c7a3924d2bcac1829ffb32a67fa6e44894b17b0188e3cec142ad24170",
+      "transactionsRoot": "0x5056144c5cb7f590917c06ef8e6234d5541be7eee0d581f9e3940eedf644d9a3",
+      "receiptsRoot": "0x5608cf435c531a6a2fea1a5253702688c91f2d254cc9539ab638c25bcc7d04d1",
+      "requestRoot": "0x5a8e4afb5e0f212fbbb69e30b7befb20ee5213848cddb3dad0363061f953e79f",
+      "receipts": {
+        "matched": 105,
+        "successful": 101,
+        "reverted": 4,
+        "logs": 285,
+        "executionGas": "17974497",
+        "stateGas": "44160390",
+        "cumulativeGas": "60663023",
+        "blockGas": "44160390",
+        "countsByType": [
+          4,
+          0,
+          89,
+          11,
+          1
+        ],
+        "orderedSha256": "7999b7ba5ddf5ec2dfd6498066ae2822de094a6a8291e615b5cf9f4aeaff5af4",
+        "consensusReceiptsVerified": true,
+        "gasRowsSha256": "051f8943d14043f98bf1bf7e4ca715a536ff604f3c04156ff17f7e154e7d5d21",
+        "independentlyComputedCharges": true
+      },
+      "before": {
+        "history": {
+          "codeHash": "0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d",
+          "nonce": "1",
+          "storageRoot": "0xa03645ff84f2e5e278f51bc4f2e0d2ca5d121200ceee7d4639f12dcb8f527e2a",
+          "wei": "0"
+        },
+        "key": "0x0000000000000000000000000000000000000000000000000000000000001283",
+        "word": "0xfe8cd3f7bb3a83c1e7f347c1d768d497ab0d6bd84bf06324a2a6e38475ca186e"
+      },
+      "after": {
+        "history": {
+          "codeHash": "0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d",
+          "nonce": "1",
+          "storageRoot": "0x55afbd76ddee3a1dde2c91d08c127a5975265543b033af8549e64752b29685c9",
+          "wei": "0"
+        },
+        "key": "0x0000000000000000000000000000000000000000000000000000000000001283",
+        "word": "0x6d6791d496050bdc0fe8e4d1bf11f88d60793274542d7dbd5552bc69d351828f"
+      },
+      "negative": {
+        "smaller": "executionGas",
+        "originalPlusOne": "ACCEPTED_AS_SUPPLEMENTAL",
+        "twoEnginePlusOne": "REJECTED",
+        "perEngineChangesRejected": 6,
+        "prefixDrift": true,
+        "noncanonical": true,
+        "missing": true,
+        "extra": true,
+        "reordered": true
+      }
+    },
+    {
+      "block": 12333044,
+      "hash": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4",
+      "parentHash": "0x2e9df447a55e305ebc53c3bc2fe530fb55fd6ecee5b18caf85b4571b93057bc0",
+      "carried": false,
+      "inputSha256": "9c6de881db021f0730871f7c3eae3f609351354a16992867cf8d91c87eae672d",
+      "parentState": "0xa9a3362f8bb218e8b7df148c69f6edf43a906ce3416299784c0939b4146322c6",
+      "parentGas": "43372440",
+      "baseFeeWei": "1836752",
+      "stateRoot": "0x4b211d946d00923c2a317295343235d2eedd285108504b618649fbe5f587e5af",
+      "transactionsRoot": "0x6f35e44c60e1355f9c02a548ee782e250fd6ed48973a28a4611f6d5ee4863c91",
+      "receiptsRoot": "0x5474c6413a3982b34bb7c3203f2c79465402fa296dfa5d0f3ce64d0e01f39300",
+      "requestRoot": "0xfce11d927f03e9c4471920cf61829a3c784f4431685bf5d10d936bc8b9c9226f",
+      "receipts": {
+        "matched": 117,
+        "successful": 114,
+        "reverted": 3,
+        "logs": 343,
+        "executionGas": "18720599",
+        "stateGas": "12368520",
+        "cumulativeGas": "30341116",
+        "blockGas": "18720599",
+        "countsByType": [
+          15,
+          1,
+          80,
+          21,
+          0
+        ],
+        "orderedSha256": "cb6383edc94c1e7c419d775cc64f9673ba4d8ab838c1135912a17bd13b943423",
+        "consensusReceiptsVerified": true,
+        "gasRowsSha256": "36911ddb0dd49823fb9b2e0f71e9f05a1fbfdf97be71d3758f9e7be87a04d071",
+        "independentlyComputedCharges": true
+      },
+      "before": {
+        "history": {
+          "codeHash": "0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d",
+          "nonce": "1",
+          "storageRoot": "0x1f5e9fa479ff9a44186c31913d4c0395f642c3873574641a75231f9a7f199732",
+          "wei": "0"
+        },
+        "key": "0x00000000000000000000000000000000000000000000000000000000000015d4",
+        "word": "0x679649501aa8d8ab13bf9bb6575dad73f0a1630b48c63e6f38acc74235f38079"
+      },
+      "after": {
+        "history": {
+          "codeHash": "0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d",
+          "nonce": "1",
+          "storageRoot": "0x64fd5fa3135d06359c13dedecd873f2fc0ac6f4aa15a08410686336c7a35b9a8",
+          "wei": "0"
+        },
+        "key": "0x00000000000000000000000000000000000000000000000000000000000015d4",
+        "word": "0x2e9df447a55e305ebc53c3bc2fe530fb55fd6ecee5b18caf85b4571b93057bc0"
+      },
+      "negative": {
+        "smaller": "stateGas",
+        "originalPlusOne": "ACCEPTED_AS_SUPPLEMENTAL",
+        "twoEnginePlusOne": "REJECTED",
+        "perEngineChangesRejected": 6,
+        "prefixDrift": true,
+        "noncanonical": true,
+        "missing": true,
+        "extra": true,
+        "reordered": true
+      }
+    },
+    {
+      "block": 12339356,
+      "hash": "0xbea61d7e41b3fc876663517c22d71995389db0330414dc287633c28c8dd882bb",
+      "parentHash": "0x5c048384217df52817a5f23720453f063c98f01c846c75f43ce42debd0789c3e",
+      "carried": false,
+      "inputSha256": "d5b8854d654ca74c32a903f954ac22c66904377e244da2ad3280b29f247c6f2e",
+      "parentState": "0x0d93dc98c87c3815c2a9aa0c039c67b6d424e8fec7e85c8a977d0aec6ec6a036",
+      "parentGas": "137319030",
+      "baseFeeWei": "911433",
+      "stateRoot": "0x81983da4ee61b915ec9c4f26e1020c56643b32678958a4752791e2445b435a27",
+      "transactionsRoot": "0xcf3ef704aed46b29bb792c9c898f0181fd6ee56efd1d9139699d0294f6802399",
+      "receiptsRoot": "0xfb33f8ea4940bd23c75d6b037596fde9a47eba49c78d14eb8ebb3f3479c3bbdd",
+      "requestRoot": "0xb5f9c8377da8650e8fc6ae1d95b95562ced99b67d14a49bc1cea2936894aee7a",
+      "receipts": {
+        "matched": 109,
+        "successful": 100,
+        "reverted": 9,
+        "logs": 475,
+        "executionGas": "21678732",
+        "stateGas": "91769400",
+        "cumulativeGas": "110295741",
+        "blockGas": "91769400",
+        "countsByType": [
+          12,
+          0,
+          88,
+          9,
+          0
+        ],
+        "orderedSha256": "e792340e130e459e2ffed2dec7030bf31351e11db281b8949c4182caee71b4cd",
+        "consensusReceiptsVerified": true,
+        "gasRowsSha256": "b1f0504e02d97998c4301b9d353db9b83746fa700ad18984ef5bc71a2eb0663c",
+        "independentlyComputedCharges": true
+      },
+      "before": {
+        "history": {
+          "codeHash": "0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d",
+          "nonce": "1",
+          "storageRoot": "0x1176fd304a5ebd7dd90b1771e215fd86e64c9fcf11af8539dc988727d6312b3d",
+          "wei": "0"
+        },
+        "key": "0x0000000000000000000000000000000000000000000000000000000000000e7d",
+        "word": "0xc02a690487786000af95f60b10f7b9cd5df7e51544b710f7b2d0b357c0e015ea"
+      },
+      "after": {
+        "history": {
+          "codeHash": "0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d",
+          "nonce": "1",
+          "storageRoot": "0xa401710d5b202918a07b73fed893a6f7c2342015439a54627e81f2118b95c69c",
+          "wei": "0"
+        },
+        "key": "0x0000000000000000000000000000000000000000000000000000000000000e7d",
+        "word": "0x5c048384217df52817a5f23720453f063c98f01c846c75f43ce42debd0789c3e"
+      },
+      "negative": {
+        "smaller": "executionGas",
+        "originalPlusOne": "ACCEPTED_AS_SUPPLEMENTAL",
+        "twoEnginePlusOne": "REJECTED",
+        "perEngineChangesRejected": 6,
+        "prefixDrift": true,
+        "noncanonical": true,
+        "missing": true,
+        "extra": true,
+        "reordered": true
+      }
+    },
+    {
+      "block": 12339357,
+      "hash": "0x28c589e44c957cf7e6ef95b7b110c978fd5e863786efc77422e1855b215c193d",
+      "parentHash": "0xbea61d7e41b3fc876663517c22d71995389db0330414dc287633c28c8dd882bb",
+      "carried": true,
+      "inputSha256": "f8d3b3be979c137a8c40e0d8ebba3f8c5e61cda4b024e178da40a3deae93ce8d",
+      "parentState": "0x81983da4ee61b915ec9c4f26e1020c56643b32678958a4752791e2445b435a27",
+      "parentGas": "91769400",
+      "baseFeeWei": "902056",
+      "stateRoot": "0x5e63bf25f82cda3dd387209ccb787d179a033a888d1ea68fc35974104abbcd67",
+      "transactionsRoot": "0xc7fe0be7190a5fef87cd2b6503e705b277ae9fc32a909e0b7ab7bcded68afca4",
+      "receiptsRoot": "0x7b76d4a66f6c6f017bf38bbbbc34e902715677f315bb269867d7ab6450d47d29",
+      "requestRoot": "0xf44525ca7590f8297f86de3e8610c07bfb8a07f1974aaaa3b73c870ea4e32043",
+      "receipts": {
+        "matched": 160,
+        "successful": 155,
+        "reverted": 5,
+        "logs": 459,
+        "executionGas": "34155648",
+        "stateGas": "138174300",
+        "cumulativeGas": "168113958",
+        "blockGas": "138174300",
+        "countsByType": [
+          5,
+          0,
+          144,
+          11,
+          0
+        ],
+        "orderedSha256": "312db84f15989cac96c8d5699a9f579f95072cc05e821cf954bb4ef1f3c97467",
+        "consensusReceiptsVerified": true,
+        "gasRowsSha256": "706eb371b2d07035e66d20f762f9c03047620c4b774725221dc0ea730267a290",
+        "independentlyComputedCharges": true
+      },
+      "before": {
+        "history": {
+          "codeHash": "0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d",
+          "nonce": "1",
+          "storageRoot": "0xa401710d5b202918a07b73fed893a6f7c2342015439a54627e81f2118b95c69c",
+          "wei": "0"
+        },
+        "key": "0x0000000000000000000000000000000000000000000000000000000000000e7e",
+        "word": "0xf170a327c50e5d5dbe6c9340691d943bf45253f381f86528a6074e5952031f9e"
+      },
+      "after": {
+        "history": {
+          "codeHash": "0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d",
+          "nonce": "1",
+          "storageRoot": "0xb65a72268c8cf5f5246455d4c8ba3dcd297e9408bdb293e10e65fe4299e725a2",
+          "wei": "0"
+        },
+        "key": "0x0000000000000000000000000000000000000000000000000000000000000e7e",
+        "word": "0xbea61d7e41b3fc876663517c22d71995389db0330414dc287633c28c8dd882bb"
+      },
+      "negative": {
+        "smaller": "executionGas",
+        "originalPlusOne": "ACCEPTED_AS_SUPPLEMENTAL",
+        "twoEnginePlusOne": "REJECTED",
+        "perEngineChangesRejected": 6,
+        "prefixDrift": true,
+        "noncanonical": true,
+        "missing": true,
+        "extra": true,
+        "reordered": true,
+        "rejectedInputs": [
+          "substituted state",
+          "gas plus one",
+          "receipt gas as fee parent",
+          "stale point",
+          "missing ancestor",
+          "missing state"
+        ]
+      }
+    },
+    {
+      "block": 12339358,
+      "hash": "0x44d577de1e735bca9c979a8f89c2bcc7f51971acad6e83ea87e42f702e0a2f92",
+      "parentHash": "0x28c589e44c957cf7e6ef95b7b110c978fd5e863786efc77422e1855b215c193d",
+      "carried": true,
+      "inputSha256": "b48786fa60b5169a81491df39e6079df91ed4a9e293c966a6d5cc974243c742d",
+      "parentState": "0x5e63bf25f82cda3dd387209ccb787d179a033a888d1ea68fc35974104abbcd67",
+      "parentGas": "138174300",
+      "baseFeeWei": "945100",
+      "stateRoot": "0xe323c86cdc376ff3b6b47b7deb3fa4483f0812762ad6baab808dae0511246884",
+      "transactionsRoot": "0x30a132a492c10c16255fb248d210e0964df43573ce2e62a1587e042e5b18a736",
+      "receiptsRoot": "0x2536ae3d2b58f6d331b36152d8a9c87a70cd44c4a2890d678966947879d06459",
+      "requestRoot": "0xffc207d9a0606ceaef32e42a8caad54b425e9df678adb6d8a10d0e943c9528f2",
+      "receipts": {
+        "matched": 375,
+        "successful": 363,
+        "reverted": 12,
+        "logs": 434,
+        "executionGas": "30421112",
+        "stateGas": "94664160",
+        "cumulativeGas": "122056436",
+        "blockGas": "94664160",
+        "countsByType": [
+          17,
+          0,
+          341,
+          17,
+          0
+        ],
+        "orderedSha256": "15500897b7384fc261971da430df984a327d6231900ebfd9891c58669c4be273",
+        "consensusReceiptsVerified": true,
+        "gasRowsSha256": "dec1a561624445e2e407135482c750d30d6530f03d312028dea4817a7647dfe2",
+        "independentlyComputedCharges": true
+      },
+      "before": {
+        "history": {
+          "codeHash": "0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d",
+          "nonce": "1",
+          "storageRoot": "0xb65a72268c8cf5f5246455d4c8ba3dcd297e9408bdb293e10e65fe4299e725a2",
+          "wei": "0"
+        },
+        "key": "0x0000000000000000000000000000000000000000000000000000000000000e7f",
+        "word": "0x3dd3f64f40feb26c7c3ac8c3ce51c636b39074e42c7a71fec600c423375c2617"
+      },
+      "after": {
+        "history": {
+          "codeHash": "0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d",
+          "nonce": "1",
+          "storageRoot": "0xcbf5a74eb7bd9d6145fda15ec81092eda083e5679ae005ea0d36015c27b8cf7c",
+          "wei": "0"
+        },
+        "key": "0x0000000000000000000000000000000000000000000000000000000000000e7f",
+        "word": "0x28c589e44c957cf7e6ef95b7b110c978fd5e863786efc77422e1855b215c193d"
+      },
+      "negative": {
+        "smaller": "executionGas",
+        "originalPlusOne": "ACCEPTED_AS_SUPPLEMENTAL",
+        "twoEnginePlusOne": "REJECTED",
+        "perEngineChangesRejected": 6,
+        "prefixDrift": true,
+        "noncanonical": true,
+        "missing": true,
+        "extra": true,
+        "reordered": true,
+        "rejectedInputs": [
+          "substituted state",
+          "gas plus one",
+          "receipt gas as fee parent",
+          "stale point",
+          "missing ancestor",
+          "missing state"
+        ]
+      }
+    },
+    {
+      "block": 12339359,
+      "hash": "0x13fa71601e1124af3b8fc4e8765422273a45710a3894ed6e916f11742a2f8aaa",
+      "parentHash": "0x44d577de1e735bca9c979a8f89c2bcc7f51971acad6e83ea87e42f702e0a2f92",
+      "carried": true,
+      "inputSha256": "e628f64abf1b9071ba0e586f0049f9dfef2603315b55b9863a84992581b427bd",
+      "parentState": "0xe323c86cdc376ff3b6b47b7deb3fa4483f0812762ad6baab808dae0511246884",
+      "parentGas": "94664160",
+      "baseFeeWei": "938906",
+      "stateRoot": "0x5e2e04ba9113ebe54c45eaa5d3622534e4c09b99216912d58de820c00be40584",
+      "transactionsRoot": "0x041cdb952cfebc5970b35cb5a26f8e4fb2331f1314c71f51e13d5cd7ca2fea97",
+      "receiptsRoot": "0x3cce60c356684744b65e441d0200e0e8f98609f8f47a173589e6355c82158041",
+      "requestRoot": "0x8a6abd5fcc0c46784567cc84ac3ceab66cc791ea135f70abce7de905f3f62333",
+      "receipts": {
+        "matched": 162,
+        "successful": 149,
+        "reverted": 13,
+        "logs": 459,
+        "executionGas": "30238372",
+        "stateGas": "95335830",
+        "cumulativeGas": "122392111",
+        "blockGas": "95335830",
+        "countsByType": [
+          23,
+          0,
+          127,
+          12,
+          0
+        ],
+        "orderedSha256": "db5203cf0885886c05eb77e991a5ec70302060140b0ce0c52266c13018842bce",
+        "consensusReceiptsVerified": true,
+        "gasRowsSha256": "39166a3f408541dcc107f70dcb7e2a8bdca4bd1fe009a4a50c8fdb27f3382828",
+        "independentlyComputedCharges": true
+      },
+      "before": {
+        "funding": null,
+        "history": {
+          "codeHash": "0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d",
+          "nonce": "1",
+          "storageRoot": "0xcbf5a74eb7bd9d6145fda15ec81092eda083e5679ae005ea0d36015c27b8cf7c",
+          "wei": "0"
+        },
+        "key": "0x0000000000000000000000000000000000000000000000000000000000000e80",
+        "word": "0x01ccc5601131668c2eea520f5283a6ca7eccabc958b8b54ab6d39cea32250027"
+      },
+      "after": {
+        "funding": {
+          "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+          "nonce": "0",
+          "storageRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+          "wei": "2500000000000000000"
+        },
+        "history": {
+          "codeHash": "0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d",
+          "nonce": "1",
+          "storageRoot": "0xa4c0c0f667f54ed2940395349492729d92e5cbb87112a71808140a867733f8b2",
+          "wei": "0"
+        },
+        "key": "0x0000000000000000000000000000000000000000000000000000000000000e80",
+        "word": "0x44d577de1e735bca9c979a8f89c2bcc7f51971acad6e83ea87e42f702e0a2f92"
+      },
+      "negative": {
+        "smaller": "executionGas",
+        "originalPlusOne": "ACCEPTED_AS_SUPPLEMENTAL",
+        "twoEnginePlusOne": "REJECTED",
+        "perEngineChangesRejected": 6,
+        "prefixDrift": true,
+        "noncanonical": true,
+        "missing": true,
+        "extra": true,
+        "reordered": true,
+        "rejectedInputs": [
+          "substituted state",
+          "gas plus one",
+          "receipt gas as fee parent",
+          "stale point",
+          "missing ancestor",
+          "missing state"
+        ]
+      }
+    }
+  ]
+}
