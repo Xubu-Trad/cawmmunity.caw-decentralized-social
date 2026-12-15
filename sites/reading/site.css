@@ -1,0 +1,148 @@
+/* The drawings and scene dimensions are inherited from the original edition. */
+[data-entrance] .note,[data-entrance] .guest,[data-entrance] .transfer-questions,[data-entrance] .try-amount {
+  border-radius:3px;border:1px solid var(--rule);padding:clamp(.85rem,2vw,1.28rem);min-width:0;
+  background:color-mix(in srgb,var(--night) 90%, var(--shine) 3%);
+  box-shadow:inset 0 1px color-mix(in srgb,var(--shine) 14%,transparent),0 6px 18px #0002
+}
+[data-entrance] .note:focus-within,[data-entrance] .transfer-questions[open],.try-amount:focus-within{
+  border-color:var(--seam)
+}
+[dir=rtl] .brand,[dir=rtl] .brand span{font-family:inherit}
+[dir=rtl] [data-entrance] .hero{direction:ltr}
+[dir=rtl] [data-entrance] .hero>div,[dir=rtl] [data-entrance] .reader .reader-banner>div{direction:rtl;text-align:right}
+[dir=rtl] [data-entrance] .hero h1[lang=en],[dir=rtl] [data-entrance] .hero h1[lang=en] span{font-family:Cinzel,Georgia,serif}
+[dir=rtl] [data-entrance] .hero h1[lang=en]{direction:ltr;text-align:left}
+[dir=rtl] .hero .actions,[dir=rtl] .hero .hero-meta{justify-content:flex-start;margin-inline-start:0}
+[dir=rtl] :is(.access-pair,.reader-grid,.reader-tabs,.hero) p{max-inline-size:65ch}
+[dir=rtl] .reader .by{flex-wrap:wrap}
+body[data-entrance] .language-holder{background:none}
+header.wrap .brand{direction:ltr;unicode-bidi:isolate}
+#caw-intro .language-holder{border:0;min-width:7rem}
+[data-entrance] :is(.transfer-questions,.try-amount,.public-translation,#privacy details){margin-block:.8rem}
+[data-entrance] :is(.transfer-questions,.public-translation,#privacy details) summary{
+  font:600 1rem/1.55 system-ui,sans-serif;cursor:pointer;min-height:44px;padding:.6rem .1rem;
+  text-align:start;color:var(--shine);overflow-wrap:anywhere;
+}
+[data-entrance] .transfer-questions dt{margin-block-start:1.05rem;font-weight:650;color:var(--snow)}
+[data-entrance] .transfer-questions dd{margin:.25rem 0 .45rem;color:var(--copy);line-height:1.65}
+body[data-entrance] .try-amount label{display:block;font-size:1rem;font-weight:600;padding:0;margin:0 0 .5rem}
+.try-amount #example-amount{display:block;width:100%;min-width:0;min-height:46px;font-size:1rem;
+  padding:.7rem;line-height:1.45;background:var(--night);color:var(--snow);border:1px solid var(--seam);border-radius:2px}
+.try-amount #example-result{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem;color:var(--shine);font-weight:600;overflow-wrap:anywhere}
+#example-result:not(:empty){margin-top:.8rem}
+.try-amount #amount-help,.public-translation small{display:block;color:var(--copy);font-size:.93rem;line-height:1.6;margin-top:.5rem}
+.receipt .choices b,.fee-line b,.receipt .between b{unicode-bidi:isolate;direction:ltr;font-variant-numeric:tabular-nums}
+.public-translation summary{width:fit-content}
+.public-translation label{display:inline-flex;max-width:100%;flex-direction:column;gap:.35rem;margin:.7rem .55rem .7rem 0}
+.public-translation :is(select,button){background:var(--night);color:var(--snow);width:100%;font-size:1rem;max-width:100%}
+.public-translation button{width:auto;color:var(--shine)}
+.public-translation option{color:var(--snow);background:var(--night)}
+.note small[role=status]{display:block;color:var(--shine);margin:.5rem 0}
+html[data-reading] [data-entrance] :is(.note,.guest,.try-amount,.transfer-questions){box-shadow:none;background:var(--night);border-color:currentColor}
+body[data-entrance] :is(header,footer,nav,.trail,.hero,.access-pair,.sheet-head,.reader,.quick-choice) :is(button,a,select,label){
+  overflow-wrap:anywhere;min-width:0;max-width:100%
+}
+body[data-entrance] .language-holder button.choose-language{overflow-wrap:normal}
+body[data-entrance] .early{gap:.62rem}
+[data-entrance] .quick-choice{flex-wrap:wrap;min-width:0}
+body[data-entrance] :is(.quick-choice select,#reading-mode){
+  appearance:none;padding-inline-end:2rem;line-height:1.45;min-height:44px;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-size:5px 5px;background-repeat:no-repeat;
+  background-position:calc(100% - 16px) center,calc(100% - 11px) center
+}
+[dir=rtl] body[data-entrance] :is(.quick-choice select,#reading-mode){background-position:11px center,16px center}
+body[data-entrance] :is(.access-pair,.welcome,.early,.guide-sheet) .sheet-button::after,
+body[data-entrance] .sheet-link::after{content:none}
+body[data-entrance] :is(.hero,.access-pair,.welcome,.early,.guide-sheet) :where(h1,h2,h3,p){overflow-wrap:anywhere}
+@media (max-width:850px){
+  body[data-entrance] header.wrap{row-gap:.55rem}
+  body[data-entrance] header nav{justify-content:space-between;flex-wrap:wrap;gap:.15rem .8rem}
+  [data-entrance] header nav :is(a,button){line-height:1.48}
+  body[data-entrance] .early .trail{flex:1 1 auto}
+  body[data-entrance] .early .trail>button{flex:1 1 auto}
+  body[data-entrance] .early .quick-choice{margin-inline-start:auto}
+}
+@media (max-width:530px) {
+  body[data-entrance] header.wrap{grid-template-columns:minmax(0,1fr) max-content max-content}
+  body[data-entrance] header nav{grid-row:2;gap:.15rem .55rem;font-size:.93rem}
+  body[data-entrance] header .brand{font-size:clamp(.91rem,4.2vw,1.04rem)}
+  body[data-entrance] header .language-holder .translation-flag{position:relative;width:min-content;min-width:6rem}
+  body[data-entrance] header .language-holder{margin:0;padding:0}
+  body[data-entrance] .early .quick-choice{width:100%;margin:0}
+  body[data-entrance] .early .quick-choice select{flex:1}
+  body[data-entrance] .early .quick-choice label{font-size:.9rem}
+}
+@media (max-width:360px){
+  body[data-entrance] header.wrap{grid-template-columns:minmax(0,1fr) auto}
+  body[data-entrance] header nav{grid-row:3}
+  body[data-entrance] header #theme-toggle{grid-row:2;grid-column:1/-1;margin:0}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-entrance] :is(.lit,.note,.guide-sheet,.public-translation,.early,.transfer-questions){animation:none!important;transition:none!important}
+}
+/* A compact pair of navigation rows leaves space for the original scene. */
+body[data-entrance] header.wrap .language.language-holder,body[data-entrance] #caw-intro .language.language-holder{
+  border:0;padding:0;background:none;border-radius:0;box-shadow:none;
+}
+body[data-entrance] header.wrap .language-holder{position:relative}
+body[data-entrance] header.wrap .language-holder button.choose-language{min-height:46px;display:grid;
+  grid-template-columns:1.15rem auto;column-gap:.5rem;row-gap:0}
+body[data-entrance] header.wrap .language-holder:has(.translation-flag:not([hidden])) .choose-language{
+  padding-top:.24rem;padding-bottom:1.12rem
+}
+body[data-entrance] header.wrap .language-holder .translation-flag{
+  position:absolute;bottom:.14rem;pointer-events:none;inset-inline:0;margin:auto;
+  width:auto;min-width:0;line-height:1.12;font-size:.77rem;white-space:nowrap;text-align:center
+}
+body[data-entrance] header.wrap .brand{align-self:center}
+@media(max-width:700px){
+  body[data-entrance] header.wrap{display:flex;flex-wrap:wrap;gap:.22rem .48rem;width:94%}
+  body[data-entrance] header.wrap nav{min-width:0;flex:1 1 100%;width:100%;order:4}
+  body[data-entrance] header.wrap .brand{flex:1 1 7rem;min-width:max-content}
+  body[data-entrance] header.wrap #theme-toggle{margin:0;max-width:6.8rem}
+  body[data-entrance] .early.wrap:not([hidden]){
+    display:grid;grid-template-columns:1fr 1fr minmax(6.75rem,1.22fr);
+    align-items:stretch;gap:.34rem;padding:.36rem 0
+  }
+  body[data-entrance] .early .trail{display:contents}
+  body[data-entrance] .early .trail>button{min-height:44px;padding:.35rem .2rem;font-size:.9rem;text-align:center}
+  body[data-entrance] .early .quick-choice{display:flex;min-width:0;width:auto;max-width:100%;margin:0;align-self:stretch}
+  body[data-entrance] .early .quick-choice select{width:100%;min-width:0;height:100%;font-size:.9rem;padding-inline-start:.45rem;padding-inline-end:1.6rem}
+  body[data-entrance] .early .quick-choice label{display:none}
+  html:lang(es) [data-entrance] .early.wrap:not([hidden]){grid-template-columns:.9fr .9fr minmax(7.7rem,1.25fr)}
+}
+@media(max-width:365px){
+  body[data-entrance] header.wrap{gap:.16rem .28rem}
+  body[data-entrance] header.wrap .brand{font-size:.86rem}
+  body[data-entrance] header.wrap .language-holder button.choose-language{padding-inline:.36rem;gap:.25rem;font-size:.89rem}
+}
+/* Keep the animated mark inside the text panel in both directions. */
+html:not([data-reading]) body[data-entrance] :is(.mast,.passage,.hero>div,.reader-banner)::before{
+  left:clamp(4.25rem,32%,17rem);max-width:58%
+}
+[data-entrance] :is(dt,dd,.mast p,.mast h1,.receipt b){overflow-wrap:anywhere}
+@media(max-width:750px){
+  html:not([data-reading]) body[data-entrance] :is(.mast,.passage,.hero>div,.reader-banner)::before{left:50%;max-width:62%}
+}
+/* Arabic-script headings flow right to left within the dark vignette.
+   Art composition (portrait on the right) stays as the artist drew it. */
+[dir=rtl] #theme-toggle::before{margin-right:0;margin-left:.68rem}
+[dir=rtl] [data-entrance] .reader .reader-banner h1{
+  font-family:inherit;line-height:1.46;letter-spacing:normal;
+  font-size:clamp(1.56rem,4vw,3.3rem);overflow-wrap:anywhere
+}
+[dir=rtl] [data-entrance] .reader-banner :is(.kicker,h1){letter-spacing:normal}
+@media(min-width:751px){
+  [dir=rtl]:not([data-reading]) [data-entrance] .reader-banner{
+    direction:ltr;grid-template-columns:minmax(0,1fr);
+  }
+  [dir=rtl]:not([data-reading]) [data-entrance] .reader-banner>:is(h1,.kicker){
+    width:52%;margin-left:0;margin-right:auto;direction:rtl;text-align:right;
+    justify-self:start
+  }
+  [dir=rtl]:not([data-reading]) [data-entrance] .mast>:is(h1,.kicker,p,.actions){
+    margin-left:0;margin-right:auto;max-width:51%;text-align:right
+  }
+  [dir=rtl]:not([data-reading]) [data-entrance] .mast>h1{font-size:clamp(2.25rem,4vw,3.5rem)}
+}

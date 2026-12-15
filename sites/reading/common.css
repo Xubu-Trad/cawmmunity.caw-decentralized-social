@@ -1,0 +1,101 @@
+/* One language control across the two readers, Ledger and offline copies. */
+:root{--language-ink:var(--snow,#edf3fc);--language-edge:var(--shine,#bfe9f7);--language-bg:var(--night,#091119);--language-rule:var(--seam,#54647a)}
+html[data-reading=light]{--language-bg:#fff;--language-ink:#121b22;--language-edge:#164b69;--language-rule:#637683;color-scheme:light}
+html[data-reading=dark]{--language-bg:#101418;--language-ink:#fafcff;--language-edge:#dcf3ff;--language-rule:#9aaab2}
+:where(.language-holder,.language-sheet,.public-translation) :is(button,input,select,summary,a):focus-visible{
+  outline:.18rem solid currentColor;outline-offset:.2rem
+}
+:where(.language-holder,.language-sheet) *{box-sizing:border-box}
+body .language-holder,body header .language-holder,body #languages.language-holder {
+  display:flex;align-items:center;justify-content:center;flex-flow:column nowrap;gap:.14rem;
+  background:transparent;color:var(--language-ink);padding:0;border:0;max-width:100%;
+}
+body .language-holder button.choose-language,body[data-entrance] header .language-holder button.choose-language{
+  display:inline-flex;gap:.54rem;align-items:center;justify-content:center;min-height:44px;
+  padding:.43rem .82rem;line-height:1.35;min-width:0;max-width:100%;font:inherit;
+  font-weight:600;font-size:.96rem;letter-spacing:normal;text-transform:none;border-radius:3px;
+  cursor:pointer;white-space:nowrap;background:var(--language-bg);color:var(--language-edge);
+  border:1px solid var(--language-rule);box-shadow:inset 0 0 16px color-mix(in srgb,currentColor 7%, transparent)
+}
+body .language-holder button.choose-language:hover{border-color:currentColor}
+.choose-language svg{width:1.18rem;height:1.18rem;stroke:currentColor;stroke-width:1.55;fill:none}
+.language-holder small.translation-flag{color:var(--language-ink);font-size:.79rem;line-height:1.42;letter-spacing:normal;text-transform:none}
+.language-holder small[hidden],.language-sheet [hidden]{display:none!important}
+body dialog.language-sheet {
+  box-sizing:border-box;position:fixed;inset:0;max-width:calc(100% - 1.25rem);width:30rem;
+  max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;
+  margin:auto;z-index:100;outline:none;isolation:isolate;text-align:start;
+  padding:1.25rem;border:1px solid var(--language-rule);border-top:2px solid var(--language-edge);
+  background:var(--language-bg);color:var(--language-ink);border-radius:4px;
+  box-shadow:0 22px 85px #000a,inset 0 0 45px color-mix(in srgb,var(--language-edge) 6%,transparent);
+  font:400 1rem/1.5 system-ui,sans-serif;letter-spacing:normal;text-transform:none;
+}
+.language-sheet::backdrop{background:rgb(0 4 10/.78);backdrop-filter:blur(7px)}
+.language-sheet .language-heading{display:flex;gap:1rem;align-items:center;justify-content:space-between;margin:0 0 .9rem}
+.language-sheet #language-heading{font:600 1.35rem/1.25 system-ui,sans-serif;letter-spacing:normal;color:inherit;margin:0}
+.language-sheet :is(button,input,summary),.public-translation :is(button,select){
+  width:auto;height:auto;padding:.65rem .84rem;min-height:44px;font:inherit;letter-spacing:normal;
+  border-radius:3px;line-height:1.45;background:transparent;color:inherit;text-transform:none;
+  border:1px solid var(--language-rule);text-align:start;cursor:pointer;box-shadow:none
+}
+.language-sheet #language-search{display:block;cursor:text;margin:0 0 1rem;width:100%;font-size:1rem;background:var(--language-bg);color:var(--language-ink)}
+.language-sheet input::placeholder{color:inherit;opacity:.8}
+.language-list{display:grid;gap:.38rem}
+.language-list button {display:flex;justify-content:space-between;gap:.8rem;align-items:center;min-width:0;width:100%}
+.language-list button[aria-pressed=true]{color:var(--language-edge);border-color:currentColor;background:color-mix(in srgb,currentColor 10%,transparent)}
+.language-sheet button:hover{border-color:currentColor}
+.language-list button bdi{font-weight:650}
+.language-list button[aria-pressed=true] bdi::after{content:"  ✓"}
+.language-list small,.language-sheet p,.language-sheet .language-next,.language-sheet a{color:inherit;font-size:.93rem;line-height:1.55}
+.language-list small{text-align:end;max-width:62%}
+.language-sheet p{margin:1rem 0 .65rem}
+.language-state:empty{display:none}
+.language-sheet .language-next{margin-top:.62rem;padding:0;background:none;border:none}
+.language-next summary{border:0;padding:.4rem 0}
+.planned-names{display:flex;flex-wrap:wrap;gap:.68rem 1rem}
+.planned-names bdi{color:var(--language-ink);font-size:1rem}
+.language-sheet a{display:inline-flex;min-height:44px;align-items:center;color:var(--language-edge);text-decoration:underline;text-underline-offset:.24em}
+html:has(.language-sheet[open]){overflow:hidden}
+html[dir=rtl] body,html[dir=rtl] body :where(button,input,select,textarea,summary,p,label,h1,h2,h3,h4,small,.eyebrow,.kicker,.overline,nav,footer,span,td,th,li):not([lang=en]):not(code):not(.mono) {
+  font-family:Tahoma,"Noto Sans Arabic","Geeza Pro",system-ui,sans-serif;letter-spacing:normal;text-transform:none
+}
+html[dir=rtl] :is(p,li,dd){line-height:1.88}
+html[dir=rtl] :is(input,select,textarea,dialog,label,th,td,summary,section,article){text-align:start}
+html[dir=rtl] :is(.mono,code,pre,.brand,.mast,.word,[lang=en],input[id=trusted],input[id=pen-name],.note .by a,#rawReview,#digest,#address,[data-number],#total,#direct,#pool,.fee-line> :not(:first-child),.ledger-amount){
+  direction:ltr;unicode-bidi:isolate;letter-spacing:normal;
+}
+html[dir=rtl] :is(#rawReview,#address,.mono,pre,code,input[id=trusted],input[id=pen-name]){text-align:left}
+html[dir=rtl] bdi{unicode-bidi:isolate}
+html[dir=rtl] bdi[dir=ltr]{direction:ltr}
+html[dir=rtl] :is(input[dir=auto],textarea[dir=auto],p[dir=auto]){unicode-bidi:plaintext}
+html[dir=rtl] [data-entrance] :is(.eyebrow,.kicker,h1,h2,h3,.reader-banner .kicker,.guide-sheet p,.reader .note .by,nav a,button,summary){line-height:1.55;letter-spacing:normal}
+html[dir=rtl] .grid>*{min-width:0}
+html[dir=rtl] :is([data-msg],.guide-sheet,.access-card){overflow-wrap:anywhere}
+html[dir=rtl] header .language-holder{margin-left:0;margin-inline-start:auto}
+body [data-msg="home.status"]{font-size:.95rem;line-height:1.5}
+#beforeMove{border-inline-start:2px solid currentColor;padding-inline-start:1rem;margin-block:1rem;line-height:1.6}
+#beforeMove p{margin:.16rem 0 1rem}
+@media (prefers-reduced-motion:no-preference){
+ .language-sheet[open]{animation:lift-language .17s ease-out}
+ @keyframes lift-language { from{opacity:.2;transform:translateY(.55rem)} }
+}
+@media(max-width:600px){
+  body .language-holder button.choose-language,body[data-entrance] header .language-holder button.choose-language{
+    font-size:.9rem;padding:.42rem .48rem;gap:.32rem
+  }
+  .language-holder .translation-flag{max-width:8rem;text-align:center;white-space:normal}
+  .language-sheet .language-heading{gap:.6rem}
+  body dialog.language-sheet{padding:1.05rem}
+}
+@media(forced-colors:active){
+ .language-sheet,.language-list button[aria-pressed=true]{border:2px solid ButtonText}
+}
+#accountPanel :is(input,code,label){display:block;inline-size:100%;min-inline-size:0;overflow-wrap:anywhere}
+#accountPanel :is(label,summary),#proofPanel label{margin-top:1rem}
+#accountPanel input{padding:.65rem;font-size:1rem;min-height:44px}
+#accountPanel code{font: .85rem/1.6 monospace;text-align:start}
+#accountPanel summary{min-height:44px;cursor:pointer}
+#ledger dd:not([data-msg]){direction:ltr;unicode-bidi:isolate;text-align:end}
+[dir=rtl] #ledger dd:not([data-msg]){text-align:start}
+#proofPanel #trusted{width:100%;max-width:100%}
+[hidden]{display:none!important}
