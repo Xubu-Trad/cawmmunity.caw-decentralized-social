@@ -146,3 +146,15 @@ html:not([data-reading]) body[data-entrance] :is(.mast,.passage,.hero>div,.reade
   }
   [dir=rtl]:not([data-reading]) [data-entrance] .mast>h1{font-size:clamp(2.25rem,4vw,3.5rem)}
 }
+/* The art sits behind the writing on wider screens. Keep the right side
+   open for the portrait and shade the copy column in both directions. */
+@media (min-width:796px){
+  html:not([data-reading]) :is(.hero,.mast) .scene::after{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,rgba(1,4,9,.37) 42%,transparent 65%)
+  }
+  html:not([data-reading]) .scene figcaption{
+    background:rgba(2,5,10,.48);
+    box-shadow:0 0 .7rem .4rem rgba(2,5,10,.48)
+  }
+}

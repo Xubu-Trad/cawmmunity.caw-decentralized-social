@@ -11,8 +11,8 @@ const phase=process.argv[2];
 assert.ok(['seed','read-new','rollback','forward'].includes(phase));
 const current=['seed','rollback'].includes(phase);
 const pair=process.argv[3];
-const routes={guide:['tech11','codes-A'],journal:['tech-A','codes14'],matched:['tech13','codes16'],
-              guideThenJournal:['tech13','codes-A'],journalThenGuide:['tech-A','codes16']};
+const routes={guide:['tech11','codes-A'],journal:['tech-A','codes14'],matched:['tech-P','codes-P'],
+              guideThenJournal:['tech-P','codes-A'],journalThenGuide:['tech-A','codes-P']};
 assert.ok(Object.hasOwn(routes,pair));
 const [tech,codes]=current?['tech11','codes14']:routes[pair];
 const record={phase,tech,codes,callsOutsideWorker:0};

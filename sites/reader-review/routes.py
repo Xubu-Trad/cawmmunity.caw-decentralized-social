@@ -9,8 +9,8 @@ def require(value, why):
         raise ValueError(why)
 
 def verify(root):
-    combos={'old':('16','11','13','14'),'first':('-A','11','-A','14'),
-            'next':('16','-A','13','-A'),'both':('16','13','13','16')}
+    combos={'old':('-P','11','-P','14'),'first':('-A','11','-A','14'),
+            'next':('-P','-A','-P','-A'),'both':('-P','-P','-P','-P')}
     result={}
     versions={}
     for mode,(a,b,c,d) in combos.items():
