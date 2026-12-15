@@ -1,0 +1,319 @@
+{
+  "result": "PASS_WITHIN_SCOPE",
+  "scope": "LOCAL_OPT_IN_EOA_TERMS",
+  "chain": "disposable Anvil with test-token chain ID",
+  "production": false,
+  "independentReview": false,
+  "decimals": 18,
+  "fourSha256": "7b4032920e82582ff5d5e5cf5957e4f9ead8396e96101a94d823b900efd59bb7",
+  "artifactHash": "0x6eac5f767fc75c835856df001bde4ffce06ef5d899b1e6f05d0889edd3fc14a0",
+  "reviewed": {
+    "credit": "79900000000000000000000",
+    "stake": "100000000000000000000",
+    "direct": "0",
+    "earned": "0"
+  },
+  "count": 38,
+  "output": [
+    {
+      "label": "paid exact",
+      "outcome": "PAID",
+      "price": "700000000000000000000",
+      "credit": "79900000000000000000000",
+      "stake": "100000000000000000000",
+      "direct": "0",
+      "earned": "0",
+      "withdrawn": "80000000000000000000000",
+      "receipt": 1
+    },
+    {
+      "label": "missing acceptance",
+      "outcome": "REFUSED",
+      "rule": "SIGNATURE",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "reward exceeds exact",
+      "outcome": "REFUSED",
+      "rule": "CREDIT",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "debit below exact",
+      "outcome": "REFUSED",
+      "rule": "CREDIT",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "same total different credit",
+      "outcome": "REFUSED",
+      "rule": "CREDIT",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "same total different stake",
+      "outcome": "REFUSED",
+      "rule": "STAKE",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "same balances different history",
+      "outcome": "REFUSED",
+      "rule": "HISTORY",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "accepted gift without payment approval",
+      "outcome": "GIFT",
+      "price": "0",
+      "credit": "79900000000000000000000",
+      "stake": "100000000000000000000",
+      "direct": "0",
+      "earned": "0",
+      "withdrawn": "80000000000000000000000",
+      "receipt": 1
+    },
+    {
+      "label": "buyer floor permits more",
+      "outcome": "PAID",
+      "price": "700000000000000000000",
+      "credit": "84900000000000000000000",
+      "stake": "100000000000000000000",
+      "direct": "0",
+      "earned": "5000000000000000000000",
+      "withdrawn": "85000000000000000000000",
+      "receipt": 1
+    },
+    {
+      "label": "buyer floor blocks less",
+      "outcome": "REFUSED",
+      "rule": "TOTAL",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "seller cap permits less",
+      "outcome": "PAID",
+      "price": "700000000000000000000",
+      "credit": "75900000000000000000000",
+      "stake": "100000000000000000000",
+      "direct": "0",
+      "earned": "0",
+      "withdrawn": "76000000000000000000000",
+      "receipt": 1
+    },
+    {
+      "label": "seller cap blocks more",
+      "outcome": "REFUSED",
+      "rule": "TOTAL",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "total alone permits a different composition",
+      "outcome": "PAID",
+      "price": "700000000000000000000",
+      "credit": "75900000000000000000000",
+      "stake": "4100000000000000000000",
+      "direct": "0",
+      "earned": "0",
+      "withdrawn": "80000000000000000000000",
+      "receipt": 1
+    },
+    {
+      "label": "bounded gift at upper endpoint",
+      "outcome": "GIFT",
+      "price": "0",
+      "credit": "84900000000000000000000",
+      "stake": "100000000000000000000",
+      "direct": "0",
+      "earned": "5000000000000000000000",
+      "withdrawn": "85000000000000000000000",
+      "receipt": 1
+    },
+    {
+      "label": "bounded sale at lower endpoint",
+      "outcome": "PAID",
+      "price": "700000000000000000000",
+      "credit": "75900000000000000000000",
+      "stake": "100000000000000000000",
+      "direct": "0",
+      "earned": "0",
+      "withdrawn": "76000000000000000000000",
+      "receipt": 1
+    },
+    {
+      "label": "cancelled by sender",
+      "outcome": "REFUSED",
+      "rule": "CLOSED",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "recipient refusal",
+      "outcome": "REFUSED",
+      "rule": "CLOSED",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "third party cannot cancel",
+      "outcome": "REFUSED",
+      "rule": "PARTY",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "missing payment approval",
+      "outcome": "REFUSED",
+      "rule": "ALLOWANCE",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "no specific approval",
+      "outcome": "REFUSED",
+      "rule": "NAME_APPROVAL",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "standing approval cannot replace per-name approval",
+      "outcome": "REFUSED",
+      "rule": "NAME_APPROVAL",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "replacement approval",
+      "outcome": "REFUSED",
+      "rule": "NAME_APPROVAL",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "standing operator transferred first",
+      "outcome": "REFUSED",
+      "rule": "OWNER_EPOCH",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "return to seller under a new epoch",
+      "outcome": "REFUSED",
+      "rule": "OWNER_EPOCH",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "bound signature against a second comparator",
+      "outcome": "REFUSED",
+      "rule": "CONSENT",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "different chain domain",
+      "outcome": "REFUSED",
+      "rule": "CONSENT",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "different registry in terms",
+      "outcome": "REFUSED",
+      "rule": "SCOPE",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "different payment token in terms",
+      "outcome": "REFUSED",
+      "rule": "SCOPE",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "mismatched offer and acceptance",
+      "outcome": "REFUSED",
+      "rule": "CONSENT",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "competing deals",
+      "outcome": "REFUSED",
+      "rule": "OWNER_EPOCH",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "repeated order",
+      "outcome": "REFUSED",
+      "rule": "CLOSED",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "601 second interval",
+      "outcome": "REFUSED",
+      "rule": "WINDOW",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "not yet active",
+      "outcome": "REFUSED",
+      "rule": "WINDOW",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "expired by one second",
+      "outcome": "REFUSED",
+      "rule": "WINDOW",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "exact deadline",
+      "outcome": "PAID",
+      "price": "700000000000000000000",
+      "credit": "79900000000000000000000",
+      "stake": "100000000000000000000",
+      "direct": "0",
+      "earned": "0",
+      "withdrawn": "80000000000000000000000",
+      "receipt": 1
+    },
+    {
+      "label": "insufficient buyer cash",
+      "outcome": "REFUSED",
+      "rule": "BALANCE",
+      "receipt": 0,
+      "unchanged": true
+    },
+    {
+      "label": "double declines delivery",
+      "outcome": "REFUSED",
+      "rule": "DECLINED_AFTER_PAYMENT",
+      "receipt": 0,
+      "unchanged": true,
+      "double": true
+    },
+    {
+      "label": "double reports changed credit",
+      "outcome": "REFUSED",
+      "rule": "DELIVERY",
+      "receipt": 0,
+      "unchanged": true,
+      "double": true
+    }
+  ]
+}
