@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-STYLEPIN'; script-src 'sha256-SCRIPTPIN'">
+<title>CAW · Reading room</title>
+<style>STYLESHEET</style>
+<header>
+<div class="top"><span lang="en">CAW  /  READING ROOM</span>
+<select id="language" aria-label="Language · 日本語 · فارسی · Español">
+<option value="ja">日本語</option><option value="fa">فارسی</option><option value="es">Español</option><option value="en">English</option>
+</select></div>
+<h1 data-label="title">Review the wording</h1>
+<p data-label="intro"></p>
+<details><summary data-label="source"></summary><div id="source"></div></details>
+</header>
+<main>
+<div class="search">
+<label><span data-label="find"></span><input id="query" type="search" dir="auto" autocomplete="off"></label>
+<label><span data-label="section"></span><select id="scope"></select></label>
+</div>
+<nav class="steps" aria-label="Entries">
+<button id="prev" data-label="prev"></button><output id="position"></output><button id="next" data-label="next"></button>
+</nav>
+<article id="row"><h2 id="key" dir="ltr" tabindex="-1"></h2>
+<div class="compare">
+<div lang="en" dir="ltr"><h3>English</h3><p id="original"></p></div>
+<div id="translation"><h3 id="native"></h3><p id="target"></p></div></div>
+<label><span data-label="change"></span>
+<textarea autocomplete="off" id="change" maxlength="1600" rows="3" translate="no"></textarea></label>
+<label><span data-label="reason"></span>
+<textarea autocomplete="off" id="reason" maxlength="700" rows="2" translate="no"></textarea></label>
+<p id="hint" data-label="hint"></p>
+<p id="issue" role="alert"></p>
+<button type="button" id="keep" data-label="keep"></button>
+</article>
+<p id="empty" data-label="empty" hidden></p>
+<section>
+<h2 data-label="notes"></h2>
+<p data-label="privacy"></p>
+<p id="status" role="status"></p>
+<ul id="list"></ul>
+<button id="save" data-label="download"></button>
+</section>
+<noscript>Enable JavaScript to use this offline page, or read the script-free catalog at locales/review.html.</noscript>
+</main>
+<script>APPLICATION</script>
+</html>

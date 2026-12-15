@@ -5,6 +5,11 @@
   if(view?.labels?.length) {
     view.labels[0].id='quick-mode-label';
     view.setAttribute('aria-labelledby','quick-mode-label');
+    const bar=view.closest('#shortcuts');
+    if(bar){
+      bar.setAttribute('role','region');
+      bar.setAttribute('aria-labelledby','quick-mode-label');
+    }
   }
   const quick=()=> {
     const small=window.matchMedia('(max-width:700px)').matches;

@@ -48,7 +48,21 @@ function page(html,docs){
   html=once(html,p(key),p(key)+summary);
   return html;
 }
+// The review prompt belongs to its question. Keep the existing heading,
+// selectors and typography. It is not a second page-level sidebar.
+function notes(html,n){
+  if(html.split('<aside>').length!==n+1 || html.split('</aside>').length!==n+1)
+    throw Error('Review question structure');
+  return html.replaceAll('<aside>','<aside role="note">');
+}
+function journalNotes(code,n){
+  if(code.split('<aside class="reader-aside">').length!==n+1 ||
+    code.split('</aside>').length!==n+1)throw Error('Review Journal structure');
+  return code.replaceAll('<aside class="reader-aside">','<div class="reader-aside" role="note">')
+    .replaceAll('</aside>','</div>');
+}
 function questions(html){
+  html=notes(html,14);
   // The stand-alone reader uses hash-pinned script and style blocks. Recompute
   // their hashes without relaxing the no-connect policy or editing source quotes.
   for (const tag of ['style','script']) {
@@ -99,6 +113,9 @@ for(const site of targets){
   for(const [name,docs] of [['index.html',site==='codes'],[site==='tech'?'codes.html':'tech.html',site==='tech']])set(name,page(get(name),docs));
   set('i18n.js',entrance(get('i18n.js'),base));
   set('decisions.html',questions(get('decisions.html')));
+  set('i-journal.js',once(journalNotes(get('i-journal.js'),2),
+    '<nav class="reader-end" data-access="nav.main">','<nav class="reader-end" data-access="directory.more">'));
+  set('i-social.js',journalNotes(get('i-social.js'),1));
   set('i-tools.js',adaptFees(get('i-tools.js'),true,'update'));
   set('edition.js',adaptFees(get('edition.js'),false,'calculate'));
   set('reading.css',local('common.css')+'\n'+local('site.css'));
