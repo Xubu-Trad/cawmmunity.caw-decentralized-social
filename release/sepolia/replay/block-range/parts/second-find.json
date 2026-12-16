@@ -1,0 +1,22 @@
+{
+  "scope": "LOCAL_CONTRACT_REPLAY",
+  "end": 170,
+  "tip": "0x759b2c13df6b3207df192ace0cb19c8c412b1fd9b4b2d7382029edb0e7c0f173",
+  "height": 97,
+  "comparison": "907270f42817f799826732e1a5eac0c8a5168686fd316bb1f9668dfb82f4690d",
+  "terminal": "a28432baf86b07e637a05148d3f953993e3d00ffcb13e75a0dbbe9d6a6450720",
+  "directContractProofsAtSelection": 0,
+  "terminalProofs": 4,
+  "usernames": 2,
+  "posts": 3,
+  "applicationCalls": 0,
+  "signingAuthority": false,
+  "externalCustodyProved": false,
+  "publicFinality": false,
+  "viewsCompared": 11,
+  "search": true,
+  "writerPreserved": true,
+  "missingSourceRejected": true,
+  "untrustedSummaryRejected": true,
+  "missingPostRejected": true
+}

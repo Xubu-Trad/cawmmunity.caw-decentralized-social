@@ -1,0 +1,54 @@
+{
+  "scope": "SEPOLIA_SEGMENT_TRANSPORT_ONLY",
+  "first": 12351153,
+  "last": 12351158,
+  "hash": "0x704e05ead4112ad3cdbcc42c33c677962fa7d85e09c81af6cd5495b3b88d780a",
+  "root": "0xabcfd2fb9973cf17627807f14f676375c96ff4703ef3b655a25144d0fd8e9da2",
+  "prior": "0x9338a4f71bd8b38bb10bc40e3c3af08734ec4f237d093523bd56db9eb385a285",
+  "transactions": 911,
+  "blocksSha256": "fb637fd9f1bbbf6c66b870fe02785d54a6c3f8ea8b22e3d3c64339ac501cef9c",
+  "nodesSha256": "96cbc269456436fd825751a1b6fcae96025e4ce292910649d0f5b35f602c9a49",
+  "parts": [
+    {
+      "blocks": 3,
+      "proofs": 0
+    },
+    {
+      "blocks": 0,
+      "proofs": 2
+    },
+    {
+      "blocks": 3,
+      "proofs": 0
+    },
+    {
+      "blocks": 0,
+      "proofs": 2
+    }
+  ],
+  "rejected": 0,
+  "proofs": 4,
+  "reverseOrderMatched": true,
+  "incomplete": [
+    {
+      "role": "block",
+      "at": 12351155
+    },
+    {
+      "role": "block",
+      "at": 12351158
+    },
+    {
+      "role": "account path",
+      "at": 1
+    },
+    {
+      "role": "account path",
+      "at": 3
+    }
+  ],
+  "applicationCalls": 0,
+  "CAWTrialRecovered": false,
+  "liveFinality": false,
+  "separateCustodyProved": false
+}

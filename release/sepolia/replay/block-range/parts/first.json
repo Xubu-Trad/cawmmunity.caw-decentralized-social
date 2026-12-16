@@ -1,0 +1,105 @@
+{
+  "scope": "INCOMPLETE_LOCAL_ARCHIVE_PARTS",
+  "externallyOperated": false,
+  "networkAfterExport": false,
+  "earlierProofInput": false,
+  "acquisition": {
+    "older": {
+      "eth_chainId": 2,
+      "eth_getBlockByNumber": 77
+    },
+    "newer": {
+      "eth_chainId": 3,
+      "eth_getBlockByNumber": 98
+    },
+    "otherFork": {
+      "eth_chainId": 1,
+      "eth_getBlockByNumber": 5
+    },
+    "stateLeft": {
+      "eth_chainId": 1,
+      "eth_getProof": 2
+    },
+    "stateRight": {
+      "eth_chainId": 1,
+      "eth_getProof": 2
+    }
+  },
+  "stopped": [
+    "older",
+    "newer",
+    "otherFork",
+    "stateLeft",
+    "stateRight"
+  ],
+  "verified": {
+    "scope": "LOCAL_LAST_STATE_ONLY",
+    "end": 170,
+    "anchor": "0x3c1061154ab69fdac63aa7524f17c0f9211f68088469f86b4300ae544a4253e2",
+    "endReport": "46d028827ca2c0ef6532dbb72103d60cbfca559933f161291e2af1762211032e",
+    "blocksSha256": "48377fee51e6089af38d8be4089c2303bfbf89de582e942afd925e317872877c",
+    "nodesSha256": "6c35694f43524fb33a78747555d52c88a28e7125431cb68a0bc7d1891368e2bf",
+    "accountProofs": 4,
+    "previousProofs": 0,
+    "receiptInputs": 0,
+    "applicationCalls": 0,
+    "nameQueries": 0,
+    "publicTransactions": false,
+    "separateCustodyProved": false,
+    "worldStateProved": false,
+    "transactions": 29,
+    "parts": [
+      {
+        "blocks": 0,
+        "proofs": 0
+      },
+      {
+        "blocks": 2,
+        "proofs": 0
+      },
+      {
+        "blocks": 25,
+        "proofs": 0
+      },
+      {
+        "blocks": 53,
+        "proofs": 0
+      },
+      {
+        "blocks": 24,
+        "proofs": 0
+      },
+      {
+        "blocks": 66,
+        "proofs": 0
+      },
+      {
+        "blocks": 0,
+        "proofs": 2
+      },
+      {
+        "blocks": 0,
+        "proofs": 2
+      }
+    ],
+    "rejected": 9,
+    "offlineSelection": true
+  },
+  "at97": "d689404b90e5e7382458e802da3d17637eb0099da7ae68ae25009c7f1a89ca33",
+  "twoNamesMatched": true,
+  "transferChecked": true,
+  "priorWriterRetained": true,
+  "heldBackProofChecked": true,
+  "earlierEscrow": "145000000000000000000000",
+  "finalEscrow": "0",
+  "refused": [
+    "interrupted middle",
+    "proof unavailable",
+    "opposite tip only",
+    "missing beginning",
+    "false transaction origin only",
+    "wrong external tip",
+    "duplicate part directory",
+    "overwrite"
+  ]
+}
