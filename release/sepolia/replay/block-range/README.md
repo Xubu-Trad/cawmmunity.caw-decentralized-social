@@ -6,6 +6,8 @@ The earlier rehearsal recorded calls for one name. Here an archive receives just
 
 If your archive supports ordinary numbered full blocks and end proofs, use [the standard JSON-RPC path](ORDINARY.md). It has a public Sepolia control that works without a retained funded trial, and a separate local funded check. Neither needs receipt lookup.
 
+[Reconstruct the same names in a second execution engine](eels/README.md). The Python reader needs only the locked program metadata, range bytes, terminal proof nodes and an external end hash. Compare the 11 normalized views per history, then optionally open the separately withheld block 97 proof. Nine small tests can be run without any historical archive.
+
 ## Reproduce without an archive
 
 Use the locked Go toolchain and module under [geth](../geth). Use Go 1.27.5. The tests run offline with a populated module cache. They cover touched zero values, branch rounding, registration IDs, publication bodies and ownership at publication time.

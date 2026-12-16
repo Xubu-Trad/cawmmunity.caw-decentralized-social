@@ -1,0 +1,16 @@
+{
+  "scope": "LOCAL_DIRECT_EARLIER_PROOF",
+  "anchor": "0x3c1061154ab69fdac63aa7524f17c0f9211f68088469f86b4300ae544a4253e2",
+  "height": 97,
+  "head": "0xf04a0ff6937fd60bc1a8c365b361d3817ba9788f09f3b058eb4a37795ca5ea9e",
+  "blocksSha256": "48377fee51e6089af38d8be4089c2303bfbf89de582e942afd925e317872877c",
+  "earlierProofSha256": "9e78a103560bbe5fdd968b305f620f98e5eb6c97c5f177030881b6fcbd1f17d4",
+  "sha256": "2285c9f701be5734756115dca355a321afbbdb5d937b46c304c4b0cbea64e010",
+  "nameChecked": true,
+  "contractsMatched": 4,
+  "receipts": 25,
+  "laterBodyCommitments": 73,
+  "laterExecutionChecked": false,
+  "fullWorldState": false,
+  "publicFinality": false
+}
