@@ -1,5 +1,9 @@
 # The compact header and the Old King
 
+## Current social surface
+
+The [Lantern Green build](../lantern-green/README.md) is the final paired website stage. Use its revision, embedded-asset checks and social regression suite for the published interface. The instructions below reproduce the earlier Reading 7 inputs. Website publication is separate from funded protocol acceptance.
+
 These are website review candidates. The public trial is on hold. Nothing here deploys a site, opens a wallet or sends a transaction.
 
 | Edition | Base | Intended use |

@@ -1,0 +1,358 @@
+/* Lantern Green · final layer of Reading 7. Keep the illustration palette
+   and the reading surface independent, including for personal banners. */
+:root {
+  --lf-accent:#39FF77;
+  --lf-paper:#090d11;
+  --lf-ink:#f4f5f1;
+  --lf-muted:#becdc6;
+  --lf-copy:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --lf-edge:color-mix(in srgb,var(--lf-accent) 39%,#061a14);
+  --lf-line:color-mix(in srgb,var(--lf-accent) 31%,#0b1a16);
+  --lf-dim:color-mix(in srgb,var(--lf-accent) 14%,transparent);
+  --lf-light:color-mix(in srgb,var(--lf-accent) 72%,white);
+  --lf-inset:linear-gradient(108deg,color-mix(in srgb,var(--lf-accent) 6%,#091214),#091110e8 83%);
+  --lf-glass:linear-gradient(145deg,#0c1515 1%,color-mix(in srgb,var(--lf-accent) 4%,#071110) 42%,#080d10 65%,#090c10 99%);
+  --lf-shadow:0 0 0 1px var(--lf-dim),0 0 32px var(--lf-dim),0 28px 84px #0009,inset 0 1px 0 #fff3;
+  --lf-sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html[data-veil-type]:not([data-veil-type=original]) {--lf-copy:var(--veil-font,system-ui)}
+html[data-lantern="theme"] {
+  --lf-accent:var(--neon,#39FF77);
+}
+html[data-reading="light"] {
+  --lf-ink:#0b231a;--lf-muted:#224c38;--lf-accent:#006432;
+  --lf-glass:#fafdfb;--lf-paper:#fafdfb;--lf-inset:#eef7f2;
+  --lf-edge:#318159;--lf-line:#418363;--lf-light:#025429;
+  --lf-shadow:0 6px 24px #152d212b;
+}
+html[data-reading="dark"] {--lf-glass:#070908;--lf-inset:#0b100e;--lf-shadow:none}
+html[data-lf-lock] {overflow:hidden;overscroll-behavior:none;scrollbar-gutter:stable both-edges;scroll-behavior:auto}
+html[data-lf-lock] body {overscroll-behavior:none;overflow:hidden}
+html body[data-entrance] .reader [hidden] {display:none!important}
+#main .reader :is(.lf-card,article.note,article.reader-entry,.writing-desk,.person,.profile-editor,.guest,.reader-aside,.reader-topic,.reader-chapter) {
+  position:relative;box-sizing:border-box;min-inline-size:0;
+  max-inline-size:100%;border:1px solid var(--lf-edge);border-radius:9px;
+  background:var(--lf-inset);color:var(--lf-ink);padding:clamp(.95rem,1.6vw,1.4rem);
+  box-shadow:0 6px 24px #0002,0 0 18px color-mix(in srgb,var(--lf-accent) 5%,transparent),inset 0 1px 0 #ffffff05;
+  overflow-wrap:anywhere;clip-path:none;transform:none;
+  transition:box-shadow .2s,border-color .2s;
+}
+#main .reader :is(.note,.reader-entry,.writing-desk,.person,.profile-editor,.guest)::before,
+#main .reader :is(.note,.reader-entry,.writing-desk,.person,.profile-editor,.guest)::after {display:none}
+#main .reader :is(.lf-card,article.note,article.reader-entry,.writing-desk,.person,.guest,.profile-editor):focus-within {
+  border-color:var(--lf-accent);box-shadow:0 0 19px var(--lf-dim);
+}
+#main .reader :is(article.note,article.reader-entry,.writing-desk,.person,.profile-editor) {
+  margin-block:0 1rem;margin-inline:0;
+}
+#main .reader .reader-thread>article.reader-entry + article.reader-entry {
+  margin-inline-start:clamp(8px,1.7vw,23px);
+}
+#main .reader :is(.live-grid,.reader-grid){gap:clamp(1.25rem,2.8vw,2.5rem);align-items:start}
+#main .reader :is(.reader-aside,.reader-topic,.reader-chapter) {
+  border-color:color-mix(in srgb,var(--lf-accent) 21%,transparent);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--lf-accent) 4%,var(--lf-paper)),var(--lf-paper));
+}
+#main .reader :is(.reader-aside,.reader-chapter,.live-heading,.person,.profile-editor) h2 {
+  font:600 clamp(1.1rem,1.55vw,1.38rem)/1.3 var(--lf-sans);
+  color:var(--lf-accent);letter-spacing:-.01em;text-transform:none;
+}
+#main .reader .live-heading {margin-block:.75rem .55rem}
+#main .reader :is(.reader-aside,.reader-topic,.guest,.lf-card,article.note,article.reader-entry,.writing-desk,.profile-editor,.person,.lf-surface) p {
+  color:var(--lf-ink);font:400 1rem/1.58 var(--lf-copy);letter-spacing:normal;
+  max-inline-size:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;
+}
+#main .reader :is(.reader-aside,.reader-topic) p {color:var(--lf-muted);white-space:normal;font-size:.96rem}
+#main .reader :is(.by,.reader-byline,.lf-desk-caption) {
+  display:flex;flex-wrap:wrap;align-items:center;min-inline-size:0;
+  gap:.35rem .8rem;padding:0;color:var(--lf-muted);
+  font:400 .87rem/1.45 var(--lf-sans);
+}
+#main .reader :is(.reader-byline,.by) a {
+  color:var(--lf-ink);font:600 1rem/1.45 var(--lf-sans);
+  direction:ltr;unicode-bidi:isolate;min-inline-size:0;overflow-wrap:anywhere;
+}
+#main .reader :is(.reader-byline,.by) :is(time,small,span) {color:var(--lf-muted);font-size:.84rem}
+#main .reader .by .portrait {inline-size:2.2rem;block-size:2.2rem;border:1px solid var(--lf-edge)}
+#main .reader :is(.note,.reader-entry) > p[dir=auto] {
+  margin-block:.8rem .95rem;line-height:1.6;white-space:pre-wrap;
+  unicode-bidi:plaintext;text-align:start;
+}
+#main .reader :is(.lf-body,.note-source,.note-actions,.reader-byline,.by,.lf-footnote,.guest,.lf-label,.lf-editor,.lf-confirm,.flock-message,.lf-input,.lf-actions,.lf-desk-caption) {font-family:var(--lf-sans)}
+#main .reader :is(.note-source,.note-actions,.lf-desk-caption,.public-translation,.parallel-reading,.writing-desk,.lf-card,.lf-surface,.lf-sign,.reader-aside,.reader-topic,.reader-entry,.person) :where(a,summary),
+#main .reader .reader-entry > a {color:var(--lf-light);text-underline-offset:.22em}
+#main .reader :is(.note-source,.note-actions,.writing-desk,.public-translation,.parallel-reading,.lf-desk-caption,.lf-surface,.profile-editor,.person) :is(small,time),
+#main .reader :is(.note-source,.note-actions,#count) {color:var(--lf-muted);font:400 .875rem/1.5 var(--lf-sans)}
+#main .reader .note-source {margin:.35rem 0 0}
+#main .reader .note-actions {display:flex;align-items:center;gap:.35rem .8rem;flex-wrap:wrap;padding-top:.5rem;margin:0;border-top:1px solid var(--lf-line)}
+#main .reader .note-actions > a {display:inline-flex;align-items:center;min-height:44px}
+#main .reader .note-actions > span:not(#count) {margin-inline-start:auto}
+#main .reader :is(.public-translation,.parallel-reading) {color:var(--lf-ink);font:400 .9rem/1.5 var(--lf-sans);margin:.6rem 0;border-color:var(--lf-line)}
+#main .reader :is(.public-translation,.parallel-reading)>summary {min-height:40px;padding-block:.54rem;cursor:pointer}
+#main .reader .reader-tabs a[aria-current] {color:var(--lf-accent);border-block-end-color:currentColor}
+#main .reader .reader-tabs a {min-height:44px;display:inline-flex;align-items:center}
+#main .reader :is(.lf-actions,.lf-confirm,.lf-edit-bar) {
+  display:flex;align-items:center;gap:.5rem .7rem;flex-wrap:wrap;min-inline-size:0
+}
+#main .reader :is(.lf-confirm,.lf-actions) {justify-content:flex-end}
+#main .reader :is(.lf-confirm,.lf-edit-bar) {margin-block-start:.8rem}
+#main .reader .lf-edit-bar {justify-content:space-between}
+#main .reader .guest {gap:.6rem .85rem;display:flex;flex-wrap:wrap;align-items:center;
+  margin-block:0 1.15rem;padding:.75rem 1rem;justify-content:space-between}
+#main .reader .guest .lf-actions {justify-content:flex-start}
+#main .reader .guest .lf-sign {min-width:0;max-width:100%;margin:0;line-height:1.5;border:0;padding:0}
+#main .reader .guest .lf-sign[open] {flex:1 1 100%;border-top:1px solid var(--lf-line);padding-block:.6rem}
+#main .reader .guest .lf-sign summary {font:500 .94rem/1.5 var(--lf-sans);cursor:pointer;min-height:44px;padding:.65rem 0}
+#main .reader .guest .lf-sign p {font:400 .96rem/1.6 var(--lf-copy);margin-block:.35rem 1rem}
+#main .reader .guest > p {font-size:.96rem}
+#main .reader :is(.lf-surface,.guest,.live-heading,.profile-editor,.person,.by,.reader-byline,.note-actions,.lf-edit-bar,.lf-desk-caption,.reader-thread,.public-translation) button:not(.portrait,.photo),
+#main .reader :is(.guest,.profile-editor) a.primary {
+  display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.45rem;
+  min-block-size:44px;min-inline-size:44px;max-inline-size:100%;padding:.55rem .89rem;
+  font:500 .92rem/1.38 var(--lf-sans);letter-spacing:normal;text-transform:none;
+  color:var(--lf-light);background:color-mix(in srgb,var(--lf-accent) 5%,var(--lf-paper));
+  border:1px solid var(--lf-edge);border-radius:7px;
+  text-decoration:none;clip-path:none;box-shadow:none;transform:none;
+  white-space:normal;overflow-wrap:anywhere;transition:border-color .15s,background-color .15s,box-shadow .15s;
+}
+#main .reader :is(.lf-surface,.guest,.live-heading,.profile-editor,.by,.reader-byline,.note-actions,.lf-edit-bar,.lf-desk-caption,.reader-thread,.public-translation) button:disabled {
+  color:var(--lf-muted);opacity:.65;cursor:default;box-shadow:none;
+}
+#main .reader :is(.lf-actions,.note-actions,.guest,.lf-edit-bar,.lf-confirm,.profile-editor) :is(button.primary,a.primary,.lf-pen,.lf-review,.lf-confirm-clear):not(:disabled),
+#main .reader :is(.note-actions,.by) button[aria-pressed=true] {
+  background:var(--lf-accent);color:var(--lf-paper);border-color:var(--lf-accent);font-weight:650;
+}
+#main .reader :is(.guest,.lf-surface,.live-heading,.profile-editor,.by,.reader-byline,.note-actions,.lf-edit-bar,.lf-desk-caption,.reader-thread,.public-translation) button:not(:disabled):is(:hover,:focus-visible) {
+  border-color:var(--lf-accent);box-shadow:0 0 14px var(--lf-dim)
+}
+#main .reader :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible,
+body[data-entrance] .lf-color select:focus-visible {
+  outline:2px solid var(--lf-accent);outline-offset:3px;
+}
+#main .reader .lf-viewport:focus-visible {outline-offset:-2px}
+#main .reader :is(.by,.reader-byline) button.lf-open:not(:disabled) {
+  flex:none;margin-inline-start:auto;font-size:.85rem;padding-inline:.7rem;gap:.52rem;
+}
+#main .reader button.lf-open::before {
+  content:"";inline-size:.8rem;block-size:.8rem;
+  background:linear-gradient(currentColor,currentColor) left top/45% 1px,
+    linear-gradient(currentColor,currentColor) left top/1px 45%,
+    linear-gradient(currentColor,currentColor) right bottom/45% 1px,
+    linear-gradient(currentColor,currentColor) right bottom/1px 45%,
+    linear-gradient(currentColor,currentColor) left bottom/45% 1px,
+    linear-gradient(currentColor,currentColor) left bottom/1px 45%,
+    linear-gradient(currentColor,currentColor) right top/45% 1px,
+    linear-gradient(currentColor,currentColor) right top/1px 45%;
+  background-repeat:no-repeat;
+}
+#main .reader :is(.note,.lf-surface,.reader-entry,.writing-desk,.profile-editor,.guest) ::selection {
+  color:var(--lf-paper);background:var(--lf-accent)
+}
+#main .reader .lf-desk-caption label {margin:0;flex:1 1 14rem;overflow-wrap:anywhere}
+#main .reader :is(.lf-label,.lf-desk-caption label) {display:flex;align-items:center;gap:.5rem;font:600 1rem/1.45 var(--lf-sans);color:var(--lf-ink)}
+#main .reader :is(.writing-desk,.lf-draft,.profile-editor) :is(textarea,input:not([type=file])) {
+  display:block;inline-size:100%;max-inline-size:100%;min-inline-size:0;
+  padding:.9rem 1rem;color:var(--lf-ink);background:var(--lf-paper);border-radius:7px;
+  font:400 1rem/1.56 var(--lf-copy);border:1px solid var(--lf-line);caret-color:var(--lf-accent);
+  margin:.75rem 0;box-shadow:inset 0 3px 18px #0001;
+}
+#main .reader :is(.writing-desk,.lf-draft,.profile-editor) textarea {
+  resize:vertical;min-block-size:5rem;max-block-size:min(22rem,48dvh);scroll-margin:1rem;
+}
+#main .reader :is(.writing-desk,.lf-draft,.profile-editor) textarea:focus {border-color:var(--lf-accent);outline:1px solid var(--lf-accent);outline-offset:0;box-shadow:0 0 13px var(--lf-dim)}
+#main .reader .writing-desk :is(textarea,input)[readonly] {opacity:.75;cursor:progress}
+#main .reader #lf-draft[aria-invalid=true] {border-color:#ff967d}
+#main .reader .lf-count {color:var(--lf-muted);font-size:.9rem;margin-inline-end:auto}
+#main .reader .lf-count span {display:block;color:#ffb498}
+#main .reader .lf-confirm {border-top:1px solid var(--lf-line);padding-top:.75rem}
+#main .reader .lf-proof {margin-top:1rem;display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;
+  border-top:1px solid var(--lf-line);padding-top:1rem}
+#main .reader .lf-proof .lf-card {flex:1 0 100%;margin:0;background:var(--lf-paper)}
+#main .reader .lf-format {margin-inline-start:auto;border-color:var(--lf-line);border-radius:.35rem;
+  background:var(--lf-paper);color:var(--lf-ink);font:400 1rem/1.4 var(--lf-sans);max-inline-size:100%;padding:.6rem;min-height:44px}
+#main .reader .lf-preview-heading {font:600 .9rem/1.4 var(--lf-sans);color:var(--lf-light);margin-block-end:.45rem}
+#main .reader .lf-card[data-preview-kind=share] {border-inline-start:4px solid var(--lf-accent)}
+#main .reader .lf-card[data-preview-kind=notification] .lf-body {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* At 1440 x 900 a 720px page, two 32px gutters and two 1px edges.
+   The frame never scales down the type to fit longer text. */
+#main .reader dialog.lf-surface {
+  --lf-gutter:clamp(1rem,3.4vw,2rem);
+  --lf-sides:max(.7rem,env(safe-area-inset-left),env(safe-area-inset-right));
+  --lf-pad-top:max(.75rem,env(safe-area-inset-top));
+  --lf-pad-bottom:max(.75rem,env(safe-area-inset-bottom));
+  position:fixed;inset:0;margin:auto;
+  inset-block-start:calc(var(--lf-top,0px) + var(--lf-pad-top));
+  inset-block-end:calc(100% - var(--lf-top,0px) - var(--lf-height,100dvh) + var(--lf-pad-bottom));
+  inline-size:min(49.125rem,100% - 2 * var(--lf-sides));max-inline-size:none;
+  block-size:fit-content;max-block-size:calc(var(--lf-height,100dvh) - var(--lf-pad-top) - var(--lf-pad-bottom));
+  min-block-size:0;overflow:auto;overscroll-behavior:contain;
+  background:var(--lf-glass);color:var(--lf-ink);padding:0 var(--lf-gutter);
+  border:1px solid var(--lf-accent);border-radius:12px;
+  box-shadow:var(--lf-shadow);box-sizing:border-box;
+  text-align:start;scroll-behavior:auto;overflow-wrap:anywhere;
+  -webkit-text-size-adjust:100%;
+}
+#main .reader dialog.lf-surface[open] {
+  display:grid;grid-template-rows:auto minmax(4rem,1fr) auto;
+  grid-template-columns:minmax(0,1fr);
+}
+dialog.lf-surface::backdrop {
+  background:rgb(4 8 12 / .82);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+}
+#main .reader .lf-head {
+  display:flex;align-items:flex-start;gap:1rem;justify-content:space-between;
+  border-bottom:1px solid var(--lf-line);padding:var(--lf-gutter) 0;
+}
+#main .reader .lf-captions {min-width:0;padding-top:.31rem}
+#main .reader .lf-kicker {
+  font:500 .72rem/1.45 var(--lf-sans);letter-spacing:.16em;
+  text-transform:uppercase;color:var(--lf-accent);text-shadow:none;
+}
+#main .reader .lf-surface h2.lf-title {
+  font:670 1.5rem/1.25 var(--lf-sans);text-transform:none;
+  margin:.45rem 0 0;color:var(--lf-ink);text-shadow:none;letter-spacing:normal;
+}
+html[dir=rtl] #main .reader .lf-kicker {letter-spacing:normal;font-size:.88rem}
+#main .reader .lf-head button.lf-close:not(:disabled) {
+  font:400 1.15rem/1 var(--lf-sans);color:var(--lf-ink);
+  background:var(--lf-paper);border:1px solid var(--lf-accent);
+  inline-size:44px;block-size:52px;flex:none;padding:0;
+  border-radius:8px;box-shadow:0 0 12px color-mix(in srgb,var(--lf-accent) 7%,transparent);
+}
+#main .reader .lf-head button.lf-close:not(:disabled):hover {background:var(--lf-accent);color:var(--lf-paper)}
+#main .reader .lf-viewport {
+  min-block-size:0;min-inline-size:0;overflow:auto;overscroll-behavior:contain;
+  margin-inline:-.65rem;padding:1rem .65rem calc(1rem + var(--lf-gutter));
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+  scrollbar-color:var(--lf-line) transparent;scroll-padding:.35rem;
+}
+#main .reader .lf-viewport p.lf-footnote {font:400 1rem/1.52 var(--lf-sans);
+  color:var(--lf-accent);margin:1rem 0 0;white-space:normal}
+#main .reader .lf-page {display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr)}
+#main .reader .lf-page>:is(article.note,article.reader-entry,.writing-desk) {
+  margin:0;padding:1rem;border-radius:8px;box-shadow:none;min-width:0;
+}
+#main .reader .lf-page :is(.lf-open,.lf-expand-desk,.lf-message) {display:none!important}
+#main .reader .lf-page>:is(article.note,article.reader-entry) {padding-block:1.3rem}
+#main .reader .lf-page>.reader-entry .reader-byline {margin:.45rem 0 .85rem}
+/* Keep a focused reading line quiet without discarding controls or links. */
+#main .reader .lf-page :is(.by,.reader-byline) {gap:.4rem;min-height:44px;margin:0}
+#main .reader .lf-page :is(.by,.reader-byline) a {font-weight:440}
+#main .reader .lf-page .by > span.lf-context {display:inline;color:var(--lf-ink);font-size:1rem}
+#main .reader .lf-page .by > span.lf-context span {color:inherit;font-size:inherit}
+#main .reader .lf-page article:not([data-lf-tools]) :is(.by .portrait,.by time,.by [data-act=follow],.note-source,.note-actions,.public-translation,.parallel-reading,.reader-open,.reader-record,.reader-record + a) {display:none}
+#main .reader .lf-page article[data-lf-tools] .lf-context {display:none}
+#main .reader .lf-page>article:not([data-lf-tools]) > p[dir=auto] {margin-block:.5rem 1rem}
+#main .reader .lf-page>article:is(.note,.reader-entry) {padding:1rem .95rem}
+#main .reader .lf-page .lf-detail:not(:disabled) {
+  padding:.4rem;margin-inline-start:auto;line-height:1;letter-spacing:.12em;
+  background:transparent;border-color:transparent;font-size:.8rem;color:var(--lf-light)
+}
+#main .reader .lf-page .lf-detail:not(:disabled):is([aria-expanded=true],:hover,:focus-visible) {
+  border-color:var(--lf-line);background:var(--lf-paper)
+}
+#main .reader article :is(.parallel-reading,.public-translation):not([open]) {
+  border:0;background:transparent;padding:0;margin-block:0;box-shadow:none
+}
+#main .reader article :is(.parallel-reading,.public-translation)>summary {
+  font:500 .875rem/1.5 var(--lf-sans);letter-spacing:normal;
+  display:inline-flex;align-items:center;gap:.6rem;
+  color:var(--lf-light);padding-block:.45rem;text-decoration:none;min-height:44px
+}
+#main .reader article :is(.parallel-reading,.public-translation)>summary::after {
+  margin:0;color:var(--lf-light);font-size:1rem
+}
+#main .reader .note-actions :is(span,a){color:inherit}
+#main .reader .note-actions a > span {color:var(--lf-light)}
+#main .reader .lf-viewport .flock-message:empty {display:none}
+#main .reader .lf-page :is(article.note,article.reader-entry)[data-lf-current] {
+  border-color:var(--lf-accent);box-shadow:0 0 10px var(--lf-dim)
+}
+#main .reader .lf-surface .lf-steps {
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;
+  padding-block:.85rem;gap:.75rem;border-top:1px solid var(--lf-line)
+}
+#main .reader .lf-surface:has(.lf-steps:not([hidden])) .lf-viewport {padding-bottom:1rem}
+#main .reader .lf-steps .lf-previous {justify-self:start}
+#main .reader .lf-steps .lf-next {justify-self:end}
+#main .reader .lf-position {color:var(--lf-muted);font:500 .9rem/1.4 var(--lf-sans);font-variant-numeric:tabular-nums}
+#main .reader .lf-sketch p.lf-scope {margin-block:0 1rem;color:var(--lf-muted);font-size:.95rem}
+#main .reader .lf-sketch .lf-bubble {width:fit-content;max-width:94%;margin:0 0 1rem}
+#main .reader .lf-sketch .lf-bubble p {margin-top:.45rem}
+#main .reader .lf-surface[data-kind=message] .lf-scope {border-inline-start:2px solid var(--lf-accent);padding-inline-start:.9rem}
+#main .reader .lf-surface[data-kind=message] .lf-kicker {color:var(--lf-light)}
+#main .reader .lf-surface .lf-draft {padding:1rem}
+#main .reader :is(.guest,.lf-card,.writing-desk,.lf-surface,.reader-entry,.note) [dir=auto]{unicode-bidi:plaintext}
+#main .reader .lf-space {pointer-events:none;visibility:hidden}
+#main .reader :is(.lf-surface,.note) .note-photos button[data-act=enlarge] {display:block;padding:0;border:none;inline-size:100%;overflow:hidden;min-inline-size:0;background:transparent}
+#main .reader .lf-surface .note-photos img {max-block-size:50dvh;object-fit:contain}
+#main .reader .reader-note .lf-thread {margin-inline-start:.8rem}
+#main .reader .flock-message:not(:empty),#main .reader .public-warning {
+  border:1px solid var(--lf-edge);border-radius:8px;background:var(--lf-inset);
+  color:var(--lf-light);padding:.8rem 1rem;margin:0 0 1rem;font:500 .95rem/1.5 var(--lf-sans);
+}
+#main .reader .public-warning {border-inline-start:4px solid var(--lf-accent)}
+body[data-entrance] :is(dialog.guide-sheet,dialog.field-dialog,dialog#language-sheet,dialog.theme-picker,dialog.photo-viewer) {
+  border:1px solid var(--lf-accent);border-radius:12px;box-shadow:var(--lf-shadow);
+  background:var(--lf-glass);
+}
+body[data-entrance] :is(dialog.guide-sheet,dialog.field-dialog,dialog#language-sheet,dialog.theme-picker,dialog.photo-viewer)::backdrop {
+  background:rgb(4 8 12 / .81);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+}
+body[data-entrance] dialog :is(.field-close,.guide-close,.theme-close,.language-close) {
+  min-block-size:44px;min-inline-size:44px;border-radius:7px;border-color:var(--lf-accent)
+}
+body[data-entrance] #changes .lf-news {color:var(--lf-light);font:400 1rem/1.5 var(--lf-sans);margin-block:.65rem}
+body[data-entrance] .veil-controls .lf-color select {color:var(--lf-accent);border-color:var(--lf-line);min-height:44px}
+@media (max-width:700px) {
+  #main .reader .lf-page .by > span.lf-context {font-size:.86rem}
+  #main .reader .lf-page .by > span.lf-context:has(+time) {max-inline-size:100%}
+  #main .reader .lf-page .reader-byline small {font-size:.8rem}
+  #main .reader .lf-surface .lf-captions {padding-top:0}
+  #main .reader .lf-surface h2.lf-title {font-size:1.24rem;margin-top:.25rem}
+  #main .reader .lf-surface .lf-head {gap:.55rem;align-items:center}
+  #main .reader .lf-head button.lf-close:not(:disabled){block-size:44px}
+  #main .reader .lf-surface .lf-kicker {font-size:.68rem;letter-spacing:.12em}
+  #main .reader .lf-surface .lf-viewport {padding-block:.9rem 1.2rem}
+  #main .reader .lf-surface .lf-steps {gap:.38rem;padding-block:.65rem}
+  #main .reader .lf-surface .lf-steps button:not([hidden]) {padding:.48rem .55rem;font-size:.875rem}
+  #main .reader .lf-surface .lf-position {font-size:.82rem}
+  #main .reader .lf-page>:is(article.note,article.reader-entry,.writing-desk),#main .reader .lf-surface .lf-draft {padding:.85rem}
+  #main .reader :is(.note,.reader-entry,.writing-desk,.profile-editor,.person) {padding:.9rem}
+  #main .reader .lf-viewport p.lf-footnote {font-size:.91rem}
+  #main .reader .guest {padding:.7rem;gap:.35rem .6rem}
+  #main .reader .guest .lf-actions {gap:.4rem;flex:1 0 100%}
+  #main .reader .guest .lf-actions button:not(:disabled) {font-size:.84rem;padding:.57rem .62rem;flex:1 1 7.4rem}
+  #main .reader .guest .lf-sign {margin-inline:auto}
+  #main .reader .live-grid {padding-block:1rem}
+  #main .reader .reader-note .lf-thread {display:flex;margin:.7rem 0 0}
+  #main .reader .by time {flex-basis:100%;order:3}
+  #main .reader .reader-byline small {order:4}
+  #main .reader .lf-card .lf-actions {gap:.4rem}
+  #main .reader .lf-card .lf-actions button:not([hidden]) {padding:.55rem .7rem}
+  #main .reader .lf-card .lf-count {flex-basis:100%}
+}
+@media (max-height:500px) {
+  #main .reader .lf-head {padding-block:.5rem}
+  #main .reader .lf-surface .lf-kicker {letter-spacing:.06em}
+  #main .reader .lf-surface .lf-title {font-size:1.1rem}
+  #main .reader .lf-surface .lf-steps {padding-block:.42rem}
+}
+@keyframes lantern-rise {
+  from {opacity:.2;transform:perspective(960px) translate3d(0,13px,-32px) rotateX(2deg)}
+  to {opacity:1;transform:perspective(960px) translate3d(0,0,0) rotateX(0)}
+}
+@keyframes lantern-shade {from {opacity:0} to {opacity:1}}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion-paused],[data-veil=off],[data-reading]) #main .reader dialog.lf-surface[open] {animation:lantern-rise .27s cubic-bezier(.2,.75,.24,1) both}
+  html[data-veil=subtle]:not([data-motion-paused],[data-reading]) #main .reader dialog.lf-surface[open] {animation:lantern-shade .16s ease-out}
+  html:not([data-motion-paused],[data-veil=off],[data-reading]) dialog.lf-surface[open]::backdrop {animation:lantern-shade .22s ease-out}
+}
+@media (prefers-reduced-motion:reduce) {
+  #main .reader :is(.lf-card,.note,.reader-entry,.lf-surface,.writing-desk,.guest),
+  #main .reader .lf-surface * {transition:none!important;animation:none!important}
+}
+@media (forced-colors:active) {
+  #main .reader :is(dialog.lf-surface, .note,.lf-card,.writing-desk,.reader-entry,button) {border:1px solid CanvasText}
+}
