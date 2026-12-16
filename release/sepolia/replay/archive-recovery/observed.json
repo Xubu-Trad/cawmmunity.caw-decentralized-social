@@ -1,0 +1,824 @@
+{
+  "scope": "REVIEWER_COMPARISON_ONLY",
+  "reviewParent": "48ce07d1547f7e1906318a7fc484b4b8aa2100c2",
+  "observedDateUTC": "2026-12-16",
+  "historical": {
+    "chain": {
+      "Source": "0x48a89c9ea7ba19de2931797974cf8722344ab231c0edada278b108ef74125478",
+      "Beacon": "0x3ae7428fc36e13d2e9b01202c3cda423298612a7528c35d648e49dd4aa2682ab",
+      "Start": 9032384,
+      "Slot": 11801472,
+      "SignatureSlot": 11801537,
+      "Rotations": 338,
+      "MinParticipants": 365,
+      "Participants": 499,
+      "execution": "0xfe93c793f99f24761fc76702e1c1d8ab1eaa05a37ac9523d7838a7b70fa58816",
+      "startingRoot": "0xe0cf20ec48ef7b2227d9e77af99a38dd7084b4648af71d52cd211ce34689ee8e",
+      "targets": {
+        "12332195": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+        "12332197": "0xcb7c932dc602824d06057cc2a189e8062324d048fa92e65a6dc0269fc9b1dcfc",
+        "12333044": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4",
+        "12333046": "0x435c60637dff7105edad53befdc8f8edee3d5af5f4a575c37b241ca74a831529"
+      },
+      "scope": "HISTORICAL_CONTINUITY",
+      "initialTrustEstablished": false,
+      "signingEnabled": false
+    },
+    "counts": {
+      "transactions": 222,
+      "successful": 215,
+      "reverted": 7,
+      "logs": 628
+    },
+    "matches": [
+      {
+        "request": 0,
+        "block": 12333044,
+        "index": 0,
+        "transaction": "0x4f701995e03b5762019b05662ce07846619d25a9938595c2488c545e9fc22d36",
+        "status": "SUCCESS",
+        "logs": 3,
+        "gasUsed": 150436
+      },
+      {
+        "request": 1,
+        "block": 12333044,
+        "index": 76,
+        "transaction": "0x538f51362f656c282d32a89dfcc39a0e7febb61b3ef22d8142a97a1af3cf65c7",
+        "status": "REVERTED",
+        "logs": 0,
+        "gasUsed": 91032
+      }
+    ],
+    "blocks": [
+      {
+        "block": 12332195,
+        "hash": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+        "transactions": 105,
+        "transactionsRoot": "0x5056144c5cb7f590917c06ef8e6234d5541be7eee0d581f9e3940eedf644d9a3",
+        "stateRoot": "0xd045337c7a3924d2bcac1829ffb32a67fa6e44894b17b0188e3cec142ad24170",
+        "receiptsRoot": "0x5608cf435c531a6a2fea1a5253702688c91f2d254cc9539ab638c25bcc7d04d1",
+        "requestRoot": "0x5a8e4afb5e0f212fbbb69e30b7befb20ee5213848cddb3dad0363061f953e79f",
+        "inputSha256": "17428977b98e2ee8b1b82b14657be33e689a58033d4a8b06f1b9e101b372eae8",
+        "parentRoot": "0xfb3217d50377fda4cb8366b04bcd21bbffde470e4e1c9db875954f26fb0cda3b",
+        "prestateProofs": 362,
+        "balancesAndStorage": {
+          "accounts": 301,
+          "keys": 832,
+          "changedAccounts": 181,
+          "changedBalances": 109,
+          "changedNonces": 102,
+          "changedCodeHashes": 0,
+          "changedStorageRoots": 72,
+          "created": 3,
+          "removed": 0,
+          "changedWords": 405,
+          "clearedWords": 7,
+          "parentSha256": "16cded7fc40e8ce89d1bcb7bd4286b055d7f3b7f85ceb7d783be81e9f8d2d98f",
+          "afterSha256": "ffe37b53d3dac460d22233f6e90733fff104c8aa33d07445fe6e535d8bb5bb8c",
+          "querySha256": "567d5da9f756a579559b0cb906ffe0f99b48ea73421365046a6795497cbda803"
+        },
+        "receipts": {
+          "matched": 105,
+          "successful": 101,
+          "reverted": 4,
+          "logs": 285,
+          "executionGas": "17974497",
+          "stateGas": "44160390",
+          "cumulativeGas": "60663023",
+          "blockGas": "44160390",
+          "countsByType": [
+            4,
+            0,
+            89,
+            11,
+            1
+          ],
+          "orderedSha256": "7999b7ba5ddf5ec2dfd6498066ae2822de094a6a8291e615b5cf9f4aeaff5af4",
+          "consensusReceiptsVerified": true,
+          "gasRowsSha256": "051f8943d14043f98bf1bf7e4ca715a536ff604f3c04156ff17f7e154e7d5d21",
+          "independentlyComputedCharges": true
+        },
+        "executionCheck": "Ethrex",
+        "receiptEngines": [
+          "Geth",
+          "EELS"
+        ]
+      },
+      {
+        "block": 12333044,
+        "hash": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4",
+        "transactions": 117,
+        "transactionsRoot": "0x6f35e44c60e1355f9c02a548ee782e250fd6ed48973a28a4611f6d5ee4863c91",
+        "stateRoot": "0x4b211d946d00923c2a317295343235d2eedd285108504b618649fbe5f587e5af",
+        "receiptsRoot": "0x5474c6413a3982b34bb7c3203f2c79465402fa296dfa5d0f3ce64d0e01f39300",
+        "requestRoot": "0xfce11d927f03e9c4471920cf61829a3c784f4431685bf5d10d936bc8b9c9226f",
+        "inputSha256": "80291bf1cebe4ddfbdc0ec9588e08c54ec5282a54a8d858aa0ab40dd3a60abe1",
+        "parentRoot": "0xa9a3362f8bb218e8b7df148c69f6edf43a906ce3416299784c0939b4146322c6",
+        "prestateProofs": 427,
+        "balancesAndStorage": {
+          "accounts": 343,
+          "keys": 1159,
+          "changedAccounts": 207,
+          "changedBalances": 116,
+          "changedNonces": 92,
+          "changedCodeHashes": 0,
+          "changedStorageRoots": 97,
+          "created": 1,
+          "removed": 0,
+          "changedWords": 499,
+          "clearedWords": 8,
+          "parentSha256": "ecf51344b72ae3228efb3c694830bb49c4732caea5362283b9cde867f277d93b",
+          "afterSha256": "ae7f3130b0d766572e15f9553adfdf7b05861ac1cfe0d30f8c355b1feb52476a",
+          "querySha256": "df9d24d8e3f1f963387ed364df497d7a152985d1d0eb3157ad01429904d73cb5"
+        },
+        "receipts": {
+          "matched": 117,
+          "successful": 114,
+          "reverted": 3,
+          "logs": 343,
+          "executionGas": "18720599",
+          "stateGas": "12368520",
+          "cumulativeGas": "30341116",
+          "blockGas": "18720599",
+          "countsByType": [
+            15,
+            1,
+            80,
+            21,
+            0
+          ],
+          "orderedSha256": "cb6383edc94c1e7c419d775cc64f9673ba4d8ab838c1135912a17bd13b943423",
+          "consensusReceiptsVerified": true,
+          "gasRowsSha256": "36911ddb0dd49823fb9b2e0f71e9f05a1fbfdf97be71d3758f9e7be87a04d071",
+          "independentlyComputedCharges": true
+        },
+        "executionCheck": "Ethrex",
+        "receiptEngines": [
+          "Geth",
+          "EELS"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "rawHttp200Unavailable": 4444,
+    "originalPathIncomplete": true,
+    "preservedInputs": 39,
+    "nextUnavailable": "12332195/proof-37-0.json",
+    "partialPacket": "a9cb2d60409bcb786a3895c66f2eabc4b698095164fdaca40c75faf9a6f3ba86",
+    "corePacket": "48157a7a49d147d4db7741717e0a6503e59d7d0aefd8bc48fa732c9720548786",
+    "firstProofPacket": "61d001d136a6d7a0abcb38ab506532e0568ac0285c43fb0343efb0a5a2448bf1",
+    "secondProofPacket": "df54e42b93c7c8f68fedd349da1c04ebc9b3e0fa648317ea99139112f6489088",
+    "observer": "b8de209b99eed81887318a874c4b4d8bddd83c2c",
+    "binary": "bb40d59c656bb707fcbd146fd2eb2d1e6a5b8792f24618fa8188517cb5defeaf",
+    "static": [
+      {
+        "height": 12332195,
+        "negative": [
+          "format",
+          "chain",
+          "request",
+          "parentBeacon",
+          "parent",
+          "blockNumber",
+          "gasUsed",
+          "baseFee",
+          "blockHash",
+          "slot",
+          "transaction",
+          "accessList",
+          "member digest"
+        ],
+        "synthesizedSha256": "46a228d35974d5af930cd9e4c167dfbe4ccc7f3220532759be82fec6c8fb79f2",
+        "comparison": {
+          "sameHeaders": true,
+          "sameRequests": true,
+          "samePayloadAfterAddressNormalization": true,
+          "fields": 19,
+          "differingBeforeNormalization": [
+            "fee_recipient",
+            "withdrawals"
+          ]
+        }
+      },
+      {
+        "height": 12333044,
+        "negative": [
+          "format",
+          "chain",
+          "request",
+          "parentBeacon",
+          "parent",
+          "blockNumber",
+          "gasUsed",
+          "baseFee",
+          "blockHash",
+          "slot",
+          "transaction",
+          "accessList",
+          "member digest"
+        ],
+        "synthesizedSha256": "5f683190c252f1c4b5533da479b2ecc46dee9b31708e0707f3b7b655ac3353fc",
+        "comparison": {
+          "sameHeaders": true,
+          "sameRequests": true,
+          "samePayloadAfterAddressNormalization": true,
+          "fields": 19,
+          "differingBeforeNormalization": [
+            "fee_recipient",
+            "withdrawals"
+          ]
+        }
+      }
+    ],
+    "donorDerivation": [
+      {
+        "sourceBlock": 12333074,
+        "sourceSha256": "f843339bca68ea76991199ac347e264ae952098e22959da56e55cea7bb8ece32",
+        "sourceNode": "0x2fef31436896b16b213353cf365b2a777a8ee99b45945fb823cafdd1e3babd9e",
+        "path": "a3",
+        "queryIndex": 386,
+        "remainingNibbles": [
+          63,
+          62
+        ],
+        "requiredChild": "0x8b80e90907592819ccf3995df0de957edea894cd42b77cce30e48c720e5272df",
+        "parentRoot": "0xa9a3362f8bb218e8b7df148c69f6edf43a906ce3416299784c0939b4146322c6",
+        "proofSha256": "ca9d55b606ae2ca220b9cba7ba1d3ebc67eeac2ca218b17a125a1c08e7da9758",
+        "neighborExecutionVerified": false,
+        "providerProofInput": false,
+        "network": false
+      },
+      {
+        "sourceBlock": 12333097,
+        "sourceSha256": "fd785aee1855ff9a58cc6b53a2a87c47ccc973b83af1f324902e18337f140194",
+        "sourceNode": "0x2fef31436896b16b213353cf365b2a777a8ee99b45945fb823cafdd1e3babd9e",
+        "path": "a3",
+        "queryIndex": 386,
+        "remainingNibbles": [
+          63,
+          62
+        ],
+        "requiredChild": "0x8b80e90907592819ccf3995df0de957edea894cd42b77cce30e48c720e5272df",
+        "parentRoot": "0xa9a3362f8bb218e8b7df148c69f6edf43a906ce3416299784c0939b4146322c6",
+        "proofSha256": "ca9d55b606ae2ca220b9cba7ba1d3ebc67eeac2ca218b17a125a1c08e7da9758",
+        "neighborExecutionVerified": false,
+        "providerProofInput": false,
+        "network": false
+      }
+    ],
+    "packets": {
+      "control": "4e1afb21949786114064f3e67cb31bba9c233e4712e63fc2b95baa7f37479a1a",
+      "separateSibling": "32d00119e8a8e334699ed40f83cfcbcadc90bb9e3fdfa33885086790ab6765f4",
+      "publicHeadersDonor74": "fe7358bef6b54d62d5a7379c5fee0ed253370afc280904dcbc8278802dfd1ef8",
+      "synthesizedHeadersDonor97": "e0a8dadfdb657ae558df5b087f853e3e75950d2f55f5cbef321f3e9d725c0751"
+    }
+  },
+  "storage": [
+    {
+      "block": 12332195,
+      "plan": [
+        "966b8",
+        "ffa",
+        "f2410"
+      ],
+      "fullInputSha256": "17428977b98e2ee8b1b82b14657be33e689a58033d4a8b06f1b9e101b372eae8",
+      "inferredAccountIndices": [
+        90,
+        239,
+        286
+      ],
+      "inferred": {
+        "counts": {
+          "accounts": 3,
+          "words": 27,
+          "changes": 11,
+          "deletions": 4
+        },
+        "selectionSha256": "2e9e369d0d834b5d68bea2c3afea07af4078d7cb01db84ce1b67d204f37d3c28",
+        "byMask": [
+          {"access-list":"MISSING_ffa","write-first":"MISSING_ffa","clear-first":"MISSING_ffa","after-each-index":"MISSING_ffa"},
+          {"access-list":"MISSING_ffa","write-first":"MISSING_ffa","clear-first":"MISSING_ffa","after-each-index":"MISSING_ffa"},
+          {"access-list":"MISSING_966b8","write-first":"MISSING_966b8","clear-first":"MISSING_966b8","after-each-index":"MISSING_966b8"},
+          {"access-list":"MISSING_f2410","write-first":"MISSING_f2410","clear-first":"MISSING_f2410","after-each-index":"MISSING_f2410"},
+          {"access-list":"MISSING_ffa","write-first":"MISSING_ffa","clear-first":"MISSING_ffa","after-each-index":"MISSING_ffa"},
+          {"access-list":"MISSING_ffa","write-first":"MISSING_ffa","clear-first":"MISSING_ffa","after-each-index":"MISSING_ffa"},
+          {"access-list":"MISSING_966b8","write-first":"MISSING_966b8","clear-first":"MISSING_966b8","after-each-index":"MISSING_966b8"},
+          {"access-list":"MATCH","write-first":"MATCH","clear-first":"MATCH","after-each-index":"MATCH"}
+        ],
+        "reference": {
+          "trace": "0x77c1fc1265533349d1fa399cd3b11c243f6930c054336ca834878cc16f1d5c70",
+          "steps": 7
+        }
+      },
+      "all": {
+        "counts": {
+          "accounts": 72,
+          "words": 699,
+          "changes": 405,
+          "deletions": 7
+        },
+        "selectionSha256": "093a8cacfc9876e90fd4c03258ed1de824c3befebc39155ee0a542bac52222d6",
+        "byMask": [
+          {"access-list":"MISSING_ffa","write-first":"MISSING_ffa","clear-first":"MISSING_ffa","after-each-index":"MISSING_ffa"},
+          {"access-list":"MISSING_ffa","write-first":"MISSING_ffa","clear-first":"MISSING_ffa","after-each-index":"MISSING_ffa"},
+          {"access-list":"MISSING_966b8","write-first":"MISSING_966b8","clear-first":"MISSING_966b8","after-each-index":"MISSING_966b8"},
+          {"access-list":"MISSING_f2410","write-first":"MISSING_f2410","clear-first":"MISSING_f2410","after-each-index":"MISSING_f2410"},
+          {"access-list":"MISSING_ffa","write-first":"MISSING_ffa","clear-first":"MISSING_ffa","after-each-index":"MISSING_ffa"},
+          {"access-list":"MISSING_ffa","write-first":"MISSING_ffa","clear-first":"MISSING_ffa","after-each-index":"MISSING_ffa"},
+          {"access-list":"MISSING_966b8","write-first":"MISSING_966b8","clear-first":"MISSING_966b8","after-each-index":"MISSING_966b8"},
+          {"access-list":"MATCH","write-first":"MATCH","clear-first":"MATCH","after-each-index":"MATCH"}
+        ],
+        "reference": {
+          "trace": "0xce487ae15ef197cb069fe5b29389b8a050fabe334eab061116bd8280b429846e",
+          "steps": 133
+        }
+      }
+    },
+    {
+      "block": 12333044,
+      "plan": [
+        "ad0",
+        "a59d",
+        "6c",
+        "a3"
+      ],
+      "fullInputSha256": "80291bf1cebe4ddfbdc0ec9588e08c54ec5282a54a8d858aa0ab40dd3a60abe1",
+      "inferredAccountIndices": [
+        261,
+        297
+      ],
+      "inferred": {
+        "counts": {
+          "accounts": 2,
+          "words": 150,
+          "changes": 124,
+          "deletions": 4
+        },
+        "selectionSha256": "cfc90a72f1a544a58497dc8d0abc83b01e9f9d2c339541294801dea145e3964a",
+        "byMask": [
+          {"access-list":"MISSING_ad0","write-first":"MISSING_ad0","clear-first":"MISSING_ad0","after-each-index":"MISSING_ad0"},
+          {"access-list":"MISSING_6c","write-first":"MISSING_6c","clear-first":"MISSING_6c","after-each-index":"MISSING_6c"},
+          {"access-list":"MISSING_ad0","write-first":"MISSING_ad0","clear-first":"MISSING_ad0","after-each-index":"MISSING_ad0"},
+          {"access-list":"MISSING_6c","write-first":"MISSING_6c","clear-first":"MISSING_6c","after-each-index":"MISSING_6c"},
+          {"access-list":"MISSING_ad0","write-first":"MISSING_ad0","clear-first":"MISSING_ad0","after-each-index":"MISSING_ad0"},
+          {"access-list":"MISSING_a59d","write-first":"MISSING_a59d","clear-first":"MISSING_a59d","after-each-index":"MISSING_a59d"},
+          {"access-list":"MISSING_ad0","write-first":"MISSING_ad0","clear-first":"MISSING_ad0","after-each-index":"MISSING_ad0"},
+          {"access-list":"MATCH","write-first":"MATCH","clear-first":"MATCH","after-each-index":"MATCH"},
+          {"access-list":"MISSING_ad0","write-first":"MISSING_ad0","clear-first":"MISSING_ad0","after-each-index":"MISSING_ad0"},
+          {"access-list":"MISSING_6c","write-first":"MISSING_6c","clear-first":"MISSING_6c","after-each-index":"MISSING_6c"},
+          {"access-list":"MISSING_ad0","write-first":"MISSING_ad0","clear-first":"MISSING_ad0","after-each-index":"MISSING_ad0"},
+          {"access-list":"MISSING_6c","write-first":"MISSING_6c","clear-first":"MISSING_6c","after-each-index":"MISSING_6c"},
+          {"access-list":"MISSING_ad0","write-first":"MISSING_ad0","clear-first":"MISSING_ad0","after-each-index":"MISSING_ad0"},
+          {"access-list":"MISSING_a59d","write-first":"MISSING_a59d","clear-first":"MISSING_a59d","after-each-index":"MISSING_a59d"},
+          {"access-list":"MISSING_ad0","write-first":"MISSING_ad0","clear-first":"MISSING_ad0","after-each-index":"MISSING_ad0"},
+          {"access-list":"MATCH","write-first":"MATCH","clear-first":"MATCH","after-each-index":"MATCH"}
+        ],
+        "reference": {
+          "trace": "0xb3642b842b9417a08cc3b15b6bd5e0b318dbf41ff17720a97d4150b845456894",
+          "steps": 20
+        }
+      },
+      "all": {
+        "counts": {
+          "accounts": 98,
+          "words": 998,
+          "changes": 499,
+          "deletions": 8
+        },
+        "selectionSha256": "f275dfc1f65f5fed9751d4001751b8128379a0d2f6cda119d14c0ee40bf71a08",
+        "byMask": [
+          {"access-list":"MISSING_ad0","write-first":"MISSING_ad0","clear-first":"MISSING_ad0","after-each-index":"MISSING_ad0"},
+          {"access-list":"MISSING_6c","write-first":"MISSING_6c","clear-first":"MISSING_6c","after-each-index":"MISSING_6c"},
+          {"access-list":"MISSING_ad0","write-first":"MISSING_ad0","clear-first":"MISSING_ad0","after-each-index":"MISSING_ad0"},
+          {"access-list":"MISSING_6c","write-first":"MISSING_6c","clear-first":"MISSING_6c","after-each-index":"MISSING_6c"},
+          {"access-list":"MISSING_ad0","write-first":"MISSING_ad0","clear-first":"MISSING_ad0","after-each-index":"MISSING_ad0"},
+          {"access-list":"MISSING_a59d","write-first":"MISSING_a59d","clear-first":"MISSING_a59d","after-each-index":"MISSING_a59d"},
+          {"access-list":"MISSING_ad0","write-first":"MISSING_ad0","clear-first":"MISSING_ad0","after-each-index":"MISSING_ad0"},
+          {"access-list":"MATCH","write-first":"MATCH","clear-first":"MATCH","after-each-index":"MATCH"},
+          {"access-list":"MISSING_ad0","write-first":"MISSING_ad0","clear-first":"MISSING_ad0","after-each-index":"MISSING_ad0"},
+          {"access-list":"MISSING_6c","write-first":"MISSING_6c","clear-first":"MISSING_6c","after-each-index":"MISSING_6c"},
+          {"access-list":"MISSING_ad0","write-first":"MISSING_ad0","clear-first":"MISSING_ad0","after-each-index":"MISSING_ad0"},
+          {"access-list":"MISSING_6c","write-first":"MISSING_6c","clear-first":"MISSING_6c","after-each-index":"MISSING_6c"},
+          {"access-list":"MISSING_ad0","write-first":"MISSING_ad0","clear-first":"MISSING_ad0","after-each-index":"MISSING_ad0"},
+          {"access-list":"MISSING_a59d","write-first":"MISSING_a59d","clear-first":"MISSING_a59d","after-each-index":"MISSING_a59d"},
+          {"access-list":"MISSING_ad0","write-first":"MISSING_ad0","clear-first":"MISSING_ad0","after-each-index":"MISSING_ad0"},
+          {"access-list":"MATCH","write-first":"MATCH","clear-first":"MATCH","after-each-index":"MATCH"}
+        ],
+        "reference": {
+          "trace": "0x4d146ea765298eadb1e68b7e59a6be4f02e3e3b5528563e3db5c18bdd7506eab",
+          "steps": 186
+        }
+      }
+    }
+  ],
+  "subsets": [
+    {
+      "block": 12332195,
+      "hash": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+      "requestRoot": "0x5a8e4afb5e0f212fbbb69e30b7befb20ee5213848cddb3dad0363061f953e79f",
+      "plan": [
+        {
+          "address": "0xf68a0e1e7fdc47fe3e9dddcf4c52d0c3a31c55d8",
+          "hash": "0x25a9479bc43d6ab1ccfb4bcc69528aa597fb64a9edd6e5f4871dbc7b03172f89",
+          "path": "966b8",
+          "key": "0x00000000000000000000000000000000000000000000000000000000001485aa"
+        },
+        {
+          "address": "0x4852e118604beb282d9092cc74dbd7e65379848f",
+          "hash": "0x6a9751ad26ec97207f58c90b840eb94865d8ef509c2f6f029bd8a2ce318f8fb0",
+          "path": "ffa",
+          "key": "0x000000000000000000000000000000000000000000000000000000000000087d"
+        },
+        {
+          "address": "0xf68a0e1e7fdc47fe3e9dddcf4c52d0c3a31c55d8",
+          "hash": "0x8db759a7b343f9e3c0d2ee842b2ddedcaae185c6ed593dfab23d3ace0dc0a1c3",
+          "path": "f2410",
+          "key": "0x00000000000000000000000000000000000000000000000000000000000b725a"
+        }
+      ],
+      "rows": [
+        {
+          "mask": 7,
+          "included": [
+            "966b8",
+            "ffa",
+            "f2410"
+          ],
+          "inputSha256": "17428977b98e2ee8b1b82b14657be33e689a58033d4a8b06f1b9e101b372eae8",
+          "geth": true,
+          "eels": true,
+          "ethrex": true,
+          "receipts": {
+            "matched": 105,
+            "successful": 101,
+            "reverted": 4,
+            "logs": 285,
+            "executionGas": "17974497",
+            "stateGas": "44160390",
+            "cumulativeGas": "60663023",
+            "blockGas": "44160390",
+            "countsByType": [
+              4,
+              0,
+              89,
+              11,
+              1
+            ],
+            "orderedSha256": "7999b7ba5ddf5ec2dfd6498066ae2822de094a6a8291e615b5cf9f4aeaff5af4",
+            "consensusReceiptsVerified": true,
+            "gasRowsSha256": "051f8943d14043f98bf1bf7e4ca715a536ff604f3c04156ff17f7e154e7d5d21",
+            "independentlyComputedCharges": true
+          }
+        },
+        {
+          "mask": 6,
+          "included": [
+            "ffa",
+            "f2410"
+          ],
+          "inputSha256": "c6c8708afb738eaf8231ed950a427caae79460417c6c56a85eb816b628183f72",
+          "missing": "966b8",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 5,
+          "included": [
+            "966b8",
+            "f2410"
+          ],
+          "inputSha256": "4c0199d6f80f191ea07c9f8a287ac6b333dfe224b5bcdd4df7736a888e6d12ed",
+          "missing": "ffa",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 4,
+          "included": [
+            "f2410"
+          ],
+          "inputSha256": "455134eabd88ac383be93e444aea18adc811789eacfc2df339863d8e242c5ed0",
+          "missing": "ffa",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 3,
+          "included": [
+            "966b8",
+            "ffa"
+          ],
+          "inputSha256": "d1aea2a6768782570a360bf13a3d4978d3e1d2c37e4c8b9949c397a505ed0f29",
+          "missing": "f2410",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 2,
+          "included": [
+            "ffa"
+          ],
+          "inputSha256": "b3a87a3fd4129eef1598f6604ec26eb8f1758d9835de30d108948eb2a7abd6f0",
+          "missing": "f2410",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 1,
+          "included": [
+            "966b8"
+          ],
+          "inputSha256": "0ad294ed42678fc96090c37a9dc16b1043b3233cf8d2695e8dd1fef91e7da79e",
+          "missing": "f2410",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 0,
+          "included": [],
+          "inputSha256": "b85d9087ede1cd046186db3ffbeefb33566b74fcd89557e74fc6bdedc74a058a",
+          "missing": "966b8",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        }
+      ]
+    },
+    {
+      "block": 12333044,
+      "hash": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4",
+      "requestRoot": "0xfce11d927f03e9c4471920cf61829a3c784f4431685bf5d10d936bc8b9c9226f",
+      "plan": [
+        {
+          "address": "0xc29f28eb1f8e64733f0c95d24fb9aab9517370b7",
+          "hash": "0x19f3e52f125ad9257254554e486464a6d6db4939658db28f057d44fa45c88a48",
+          "path": "ad0",
+          "key": "0x0000000000000000000000000000000000000000000000000000000000000939"
+        },
+        {
+          "address": "0xdafbbe645dd77c8ec08abb58fa5a9436c1c4422e",
+          "hash": "0x79c047bf01927fae076ecf59e011a43569749328c2113322c66256bdc41f3c27",
+          "path": "a59d",
+          "key": "0x0000000000000000000000000000000000000000000000000000000000006a3f"
+        },
+        {
+          "address": "0xc29f28eb1f8e64733f0c95d24fb9aab9517370b7",
+          "hash": "0x7e35c8e2cfc957f89cfa8e2a179477f28cd8dcfae66809acc1ffb461f813e572",
+          "path": "6c",
+          "key": "0x00000000000000000000000000000000000000000000000000000000000000e7"
+        },
+        {
+          "address": "0xc29f28eb1f8e64733f0c95d24fb9aab9517370b7",
+          "hash": "0x8b80e90907592819ccf3995df0de957edea894cd42b77cce30e48c720e5272df",
+          "path": "a3",
+          "key": "0x0000000000000000000000000000000000000000000000000000000000000182"
+        }
+      ],
+      "rows": [
+        {
+          "mask": 15,
+          "included": [
+            "ad0",
+            "a59d",
+            "6c",
+            "a3"
+          ],
+          "inputSha256": "80291bf1cebe4ddfbdc0ec9588e08c54ec5282a54a8d858aa0ab40dd3a60abe1",
+          "geth": true,
+          "eels": true,
+          "ethrex": true,
+          "receipts": {
+            "matched": 117,
+            "successful": 114,
+            "reverted": 3,
+            "logs": 343,
+            "executionGas": "18720599",
+            "stateGas": "12368520",
+            "cumulativeGas": "30341116",
+            "blockGas": "18720599",
+            "countsByType": [
+              15,
+              1,
+              80,
+              21,
+              0
+            ],
+            "orderedSha256": "cb6383edc94c1e7c419d775cc64f9673ba4d8ab838c1135912a17bd13b943423",
+            "consensusReceiptsVerified": true,
+            "gasRowsSha256": "36911ddb0dd49823fb9b2e0f71e9f05a1fbfdf97be71d3758f9e7be87a04d071",
+            "independentlyComputedCharges": true
+          }
+        },
+        {
+          "mask": 14,
+          "included": [
+            "a59d",
+            "6c",
+            "a3"
+          ],
+          "inputSha256": "0a16fc97768294bfbd16b784e6a5d54262a6348d6597e2d7e80b396b36bb78af",
+          "missing": "ad0",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 13,
+          "included": [
+            "ad0",
+            "6c",
+            "a3"
+          ],
+          "inputSha256": "ec23114dc680a64f5bfe1a006609cf8c9721b7d152ef9f15670b798157630092",
+          "missing": "a59d",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 12,
+          "included": [
+            "6c",
+            "a3"
+          ],
+          "inputSha256": "c3cf58dc9710eea03259fcae319dca456df848227230b2c1066a18f81b449264",
+          "missing": "ad0",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 11,
+          "included": [
+            "ad0",
+            "a59d",
+            "a3"
+          ],
+          "inputSha256": "96d723bdfc09bf8ead1551ac32c9ec53d0dbc1e904de5786b7d35879b311daa4",
+          "missing": "6c",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 10,
+          "included": [
+            "a59d",
+            "a3"
+          ],
+          "inputSha256": "b8c1be6a587781457608c105762e18b22276ba603b9eb6cb297da4175f5ac8db",
+          "missing": "ad0",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 9,
+          "included": [
+            "ad0",
+            "a3"
+          ],
+          "inputSha256": "08c3aed81479ff654e3a1a2da4273e57eaa68d002523456dcb24f01dea967bf6",
+          "missing": "6c",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 8,
+          "included": [
+            "a3"
+          ],
+          "inputSha256": "f111f6e0865a4edec40423d8a0f07cdc1909fafc9adfcb4d2def8cf825c3909f",
+          "missing": "ad0",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 7,
+          "included": [
+            "ad0",
+            "a59d",
+            "6c"
+          ],
+          "inputSha256": "7a9eeca78722e7a19b11ca9d8c18dc33230688286f5c20fab5600f71f91f27b6",
+          "geth": true,
+          "eels": true,
+          "ethrex": true,
+          "receipts": {
+            "matched": 117,
+            "successful": 114,
+            "reverted": 3,
+            "logs": 343,
+            "executionGas": "18720599",
+            "stateGas": "12368520",
+            "cumulativeGas": "30341116",
+            "blockGas": "18720599",
+            "countsByType": [
+              15,
+              1,
+              80,
+              21,
+              0
+            ],
+            "orderedSha256": "cb6383edc94c1e7c419d775cc64f9673ba4d8ab838c1135912a17bd13b943423",
+            "consensusReceiptsVerified": true,
+            "gasRowsSha256": "36911ddb0dd49823fb9b2e0f71e9f05a1fbfdf97be71d3758f9e7be87a04d071",
+            "independentlyComputedCharges": true
+          }
+        },
+        {
+          "mask": 6,
+          "included": [
+            "a59d",
+            "6c"
+          ],
+          "inputSha256": "2f2ae8dc5d85e5855bcbc06141e60f4d19542fbd10e365d6b4c6ecd53d457328",
+          "missing": "ad0",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 5,
+          "included": [
+            "ad0",
+            "6c"
+          ],
+          "inputSha256": "c12c483ee18d2c65db5fd1215ee1971326d6cd2ba348055493ad1d42332ace86",
+          "missing": "a59d",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 4,
+          "included": [
+            "6c"
+          ],
+          "inputSha256": "c6c44e91b11ce94c5754b035af4bb1fd10d0f79a6a9bd0758b87ed6bd8356cb0",
+          "missing": "ad0",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 3,
+          "included": [
+            "ad0",
+            "a59d"
+          ],
+          "inputSha256": "bee1c54f94e183b282a4905735081cab1e6b81c49df6abf175387c5b5d314842",
+          "missing": "6c",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 2,
+          "included": [
+            "a59d"
+          ],
+          "inputSha256": "dafc4ebdbdf439620b9b37bae16ece15e033376fffd8a1a3a1b4e9b94e436cc0",
+          "missing": "ad0",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 1,
+          "included": [
+            "ad0"
+          ],
+          "inputSha256": "c8e23de7bed6ccf34296c75bf3037fa14833297a873db02b0f218475ac618f06",
+          "missing": "6c",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        },
+        {
+          "mask": 0,
+          "included": [],
+          "inputSha256": "8733c28d70365305d36c9d0749c4c1ff1605aef3c5f40952905371249c59324d",
+          "missing": "6c",
+          "geth": false,
+          "eels": false,
+          "ethrex": false
+        }
+      ]
+    }
+  ],
+  "independentOperator": false,
+  "freshCheckpoint": false,
+  "fundedAccountRecovery": false,
+  "publicActivation": false
+}
