@@ -7,8 +7,11 @@ import assert from 'node:assert/strict';
 
 const [file,...extra]=process.argv.slice(2);
 assert(file && !extra.length && statSync(file).size <= 16*(1<<20));
-const {schema,blocks,accounts}=JSON.parse(readFileSync(file,'utf8'));
-assert(schema==='community.caw/local/block-range/1' && accounts.length===4);
+const {schema,blocks=[],accounts=[],addresses,head}=JSON.parse(readFileSync(file,'utf8'));
+const bodyOnly=schema==='test/range-only',stateOnly=schema==='test/end-only';
+if(bodyOnly)assert(blocks.length>=4&&accounts.length===0&&!addresses&&!head);
+else if(stateOnly)assert(!blocks.length&&accounts.length===4&&addresses.length===4&&head);
+else assert(schema==='community.caw/local/block-range/1'&&accounts.length===4);
 const index=new Map();
 function add(method,params,result){
   const key=JSON.stringify([method,params]);
@@ -22,12 +25,13 @@ for(const {header,entries} of blocks){
   });
   for(const {txid,raw,receipt} of entries){
     add('eth_getRawTransactionByHash',[txid],raw);
-    add('eth_getTransactionReceipt',[txid],receipt);
+    if(bodyOnly)assert.equal(receipt,undefined);
+    else add('eth_getTransactionReceipt',[txid],receipt);
   }
 }
 for(const [i,accountProof] of accounts.entries()){
-  const address=blocks[i].entries[0].receipt.contractAddress;
-  const blockHash=blocks.at(-1).header.hash;
+  const address=stateOnly?addresses[i]:blocks[i].entries[0].receipt.contractAddress;
+  const blockHash=stateOnly?head:blocks.at(-1).header.hash;
   add('eth_getProof',[address,[],{blockHash,requireCanonical:true}],{address,accountProof});
 }
 const server=createServer(async(req,res)=>{

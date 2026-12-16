@@ -111,7 +111,7 @@ export function localArchive(origin) {
   };
 }
 
-export async function collect(rpc,number,hash) {
+async function range(rpc,number,hash,includeReceipts) {
   assert(Number.isSafeInteger(number) && number>=4 && number<=4096 && isHash(hash),'external tip');
   assert.equal(await rpc('eth_chainId',[]),'0xaa36a7');
   const blocks=[],contracts=[];
@@ -128,6 +128,7 @@ export async function collect(rpc,number,hash) {
       assert(isHash(txid));
       const raw=await rpc('eth_getRawTransactionByHash',[txid]);
       assert(typeof raw==='string' && raw.length<=(262144+2) && /^0x(?:[a-f0-9]{2})+$/.test(raw));
+      if(!includeReceipts){entries.push({txid,raw});continue}
       const receipt=await rpc('eth_getTransactionReceipt',[txid]);
       assert(receipt.transactionHash===txid && receipt.blockHash===next &&
         receipt.transactionIndex===qty(entries.length) && receipt.blockNumber===qty(n),'receipt position');
@@ -142,6 +143,15 @@ export async function collect(rpc,number,hash) {
     blocks.push(item);next=b.parentHash;
   }
   assert.equal(next,genesis,'isolated genesis only');
+  return {blocks:blocks.reverse(),contracts};
+}
+
+export async function bodies(rpc,number,hash) {
+  return (await range(rpc,number,hash,false)).blocks;
+}
+
+export async function paths(rpc,contracts,hash) {
+  assert(Array.isArray(contracts)&&contracts.length===4&&isHash(hash));
   assert(new Set(contracts).size===4 && contracts.every(address),'contract count');
   const accounts=[];
   for(const who of contracts){
@@ -149,7 +159,13 @@ export async function collect(rpc,number,hash) {
     assert(proof.address===who && proof.accountProof?.length>0 && proof.accountProof.length<=64);
     accounts.push(proof.accountProof);
   }
-  const packet={schema:'community.caw/local/block-range/1',blocks:blocks.reverse(),accounts};
+  return accounts;
+}
+
+export async function collect(rpc,number,hash) {
+  const {blocks,contracts}=await range(rpc,number,hash,true);
+  const accounts=await paths(rpc,contracts,hash);
+  const packet={schema:'community.caw/local/block-range/1',blocks,accounts};
   assert(Buffer.byteLength(JSON.stringify(packet))<16*(1<<20));
   return packet;
 }

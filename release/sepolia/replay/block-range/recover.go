@@ -277,7 +277,8 @@ type account struct {
 	Posts                                          []publication `json:"posts"`
 }
 type outcome struct {
-	History                                            *proofTotals `json:"IndependentChecks,omitempty"`
+	Earlier                                            *historicalView `json:"Earlier,omitempty"`
+	History                                            *proofTotals    `json:"IndependentChecks,omitempty"`
 	Scope                                              string
 	Verified                                           replay
 	Digest                                             string
@@ -531,6 +532,7 @@ type proofTotals struct {
 	Checked             int             `json:"transactionsReconciled"`
 }
 type ledger struct {
+	view                              *historicalView
 	balance                           map[address]number
 	minted, deposit, withdraw, excess big.Int
 	summary                           proofTotals
@@ -631,6 +633,61 @@ func (l *ledger) observe(logs []*types.Log, s *state.StateDB, c [4]address, owne
 	l.summary.Withdrawn = l.withdraw.String()
 	l.summary.Surplus = l.excess.String()
 	l.summary.Checked++
+}
+
+// A read plan cannot produce a recovery decision. It derives the dedicated
+// account paths from four fixed, independently checked creation transactions.
+// No RPC-supplied receipt, suggested account or storage key selects a target.
+func plan(blocks []byte, n int, end hash, meta map[string]artifact) [4]address {
+	p, h := parseStream(blocks, new(nodeStore), n, end, n)
+	var creator address
+	var contracts [4]address
+	for i := 0; i < 4; i++ {
+		entry := p.Blocks[i].Entries[0]
+		var tx types.Transaction
+		check(tx.UnmarshalBinary(entry.Raw) == nil && tx.Type() <= 2 && tx.Protected() && tx.Value().Sign() == 0 && tx.ChainId().Cmp(h.cfg.ChainID) == 0, "creation envelope")
+		header := h.headers[i+1]
+		who, err := types.Sender(types.MakeSigner(h.cfg, header.Number, header.Time), &tx)
+		if i == 0 {
+			creator = who
+		}
+		check(err == nil && who != (address{}) && who == creator, "creation origin")
+		verifyCreation(i, &tx, contracts, meta[roles[i]])
+		contracts[i] = crypto.CreateAddress(who, tx.Nonce())
+	}
+	return contracts
+}
+
+// A historical view uses the ordinary receipt commitments through the
+// requested height. Its state fields are derived during the *full* replay.
+// The second part of the range and all end account proofs must still pass.
+type historicalView struct {
+	Scope               string
+	At                  int
+	EarlierAccountProof bool
+	WorldStateProved    bool
+	Derived             replay
+}
+
+func (v *historicalView) take(r replay, head *types.Header, m slots, s *state.StateDB, contracts [4]address, names map[hash]string, owners map[hash]address, epochs map[hash]uint64, posts map[hash][]publication) {
+	check(len(names) > 0 && int(head.Number.Uint64()) == v.At, "empty or wrong historical point")
+	r.Height = v.At
+	r.Head = head.Hash()
+	r.Names = make(map[string]account)
+	r.Roots = make(map[string]hash)
+	r.Canonical = make(map[string]hash)
+	check(r.Accounts == 0, "early account proof status")
+	for i, addr := range contracts {
+		r.Roots[roles[i]] = m.derive(s, addr, true)
+		r.Canonical[roles[i]] = m.derive(s, addr, false)
+	}
+	r.reconcile(s, contracts, names, owners, epochs, posts)
+	check(s.Error() == nil, "historical query")
+	// Freeze nested posts and transfer history before continuing.
+	b, err := json.Marshal(r)
+	check(err == nil, "view encoding")
+	decode(b, &v.Derived)
+	v.Scope = "REPLAY_DERIVED_EARLIER_VIEW_ONLY"
 }
 
 func reconstruct(p packet, h window, meta map[string]artifact, book *ledger) replay {
@@ -763,6 +820,9 @@ func reconstruct(p packet, h window, meta map[string]artifact, book *ledger) rep
 		check(gas == header.GasUsed && types.DeriveSha(txs, trie.NewStackTrie(nil)) == header.TxHash, "transaction root or block gas")
 		check(types.DeriveSha(receipts, trie.NewStackTrie(nil)) == header.ReceiptHash, "receipt root")
 		check(types.MergeBloom(receipts) == header.Bloom, "receipt bloom")
+		if book.view != nil && book.view.At == i+1 {
+			book.view.take(r, header, m, s, contracts, names, owners, epochs, posts)
+		}
 	}
 	head := h.headers[len(p.Blocks)]
 	rules := h.cfg.Rules(head.Number, true, head.Time)
@@ -844,10 +904,13 @@ func (db *nodeStore) pathFor(root hash, addr address) []hexutil.Bytes {
 // suffix blocks after the requested height. Then replay only the selected
 // prefix. The caller cannot specify its hash separately.
 func blockStream(raw, proof []byte, end int, anchor hash, at int) (packet, window) {
+	return parseStream(raw, loadNodes(proof), end, anchor, at)
+}
+func parseStream(raw []byte, nodes *nodeStore, end int, anchor hash, at int) (packet, window) {
 	check(end >= 4 && end <= 4096 && at >= 4 && at <= end && len(raw) > 0 && len(raw) <= 16<<20, "RLP range")
 	var p packet
 	p.Schema = "community.caw/local/block-range/1"
-	p.nodes = loadNodes(proof)
+	p.nodes = nodes
 	for i := 0; i < end; i++ {
 		_, rest, err := rlp.SplitList(raw)
 		size := len(raw) - len(rest)
@@ -901,7 +964,13 @@ func main() {
 	if verbose {
 		args = args[1:]
 	}
-	stream := len(args) > 0 && args[0] == "--rlp"
+	rewind := len(args) > 0 && args[0] == "--rewind"
+	planning := len(args) > 0 && args[0] == "--plan"
+	if planning {
+		args = args[1:]
+		check(len(args) == 3 && !verbose, "use --plan END HEAD LOCK < BLOCKS")
+	}
+	stream := rewind || (len(args) > 0 && args[0] == "--rlp")
 	if stream {
 		args = args[1:]
 		check(len(args) == 5 || len(args) == 6, "use --rlp END HEAD BUILD_LOCK AT NODES [USERNAME] < BLOCKS")
@@ -918,6 +987,12 @@ func main() {
 	decode(lock, &meta)
 	data, err := io.ReadAll(io.LimitReader(os.Stdin, 16<<20+1))
 	check(err == nil && len(data) <= (16<<20), "bounded archive")
+	if planning {
+		targets := plan(data, n, end, meta)
+		check(json.NewEncoder(os.Stdout).Encode(targets) == nil, "plan")
+		return
+	}
+	var book ledger
 	var p packet
 	var h window
 	var query []string
@@ -925,6 +1000,11 @@ func main() {
 	if stream {
 		at, err := strconv.Atoi(args[3])
 		check(err == nil && at >= 4 && at <= n, "requested height")
+		if rewind {
+			check(at < n, "earlier height required")
+			book.view = &historicalView{At: at}
+			at = n
+		}
 		p, h = blockStream(data, boundedFile(args[4], 2<<20), n, end, at)
 		query = args[5:]
 		scope = "LOCAL_RLP_CONTRACT_REPLAY"
@@ -935,17 +1015,24 @@ func main() {
 		h = binding(p, n, end)
 		query = args[3:]
 	}
-	book := new(ledger)
-	r := reconstruct(p, h, meta, book)
+	r := reconstruct(p, h, meta, &book)
 	b, err := json.Marshal(r)
 	check(err == nil, "normalization")
 	result := outcome{Scope: scope, Verified: r, Digest: sha(b)}
+	match := r.Names
+	if rewind {
+		v := book.view
+		check(v.Derived.Height == v.At && v.Derived.Accounts == 0 && r.Accounts == 4 && r.Head == end, "missing anchored replay")
+		result.Earlier = v
+		result.Scope = "LOCAL_TIP_PROOFS_AND_REPLAY_DERIVED_HISTORY"
+		match = v.Derived.Names
+	}
 	if verbose {
 		result.History = &book.summary
 	}
 	if len(query) == 1 {
 		name := query[0]
-		_, ok := r.Names[name]
+		_, ok := match[name]
 		check(validName.MatchString(name) && ok, "no verified match in trial range")
 		result.Match = name
 	}

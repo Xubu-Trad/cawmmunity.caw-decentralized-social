@@ -113,3 +113,5 @@ export CAW_TEST_END="$LATE" CAW_TEST_LOCK="$(realpath "$lock")"
 Use absolute paths for both data files. The additional example test skips if the retained input is absent. See [the bounded results](history-results.json) for counters and message digests. Neither the recorded signatures nor raw signed transactions belong in a public report.
 
 At block 97 the reader had reconciled 25 transactions and 102 token balance checks. At block 170 the **inclusive** totals were 29 transactions and 125 balance checks. The wallet published at 25, unstaked at 98 and withdrew at 99. All three verified independently at ownership epoch two, with consecutive nonces 0, 1 and 2. Eleven changes to each authorization were rejected, covering the nonce, domain, four contract bindings, epoch, time, credential, signature and noncanonical encoding. No further operation type is established by these three example calls.
+
+[Recover an earlier name state with only end proofs](TIP.md) if the old account proofs are missing and the two sources can be operated independently. Only the end has a direct state proof in that mode.

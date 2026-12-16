@@ -1,0 +1,159 @@
+{
+  "scope": "LOCAL_TWO_SOURCE_RECOVERY",
+  "publicTransactions": false,
+  "independentlyOperated": false,
+  "blocksService": {
+    "eth_chainId": 1,
+    "eth_getBlockByHash": 170,
+    "eth_getRawTransactionByHash": 29
+  },
+  "proofService": {
+    "eth_chainId": 1,
+    "eth_getProof": 4
+  },
+  "controls": [
+    "later bytes changed",
+    "end anchor changed",
+    "missing end block",
+    "earlier height absent",
+    "later as earlier",
+    "before first registration",
+    "future user",
+    "unknown user",
+    "truncated end proof",
+    "withheld early proof used as end proof"
+  ],
+  "shutDown": [
+    "blocks",
+    "state"
+  ],
+  "unsupportedReadsRefused": 6,
+  "report": {
+    "scope": "LOCAL_LAST_STATE_ONLY",
+    "end": 170,
+    "anchor": "0x759b2c13df6b3207df192ace0cb19c8c412b1fd9b4b2d7382029edb0e7c0f173",
+    "endReport": "a86cf03f43d33a4d2bc6d92be29cb6951ee4532039b985cc9ee8ffa3b2428e8f",
+    "blocksSha256": "fa3bf45328bb23dc802480473e7d7ef8f19ba000d79f07a4fd3b62dd8fe4fcda",
+    "nodesSha256": "09820dce877c27b33bfca380edcdef38ec5a79ef58f1e389c939f9d11afad3bd",
+    "accountProofs": 4,
+    "previousProofs": 0,
+    "receiptInputs": 0,
+    "applicationCalls": 0,
+    "nameQueries": 0,
+    "publicTransactions": false,
+    "separateCustodyProved": false,
+    "worldStateProved": false
+  },
+  "frames": [
+    {
+      "at": 7,
+      "epoch": "1",
+      "posts": 0,
+      "names": 1,
+      "nonce": "0",
+      "transfers": 1,
+      "transactions": 7,
+      "view": "dfb56a6bb0a0dab3fe58da7205cb0216b517f037d85db94b6843a7b319145b01"
+    },
+    {
+      "at": 13,
+      "epoch": "1",
+      "posts": 0,
+      "names": 2,
+      "nonce": "0",
+      "transfers": 2,
+      "transactions": 13,
+      "view": "92cae234c8a6178d4776a58113a72a986b9021082688cdcc12bce76d9c213eca"
+    },
+    {
+      "at": 17,
+      "epoch": "1",
+      "posts": 1,
+      "names": 2,
+      "nonce": "0",
+      "transfers": 2,
+      "transactions": 17,
+      "view": "ed80a9e54524dd896efa3c76f8347995d77fdd099850c9bf206a17425ffa6c45"
+    },
+    {
+      "at": 19,
+      "epoch": "1",
+      "posts": 1,
+      "names": 2,
+      "nonce": "0",
+      "transfers": 2,
+      "transactions": 19,
+      "view": "67e38498518fae3030c6e96458c697e1bdc41f894c5f59fe0e8ea2e706bed104"
+    },
+    {
+      "at": 20,
+      "epoch": "2",
+      "posts": 1,
+      "names": 2,
+      "nonce": "0",
+      "transfers": 3,
+      "transactions": 20,
+      "view": "61ae12a5eaf5b4cb9c545b781b43c6a276b98e2adc7dc82e6ca4bc92bab8ec76"
+    },
+    {
+      "at": 25,
+      "epoch": "2",
+      "posts": 2,
+      "names": 2,
+      "nonce": "1",
+      "transfers": 3,
+      "transactions": 25,
+      "view": "56372a2a9eb40a1494775c0ef83070d0106d511307be9ee364eec8a718b664bb"
+    },
+    {
+      "at": 97,
+      "epoch": "2",
+      "posts": 2,
+      "names": 2,
+      "nonce": "1",
+      "transfers": 3,
+      "transactions": 25,
+      "view": "23627bd4b4f95eb689b64c490cd6560bdb530a7c5eb053db50f814ede46c377d"
+    },
+    {
+      "at": 98,
+      "epoch": "2",
+      "posts": 2,
+      "names": 2,
+      "nonce": "2",
+      "transfers": 3,
+      "transactions": 26,
+      "view": "7e153c282091503a84717ed600f8f38a65aba3e7f068deebe6de6a6439df4fdd"
+    },
+    {
+      "at": 99,
+      "epoch": "2",
+      "posts": 2,
+      "names": 2,
+      "nonce": "3",
+      "transfers": 3,
+      "transactions": 27,
+      "view": "117223f679329c600e3fe0160adb779d2d97cac5d325e28893fc2554be1bbcb7"
+    },
+    {
+      "at": 169,
+      "epoch": "2",
+      "posts": 2,
+      "names": 2,
+      "nonce": "3",
+      "transfers": 3,
+      "transactions": 29,
+      "view": "225a70a1338e4a1915d63d343f4f897af62c8c9df747bf2f5e1ced8e3d1e7f5d"
+    }
+  ],
+  "matchedWithheldState": true,
+  "earlyDigest": "3cda8da81dc6aac3ba974e0324616cea845631a5a8d4b87bae3e6adbbc545e93",
+  "earlierMembershipProofSupplied": false,
+  "earlierProofCount": 0,
+  "comparisonProofCount": 4,
+  "checkedCalls": 3,
+  "transactions": 29,
+  "reverted": 2,
+  "countsOverlap": true,
+  "signingEnabled": false
+}
