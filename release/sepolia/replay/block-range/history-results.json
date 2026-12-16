@@ -1,0 +1,94 @@
+{
+  "scope": "LOCAL_RETAINED_HISTORY_ONLY",
+  "date": "2026-12-16",
+  "go": "1.27.5",
+  "units": "base units of the test token",
+  "overlappingRanges": true,
+  "observations": [
+    {
+      "scope": "LOCAL_RLP_CONTRACT_REPLAY",
+      "height": 97,
+      "digest": "d689404b90e5e7382458e802da3d17637eb0099da7ae68ae25009c7f1a89ca33",
+      "replayFileSHA256": "aedd6f205fc9968bfc623e2f3181c2e19affec86e01d1ef13c7c931f6eb5d915",
+      "counts": {
+        "authorizations": [
+          {
+            "block": 25,
+            "index": 0,
+            "operation": "publish",
+            "nonce": 0,
+            "epoch": 2,
+            "message": "0x3fc7f5ad892d9f5e0343adf96a61cdccba9381cae10361587ea134953477019e"
+          }
+        ],
+        "revertedWalletCalls": 0,
+        "tokenTransfers": 7,
+        "poolActions": 10,
+        "checkedNonces": 21,
+        "balanceChecks": 102,
+        "issued": "20000000000000000000000000000000000",
+        "holdersWithBalance": 5,
+        "deposited": "145000000000000000000000",
+        "withdrawn": "0",
+        "unallocated": "0",
+        "transactionsReconciled": 25
+      },
+      "thirdPartyCustody": false,
+      "authorityRecovered": false,
+      "live": false
+    },
+    {
+      "scope": "LOCAL_RLP_CONTRACT_REPLAY",
+      "height": 170,
+      "digest": "46d028827ca2c0ef6532dbb72103d60cbfca559933f161291e2af1762211032e",
+      "replayFileSHA256": "2cc8fd880409467b5c1ffaa4fc0c74c7349ce6d02b68e3e447040b75c86ed343",
+      "counts": {
+        "authorizations": [
+          {
+            "block": 25,
+            "index": 0,
+            "operation": "publish",
+            "nonce": 0,
+            "epoch": 2,
+            "message": "0x3fc7f5ad892d9f5e0343adf96a61cdccba9381cae10361587ea134953477019e"
+          },
+          {
+            "block": 98,
+            "index": 0,
+            "operation": "unstake",
+            "nonce": 1,
+            "epoch": 2,
+            "message": "0x127e8498005b64cea7e39c21c5763d941ac4f4fc73a8fc537d242c0f0e5ca9ef"
+          },
+          {
+            "block": 99,
+            "index": 0,
+            "operation": "withdraw",
+            "nonce": 2,
+            "epoch": 2,
+            "message": "0x91796c35b0d97c52ecd77f7b1289812c20b01e8b2cc661dabfadf9374851f999"
+          }
+        ],
+        "revertedWalletCalls": 0,
+        "tokenTransfers": 9,
+        "poolActions": 14,
+        "checkedNonces": 25,
+        "balanceChecks": 125,
+        "issued": "20000000000000000000000000000000000",
+        "holdersWithBalance": 5,
+        "deposited": "145000000000000000000000",
+        "withdrawn": "145000000000000000000000",
+        "unallocated": "0",
+        "transactionsReconciled": 29
+      },
+      "thirdPartyCustody": false,
+      "authorityRecovered": false,
+      "live": false
+    }
+  ],
+  "changedAuthorizationInputsRefused": 33,
+  "unchangedRangeControls": 23,
+  "signing": false,
+  "publicTransactions": false,
+  "publicActivation": false
+}

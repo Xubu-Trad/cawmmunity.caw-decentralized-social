@@ -7,10 +7,12 @@ package main
 import (
 	"bytes"
 	"context"
+	"crypto/mldsa"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"github.com/ethereum/go-ethereum/accounts/abi"
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/common/hexutil"
 	"github.com/ethereum/go-ethereum/consensus"
@@ -28,9 +30,11 @@ import (
 	"io"
 	"math/big"
 	"os"
+	"reflect"
 	"regexp"
 	"sort"
 	"strconv"
+	"strings"
 	"unicode/utf8"
 )
 
@@ -273,6 +277,7 @@ type account struct {
 	Posts                                          []publication `json:"posts"`
 }
 type outcome struct {
+	History                                            *proofTotals `json:"IndependentChecks,omitempty"`
 	Scope                                              string
 	Verified                                           replay
 	Digest                                             string
@@ -384,7 +389,252 @@ func registration(tx *types.Transaction, id hash) string {
 	return string(d[68:end])
 }
 
-func reconstruct(p packet, h window, meta map[string]artifact) replay {
+// Historical signature verification is independent of both the Solidity
+// verifier and the application. Only already public inputs from mined blocks
+// are processed. The output contains no raw signatures or public keys.
+type authorization struct {
+	Block     int    `json:"block"`
+	Index     int    `json:"index"`
+	Operation string `json:"operation"`
+	Nonce     uint64 `json:"nonce"`
+	Epoch     uint64 `json:"epoch,omitempty"`
+	Message   hash   `json:"message"`
+}
+type credential struct {
+	domain hash
+	public []byte
+}
+
+func readIdentity(tail []byte) credential {
+	check(len(tail) == 2080 && len(tail[128:]) == mldsa.MLDSA65().PublicKeySize(), "public identity")
+	d := common.BytesToHash(tail[32:64])
+	check(d != (hash{}), "deployment domain")
+	return credential{d, bytes.Clone(tail[128:])}
+}
+
+type activeCall struct {
+	Name   string
+	ID     [4]byte
+	Args   abi.Arguments
+	Fields int
+}
+
+func field(kind string, fields ...abi.ArgumentMarshaling) abi.Argument {
+	t, err := abi.NewType(kind, "", fields)
+	check(err == nil, "ABI type")
+	return abi.Argument{Type: t}
+}
+func method(name string, fields ...abi.Argument) activeCall {
+	args := append(fields, field("uint256"), field("uint256"), field("bytes"), field("bytes"))
+	names := make([]string, len(args))
+	for i := range args {
+		names[i] = args[i].Type.String()
+	}
+	sig := name + "(" + strings.Join(names, ",") + ")"
+	return activeCall{name, [4]byte(crypto.Keccak256([]byte(sig))[:4]), args, len(fields)}
+}
+
+var u256 = field("uint256")
+var knownCalls = []activeCall{
+	method("execute", field("tuple", abi.ArgumentMarshaling{Name: "op", Type: "uint8"},
+		abi.ArgumentMarshaling{Name: "account", Type: "uint256"}, abi.ArgumentMarshaling{Name: "epoch", Type: "uint256"},
+		abi.ArgumentMarshaling{Name: "amount", Type: "uint256"}, abi.ArgumentMarshaling{Name: "target", Type: "bytes32"},
+		abi.ArgumentMarshaling{Name: "targetEpoch", Type: "uint256"}, abi.ArgumentMarshaling{Name: "body", Type: "string"})),
+	method("move", u256, u256, field("address")),
+	method("register", field("string"), u256),
+	method("transfer", field("address"), u256),
+}
+var fundedType = keccak([]byte("FundedNameTrialV1(bytes32 domain,uint256 chainId,address wallet,address registry,address ledger,address token,uint256 nonce,bytes32 operationHash,uint256 validAfter,uint256 deadline)"))
+var tokenType = keccak([]byte("CommunityCawTransferV4(bytes32 deploymentDomain,uint256 chainId,address custody,address token,uint256 nonce,address recipient,uint256 amount,uint256 validAfter,uint256 deadline)"))
+
+func findCall(data []byte) activeCall {
+	check(len(data) >= 4, "missing wallet selector")
+	for _, m := range knownCalls {
+		if bytes.Equal(data[:4], m.ID[:]) {
+			return m
+		}
+	}
+	panic("unsupported wallet operation")
+}
+func encodeWord(a address) hash { return common.BytesToHash(a.Bytes()) }
+func message(words ...hash) hash {
+	b := make([]byte, 0, len(words)*32)
+	for _, w := range words {
+		b = append(b, w[:]...)
+	}
+	return keccak(b)
+}
+
+func verifyAuthorization(data []byte, who credential, contracts [4]address, nonce, timestamp uint64, owners map[hash]address, epochs map[hash]uint64) authorization {
+	m := findCall(data)
+	op := m.Name
+	v, err := m.Args.Unpack(data[4:])
+	check(err == nil && len(v) == m.Fields+4, "wallet arguments")
+	encoded, err := m.Args.Pack(v...)
+	check(err == nil && bytes.Equal(encoded, data[4:]), "wallet canonical encoding")
+	tail := v[m.Fields:]
+	start, end := tail[0].(number), tail[1].(number)
+	key, sig := tail[2].([]byte), tail[3].([]byte)
+	check(start.IsUint64() && end.IsUint64() && start.Uint64() <= timestamp && timestamp <= end.Uint64() && end.Uint64()-start.Uint64() <= 86400, "execution time")
+	check(bytes.Equal(who.public, key) && len(sig) == mldsa.MLDSA65().SignatureSize(), "credential binding")
+	pk, err := mldsa.NewPublicKey(mldsa.MLDSA65(), key)
+	check(err == nil, "ML-DSA public key")
+	var digest hash
+	var epoch uint64
+	if op == "transfer" {
+		digest = message(tokenType, who.domain, word(11155111), encodeWord(contracts[3]), encodeWord(contracts[0]), word(nonce), encodeWord(v[0].(address)), common.BigToHash(v[1].(number)), common.BigToHash(start), common.BigToHash(end))
+	} else {
+		args := append(abi.Arguments{field("bytes4")}, m.Args[:m.Fields]...)
+		operation, err := args.Pack(append([]any{m.ID}, v[:m.Fields]...)...)
+		check(err == nil, "operation encoding")
+		digest = message(fundedType, who.domain, word(11155111), encodeWord(contracts[3]), encodeWord(contracts[1]), encodeWord(contracts[2]), encodeWord(contracts[0]), word(nonce), keccak(operation), common.BigToHash(start), common.BigToHash(end))
+		if op == "execute" || op == "move" {
+			var id hash
+			var when number
+			if op == "execute" {
+				tuple := reflect.ValueOf(v[0])
+				labels := [...]string{"deposit", "withdraw", "stake", "unstake", "publish", "like", "recaw", "follow"}
+				k := tuple.Field(0).Uint()
+				check(k < uint64(len(labels)), "unknown ledger action")
+				op = labels[k]
+				id = common.BigToHash(tuple.Field(1).Interface().(number))
+				when = tuple.Field(2).Interface().(number)
+			} else {
+				id = common.BigToHash(v[0].(number))
+				when = v[1].(number)
+			}
+			check(when.IsUint64() && owners[id] == contracts[3] && contracts[3] != (address{}) && when.Uint64() == epochs[id], "wallet authority at this event")
+			epoch = when.Uint64()
+		}
+	}
+	check(mldsa.Verify(pk, digest[:], sig, nil) == nil, "wallet authorization")
+	return authorization{Operation: op, Message: digest, Nonce: nonce, Epoch: epoch}
+}
+
+// The token ledger starts empty and is reconstructed entirely from events.
+// Cross-check every emitting address, the source of each pool payment and
+// the token balance and liabilities after every transaction.
+var applied = keccak([]byte("Applied(uint256,uint256,uint8,uint256,bytes32,uint256)"))
+
+type proofTotals struct {
+	Calls               []authorization `json:"authorizations"`
+	RevertedWalletCalls int             `json:"revertedWalletCalls"`
+	Transfers           int             `json:"tokenTransfers"`
+	Applied             int             `json:"poolActions"`
+	WalletChecked       int             `json:"checkedNonces"`
+	BalancesChecked     int             `json:"balanceChecks"`
+	Supply              string          `json:"issued"`
+	Holders             int             `json:"holdersWithBalance"`
+	Deposited           string          `json:"deposited"`
+	Withdrawn           string          `json:"withdrawn"`
+	Surplus             string          `json:"unallocated"`
+	Checked             int             `json:"transactionsReconciled"`
+}
+type ledger struct {
+	balance                           map[address]number
+	minted, deposit, withdraw, excess big.Int
+	summary                           proofTotals
+}
+
+func (l *ledger) value(a address) number {
+	if l.balance[a] == nil {
+		l.balance[a] = new(big.Int)
+	}
+	return l.balance[a]
+}
+func (l *ledger) observe(logs []*types.Log, s *state.StateDB, c [4]address, owners map[hash]address, epochs map[hash]uint64) {
+	token, pool := storage{s, c[0]}, storage{s, c[2]}
+	if l.balance == nil {
+		l.balance = map[address]number{}
+	}
+	var in, out, claimedIn, claimedOut big.Int
+	var sender, receiver address
+	var referenced bool
+	for _, event := range logs {
+		t := event.Topics
+		if len(t) == 0 {
+			continue
+		}
+		if event.Address == c[0] && t[0] == transfer {
+			check(len(t) == 3 && len(event.Data) == 32, "token transfer event")
+			src, dst := common.BytesToAddress(t[1][:]), common.BytesToAddress(t[2][:])
+			check(encodeWord(src) == t[1] && encodeWord(dst) == t[2] && dst != (address{}), "token endpoints")
+			amount := new(big.Int).SetBytes(event.Data)
+			if src == (address{}) {
+				check(l.summary.Transfers == 0 && dst == c[0] && amount.Sign() > 0, "initial issuance")
+				l.minted.Set(amount)
+			} else {
+				check(l.value(src).Cmp(amount) >= 0, "negative token balance")
+				l.value(src).Sub(l.value(src), amount)
+			}
+			l.value(dst).Add(l.value(dst), amount)
+			l.summary.Transfers++
+			if dst == c[2] {
+				check(sender == (address{}), "multiple pool credits")
+				sender = src
+				in.Set(amount)
+			}
+			// Before pool creation the unset address also denotes minting.
+			if c[2] != (address{}) && src == c[2] {
+				check(receiver == (address{}), "multiple pool debits")
+				receiver = dst
+				out.Set(amount)
+			}
+		}
+		if c[2] != (address{}) && event.Address == c[2] && t[0] == applied {
+			check(!referenced && len(t) == 2 && len(event.Data) == 160, "pool action format")
+			referenced = true
+			id := t[1]
+			ep, op := new(big.Int).SetBytes(event.Data[:32]), new(big.Int).SetBytes(event.Data[32:64])
+			owner := owners[id]
+			amount := new(big.Int).SetBytes(event.Data[64:96])
+			check(owner != (address{}) && ep.IsUint64() && ep.Uint64() == epochs[id] && op.IsUint64() && op.Uint64() < 8 && amount.Sign() > 0, "pool owner and epoch")
+			switch op.Uint64() {
+			case 0:
+				check(owner == sender, "deposit owner")
+				claimedIn.Set(amount)
+			case 1:
+				check(owner == receiver, "withdrawal owner")
+				claimedOut.Set(amount)
+			}
+			l.summary.Applied++
+		}
+	}
+	if referenced {
+		check(in.Cmp(&claimedIn) == 0, "deposit amount")
+		l.deposit.Add(&l.deposit, &claimedIn)
+	} else {
+		// A plain transfer to the pool never creates credit for a name.
+		l.excess.Add(&l.excess, &in)
+	}
+	check(out.Cmp(&claimedOut) == 0, "unassigned withdrawal")
+	l.withdraw.Add(&l.withdraw, &claimedOut)
+	var sum big.Int
+	l.summary.Holders = 0
+	for holder, value := range l.balance {
+		check(value.Cmp(token.value(mapSlot(encodeWord(holder), 0))) == 0, "token balance")
+		if value.Sign() != 0 {
+			l.summary.Holders++
+		}
+		l.summary.BalancesChecked++
+		sum.Add(&sum, value)
+	}
+	check(l.minted.Sign() > 0 && sum.Cmp(&l.minted) == 0 && sum.Cmp(token.value(word(2))) == 0, "supply conservation")
+	liabilities := new(big.Int).Sub(&l.deposit, &l.withdraw)
+	check(liabilities.Sign() >= 0, "withdrawal exceeds deposits")
+	if c[2] != (address{}) {
+		check(liabilities.Cmp(add(pool.value(word(5)), pool.value(word(6)))) == 0, "liabilities")
+		check(l.value(c[2]).Cmp(add(liabilities, &l.excess)) == 0, "complete pool balance")
+	}
+	l.summary.Supply = l.minted.String()
+	l.summary.Deposited = l.deposit.String()
+	l.summary.Withdrawn = l.withdraw.String()
+	l.summary.Surplus = l.excess.String()
+	l.summary.Checked++
+}
+
+func reconstruct(p packet, h window, meta map[string]artifact, book *ledger) replay {
+	var who credential
 	m := slots{}
 	database := state.NewDatabaseForTesting()
 	s, err := state.New(types.EmptyRootHash, database)
@@ -421,6 +671,9 @@ func reconstruct(p packet, h window, meta map[string]artifact) replay {
 				verifyCreation(i, &tx, contracts, meta[roles[i]])
 				contracts[i] = crypto.CreateAddress(from, tx.Nonce())
 				allowed[contracts[i]] = true
+				if i == 3 {
+					who = readIdentity(tx.Data()[initSizes[i]:])
+				}
 			} else {
 				check(tx.To() != nil && allowed[*tx.To()], "unsupported trial destination")
 			}
@@ -432,6 +685,12 @@ func reconstruct(p packet, h window, meta map[string]artifact) replay {
 				funded[from] = true
 			}
 			check(tx.Gas() <= 100000000 && tx.GasFeeCap().BitLen() <= 80, "transaction bounds")
+			var prior uint64
+			if i >= 4 {
+				n := s.GetState(contracts[3], hash{}).Big()
+				check(n.IsUint64() && n.Uint64() == uint64(len(book.summary.Calls)), "pre-call wallet nonce")
+				prior = n.Uint64()
+			}
 			s.SetTxContext(tx.Hash(), j, uint32(j+1))
 			got, _, err := core.ApplyTransaction(context.Background(), evm, pool, s, header, &tx)
 			if err != nil {
@@ -456,6 +715,23 @@ func reconstruct(p packet, h window, meta map[string]artifact) replay {
 			receipts = append(receipts, got)
 			check(r.Gas <= 500000000, "actual trial gas")
 			r.Transactions++
+			book.observe(got.Logs, s, contracts, owners, epochs)
+			if i >= 4 {
+				want := prior
+				if *tx.To() == contracts[3] {
+					if got.Status == 1 {
+						entry := verifyAuthorization(tx.Data(), who, contracts, prior, header.Time, owners, epochs)
+						entry.Block = i + 1
+						entry.Index = j
+						book.summary.Calls = append(book.summary.Calls, entry)
+						want++
+					} else {
+						book.summary.RevertedWalletCalls++
+					}
+				}
+				check(s.GetState(contracts[3], hash{}) == word(want), "post-call wallet nonce")
+				book.summary.WalletChecked++
+			}
 			if got.Status == 0 {
 				r.Reverted++
 				continue
@@ -621,6 +897,10 @@ func main() {
 		}
 	}()
 	args := os.Args[1:]
+	verbose := len(args) > 0 && args[0] == "--checks"
+	if verbose {
+		args = args[1:]
+	}
 	stream := len(args) > 0 && args[0] == "--rlp"
 	if stream {
 		args = args[1:]
@@ -655,10 +935,14 @@ func main() {
 		h = binding(p, n, end)
 		query = args[3:]
 	}
-	r := reconstruct(p, h, meta)
+	book := new(ledger)
+	r := reconstruct(p, h, meta, book)
 	b, err := json.Marshal(r)
 	check(err == nil, "normalization")
 	result := outcome{Scope: scope, Verified: r, Digest: sha(b)}
+	if verbose {
+		result.History = &book.summary
+	}
 	if len(query) == 1 {
 		name := query[0]
 		_, ok := r.Names[name]

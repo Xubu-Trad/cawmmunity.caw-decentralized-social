@@ -6,7 +6,7 @@ The earlier rehearsal recorded calls for one name. Here an archive receives just
 
 ## Reproduce without an archive
 
-Use the locked Go toolchain and module under [geth](../geth). The tests run offline with a populated module cache. They cover touched zero values, branch rounding, registration IDs, publication bodies and ownership at publication time.
+Use the locked Go toolchain and module under [geth](../geth). Use Go 1.27.5. The tests run offline with a populated module cache. They cover touched zero values, branch rounding, registration IDs, publication bodies and ownership at publication time.
 
 ```sh
 r=release/sepolia/replay
@@ -15,7 +15,7 @@ out=$(mktemp -d)
 export GOWORK=off GOPROXY=off CGO_ENABLED=0 GOTOOLCHAIN=local
 (
   cd "$r/geth" &&
-  go test -mod=readonly ../block-range/recover.go ../block-range/recover_test.go &&
+  go test -mod=readonly ../block-range/recover.go ../block-range/recover_test.go ../block-range/history_test.go &&
   go build -mod=readonly -o "$out/check" ../block-range/recover.go
 )
 ```
@@ -42,7 +42,7 @@ The standby test copies one packet into an otherwise empty folder and starts a l
 * The supplied end hash commits to the full parent chain back to the fixed genesis. The replay checks raw transaction hashes, origins, creation order, constructor dependencies, locked creation and runtime bytecode, transaction and receipt tries, log bytes, and gas. Reverts stay in the count.
 * Creation starts from empty application storage. The reader reconstructs the names from direct registration calldata and mint logs. It joins transfers and ownership epochs to the registry, verifies each post's sequence, identifier, historical writer and body against its log and stored authorship, then checks every name's staker path, credit and earnings. Pending rewards are included once. Lifetime receipts are not a second spendable balance.
 * The pinned local Anvil capture commits touched zero-valued storage words. Ethereum's canonical storage trie excludes them. A Geth opcode trace supplies the complete set of touched slots. The reader constructs both tries deterministically, checks the zero-omitting root against Geth's own trie, and requires the touched-slot root against the account proof in this local header. There is no fallback to a different encoding on mismatch.
-* Each of four account proofs must match the independently replayed storage commitment, runtime hash, nonce and native balance. The four contracts and the creation-only profile are fixed. The local reader gives senders synthetic ETH gas headroom. It does **not** verify the entire world state, historical sender balances, arbitrary contracts, network consensus or independently implement the wallet's signature algorithm. No registration, transfer or withdrawal is sent.
+* Each of four account proofs must match the independently replayed storage commitment, runtime hash, nonce and native balance. The four contracts and the creation-only profile are fixed. The local reader gives senders synthetic ETH gas headroom. It does **not** verify the entire world state, historical sender balances, arbitrary contracts, network consensus or the authority to operate a wallet. A separate Go verifier checks historical authorizations as described below. No registration, transfer or withdrawal is sent.
 
 ## Retained result
 
@@ -89,3 +89,27 @@ LATE_NODES="$out/late.nodes"
 ```
 
 [The recorded trial](rlp-result.json) used a single 163,317-byte range and 9 nodes (1,419 bytes) at each height. With no stored receipts or lookups, both digests matched the retained account, post and balance results. The 23 refusal checks include a broken suffix when requesting the earlier state. This exercise uses local test history and the same restricted execution model as above. It establishes neither third-party custody nor Sepolia ancestry, general world-state validation or control of an account. The archived data is intentionally separate from this source directory.
+
+## Check historical authority and account conservation independently
+
+The reader verifies the already recorded ML-DSA-65 authorizations a second way using [Go's implementation](https://pkg.go.dev/crypto/mldsa). The signed bytes come from public transaction data. The reader reconstructs the expected message from the original deployment domain, contract set, network, call and time bounds. It binds the public credential to the constructor and the nonce to the successful call sequence. Name actions must agree with the owner and transfer epoch at the time of the call. A reverted transaction must leave the counter unchanged. The two reversions in this example were outside the funded wallet.
+
+In parallel the reader follows token issuance and every movement from the logs, compares all known balances to actual storage after every transaction and reconciles deposits, withdrawals and unallocated tokens against the pool. It counts a transfer without a matching deposit separately. This is a check of a restricted local contract set with the pinned code and trial inputs. It neither accepts arbitrary tokens nor establishes the sender's ability to sign again.
+
+The checks run on both input formats. Add `--checks` to display the summary. To reproduce the additional trial using the already retained range, use the same shell and locked tooling as above.
+
+```sh
+"$out/check" --checks --rlp 170 "$LATE" "$lock" 97 "$EARLY_NODES" < "$BLOCKS"
+"$out/check" --checks --rlp 170 "$LATE" "$lock" 170 "$LATE_NODES" < "$BLOCKS"
+export CAW_TEST_RLP="$BLOCKS" CAW_TEST_NODES="$LATE_NODES"
+export CAW_TEST_END="$LATE" CAW_TEST_LOCK="$(realpath "$lock")"
+(
+  cd "$r/geth" &&
+  go test -count=1 -v -mod=readonly ../block-range/recover.go \
+    ../block-range/recover_test.go ../block-range/history_test.go
+)
+```
+
+Use absolute paths for both data files. The additional example test skips if the retained input is absent. See [the bounded results](history-results.json) for counters and message digests. Neither the recorded signatures nor raw signed transactions belong in a public report.
+
+At block 97 the reader had reconciled 25 transactions and 102 token balance checks. At block 170 the **inclusive** totals were 29 transactions and 125 balance checks. The wallet published at 25, unstaked at 98 and withdrew at 99. All three verified independently at ownership epoch two, with consecutive nonces 0, 1 and 2. Eleven changes to each authorization were rejected, covering the nonce, domain, four contract bindings, epoch, time, credential, signature and noncanonical encoding. No further operation type is established by these three example calls.
