@@ -71,7 +71,7 @@ for (const [site,app] of [['tech',community],['codes',guide]]){
   const page=Buffer.from(await res.arrayBuffer());
   const original=(site==='tech'?tech==='tech11':codes==='codes14');
   if(original)assert.equal(sha(page),site==='tech'?'05a958f852ef29ca27c4b386e6771047016f9b0c148f867fa441d218cbc1eecf':'82268a438c026c65610a4086651c2be2b05a74d6a1d1a40f58266bfa12bad98e');
-  else assert.equal(sha(page),site==='tech'?'2355e9670e821bbd7efc28bb22c96407fd5c9c51685771137d1072df6e365bbf':'c1ac460f9c16cd4943ee8c549da1770a0ad2a278cc5a10a25c78466828e3b865');
+  else assert.equal(sha(page),site==='tech'?'d14b26ac238fc373c79913b04e7681047287f8c3ff763fc92046c21ae7bb3b16':'0c2e93890eee6b91d53fe04cb0b6cbdae170fe190a27d50e847662ad813295ea');
   assert.equal(page.includes('src="reading.js"'),!original);
   indexes.push(sha(page));
   if (site==='codes')assert.equal((await app.fetch(new Request(url+'api/flock'),{})).status,404);

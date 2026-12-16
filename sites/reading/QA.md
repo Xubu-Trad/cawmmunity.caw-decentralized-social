@@ -1,31 +1,20 @@
-# Reading release 4 · review record
+# Reading release 5 · review record
 
-15 December 2026 · Candidate manifest SHA-256 `0f48b4586ee93bf7cad24f2dafec6e43b89ca66bdc69ff84a773acf7900c2449` · **Unpublished**.
+15 December 2026 in New York · **Unpublished** · Manifest SHA-256 `8827ee49527fbafab240f84a045ba56c927c11bb6538d4d321fda209cefae99a`
 
-This revision supersedes guide v15–19 and community v12–16. The reference public versions are guide v14 and community v11. See the [release order](../reader-review/STAGGERED.md). A narrow browser window provides layout evidence only. The widths here are CSS pixels.
+[See the proposed screens](../reader-review/gallery/README.md) · [Compare with the previous record](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/e699d24c780e8897a8cdda2130b0d60ed0b2c74b/sites/reading/QA.md) · [Release order](../reader-review/STAGGERED.md)
 
-| Reading check | Result | Coverage |
-| --- | --- | --- |
-| Rebuild and compare | PASS_WITHIN_SCOPE | Rebuilt 200 entries including all original media, both host workers, the ZIP and the Ledger CAR. Windows and Linux produced the same four worker hashes after supplying the missing local schema input on Windows. The paired site inventory hashes to `91155d8a5a192b9d3655d3f4ea0e146b87cfef9e487da0693e93c43e2bc3bf40`. |
-| Catalog checks | PASS_WITHIN_SCOPE | Seven local tests. Verify legacy pairs, missing and duplicate keys, substitution names, digits, the status correction, exact arithmetic and held review. |
-| Language coverage | INCOMPLETE | 925/925 IDs in English, Japanese, Spanish and Persian. The last three carry visible draft labels. 25 further languages have 925 missing IDs each. Native Japanese comments address an earlier version. No approval inferred for the new wording. |
-| Screens | PASS_WITHIN_SCOPE | 4 routes × 4 widths × 3 engines, each checked in all four languages. The checks include visible control names, minimum button size, truncation, scrolling, dialog focus, native search and return to the same fragment. |
-| Interaction | PASS_WITHIN_SCOPE | At 390 and 1440 each engine exercised the calculator, offline proof reader, hosted-style Journal fixture and themes. On the first pass the Firefox desktop theme case exceeded 5.5 seconds waiting for Journal content. All eight Firefox cases passed when repeated with the same timeout and navigation timing recorded. The cause remains unresolved. Keep both runs and test slower devices. |
-| Screen landmarks | PASS_WITHIN_SCOPE | The earlier markup produced 56 repeat flags in three groups. The revised controls have a region name, Journal links are distinct from its navigation and supplementary notes sit within the right region. The paired and first-site versions each reported zero axe violations in 80 Chromium states. Each scan marked 48 states for manual review of aria-controls and 64 for contrast. The runner separately checked each language button against one dialog with the matching ID and expected popup type. Contrast over artwork was sampled separately. Both still need human review. See the [separate check over the artwork](../reader-review/ART.md). |
-| Offline comments | PASS_WITHIN_SCOPE | Six narrow and wide sessions across three engines used all four languages and exported local suggestions. No notes are transmitted. See the [review tools](../reader-review/README.md). |
-| Contribution workshop | PASS_WITHIN_SCOPE | Seven local checks. The earlier Persian device instructions printed 15 digits after the decimal mark. The actual parser produced 1,000 smallest units after the four example fees. The corrected examples in Persian and Spanish both leave one. The website calculation is unchanged. |
-| Stored packages | BLOCKED | Local Worker identities are recorded. Saving these drafts and independently verifying each stored archive is outstanding. No earlier hosted package matches release 4. |
-| Assets and access | PASS_WITHIN_SCOPE | All ten presets, public home, guide and board artwork, topic routes, reading modes, foreground help, mixed-script text, identifiers and document direction. |
-| Fee controls | PASS_WITHIN_SCOPE | 16 choices per language, direct and stake split, alternate interpretation, one smallest unit and over-precision. The calculator provides examples only. |
-| Local proof | PASS_WITHIN_SCOPE | Deterministic test account. Wrong chain, balance, header, malformed file, oversize file, wrong anchor, wrong account, expired evidence and missing signed head all clear the result. No wallet discovery or RPC required. |
-| Proof clock | PASS_WITHIN_SCOPE | The prior version could show a balance at 7,200 seconds and immediately refuse the same input. A cached view and a fresh read now agree. Test 7,199, 7,200 and 7,201 seconds, a future block, clock reversal, return to view and language changes. The Japanese prompt now explicitly says `2時間未満`. No signing or external account read. |
-| Journal | PASS_WITHIN_SCOPE | Two synthetic identities, profile, image, alternative text, post, reply, original text, draft, simulated local translator, export and deletion. An actual installed translator and its output quality need separate testing. |
-| Host shape and recovery | PASS_WITHIN_SCOPE | Response policies, apex routing, no local identity shortcut shipped, original Journal API, binding and SQL. Restored synthetic SQLite state before writes, compared media, reverted worker and retained a new post. |
-| Archive | PASS_WITHIN_SCOPE | All four files recovered with the repository reader. Four negative archive checks. Offline Kubo import and recovery from a second local store preserved the root and files despite a different CAR block order. No upload or independent availability claim. |
-| Owner backup and hosted staging | BLOCKED | Host binding observed. The [offline comparison](../reader-review/RESTORE.md) passed eight local synthetic tests including missing and altered rows, references, media, sequence state and a same-file refusal. A recoverable owner backup, isolated host-side restoration and gateway evidence remain necessary. No production rows used for testing. |
-| Native and bilingual approval | INCOMPLETE | Native-reader review of rendered corrections and independent financial, privacy and security review are outstanding. |
-| Apple hardware | NOT_RUN | Safari on iOS and macOS, VoiceOver and real input methods require Apple-device results. No inference from WebKit GTK. |
-| Publication and post-release verification | BLOCKED | Exact owner consent and applicable reviews required separately for each site. |
+No new saved hosting version. Guide 14 and community 11 remain the reference public versions. The old unpublished packages are superseded. A local browser run cannot establish what the live origin serves.
+
+| Check | Status | Evidence |
+|---|---|---|
+| Packages | PASS_WITHIN_SCOPE | 200 assets in two reading sites, 183 artwork references and 67 original file hashes. Paired inventory `84364d129748488d64c2d8002f3091d66f6ef42010c14ef7feb1087fb2ceffef`. All four worker pins are separate. The old package and homepage digests correctly stopped the rehearsal until reconciled. |
+| Locked actions | PASS_WITHIN_SCOPE | 25 unit checks in the two directories. The packaged workers refused GET and POST on the 15 action names plus four service names, under both path forms. The shell remained identical with transaction flags in its query. The hosted discussion and media path still runs in the synthetic rehearsal. This is evidence for these workers only. |
+| Languages | INCOMPLETE | 960 source IDs in English with Japanese, Spanish and Persian drafts. The other 25 names are contribution opportunities. The offline reader prioritizes 66 passages and ran in three engines at 320 and 1240. New translations still need fluent and independent bilingual financial and privacy review. |
+| Accessibility | PASS_WITHIN_SCOPE | Chromium and axe-core 4.11.0 found zero reported violations in 104 states per variant at widths 390 and 1440. This includes opening the new panels with Enter, inspecting the locked rows and closing with Space. Automated results do not establish screen-reader usability. |
+| Local recovery | PASS_WITHIN_SCOPE | Five rollout combinations across four phases each. Dummy identities, a local database and media survived code reversal. Stored identity comparisons rejected 12 mismatches. No hosted backup, provider attestation or real account session is implied. |
+| Cross-browser review | INCOMPLETE | The initial Chromium calculator, Ledger, hosted discussion fixture and theme interactions passed at 390 and 1440. The broader width, artwork and cross-domain checks are tracked separately. Early preview testing caught a Ledger heading that interfered with the translated proof fields. The offline reader now excludes only the explanatory heading. |
+| Publication | BLOCKED | Native language review, physical iPhone and Mac Safari, VoiceOver, hosting and exact saved-version review, rollback and explicit per-site authorization remain outstanding. The community release also requires isolated restoration of a real backup and provider identity checks. |
 
 ## Repeat the browser checks
 
@@ -34,7 +23,7 @@ See the [offline review instructions](../reader-review/README.md) for the reader
 ~~~sh
 g=sites/reading
 for engine in chromium firefox webkit; do
-  python3 -B "$g/screens.py" "$work/first/preview" "$work/screens-$engine" "$engine"
+  python3 -B "$g/screens.py" "$work/first/preview" "$work/screens-$engine" "$engine" --widths 320 375 390 820 1280 1440
   python3 -B "$g/flow.py" "$work/first/preview" "$work/actions-$engine" "$engine"
 done
 ~~~

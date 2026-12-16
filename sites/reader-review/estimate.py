@@ -59,7 +59,7 @@ def main():
     args = p.parse_args()
     sites = [review(args.work, args.prior_guide, 'cawmmunity.codes'),
              review(args.work, args.prior_community, 'cawmmunity.tech')]
-    print(json.dumps({'manifest': 'international-reading-4',
+    print(json.dumps({'manifest': paired()['name'],
                       'status':'LOCAL_PREDICTION_ONLY','savedComparison':'NOT_RUN',
                       'published':False,'sites':sites},indent=2))
 

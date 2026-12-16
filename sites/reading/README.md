@@ -1,10 +1,12 @@
-# International reading release 4
+# International reading release 5
 
 **Publication on hold.** This is a separate release of the community website and developer guide. The sites can be built, reviewed and released independently of the funded pilot. Neither site asks a wallet to sign. No DNS change, public testnet, contract deployment, fee collection, shared test identity or migration is in this package.
 
-[Reproduction](#reproduce-the-reading-sites) · [Translation and review](TRANSLATING.md) · [Test record](QA.md) · [Release checks](#release-one-site-at-a-time) · [Exact bytes](candidate.json) · [Offline comments and Apple review](../reader-review/README.md)
+[Browse the proposed reading screens](../reader-review/gallery/README.md) · [Reproduction](#reproduce-the-reading-sites) · [Translation and review](TRANSLATING.md) · [Test record](QA.md) · [Release checks](#release-one-site-at-a-time) · [Exact bytes](candidate.json) · [Offline comments and Apple review](../reader-review/README.md)
 
 ## What readers can try
+
+- Open **What can I do here?** on either site. Use a link to read, compare fee examples or inspect an offline proof. The panel explains the fifteen unavailable actions. On the Ledger, an em dash marks an unavailable value. Personal wallet assets, username account values and historical earnings have separate labels.
 
 - Choose English, 日本語, فارسی or Español before sign-in. Search by native name or alias. Keyboard navigation, focus return, right-to-left Persian and left-to-right identifiers work in the illustrated sites, the decision reader and the neutral Ledger. The current page and draft text stay in place. Preferences belong to this origin.
 - Check the Japanese status line against 81-R01-F01. It says **Sepoliaテストネット・公開準備は保留中**. A transfer changes control of the name and associated account. A value shown before inclusion can change. The five transfer questions invite discussion. A test token price, staking share and historical earnings are different quantities.
@@ -13,11 +15,11 @@
 - **Every hosted Journal board is public, including Whispers.** A hosted handle is separate from an NFT. Only public post and reply text is eligible for optional translation. Choose the original language and use a browser with a supported local language pair already installed. Otherwise the original stays visible. Show Original restores the text. This path never downloads a model, calls a translation server or handles private messages. Browser support and quality vary.
 - The exported Hunter’s Ledger reads local evidence. A self-consistent file from one provider does not establish a trusted checkpoint. Use an independently authenticated anchor. Test-only funding, sponsorship and recovery remain in the separate loopback rehearsal. A block must be **less than two hours old**. A result clears at that limit and is checked again when a page returns to view. The clock belongs to this device. A signed head, when supplied, may expire sooner.
 
-There are 925 IDs per installed catalog. This includes all 871 existing IDs. Twenty-five additional languages have searchable names and no installed text. All new translations are drafts. See [how to correct or add a language](TRANSLATING.md). Primary sources, trial values, hashes and signed bytes stay unchanged.
+There are 960 IDs per installed catalog. This includes all 871 existing IDs. Twenty-five additional languages have searchable names and no installed text. All new translations are drafts. See [how to correct or add a language](TRANSLATING.md). Primary sources, trial values, hashes and signed bytes stay unchanged.
 
 ## Reproduce the reading sites
 
-Use a fresh LF checkout. These commands run from the repository root. The base is the unchanged #82 head `33f64c8aff428106cf64d8d8c50bf042dec5d27e`. The parent is [#95](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/95) at `378560011d9d83ee1b6a12033a5866620576fa94`. Use the exact head of this review for release 4. In each 100-file site only `ledger.js`, `i18n.js` and `decisions.html` changed from that paired parent. All artwork, fees and server-side behavior are preserved. See the [contrast check](../reader-review/ART.md). Keep a clean source copy to compare. Use Node 24.20.0 and Python 3.10.12 for exact comparison. Check the dependency locks before installation. No real account, node endpoint or compiled contracts are required.
+Use a fresh LF checkout. These commands run from the repository root. The base is the unchanged #82 head `33f64c8aff428106cf64d8d8c50bf042dec5d27e`. This revision follows [reading release 4](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/e699d24c780e8897a8cdda2130b0d60ed0b2c74b/sites/reading). Use the exact commit of the release you review. The host builder limits the existing Journal handler to its discussion and media routes. HTML, scripts and CSS request no storage. The original Journal module, SQL, fee rules and artwork stay in place. See the [contrast check](../reader-review/ART.md). Keep a clean source copy to compare. Use Node 24.20.0 and Python 3.10.12 for exact comparison. Check the dependency locks before installation. No real account, node endpoint or compiled contracts are required.
 
 ~~~sh
 set -eu
@@ -43,7 +45,7 @@ export IPFS_PATH="$work/local-only"
 ipfs --offline init --empty-repo --profile=test
 ipfs --offline dag import --pin-roots=true "$work/first/dist/ledger.car"
 ipfs --offline pin verify --verbose
-cid=bafybeicbl5w3d3wgm45v7ajjo3jr65q27sgxp44zsyspe6fu553v623uli
+cid=bafybeia2r7nvgexywxricxngbiaf5g5fgph63ly57hkg2sxhvqtexemrey
 for file in entry.js index.html vale.webp wallet.css; do
   ipfs --offline cat "/ipfs/$cid/$file" | cmp "$work/first/ledger/$file" -
 done

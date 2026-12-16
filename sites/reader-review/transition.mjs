@@ -17,10 +17,10 @@ const script=fileURLToPath(new URL('./phase.mjs',import.meta.url));
 const workers={
   tech11:'9bc003a43e6b2526f0822ff9e7fbeb5e5ca3c8af7def44fe42e0cab495e5e4ca',
   codes14:'caadb271c66e8e6f72c39cc34ccb7f67c8b6a99c946b9dd40bada710e5d617c2',
-  'tech-A':'9985d1773da5b58e13ac9e047c64d6b4c0f66bc65af2da1a66fd17aa9e7a6aeb',
-  'codes-A':'6a920af0ba699921c73a26dd2d421f9318d5a26a0c64d4cc188a7218fe763c57',
-  'tech-P':'0073632b884115c935f732abef69cfb7b8d03f3322c9cfb9f3168e81cf82f060',
-  'codes-P':'82dedde170004e0b19c3375b431a73a625cbbdd7f3395c129eee8e229e3985a6'
+  'tech-A':'58dbfd334dc1dcdf89c542047da10469b80506ae1e843e9143fa51df533406a4',
+  'codes-A':'ec6e658c72db142bbdee641f4e7b181438d219323f4d07cab611185e3e90d5eb',
+  'tech-P':'beab99d87f80ca67b9acf5b5abed05563371f0417463f9bc89b6a4c06430952e',
+  'codes-P':'191b23e0f645eda5b4b1608898cb841eb60fbe8612d6b73710c66cb7f629faff'
 };
 const photo=readFileSync(join(source,'test-flock.mjs'),'utf8').match(/\/9j\/[A-Za-z0-9+/]{100,}={0,2}/)?.[0];
 assert.equal(sha(photo),'9be9794edce1e67cbe1146fe79aeed9ead62bbc50b408015e69c209769d10efc');
@@ -74,7 +74,7 @@ try{
   mkdirSync(join(out,'pages'));
   separate(preview,temp('first'));
   const packages=readFileSync(temp('first/separate.json'));
-  assert.equal(sha(packages),'8a4a9f2b1ace9493c4b0615a080b9f0900bbd63519e11addd5701ede475d6ed8');
+  assert.equal(sha(packages),'2d9eb39b56513f8e1b52ec0fa2ea9d025dd5f16f280e6f1b089612db0e8ac3ee');
   put(join(out,'separate.json'),packages);
   for(const key of Object.keys(workers)){
     const name='cawmmunity.'+key.slice(0,-2);

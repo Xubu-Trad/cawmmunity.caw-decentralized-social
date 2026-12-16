@@ -18,7 +18,7 @@ def test_copy(page, browser, width, scratch):
     page.goto(html.as_uri())
     d = page.locator
     assert d('#language option').count() == 25
-    assert d('#line option').count() == 925
+    assert d('#line option').count() == 960
     assert d('#line').input_value() == 'home.status'
     assert 'Sepolia' in d('#reference').inner_text()
     assert d('#export').is_disabled()
@@ -59,7 +59,7 @@ def test_copy(page, browser, width, scratch):
     source = json.loads(raw)
     assert source['language'] == 'ar' and source['publication'] == 'HOLD'
     assert source['entries'] == [['home.status', arabic]]
-    assert source['total'] == 925
+    assert source['total'] == 960
     page.reload()
     langs.select_option('ar')
     assert not editor.input_value()
@@ -81,8 +81,8 @@ def test_copy(page, browser, width, scratch):
         assert invalid != raw
         receive(invalid, 'true')
         assert editor.input_value() == arabic
-        assert d('#count').inner_text().casefold() == '1 of 925 lines added'
-        assert d('#meter').evaluate('p => [p.value,p.max]') == [1,925]
+        assert d('#count').inner_text().casefold() == '1 of 960 lines added'
+        assert d('#meter').evaluate('p => [p.value,p.max]') == [1,960]
     langs.select_option('hi')
     receive(raw, 'true')
     assert not editor.input_value()

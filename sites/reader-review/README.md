@@ -1,5 +1,7 @@
 # Reading room for both community sites
 
+[View the mobile and desktop reading preview](gallery/README.md) · [Rebuild the screenshots](gallery.py)
+
 The [website changes](../reading/README.md) and the review tools live in separate directories. **Nothing here ships in either website.** The owner can publish one site without deploying a contract or waiting for the other site. Release remains on hold. Check [which version can go first](STAGGERED.md) and [read the contrast results](ART.md).
 
 ## Compare a sentence
@@ -10,17 +12,17 @@ From the repository root with the reading dependencies installed, use Node 24.20
 node sites/reader-review/desk.mjs "$work/COMMENTS.html"
 ~~~
 
-Open the file offline. The selector switches between 日本語, فارسی, Español and English. Start with 29 priority items about status, privacy, transfers and the 14 manifesto questions. Use All entries to search all 925 items in the selected language or English. The section list uses the public ID prefix.
+Open the file offline. The selector switches between 日本語, فارسی, Español and English. Start with 66 priority items about status, availability, account values, privacy, transfers and the 14 manifesto questions. Use All entries to search all 960 items in the selected language or English. The section list uses the public ID prefix.
 
 1. Read the wording next to the source. Try the actual screen, error or fee case in the preview too. With Persian, check both reading order and the exact copy of any address. Keep placeholders such as `{amount}`.
 2. Enter a reason or a question, optionally with a proposed correction. Save it to the list. To revise a saved comment choose its ID. Changing the language will not erase notes. This page keeps them only in memory.
 3. Download before closing. The JSON lists only saved comments with the exact ID, original, draft, suggestion, reason and version fingerprints. Read it before sharing. Leave out real account records, contact details, recovery material and signing data. Copy voluntary feedback to the public review using [the contribution guide](../reading/TRANSLATING.md). The file has no publication authority. It sends nothing automatically.
 
-This is an aid for fluent readers. The 29 prioritized messages are not a complete wording review. The compiled language files and script-free comparison under `languages/` remain available as before. Issues, disagreements, incomplete checks and operator limitations all belong in the review.
+This is an aid for fluent readers. The 66 prioritized messages are not a complete wording review. The compiled language files and script-free comparison under `languages/` remain available as before. Issues, disagreements, incomplete checks and operator limitations all belong in the review.
 
 ## Contribute a few lines in another language
 
-The [language register](../reading/languages.json) includes 25 languages with no translations yet. Use the offline workshop for those languages. To suggest a correction in an installed language use the reader above. Both tools use the same 925 English strings. Neither file is installed in the websites.
+The [language register](../reading/languages.json) includes 25 languages with no translations yet. Use the offline workshop for those languages. To suggest a correction in an installed language use the reader above. Both tools use the same 960 English strings. Neither file is installed in the websites.
 
 ~~~sh
 a=sites/reader-review
@@ -57,7 +59,7 @@ echo "e9e5863c33a874f09bc01acd9234b7e3c871479f5eef8802fa582544465e6d01  $lib" | 
 python3 -B "$a/check_access.py" "$work/first/preview" "$lib" "$work/landmarks.json"
 ~~~
 
-The rules run on 10 page or dialog states in four languages and at two widths. The program verifies the complete asset list before use. It checks that each language trigger references one actual dialog, including when it is closed. Results include both violations and inconclusive rules. A zero count of flagged violations is a partial automated result. It cannot certify accessibility, image contrast, screen-reader navigation, translation accuracy, human consent, published availability or Safari compatibility.
+The rules run on 13 page, disclosure or dialog states in four languages and at two widths. The program verifies the complete asset list before use. It checks that each language trigger references one actual dialog, including when it is closed. Results include both violations and inconclusive rules. A zero count of flagged violations is a partial automated result. It cannot certify accessibility, image contrast, screen-reader navigation, translation accuracy, human consent, published availability or Safari compatibility.
 
 ## Apple device review sheet
 

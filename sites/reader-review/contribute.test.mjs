@@ -15,7 +15,7 @@ const raw=b.encode(lang,[item]);
 test('the effective source and the planned language list have a single origin',()=>{
   const {base,register}=catalogs();
   assert.equal(pack.sourceSha256,hash(base.en));
-  assert.equal(b.keys.length,925);
+  assert.equal(b.keys.length,960);
   assert.deepEqual(pack.languages.map(x=>x.id),register.filter(x=>!x.count).map(x=>x.id));
   for(const {id} of pack.languages){
     const empty=inspect(pack,b.encode(id,[]));

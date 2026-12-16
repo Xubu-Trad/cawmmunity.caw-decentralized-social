@@ -1,6 +1,6 @@
 # Releasing the guide and the community site at different times
 
-**HOLD** · No authorization, migration, wallet action or public release. This directory adds an optional build and review tools to [the reading candidate](../reading/README.md). [Release 4](../reading/README.md) keeps the two link formats from [#93](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/93) and the contrast treatment from [#95](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/95). It corrects an expiry mismatch in the Ledger and its Japanese copy. Use this order for a staggered publication. The earlier instructions for checking one site by itself do not cover the links between versions.
+**HOLD** · No authorization, migration, wallet action or public release. This directory adds an optional build and review tools to [the reading candidate](../reading/README.md). [release 5](../reading/README.md) keeps the two link formats from [#93](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/93) and the contrast treatment from [#95](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/95). It retains the Ledger expiry correction and explains which actions are available before testnet. Use this order for a staggered publication. The earlier instructions for checking one site by itself do not cover the links between versions.
 
 People who choose فارسی and follow the guide's Journal link expect to land in the Journal. A paired site sends `#~fa/journal` so the new reader can choose Persian and then open `#journal`. A site still running the previous version does not understand that format. Journal and Boards remain hidden. The account proof section exists on the guide but the marked link fails to address it.
 
@@ -8,7 +8,7 @@ The first site now sends plain section links across domains. When it receives a 
 
 ## Choose a path
 
-Only the existing public versions below have hosting numbers. `A` means the first site with the compatibility change. `P` indicates the final paired reader. Guide drafts v15 through v19 and community drafts v12 through v16 are superseded. Never choose those drafts for this release. Match the exact source, worker and stored archive for each new site separately before requesting approval.
+The new builds have no hosting numbers. The guide can go first once its own requirements are met. `A` means the first site with the compatibility change. `P` indicates the final paired reader. Guide drafts v15 through v19 and community drafts v12 through v16 are superseded. Never choose those drafts for this release. Match the exact source, worker and stored archive for each new site separately before requesting approval.
 
 | Stage | Guide first · .codes / .tech | Journal first · .codes / .tech |
 | --- | --- | --- |
@@ -25,18 +25,29 @@ For authorized rollback follow the chosen column in reverse. If keeping one site
 
 ## Identify the first release
 
-The only differences from the paired release 4 inventory are the two copies of `i18n.js`. No catalog, fee rule, theme, illustration, ledger file, API or schema change.
+The only differences from the paired release 5 inventory are the two copies of `i18n.js`. No catalog, fee rule, theme, illustration, ledger file, API or schema change.
 
 | SHA-256 | Value |
 | --- | --- |
-| Paired `sites/reading/candidate.json` | `0f48b4586ee93bf7cad24f2dafec6e43b89ca66bdc69ff84a773acf7900c2449` |
-| First `separate.json` | `8a4a9f2b1ace9493c4b0615a080b9f0900bbd63519e11addd5701ede475d6ed8` |
-| First `preview/SHA256SUMS` | `96db4eb3299879cd224ffc1389f8dde070532f449bad312317334ee4f9924598` |
-| First guide Worker | `6a920af0ba699921c73a26dd2d421f9318d5a26a0c64d4cc188a7218fe763c57` |
-| First community Worker | `9985d1773da5b58e13ac9e047c64d6b4c0f66bc65af2da1a66fd17aa9e7a6aeb` |
-| Expected local transition record | `49034ee3e93ef585491170cba3d259f8ec3a52ed87976ea58b3c485764d2d51a` |
-| Paired guide Worker | `82dedde170004e0b19c3375b431a73a625cbbdd7f3395c129eee8e229e3985a6` |
-| Paired community Worker | `0073632b884115c935f732abef69cfb7b8d03f3322c9cfb9f3168e81cf82f060` |
+| Paired `sites/reading/candidate.json` | `8827ee49527fbafab240f84a045ba56c927c11bb6538d4d321fda209cefae99a` |
+| First `separate.json` | `2d9eb39b56513f8e1b52ec0fa2ea9d025dd5f16f280e6f1b089612db0e8ac3ee` |
+| First `preview/SHA256SUMS` | `e682904ed429bd9330fd2d0f5a4596788e6075fb4f022027809d9c813af29355` |
+| First guide Worker | `ec6e658c72db142bbdee641f4e7b181438d219323f4d07cab611185e3e90d5eb` |
+| First community Worker | `58dbfd334dc1dcdf89c542047da10469b80506ae1e843e9143fa51df533406a4` |
+| Expected local transition record | `a05e7b5f8e7b0d8a1313d5bb9c19154593a296ce6f00ee5e00002aae86f5fa06` |
+| Paired guide Worker | `191b23e0f645eda5b4b1608898cb841eb60fbe8612d6b73710c66cb7f629faff` |
+| Paired community Worker | `beab99d87f80ca67b9acf5b5abed05563371f0417463f9bc89b6a4c06430952e` |
+
+### Offline package comparison
+
+These are **predictions**, computed from checked configuration and schema copies. There is no new saved version. The previous packages reproduced the service records of unpublished guide 18 and community 15. A matching prediction still needs a separate comparison to the actual saved record and a decision by the owner. Each row refers to a different site and stage.
+
+| Domain | Stage | Predicted stored SHA-256 |
+|---|---|---|
+| cawmmunity.codes | first | `241d352c8f5265d36d334b9065f0840240b276970610e71cec3a4725803bb618` |
+| cawmmunity.codes | paired | `dafbd7facf0ae72d4832f6b26163a83b2ef577953ba278fa57652f3fa5168e8a` |
+| cawmmunity.tech | first | `d2c32151a07039a3b31513becfb1d7439c30de4ecbd835c5ca8ee501f068219d` |
+| cawmmunity.tech | paired | `24150295a02e9d284952a8fef7f4150aaa2233aee599afbdf3e9d2b8345e69d2` |
 
 ## Reproduce without a host or real accounts
 
