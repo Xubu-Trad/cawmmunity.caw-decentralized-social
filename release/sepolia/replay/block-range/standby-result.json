@@ -1,0 +1,86 @@
+{
+  "result": "PASS_WITHIN_SCOPE",
+  "scope": "LOCAL_RANGE_ONLY",
+  "pins": "EXAMPLE_ONLY",
+  "first": {
+    "height": 97,
+    "tip": "0xf04a0ff6937fd60bc1a8c365b361d3817ba9788f09f3b058eb4a37795ca5ea9e",
+    "counts": {
+      "eth_chainId": 1,
+      "eth_getBlockByHash": 97,
+      "eth_getRawTransactionByHash": 25,
+      "eth_getTransactionReceipt": 25,
+      "eth_getProof": 4
+    },
+    "names": [
+      "daybreak",
+      "nightjar"
+    ],
+    "digest": "d689404b90e5e7382458e802da3d17637eb0099da7ae68ae25009c7f1a89ca33",
+    "gas": 19482877,
+    "reverted": 2,
+    "contractsMatched": 4,
+    "acquiredSha256": "7312b3922bbca55502b079bbd01a7b1ccdd834f2a15b6b2804610bd3488b405b",
+    "controls": {
+      "missingName": "INCOMPLETE. no verified match in trial range",
+      "changedTip": "INCOMPLETE. external tip",
+      "missing block": "INCOMPLETE. range",
+      "substituted parent": "INCOMPLETE. header chain",
+      "omitted transfer": "INCOMPLETE. transaction root or block gas",
+      "altered raw": "INCOMPLETE. trial transaction",
+      "receipt status": "INCOMPLETE. independent receipt bytes",
+      "false post": "INCOMPLETE. independent receipt bytes",
+      "gas": "INCOMPLETE. receipt position or gas",
+      "changed account": "INCOMPLETE. account proof",
+      "missing proof": "INCOMPLETE. account nodes",
+      "corrupt path": "INCOMPLETE. account proof",
+      "injected lookup": "INCOMPLETE. packet",
+      "changedLock": "INCOMPLETE. funded build lock"
+    }
+  },
+  "last": {
+    "height": 170,
+    "tip": "0x3c1061154ab69fdac63aa7524f17c0f9211f68088469f86b4300ae544a4253e2",
+    "counts": {
+      "eth_chainId": 1,
+      "eth_getBlockByHash": 170,
+      "eth_getRawTransactionByHash": 29,
+      "eth_getTransactionReceipt": 29,
+      "eth_getProof": 4
+    },
+    "names": [
+      "daybreak",
+      "nightjar"
+    ],
+    "digest": "46d028827ca2c0ef6532dbb72103d60cbfca559933f161291e2af1762211032e",
+    "gas": 38298742,
+    "reverted": 2,
+    "contractsMatched": 4,
+    "acquiredSha256": "df76dd8653147daf3fd803269788a508e7b1f2faf3fd035aed2aaa4cd900d518",
+    "controls": {
+      "missingName": "INCOMPLETE. no verified match in trial range",
+      "changedTip": "INCOMPLETE. external tip",
+      "missing block": "INCOMPLETE. range",
+      "substituted parent": "INCOMPLETE. header chain",
+      "omitted transfer": "INCOMPLETE. transaction root or block gas",
+      "altered raw": "INCOMPLETE. trial transaction",
+      "receipt status": "INCOMPLETE. independent receipt bytes",
+      "false post": "INCOMPLETE. independent receipt bytes",
+      "gas": "INCOMPLETE. receipt position or gas",
+      "changed account": "INCOMPLETE. account proof",
+      "missing proof": "INCOMPLETE. account nodes",
+      "corrupt path": "INCOMPLETE. account proof",
+      "injected lookup": "INCOMPLETE. packet",
+      "changedLock": "INCOMPLETE. funded build lock"
+    }
+  },
+  "unavailability": [
+    "missing raw body",
+    "storage proof query",
+    "eth_call",
+    "archive stopped"
+  ],
+  "separateOperator": false,
+  "publicFundedDeployment": false,
+  "authorityRecovered": false
+}

@@ -1,0 +1,534 @@
+// The local trial's chain id also appears on Sepolia. Check the exact
+// Cancun genesis, time grid and a separately obtained end hash before replay.
+// Input is inert JSON. EVM execution is local and ephemeral. No RPC, signing
+// or wallet calls occur here.
+package main
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"github.com/ethereum/go-ethereum/common"
+	"github.com/ethereum/go-ethereum/common/hexutil"
+	"github.com/ethereum/go-ethereum/consensus"
+	"github.com/ethereum/go-ethereum/core"
+	"github.com/ethereum/go-ethereum/core/state"
+	"github.com/ethereum/go-ethereum/core/tracing"
+	"github.com/ethereum/go-ethereum/core/types"
+	"github.com/ethereum/go-ethereum/core/vm"
+	"github.com/ethereum/go-ethereum/crypto"
+	"github.com/ethereum/go-ethereum/ethdb/memorydb"
+	"github.com/ethereum/go-ethereum/params"
+	"github.com/ethereum/go-ethereum/rlp"
+	"github.com/ethereum/go-ethereum/trie"
+	"github.com/holiman/uint256"
+	"io"
+	"math/big"
+	"os"
+	"regexp"
+	"sort"
+	"strconv"
+	"unicode/utf8"
+)
+
+type hash = common.Hash
+type address = common.Address
+type number = *big.Int
+
+var keccak = crypto.Keccak256Hash
+var genesis = common.HexToHash("0x881bae04f97f2cf9581d7718c2ac6bf326ec5d5d779a0075a377e76aa0cbcc92")
+
+const buildPin = "5c0d85a3069dad23305dd0b7502968ee1da80392a3b4600503e9151cb3dd4f38"
+
+var roles = []string{"TestCaw", "CawUsernameRegistration", "FundedNames", "FundedWallet"}
+var initSizes = []int{3074, 6587, 10032, 17547}
+
+type artifact struct {
+	CreationSha256      string
+	TemplateSha256      string
+	ImmutableReferences []struct{ Start, Length int }
+}
+type entry struct {
+	Txid    hash
+	Raw     hexutil.Bytes
+	Receipt *types.Receipt
+}
+type block struct {
+	Header  json.RawMessage
+	Entries []entry
+}
+type packet struct {
+	Schema   string
+	Blocks   []block
+	Accounts [][]hexutil.Bytes
+}
+type window struct {
+	cfg     *params.ChainConfig
+	headers []*types.Header
+}
+
+func (w window) Config() *params.ChainConfig  { return w.cfg }
+func (w window) Engine() consensus.Engine     { return nil }
+func (w window) CurrentHeader() *types.Header { return w.headers[len(w.headers)-1] }
+func (w window) GetHeaderByNumber(n uint64) *types.Header {
+	if n >= uint64(len(w.headers)) {
+		return nil
+	}
+	return w.headers[n]
+}
+func (w window) GetHeaderByHash(k hash) *types.Header {
+	for _, b := range w.headers[1:] {
+		if b.Hash() == k {
+			return b
+		}
+	}
+	return nil
+}
+func (w window) GetHeader(h hash, n uint64) *types.Header {
+	if n == 0 {
+		return nil
+	}
+	check(n < uint64(len(w.headers)) && w.headers[n].Hash() == h, "blockhash read")
+	return w.headers[n]
+}
+func check(ok bool, why string) {
+	if !ok {
+		panic(why)
+	}
+}
+func sha(b []byte) string         { v := sha256.Sum256(b); return hex.EncodeToString(v[:]) }
+func decode(data []byte, dst any) { check(json.Unmarshal(data, dst) == nil, "encoding") }
+func word(n uint64) hash          { return common.BigToHash(new(big.Int).SetUint64(n)) }
+func binding(p packet, height int, anchor hash) window {
+	check(p.Schema == "community.caw/local/block-range/1" && len(p.Blocks) == height && len(p.Accounts) == 4, "range")
+	config := *params.AllDevChainProtocolChanges
+	config.ChainID = big.NewInt(11155111)
+	config.PragueTime = nil
+	config.OsakaTime = nil
+	config.BogotaTime = nil
+	chain := window{&config, make([]*types.Header, height+1)}
+	parent := genesis
+	var spent uint64
+	for i, row := range p.Blocks {
+		var h types.Header
+		decode(row.Header, &h)
+		var label struct{ Hash hash }
+		decode(row.Header, &label)
+		n := uint64(i + 1)
+		check(h.Number != nil && h.Number.IsUint64() && h.Number.Uint64() == n && h.Time == 1900000000+n && h.ParentHash == parent && h.Hash() == label.Hash, "header chain")
+		check(h.Difficulty.Sign() == 0 && h.UncleHash == types.EmptyUncleHash && h.WithdrawalsHash != nil && *h.WithdrawalsHash == types.EmptyWithdrawalsHash &&
+			h.ParentBeaconRoot != nil && h.BlobGasUsed != nil && *h.BlobGasUsed == 0 && h.ExcessBlobGas != nil && h.RequestsHash == nil && h.BlockAccessListHash == nil && h.SlotNumber == nil && h.BaseFee != nil, "trial fork")
+		check(h.GasUsed <= h.GasLimit && h.GasLimit <= 1000000000 && len(row.Entries) <= 128, "bounds")
+		if i < 4 {
+			check(len(row.Entries) == 1, "creation blocks")
+		}
+		spent += h.GasUsed
+		check(spent <= 500000000, "verification gas bound")
+		chain.headers[n] = &h
+		parent = h.Hash()
+	}
+	check(parent == anchor, "external tip")
+	return chain
+}
+
+func verifyCreation(i int, tx *types.Transaction, contracts [4]address, meta artifact) {
+	data := tx.Data()
+	size := initSizes[i]
+	check(tx.To() == nil && tx.Nonce() == uint64(i) && len(data) >= size && sha(data[:size]) == meta.CreationSha256, "unapproved creation")
+	tail := data[size:]
+	if i == 0 {
+		check(len(tail) == 0, "token constructor")
+		return
+	}
+	prev := common.BytesToHash(contracts[i-1].Bytes())
+	if i < 3 {
+		check(bytes.Equal(tail, prev[:]), "wrong dependency")
+		return
+	}
+	check(len(tail) == 2080 && common.BytesToHash(tail[:32]) == word(96) && common.BytesToHash(tail[64:96]) == prev && common.BytesToHash(tail[96:128]) == word(1952), "wallet constructor")
+}
+func checkRuntime(code []byte, meta artifact) {
+	template := bytes.Clone(code)
+	for _, r := range meta.ImmutableReferences {
+		check(r.Start >= 0 && r.Length == 32 && r.Start <= len(template)-32, "immutable")
+		clear(template[r.Start : r.Start+32])
+	}
+	check(sha(template) == meta.TemplateSha256, "runtime")
+}
+
+// The pinned local Anvil fixture commits a slot touched by SLOAD or SSTORE
+// even if the final word is zero. Geth's Ethereum storage trie omits zero
+// values. Derive BOTH deterministically from the execution trace and check
+// each independently. Never infer a layout from the answer in a proof.
+// This representation is strictly for this local genesis.
+type slots map[address]map[hash]struct{}
+
+func (m slots) record(pc uint64, op byte, gas, cost uint64, scope tracing.OpContext, r []byte, depth int, e error) {
+	if op != byte(vm.SSTORE) && op != byte(vm.SLOAD) {
+		return
+	}
+	data := scope.StackData()
+	if len(data) == 0 {
+		return
+	}
+	addr := scope.Address()
+	k := hash(data[len(data)-1].Bytes32())
+	if m[addr] == nil {
+		m[addr] = map[hash]struct{}{}
+	}
+	m[addr][k] = struct{}{}
+	check(len(m[addr]) <= 65536, "trial storage bound")
+}
+func (m slots) derive(s *state.StateDB, addr address, keepZeros bool) hash {
+	var keys []hash
+	vals := map[hash][]byte{}
+	for k := range m[addr] {
+		v := s.GetState(addr, k)
+		if !keepZeros && v == (hash{}) {
+			continue
+		}
+		key := keccak(k[:])
+		keys = append(keys, key)
+		val, err := rlp.EncodeToBytes(v.Big())
+		check(err == nil, "word")
+		vals[key] = val
+	}
+	sort.Slice(keys, func(i, j int) bool { return bytes.Compare(keys[i][:], keys[j][:]) < 0 })
+	st := trie.NewStackTrie(nil)
+	for _, k := range keys {
+		check(st.Update(k[:], vals[k]) == nil, "stack trie")
+	}
+	return st.Hash()
+}
+func confirm(m slots, s *state.StateDB, addr address, nodes []hexutil.Bytes, root hash) hash {
+	check(len(nodes) > 0 && len(nodes) <= 64, "account nodes")
+	db := memorydb.New()
+	for _, node := range nodes {
+		check(len(node) > 0 && len(node) <= 8192 && db.Put(crypto.Keccak256(node), node) == nil, "proof node")
+	}
+	leaf, err := trie.VerifyProof(root, crypto.Keccak256(addr[:]), db)
+	var a types.StateAccount
+	check(err == nil && len(leaf) > 0 && rlp.DecodeBytes(leaf, &a) == nil, "account proof")
+	check(s.GetCodeHash(addr) == common.BytesToHash(a.CodeHash) && bytes.Equal(crypto.Keccak256(s.GetCode(addr)), a.CodeHash) && s.GetNonce(addr) == a.Nonce && s.GetBalance(addr).Cmp(a.Balance) == 0, "account mismatch")
+	check(s.GetStorageRoot(addr) == m.derive(s, addr, false), "canonical storage trace")
+	local := m.derive(s, addr, true)
+	check(local == a.Root, "trial storage proof")
+	return local
+}
+
+type replay struct {
+	Height       int                `json:"height"`
+	Head         hash               `json:"head"`
+	Transactions int                `json:"transactions"`
+	Reverted     int                `json:"reverted"`
+	Gas          uint64             `json:"gas"`
+	Accounts     int                `json:"contractsMatched"`
+	Names        map[string]account `json:"names"`
+	WalletNonce  string             `json:"walletNonce"`
+	WalletTokens string             `json:"walletTokens"`
+	Credit       string             `json:"totalCredit"`
+	Staked       string             `json:"totalStaked"`
+	Escrow       string             `json:"escrow"`
+	Canonical    map[string]hash    `json:"gethStorageRoots"`
+	Roots        map[string]hash    `json:"contractRoots"`
+	OwnerChanges []change           `json:"ownership"`
+}
+type change struct {
+	Block    int
+	ID       hash
+	From, To address
+}
+type publication struct {
+	ID       hash
+	Block    int
+	Sequence uint64
+	Writer   address
+	Epoch    string
+	Body     string
+}
+
+func readPost(l *types.Log, seq uint64, id hash, block int, writer address, epoch uint64) publication {
+	b := l.Data
+	check(len(b) >= 96 && common.BytesToHash(b[:32]) == word(epoch) && common.BytesToHash(b[32:64]) == word(64), "publication epoch")
+	size := common.BytesToHash(b[64:96]).Big()
+	check(size.IsUint64() && size.Uint64() <= uint64(len(b)-96) && int((size.Uint64()+31)/32)*32 == len(b)-96, "publication length")
+	body := b[96 : 96+int(size.Uint64())]
+	check(utf8.Valid(body) && common.BytesToHash(writer.Bytes()) == l.Topics[3], "historical writer")
+	var work []byte
+	for _, v := range []hash{word(11155111), common.BytesToHash(l.Address.Bytes()), word(seq), id, word(epoch), keccak(body)} {
+		work = append(work, v[:]...)
+	}
+	check(keccak(work) == l.Topics[1], "post commitment")
+	return publication{l.Topics[1], block, seq, writer, strconv.FormatUint(epoch, 10), string(body)}
+}
+
+type account struct {
+	ID                                             hash    `json:"tokenId"`
+	Owner                                          address `json:"owner"`
+	Epoch, Credit, Stake, Direct, Rewards, Pending string
+	Posts                                          []publication `json:"posts"`
+}
+type outcome struct {
+	Scope                                              string
+	Verified                                           replay
+	Digest                                             string
+	Match                                              string
+	AuthorityRecovered, PublicFinality, FullWorldState bool
+}
+
+func pair(k, b hash) hash           { return keccak(k[:], b[:]) }
+func mapSlot(k hash, n uint64) hash { return pair(k, word(n)) }
+func tree(level uint64, index number) hash {
+	return pair(common.BigToHash(index), mapSlot(word(level), 9))
+}
+func next(k hash) hash              { return common.BigToHash(new(big.Int).Add(k.Big(), big.NewInt(1))) }
+func add(a, b number) number        { return new(big.Int).Add(a, b) }
+func mul(a, b number) number        { return new(big.Int).Mul(a, b) }
+func shift(a number, n uint) number { return new(big.Int).Rsh(a, n) }
+
+var mask = new(big.Int).Sub(new(big.Int).Lsh(big.NewInt(1), 128), big.NewInt(1))
+
+func low(x number) number { return new(big.Int).And(x, mask) }
+
+type storage struct {
+	s    *state.StateDB
+	addr address
+}
+
+func (s storage) value(k hash) number { return s.s.GetState(s.addr, k).Big() }
+
+// Decode the reward path with exact integer division. A pending share is
+// part of credit and rewards. Do not add the lifetime counters to credit.
+func (s storage) due(account hash, stake number) number {
+	value := new(big.Int)
+	if stake.Sign() == 0 {
+		return value
+	}
+	h := s.value(word(10))
+	i := s.value(mapSlot(account, 8))
+	check(h.IsUint64() && h.Uint64() <= 64 && uint64(i.BitLen()) <= h.Uint64(), "tree dimensions")
+	for depth := h.Uint64(); depth > 0; depth-- {
+		parent := tree(depth, shift(i, uint(depth)))
+		packed := s.value(parent)
+		weight, carry := low(packed), low(s.value(next(parent)))
+		branch := shift(i, uint(depth-1))
+		left := new(big.Int).SetBit(branch, 0, 0)
+		w := low(s.value(tree(depth-1, left)))
+		check(weight.Sign() > 0 && w.Cmp(weight) <= 0 && carry.Cmp(weight) < 0, "reward branch")
+		value.Add(value, shift(packed, 128))
+		share := new(big.Int).Div(add(mul(value, w), carry), weight)
+		if branch.Bit(0) == 0 {
+			value = share
+		} else {
+			value.Sub(value, share)
+		}
+	}
+	leaf := s.value(tree(0, i))
+	check(low(leaf).Cmp(stake) == 0, "reward leaf")
+	return add(value, shift(leaf, 128))
+}
+
+func (r *replay) reconcile(s *state.StateDB, contracts [4]address, names map[hash]string, owners map[hash]address, epochs map[hash]uint64, posts map[hash][]publication) {
+	token, reg, pool, wallet := storage{s, contracts[0]}, storage{s, contracts[1]}, storage{s, contracts[2]}, contracts[3]
+	credits, stakes := new(big.Int), new(big.Int)
+	active := 0
+	var count int
+	for id, name := range names {
+		owner := reg.value(mapSlot(id, 2))
+		epoch := reg.value(mapSlot(id, 8))
+		check(owner.Sign() > 0 && owner.BitLen() <= 160 && owners[id] == common.BigToAddress(owner) && epoch.IsUint64() && epoch.Uint64() == epochs[id], "owner and epoch")
+		stake := pool.value(mapSlot(id, 2))
+		accrued := pool.due(id, stake)
+		credit := add(pool.value(mapSlot(id, 1)), accrued)
+		earned := add(pool.value(mapSlot(id, 4)), accrued)
+		direct := pool.value(mapSlot(id, 3))
+		if stake.Sign() != 0 {
+			active++
+		}
+		credits.Add(credits, credit)
+		stakes.Add(stakes, stake)
+		for _, p := range posts[id] {
+			loc := mapSlot(p.ID, 12)
+			check(pool.value(loc).Cmp(id.Big()) == 0 && pool.value(next(loc)).Cmp(p.Writer.Big()) == 0 && pool.value(next(next(loc))).String() == p.Epoch, "stored post author")
+			count++
+		}
+		r.Names[name] = account{ID: id, Owner: owners[id], Epoch: epoch.String(), Credit: credit.String(), Stake: stake.String(), Direct: direct.String(), Rewards: earned.String(), Pending: accrued.String(), Posts: posts[id]}
+	}
+	check(pool.value(word(11)).Cmp(big.NewInt(int64(count))) == 0, "publication count")
+	custody := token.value(mapSlot(common.BytesToHash(contracts[2].Bytes()), 0))
+	check(len(names) == len(owners) && len(names) > 0 && credits.Cmp(pool.value(word(5))) == 0 && stakes.Cmp(pool.value(word(6))) == 0, "all-name totals")
+	check(pool.value(word(7)).Cmp(big.NewInt(int64(active))) == 0 && custody.Cmp(add(credits, stakes)) >= 0, "custody")
+	r.Credit = credits.String()
+	r.Staked = stakes.String()
+	r.Escrow = custody.String()
+	r.WalletNonce = s.GetState(wallet, hash{}).Big().String()
+	r.WalletTokens = token.value(mapSlot(common.BytesToHash(wallet.Bytes()), 0)).String()
+}
+
+var validName = regexp.MustCompile("^[a-z0-9]{1,64}$")
+var transfer = keccak([]byte("Transfer(address,address,uint256)"))
+var publish = keccak([]byte("Publish(bytes32,uint256,address,uint256,string)"))
+var register = crypto.Keccak256([]byte("register(string)"))[:4]
+
+func registration(tx *types.Transaction, id hash) string {
+	d := tx.Data()
+	check(len(d) >= 100 && bytes.Equal(d[:4], register) && common.BytesToHash(d[4:36]) == word(32), "registration input")
+	l := common.BytesToHash(d[36:68]).Big()
+	check(l.IsUint64() && l.Uint64() > 0 && l.Uint64() <= 64, "name size")
+	end := 68 + int(l.Uint64())
+	check(end <= len(d) && validName.Match(d[68:end]) && keccak(d[68:end]) == id, "username id")
+	return string(d[68:end])
+}
+
+func reconstruct(p packet, h window, meta map[string]artifact) replay {
+	m := slots{}
+	database := state.NewDatabaseForTesting()
+	s, err := state.New(types.EmptyRootHash, database)
+	check(err == nil, "isolated state")
+	r := replay{Height: len(p.Blocks), Head: h.headers[len(p.Blocks)].Hash(), Names: map[string]account{}, Roots: map[string]hash{}, Canonical: map[string]hash{}}
+	var creator address
+	var contracts [4]address
+	allowed := map[address]bool{}
+	funded := map[address]bool{}
+	names := map[hash]string{}
+	owners := map[hash]address{}
+	epochs := map[hash]uint64{}
+	var seq uint64
+	posts := map[hash][]publication{}
+	for i, b := range p.Blocks {
+		header := h.headers[i+1]
+		pool := core.NewGasPool(header.GasLimit)
+		contextBlock := core.NewEVMBlockContext(header, window{h.cfg, h.headers[:i+2]}, &header.Coinbase)
+		evm := vm.NewEVM(contextBlock, s, h.cfg, vm.Config{Tracer: &tracing.Hooks{OnOpcode: m.record}})
+		signer := types.MakeSigner(h.cfg, header.Number, header.Time)
+		var txs types.Transactions
+		var receipts types.Receipts
+		var gas uint64
+		for j, e := range b.Entries {
+			var tx types.Transaction
+			check(tx.UnmarshalBinary(e.Raw) == nil && tx.Hash() == e.Txid && tx.Type() <= 2 && tx.Protected() && tx.ChainId().Cmp(h.cfg.ChainID) == 0 && tx.Value().Sign() == 0, "trial transaction")
+			from, err := types.Sender(signer, &tx)
+			check(err == nil && !allowed[from], "signed sender")
+			if i < 4 {
+				if i == 0 {
+					creator = from
+				}
+				check(from == creator, "creator")
+				verifyCreation(i, &tx, contracts, meta[roles[i]])
+				contracts[i] = crypto.CreateAddress(from, tx.Nonce())
+				allowed[contracts[i]] = true
+			} else {
+				check(tx.To() != nil && allowed[*tx.To()], "unsupported trial destination")
+			}
+			// The original world trie is unavailable. Only give transaction senders
+			// local gas headroom. No contract is prefunded and no nonce is invented.
+			if !funded[from] {
+				check(s.GetNonce(from) == 0 && len(s.GetCode(from)) == 0, "sender not empty")
+				s.SetBalance(from, uint256.NewInt(1).Lsh(uint256.NewInt(1), 120), tracing.BalanceChangeUnspecified)
+				funded[from] = true
+			}
+			check(tx.Gas() <= 100000000 && tx.GasFeeCap().BitLen() <= 80, "transaction bounds")
+			s.SetTxContext(tx.Hash(), j, uint32(j+1))
+			got, _, err := core.ApplyTransaction(context.Background(), evm, pool, s, header, &tx)
+			if err != nil {
+				panic(fmt.Sprintf("transaction at %d/%d: %v", i+1, j, err))
+			}
+			gas += got.GasUsed
+			r.Gas += got.GasUsed
+			claimed := e.Receipt
+			check(claimed != nil && claimed.TxHash == tx.Hash() && claimed.BlockHash == header.Hash() && claimed.BlockNumber != nil && claimed.BlockNumber.Cmp(header.Number) == 0 && claimed.TransactionIndex == uint(j) && claimed.GasUsed == got.GasUsed && claimed.CumulativeGasUsed == gas, "receipt position or gas")
+			check(claimed.ContractAddress == got.ContractAddress && claimed.Type == tx.Type(), "receipt identity")
+			a, ae := claimed.MarshalBinary()
+			z, ze := got.MarshalBinary()
+			check(ae == nil && ze == nil && bytes.Equal(a, z), "independent receipt bytes")
+			if i < 4 {
+				check(got.Status == 1 && got.ContractAddress == contracts[i], "creation output")
+			}
+			txs = append(txs, &tx)
+			receipts = append(receipts, got)
+			check(r.Gas <= 500000000, "actual trial gas")
+			r.Transactions++
+			if got.Status == 0 {
+				r.Reverted++
+				continue
+			}
+			for _, log := range got.Logs {
+				if log.Address == contracts[1] && len(log.Topics) == 4 && log.Topics[0] == transfer {
+					t := log.Topics
+					id := t[3]
+					old, to := common.BytesToAddress(t[1][:]), common.BytesToAddress(t[2][:])
+					check(owners[id] == old && to != (address{}), "transfer chain")
+					if old == (address{}) {
+						check(tx.To() != nil && *tx.To() == contracts[1] && names[id] == "", "direct mint")
+						names[id] = registration(&tx, id)
+					}
+					if old != to {
+						epochs[id]++
+					}
+					owners[id] = to
+					r.OwnerChanges = append(r.OwnerChanges, change{i + 1, id, old, to})
+				}
+				if log.Address == contracts[2] && len(log.Topics) == 4 && log.Topics[0] == publish {
+					id := log.Topics[2]
+					check(names[id] != "", "publication account")
+					seq++
+					posts[id] = append(posts[id], readPost(log, seq, id, i+1, owners[id], epochs[id]))
+				}
+			}
+		}
+		check(gas == header.GasUsed && types.DeriveSha(txs, trie.NewStackTrie(nil)) == header.TxHash, "transaction root or block gas")
+		check(types.DeriveSha(receipts, trie.NewStackTrie(nil)) == header.ReceiptHash, "receipt root")
+	}
+	head := h.headers[len(p.Blocks)]
+	rules := h.cfg.Rules(head.Number, true, head.Time)
+	root, err := s.Commit(rules, uint64(len(p.Blocks)))
+	check(err == nil, "ephemeral state")
+	s, err = state.New(root, database)
+	check(err == nil, "materialization")
+	for i, addr := range contracts {
+		checkRuntime(s.GetCode(addr), meta[roles[i]])
+		r.Roots[roles[i]] = confirm(m, s, addr, p.Accounts[i], head.Root)
+		r.Accounts++
+		r.Canonical[roles[i]] = s.GetStorageRoot(addr)
+	}
+	r.reconcile(s, contracts, names, owners, epochs, posts)
+	check(s.Error() == nil, "state read")
+	return r
+}
+func main() {
+	defer func() {
+		if reason := recover(); reason != nil {
+			fmt.Fprintln(os.Stderr, "INCOMPLETE.", reason)
+			os.Exit(1)
+		}
+	}()
+	check(len(os.Args) == 4 || len(os.Args) == 5, "use HEIGHT HEAD BUILD_LOCK [USERNAME] < RANGE")
+	n, err := strconv.Atoi(os.Args[1])
+	check(err == nil && n >= 4 && n <= 4096, "height")
+	var end hash
+	check(end.UnmarshalText([]byte(os.Args[2])) == nil, "tip")
+	lock, err := os.ReadFile(os.Args[3])
+	check(err == nil && sha(lock) == buildPin, "funded build lock")
+	var meta map[string]artifact
+	decode(lock, &meta)
+	data, err := io.ReadAll(io.LimitReader(os.Stdin, 16<<20+1))
+	check(err == nil && len(data) <= (16<<20), "bounded archive")
+	var p packet
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	check(decoder.Decode(&p) == nil && decoder.Decode(new(any)) == io.EOF, "packet")
+	r := reconstruct(p, binding(p, n, end), meta)
+	b, err := json.Marshal(r)
+	check(err == nil, "normalization")
+	result := outcome{Scope: "LOCAL_CONTRACT_REPLAY", Verified: r, Digest: sha(b)}
+	if len(os.Args) == 5 {
+		name := os.Args[4]
+		_, ok := r.Names[name]
+		check(validName.MatchString(name) && ok, "no verified match in trial range")
+		result.Match = name
+	}
+	check(json.NewEncoder(os.Stdout).Encode(result) == nil, "report")
+}

@@ -1,0 +1,94 @@
+{
+  "scope": "LOCAL_RANGE_ONLY",
+  "source": "PR #88, expected.json, nightjar at the two retained ends. Separate full replay digests for this fixture.",
+  "cases": [
+    {
+      "height": 97,
+      "tip": "0xf04a0ff6937fd60bc1a8c365b361d3817ba9788f09f3b058eb4a37795ca5ea9e",
+      "transactions": 25,
+      "reverted": 2,
+      "originalName": {
+        "block": 97,
+        "credit": "110900000000000000000000",
+        "direct": "27600000000000000000000",
+        "epoch": "2",
+        "pending": "0",
+        "rewards": "13400000000000000000000",
+        "stake": "100000000000000000000",
+        "walletNonce": "1",
+        "walletTokens": "0",
+        "holder": "wallet"
+      },
+      "posts": [
+        [
+          17,
+          "1",
+          "The watch begins."
+        ],
+        [
+          25,
+          "2",
+          "A new keeper."
+        ]
+      ],
+      "allNamesDigest": "d689404b90e5e7382458e802da3d17637eb0099da7ae68ae25009c7f1a89ca33",
+      "secondName": {
+        "Credit": "33900000000000000000000",
+        "Direct": "0",
+        "Epoch": "1",
+        "Pending": "5000000000000000000000",
+        "Rewards": "10000000000000000000000",
+        "Stake": "100000000000000000000"
+      },
+      "totals": [
+        "144800000000000000000000",
+        "200000000000000000000",
+        "145000000000000000000000"
+      ]
+    },
+    {
+      "height": 170,
+      "tip": "0x3c1061154ab69fdac63aa7524f17c0f9211f68088469f86b4300ae544a4253e2",
+      "transactions": 29,
+      "reverted": 2,
+      "originalName": {
+        "block": 170,
+        "credit": "0",
+        "direct": "27600000000000000000000",
+        "epoch": "2",
+        "pending": "0",
+        "rewards": "13400000000000000000000",
+        "stake": "0",
+        "walletNonce": "3",
+        "walletTokens": "111000000000000000000000",
+        "holder": "wallet"
+      },
+      "posts": [
+        [
+          17,
+          "1",
+          "The watch begins."
+        ],
+        [
+          25,
+          "2",
+          "A new keeper."
+        ]
+      ],
+      "allNamesDigest": "46d028827ca2c0ef6532dbb72103d60cbfca559933f161291e2af1762211032e",
+      "secondName": {
+        "Credit": "0",
+        "Direct": "0",
+        "Epoch": "1",
+        "Pending": "0",
+        "Rewards": "10000000000000000000000",
+        "Stake": "0"
+      },
+      "totals": [
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ]
+}
