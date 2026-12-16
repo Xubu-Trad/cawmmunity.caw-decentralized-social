@@ -1,0 +1,51 @@
+{
+  "scope": "RECENT_RELATIVE_TO_CALLER_ROOT",
+  "schema": "caw/sepolia/dual-path/1",
+  "network": 11155111,
+  "fingerprint": "85001ce00abe3316653afd27116a5f0d54fe34e3a38c606b5d75513cf4c5b3d5",
+  "prior": {
+    "slot": 11800064,
+    "root": "0xb06ed9b7f9950036a9bcb2276aef3921d53a0498228dc14c9d1609a32dc68211"
+  },
+  "observedAt": 1797443451,
+  "checkpoint": 11809088,
+  "beacon": "0x39625554584d2cbfdfbdb6a8cf8e19c39a245e610cc54df0d9c197d10822129a",
+  "parentHash": "0x87f8c4ee6460457097bdafbff3c26fef2fccc8466a3633f19c0c0fbc842ba2e0",
+  "execution": 12350899,
+  "priorRoute": [
+    12350899,
+    12342708,
+    12342548
+  ],
+  "carry": [],
+  "rotations": [
+    {
+      "from": 1440,
+      "to": 1441,
+      "signatureSlot": 11796545,
+      "participants": 499,
+      "finalizedSlot": 11796480,
+      "finalizedRoot": "0x2be55a2263c53e3dfbe0778e8cabf02f1aa67ce03c83cb673799a82ae1b2ed69"
+    }
+  ],
+  "signedSlot": 11809088,
+  "signedRoot": "0x39625554584d2cbfdfbdb6a8cf8e19c39a245e610cc54df0d9c197d10822129a",
+  "signatureSlot": 11809153,
+  "participants": 456,
+  "geth": {
+    "start": 9032384,
+    "root": "0x48a89c9ea7ba19de2931797974cf8722344ab231c0edada278b108ef74125478",
+    "periods": 339,
+    "minParticipants": 365,
+    "segments": 34,
+    "historyInput": "63263f8892d952a01c9b32398c4403794ba2fad1bea63d6360129986941af79c"
+  },
+  "verifiedAncestry": true,
+  "signaturesAgree": true,
+  "initialTrustEstablished": false,
+  "offlineProofOfTLS": false,
+  "distinctOperatorsProved": false,
+  "signingEnabled": false,
+  "fundedDeployment": false,
+  "publicTransactions": false
+}

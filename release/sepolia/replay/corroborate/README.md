@@ -41,3 +41,5 @@ node "$a/witness.mjs" current "$CHOICE" "$out/periods" "$out/new" "$PIN"
 Both times are measured from beacon slot time. Collection requires a checkpoint within one hour and a five-minute observation interval. Reopening with `current` enforces the one-hour limit at the end of verification. Unavailable transitions, skipped required slots, nonadjacent parents, missing evidence, changed TLS keys, stale observations or disagreement stop the check. Discard partial results. Never use a historical success to skip the current check.
 
 The fingerprint binds bytes after collection. It cannot prove the earlier TLS conversation offline. A new operator must independently establish the starting root and assess the sources, clock and weak-subjectivity assumptions. The example does not prove an unaided trust bootstrap, recover a public funded CAW account, replay a full Sepolia execution block or grant public acceptance.
+
+[Continue to checkpoint-linked receipt recovery](LINEAGE.md) for the separate complete two-block execution experiment.

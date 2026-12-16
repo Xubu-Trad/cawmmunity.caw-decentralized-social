@@ -1,0 +1,122 @@
+{
+  "checked": {
+    "scope": "CHECKPOINT_LINKED_HISTORICAL_RECEIPTS",
+    "network": 11155111,
+    "checkpoint": "85001ce00abe3316653afd27116a5f0d54fe34e3a38c606b5d75513cf4c5b3d5",
+    "slot": 11809088,
+    "beacon": "0x39625554584d2cbfdfbdb6a8cf8e19c39a245e610cc54df0d9c197d10822129a",
+    "history": "98e46ad7ef75e3ede9f2b3cf691a4d785585ab8de1dbafa24cee6ed306bec0cf",
+    "route": [
+      12350899,
+      12342708,
+      12334517
+    ],
+    "links": [
+      {
+        "block": 12332195,
+        "hash": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+        "slot": 11789248,
+        "beacon": "0x9d647e34a1c402076a6f0a65ad6b9fc1539ffebb7a4583cb4e44251b6591dd5e",
+        "before": "0xfb3217d50377fda4cb8366b04bcd21bbffde470e4e1c9db875954f26fb0cda3b",
+        "after": "0xd045337c7a3924d2bcac1829ffb32a67fa6e44894b17b0188e3cec142ad24170",
+        "transactionsRoot": "0x5056144c5cb7f590917c06ef8e6234d5541be7eee0d581f9e3940eedf644d9a3",
+        "receiptsRoot": "0x5608cf435c531a6a2fea1a5253702688c91f2d254cc9539ab638c25bcc7d04d1",
+        "blockGas": "44160390",
+        "transactions": 105,
+        "successful": 101,
+        "reverted": 4,
+        "logs": 285,
+        "orderedSha256": "7999b7ba5ddf5ec2dfd6498066ae2822de094a6a8291e615b5cf9f4aeaff5af4"
+      },
+      {
+        "block": 12333044,
+        "hash": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4",
+        "slot": 11790144,
+        "beacon": "0xc888099c6b78b84173a6ddde493586fd36a4adf256d1e52a90f015f5e9b0ce0e",
+        "before": "0xa9a3362f8bb218e8b7df148c69f6edf43a906ce3416299784c0939b4146322c6",
+        "after": "0x4b211d946d00923c2a317295343235d2eedd285108504b618649fbe5f587e5af",
+        "transactionsRoot": "0x6f35e44c60e1355f9c02a548ee782e250fd6ed48973a28a4611f6d5ee4863c91",
+        "receiptsRoot": "0x5474c6413a3982b34bb7c3203f2c79465402fa296dfa5d0f3ce64d0e01f39300",
+        "blockGas": "18720599",
+        "transactions": 117,
+        "successful": 114,
+        "reverted": 3,
+        "logs": 343,
+        "orderedSha256": "cb6383edc94c1e7c419d775cc64f9673ba4d8ab838c1135912a17bd13b943423"
+      }
+    ],
+    "counts": {
+      "transactions": 222,
+      "successful": 215,
+      "reverted": 7,
+      "logs": 628
+    },
+    "receiptReaders": [
+      "Geth",
+      "EELS"
+    ],
+    "historyReaders": [
+      "JavaScript",
+      "Geth"
+    ],
+    "executionCheck": "Ethrex",
+    "payloadBinary": "bb40d59c656bb707fcbd146fd2eb2d1e6a5b8792f24618fa8188517cb5defeaf",
+    "candidate": {
+      "height": 12333074,
+      "hash": "0x6d2696e1605cd586e768b17bb2a22ecdc62bb278a11db272af8e2a72ca132ebb",
+      "derivedProof": "ca9d55b606ae2ca220b9cba7ba1d3ebc67eeac2ca218b17a125a1c08e7da9758"
+    },
+    "donorExecutionVerified": false,
+    "providerReceiptsUsed": false,
+    "initialTrustEstablished": false,
+    "archiveIndependenceEstablished": false,
+    "fundedAccountRecovered": false,
+    "signingEnabled": false,
+    "publicTransactions": false,
+    "publicActivation": false,
+    "currentCheckpointUsable": false
+  },
+  "controls": {
+    "refused": 37,
+    "cases": [
+      "unverified chain",
+      "duplicate header",
+      "unverified result",
+      "provider receipts",
+      "skipped refusal check",
+      "reordered examples",
+      "missing history",
+      "different total",
+      "12332195 changed hash",
+      "12332195 changed transactionsRoot",
+      "12332195 changed receiptsRoot",
+      "12332195 changed parentRoot",
+      "12332195 changed stateRoot",
+      "12332195 receipts engine",
+      "12332195 gas",
+      "12332195 transaction count",
+      "12332195 changed outcome counts",
+      "12332195 changed beacon",
+      "12332195 alternative child",
+      "12333044 changed hash",
+      "12333044 changed transactionsRoot",
+      "12333044 changed receiptsRoot",
+      "12333044 changed parentRoot",
+      "12333044 changed stateRoot",
+      "12333044 receipts engine",
+      "12333044 gas",
+      "12333044 transaction count",
+      "12333044 changed outcome counts",
+      "12333044 changed beacon",
+      "12333044 alternative child",
+      "alternate donor",
+      "donor from outside the proof",
+      "source header mismatch",
+      "supplement against the wrong state",
+      "donor execution claimed",
+      "funded result claimed",
+      "activation claimed"
+    ],
+    "acceptedBeforeAndAfter": true
+  }
+}
