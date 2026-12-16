@@ -37,11 +37,15 @@ The destination is a system others can reproduce and operate without Xubu's acco
 
 ## Where the build stands
 
-**12 December 2026 · Website alpha live · Funded accounts running locally · Public Sepolia blocked**
+**16 December 2026 · Website alpha live · Funded accounts local · Public Sepolia blocked**
+
+[Current roadmap](docs/ROADMAP.md) · [Compare implementations](docs/IMPLEMENTATION_COMPARISON.md) · [Try the archive check without a funded trial](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/1c72bd6c43b20b41db8c33223814076bd7c45b94/release/sepolia/replay/block-range/parts/README.md#first-check-for-someone-without-a-trial-archive)
+
+The [public sites](https://cawmmunity.codes/) now put **Explore** at the lower right of each illustrated banner. Drag the seal, or choose **Move** and tap a destination. You can also move it with the arrow keys. **Reset position** restores the default. Each site remembers placement for the current theme in your browser.
 
 You can read the [Journal](https://cawmmunity.tech/#journal) without an account. Sign in with ChatGPT to choose a website name, share pictures, follow someone or reply on the [Boards](https://cawmmunity.tech/#boards). Posts are public, including discussions on the Whispers board. A website name stays in the hosting database. It costs no CAW and reserves no NFT.
 
-The new default, **The Moonlit Vale**, follows twelve landscapes from the workshop garden to the cathedral. Open **Theme** to return to a character collection or save your own cover. [Preview the landscapes](https://cawmmunity.tech/?theme=vale#boards) · [See the original Dream](https://cawmmunity.tech/?theme=dream)
+The default, **The Moonlit Vale**, follows twelve landscapes from the workshop garden to the cathedral. Open **Theme** to return to a character collection or save your own cover. [Preview the landscapes](https://cawmmunity.tech/?theme=vale#boards) · [See the original Dream](https://cawmmunity.tech/?theme=dream)
 
 | [The lamplit crossing](https://cawmmunity.tech/?theme=vale#boards/crossing) | [The archives](https://cawmmunity.tech/?theme=vale#boards/archive) |
 | --- | --- |
@@ -49,7 +53,7 @@ The new default, **The Moonlit Vale**, follows twelve landscapes from the worksh
 
 ### What happens when a username changes hands?
 
-The [research checkout](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/bcc12d85cbf25e247ce39b58ae5bcf39ae42afaa) contains the funded app and rehearsal. This update to `main` changes documentation and illustrations only.
+The [research checkout](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/bcc12d85cbf25e247ce39b58ae5bcf39ae42afaa) contains the funded app and rehearsal. Follow the [current recovery code](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/1c72bd6c43b20b41db8c33223814076bd7c45b94/release/sepolia/replay/block-range/parts/README.md) on the review branch.
 
 We followed **@nightjar** through a transfer on two local Anvil nodes. The first post still identified its original writer. When another user liked and reCAWed that post after the sale, the 6,000 test CAW went to the account under its new owner.
 
@@ -68,7 +72,9 @@ The second node replayed all 29 signed transactions, including a rejected withdr
 
 ### What still needs an independent check?
 
-The [Sepolia package](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/bcc12d85cbf25e247ce39b58ae5bcf39ae42afaa/release/sepolia/README.md) now pins the test token, username registry, funded ledger, wallet and browser sources. Public addresses and RPCs are empty. The next useful review is a fresh build by another operator. Compare the balances and rejection results above, record your tools and report any difference, including steps you could not run.
+The next question is whether an operator with **independently retained history** can recover a funded username while the original builder is offline. Our latest reader reconstructed two local histories from partial exports and four end proofs per trial. [Geth and Python](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/1c72bd6c43b20b41db8c33223814076bd7c45b94/release/sepolia/replay/block-range/eels/README.md) agreed at eleven heights on each history. Both histories still share an operator.
+
+[ahdmesh](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/88#issuecomment-7760307042) independently reproduced an earlier local handoff. [WD-27](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/96#issuecomment-7778197677) reproduced 222 historical Sepolia receipts. Independent custody of the new funded ranges is still open. If you can run [the new check](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/1c72bd6c43b20b41db8c33223814076bd7c45b94/release/sepolia/replay/block-range/parts/README.md), share your revision, the input sources, the result digests or the first missing record. Keep trial transactions, proof files and personal data private.
 
 Public deployment also needs independent checkpoint and finality evidence, review of the [unresolved economic rules](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/bcc12d85cbf25e247ce39b58ae5bcf39ae42afaa/sources/SPEC_CONFLICTS.md) and an agreed release decision. Use test data only.
 

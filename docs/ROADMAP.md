@@ -1,3 +1,29 @@
+# Community.CAW roadmap
+
+**16 December 2026 · Hosted alpha public · Funded accounts local · Public protocol release blocked**
+
+Can another person recover a funded name and its history if the first builder disappears? That is the first test. We judge each feature by what the user can still do without the original interface, database, relay or developer.
+
+## Current priorities
+
+| Work | Evidence now | What would close the next step |
+| --- | --- | --- |
+| **1. Independent archive recovery** | [Two funded histories](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/1c72bd6c43b20b41db8c33223814076bd7c45b94/release/sepolia/replay/block-range/parts/README.md) survived loss of the original sources after export. Each reassembled from five block parts and two proof parts. Both were retained by one operator. | Another operator obtains a matching general history and the end hash independently. Shut down the builder, pick names after acquisition, reproduce the account and post digests, remove a segment, then repair it from a different holder. Identify the first unavailable record on failure. |
+| **2. Establish a starting point** | [Historical checkpoint work](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/1c72bd6c43b20b41db8c33223814076bd7c45b94/release/sepolia/replay/corroborate/WINDOW.md) and [six public blocks from replaceable providers](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/1c72bd6c43b20b41db8c33223814076bd7c45b94/release/sepolia/replay/block-range/parts/sepolia.json) exercise separate parts of the path. | Independently establish a recent starting checkpoint, record provenance and timing, advance it through restart and rotation, and bound recovery after a gap. Reject an expired, split or unsupported history. Two endpoints can share one operator. |
+| **3. Rebuild the social client** | [Offline search](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/1c72bd6c43b20b41db8c33223814076bd7c45b94/release/sepolia/replay/block-range/parts/browse.mjs) replays the records and keeps each post's original writer separate from the current owner. | Make bookmarks and text, handle and hashtag searches optional on the device. Drop the index and rebuild it in a second client. Preserve post identities across transfer and remove stale results after reorganization. Keep website records separate from protocol evidence. |
+| **4. Make write paths replaceable** | [Browser and relay adapter](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/1c72bd6c43b20b41db8c33223814076bd7c45b94/release/sepolia/browser/adapter/README.md) and [the funded rehearsal](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/1c72bd6c43b20b41db8c33223814076bd7c45b94/release/sepolia/funded-rehearsal.md) are scoped tests. | Demonstrate relay replacement and a route around a censoring operator, with exact charge, recipient, action, scope, expiry and resulting state visible. Test previous owners, replay across deployments, wallet compatibility and interruptions. No public signing is enabled. |
+| **5. Agree on rules and release** | The [open decisions](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/1c72bd6c43b20b41db8c33223814076bd7c45b94/sources/SPEC_CONFLICTS.md) preserve disagreements. | Resolve registration and the zero-address burn, cost and allocation conflicts, staking and rounding, character counting, transferable message history and migration. Publish the exact candidate, operator powers, failure cases, reproduction reports and dissent. Require independent review and an explicit agreement before release. |
+
+[Comparison, feature choices and test criteria](IMPLEMENTATION_COMPARISON.md) · [Independent review of the earlier local handoff](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/88#issuecomment-7760307042) · [Independent review of two public receipt sets](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/96#issuecomment-7778197677)
+
+The [manifesto](https://github.com/cawdevelopment/manifesto/blob/main/README.md) governs protocol design. The [recovered second message](https://github.com/Xubu-Trad/caw-lab/blob/canon/layers/R2-020_hex_transposition/MESSAGE.md) describes joint development, peer review and agreement to release. This plan proposes work for review. It grants no authority, changes no fees and activates no contracts. There is no completion percentage.
+
+---
+
+## Earlier engineering record
+
+The dated entries below preserve prior findings and historical priorities. Use the table above for current work.
+
 ## Current application priority — November 12, 2026
 
 The local console now publishes real unpaid posts from the current account owner, preserves historical authors across handoff, and retains existing withdrawal accounting. Next bind this posting history to the existing authenticated readers and obtain independent reproduction of the full journey. Paid posting remains a separately reviewed accounting integration; no economics conflict is silently resolved. Actual wallet-extension compatibility, public registration/economics and deployment gates remain open.
