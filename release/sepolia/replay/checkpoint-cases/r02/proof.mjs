@@ -94,8 +94,8 @@ export async function check({plan,parent,bootstrap,tipRecord,pairs}){
     publicCawDeploymentVerified:false,deploymentEnabled:false,signingEnabled:false};
 }
 
-export async function full(periods){
-  const r=await check(inputs());
+export async function full(periods,data=inputs()){
+  const r=await check(data);
   const earlier=await signed(periods);
   assert.ok(earlier.committeeHistoryChecked);
   assert.deepEqual(earlier.points[0],tip);

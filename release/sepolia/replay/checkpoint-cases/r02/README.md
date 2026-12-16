@@ -35,6 +35,31 @@ node "$d/proof.mjs" signed "$periods"
 
 The JavaScript run checks the account, trie paths, adjacent execution headers, bootstrap committee and original BLS update. Its 17 negative cases include a missing response, an incorrect branch, substituted data, changed header, wrong observation clock and invalid signature. Go Ethereum rehashes the middle header, checks the history account code and storage root, then verifies both storage paths in each response. The Go check rejects another header, duplicate key, substituted value and shortened proof for both providers. It does not re-execute a block or select a checkpoint.
 
+## Carry this checkpoint through execution and recovery
+
+[The replay](recover.mjs) uses both middle-block responses as a check on that one shared path. It takes the first verified proof in the configured order to reconstruct the block. It does not vote on results or switch to a different trust rule. The replay needs the original signed update, aligned committee batches, a matching execution witness and the historical Geth assumption. [The receipt and account instructions](../../accounts/README.md) describe the tools. Build the locked Geth reader, Ethrex host and EELS 21.0.7 with CPython 3.12. Provide the absolute paths in `CAW_ETHREX`, `CAW_EELS_SOURCE` and `CAW_EELS_PYTHON`. Pin your independently built Ethrex binary and record its digest separately. The binary digest in [the recorded output](recovered.json) belongs to this particular build.
+
+~~~sh
+export CAW_ETHREX_SHA256=$(sha256sum "$CAW_ETHREX" | cut -d' ' -f1)
+node --test --test-concurrency=1 "$d"/*.test.mjs "$d"/../verify.test.mjs
+node "$d/recover.mjs" "$periods" "$CAW_ONBOARD_INPUTS/stateless/12332195.ssz" > "$work/r02-replayed.json"
+~~~
+
+Use a new output file. Check the return status before reading the JSON. The SSZ SHA-256 must be `12ee99a151bb96ca27ecf26e8e7959a1daa717cb1c83fb233f2576f62956ed73`. To reproduce without archived answers, [recover.mjs](recover.mjs) does the following.
+
+1. Repeat the longer signed check above. Reuse those very same inputs to enroll the later observer in observation mode. Check its execution header. Create a new temporary directory and reconstruct block 12,332,195 there.
+2. Check the execution with Geth, Ethrex and EELS. Compare the ordered bytes of **105 consensus receipts** with Geth and EELS. **101 succeeded, 4 reverted, 285 logs**. Ethrex does not provide the second receipt comparison.
+3. Start recovery with an absent archive. The first result must be `INCOMPLETE`. The second source is the locally reconstructed archive. Check the observer fingerprint, execution history and transcript.
+4. Verify the parent header against the authenticated child. Repeat the beacon contract reads from the witness in EELS. Compare one account proof before and one after, with four storage values in total. Only then check regression digests for this sample.
+
+| Comparison | SHA-256 |
+|---|---|
+| Ordered receipts | `7999b7ba5ddf5ec2dfd6498066ae2822de094a6a8291e615b5cf9f4aeaff5af4` |
+| Reconstructed reads | `b18d3d75d1eb222e8a056ac76c1651b97ff1faa91a59b2d9bb35fdbf8ed1dafd` |
+| Ordered before and after answers | `eebaa76ec31aadd6c019b57541a095a0086db7b5da47e8db232617984b6a187e` |
+
+[Regression tests](recover.test.mjs) include altered or incomplete summaries. They check reported invariants. The historical replay itself is a separate command and must be run to claim execution. A matching JSON file on its own proves no computation. This one case covers a beacon contract on historical Sepolia. The witness, batches and signed update were locally retained. The two directories are under one operator. No independent archive, new trust root, CAW contract state, asset recovery, signing or deployment is established here.
+
 ## Repeat the lookup on another archive
 
 On 15 December 2026 in New York, queries to `https://sepolia.rpc.thirdweb.com` and `https://rpc.sepolia.ethpandaops.io` returned Ethereum Sepolia chain ID `0xaa36a7` and the two proof objects. Use a public read-only endpoint of your own choosing. Request the exact block by hash and both 32-byte keys. The query has no wallet or account credentials.
