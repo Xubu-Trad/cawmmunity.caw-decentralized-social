@@ -102,7 +102,7 @@ def target(row,src,width,site):
   choice.click()
   expect(dialog).to_be_hidden()
   expect(page.locator('html')).to_have_attribute('lang',lang)
-  expect(page.locator('html')).to_have_attribute('dir','rtl' if lang=='fa' else 'ltr')
+  expect(page.locator('html')).to_have_attribute('dir','rtl' if lang in ['ar','fa','he','ur'] else 'ltr')
   expect(selector).to_be_focused()
   if lang!='en':expect(page.locator('header .translation-flag')).to_be_visible()
  try:
@@ -125,6 +125,45 @@ def target(row,src,width,site):
   expect(root).to_have_attribute('data-frame','orb')
   expect(dest).to_be_hidden()
   expect(gate).to_be_visible()
+  assert page.locator('header .choose-language bdi').evaluate("el=>el.offsetWidth>=22 && parseFloat(getComputedStyle(el).fontSize)>=14"),'Language control is not readable'
+  if os.getenv('ALL_LANGUAGES')=='1':
+   expectedCodes=["en","fa","es","ja","ar","zh-Hans","zh-Hant","ko","ru","tr","pt","fr","de","it","hi","ur","bn","id","vi","th","fil","uk","nl","pl","el","he","ro","ms","sw"]
+   row['languages']={}
+   selector=page.locator('header .choose-language')
+   selector.click()
+   expect(page.locator('#language-sheet [data-pick]')).to_have_count(len(expectedCodes))
+   search=page.locator('#language-search')
+   search.fill('فارسی')
+   expect(page.locator('#language-sheet [data-pick]')).to_have_count(1)
+   page.keyboard.press('Escape')
+   for code in expectedCodes[1:]+['en']:
+    language(code)
+    page.evaluate('document.fonts.ready')
+    page.evaluate('()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')
+    data=page.evaluate("""()=>{
+     const el=s=>document.querySelector(s)
+     const rect=s=>el(s).getBoundingClientRect()
+     const brand=rect('#gate .brand'),prefs=rect('#gate .preferences')
+     const lang=rect('#gate .choose-language bdi'),flag=rect('#gate .translation-flag')
+     const nav=el('#gate .choose-language bdi')
+     return {overflow:document.documentElement.scrollWidth-innerWidth,
+       header:el('#gate').offsetHeight,
+       headerOverlap:Math.min(brand.right,prefs.right)-Math.max(brand.left,prefs.left)>1&&Math.min(brand.bottom,prefs.bottom)-Math.max(brand.top,prefs.top)>1,
+       langCut:lang.x<0||lang.right>innerWidth||nav.scrollWidth>nav.clientWidth+1,
+       draftCut:flag.x<0||flag.right>innerWidth||flag.bottom>el('#gate').getBoundingClientRect().bottom+3,
+       saved:localStorage.getItem('caw.language.v1'),
+       title:el('#main h1').innerText, label:nav.innerText,flag:el('#gate .translation-flag').innerText}
+    }""")
+    row['languages'][code]=data
+    data['ok']=bool(data['overflow']<=1 and not (data['langCut'] or data['draftCut'] or data['headerOverlap']) and data['saved']==code and data['label'].strip() and data['title'].strip() and (code=='en' or data['flag'].strip()))
+    if not data['ok'] or (code in ['ar','zh-Hans','hi','id','de','sw','ur','bn','ko'] and width==390):
+     if row['engine']=='chromium':
+      page.screenshot(path=out/f'{site}-{width}-{code}-switch.jpg',quality=88,animations='disabled')
+   problems=[code for code,x in row['languages'].items() if not x['ok']]
+   assert not problems,problems
+   assert not errors and not blocked,(errors,blocked)
+   row['result']='PASS'
+   return
   shot('home')
   gate.click()
   expect(dest).to_be_visible()

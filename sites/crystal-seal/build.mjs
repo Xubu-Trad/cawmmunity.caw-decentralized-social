@@ -1,3 +1,4 @@
+import {installDrafts} from './catalogs.mjs';
 // Run on the verified, paired Lantern Green output. No remote calls or deployment.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -28,7 +29,7 @@ const entries = read(join(base,'preview/SHA256SUMS'),parent.inventory).toString(
 assert.equal(entries.length,204);
 const text = JSON.parse(asset('labels.json'));
 const css = asset('frame.css'), js = asset('seal.js');
-const edition = 'Reading 8 · Crystal seal';
+const edition = 'Reading 9 · Many voices';
 const stamp = edition+' · '+revision.slice(0,10)+' · 2026-12-16';
 const previous = parent.stamp;
 assert.equal(previous, 'Reading 7 · Lantern Green · e01957bcea · 2026-12-16');
@@ -40,7 +41,8 @@ for (const cat of Object.values(text)) {
 const release = {
   edition,stamp,revision,base:parent.inventory,parentRevision:parent.revision,mode:'paired',
   publicTransactions:false,live:false,translations:'draft',sites:[],changed:[],
-  source:Object.fromEntries(['seal.js','frame.css','labels.json','build.mjs','opener.html']
+  source:Object.fromEntries(['seal.js','frame.css','labels.json','build.mjs','opener.html','catalogs.mjs',
+    ...readdirSync(join(here,'drafts')).sort().map(name=>'drafts/'+name)]
     .map(file=>[file,sha(asset(file))]))
 };
 const files = [];
@@ -74,6 +76,7 @@ function edit(name,s) {
       assert(ids.every(id=>!Object.hasOwn(cat,id)));
       Object.assign(cat,text[lang]);
     }
+    s=installDrafts(s,messages,asset);
     return s.replace(target[0],()=> 'const messages = '+JSON.stringify(messages)+';\n');
   }
   return s;
