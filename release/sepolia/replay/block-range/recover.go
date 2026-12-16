@@ -61,6 +61,7 @@ type block struct {
 	Entries []entry
 }
 type packet struct {
+	nodes    *nodeStore // binary reader only, never decoded from a JSON range
 	Schema   string
 	Blocks   []block
 	Accounts [][]hexutil.Bytes
@@ -103,7 +104,7 @@ func sha(b []byte) string         { v := sha256.Sum256(b); return hex.EncodeToSt
 func decode(data []byte, dst any) { check(json.Unmarshal(data, dst) == nil, "encoding") }
 func word(n uint64) hash          { return common.BigToHash(new(big.Int).SetUint64(n)) }
 func binding(p packet, height int, anchor hash) window {
-	check(p.Schema == "community.caw/local/block-range/1" && len(p.Blocks) == height && len(p.Accounts) == 4, "range")
+	check(p.Schema == "community.caw/local/block-range/1" && len(p.Blocks) == height && ((p.nodes == nil && len(p.Accounts) == 4) || (p.nodes != nil && len(p.Accounts) == 0)), "range")
 	config := *params.AllDevChainProtocolChanges
 	config.ChainID = big.NewInt(11155111)
 	config.PragueTime = nil
@@ -438,12 +439,16 @@ func reconstruct(p packet, h window, meta map[string]artifact) replay {
 			}
 			gas += got.GasUsed
 			r.Gas += got.GasUsed
-			claimed := e.Receipt
-			check(claimed != nil && claimed.TxHash == tx.Hash() && claimed.BlockHash == header.Hash() && claimed.BlockNumber != nil && claimed.BlockNumber.Cmp(header.Number) == 0 && claimed.TransactionIndex == uint(j) && claimed.GasUsed == got.GasUsed && claimed.CumulativeGasUsed == gas, "receipt position or gas")
-			check(claimed.ContractAddress == got.ContractAddress && claimed.Type == tx.Type(), "receipt identity")
-			a, ae := claimed.MarshalBinary()
-			z, ze := got.MarshalBinary()
-			check(ae == nil && ze == nil && bytes.Equal(a, z), "independent receipt bytes")
+			if p.nodes == nil {
+				claimed := e.Receipt
+				check(claimed != nil && claimed.TxHash == tx.Hash() && claimed.BlockHash == header.Hash() && claimed.BlockNumber != nil && claimed.BlockNumber.Cmp(header.Number) == 0 && claimed.TransactionIndex == uint(j) && claimed.GasUsed == got.GasUsed && claimed.CumulativeGasUsed == gas, "receipt position or gas")
+				check(claimed.ContractAddress == got.ContractAddress && claimed.Type == tx.Type(), "receipt identity")
+				a, ae := claimed.MarshalBinary()
+				z, ze := got.MarshalBinary()
+				check(ae == nil && ze == nil && bytes.Equal(a, z), "independent receipt bytes")
+			} else {
+				check(e.Receipt == nil && got.CumulativeGasUsed == gas, "RLP receipt reconstruction")
+			}
 			if i < 4 {
 				check(got.Status == 1 && got.ContractAddress == contracts[i], "creation output")
 			}
@@ -481,6 +486,7 @@ func reconstruct(p packet, h window, meta map[string]artifact) replay {
 		}
 		check(gas == header.GasUsed && types.DeriveSha(txs, trie.NewStackTrie(nil)) == header.TxHash, "transaction root or block gas")
 		check(types.DeriveSha(receipts, trie.NewStackTrie(nil)) == header.ReceiptHash, "receipt root")
+		check(types.MergeBloom(receipts) == header.Bloom, "receipt bloom")
 	}
 	head := h.headers[len(p.Blocks)]
 	rules := h.cfg.Rules(head.Number, true, head.Time)
@@ -490,14 +496,123 @@ func reconstruct(p packet, h window, meta map[string]artifact) replay {
 	check(err == nil, "materialization")
 	for i, addr := range contracts {
 		checkRuntime(s.GetCode(addr), meta[roles[i]])
-		r.Roots[roles[i]] = confirm(m, s, addr, p.Accounts[i], head.Root)
+		var nodes []hexutil.Bytes
+		if p.nodes == nil {
+			nodes = p.Accounts[i]
+		} else {
+			nodes = p.nodes.pathFor(head.Root, addr)
+		}
+		r.Roots[roles[i]] = confirm(m, s, addr, nodes, head.Root)
 		r.Accounts++
 		r.Canonical[roles[i]] = s.GetStorageRoot(addr)
+	}
+	if p.nodes != nil {
+		check(len(p.nodes.read) == len(p.nodes.values), "unused state nodes")
 	}
 	r.reconcile(s, contracts, names, owners, epochs, posts)
 	check(s.Error() == nil, "state read")
 	return r
 }
+
+// A second, offline input. The file contains consecutive Geth block RLPs
+// [1..end], not an application export. No receipts are supplied. The proof
+// store is an unordered stream of raw RLP account-trie nodes at one height.
+// Contract addresses, names and postings are discovered only during replay.
+type nodeStore struct {
+	values map[hash][]byte
+	read   map[hash]bool
+	path   []hexutil.Bytes
+}
+
+func (db *nodeStore) Get(key []byte) ([]byte, error) {
+	if len(key) != 32 {
+		return nil, fmt.Errorf("node key")
+	}
+	h := common.BytesToHash(key)
+	node, ok := db.values[h]
+	if !ok {
+		return nil, fmt.Errorf("missing archive node")
+	}
+	check(len(db.path) < 64, "proof length")
+	db.path = append(db.path, node)
+	db.read[h] = true
+	return node, nil
+}
+func (db *nodeStore) Has(key []byte) (bool, error) {
+	_, ok := db.values[common.BytesToHash(key)]
+	return ok && len(key) == 32, nil
+}
+func loadNodes(raw []byte) *nodeStore {
+	check(len(raw) > 0 && len(raw) <= 2<<20, "bounded proof store")
+	db := &nodeStore{values: map[hash][]byte{}, read: map[hash]bool{}}
+	for len(raw) > 0 {
+		_, rest, err := rlp.SplitList(raw)
+		n := len(raw) - len(rest)
+		check(err == nil && n > 0 && n <= 8192 && len(db.values) < 256, "proof store encoding")
+		node := raw[:n]
+		h := keccak(node)
+		check(db.values[h] == nil, "duplicate proof node")
+		db.values[h] = node
+		raw = rest
+	}
+	return db
+}
+func (db *nodeStore) pathFor(root hash, addr address) []hexutil.Bytes {
+	db.path = nil
+	leaf, err := trie.VerifyProof(root, crypto.Keccak256(addr[:]), db)
+	check(err == nil && len(leaf) > 0, "proof not available at requested height")
+	return db.path
+}
+
+// Authenticate the *entire* chain to an externally supplied tip, including
+// suffix blocks after the requested height. Then replay only the selected
+// prefix. The caller cannot specify its hash separately.
+func blockStream(raw, proof []byte, end int, anchor hash, at int) (packet, window) {
+	check(end >= 4 && end <= 4096 && at >= 4 && at <= end && len(raw) > 0 && len(raw) <= 16<<20, "RLP range")
+	var p packet
+	p.Schema = "community.caw/local/block-range/1"
+	p.nodes = loadNodes(proof)
+	for i := 0; i < end; i++ {
+		_, rest, err := rlp.SplitList(raw)
+		size := len(raw) - len(rest)
+		check(err == nil && size > 0 && size <= 2<<20, "block record")
+		var b types.Block
+		check(rlp.DecodeBytes(raw[:size], &b) == nil, "RLP block")
+		again, err := rlp.EncodeToBytes(&b)
+		check(err == nil && bytes.Equal(again, raw[:size]), "block round trip")
+		raw = rest
+		txs := b.Transactions()
+		check(len(txs) <= 128 && len(b.Uncles()) == 0 && b.Withdrawals() != nil && len(b.Withdrawals()) == 0, "local bodies")
+		check(types.DeriveSha(txs, trie.NewStackTrie(nil)) == b.Header().TxHash, "archived transaction root")
+		hdr, err := json.Marshal(b.Header())
+		check(err == nil, "header encoding")
+		row := block{Header: hdr}
+		for _, tx := range txs {
+			txBytes, err := tx.MarshalBinary()
+			check(err == nil && len(txBytes) > 0 && len(txBytes) <= 131072, "trial transaction size")
+			row.Entries = append(row.Entries, entry{Txid: tx.Hash(), Raw: txBytes})
+		}
+		p.Blocks = append(p.Blocks, row)
+	}
+	check(len(raw) == 0, "trailing block data")
+	chain := binding(p, end, anchor)
+	p.Blocks = p.Blocks[:at]
+	chain.headers = chain.headers[:at+1]
+	return p, chain
+}
+func boundedFile(path string, limit int) []byte {
+	f, err := os.Open(path)
+	check(err == nil, "input unavailable")
+	defer f.Close()
+	before, err := f.Stat()
+	check(err == nil && before.Mode().IsRegular() && before.Size() > 0 && before.Size() <= int64(limit), "input size")
+	data, err := io.ReadAll(io.LimitReader(f, int64(limit)+1))
+	check(err == nil && int64(len(data)) == before.Size(), "incomplete input")
+	after, err := f.Stat()
+	check(err == nil && after.Size() == before.Size() && before.ModTime() == after.ModTime(), "changed input")
+	return data
+}
+
 func main() {
 	defer func() {
 		if reason := recover(); reason != nil {
@@ -505,27 +620,47 @@ func main() {
 			os.Exit(1)
 		}
 	}()
-	check(len(os.Args) == 4 || len(os.Args) == 5, "use HEIGHT HEAD BUILD_LOCK [USERNAME] < RANGE")
-	n, err := strconv.Atoi(os.Args[1])
+	args := os.Args[1:]
+	stream := len(args) > 0 && args[0] == "--rlp"
+	if stream {
+		args = args[1:]
+		check(len(args) == 5 || len(args) == 6, "use --rlp END HEAD BUILD_LOCK AT NODES [USERNAME] < BLOCKS")
+	} else {
+		check(len(args) == 3 || len(args) == 4, "use HEIGHT HEAD BUILD_LOCK [USERNAME] < RANGE")
+	}
+	n, err := strconv.Atoi(args[0])
 	check(err == nil && n >= 4 && n <= 4096, "height")
 	var end hash
-	check(end.UnmarshalText([]byte(os.Args[2])) == nil, "tip")
-	lock, err := os.ReadFile(os.Args[3])
-	check(err == nil && sha(lock) == buildPin, "funded build lock")
+	check(end.UnmarshalText([]byte(args[1])) == nil, "tip")
+	lock := boundedFile(args[2], 1<<20)
+	check(sha(lock) == buildPin, "funded build lock")
 	var meta map[string]artifact
 	decode(lock, &meta)
 	data, err := io.ReadAll(io.LimitReader(os.Stdin, 16<<20+1))
 	check(err == nil && len(data) <= (16<<20), "bounded archive")
 	var p packet
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	check(decoder.Decode(&p) == nil && decoder.Decode(new(any)) == io.EOF, "packet")
-	r := reconstruct(p, binding(p, n, end), meta)
+	var h window
+	var query []string
+	scope := "LOCAL_CONTRACT_REPLAY"
+	if stream {
+		at, err := strconv.Atoi(args[3])
+		check(err == nil && at >= 4 && at <= n, "requested height")
+		p, h = blockStream(data, boundedFile(args[4], 2<<20), n, end, at)
+		query = args[5:]
+		scope = "LOCAL_RLP_CONTRACT_REPLAY"
+	} else {
+		decoder := json.NewDecoder(bytes.NewReader(data))
+		decoder.DisallowUnknownFields()
+		check(decoder.Decode(&p) == nil && decoder.Decode(new(any)) == io.EOF, "packet")
+		h = binding(p, n, end)
+		query = args[3:]
+	}
+	r := reconstruct(p, h, meta)
 	b, err := json.Marshal(r)
 	check(err == nil, "normalization")
-	result := outcome{Scope: "LOCAL_CONTRACT_REPLAY", Verified: r, Digest: sha(b)}
-	if len(os.Args) == 5 {
-		name := os.Args[4]
+	result := outcome{Scope: scope, Verified: r, Digest: sha(b)}
+	if len(query) == 1 {
+		name := query[0]
 		_, ok := r.Names[name]
 		check(validName.MatchString(name) && ok, "no verified match in trial range")
 		result.Match = name

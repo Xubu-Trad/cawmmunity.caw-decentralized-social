@@ -54,3 +54,38 @@ The standby test copies one packet into an otherwise empty folder and starts a l
 The ranges overlap. The longer one includes the first. Nightjar was registered at 7, daybreak at 13 and nightjar transferred at 20. Nightjar's posts at 17 and 25 have different historical writers. Daybreak's 5,000 pending reward at 97 is included in its 33,900 credit. The last state has zero pool credit and stake and retains the three public posts.
 
 The [standby result](standby-result.json) records read counts, rejected controls and digests. The local test used retained records from the original trial. A separate process is not a separately operated archive. Independent public custody, a real funded public deployment, global availability, access recovery and public acceptance remain open. F02 remains open. Do not substitute the [Sepolia checkpoint check](../corroborate) for a trusted anchor for this local trial.
+
+## Recover an older state from one later block anchor
+
+The `--rlp` path needs one end hash selected separately, the committed build lock, a plain concatenated [Geth block stream](https://pkg.go.dev/github.com/ethereum/go-ethereum/core/types#Block.EncodeRLP) from block 1 through that end and the unique, unordered RLP account-trie nodes for the four contracts at the requested height. The reader derives each address locally. The auxiliary file is a sequence of encoded nodes, without names, paths, account values supplied separately, receipts, logs or a trusted intermediate hash. A block export by itself does not contain those trie nodes.
+
+For this bounded fixture the end is 170. Verify the end hash independently. With the earlier setup commands and an already archived stream, run the following offline.
+
+```sh
+lock=release/sepolia/funded-build.json
+"$out/check" --rlp 170 "$LATE" "$lock" 97 "$EARLY_NODES" nightjar < "$BLOCKS"
+"$out/check" --rlp 170 "$LATE" "$lock" 170 "$LATE_NODES" daybreak < "$BLOCKS"
+python3 -B "$d/rlp_trial.py" "$out/check" "$lock" "$BLOCKS" "$EARLY_NODES" "$LATE_NODES" "$LATE" > "$out/observed.json"
+diff -u "$d/rlp-result.json" "$out/observed.json"
+```
+
+The reader checks each block's encoding, transaction trie and parent link through the trusted end, including the suffix after the requested height. It executes only the prefix. It derives the receipts and verifies the receipt root, total gas and bloom against the headers. It reconstructs the contract storage and binds the account fields, code and storage roots to the requested state root. A query for one name still checks all four contracts and reconstructs both names. Consumers should treat the report as containing the full trial.
+
+### Recreate the exact inputs from the retained range
+
+Only for fixture preparation, the following converter takes the previously collected ranges. It copies header and transaction bytes and takes the union of the proof nodes. It ignores all receipt fields and supplies no answer. Skip this conversion if an independent archive already holds these streams.
+
+```sh
+(
+  cd "$r/geth" &&
+  go build -mod=readonly -o "$out/convert" ../block-range/fixture/convert.go
+)
+BLOCKS="$out/full.rlp"
+EARLY_NODES="$out/early.nodes"
+LATE_NODES="$out/late.nodes"
+"$out/convert" blocks < "$out/late.json" > "$BLOCKS"
+"$out/convert" nodes < "$out/early.json" > "$EARLY_NODES"
+"$out/convert" nodes < "$out/late.json" > "$LATE_NODES"
+```
+
+[The recorded trial](rlp-result.json) used a single 163,317-byte range and 9 nodes (1,419 bytes) at each height. With no stored receipts or lookups, both digests matched the retained account, post and balance results. The 23 refusal checks include a broken suffix when requesting the earlier state. This exercise uses local test history and the same restricted execution model as above. It establishes neither third-party custody nor Sepolia ancestry, general world-state validation or control of an account. The archived data is intentionally separate from this source directory.

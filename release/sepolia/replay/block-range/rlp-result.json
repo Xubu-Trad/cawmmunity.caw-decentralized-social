@@ -1,0 +1,70 @@
+{
+  "scope": "LOCAL_RLP_TRIAL_ONLY",
+  "derivedFromRetainedTestHistory": true,
+  "trustedEnd": "0x3c1061154ab69fdac63aa7524f17c0f9211f68088469f86b4300ae544a4253e2",
+  "archiveSha256": "48377fee51e6089af38d8be4089c2303bfbf89de582e942afd925e317872877c",
+  "blocks": 170,
+  "blockBytes": 163317,
+  "storedReceipts": 0,
+  "lookupCalls": 0,
+  "independentlyOperated": false,
+  "authorityRecovered": false,
+  "externalCustodyEstablished": false,
+  "fullWorldState": false,
+  "publicFinality": false,
+  "states": [
+    {
+      "height": 97,
+      "transactions": 25,
+      "reverted": 2,
+      "head": "0xf04a0ff6937fd60bc1a8c365b361d3817ba9788f09f3b058eb4a37795ca5ea9e",
+      "digest": "d689404b90e5e7382458e802da3d17637eb0099da7ae68ae25009c7f1a89ca33",
+      "nodeBytes": 1419,
+      "nodes": 9,
+      "nodeSha256": "9e78a103560bbe5fdd968b305f620f98e5eb6c97c5f177030881b6fcbd1f17d4",
+      "reopened": [
+        "daybreak",
+        "nightjar"
+      ]
+    },
+    {
+      "height": 170,
+      "transactions": 29,
+      "reverted": 2,
+      "head": "0x3c1061154ab69fdac63aa7524f17c0f9211f68088469f86b4300ae544a4253e2",
+      "digest": "46d028827ca2c0ef6532dbb72103d60cbfca559933f161291e2af1762211032e",
+      "nodeBytes": 1419,
+      "nodes": 9,
+      "nodeSha256": "6c35694f43524fb33a78747555d52c88a28e7125431cb68a0bc7d1891368e2bf",
+      "reopened": [
+        "daybreak",
+        "nightjar"
+      ]
+    }
+  ],
+  "refused": [
+    "97 missing trie record",
+    "97 duplicate proof node",
+    "97 unrelated proof node",
+    "97 incomplete proof",
+    "97 other state's nodes",
+    "97 name absent",
+    "170 missing trie record",
+    "170 duplicate proof node",
+    "170 unrelated proof node",
+    "170 incomplete proof",
+    "170 other state's nodes",
+    "170 name absent",
+    "cut after requested height",
+    "appended block",
+    "trailing junk",
+    "missing suffix block",
+    "reordered suffix",
+    "duplicate deployment",
+    "altered transaction after requested height",
+    "early end hash at later height",
+    "read after end",
+    "read before setup",
+    "no history"
+  ]
+}
