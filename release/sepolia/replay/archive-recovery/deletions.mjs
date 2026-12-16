@@ -9,6 +9,7 @@ import {snapshot} from '../independent/acquire.mjs';
 import {sha,accept} from '../diverse/engines.mjs';
 import {fromGeth} from '../receipts/compare.mjs';
 import {requireObserver} from '../portable-inputs/measure.mjs';
+import {splitReview,selectBinary,diagnostic} from './review.mjs';
 import {prepare,write,scratch} from './deletion-input.mjs';
 
 const modules=async observer=>{
@@ -94,9 +95,10 @@ function run(p,variant,api,tools,binary){
   }
 }
 
-export async function deletions(observer,base,log=()=>{}){
-  const api=await modules(observer),work=scratch();
-  const binary=api.reviewedBinary([],process.env.CAW_ETHREX_SHA256);
+export async function deletions(observer,base,log=()=>{},review=[]){
+  const api=await modules(observer);
+  const binary=selectBinary(api.reviewedBinary,review);
+  const work=scratch();
   try{
     const tools=api.drivers(work),blocks=[];
     let disagreements=0;
@@ -121,13 +123,15 @@ export async function deletions(observer,base,log=()=>{}){
 
 if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   try{
-    assert.equal(process.argv.length,4);
-    const result=await deletions(resolve(process.argv[2]),resolve(process.argv[3]),
-      (block,row)=>console.error(block,JSON.stringify(row)));
+    const {paths,review}=splitReview(process.argv.slice(2),true);
+    assert.equal(paths.length,2);
+    const result=await deletions(resolve(paths[0]),resolve(paths[1]),
+      (block,row)=>console.error(block,JSON.stringify(row)),review);
     console.log(JSON.stringify(result,null,2));
     if(result.disagreements)process.exitCode=2;
-  }catch{
-    console.error('INCOMPLETE. Check all seven paths, the clean observer and offline engine builds.');
+  }catch(error){
+    console.error('INCOMPLETE.',diagnostic(error));
+    console.error('Use deletions.mjs OBSERVER READY [--operator-reviewed-binary SHA256] with all seven paths.');
     process.exitCode=2;
   }
 }

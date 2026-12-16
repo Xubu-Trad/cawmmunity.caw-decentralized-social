@@ -1,4 +1,5 @@
 4a78268f921ed8f8fd47aef26b7a13391a8816379a8e35a3a85bd398da4a5511  integration/local-console/package-lock.json
+91fee09b4a4929aa1a0a6089b987afedd4d7b1028914d4eb69574ad91951a1e2  integration/local-console/registration/package-lock.json
 9ab55883dea0c15a60b4bc1119f15694e5dc688e2e22dcebcbd2cf4b0b2a501b  release/sepolia/browser/package-lock.json
 9b1a578739a820c3952738cf2b6fc4630249648f7945fbf7bd8706e068be18ad  release/sepolia/replay/geth/go.mod
 fe7cf4703f8c5e494dea533c45351b58604fd2b0f907d29c849c3201db650f30  release/sepolia/replay/geth/go.sum

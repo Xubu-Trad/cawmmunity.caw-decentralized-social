@@ -17,9 +17,22 @@ An `INCOMPLETE` result can contain partial successes. Inspect `stages` and `firs
 
 ## Prepare a receiver
 
-Run from a reviewed checkout on Linux using LF line endings. Follow the [pinned setup and offline preflight](../operator/README.md#what-to-provision). Provision both Node dependency trees, Geth, EELS, Ethrex and the independent observer separately. Keep tools, input directories and outputs disjoint. Run the commands at repository root. Use absolute paths for the data, output and observer folders. Keep the evidence private and obtain expected digests separately. An attached archive must never supply executable code or environment settings.
+Run from a reviewed checkout on Linux using LF line endings. Follow the [pinned setup and offline preflight](../operator/README.md#what-to-provision). Provision all three Node dependency trees, Geth, EELS, Ethrex and the independent observer separately. Keep tools, input directories and outputs disjoint. Run the commands at repository root. Use absolute paths for the data, output and observer folders. Keep the evidence private and obtain expected digests separately. An attached archive must never supply executable code or environment settings.
 
 Select the **historical** root separately. The only root this example can replay is the archived Geth checkpoint at beacon slot 9,032,384. Its identifier is recorded in [the historical selector](../onboard/history.mjs). Treat the selector as a constraint. Comparing its bytes cannot establish initial trust, current freshness or independent custody. In the commands below `ROOT` is the operator's explicit historical selection (`0x48a89c9ea7ba19de2931797974cf8722344ab231c0edada278b108ef74125478` for this dated replay). For extended checks `OBSERVER` is a clean checkout of observer revision `b8de209b99eed81887318a874c4b4d8bddd83c2c`. No secret material is needed.
+
+Prepare each checkout separately while dependencies are available. `browser/continuity/match.mjs` imports the registration package even in input-only mode. For extended checks, set `OBSERVER` to the absolute path of the original clean checkout first.
+
+```sh
+set -eu
+for tree in "$PWD" ${OBSERVER:+"$OBSERVER"}; do
+  for d in integration/local-console integration/local-console/registration release/sepolia/browser; do
+    (cd "$tree/$d" && npm ci --ignore-scripts)
+  done
+done
+```
+
+Run the following offline. For the observer routes, run `python3 -B "$op/preflight.py" --observer "$OBSERVER"` as well. A missing import or changed dependency lock should stop you before a long replay.
 
 ```sh
 set -eu
@@ -38,6 +51,23 @@ python3 -B "$op/preflight.py" > "$out/tools.json"
 ```
 
 Only extended replay, the prior operator comparison and the complete deletion experiment require the separate gas observer checkout. The Node and proof transport tests exercise the reader and transport with no public requests. Provision the local dependencies before running them. Restrict network access separately on the receiver.
+
+### A separately reviewed Ethrex build
+
+The default observer expects its original executable. As [WD-27 reported](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/96#issuecomment-7778197677), another build can pass local replay but still require explicit review for the observer. Keep the original pin and your local pin in the record. Review the toolchain independently. Set `CAW_ETHREX_SHA256` from your trusted installation record and separately specify your approved SHA-256. Never learn either value from an archive, a report or a hash calculated on the fly by the replay command.
+
+For a different approved build, append **one** `--operator-reviewed-binary "$APPROVED_SHA256"` after **all** positional arguments to `--batch-replay`, `--archive-replay`, `--path-replay`, `--historical` or `deletions.mjs`. The digest must be lower-case, 64 hex characters. Input-only commands refuse the option. Both commands require the configured and reviewed digests to agree with the executable. The observer policy and all receipt, gas and state checks remain in effect.
+
+After preparing your own packet and inputs, the two affected commands are
+
+```sh
+node "$a/recover.mjs" --batch-replay "$ROOT" "$out/received" "$out/batch-run" "$OBSERVER" \
+  --operator-reviewed-binary "$APPROVED_SHA256" > "$out/extended.json"
+node "$a/deletions.mjs" "$OBSERVER" "$out/batch-run/assembled" \
+  --operator-reviewed-binary "$APPROVED_SHA256" > "$out/subsets.json"
+```
+
+Use a fresh output directory or a verified resumption of your own work. A refusal is incomplete. Keep the first failed stage and the bounded diagnostic. Avoid posting private paths or executable files.
 
 ## Start with the two public batches if a proof endpoint stops
 

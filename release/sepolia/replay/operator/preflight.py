@@ -27,10 +27,26 @@ def tree(src):
     return data.hexdigest()
 
 
-def check():
+def node_deps(root, locked, call):
+    for folder, package, expected in [
+            ("integration/local-console", "ethers", "6.16.0"),
+            ("release/sepolia/browser", "ethers", "6.16.0"),
+            ("integration/local-console/registration", "@noble/post-quantum", "0.8.0")]:
+        filename = folder + "/package-lock.json"
+        require(digest(bytes_of(root / filename)) == locked[filename], "dependency lock")
+        package_path = root / folder / "node_modules" / package / "package.json"
+        require(json.loads(bytes_of(package_path))["version"] == expected, "Node package version")
+        if package == "@noble/post-quantum":
+            call("node", "--input-type=module", "-e", "await import('@noble/post-quantum/ml-dsa.js')",
+                 cwd=root / folder)
+        else:
+            call("node", "--input-type=module", "-e", "await import('ethers')", cwd=root / folder)
+
+
+def check(observer=None):
     lock = bytes_of(HERE / "toolchain.sha256")
     locked = dict(line.split("  ")[::-1] for line in lock.decode("ascii").splitlines())
-    require(len(locked) == 10, "dependency table")
+    require(len(locked) == 11 and len(lock.splitlines()) == 11, "dependency table")
     for file, expected in locked.items():
         require((ROOT / file).resolve().is_relative_to(ROOT) and
                 digest(bytes_of(ROOT / file)) == expected, "different dependency lock")
@@ -54,9 +70,13 @@ def check():
     versions = dict(node=call("node", "-v"), go=call("go", "env", "GOVERSION"),
                     eelsPython=call(python, "-I", "-B", "-V"))
     require(versions == VERSIONS, "different engine toolchain")
-    for folder in ["integration/local-console", "release/sepolia/browser"]:
-        version = call("node", "-p", "require('./node_modules/ethers/package.json').version", cwd=ROOT / folder)
-        require(version == "6.16.0", "wrong ethers")
+    node_deps(ROOT, locked, call)
+    if observer is not None:
+        require(observer.is_absolute() and observer.resolve() != ROOT, "separate checkout")
+        call("node", "--input-type=module", "-e",
+             "import {requireObserver} from './release/sepolia/replay/portable-inputs/measure.mjs';"
+             "requireObserver(process.argv[1])", str(observer))
+        node_deps(observer, locked, call)
     for directory in ["geth", "onboard/chain"]:
         result = call("go", "mod", "verify", cwd=HERE.parent / directory)
         require(result == "all modules verified", "unverified Go dependencies")
@@ -73,12 +93,16 @@ for row in Path(sys.argv[1]).read_text().splitlines():
     return dict(versions=versions, packagingPython=sys.version.split()[0],
                 eelsPythonBinary=digest(python.read_bytes()), eelsSource=EELS,
                 ethrexLocalSha256=recorded, locks=digest(lock), verifiedGoModules=2,
+                nodeTreesPerCheckout=3, observerDependencies=observer is not None,
                 scope="LOCAL_TOOLCHAIN_CHECKS", trustedOperatorEstablished=False,
                 isolatedMachineEstablished=False, credentialOrWalletRequired=False)
 
 
 if __name__ == "__main__":
     try:
-        print(json.dumps(check(), indent=2))
+        args = sys.argv[1:]
+        require(not args or (len(args) == 2 and args[0] == "--observer"), "preflight usage")
+        print(json.dumps(check(Path(args[1]) if args else None), indent=2))
     except Exception as e:
-        raise SystemExit("INCOMPLETE offline toolchain: " + type(e).__name__) from None
+        raise SystemExit("INCOMPLETE offline toolchain: " + type(e).__name__ +
+                         ". Check the three Node installs per checkout, the reviewed tools and locks.") from None

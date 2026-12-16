@@ -16,13 +16,13 @@ Start from this review commit, on top of [the immutable #98 reference](https://g
 
 | Component | Local lock |
 |---|---|
-| Node 24.20.0 | Install both npm lockfiles with `npm ci --ignore-scripts` in the named directories. Both resolve ethers 6.16.0. |
+| Node 24.20.0 | Run `npm ci --ignore-scripts` in `integration/local-console`, `integration/local-console/registration` and `release/sepolia/browser`. The console and browser resolve ethers 6.16.0. Registration supplies `@noble/post-quantum` 0.8.0 for the continuity reader. |
 | Go 1.27.5 | go-ethereum v1.17.11. Populate both module caches, then use local offline builds. |
 | Ethrex | Upstream `fc798864956e4c298c993d1926af38a817e3c0ec`. The pinned preparation script checks the tarball. Build with Cargo locked and verify your own executable digest separately. |
 | EELS | execution-specs `4721bbed3f58027479ff930ba09e8c2ef7fd669e` and Python 3.12.16. Use its hash-locked requirements. The preflight checks the source tree and installed versions. |
 | Packaging | Python 3.10.12 standard library. No package installation by the transport. |
 
-The preflight verifies the ten dependency and input lockfiles. It also checks both Go module caches. It cannot establish that the host is clean or that a local digest came from a trustworthy source. Verify the fresh builds and isolate networking independently. Use `CAW_ETHREX`, `CAW_ETHREX_SHA256`, `CAW_EELS_SOURCE` and `CAW_EELS_PYTHON` from your own provisioning. Never load environment variables or commands from evidence files.
+The preflight verifies eleven dependency and input lockfiles and imports each of the three installed Node libraries. For extended replay, install the same three trees in the separate clean observer checkout. Include `--observer "$OBSERVER"` on `preflight.py` to check its pinned revision, files and installed dependencies as well. It also checks both Go module caches. It cannot establish that the host is clean or that a local digest came from a trustworthy source. Verify the fresh builds and isolate networking independently. Use `CAW_ETHREX`, `CAW_ETHREX_SHA256`, `CAW_EELS_SOURCE` and `CAW_EELS_PYTHON` from your own provisioning. Never load environment variables or commands from evidence files.
 
 ## Bring or collect the data
 

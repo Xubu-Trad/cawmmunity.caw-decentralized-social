@@ -17,13 +17,14 @@ import {child,derive} from './neighbor.mjs';
 export {child};
 import {supply} from './sibling.mjs';
 import {matchReplay,bindOperator} from './bind.mjs';
+import {splitReview,checkReview,diagnostic} from './review.mjs';
 import {limits,sha} from './references.mjs';
 
 const extra='12333044/sibling-'+child+'.json';
 const pass='PASS_WITHIN_SCOPE';
 const record=(file,data)=>({file,bytes:data.length,sha256:sha(data)});
 
-export async function restore({start,source,observer,destination,proofs=null,archiveOnly=false,batch=false},note=()=>{}){
+export async function restore({start,source,observer,destination,proofs=null,archiveOnly=false,batch=false,review=[]},note=()=>{}){
   const stages={headersAndPayloads:'NOT_RUN',parentState:'NOT_RUN',
     retainedExecution:'NOT_RUN',priorOperatorCheck:'NOT_RUN'};
   const out={result:'INCOMPLETE',scope:'TWO_FIXED_SEPOLIA_BLOCKS',stages,readOnly:true,
@@ -46,6 +47,12 @@ export async function restore({start,source,observer,destination,proofs=null,arc
     step('source and workspace');
     if(paths)assert(Array.isArray(proofs) && proofs.length>0 && proofs.length<=4);
     [source,destination]=separate(source,destination,...(observer?[observer]:[]),...(proofs||[]));
+    assert(Array.isArray(review) && (observer || !review.length));
+    if(observer){
+      step('operator binary review');
+      out.reviewedBinarySha256=await checkReview(resolve(observer),review);
+      step('source and workspace');
+    }
     directory(source);
     const blocks=join(source,'blocks'),raw=proofs||join(source,'witness');
     const assembled=join(destination,paths?'from-proofs':'assembled');
@@ -119,7 +126,9 @@ export async function restore({start,source,observer,destination,proofs=null,arc
     directory(resolve(observer));
     const engine=toolchain();
     step('two-block replay');
-    const run=await reproduce(periods,resolve(observer),assembled,'files',[],step);
+    const run=await reproduce(periods,resolve(observer),assembled,'files',review,step);
+    assert.equal(run.checks.length,2);
+    for(const {gas} of run.checks)assert.equal(gas.binarySha256,out.reviewedBinarySha256);
     step('bind both executions and individual receipts');
     out.blocks=matchReplay(start,state,run,out.assembly);
     out.matches=run.recovery.matches;
@@ -167,17 +176,22 @@ if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta
   const archiveOnly=mode==='--archive-replay';
   const batch=['--batch-inputs','--batch-replay'].includes(mode);
   const replay=archiveOnly||['--batch-replay','--historical','--path-replay'].includes(mode);
-  const observer=replay?args.shift():null;
-  const proofs=paths?args:null;
-  if(!start||!source||!destination||(!paths && !archiveOnly && !batch && !['--inputs','--historical'].includes(mode))
-    ||(replay&&!observer)||(paths?args.length<1||args.length>4:args.length!==0)){
+  let split;
+  try{split=splitReview(args,replay)}
+  catch(error){console.error('INCOMPLETE.',diagnostic(error));process.exitCode=1}
+  const rest=split?.paths||[];
+  const observer=replay?rest.shift():null;
+  const proofs=paths?rest:null;
+  if(!split||!start||!source||!destination||(!paths && !archiveOnly && !batch && !['--inputs','--historical'].includes(mode))
+    ||(replay&&!observer)||(paths?rest.length<1||rest.length>4:rest.length!==0)){
     console.error('Use --inputs ROOT STORE WORK or --archive-replay/--historical ROOT STORE WORK OBSERVER');
     console.error('For the batch route use --batch-inputs ROOT STORE WORK or --batch-replay ROOT STORE WORK OBSERVER');
     console.error('For ordinary proofs use --path-inputs ROOT STORE WORK SET... or --path-replay ROOT STORE WORK OBSERVER SET...');
+    console.error('Observer replay only. Optional last arguments: --operator-reviewed-binary SHA256');
     process.exitCode=1;
   }else{
-    const result=await restore({start,source,destination,observer,proofs,archiveOnly,batch},
-      (stage,error)=>console.error(error?'Stopped':'Checking',stage));
+    const result=await restore({start,source,destination,observer,proofs,archiveOnly,batch,review:split.review},
+      (stage,error)=>console.error(...(error?['Stopped',stage,diagnostic(error)]:['Checking',stage])));
     console.log(JSON.stringify(result,null,2));
     const expected=replay?(paths||archiveOnly||batch?'HISTORICAL_REPLAY_ONLY':pass):'INPUTS_ONLY';
     if(result.result!==expected)process.exitCode=2;
