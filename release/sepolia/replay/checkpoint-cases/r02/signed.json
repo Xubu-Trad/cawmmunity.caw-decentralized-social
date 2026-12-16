@@ -1,0 +1,45 @@
+{
+  "scope": "R02_HISTORICAL_RELATIVE_TO_GETH_ROOT",
+  "chainId": 11155111,
+  "tip": {
+    "slot": 11800224,
+    "height": 12342693,
+    "beacon": "0x795c8e8cd630705d27d3bb5691062aeb5f254ee7bfac5b5fe0b34987a1ca3284",
+    "execution": "0x2fd9f342013e9e4cbe612c90bfc69a6b99adf14fccf9162828940fee865eb5cf"
+  },
+  "route": [
+    12342693,
+    12334502,
+    12332134
+  ],
+  "middle": "0x01b685aaae4fc7fb90151087a71a7029e1a896064765d2d05ed5506ef58b3954",
+  "state": "0xdd24a686197fefbf40f610315673851b670b6bdb1d3f4fc6959c48d5283e2f2a",
+  "keys": [
+    "0x0000000000000000000000000000000000000000000000000000000000001247",
+    "0x0000000000000000000000000000000000000000000000000000000000001284"
+  ],
+  "responsesChecked": 2,
+  "sharedFirstHop": true,
+  "parent": "0x014476cac1c7a7f0e84a6ab1e91a560d844bd777aaecc38f5b283a4e8f54139e",
+  "child": "0xdf4f958e02c16f725b4e93ded28ac8223f286341b9ad95af0a64a18f2057dc55",
+  "slot": 11789184,
+  "startingRoot": "0xf3ffa3af8a7e4df558483a663ecb48b7fc970ddb3c0f8a012dc969a902633daf",
+  "observedAt": 1797205661,
+  "signatureSlot": 11789313,
+  "participants": 495,
+  "finalizedSlot": 11789248,
+  "executionBlock": 12332195,
+  "executionHash": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+  "historicalSignatureVerified": true,
+  "longHistoryChecked": true,
+  "initialTrustEstablished": false,
+  "operatorIndependenceEstablished": false,
+  "archiveCustodyVerified": false,
+  "executionReplayed": false,
+  "publicCawDeploymentVerified": false,
+  "deploymentEnabled": false,
+  "signingEnabled": false,
+  "rotations": 338,
+  "laterSlot": 11801184,
+  "source": "0x48a89c9ea7ba19de2931797974cf8722344ab231c0edada278b108ef74125478"
+}
