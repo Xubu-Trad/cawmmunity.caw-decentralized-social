@@ -33,6 +33,10 @@ node sites/lantern-green/build.mjs "$r/paired" "$r/green" "$rev"
 
 The builder rejects a different parent release, changed parent assets, mismatched catalog keys, unexpected deltas, late stylesheets, altered host builders, API or migrations. It checks every delivered asset against both final workers. Compare the two independent output inventories and worker digests before publishing. Keep access, database binding and both existing migrations. Apply the [Journal recovery procedure](../reader-review/RESTORE.md). Deploy the compatible guide before the Journal and confirm the language-aware return links.
 
+## Touch and keyboard behavior
+
+Center the surface on the safe part of the visual viewport. When details change its height, settle the new layout before the next tap. Closing must take a single tap after opening the actions. Keep the close control and paging buttons outside the scrollable reading pane. Test this on a 320 px phone with a long thread as well as a 390 px phone with a short post. Visual inspection alone missed the WebKit tap failure. Keep the original tap sequence in the regression suite.
+
 ## Regressions
 
 Use the existing Playwright setup and the [pinned axe script](../reader-review/README.md) in `CAW_AXE`. The optional `CAW_CHROMIUM_BIN`, `CAW_WEBKIT_BIN` and `CAW_FIREFOX_BIN` point at the corresponding browser executables. Save captures outside Git. No test identities or test writes touch a public site.

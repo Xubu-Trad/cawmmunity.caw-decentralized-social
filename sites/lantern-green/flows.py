@@ -66,6 +66,21 @@ def suite(page, out, row, lab):
     center(trigger)
     snap('feed')
     assert start.locator('.lf-open').count()==1
+    if w<700:
+        # A click-only test missed a WebKit failure where the close button
+        # moved during tap dispatch. Check actual touch after a size change.
+        y=page.evaluate('scrollY')
+        trigger.tap()
+        expect(dialog).to_be_visible()
+        f('.lf-detail').tap()
+        expect(f('.note-actions a')).to_be_visible()
+        snap('touch-details')
+        before=row['checks']['touch-details']['close']
+        f('.lf-close').tap()
+        expect(dialog).to_be_hidden()
+        expect(trigger).to_be_focused()
+        assert abs(page.evaluate('scrollY')-y)<2
+        assert before['h']>=44
     start.locator('p[dir=auto]').first.evaluate('(x)=>getSelection().selectAllChildren(x)')
     assert page.evaluate("getSelection().toString().length>0")
     expect(dialog).to_be_hidden()
@@ -115,6 +130,10 @@ def suite(page, out, row, lab):
     expect(page.locator('.guest .primary')).to_be_visible()
     expect(page.locator('.guest [data-msg="feed.provider"]')).to_be_visible()
     go(page,'journal/post/10')
+    title=page.locator('.reader:not([hidden]) .reader-banner h1>span[data-msg="feed.conversation"]')
+    expect(title).to_be_visible()
+    assert title.evaluate("""el=>{const r=new Range();r.selectNodeContents(el);
+        return new Set(Array.from(r.getClientRects(),b=>Math.round(b.y))).size===1}"""),'split conversation title'
     only=page.locator('[data-note="10"] .lf-open')
     y=launch(only)
     expect(f('.lf-steps')).to_be_hidden()
@@ -148,6 +167,7 @@ def suite(page, out, row, lab):
     f('.lf-next').click()
     expect(f('article[data-lf-current]')).to_have_count(1)
     snap('conversation')
+    assert dialog.evaluate('d=>d.scrollTop===0 && d.scrollHeight<=d.clientHeight+1')
     expect(f('.lf-close')).to_be_in_viewport()
     expect(f('.lf-previous')).to_be_in_viewport()
     pane=f('.lf-viewport')

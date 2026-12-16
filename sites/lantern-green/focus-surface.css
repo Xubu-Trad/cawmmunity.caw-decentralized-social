@@ -26,6 +26,8 @@ html[data-reading="light"] {
   --lf-shadow:0 6px 24px #152d212b;
 }
 html[data-reading="dark"] {--lf-glass:#070908;--lf-inset:#0b100e;--lf-shadow:none}
+/* Keep the long conversation title whole in the narrow part of the illustration. */
+#main .reader .reader-banner h1>span[data-msg="feed.conversation"]:is(:lang(en),:lang(es)) {font-size:min(1.47em,7.4vw)}
 html[data-lf-lock] {overflow:hidden;overscroll-behavior:none;scrollbar-gutter:stable both-edges;scroll-behavior:auto}
 html[data-lf-lock] body {overscroll-behavior:none;overflow:hidden}
 html body[data-entrance] .reader [hidden] {display:none!important}
@@ -85,7 +87,7 @@ html body[data-entrance] .reader [hidden] {display:none!important}
 #main .reader :is(.note-source,.note-actions,#count) {color:var(--lf-muted);font:400 .875rem/1.5 var(--lf-sans)}
 #main .reader .note-source {margin:.35rem 0 0}
 #main .reader .note-actions {display:flex;align-items:center;gap:.35rem .8rem;flex-wrap:wrap;padding-top:.5rem;margin:0;border-top:1px solid var(--lf-line)}
-#main .reader .note-actions > a {display:inline-flex;align-items:center;min-height:44px}
+#main .reader .note-actions > a {display:inline-flex;align-items:center;column-gap:.25em;min-height:44px}
 #main .reader .note-actions > span:not(#count) {margin-inline-start:auto}
 #main .reader :is(.public-translation,.parallel-reading) {color:var(--lf-ink);font:400 .9rem/1.5 var(--lf-sans);margin:.6rem 0;border-color:var(--lf-line)}
 #main .reader :is(.public-translation,.parallel-reading)>summary {min-height:40px;padding-block:.54rem;cursor:pointer}
@@ -181,9 +183,12 @@ body[data-entrance] .lf-color select:focus-visible {
   --lf-sides:max(.7rem,env(safe-area-inset-left),env(safe-area-inset-right));
   --lf-pad-top:max(.75rem,env(safe-area-inset-top));
   --lf-pad-bottom:max(.75rem,env(safe-area-inset-bottom));
-  position:fixed;inset:0;margin:auto;
-  inset-block-start:calc(var(--lf-top,0px) + var(--lf-pad-top));
-  inset-block-end:calc(100% - var(--lf-top,0px) - var(--lf-height,100dvh) + var(--lf-pad-bottom));
+  /* Center from one edge of the safe visual viewport. Opposing insets and
+     auto block margins made WebKit move Close between touch and click when
+     the actions opened. Leave transform available for the entry animation. */
+  position:fixed;inset-inline:0;margin:0 auto;inset-block-end:auto;
+  inset-block-start:calc(var(--lf-top,0px) + (var(--lf-height,100dvh) + var(--lf-pad-top) - var(--lf-pad-bottom))/2);
+  translate:0 -50%;
   inline-size:min(49.125rem,100% - 2 * var(--lf-sides));max-inline-size:none;
   block-size:fit-content;max-block-size:calc(var(--lf-height,100dvh) - var(--lf-pad-top) - var(--lf-pad-bottom));
   min-block-size:0;overflow:auto;overscroll-behavior:contain;
@@ -194,11 +199,12 @@ body[data-entrance] .lf-color select:focus-visible {
   -webkit-text-size-adjust:100%;
 }
 #main .reader dialog.lf-surface[open] {
-  /* A flexible (1fr) row stretches even short WebKit dialogs to the
-     viewport limit. Size to content, allowing only the middle to shrink. */
-  display:grid;grid-template-rows:max-content minmax(4rem,max-content) max-content;
-  grid-template-columns:minmax(0,1fr);
+  display:flex;flex-direction:column;
 }
+/* Keep the caption and paging controls on screen even when a conversation
+   exceeds the viewport. Only the middle pane gives up its intrinsic height. */
+#main .reader .lf-surface>:is(.lf-head,.lf-steps) {flex:none}
+#main .reader .lf-surface>.lf-viewport {flex:0 1 auto;min-block-size:4rem}
 dialog.lf-surface::backdrop {
   background:rgb(4 8 12 / .82);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
 }
