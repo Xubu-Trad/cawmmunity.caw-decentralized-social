@@ -144,7 +144,10 @@ def routes(page,origin,width,errors,events):
     msg='Local thread '+str(width)
     page.locator('#ink').fill(msg)
     submit(page,page.locator('[data-act=publish]'),'publish')
-    item=page.locator('a[href^="#journal/post/"]').first
+    # Widths share the local Journal. Wait for this post's response to render.
+    article=page.locator('article.note').filter(has=page.get_by_text(msg,exact=True))
+    expect(article).to_have_count(1)
+    item=article.locator('.note-actions a[href^="#journal/post/"]')
     expect(item).to_be_visible()
     thread=item.get_attribute('href')
     item.click()
