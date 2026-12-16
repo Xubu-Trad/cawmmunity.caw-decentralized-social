@@ -1,0 +1,64 @@
+/* Keep every plate in its own original wide composition when opened.
+   More space for the focal point in the public reader. */
+:root[data-theme="king"]:not([data-reading]) .reader .reader-banner:has([data-plate]) {
+  isolation:isolate;
+  position:relative;
+  overflow:hidden;
+  min-height:clamp(15rem,29vw,24rem);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-end;
+  padding:clamp(1rem,3.4vw,2.8rem);
+  padding-inline-end:max(4.5rem,10%);
+  border-radius:.35rem;
+  border:1px solid #d1a46370;
+  background:#090b12;
+}
+:root[data-theme="king"] .reader-banner > .reader-art[data-plate] {
+  inset:0; width:100%; height:100%; mask:none; -webkit-mask:none; opacity:1;
+  z-index:-1;
+}
+.reader-banner > .reader-art[data-plate]::after {
+  content:""; position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(3,5,10,.95),rgba(6,10,17,.68) 20%,transparent 62%),
+    linear-gradient(70deg,rgba(7,10,16,.55),transparent 62%);
+}
+:root[dir=rtl] .reader-banner > .reader-art[data-plate]::after {
+  transform:scaleX(-1);
+}
+.reader-banner:has([data-plate]) > :is(h1,.kicker){
+  color:#fff4e0; margin-inline:0; text-shadow:0 .12em .32em #000,0 0 1em #000; overflow-wrap:anywhere;
+}
+.reader-banner:has([data-plate]) > .kicker { color:#ffe2a2 }
+.reader-banner .illuminate {
+  position:absolute; inset-block-start:.65rem; inset-inline-end:.65rem;
+  display:grid;place-items:center;width:46px;height:46px;
+  color:#ffe6b7;background:rgba(5,8,14,.85);
+  border:1px solid #dcb77c91; border-radius:50%;z-index:2;cursor:zoom-in;
+}
+.illuminate::before,.folio-print::after {
+  content:"";width:16px;height:16px;
+  background:linear-gradient(currentColor,currentColor) 0 0/6px 1.5px,
+    linear-gradient(currentColor,currentColor) 0 0/1.5px 6px,
+    linear-gradient(currentColor,currentColor) 100% 0/6px 1.5px,
+    linear-gradient(currentColor,currentColor) 100% 0/1.5px 6px,
+    linear-gradient(currentColor,currentColor) 0 100%/6px 1.5px,
+    linear-gradient(currentColor,currentColor) 0 100%/1.5px 6px,
+    linear-gradient(currentColor,currentColor) 100% 100%/6px 1.5px,
+    linear-gradient(currentColor,currentColor) 100% 100%/1.5px 6px;
+  background-repeat:no-repeat;
+}
+.reader-banner .illuminate:is(:focus-visible,:hover) { border-color:#ffeab9;outline:2px solid currentColor;outline-offset:2px; }
+.reader-plate > .reader-art[data-plate] {aspect-ratio:2.7; min-height:0;max-width:100%}
+.reader-plate:has([data-plate]) {width:min(96vw,1080px,calc((100dvh - 7rem)*2.7));max-height:94dvh;overflow:auto}
+.reader-plate:has([data-plate]) > div {flex-wrap:wrap;gap:.55rem;overflow-wrap:anywhere}
+.reader-plate:has([data-plate]) button {min-inline-size:44px;min-block-size:44px}
+.reader [data-topic] .reader-art[data-plate] {filter:none}
+html[data-reading] .illuminate {display:none}
+@media(max-width:500px){
+ :root[data-theme=king]:not([data-reading]) .reader .reader-banner:has([data-plate]) {
+   min-height:clamp(14rem,68vw,19rem); padding-inline:1rem;padding-block-start:4.3rem;
+ }
+}
+@media(prefers-contrast:more){.reader-banner:has([data-plate]) > :is(h1,.kicker){background:#07080a;color:white}}

@@ -1,3 +1,4 @@
+import {installPaintings} from "./paintings.mjs";
 import {installDrafts} from './catalogs.mjs';
 // Run on the verified, paired Lantern Green output. No remote calls or deployment.
 import assert from 'node:assert/strict';
@@ -29,9 +30,20 @@ const entries = read(join(base,'preview/SHA256SUMS'),parent.inventory).toString(
 assert.equal(entries.length,204);
 const text = JSON.parse(asset('labels.json'));
 const css = asset('frame.css'), js = asset('seal.js');
-const edition = 'Reading 9 · Many voices';
+const edition = 'Reading 10 · The King’s Journal';
 const stamp = edition+' · '+revision.slice(0,10)+' · 2026-12-16';
 const previous = parent.stamp;
+const collection = JSON.parse(asset("paintings.json"));
+assert(collection.length>0 && collection.length<=48);
+assert.equal(new Set(collection.map(p=>p.topic)).size,collection.length);
+assert.equal(new Set(collection.map(p=>p.sha256)).size,collection.length);
+for(const [i,p] of collection.entries()){
+  assert.equal(p.file,'crown-'+String(i+1).padStart(2,'0')+'.webp');
+  assert(/^[a-z-]+$/.test(p.topic) && /^[0-9a-f]{64}$/.test(p.sha256));
+  assert([p.x,p.y].every(n=>typeof n==='number' && n>=0 && n<=1));
+  const bytes=read(join(here,'paintings',p.file),p.sha256);
+  assert(bytes.length<300000 && bytes.toString('ascii',0,4)==='RIFF' && bytes.toString('ascii',8,12)==='WEBP');
+}
 assert.equal(previous, 'Reading 7 · Lantern Green · e01957bcea · 2026-12-16');
 const ids = Object.keys(text.en).sort();
 for (const cat of Object.values(text)) {
@@ -41,7 +53,8 @@ for (const cat of Object.values(text)) {
 const release = {
   edition,stamp,revision,base:parent.inventory,parentRevision:parent.revision,mode:'paired',
   publicTransactions:false,live:false,translations:'draft',sites:[],changed:[],
-  source:Object.fromEntries(['seal.js','frame.css','labels.json','build.mjs','opener.html','catalogs.mjs',
+  plates:collection.length,
+  source:Object.fromEntries(['paintings.mjs','paintings.json','paintings.css','seal.js','frame.css','labels.json','build.mjs','opener.html','catalogs.mjs',
     ...readdirSync(join(here,'drafts')).sort().map(name=>'drafts/'+name)]
     .map(file=>[file,sha(asset(file))]))
 };
@@ -61,7 +74,8 @@ function edit(name,s) {
     assert.equal([...s.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].at(-1)[1],'reading.css');
     return s.replaceAll(previous,stamp);
   }
-  if (name==='reading.css') return s+'\n'+css;
+  if (name==='i-scenes.js') return installPaintings(s,collection);
+  if (name==='reading.css') return s+'\n'+css+'\n'+asset('paintings.css');
   if (name==='reading.js') {
     const start=s.indexOf("    const menu=gate.querySelector('#gate-more');");
     const end=s.indexOf("    const view=document.querySelector('.quick-choice');",start);
@@ -103,9 +117,16 @@ for (const site of parent.sites) {
     files.push(sha(bytes)+'  '+path);
   }
   assert.deepEqual(changed.sort(),[domain.endsWith('codes')?'tech.html':'codes.html',
-    'i18n.js','index.html','reading.css','reading.js'].sort());
+    'i-scenes.js','i18n.js','index.html','reading.css','reading.js'].sort());
+  for(const plate of collection){
+    const path=domain+'/'+plate.file;
+    const data=read(join(here,'paintings',plate.file),plate.sha256);
+    write(join(preview,path),data);
+    release.changed.push(path);
+    files.push(sha(data)+'  '+path);
+  }
 }
-assert.equal(files.length,entries.length);
+assert.equal(files.length,entries.length+collection.length*parent.sites.length);
 const inventory = files.sort().join('\n')+'\n';
 release.inventory=sha(inventory);
 write(join(preview,'SHA256SUMS'),inventory);
@@ -138,7 +159,7 @@ for (const site of parent.sites) {
     assert(script.includes(data.toString('base64')),path);
   }
   assert.equal(script.includes('oai-authenticated-user-id'),Boolean(database));
-  release.sites.push({...site,inventory:release.inventory,worker:sha(worker)});
+  release.sites.push({...site,assets:site.assets+collection.length,inventory:release.inventory,worker:sha(worker)});
 }
 write(join(root,'release.json'),JSON.stringify(release,null,2)+'\n');
 console.log(stamp,release.inventory,...release.sites.map(s=>s.worker));
