@@ -1,0 +1,179 @@
+{
+  "schema": "r02-reference-observations/1",
+  "network": "Sepolia",
+  "chainId": 11155111,
+  "observationDateUTC": "2026-12-16",
+  "operatorCount": 1,
+  "scope": "R02_HISTORICAL_SOURCED_REPLAY",
+  "transport": {
+    "sha256": "809797c6a75b834e0fededa69c3d8876d970bcf091eaf097a0fd7952035b3ec4",
+    "inventory": "9310ae8fff0d0d38cc7e9d0bda01141a4faf5dd67810c52f17f7223ef5e34ab1",
+    "size": 31940170,
+    "records": 627,
+    "sections": {
+      "periods": "3a0a1f103778044db19634536978c5a4415b24c3234e12c5c6703a6c6f84a4f7",
+      "observations": "c73d097031444337d4e2b2799770e8ed2be8fbd072872468113839833a4fee36",
+      "witness": "94947c938619d5ed68ef57336ca77fd882f6fd4dfc8400e4bcff6914c9156c03",
+      "control.ssz": "276c189c78e1c8f3bfdaef857ef16f892aa3141502c04b914accc6e9400c07d2"
+    },
+    "scope": "TRANSPORT_ONLY",
+    "independentlyOperated": false,
+    "checkpointAuthenticated": false,
+    "executionVerified": false,
+    "publicAcceptance": false
+  },
+  "sourceCoverage": "INCOMPLETE",
+  "publicSources": [
+    {
+      "source": "panda",
+      "status": "INPUTS_PRESENT",
+      "missing": [],
+      "receipts": 105,
+      "orderedSha256": "7999b7ba5ddf5ec2dfd6498066ae2822de094a6a8291e615b5cf9f4aeaff5af4",
+      "accountResults": "eebaa76ec31aadd6c019b57541a095a0086db7b5da47e8db232617984b6a187e"
+    },
+    {
+      "source": "thirdweb",
+      "status": "INPUTS_PRESENT",
+      "missing": [],
+      "receipts": 105,
+      "orderedSha256": "7999b7ba5ddf5ec2dfd6498066ae2822de094a6a8291e615b5cf9f4aeaff5af4",
+      "accountResults": "eebaa76ec31aadd6c019b57541a095a0086db7b5da47e8db232617984b6a187e"
+    },
+    {
+      "source": "tenderly",
+      "status": "INCOMPLETE",
+      "missing": [
+        {
+          "name": "pair",
+          "code": -32099
+        },
+        {
+          "name": "link",
+          "code": -32099
+        },
+        {
+          "name": "before",
+          "code": -32099
+        },
+        {
+          "name": "after",
+          "code": -32099
+        }
+      ],
+      "receipts": 105,
+      "orderedSha256": "7999b7ba5ddf5ec2dfd6498066ae2822de094a6a8291e615b5cf9f4aeaff5af4",
+      "accountResults": null
+    },
+    {
+      "source": "publicnode",
+      "status": "INCOMPLETE",
+      "missing": [
+        {
+          "name": "pair",
+          "code": 4444
+        },
+        {
+          "name": "link",
+          "code": 4444
+        },
+        {
+          "name": "before",
+          "code": 4444
+        },
+        {
+          "name": "after",
+          "code": 4444
+        }
+      ],
+      "receipts": 105,
+      "orderedSha256": "7999b7ba5ddf5ec2dfd6498066ae2822de094a6a8291e615b5cf9f4aeaff5af4",
+      "accountResults": null
+    }
+  ],
+  "block": 12332195,
+  "blockHash": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+  "referenceBootstrapSlot": 9032384,
+  "historicalStartingSlot": 11789184,
+  "signatureParticipants": 495,
+  "rotations": 338,
+  "indices": [
+    4679,
+    4740
+  ],
+  "sharedPath": [
+    12342693,
+    12334502,
+    12332134
+  ],
+  "executionRequestRoot": "0x5a8e4afb5e0f212fbbb69e30b7befb20ee5213848cddb3dad0363061f953e79f",
+  "retainedSsz": "12ee99a151bb96ca27ecf26e8e7959a1daa717cb1c83fb233f2576f62956ed73",
+  "witnessSha256": "17428977b98e2ee8b1b82b14657be33e689a58033d4a8b06f1b9e101b372eae8",
+  "collection": "Lodestar / Thirdweb",
+  "accountsRequested": 301,
+  "storageWords": 832,
+  "proofResponses": 362,
+  "supplementalResponses": 3,
+  "comparison": {
+    "executionRequest": true,
+    "parentHeader": true,
+    "body": true,
+    "state": {
+      "entries": 4305,
+      "sameElements": true,
+      "sameOrder": false
+    },
+    "codes": {
+      "entries": 169,
+      "sameElements": true,
+      "sameOrder": false
+    }
+  },
+  "stateRoot": "0xd045337c7a3924d2bcac1829ffb32a67fa6e44894b17b0188e3cec142ad24170",
+  "receiptsRoot": "0x5608cf435c531a6a2fea1a5253702688c91f2d254cc9539ab638c25bcc7d04d1",
+  "executionEngines": [
+    "Ethrex"
+  ],
+  "receiptEngines": [
+    "Geth",
+    "EELS"
+  ],
+  "uniqueReceipts": {
+    "matched": 105,
+    "successful": 101,
+    "reverted": 4,
+    "logs": 285,
+    "executionGas": "17974497",
+    "stateGas": "44160390",
+    "cumulativeGas": "60663023",
+    "blockGas": "44160390",
+    "countsByType": [
+      4,
+      0,
+      89,
+      11,
+      1
+    ],
+    "orderedSha256": "7999b7ba5ddf5ec2dfd6498066ae2822de094a6a8291e615b5cf9f4aeaff5af4",
+    "consensusReceiptsVerified": true
+  },
+  "systemContract": {
+    "before": 1,
+    "after": 1,
+    "proofs": 2,
+    "slots": 4,
+    "code": 0,
+    "getters": 0,
+    "matched": 2,
+    "orderedSha256": "eebaa76ec31aadd6c019b57541a095a0086db7b5da47e8db232617984b6a187e"
+  },
+  "archiveAttempts": [
+    "INCOMPLETE",
+    "PASS_WITHIN_SCOPE"
+  ],
+  "transcriptSha256": "b18d3d75d1eb222e8a056ac76c1651b97ff1faa91a59b2d9bb35fdbf8ed1dafd",
+  "initialTrustEstablished": false,
+  "archiveCustodyEstablished": false,
+  "publicCawDeploymentVerified": false,
+  "activationEnabled": false
+}
