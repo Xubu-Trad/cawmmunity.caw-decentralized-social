@@ -1,6 +1,6 @@
 # Releasing the guide and the community site at different times
 
-**HOLD** · No authorization, migration, wallet action or public release. This directory adds an optional build and review tools to [the reading candidate](../reading/README.md). [release 5](../reading/README.md) keeps the two link formats from [#93](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/93) and the contrast treatment from [#95](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/95). It retains the Ledger expiry correction and explains which actions are available before testnet. Use this order for a staggered publication. The earlier instructions for checking one site by itself do not cover the links between versions.
+**HOLD** · No authorization, migration, wallet action or public release. This directory adds an optional build and review tools to [the reading candidate](../reading/README.md). [Release 6](../reading/README.md) keeps the two link formats from [#93](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/93) and the contrast treatment from [#95](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/95). It retains the Ledger expiry correction, explains which actions are available before testnet and keeps keyboard focus on the next selection after a language change. Use this order for a staggered publication. The earlier instructions for checking one site by itself do not cover the links between versions.
 
 People who choose فارسی and follow the guide's Journal link expect to land in the Journal. A paired site sends `#~fa/journal` so the new reader can choose Persian and then open `#journal`. A site still running the previous version does not understand that format. Journal and Boards remain hidden. The account proof section exists on the guide but the marked link fails to address it.
 
@@ -25,18 +25,18 @@ For authorized rollback follow the chosen column in reverse. If keeping one site
 
 ## Identify the first release
 
-The only differences from the paired release 5 inventory are the two copies of `i18n.js`. No catalog, fee rule, theme, illustration, ledger file, API or schema change.
+The only differences from the paired release 6 inventory are the two copies of `i18n.js`. No catalog, fee rule, theme, illustration, ledger file, API or schema change.
 
 | SHA-256 | Value |
 | --- | --- |
-| Paired `sites/reading/candidate.json` | `8827ee49527fbafab240f84a045ba56c927c11bb6538d4d321fda209cefae99a` |
-| First `separate.json` | `2d9eb39b56513f8e1b52ec0fa2ea9d025dd5f16f280e6f1b089612db0e8ac3ee` |
-| First `preview/SHA256SUMS` | `e682904ed429bd9330fd2d0f5a4596788e6075fb4f022027809d9c813af29355` |
-| First guide Worker | `ec6e658c72db142bbdee641f4e7b181438d219323f4d07cab611185e3e90d5eb` |
-| First community Worker | `58dbfd334dc1dcdf89c542047da10469b80506ae1e843e9143fa51df533406a4` |
-| Expected local transition record | `a05e7b5f8e7b0d8a1313d5bb9c19154593a296ce6f00ee5e00002aae86f5fa06` |
-| Paired guide Worker | `191b23e0f645eda5b4b1608898cb841eb60fbe8612d6b73710c66cb7f629faff` |
-| Paired community Worker | `beab99d87f80ca67b9acf5b5abed05563371f0417463f9bc89b6a4c06430952e` |
+| Paired `sites/reading/candidate.json` | `fa43524d6063bf887d21250e80506c2e882172198945e228c3b57013690c546a` |
+| First `separate.json` | `e004df685ce1ee1257b08c946018e890fcbd13a77d43cae57de2d2fc8275964b` |
+| First `preview/SHA256SUMS` | `ff57b3dea4881c423054892a5efb9d4963a93355cfa2359321d3dbc211362c13` |
+| First guide Worker | `e9bc7ad3e9aad62045132073fa4dfa0992505de1dd09ddb0aebb8cd9aaa887a6` |
+| First community Worker | `abdcba58e1033b10fe63a78317efce5531156d964edb08439279c8b94f5bafa5` |
+| Expected local transition record | `31961d14644bd2d9c5994a34d860747dc00666c6b9f5e8489cfd84a32691992a` |
+| Paired guide Worker | `cd7e9b95dbdc480b5c87487598acf60f165d3efeb7e1943c40e2245f72fda09f` |
+| Paired community Worker | `9677f1f8d1567dc262a006bd668fd403a62a7649dba24734289ab0ee2ab22a3d` |
 
 ### Offline package comparison
 
@@ -44,10 +44,10 @@ These are **predictions**, computed from checked configuration and schema copies
 
 | Domain | Stage | Predicted stored SHA-256 |
 |---|---|---|
-| cawmmunity.codes | first | `241d352c8f5265d36d334b9065f0840240b276970610e71cec3a4725803bb618` |
-| cawmmunity.codes | paired | `dafbd7facf0ae72d4832f6b26163a83b2ef577953ba278fa57652f3fa5168e8a` |
-| cawmmunity.tech | first | `d2c32151a07039a3b31513becfb1d7439c30de4ecbd835c5ca8ee501f068219d` |
-| cawmmunity.tech | paired | `24150295a02e9d284952a8fef7f4150aaa2233aee599afbdf3e9d2b8345e69d2` |
+| cawmmunity.codes | first | `e659519344c7c3268f93d5c3335f0b87b2b72a0f83b9ae3713c2ef0bbc501210` |
+| cawmmunity.codes | paired | `d4589878dc3e1a8d62a8e05e830bbb77b93b7bfad7ffb490298b9dfc8c9c5513` |
+| cawmmunity.tech | first | `57b475c883c4a02b82beb211a1588c4d4f577a1d02ca5e9eae3fdb6d2543d4a7` |
+| cawmmunity.tech | paired | `164dfaa83551e29d12184f196bbe5c89d96eb5333f80fcf1fb379bbb47d98d37` |
 
 ## Reproduce without a host or real accounts
 
@@ -66,6 +66,10 @@ node "$a/transition.mjs" "$work/paired/preview" "$work/proof"
 cmp "$work/first/separate.json" "$work/proof/separate.json"
 sha256sum "$work/first/separate.json" "$work/proof/transitions.json"
 python3 -B "$a/reader_test.py" "$work/first" "$work/proof/pages" "$work/paired"
+python3 -B "$a/check_delivery.py" "$work/first" "$work/paired/preview" "$work/proof/pages"
+for engine in chromium firefox webkit; do
+  python3 -B "$a/check_capture.py" "$work/first" "$work/paired/preview" "$work/proof/pages" "$work/local-$engine" "$engine"
+done
 mkdir "$work/routes"
 for mode in old first next both; do
   for engine in chromium firefox webkit; do
@@ -76,6 +80,13 @@ for mode in old first next both; do
   done
 done
 python3 -B "$a/routes.py" "$work/routes"
+mkdir "$work/fee-links"
+for engine in chromium firefox webkit; do
+  for mode in first next both; do
+    python3 -B "$a/crossing.py" "$work/proof/pages" "$work/fee-links/$mode-$engine.json" \
+      --mode "$mode" --engines "$engine" --availability
+  done
+done
 ~~~
 
 For accessibility, use the pinned local copy of axe-core from [these instructions](README.md#accessibility-tests). Pass its path in `lib`.
@@ -88,7 +99,11 @@ python3 -B "$a/access_first.py" "$work/first/preview" "$lib" "$work/first-axe.js
 - The browser test fulfills requests from local Worker captures or aborts them. It blocks service workers. Chromium also uses offline mode. In Firefox and WebKit GTK offline mode stopped navigation before local interception. Those runs use interception with a loopback-only proxy fallback. An early concurrent WebKit run closed. Run the engines sequentially. Keep failures and retries separate.
 - The old pairing **must** fail exactly 18 section links in Persian. Errors loading a page do not count. For the other combinations expect 216 successful route checks across three engines, two widths, three links and four languages. The next and paired checks require the selected language to arrive. The first checks require an ordinary legacy link. The results check URL, destination element and rendered visibility. A link inside a collapsed menu may be invoked programmatically. This does not establish menu discoverability, scroll placement, real Safari, assistive technology behavior or the performance of a live site.
 
+- For release 6 all 216 intended links passed and the mismatched versions reproduced the 18 broken links. The separate fee-link run passed in all 72 cases. It selects a language, opens the availability panel with the keyboard and follows the visible guide link to the community calculator. Expect 72 entries for the compatible pairings. Keep these files outside the routes directory to avoid mixing the two sets.
+
 ## Check a saved or released site
+
+The local delivery test compares the homepage, Ledger document and five CSS or script responses per worker, including the language reader. It rejects the other rollout's script and missing response policies. The local capture rehearsal loads only pinned assets from those saved responses. It checks the language selector, explains unavailable actions and opens the Ledger and community fee example at two viewport widths. It neither authenticates the actual host nor simulates its cookies. The public checks still need signed-out reads of the actual domains. For optional visual records, append `--captures` with a new directory to each public check.
 
 For an owner with a saved archive and a digest read separately from the hosting service, substitute the exact domain, local archive and `sha256:…` value. The following verifies the saved representation and makes no network request.
 

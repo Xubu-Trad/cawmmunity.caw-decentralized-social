@@ -6,7 +6,7 @@ import {mkdirSync,readFileSync,writeFileSync,realpathSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {input,build,sha} from '../reading/host.mjs';
 
-export const candidate='8827ee49527fbafab240f84a045ba56c927c11bb6538d4d321fda209cefae99a';
+export const candidate='fa43524d6063bf887d21250e80506c2e882172198945e228c3b57013690c546a';
 const domains=['cawmmunity.codes','cawmmunity.tech'];
 const gate="    const original = link.href;\n    url.hash = '~' + window.cawLanguage.language + '/' + url.hash.slice(1);";
 const guard=`    // A legacy partner expects #journal, #boards and #account-proof literally.

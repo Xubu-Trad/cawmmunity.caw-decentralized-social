@@ -41,6 +41,7 @@ def main():
     p.add_argument('report',type=Path)
     p.add_argument('--after-publication',action='store_true',required=True)
     p.add_argument('--paired',type=Path,help='When switching back to the paired release, pass the paired preview here')
+    p.add_argument('--captures',type=Path,help='New directory for private signed-out visual evidence')
     a=p.parse_args()
     require(not a.report.exists(),'use a fresh result')
     manifest=load_manifest(a.folder/'separate.json')
@@ -51,12 +52,15 @@ def main():
         expected=paired_inventory(a.paired,manifest,domain)
         variant='paired'
     result={'variant':variant,'at':dt.datetime.now(dt.timezone.utc).isoformat(),'domain':domain,'appleSafari':'NOT_RUN','visits':[]}
+    if a.captures: a.captures.mkdir()
     with sync_playwright() as p:
         for engine in ('chromium','firefox','webkit'):
             browser=getattr(p,engine).launch(executable_path=os.getenv('CAW_'+engine.upper()+'_BIN'))
             try:
                 for width in (390,1440):
-                    row=landing(browser,width,domain.split('.')[1],expected)
+                    site=domain.split('.')[1]
+                    folder=a.captures/f'{engine}-{site}-{width}' if a.captures else None
+                    row=landing(browser,width,site,expected,folder)
                     result['visits'].append(dict(engine=engine,**row))
                     context=browser.new_context(viewport={'width':width,'height':900},service_workers='block')
                     try:

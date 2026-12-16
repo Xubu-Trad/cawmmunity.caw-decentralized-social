@@ -2,6 +2,12 @@
 
 These are **screenshots of a local review build**. The changes shown here are awaiting review for [the community site](https://cawmmunity.tech/) and [developer guide](https://cawmmunity.codes/). The two websites have their own release decisions. There is no public CAW transaction launch.
 
+**[Compare the two public websites with the proposal, side by side](../compare/README.md)**
+
+**Read the draft text on your phone** &nbsp; [English](../wording/en.md) · [日本語](../wording/ja.md) · [فارسی](../wording/fa.md) · [Español](../wording/es.md)
+
+Choose a language to check 66 passages. Open any translation’s English original in place. Each label identifies one sentence or panel for [feedback on #97](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/97). No wallet, download or account is needed to read.
+
 ![Moonlit Vale home on desktop. The headline says Pre-testnet and No CAW payments. The language control is beside Theme.](home-1440.jpg)
 
 ## Start in your language

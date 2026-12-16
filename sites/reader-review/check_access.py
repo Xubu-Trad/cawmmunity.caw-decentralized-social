@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright, expect
 screens = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'reading/screens.py'))
 sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
 axe_sha = 'e9e5863c33a874f09bc01acd9234b7e3c871479f5eef8802fa582544465e6d01'
-inventory = '84364d129748488d64c2d8002f3091d66f6ef42010c14ef7feb1087fb2ceffef'
+inventory = 'f07ebb6d1ae07387f96969d0b1b3648eae871c6efc75bbb3fd22e8d4e35ddb6f'
 scan = """async () => {
   await document.fonts.ready;
   const result=await axe.run(document,{runOnly:{type:'tag',values:[

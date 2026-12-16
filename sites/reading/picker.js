@@ -40,7 +40,7 @@ function installLanguages(ui,installed,rows){
   const summary=label('summary','globe.planned');
   const names=make('div','planned-names');
   const contribute=label('a','globe.help');
-  contribute.href='https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/review/international-reading/sites/reading/TRANSLATING.md';
+  contribute.href='https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/0a5f299bef2447eab04d7d8f119fc832c0a02987/sites/reading/TRANSLATING.md';
   contribute.rel='noreferrer';contribute.target='_blank';
   waiting.append(summary,names);
   heading.append(h,close);
@@ -48,7 +48,11 @@ function installLanguages(ui,installed,rows){
   document.body.append(dialog);
   let restore;
   function dismiss(){
-    if(dialog.open)dialog.close();
+    if(!dialog.open)return;
+    dialog.close();
+    // The browser queues a close event. Restore now, once, so that the
+    // delayed event cannot steal a reader's next focus or scroll position.
+    returnFocus();
   }
   function openedBy(btn){
     restore={btn,x:scrollX,y:scrollY,href:location.href};
@@ -122,16 +126,19 @@ function installLanguages(ui,installed,rows){
   dialog.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&!e.isComposing){e.preventDefault();e.stopPropagation();dismiss();}
   });
-  dialog.addEventListener('close',()=>{
-    if(dialog.open)return;
-    let btn=restore?.btn;
-    if(btn && !btn.getClientRects().length) btn=pickers[0]?.[0];
-    if(btn?.isConnected&&restore.href===location.href){
-      btn.focus({preventScroll:true});
-      window.scrollTo({left:restore.x,top:restore.y,behavior:'instant'});
-    }
+  function returnFocus(){
+    if(dialog.open||!restore)return;
+    const previous=restore;
     restore=null;
-  });
+    let btn=previous.btn;
+    if(btn && !btn.getClientRects().length) btn=pickers[0]?.[0];
+    if(btn?.isConnected&&previous.href===location.href){
+      btn.focus({preventScroll:true});
+      window.scrollTo({left:previous.x,top:previous.y,behavior:'instant'});
+    }
+  }
+  // Native dismissal can bypass our buttons, for example on mobile.
+  dialog.addEventListener('close',returnFocus);
   window.addEventListener('hashchange',dismiss);
   document.addEventListener('caw:language',sync);
   sync();

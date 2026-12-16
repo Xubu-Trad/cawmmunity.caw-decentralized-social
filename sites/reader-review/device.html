@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-STYLEPIN'; script-src 'sha256-SCRIPTPIN'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>CAW • Device review</title><style>
+:root{color-scheme:dark;--jade:#93ffd0;--gold:#efdcaa;--muted:#c1cec9;--edge:#415959;font:1rem/1.5 system-ui,sans-serif;color:#f1f3ec;background:#080e11}
+*{box-sizing:border-box}body{max-width:56rem;margin:auto;padding:clamp(.85rem,4vw,3rem)}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08;margin:.65em 0 .5em}
+h1{font-size:clamp(2.3rem,8vw,4.5rem)}h2{font-size:1.85rem}
+main{border-top:1px solid var(--edge);margin:1.6rem 0}p{color:var(--muted);max-width:70ch}
+p.ref,small{color:var(--gold);font:600 .9rem/1.5 monospace;letter-spacing:.04em}
+bdi,code{overflow-wrap:anywhere;color:var(--jade)}a{color:var(--jade);text-underline-offset:.25em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}
+label{display:block;font-weight:600;overflow-wrap:anywhere;min-width:0}input,select,textarea{min-width:0;max-width:100%}
+input,select,textarea,button{display:block;margin-top:.45rem;width:100%;padding:.7rem;min-height:46px;background:#111e22;color:inherit;font:inherit;font-weight:400;border:1px solid #64817c;border-radius:4px}
+button{height:auto;color:#071514;background:var(--jade);font-weight:650;cursor:pointer}*:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+article{padding:1.3rem 0;border-top:1px solid var(--edge)}article p{margin-top:.1rem}
+textarea{resize:vertical}header{border-left:3px solid var(--jade);padding-left:1rem}
+output{display:block;padding:.65rem 0;color:var(--jade)}[hidden]{display:none!important}
+@media print{*{background:white!important;color:black!important}article{break-inside:avoid}button{display:none}}
+</style></head><body>
+<header><p class="ref">CAW &nbsp; / &nbsp; READING RELEASE 6 &nbsp; / &nbsp; ON HOLD</p>
+<h1>Read on your own device</h1>
+<p>Record one site, one device and one language at a time. This form runs locally, sends nothing and starts with no observations. A completed record is for review only. It cannot approve a release or prove the device used.</p></header>
+
+<p>Try Safari on an iPhone or Mac, or Chrome on an Android device. This is a review of a local or isolated copy. No website release is recorded here. Screenshots are visual references only. Use the selected copy from the release notes or isolated staging. Do not sign in to the live Journal. No wallet, financial activity or personal data is needed. Save a file for each setting before closing the page. Switching back restores unsaved observations only while this page is open.</p>
+<main><h2>Identify the copy</h2>
+<div class="grid"><label>Preview build<select id="build"></select></label>
+<label>Review setting<select id="setting"><option value="unknown">Select setting</option><option value="local">Verified local copy</option><option value="staging">Isolated staging</option></select></label>
+<label>Device and browser<select id="device"><option value="unknown">Select device</option><option value="iPhone">iPhone · Safari</option><option value="Mac">Mac · Safari</option><option value="Android">Android · Chrome</option></select></label>
+<label>Language<select id="lang"><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="fa" lang="fa" dir="rtl">فارسی</option><option value="es" lang="es">Español</option></select></label>
+<label>Operating system version<input id="os" maxlength="30" autocomplete="off"></label>
+<label>Browser version<input id="version" maxlength="30" autocomplete="off"></label>
+<label>Viewport in CSS pixels<input id="size" maxlength="30" placeholder="Width × height" autocomplete="off"></label>
+<label>Day of review<input id="day" type="date"></label></div>
+<p>Source to check against GitHub &nbsp;<code id="source"></code></p><p>Worker SHA-256 &nbsp;<code id="worker"></code></p>
+<h2>Try each interaction</h2>
+<p>Omit names, addresses, device IDs, private URLs, keys and personal information. Use reproducible steps and short descriptions. Leave an unchecked feature at NOT_RUN.</p>
+<div id="items"></div><output id="summary" role="status" aria-live="polite"></output>
+<button id="save" type="button">Save device observations</button>
+<p id="note" role="status"></p>
+</main><script>
+const release=__VERSION__, $=id=>document.getElementById(id);
+const choices=[release.compatibility.codes,release.domains.tech[0],release.domains.codes[0],release.compatibility.tech];
+const tasks=[
+['identity','Check the copy','Match the revision, variant and worker hash against the release record. A screenshot comparison alone is insufficient. Write how the copy was identified.'],
+['select','Switch language before sign-in','Find the globe. Search in the native script. Choose the language, reopen the picker, close it, and reload. The current section should remain available.'],
+['continue','Keep your place after changing language','Immediately after choosing a language, move to the pre-testnet notice. Open it with Return. Check that focus stays there. Close it with Space. Try again with a tap.'],
+['locked','Distinguish paid from hosted activity','Read the unavailable actions aloud. Check for a reason in words, no payment prompt, and a spoken unavailable label for absent balances. Follow the fee example from the notice and check the destination.'],
+['voice','Use VoiceOver or TalkBack','Listen for names, dialog titles and status. Move through the picker and a foreground guide, then close each. Check that focus returns to the opening control.'],
+['type','Try the native keyboard','Type and erase text including combining marks. Try IME composition and cancellation. Ensure a suggestion does not fire an action or lose the cursor.'],
+['display','Enlarge text and rotate','Use 200% zoom or large text, both orientations on a phone, and reduced motion. Check controls and text over bright and dark parts of the illustrations.'],
+['meaning','Read the warnings','Compare the fee, control and privacy statements to the source. Look for Sepoliaテストネット・公開準備は保留中 in Japanese. Check Persian right-to-left text, digit order and Spanish decimal commas.'],
+['links','Open a topic on the other website','Verify the intended section scrolls into view. The compatible first build sends a plain fragment. The final pair carries the language. Never send login information to the other site.'],
+['money','Check the calculator','Use all four examples and 41,000 plus one smallest unit. Enter 41000,000000000000000001 in Spanish or ۴۱۰۰۰٫۰۰۰۰۰۰۰۰۰۰۰۰۰۰۰۰۰۱ in Persian. The smallest unit should remain. Switch language and reject a nineteenth fractional digit.','tech'],
+['journal','Read the public board notice','Verify Whispers is described as public and a hosted handle gives no NFT rights. Test synthetic content and Show Original only where a local translator is available.','tech'],
+['proof','Read the verification guide','Follow account proof instructions. Compare a copied example hash character by character, left to right, and verify the distinction between simulation and public acceptance.','codes']
+];
+choices.forEach((x,i)=>$('build').add(new Option('cawmmunity.'+x.site+' · '+x.label,i)));
+const statuses=['NOT_RUN','INCOMPLETE','FAIL','PASS_WITHIN_SCOPE'];
+for(const [id,title,detail] of tasks){
+ const view=document.createElement('article');view.id='t-'+id;
+ const lbl=document.createElement('label');lbl.htmlFor=id;lbl.textContent=title;
+ const body=document.createElement('p');body.textContent=detail;body.id='why-'+id;
+ const row=document.createElement('div');row.className='grid';
+ const pick=document.createElement('select');pick.id=id;pick.setAttribute('aria-describedby',body.id);
+ statuses.forEach(x=>pick.add(new Option(x,x)));
+ const area=document.createElement('textarea');area.dir='auto';area.maxLength=380;area.rows=2;area.id='n-'+id;area.placeholder='Steps and observations';area.setAttribute('aria-label',title+' — observations');
+ row.append(pick,area);view.append(lbl,body,row);$('items').append(view);
+}
+function report(){
+ const opt=choices[Number($('build').value)];
+ $('source').textContent=opt.source;$('worker').textContent=opt.worker;
+ const rows=[];
+ for(const [id,,,site] of tasks){
+  const visible=!site || site===opt.site;$('t-'+id).hidden=!visible;
+  if(visible)rows.push({test:id,result:$(id).value,note:$('n-'+id).value.trim()});
+ }
+ const summary=statuses.map(x=>x+' '+rows.filter(t=>t.result===x).length).join(' · ');
+ $('summary').textContent=summary;
+ return {format:'caw-reading-device-observation/2',type:'SELF_REPORTED',grantsApproval:false,revision:release.github,
+  candidate:release.candidate,first:release.first,inventory:opt.inventory,
+  site:'cawmmunity.'+opt.site,variant:opt.label,heldVersion:opt.version,source:opt.source,worker:opt.worker,
+  environment:Object.fromEntries(['setting','device','lang','os','version','size','day'].map(id=>[id,$(id).value.trim()])),rows};
+}
+const key=()=>['build','lang','setting','device'].map(id=>$(id).value).join('/');
+let active=key();
+const prior=new Map(),fields=['os','version','size','day'];
+document.addEventListener('change',()=>{
+ const next=key();
+ if(next!==active){
+  prior.set(active,{env:fields.map(id=>$(id).value),tasks:tasks.map(([id])=>[$(id).value,$('n-'+id).value])});
+  const cached=prior.get(next);
+  fields.forEach((id,i)=>$(id).value=cached?cached.env[i]:'');
+  tasks.forEach(([id],i)=>{
+    const [v,n]=cached?cached.tasks[i]:['NOT_RUN',''];
+    $(id).value=v;$('n-'+id).value=n;
+  });
+  active=next;
+  $('note').textContent='Only the visible device and language are included in each download. Return to the earlier choices to save other observations.';
+ }
+ report()
+});
+$('save').onclick=()=>{
+ const result=report(),some=result.rows.some(r=>r.result!=='NOT_RUN');
+ if(some && Object.values(result.environment).some(v=>!v||v==='unknown')){
+  $('note').textContent='Complete the device, browser, size, date and setting first.';return
+ }
+ if(result.rows.some(r=>r.result!=='NOT_RUN' && !r.note)){
+  $('note').textContent='Add the steps or observations for each test you attempted.';return
+ }
+ const blob=new Blob([JSON.stringify(result,null,2)+'\n'],{type:'application/json'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);
+ link.download='caw-'+result.site+ '-reader6-'+result.variant.replace(' ','-').toLowerCase()+'-'+result.environment.setting+'-'+result.environment.device+'-'+result.environment.lang+'.json';
+ document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),40000);
+ $('note').textContent='Keep the downloaded file private and review it before sharing.';
+};
+report()</script></body></html>

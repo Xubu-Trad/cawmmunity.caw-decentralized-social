@@ -12,6 +12,12 @@ Five earlier desktop text runs needed a closer look. The Persian home label on t
 
 This is a diagnostic. Gradients, transparency, blending, overlaid controls, clipping, different fonts, moving art and user-selected custom artwork still require review. Check the recorded skips. A clear result cannot certify WCAG compliance, VoiceOver behavior or a real device. Inspect the text in motion and in reduced motion.
 
+## Reading release 6
+
+Each variant covered all ten themes across 160 first views. None of 3,870 measured text runs per variant was flagged. The lowest sampled ratio was 5.91 to 1. Some text still needs manual inspection.
+
+Per variant, 120 views had no sample for the skip navigation and 80 had an excluded span with opacity or a filter. These counts overlap. A keyboard user can focus a skip link that was invisible in the initial capture. Check it on focus. Review the span against the actual art with motion on and off. See [other accessibility checks and limitations](../reading/QA.md).
+
 ## Reproduce
 
 Follow [the release comparison](STAGGERED.md#reproduce-without-a-host-or-real-accounts) for the local dependencies and two builds. The measured environment used NumPy 1.21.5, Pillow 12.1.0 and the same installed fonts as the screen checks. With Playwright Chromium installed, run from the repository root.

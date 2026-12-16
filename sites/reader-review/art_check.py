@@ -22,6 +22,8 @@ def verify(path):
     pin=sha(path/'SHA256SUMS')
     assert pin in ('84364d129748488d64c2d8002f3091d66f6ef42010c14ef7feb1087fb2ceffef',
                    'e682904ed429bd9330fd2d0f5a4596788e6075fb4f022027809d9c813af29355',
+                   'f07ebb6d1ae07387f96969d0b1b3648eae871c6efc75bbb3fd22e8d4e35ddb6f',
+                   'ff57b3dea4881c423054892a5efb9d4963a93355cfa2359321d3dbc211362c13',
                    'a46149dc8c2a71d73039904e0f3b584cd4c5e505bcdf54db004bfdbecc901249',
                    'a958394f6dcf634ba0d708a23ecf5b5cc9e81592f3131cd9fe180379dec5d7ad')
     for line in (path/'SHA256SUMS').read_text().splitlines():

@@ -1,10 +1,12 @@
-# International reading release 5
+# International reading release 6
 
 **Publication on hold.** This is a separate release of the community website and developer guide. The sites can be built, reviewed and released independently of the funded pilot. Neither site asks a wallet to sign. No DNS change, public testnet, contract deployment, fee collection, shared test identity or migration is in this package.
 
-[Browse the proposed reading screens](../reader-review/gallery/README.md) · [Reproduction](#reproduce-the-reading-sites) · [Translation and review](TRANSLATING.md) · [Test record](QA.md) · [Release checks](#release-one-site-at-a-time) · [Exact bytes](candidate.json) · [Offline comments and Apple review](../reader-review/README.md)
+[Browse the proposed reading screens](../reader-review/gallery/README.md) · [Reproduction](#reproduce-the-reading-sites) · [Translation and review](TRANSLATING.md) · [Test record](QA.md) · [Release checks](#release-one-site-at-a-time) · [Exact bytes](candidate.json) · [Offline comments and device review](../reader-review/README.md)
 
 ## What readers can try
+
+- After choosing a language, move straight to the next control. Closing the language sheet now restores focus once. A delayed close event no longer takes focus from a reader who has moved on.
 
 - Open **What can I do here?** on either site. Use a link to read, compare fee examples or inspect an offline proof. The panel explains the fifteen unavailable actions. On the Ledger, an em dash marks an unavailable value. Personal wallet assets, username account values and historical earnings have separate labels.
 
@@ -19,7 +21,7 @@ There are 960 IDs per installed catalog. This includes all 871 existing IDs. Twe
 
 ## Reproduce the reading sites
 
-Use a fresh LF checkout. These commands run from the repository root. The base is the unchanged #82 head `33f64c8aff428106cf64d8d8c50bf042dec5d27e`. This revision follows [reading release 4](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/e699d24c780e8897a8cdda2130b0d60ed0b2c74b/sites/reading). Use the exact commit of the release you review. The host builder limits the existing Journal handler to its discussion and media routes. HTML, scripts and CSS request no storage. The original Journal module, SQL, fee rules and artwork stay in place. See the [contrast check](../reader-review/ART.md). Keep a clean source copy to compare. Use Node 24.20.0 and Python 3.10.12 for exact comparison. Check the dependency locks before installation. No real account, node endpoint or compiled contracts are required.
+Use a fresh LF checkout. These commands run from the repository root. The base is the unchanged #82 head `33f64c8aff428106cf64d8d8c50bf042dec5d27e`. This revision follows [reading release 5](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/0a5f299bef2447eab04d7d8f119fc832c0a02987/sites/reading). Use the exact commit of the release you review. The host builder limits the existing Journal handler to its discussion and media routes. HTML, scripts and CSS request no storage. The original Journal module, SQL, fee rules and artwork stay in place. See the [contrast check](../reader-review/ART.md). Keep a clean source copy to compare. Use Node 24.20.0 and Python 3.10.12 for exact comparison. Check the dependency locks before installation. No real account, node endpoint or compiled contracts are required.
 
 ~~~sh
 set -eu
@@ -28,12 +30,12 @@ for folder in integration/local-console integration/local-console/registration r
 done
 node sites/build.mjs
 work=$(mktemp -d)
-bash sites/reading/rebuild.sh "$work/first"
+bash sites/reading/rebuild.sh "$work/paired"
 bash sites/reading/rebuild.sh "$work/second"
-diff -qr "$work/first/preview" "$work/second/preview"
-diff -qr "$work/first/dist" "$work/second/dist"
-cmp "$work/first/verification/report.json" "$work/second/verification/report.json"
-node sites/reading/preview.mjs "$work/first/preview"
+diff -qr "$work/paired/preview" "$work/second/preview"
+diff -qr "$work/paired/dist" "$work/second/dist"
+cmp "$work/paired/verification/report.json" "$work/second/verification/report.json"
+node sites/reading/preview.mjs "$work/paired/preview"
 ~~~
 
 Open the two printed loopback URLs. Press Enter to stop. From an extracted `reading-preview.zip`, run `node preview.mjs` instead. Both previews omit login and the shared database. External source links leave the preview. The worker tests use generated identities and an isolated SQLite file.
@@ -43,11 +45,11 @@ Open the two printed loopback URLs. Press Enter to stop. From an extracted `read
 ~~~sh
 export IPFS_PATH="$work/local-only"
 ipfs --offline init --empty-repo --profile=test
-ipfs --offline dag import --pin-roots=true "$work/first/dist/ledger.car"
+ipfs --offline dag import --pin-roots=true "$work/paired/dist/ledger.car"
 ipfs --offline pin verify --verbose
-cid=bafybeia2r7nvgexywxricxngbiaf5g5fgph63ly57hkg2sxhvqtexemrey
+cid=bafybeidazqtsc55vok527pfavhs27qbeiyteb7taavaxw2jfbokpbx5kpa
 for file in entry.js index.html vale.webp wallet.css; do
-  ipfs --offline cat "/ipfs/$cid/$file" | cmp "$work/first/ledger/$file" -
+  ipfs --offline cat "/ipfs/$cid/$file" | cmp "$work/paired/ledger/$file" -
 done
 ~~~
 

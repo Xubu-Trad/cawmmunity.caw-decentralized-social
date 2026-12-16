@@ -1,5 +1,5 @@
 {
-  "source": "84364d129748488d64c2d8002f3091d66f6ef42010c14ef7feb1087fb2ceffef",
+  "source": "f07ebb6d1ae07387f96969d0b1b3648eae871c6efc75bbb3fd22e8d4e35ddb6f",
   "browser": "145.0.7632.6",
   "captures": [
     {
@@ -15,17 +15,17 @@
     {
       "file": "guide-390.jpg",
       "language": "ja",
-      "sha256": "5d4909367e1d1e85f3279ed144a1f35906785d84645fab00d1c7d25305d53304"
+      "sha256": "cb2c3f211191d76ab8a2786615a6093e641ca82a3abdf24f3187b847b2d4164d"
     },
     {
       "file": "languages-390.jpg",
       "language": "ja",
-      "sha256": "4f1a3ce4670a7f8e94a3df006d503ab5e440e6f34fbe747f15975813fbbe599a"
+      "sha256": "7d04bda797b69b23a027e0eefd6c80e4995ee7b24e6558ea06e02bdfe36e0a74"
     },
     {
       "file": "guide-steps-390.jpg",
       "language": "ja",
-      "sha256": "efa3cd9fef5d4eef12d06a615e1922a6de385cef0514c8e190d5eec4d094cbd8"
+      "sha256": "876c69ad0f7f0a12147ac9e2fab6ad2b2913753ccac8e51254bb9c5361ada778"
     },
     {
       "file": "ledger-390.jpg",
@@ -50,7 +50,7 @@
     {
       "file": "guide-1440.jpg",
       "language": "ja",
-      "sha256": "95a2a4fbd81e51de6b0e9cd3497dffda88aaa1dc91e82c47931c90c4e9d3f9d8"
+      "sha256": "d7f371b5888493feadfc8a20e59d6dc1c408eff54dce83e6266e3ee13cec4032"
     },
     {
       "file": "ledger-1440.jpg",

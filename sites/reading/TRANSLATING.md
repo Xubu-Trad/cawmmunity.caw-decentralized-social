@@ -2,6 +2,8 @@
 
 [English](#where-to-start) · [فارسی](#فارسی) · [Español](#español) · [日本語](#日本語)
 
+**66 priority passages** · [English](../reader-review/wording/en.md) · [日本語](../reader-review/wording/ja.md) · [فارسی](../reader-review/wording/fa.md) · [Español](../reader-review/wording/es.md)
+
 ## Where to start
 
 Choose the globe before signing in, search by native name, then choose a language. The same button works on the community site, developer guide, decisions, local rehearsal and offline Ledger. The other names are a request for volunteers. They are not installed translations or a census of the community. A public testnet client has not been published.
@@ -29,7 +31,7 @@ node sites/reading/review.mjs /tmp/caw-review-new
 node --test sites/reading/catalog.test.mjs
 ~~~
 
-For release 5, check `home.kicker` and `guide.tag`, all 35 availability and account messages starting at `globe.phase`, and the `home.status` and `review.adjust` warnings in the actual controls. The expanded panel and a keyboard-only path both need review. A dash must never be translated as a balance of zero.
+For release 6, check `home.kicker` and `guide.tag`, all 35 availability and account messages starting at `globe.phase`, and the `home.status` and `review.adjust` warnings in the actual controls. The expanded panel and a keyboard-only path both need review. A dash must never be translated as a balance of zero.
 
 Use an empty destination name. Open `review.html` locally. Find an ID such as `home.status` or `review.adjust` and compare the four columns. The generated JSON files give the effective `{version, lang, messages}` for every ID, including 710 access entries, 70 edition entries, 91 Ledger labels and 89 additional reading strings. `coverage.json` records each language and the SHA-256 of its compact, ordered message map. Review the actual layout as well as the list.
 

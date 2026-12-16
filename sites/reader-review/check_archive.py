@@ -14,7 +14,7 @@ def require(condition, detail):
 
 # Pin the reviewed projects by the digests of their saved configuration files.
 # No host token or project identifier belongs in these public tests.
-PAIR = '8827ee49527fbafab240f84a045ba56c927c11bb6538d4d321fda209cefae99a'
+PAIR = 'fa43524d6063bf887d21250e80506c2e882172198945e228c3b57013690c546a'
 PROJECT = {
     'cawmmunity.tech': 'f9cf63af2661a0d931cf6070a85ecc47d8fd031087b12f1b04e6406249aeefe2',
     'cawmmunity.codes': 'dd1900a292a053ece454f2d14bc2e17e7448c6422f21f51b06e44db40a271309',

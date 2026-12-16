@@ -6,8 +6,8 @@ from pathlib import Path
 
 from check_archive import identify, require
 
-PIN='2d9eb39b56513f8e1b52ec0fa2ea9d025dd5f16f280e6f1b089612db0e8ac3ee'
-BASE='8827ee49527fbafab240f84a045ba56c927c11bb6538d4d321fda209cefae99a'
+PIN='e004df685ce1ee1257b08c946018e890fcbd13a77d43cae57de2d2fc8275964b'
+BASE='fa43524d6063bf887d21250e80506c2e882172198945e228c3b57013690c546a'
 
 def load_manifest(file):
     data=file.read_bytes()

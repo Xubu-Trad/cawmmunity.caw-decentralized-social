@@ -1,8 +1,23 @@
 # Reading room for both community sites
 
-[View the mobile and desktop reading preview](gallery/README.md) · [Rebuild the screenshots](gallery.py)
+[View the mobile and desktop reading preview](gallery/README.md) · [Compare the live sites and the proposal](compare/README.md) · [Rebuild the screenshots](gallery.py)
 
 The [website changes](../reading/README.md) and the review tools live in separate directories. **Nothing here ships in either website.** The owner can publish one site without deploying a contract or waiting for the other site. Release remains on hold. Check [which version can go first](STAGGERED.md) and [read the contrast results](ART.md).
+
+## Read the draft on a phone
+
+[English](wording/en.md) · [日本語](wording/ja.md) · [فارسی](wording/fa.md) · [Español](wording/es.md)
+
+These pages contain the same 66 priority passages as the offline form. Each translated line has a disclosure for its English original. The language pages show source strings. For rendered text, use the [screens](gallery/README.md) or the local preview. In particular `review.adjust` describes the separate local rehearsal. It cannot create a transaction in either website.
+
+To reproduce these pages, first build COMMENTS.html as described below. Generate a new directory and compare it with the recorded pages. The comparison checks the language, text direction, original, label and candidate digest. Human language review is separate.
+
+~~~sh
+r=sites/reader-review
+node "$r/lines.mjs" "$work/wording"
+python3 -B "$r/check_lines.py" "$work/COMMENTS.html" "$work/wording"
+diff -ru "$r/wording" "$work/wording"
+~~~
 
 ## Compare a sentence
 
@@ -56,10 +71,26 @@ python3 -B "$a/check_desk.py" "$work/COMMENTS.html" "$work/form-tests"
 npm install --prefix "$work/axe" --ignore-scripts --no-audit --no-fund --save-exact axe-core@4.11.0
 lib="$work/axe/node_modules/axe-core/axe.min.js"
 echo "e9e5863c33a874f09bc01acd9234b7e3c871479f5eef8802fa582544465e6d01  $lib" | sha256sum --check
-python3 -B "$a/check_access.py" "$work/first/preview" "$lib" "$work/landmarks.json"
+python3 -B "$a/check_access.py" "$work/paired/preview" "$lib" "$work/landmarks.json"
 ~~~
 
 The rules run on 13 page, disclosure or dialog states in four languages and at two widths. The program verifies the complete asset list before use. It checks that each language trigger references one actual dialog, including when it is closed. Results include both violations and inconclusive rules. A zero count of flagged violations is a partial automated result. It cannot certify accessibility, image contrast, screen-reader navigation, translation accuracy, human consent, published availability or Safari compatibility.
+
+## Device observations
+
+Use the interactive form or the manual sheet below. The form is a local aid. No site is updated and there is no upload. It generates separate results for each variant, device, language and setting. A blank record starts with **NOT_RUN**. When an observation is attempted, save the steps, OS and browser versions, viewport, date and device type. Choose the correct device before entering details. Do not include names, account details, device identifiers, addresses or private URLs.
+
+From the [two local builds](STAGGERED.md#reproduce-without-a-host-or-real-accounts), compare the source revision with an independently obtained commit. Use a clean checkout of that source.
+
+~~~sh
+rev=$(git rev-parse HEAD)
+node sites/reader-review/device.mjs "$work/first/separate.json" "$rev" "$work/DEVICE.html"
+python3 -B sites/reader-review/check_device.py "$work/DEVICE.html" "$work/device-form.json"
+~~~
+
+Open **DEVICE.html** locally. Match the selected worker hash against the release record. Test on an actual iPhone or Mac with Safari and VoiceOver. A separate option is available for Chrome on Android with TalkBack. Type with the native keyboard and try moving from the language chooser to the availability notice immediately. Verify that an unavailable amount is read aloud and that no financial action is offered. Use an isolated authorized staging copy on another device.
+
+The generator checks the pinned manifests and records the Git revision you supply. It cannot prove the source of a running copy. The automated test exercises the form, checks that observations remain separated across devices and discards a blank test download. Neither automation nor the form authenticates a reviewer or changes publication status. Review the saved JSON before sharing.
 
 ## Apple device review sheet
 
