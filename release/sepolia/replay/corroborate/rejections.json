@@ -1,0 +1,24 @@
+{
+  "fingerprint": "6a8c5299037e7895f4a47d562a1e7d4d1dadafceb393d1f791bf4a9e5cb43f05",
+  "offline": true,
+  "passed": 17,
+  "controls": [
+    "separate digest",
+    "other prior root",
+    "different provider pin",
+    "conflicting provider roots",
+    "optimistic full node",
+    "unrelated historical state",
+    "invalid ring proof",
+    "future capture",
+    "stale enrollment",
+    "invalid execution branch",
+    "changed tip signature",
+    "too few participants",
+    "missing rotation",
+    "changed next keys",
+    "substituted bridge keys",
+    "missing key bridge",
+    "unrelated later signed block"
+  ]
+}

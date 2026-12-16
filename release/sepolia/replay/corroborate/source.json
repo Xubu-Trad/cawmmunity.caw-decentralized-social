@@ -1,0 +1,23 @@
+{
+  "network": 11155111,
+  "slot": 11800064,
+  "root": "0xb06ed9b7f9950036a9bcb2276aef3921d53a0498228dc14c9d1609a32dc68211",
+  "child": 12342548,
+  "authorities": [
+    {
+      "origin": "https://checkpoint-sync.sepolia.ethpandaops.io",
+      "spkiSha256": "48995e1b82fa803bfdd47de64f41ec022eb03c22925553e835c6b800401268d4"
+    },
+    {
+      "origin": "https://beaconstate-sepolia.chainsafe.io",
+      "spkiSha256": "ab2aaa1b3ed523355989d13ff53e8c65cbe874e91642d27e98817ccbc7bebf83"
+    },
+    {
+      "origin": "https://ethereum-sepolia-beacon-api.publicnode.com",
+      "spkiSha256": "a360235b352bfa335782cf6b1e12f4be5369fdf741828feb1f5c866af29db6d4"
+    }
+  ],
+  "consensus": "https://lodestar-sepolia.chainsafe.io",
+  "execution": "https://rpc.sepolia.ethpandaops.io",
+  "archive": "https://pub-afa6b160acfb4919bda1d0e2a00b5b77.r2.dev"
+}
