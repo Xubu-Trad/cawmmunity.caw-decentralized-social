@@ -120,6 +120,8 @@ def suite(page, out, row, lab):
     expect(f('.lf-steps')).to_be_hidden()
     snap('single')
     single=row['checks']['single']
+    assert single['dialog']['h']<480 and single['dialog']['h']>240,single
+    assert abs(single['dialog']['y']+single['dialog']['h']/2-page.viewport_size['height']/2)<2
     if w==1440:
         # The December 13 reference has no reader navigation.
         for field,goal,tolerance in [('dialog',(327,271,786,360),9),('card',(360,412,720,128),10),('close',(1036,304,44,52),10)]:
@@ -146,6 +148,15 @@ def suite(page, out, row, lab):
     f('.lf-next').click()
     expect(f('article[data-lf-current]')).to_have_count(1)
     snap('conversation')
+    expect(f('.lf-close')).to_be_in_viewport()
+    expect(f('.lf-previous')).to_be_in_viewport()
+    pane=f('.lf-viewport')
+    # At phone sizes the reader must scroll without moving either control.
+    pane.evaluate("a=>a.scrollTop=a.scrollHeight")
+    expect(f('.lf-footnote')).to_be_in_viewport()
+    expect(f('.lf-close')).to_be_in_viewport()
+    expect(f('.lf-next')).to_be_in_viewport()
+    assert abs(page.evaluate('scrollY')-y)<2
     finish(t,y)
     r=page.locator('.notes .lf-open').first
     y=launch(r)

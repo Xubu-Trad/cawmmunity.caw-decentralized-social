@@ -194,7 +194,9 @@ body[data-entrance] .lf-color select:focus-visible {
   -webkit-text-size-adjust:100%;
 }
 #main .reader dialog.lf-surface[open] {
-  display:grid;grid-template-rows:auto minmax(4rem,1fr) auto;
+  /* A flexible (1fr) row stretches even short WebKit dialogs to the
+     viewport limit. Size to content, allowing only the middle to shrink. */
+  display:grid;grid-template-rows:max-content minmax(4rem,max-content) max-content;
   grid-template-columns:minmax(0,1fr);
 }
 dialog.lf-surface::backdrop {
