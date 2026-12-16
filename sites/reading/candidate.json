@@ -1,15 +1,15 @@
 {
   "format": 1,
-  "name": "international-reading-3",
-  "parent": "5c097ca8fe1f0904e0e502756c5bf51c17d9b8b9",
-  "catalogRegister": "4d4b0a928c15cd800881a5bf1f55256ac5bbc6b17cb61a56237df42cab37790e",
+  "name": "international-reading-6",
+  "parent": "0a5f299bef2447eab04d7d8f119fc832c0a02987",
+  "catalogRegister": "ab54e2cadb8a923c35412d5b26f58a556ea6aeb4326b0d326d285e5a4f911788",
   "sites": [
     {
       "domain": "cawmmunity.codes",
-      "inventory": "8fecdd766b77003a451495860dcc3b762fa147a9bc464d74fdf0883c719cfa86",
+      "inventory": "f07ebb6d1ae07387f96969d0b1b3648eae871c6efc75bbb3fd22e8d4e35ddb6f",
       "assets": 100,
-      "worker": "71887f425798695482eafac6d1917d8a7990ea68043204ba8adc20ccad4de06c",
-      "builder": "6a87b29323eeb16ce0b52f05652acc5802c5497e85de4308a07014d31e3f1092",
+      "worker": "cd7e9b95dbdc480b5c87487598acf60f165d3efeb7e1943c40e2245f72fda09f",
+      "builder": "331635154407c4e80e6bb90cf6ccfad1d8ce051f59a0891c0e649d823e11c5a6",
       "database": null,
       "upgradedSchema": false,
       "fixture": false,
@@ -17,10 +17,10 @@
     },
     {
       "domain": "cawmmunity.tech",
-      "inventory": "8fecdd766b77003a451495860dcc3b762fa147a9bc464d74fdf0883c719cfa86",
+      "inventory": "f07ebb6d1ae07387f96969d0b1b3648eae871c6efc75bbb3fd22e8d4e35ddb6f",
       "assets": 100,
-      "worker": "1634f4cd55a35f3c89b877daef66c78b1860d5a7372f7d7e34cb8f70f1a50219",
-      "builder": "6a87b29323eeb16ce0b52f05652acc5802c5497e85de4308a07014d31e3f1092",
+      "worker": "9677f1f8d1567dc262a006bd668fd403a62a7649dba24734289ab0ee2ab22a3d",
+      "builder": "331635154407c4e80e6bb90cf6ccfad1d8ce051f59a0891c0e649d823e11c5a6",
       "database": "DB",
       "upgradedSchema": false,
       "fixture": false,
@@ -29,23 +29,23 @@
   ],
   "ledger": {
     "blocks": 7,
-    "bytes": 509578,
-    "carSha256": "f583f089c43b0009b8eac3316a09018f4702b2a5866fbaef52b9109ea927901d",
+    "bytes": 538519,
+    "carSha256": "08979074113bb941ff96bf16dfcad9fed107933dc9d92af5e0f63c374af4b283",
     "companion": {
       "files": 203,
-      "inventory": "8fecdd766b77003a451495860dcc3b762fa147a9bc464d74fdf0883c719cfa86",
-      "sha256": "4e94bacd93c2abe4da9d48c42568d698cc6dc7562c2945eddaeb35c8853143a5"
+      "inventory": "f07ebb6d1ae07387f96969d0b1b3648eae871c6efc75bbb3fd22e8d4e35ddb6f",
+      "sha256": "c8d2f8d470fb3393d5ce495fc4f5fdd01aef1aa997f4001c34338f2d760c8f05"
     },
     "files": {
       "entry.js": {
-        "cid": "bafybeiebwxxwwdaw5otakwpvxl444rpeq5wfbwg7yonh3dt3gwqovevnfy",
-        "sha256": "4b03622fc25d563ce27b4b6bf853a53a19aa7edf1f4edd8df6e3ed48e1a6a450",
-        "size": 342427
+        "cid": "bafybeie5zbaz3igfgzndwamvox7w6yyltpqpjagmpzchxbj77gywjoz53e",
+        "sha256": "cf72c040a75d5b260884cbdd021deecefbd985e439de4c936d65f2f41f5d644f",
+        "size": 360639
       },
       "index.html": {
-        "cid": "bafkreibm5ptgzletmnlhyl622aoxaobqexf6m32ajlhlic5cdmtzarnkku",
-        "sha256": "2cebe66cac9363567c2fdad01d70383025cbe66f404aceb40ba21b279045aa55",
-        "size": 1678
+        "cid": "bafkreidwowokalc4nhcqmlmmhbzh3bwnznwscm2c4fgyy6twiegbzjmrxy",
+        "sha256": "76759ca02c5c69c5062d8c38727d86cdcb6d213342e14d8c7a76410c1ca591be",
+        "size": 5040
       },
       "vale.webp": {
         "cid": "bafkreialvlxc7oaurtclohnavcu3nsrcw3whv3roqdbhmvayb3bwl3hmzy",
@@ -53,15 +53,15 @@
         "size": 144538
       },
       "wallet.css": {
-        "cid": "bafkreielelo6fpxtyk6dojiebrobvq3f7wddkhkpsribbdrria3yon727y",
-        "sha256": "8b22dde2bef3c2bc3725040c5c1ac365fd86351d4f9450108e3140378737fafe",
-        "size": 20278
+        "cid": "bafkreifvmb4ejgh4iwrxngcdzn6qunrzx4qfu5bihmeyidyipf5zoam2mi",
+        "sha256": "b560784498fc45a3769843cb7d0a3639bf205a74283b09840f08797b97019a62",
+        "size": 27645
       }
     },
     "independentOperator": false,
     "independentlyPinned": false,
     "profile": "caw-ledger-unixfs-v1",
-    "root": "bafybeierpe3mjy6p23jwgsg7oncbcbb7t2brnsrvrb7vpe57itsccroa6y",
+    "root": "bafybeidazqtsc55vok527pfavhs27qbeiyteb7taavaxw2jfbokpbx5kpa",
     "uploaded": false
   },
   "release": "HOLD",

@@ -10,6 +10,7 @@ parser.add_argument('--mode',choices=['both','old','first','next'],default='both
 parser.add_argument('--engines',nargs='+',default=['chromium','firefox','webkit'])
 parser.add_argument('--widths',type=int,nargs='+',default=[390,1440])
 parser.add_argument('--language',nargs='+',default=['fa','ja','es','en'])
+parser.add_argument('--availability',action='store_true',help='Exercise the visible fee link in the guide disclosure')
 args=parser.parse_args()
 if not __debug__:raise RuntimeError('Checks require Python assertions')
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'reading'))
@@ -51,7 +52,14 @@ def check(browser,width,source,dest,lang,goal,engine):
         response=page.goto(name+source[:-2]+'/')
         assert response.status==200
         switch(page,lang)
-        link=page.locator('a[data-cross][href$="#'+goal+'"]').first
+        if args.availability:
+            summary=page.locator('details.availability summary')
+            summary.focus()
+            page.keyboard.press('Enter')
+            link=page.locator('details.availability a[data-cross][href$="#explore"]')
+            expect(link).to_be_visible()
+        else:
+            link=page.locator('a[data-cross][href$="#'+goal+'"]').first
         expect(link).to_be_attached()
         result['link']=link.get_attribute('href')
         with page.expect_navigation(wait_until='load'):
@@ -81,6 +89,10 @@ tests={
   'first':[('codes-A','tech11','journal'),('codes-A','tech11','boards'),('tech-A','codes14','account-proof')],
   'next':[('codes-P','tech-A','journal'),('codes-P','tech-A','boards'),('tech-P','codes-A','account-proof')],
   'both':[('codes-P','tech-P','journal'),('codes-P','tech-P','boards'),('tech-P','codes-P','account-proof')]}
+if args.availability:
+    for mode,rows in tests.items():
+        source,dest,_=rows[0]
+        tests[mode]=[(source,dest,'explore')]
 report={'source':'local worker captures only, requests fulfilled or aborted in all engines, loopback-only proxy fallback, offline flag in Chromium','rows':[]}
 with sync_playwright() as p:
     for engine in args.engines:

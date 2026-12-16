@@ -6,7 +6,7 @@ mkdir -- "$1"
 out=$(cd -- "$1" && pwd -P)
 export PYTHONDONTWRITEBYTECODE=1
 g=sites/reading
-node --test "$g/catalog.test.mjs"
+node --test "$g/catalog.test.mjs" "$g/availability.test.mjs"
 node "$g/review.mjs" "$out/languages"
 node sites/build.mjs --check
 node sites/access/build.mjs "$out/source"

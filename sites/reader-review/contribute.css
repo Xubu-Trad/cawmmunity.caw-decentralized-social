@@ -1,0 +1,32 @@
+:root{color-scheme:dark;--jade:#9ffacb;--rule:#355751;--text:#f8f6ea;--sub:#c6d2ce}
+*{box-sizing:border-box}
+body{background:#080e10;color:var(--text);font:1rem/1.55 system-ui,sans-serif;max-width:62rem;margin:0 auto;padding:0 clamp(1rem,4vw,3rem) 3rem;overflow-wrap:anywhere}
+header{border-top:.2rem solid var(--jade);padding:1.5rem 0 1.1rem}
+.rail{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;justify-content:space-between}
+.rail,legend,code{color:var(--jade);font:.9rem/1.5 ui-monospace,monospace}
+.rail span,legend{text-transform:uppercase;letter-spacing:.075em}
+h1,blockquote{font:normal clamp(2.4rem,6vw,4.5rem)/1.12 Georgia,serif;letter-spacing:-.035em;margin:1rem 0}
+p{color:var(--sub);max-width:68ch;margin:.7rem 0}
+fieldset{margin:0;padding:1rem 0;min-width:0;border:0;border-top:1px solid var(--rule)}
+legend{padding:0 1.2rem 0 0}
+.controls,.files{display:grid;grid-template-columns:1fr 1fr .68fr;gap:.6rem 1rem;margin-bottom:.6rem}
+input,select,textarea,button{font:inherit;line-height:1.45;color:inherit;min-height:2.85rem;background:#0c161a;border:1px solid #557771;border-radius:3px;padding:.6rem .75rem;max-width:100%}
+label,select,textarea,input{width:100%;min-width:0;display:block}
+label{color:var(--sub)}
+select,textarea,input{margin-top:.25rem;color:var(--text)}
+input[type=file]{font-size:.92rem}
+article,details{margin:1.5rem 0;border:1px solid var(--rule);padding:clamp(.9rem,2.8vw,1.75rem);background:linear-gradient(125deg,#122523,#0e151b)}
+blockquote{font-size:clamp(1.35rem,2.3vw,2rem);line-height:1.45;letter-spacing:0}
+textarea{resize:vertical;line-height:1.65;font-size:1.125rem;min-height:6rem}
+.buttons{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.8rem}
+button,summary{cursor:pointer}
+button:disabled{opacity:.58;cursor:default}
+button:hover:not(:disabled){border-color:var(--jade)}
+.primary{background:var(--jade);color:#07231a;font-weight:700}
+:focus-visible{outline:3px solid #ffd890;outline-offset:3px}
+progress{accent-color:var(--jade);max-width:100%}
+#message{min-height:1.6rem;color:var(--jade);margin-bottom:0}
+#message[data-error=true]{color:#ffbcaa}
+#rule{font-size:.96rem;color:#e8d49b}
+.files{grid-template-columns:auto 1fr;align-items:end}
+@media(max-width:42rem){.controls,.files{grid-template-columns:minmax(0,1fr)}.buttons>button{flex:1 1 auto}.rail{font-size:.82rem}fieldset{padding-top:.65rem}}

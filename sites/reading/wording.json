@@ -385,7 +385,7 @@
   ],
   "globe.offlineRejected": [
     "No balance verified. Check the file, address and independent block hash. The block must be less than two hours old.",
-    "残高は確認できませんでした。ファイル、アドレス、別途確認したブロックハッシュを確認してください。2時間以内のブロックが必要です。",
+    "残高は確認できませんでした。ファイル、アドレス、別途確認したブロックハッシュを確認してください。生成から2時間未満のブロックを指定してください。",
     "No se verificó el saldo. Revisa el archivo, la dirección y el hash del bloque de una fuente independiente. El bloque debe tener menos de dos horas.",
     "موجودی تأیید نشد. فایل، نشانی و هش بلوک از منبع مستقل را بررسی کنید. از زمان بلوک باید کمتر از دو ساعت گذشته باشد."
   ],
@@ -394,5 +394,227 @@
     "ETHの残高は指定したブロックハッシュと一致しました。ファイナリティの判断は別途確認した情報源に依存します。",
     "El saldo de ETH coincide con el hash del bloque indicado. La finalidad depende de tu fuente independiente.",
     "موجودی ETH با هش بلوک واردشده مطابقت دارد. اطمینان از قطعیت به منبع مستقل شما بستگی دارد."
+  ],
+  "globe.phase": [
+    "Pre-testnet preview",
+    "テストネット公開前のプレビュー",
+    "Vista previa · Sin red pública de pruebas",
+    "پیش‌نمایش پیش از شبکهٔ آزمایشی"
+  ],
+  "globe.off": [
+    "Public CAW transactions are off.",
+    "CAWの公開取引はまだ利用できません。",
+    "Las transacciones públicas con CAW están desactivadas.",
+    "تراکنش‌های عمومی CAW غیرفعال‌اند."
+  ],
+  "globe.explore": [
+    "What can I do here?",
+    "ここでできること",
+    "¿Qué puedo hacer aquí?",
+    "اینجا چه کارهایی می‌توانم انجام دهم؟"
+  ],
+  "globe.available": [
+    "Available now",
+    "利用できます",
+    "Disponible",
+    "در دسترس"
+  ],
+  "globe.hosted": [
+    "Read the public Journal and Boards. Sign in to post or reply for free.",
+    "「みんなの投稿」と「掲示板」は誰でも読めます。ログインすると無料で投稿や返信ができます。",
+    "Lee el Diario y los Foros públicos. Inicia sesión para publicar o responder gratis.",
+    "ژورنال و تالارهای عمومی را بخوانید. برای ارسال رایگان نوشته و پاسخ وارد شوید."
+  ],
+  "globe.guideNow": [
+    "Compare the proposed rules and check the evidence. You can read without a wallet.",
+    "提案中のルールを比べ、根拠を確認できます。読むのにウォレットは必要ありません。",
+    "Compara las reglas propuestas y consulta las pruebas. Puedes leer sin conectar una billetera.",
+    "قواعد پیشنهادی را مقایسه و مدارک را بررسی کنید. برای خواندن به کیف پول نیازی نیست."
+  ],
+  "globe.example": [
+    "Example only",
+    "計算例",
+    "Ejemplo",
+    "مثال"
+  ],
+  "globe.examples": [
+    "Try different fees. The calculator moves no tokens.",
+    "手数料を試算できます。トークンは移動しません。",
+    "Prueba distintos importes en la calculadora. No se mueve ningún token.",
+    "کارمزدها را در ماشین‌حساب بررسی کنید. هیچ توکنی جابه‌جا نمی‌شود."
+  ],
+  "globe.readOnly": [
+    "Read only",
+    "閲覧専用",
+    "Solo lectura",
+    "فقط خواندنی"
+  ],
+  "globe.proofOnly": [
+    "The Ledger checks a Sepolia ETH proof on this device. It cannot sign or send a transaction.",
+    "台帳ではこの端末でSepolia ETHの残高証明を確認できます。署名や取引の送信はできません。",
+    "El libro de cuentas verifica el saldo de ETH de Sepolia con una prueba local. No puede firmar ni enviar transacciones.",
+    "دفتر حساب، اثبات موجودی ETH در Sepolia را روی همین دستگاه بررسی می‌کند. امکان امضا یا ارسال تراکنش ندارد."
+  ],
+  "globe.locked": [
+    "Locked",
+    "利用できません",
+    "Bloqueado",
+    "قفل است"
+  ],
+  "globe.reason": [
+    "The public testnet is on hold. These actions need a separate release after independent review.",
+    "テストネットの一般公開は保留中です。以下の機能は第三者による確認を経て、別途公開する必要があります。",
+    "La apertura de la red de pruebas está en pausa. Estas funciones requieren otra publicación tras una revisión independiente.",
+    "راه‌اندازی عمومی شبکهٔ آزمایشی فعلاً متوقف است. این امکانات پس از بازبینی مستقل به انتشار جداگانه نیاز دارند."
+  ],
+  "globe.walletOps": [
+    "Connect a wallet or claim test CAW",
+    "ウォレットの接続、テスト用CAWの受け取り",
+    "Conectar una billetera o solicitar CAW de prueba",
+    "اتصال کیف پول یا دریافت CAW آزمایشی"
+  ],
+  "globe.namesOps": [
+    "Register or transfer a username NFT with funds",
+    "資金を伴うユーザー名NFTの登録・譲渡",
+    "Registrar o transferir un NFT de nombre de usuario con fondos",
+    "ثبت یا انتقال NFT نام کاربری دارای موجودی"
+  ],
+  "globe.fundOps": [
+    "Deposit, withdraw, stake or unstake",
+    "入金・出金、ステーキングとその解除",
+    "Depositar, retirar, hacer o deshacer staking",
+    "واریز، برداشت، سهام‌گذاری یا آزادسازی سهام"
+  ],
+  "globe.socialOps": [
+    "Pay for posts, likes, reCAWs or follows on-chain",
+    "手数料のかかるオンチェーンの投稿、いいね、reCAW、フォロー",
+    "Pagar en la cadena por publicar, dar «me gusta», hacer reCAW o seguir a alguien",
+    "پرداخت در زنجیره برای انتشار نوشته، پسندیدن، بازنشر reCAW یا دنبال کردن"
+  ],
+  "globe.relayOps": [
+    "Sponsor gas, sign or broadcast a transaction",
+    "ガス代の肩代わり、取引への署名・送信",
+    "Cubrir el gas de otra persona, firmar o difundir una transacción",
+    "پرداخت هزینهٔ گس برای دیگران، امضا یا پخش تراکنش"
+  ],
+  "globe.hostedNote": [
+    "Public discussion · Free to post · No on-chain payments",
+    "公開の会話・投稿無料・オンチェーン決済なし",
+    "Conversación pública · Publicar es gratis · Sin pagos en la cadena",
+    "گفت‌وگوی عمومی · ارسال رایگان · بدون پرداخت در زنجیره"
+  ],
+  "globe.testNote": [
+    "Local example · No live balances or payments",
+    "ローカルの例・実際の残高や支払いではありません",
+    "Ejemplo local · Sin saldos reales ni pagos",
+    "نمونهٔ محلی · بدون موجودی واقعی یا پرداخت"
+  ],
+  "globe.accountView": [
+    "What would travel with a name?",
+    "名前と一緒に移るもの",
+    "¿Qué se transfiere con el nombre?",
+    "همراه نام چه چیزی منتقل می‌شود؟"
+  ],
+  "globe.accountWhy": [
+    "No funded account is connected. A dash means unavailable, not zero. The file check below covers Sepolia ETH only.",
+    "資金を持つアカウントには接続していません。ダッシュは値を確認できないことを示し、ゼロを意味しません。下のファイルで確認できるのはSepolia ETHのみです。",
+    "No hay una cuenta con fondos conectada. Una raya indica un dato no disponible, no un cero. El archivo de abajo solo permite comprobar ETH de Sepolia.",
+    "حساب دارای موجودی متصل نیست. خط تیره یعنی داده در دسترس نیست و به معنای صفر نیست. فایل زیر فقط برای بررسی ETH در Sepolia است."
+  ],
+  "globe.walletOwn": [
+    "Personal wallet",
+    "個人のウォレット",
+    "Billetera personal",
+    "کیف پول شخصی"
+  ],
+  "globe.walletAsset": [
+    "Test CAW held directly",
+    "ウォレット内のテスト用CAW",
+    "CAW de prueba en la billetera",
+    "CAW آزمایشی در کیف پول"
+  ],
+  "globe.walletGas": [
+    "Sepolia ETH for gas",
+    "ガス代用のSepolia ETH",
+    "ETH de Sepolia para gas",
+    "ETH در Sepolia برای گس"
+  ],
+  "globe.nameOwn": [
+    "Username account",
+    "ユーザー名に紐づく口座",
+    "Cuenta del nombre de usuario",
+    "حساب نام کاربری"
+  ],
+  "globe.currentName": [
+    "Username and current owner",
+    "ユーザー名と現在の所有者",
+    "Nombre de usuario y titular actual",
+    "نام کاربری و مالک فعلی"
+  ],
+  "globe.creditLine": [
+    "Available credit",
+    "利用可能残高",
+    "Saldo disponible",
+    "اعتبار در دسترس"
+  ],
+  "globe.stakeLine": [
+    "Staked principal",
+    "ステーキング元本",
+    "Capital en staking",
+    "اصل دارایی سهام‌گذاری‌شده"
+  ],
+  "globe.rewardsLine": [
+    "Unsettled rewards",
+    "未精算の報酬",
+    "Recompensas sin liquidar",
+    "پاداش‌های تسویه‌نشده"
+  ],
+  "globe.earnedLine": [
+    "Past earnings",
+    "過去の収益",
+    "Ingresos históricos",
+    "درآمدهای گذشته"
+  ],
+  "globe.earningsDirect": [
+    "Direct earnings to date",
+    "これまでの直接収益",
+    "Ingresos directos acumulados",
+    "مجموع درآمد مستقیم تاکنون"
+  ],
+  "globe.earningsStake": [
+    "Staking earnings to date",
+    "これまでのステーキング収益",
+    "Ingresos acumulados por staking",
+    "مجموع درآمد سهام‌گذاری تاکنون"
+  ],
+  "globe.explains": [
+    "In the local trial, the name carries its account. Funds in a personal wallet stay there. Staked funds must be unstaked before withdrawal. Never add past earnings to the balance.",
+    "ローカル試験では口座は名前とともに移ります。個人のウォレットの資産は移りません。ステーキング中の資産を引き出すには、先に解除が必要です。過去の収益を残高に足さないでください。",
+    "En el ensayo local, la cuenta se transfiere con el nombre. Los fondos de la billetera personal se quedan en ella. Para retirar los fondos en staking, primero hay que liberarlos. No sumes los ingresos históricos al saldo.",
+    "در آزمایش محلی، حساب همراه نام منتقل می‌شود. دارایی کیف پول شخصی در آن می‌ماند. برای برداشت دارایی سهام‌گذاری‌شده، ابتدا باید آن را آزاد کنید. درآمدهای گذشته را به موجودی اضافه نکنید."
+  ],
+  "globe.unavailable": [
+    "Unavailable",
+    "確認できません",
+    "No disponible",
+    "در دسترس نیست"
+  ],
+  "globe.ledgerTitle": [
+    "Username account preview",
+    "ユーザー名口座のプレビュー",
+    "Vista previa de la cuenta del nombre",
+    "پیش‌نمایش حساب نام کاربری"
+  ],
+  "home.kicker": [
+    "Pre-testnet · No CAW payments",
+    "テストネット公開前・CAWでの支払いはできません",
+    "Antes de la red de pruebas · Sin pagos en CAW",
+    "پیش از شبکهٔ آزمایشی · بدون پرداخت با CAW"
+  ],
+  "guide.tag": [
+    "Pre-testnet · No CAW payments",
+    "テストネット公開前・CAWでの支払いはできません",
+    "Antes de la red de pruebas · Sin pagos en CAW",
+    "پیش از شبکهٔ آزمایشی · بدون پرداخت با CAW"
   ]
 }

@@ -36,9 +36,31 @@ $('accountPanel').replaceChildren(heading,address,account,source,file,format,$('
 $('trusted').dir='ltr';
 const now=()=>Math.floor(Date.now()/1000);
 const ok=value=>{if(!value)throw Error('Proof not checked');};
-let version=0;
+// A snapshot is valid only while the block is strictly under two hours old.
+// The shared panel refreshes its age periodically. Here we also clear at the
+// exact boundary and recheck on return from a sleeping or background tab.
+const maximumAge=7200;
+let version=0,expiry=null,timer;
+function forgetExpiry(){
+  clearTimeout(timer);
+  expiry=null;
+}
+function checkExpiry(){
+  if(!expiry)return;
+  clearTimeout(timer);
+  const time=Date.now();
+  if(time<expiry.start || time>=expiry.end){
+    forgetExpiry();
+    view.clear('stale');
+    view.label($('proof'),'stale');
+    return;
+  }
+  timer=setTimeout(checkExpiry,expiry.end-time);
+}
+for(const type of ['focus','pageshow'])addEventListener(type,checkExpiry);
+for(const type of ['visibilitychange','caw:language'])document.addEventListener(type,checkExpiry);
 const invalidate=()=>{
-  ++version;view.clear();$('checkProof').disabled=false;
+  ++version;forgetExpiry();view.clear();$('checkProof').disabled=false;
   const proof=$('proof');
   delete proof.dataset.msg;delete proof.dataset.values;proof.replaceChildren();
 };
@@ -57,6 +79,7 @@ addEventListener('pagehide',()=>{clear.click();});
 invalidate();
 $('checkProof').onclick=async()=>{
   const request=++version;
+  forgetExpiry();
   const proof=$('proof');
   view.clear('waiting');view.label(proof,'waiting');
   $('checkProof').disabled=true;
@@ -73,16 +96,21 @@ $('checkProof').onclick=async()=>{
     ok(version===request && file.files[0]===f && account.value.trim()===a);
     const raw=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
     ok(Object.keys(raw).sort().join(',')==='block,chainId,proof' && raw.chainId==='0xaa36a7');
-    const {number,stateRoot,timestamp}=verifySepoliaHeader(raw.block,{hash:input,now:now(),maxAgeSeconds:7200});
+    const {number,stateRoot,timestamp}=verifySepoliaHeader(raw.block,{hash:input,now:now(),maxAgeSeconds:maximumAge});
     const valid=inspectEthereumStateProof(raw.proof,{stateRoot,address,storageKeys:[]});
-    ok(now()-timestamp<7200 && timestamp<=now());
-    ok(!sealed||(sealed.stateRoot===stateRoot && sealed.number===number && now()<=sealed.expires));
+    // A seal can shorten this window. Its own last valid second is inclusive.
+    const end=sealed?Math.min(timestamp+maximumAge,sealed.expires+1):timestamp+maximumAge;
+    const checked=now();
+    ok(timestamp<=checked && checked<end);
+    ok(!sealed||(sealed.stateRoot===stateRoot && sealed.number===number));
     view.publish({tip:{executionBlock:number,executionHash:input,executionTime:timestamp},
       eth:BigInt(valid.balance),sealed});
     const entry=$('entry-address');
     delete entry.dataset.msg;delete entry.dataset.values;entry.dir='ltr';entry.translate=false;entry.textContent=a;
     if(sealed)bind(proof,'balance.sealed',{count:sealed.count,slot:sealed.slot});
     else word(proof,'Matched');
+    expiry={start:timestamp*1000,end:end*1000};
+    checkExpiry();
   }catch{
     if(request!==version)return;
     view.clear('unverified');word(proof,'Rejected');

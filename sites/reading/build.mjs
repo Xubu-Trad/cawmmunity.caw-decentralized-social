@@ -6,6 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {catalogs,languages,subset,sha,hash,read} from './catalog.mjs';
+import {availability,checkReadingSource} from './availability.mjs';
 import {once,entrance,data,runtime,langPattern} from './runtime.mjs';
 
 const [edition,ledger,dir,...extra]=process.argv.slice(2);
@@ -41,6 +42,8 @@ function page(html,docs){
     html=once(html,p('privacy.export'),p('globe.leave')+'<details>'+node('summary','globe.exit')+p('privacy.export'));
     html=once(html,p('privacy.disconnect'),p('privacy.disconnect')+'</details>');
   }
+  const welcome='<section class="welcome"';
+  html=once(html,welcome,availability(base.en,docs?'guide':'journal')+'\n  '+welcome);
   const answers=['who','what','keep','vary','undo'].map(k=>node('dt','globe.'+k)+node('dd','globe.'+k+'Text')).join('\n');
   const summary='<details class="transfer-questions">'+node('summary','globe.account')+
     '<dl>'+answers+'</dl><a data-msg="globe.proofs" href="decisions.html#q10">'+esc(base.en['globe.proofs'])+'</a></details>';
@@ -58,6 +61,13 @@ function notes(html,n){
 function journalNotes(code,n){
   if(code.split('<aside class="reader-aside">').length!==n+1 ||
     code.split('</aside>').length!==n+1)throw Error('Review Journal structure');
+  if(n===2){
+    const marker='<div class="reader-banner">';
+    const end='</h1>\n      </div>';
+    const pos=code.indexOf(marker);
+    if(pos===-1)throw Error('Review Journal banner');
+    code=code.slice(0,pos)+once(code.slice(pos),end,end+'\n      <p class="scope-line" data-msg="\${id===\'journal\' && !live ? \'globe.testNote\' : \'globe.hostedNote\'}"></p>');
+  }
   return code.replaceAll('<aside class="reader-aside">','<div class="reader-aside" role="note">')
     .replaceAll('</aside>','</div>');
 }
@@ -118,7 +128,7 @@ for(const site of targets){
   set('i-social.js',journalNotes(get('i-social.js'),1));
   set('i-tools.js',adaptFees(get('i-tools.js'),true,'update'));
   set('edition.js',adaptFees(get('edition.js'),false,'calculate'));
-  set('reading.css',local('common.css')+'\n'+local('site.css'));
+  set('reading.css',local('common.css')+'\n'+local('site.css')+'\n'+local('availability.css'));
   set('reading.js',extraJS);
   set('ledger.js',entry);set('ledger.css',walletCSS);set('ledger.html',landscape);
 }
@@ -127,6 +137,7 @@ mkdirSync(destination);
 for(const domain of targets)mkdirSync(join(destination,'cawmmunity.'+domain));
 const lines=[];
 for(const [key,bytes] of files){
+  checkReadingSource(key,bytes);
   if(/\.(?:webp|svg|mp3|woff2)$/.test(key)&&!from(key).equals(bytes))throw Error('Original changed '+key);
   writeFileSync(join(destination,key),bytes,{flag:'wx'});
   lines.push(sha(bytes)+'  '+key);

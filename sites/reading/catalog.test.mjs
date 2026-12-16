@@ -83,3 +83,11 @@ test('review is not publication permission',()=>{
   assert.ok(register.every(r=>r.publication==='HOLD'));
   assert.ok(!read('offline.js').includes('window.ethereum'));
 });
+
+test('rejected proofs explain the exclusive two-hour limit in every installed draft',()=>{
+  const phrases={en:'less than two hours',es:'menos de dos horas',ja:'2時間未満',fa:'کمتر از دو ساعت'};
+  for(const [lang,phrase] of Object.entries(phrases)){
+    assert.ok(base[lang]['globe.offlineRejected'].includes(phrase),lang);
+  }
+  assert.ok(!base.ja['globe.offlineRejected'].includes('2時間以内'));
+});

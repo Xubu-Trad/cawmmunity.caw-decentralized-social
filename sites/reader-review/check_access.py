@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright, expect
 screens = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'reading/screens.py'))
 sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
 axe_sha = 'e9e5863c33a874f09bc01acd9234b7e3c871479f5eef8802fa582544465e6d01'
-inventory = '8fecdd766b77003a451495860dcc3b762fa147a9bc464d74fdf0883c719cfa86'
+inventory = 'f07ebb6d1ae07387f96969d0b1b3648eae871c6efc75bbb3fd22e8d4e35ddb6f'
 scan = """async () => {
   await document.fonts.ready;
   const result=await axe.run(document,{runOnly:{type:'tag',values:[
@@ -48,6 +48,22 @@ def run(page, origin, width, source, data, langs):
                 page.locator('.trail button').first.wait_for()
             screens['switch'](page,lang)
             record(path or 'home')
+            if path in ('','codes.html','ledger.html'):
+                panel=page.locator('details.availability')
+                summary=panel.locator('summary')
+                summary.focus()
+                page.keyboard.press('Enter')
+                expect(panel).to_have_attribute('open','')
+                expect(panel.locator('.access-locked li')).to_have_count(5)
+                expect(panel.locator('.access-locked :is(a,button,input)')).to_have_count(0)
+                if path=='ledger.html':
+                    expect(panel.locator('dd .visually-absent')).to_have_count(8)
+                else:
+                    expect(panel.locator('a')).to_have_count(3)
+                record((path or 'home')+' availability')
+                page.keyboard.press('Space')
+                expect(panel).not_to_have_attribute('open','')
+                expect(summary).to_be_focused()
             if path in ('','codes.html'):
                 trigger.click()
                 expect(page.locator('#language-search')).to_be_focused()
@@ -101,7 +117,7 @@ def main():
         report={'source':inventory,'engine':arg.engine,'errors':errors,'records':data}
         arg.out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
         print(len(data),'views,',sum(len(x['violations']) for x in data),'reported rules')
-    assert len(data)==(10 if arg.quick else 80)
+    assert len(data)==(13 if arg.quick else 104)
     assert not errors
     assert all(not x['violations'] for x in data)
 if __name__=='__main__':

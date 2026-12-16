@@ -4,6 +4,8 @@
 
 [Public Journal](https://cawmmunity.tech/#journal) · [Hunter’s Boards](https://cawmmunity.tech/#boards) · [Developer guide](https://cawmmunity.codes/) · [Funded account rehearsal](release/sepolia/funded-rehearsal.md)
 
+**For community review** · [See 12 proposed mobile and desktop screens in four languages](sites/reader-review/gallery/README.md). The screenshots show a local pre-testnet build. Website publication is on hold.
+
 <!-- STABLE_MISSION_START: change only by explicit reviewed request -->
 ## Our mission
 

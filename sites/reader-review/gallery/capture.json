@@ -1,0 +1,69 @@
+{
+  "source": "f07ebb6d1ae07387f96969d0b1b3648eae871c6efc75bbb3fd22e8d4e35ddb6f",
+  "browser": "145.0.7632.6",
+  "captures": [
+    {
+      "file": "home-390.jpg",
+      "language": "en",
+      "sha256": "967ad5e78bbef06930d8034c6709c4853d100142522df5221f9e5be94cbe884b"
+    },
+    {
+      "file": "availability-390.jpg",
+      "language": "en",
+      "sha256": "71398ce652d21c256e375577ad91d1b82eb4abdd642c012ab66d2f82ba63d133"
+    },
+    {
+      "file": "guide-390.jpg",
+      "language": "ja",
+      "sha256": "cb2c3f211191d76ab8a2786615a6093e641ca82a3abdf24f3187b847b2d4164d"
+    },
+    {
+      "file": "languages-390.jpg",
+      "language": "ja",
+      "sha256": "7d04bda797b69b23a027e0eefd6c80e4995ee7b24e6558ea06e02bdfe36e0a74"
+    },
+    {
+      "file": "guide-steps-390.jpg",
+      "language": "ja",
+      "sha256": "876c69ad0f7f0a12147ac9e2fab6ad2b2913753ccac8e51254bb9c5361ada778"
+    },
+    {
+      "file": "ledger-390.jpg",
+      "language": "fa",
+      "sha256": "da3dffa2366832507837252cc15abbfcb0af5025988b79ad3b11c557f80ad009"
+    },
+    {
+      "file": "fees-390.jpg",
+      "language": "es",
+      "sha256": "a3c0cd8064bb3e19c60180dbee8205833f1fbbca9739e01549d8942bcec5aefc"
+    },
+    {
+      "file": "home-1440.jpg",
+      "language": "en",
+      "sha256": "3cd604ba94c0a124f5ce842f291c3ab0254c34ecf6e376f3203d6826ffbf8edc"
+    },
+    {
+      "file": "availability-1440.jpg",
+      "language": "en",
+      "sha256": "b9b633da9724635a4b40adba28ac1f27d2532d1d82d2c30d2664ec18a209ad69"
+    },
+    {
+      "file": "guide-1440.jpg",
+      "language": "ja",
+      "sha256": "d7f371b5888493feadfc8a20e59d6dc1c408eff54dce83e6266e3ee13cec4032"
+    },
+    {
+      "file": "ledger-1440.jpg",
+      "language": "fa",
+      "sha256": "f39f8141cff9e3b5fef7ea910caabe774cf1227863cea10ce6fa29c98819a928"
+    },
+    {
+      "file": "fees-1440.jpg",
+      "language": "es",
+      "sha256": "a32c21fe9847d8d8bcbe8aeda9262aa74ce45fa67df68c611f5d2047f7146b40"
+    }
+  ],
+  "local": true,
+  "hosted": false,
+  "published": false
+}

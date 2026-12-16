@@ -2,6 +2,8 @@
 
 [English](#where-to-start) · [فارسی](#فارسی) · [Español](#español) · [日本語](#日本語)
 
+**66 priority passages** · [English](../reader-review/wording/en.md) · [日本語](../reader-review/wording/ja.md) · [فارسی](../reader-review/wording/fa.md) · [Español](../reader-review/wording/es.md)
+
 ## Where to start
 
 Choose the globe before signing in, search by native name, then choose a language. The same button works on the community site, developer guide, decisions, local rehearsal and offline Ledger. The other names are a request for volunteers. They are not installed translations or a census of the community. A public testnet client has not been published.
@@ -29,10 +31,12 @@ node sites/reading/review.mjs /tmp/caw-review-new
 node --test sites/reading/catalog.test.mjs
 ~~~
 
-Use an empty destination name. Open `review.html` locally. Find an ID such as `home.status` or `review.adjust` and compare the four columns. The generated JSON files give the effective `{version, lang, messages}` for every ID, including 710 access entries, 70 edition entries, 91 Ledger labels and 54 additional reading strings. `coverage.json` records each language and the SHA-256 of its compact, ordered message map. Review the actual layout as well as the list.
+For release 6, check `home.kicker` and `guide.tag`, all 35 availability and account messages starting at `globe.phase`, and the `home.status` and `review.adjust` warnings in the actual controls. The expanded panel and a keyboard-only path both need review. A dash must never be translated as a balance of zero.
+
+Use an empty destination name. Open `review.html` locally. Find an ID such as `home.status` or `review.adjust` and compare the four columns. The generated JSON files give the effective `{version, lang, messages}` for every ID, including 710 access entries, 70 edition entries, 91 Ledger labels and 89 additional reading strings. `coverage.json` records each language and the SHA-256 of its compact, ordered message map. Review the actual layout as well as the list.
 
 - Legacy evidence is unchanged. The current corrections in [wording.json](wording.json) replace older values at build time, in column order English, Japanese, Spanish, Persian. Edit this overlay for the IDs it contains. Otherwise change [Spanish](locales/es.json) or [Persian](locales/fa.json) directly. Preserve two-space JSON, LF, UTF-8 without a BOM and a final newline.
-- A new locale can start from a copy of the generated `en.json`. Set `lang` to a canonical BCP 47 tag. Use all 925 current keys. Add the local name, search aliases and direction to [languages.json](languages.json) if missing. Put the file in `locales/<tag>.json`. Do not extend the four legacy correction columns for a new language. Locales outside those columns supply their own corrected text. A planned locale has no file until every entry has a translation. Test it explicitly in the layout and flow suites including its native search, numbers and direction.
+- A new locale can start from a copy of the generated `en.json`. Set `lang` to a canonical BCP 47 tag. Use all 960 current keys. Add the local name, search aliases and direction to [languages.json](languages.json) if missing. Put the file in `locales/<tag>.json`. Do not extend the four legacy correction columns for a new language. Locales outside those columns supply their own corrected text. A planned locale has no file until every entry has a translation. Test it explicitly in the layout and flow suites including its native search, numbers and direction.
 - Preserve all `{placeholders}` including their multiplicity. Do not insert markup, hidden direction characters, currency conversion, thousands separators in identifiers or translation into signed data. The browser places technical values in separate direction-isolated elements. Decimal examples use the local mark, no grouping and at most 18 decimals. Results use integer units.
 - Use an independently reproduced build and publish the hashes of the catalog and rendered assets you actually read. A new language or wording change must produce a new candidate and reviewed digests. Keep the previous package for rollback. This checkout has no publisher role or privileged list of readers. Any community can run the build and maintain separate reviewed versions.
 - English is the reference for interface text only. The [manifesto and R2 evidence](../../release/sepolia/pilot/RULES.md) remains authoritative where applicable. Translations are interpretations. Preserve source bytes and unresolved questions.
@@ -62,6 +66,10 @@ Record the locale, exact revision and map digest, review date, platform and assi
 3. **Native-reader reviewed** requires the fluent reader's own assessment of the exact language and scope. A six-screen Japanese review on an earlier revision is useful feedback. It does not approve this revision.
 4. **Financial and security reviewed** needs an independent bilingual comparison of each critical disclosure, recipient, number, fee, signing scope, recovery warning, privacy claim and error state with the original data and behavior. State any disagreement explicitly.
 5. **Approved for publication** requires the applicable release evidence and a separate decision by the publisher for the exact artifact. Release each locale on its own merits. A change to common code reopens affected checks. A missing critical translation blocks a transaction interface. The website exports have no transaction interface.
+
+## Start with one line
+
+Use the [offline workshop](../reader-review/README.md#contribute-a-few-lines-in-another-language) to propose a single passage, save locally and combine partial suggestions for any of the 25 languages still awaiting their first catalog. The file identifies the exact English text and candidate. Collect conflicting suggestions separately and ask a fluent reader to reconcile them. Do not copy a draft file directly into a published catalog. Use the checks and stages above.
 
 ## Public conversations
 

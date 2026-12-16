@@ -6,6 +6,7 @@ import {readFileSync,mkdtempSync,readdirSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import assert from 'node:assert/strict';
+import {locked} from './availability.mjs';
 import {build,sha,input} from './host.mjs';
 import {flockAPI} from '../flock-api.mjs';
 const [preview,...extra]=process.argv.slice(2);
@@ -32,6 +33,10 @@ async function check(domain){
     assert.equal(res.status,200);
     assert.equal(res.headers.get('x-content-type-options'),'nosniff');
     assert.equal(res.headers.get('referrer-policy'),'no-referrer');
+    assert.ok(res.headers.get('permissions-policy').includes('payment=()'));
+    assert.equal(res.headers.get('x-frame-options'),'DENY');
+    assert.equal(res.headers.get('cross-origin-resource-policy'),'same-origin');
+    if(/\.(?:html|js|css)$/.test(name))assert.equal(res.headers.get('cache-control'),'no-store');
     assert.equal(res.headers.has('set-cookie'),false);
     assert.equal(res.headers.has('access-control-allow-origin'),false);
     if(name.endsWith('.html')){
@@ -56,6 +61,18 @@ async function check(domain){
   assert.equal((await send('/nonexistent')).status,404);
   assert.equal((await send('/','POST')).status,405);
   assert.equal((await send('/api/flock')).status,domain.endsWith('codes')?404:503);
+  // No path for payments even when a deep link requests the funded UI.
+  // A read of any binding here would fail this test.
+  const inert=Object.defineProperty({},'DB',{get(){throw Error('Unexpected DB access')}});
+  for(const op of [...Object.values(locked).flat(),'rpc','relay','submit','transaction']){
+    for(const path of ['/api/'+op,'/'+op])for(const method of ['GET','POST']){
+      const req=new Request(origin+path+'?enabled=true&chain=11155111',{method});
+      const answer=await worker.fetch(req,inert);
+      assert.ok([404,405].includes(answer.status),domain+' '+method+' '+path+' '+answer.status);
+    }
+  }
+  const old=await send('/?wallet=on&tx=enabled&network=sepolia');
+  assert.equal(sha(Buffer.from(await old.arrayBuffer())),sha(map.get('index.html')));
   return worker;
 }
 const connect=db=>({

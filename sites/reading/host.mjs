@@ -19,6 +19,13 @@ const checked=f=>{
   assert.ok(lstatSync(f).isFile(),f);
   return readFileSync(f);
 };
+// The only service in the reading build is the existing hosted discussion.
+// This exact predicate is copied into the worker, not interpreted by a client.
+// The pinned Journal module still enforces its own origin and identity rules.
+export function journalRoute(method,path){
+  return path==='/api/flock' ? method==='GET'||method==='POST' :
+    method==='GET' && /^[/]api[/](?:portrait[/][1-9][0-9]*|photo[/][1-9][0-9]*[/][0-3])$/.test(path);
+}
 function patch(code){
   const once=(find,put)=>{
     assert.equal(code.split(find).length,2,'Reconcile '+find.slice(0,26));
@@ -36,7 +43,10 @@ function patch(code){
 const worker = \``);
   once('const files = new Map(', 'const policy = ${JSON.stringify(policy)};\\nconst files = new Map(');
   once("if (url.pathname.startsWith('/api/')) return flockAPI(request, env.DB);",
-    "if (url.pathname.startsWith('/api/')) { if(url.origin!=='https://'+apex)return new Response(null,{status:403,headers:{'Cache-Control':'no-store'}});return flockAPI(request,env.DB); }");
+    "if (url.pathname.startsWith('/api/')) { if(url.origin!=='https://'+apex)return new Response(null,{status:403,headers:{'Cache-Control':'no-store'}});if(!journalRoute(request.method,url.pathname))return new Response(null,{status:404,headers:{'Cache-Control':'no-store'}});return flockAPI(request,env.DB); }");
+  once('const files = new Map(',journalRoute.toString()+'\nconst files = new Map(');
+  // Revalidate the inert reader instead of retaining an old document or script.
+  once(" : 'no-cache',"," : 'no-store',");
   once('    const path = url.pathname',`    const alternate=apex.endsWith('.codes')?'/tech':'/codes';
     if(url.host===apex && [alternate,alternate+'.html'].includes(url.pathname)){
       const other=apex.endsWith('.codes')?'cawmmunity.tech':'cawmmunity.codes';
