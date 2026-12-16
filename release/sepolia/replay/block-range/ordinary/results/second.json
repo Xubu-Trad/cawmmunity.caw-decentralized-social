@@ -1,0 +1,69 @@
+{
+  "scope": "LOCAL_NUMBERED_ARCHIVES",
+  "tip": "0x759b2c13df6b3207df192ace0cb19c8c412b1fd9b4b2d7382029edb0e7c0f173",
+  "counters": {
+    "bodies": {
+      "eth_chainId": 1,
+      "eth_getBlockByNumber": 170
+    },
+    "state": {
+      "eth_chainId": 1,
+      "eth_getProof": 4
+    }
+  },
+  "stopped": [
+    "blocks",
+    "proofs"
+  ],
+  "unsupportedReads": 7,
+  "inputBytesMatched": true,
+  "transactions": 29,
+  "verifiedContracts": 4,
+  "withheldComparison": true,
+  "endReport": "a86cf03f43d33a4d2bc6d92be29cb6951ee4532039b985cc9ee8ffa3b2428e8f",
+  "earlierReport": "3cda8da81dc6aac3ba974e0324616cea845631a5a8d4b87bae3e6adbbc545e93",
+  "matchedHeights": [
+    19,
+    20,
+    97,
+    170
+  ],
+  "earlierAccountProofSupplied": false,
+  "transferEpochs": [
+    "1",
+    "2"
+  ],
+  "credit": "144800000000000000000000",
+  "stake": "200000000000000000000",
+  "escrow": "145000000000000000000000",
+  "finalEscrow": "0",
+  "finalWalletTokens": "111000000000000000000000",
+  "blocksSha256": "fa3bf45328bb23dc802480473e7d7ef8f19ba000d79f07a4fd3b62dd8fe4fcda",
+  "nodesSha256": "09820dce877c27b33bfca380edcdef38ec5a79ef58f1e389c939f9d11afad3bd",
+  "refused": 20,
+  "changedInputs": [
+    "transaction from",
+    "transaction hash",
+    "transaction blockHash",
+    "transaction r",
+    "transaction s",
+    "transaction input",
+    "omitted transaction",
+    "extra transaction",
+    "position",
+    "height label",
+    "changed state",
+    "missing withdrawals",
+    "account nonce",
+    "account balance",
+    "account codeHash",
+    "account storageHash",
+    "truncated proof",
+    "unrelated node",
+    "duplicated node",
+    "substituted path"
+  ],
+  "separateOperatorsProved": false,
+  "worldStateProved": false,
+  "signingEnabled": false
+}

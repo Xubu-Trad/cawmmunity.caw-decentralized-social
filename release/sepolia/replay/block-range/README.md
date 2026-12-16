@@ -4,6 +4,8 @@ This is a **local Cancun experiment** continuing [the return-by-name review](htt
 
 The earlier rehearsal recorded calls for one name. Here an archive receives just a block hash, transaction hashes and four contract addresses derived from creation receipts. No username, event query, storage position, application database, builder service or prior account answer is used by the range reader. The same data reconstructs every name in the trial. This does not restore authority to sign.
 
+If your archive supports ordinary numbered full blocks and end proofs, use [the standard JSON-RPC path](ORDINARY.md). It has a public Sepolia control that works without a retained funded trial, and a separate local funded check. Neither needs receipt lookup.
+
 ## Reproduce without an archive
 
 Use the locked Go toolchain and module under [geth](../geth). Use Go 1.27.5. The tests run offline with a populated module cache. They cover touched zero values, branch rounding, registration IDs, publication bodies and ownership at publication time.

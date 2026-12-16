@@ -88,12 +88,12 @@ export function stripped(file) {
 }
 
 // A standby archive can offer an ordinary loopback JSON-RPC endpoint. Only
-// the five public read methods used by collect are permitted. No redirects.
+// the six public read methods used by the collectors are permitted. No redirects.
 export function localArchive(origin) {
   assert(/^http:\/\/127\.0\.0\.1:[1-9][0-9]{0,4}$/.test(origin) && new URL(origin).origin===origin);
   let id=0;
   return async(method,params)=>{
-    assert(['eth_chainId','eth_getBlockByHash','eth_getRawTransactionByHash',
+    assert(['eth_chainId','eth_getBlockByHash','eth_getBlockByNumber','eth_getRawTransactionByHash',
       'eth_getTransactionReceipt','eth_getProof'].includes(method));
     const seq=++id;
     const r=await fetch(origin,{method:'POST',credentials:'omit',redirect:'error',

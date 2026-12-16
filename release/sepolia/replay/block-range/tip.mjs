@@ -30,6 +30,10 @@ export async function gather(reader,convert,lock,readBlocks,readState,n,tip,out,
   const accounts=await paths(readState,contracts,tip);
   const nodes=invoke(convert,['nodes'],JSON.stringify({accounts}));
   await disconnected('state');
+  return restore(reader,lock,n,tip,out,blocks,nodes);
+}
+
+export function restore(reader,lock,n,tip,out,blocks,nodes){
   // Verify before touching the destination. Untrusted servers can supply
   // malformed data. The selected anchor and build lock come from the caller.
   const work=mkdtempSync(join(tmpdir(),'caw-check-'));
