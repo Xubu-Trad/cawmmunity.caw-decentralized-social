@@ -86,6 +86,47 @@ def run(browser,engine,width):
         expect(button).to_be_hidden()
         page.locator('#plain-toggle').click()
         expect(button).to_be_visible()
+        for domain,items in [('tech',parts[35:41]),('codes',parts[41:47])]:
+            if not items:continue
+            home='https://cawmmunity.'+domain+'/'
+            page.goto(home+'?theme=king',wait_until='domcontentloaded')
+            expect(page.locator('html')).to_have_attribute('data-theme','king',timeout=16000)
+            expect(page.locator('#caw-intro')).to_be_hidden(timeout=18000)
+            expect(page.locator('button.folio-print')).to_have_count(len(items)+len(parts[47:]))
+            for index,item in enumerate(items+parts[47:]):
+                topic=item['topic']
+                poster=page.locator('button.folio-print[data-plate="'+topic+'"]')
+                if topic=='changes':
+                    page.locator('.edition-row a[href="#changes"]').first.click()
+                poster.evaluate("e=>{for(let p=e;p;p=p.parentElement) if(p.matches('details'))p.open=true}")
+                expect(poster).to_be_visible()
+                expect(poster).to_have_accessible_name(__import__('re').compile('.+'))
+                im=poster.locator('img')
+                expect(im).to_have_attribute('src',home+item['file'])
+                poster.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+                size=im.evaluate("""async e=>{await e.decode();return [e.naturalWidth,e.naturalHeight,e.parentElement.offsetWidth,e.parentElement.offsetHeight]}""")
+                assert size[:2]==[1080,400] and min(size[2:])>10,size
+                assert page.evaluate('document.documentElement.scrollWidth-innerWidth')<=1
+                log['images'][topic]=size
+                if index==0:shot('folio-'+domain)
+                poster.click()
+                dialog=page.locator('dialog.folio-view[open]')
+                expect(dialog).to_be_visible()
+                expect(dialog.locator('img')).to_have_attribute('src',home+item['file'])
+                expect(dialog.locator('button')).to_be_focused()
+                if index==1:shot('zoom-'+domain)
+                if index%2:dialog.locator('button').click()
+                else:page.keyboard.press('Escape')
+                expect(dialog).to_have_count(0)
+                expect(poster).to_be_focused()
+                if topic=='changes':page.keyboard.press('Escape')
+            if page.locator('dialog[open]').count():page.keyboard.press('Escape')
+            page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+            page.locator('#plain-toggle').click()
+            expect(page.locator('button.folio-print:visible')).to_have_count(0)
+            page.locator('#plain-toggle').click()
+            expect(page.locator('button.folio-print').first).to_be_visible()
+        assert len(log['images'])==len(parts)
         assert not faults and not forbidden,(faults,forbidden)
         log['result']='PASS'
     except Exception as ex:

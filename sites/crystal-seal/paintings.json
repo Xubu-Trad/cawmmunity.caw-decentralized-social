@@ -243,5 +243,96 @@
     "sha256": "805aecdcf3a058e58f941eea96b56be0d6d01b4e8b34cac6b0299c29eac42418",
     "x": 0.5,
     "y": 0.48
+  },
+  {
+    "topic": "welcome",
+    "file": "crown-36.webp",
+    "sha256": "adb4e2e4c52fec7921d2868fe5b181d6681c0461332cc6c5506404e2d10641ec",
+    "x": 0.5,
+    "y": 0.48
+  },
+  {
+    "topic": "project",
+    "file": "crown-37.webp",
+    "sha256": "1f4c2cf732723c2b98e4444e51417a48e7c07d02cfb50396fa8222df02cc85db",
+    "x": 0.5,
+    "y": 0.48
+  },
+  {
+    "topic": "explore",
+    "file": "crown-38.webp",
+    "sha256": "059a2d3062a1e0d79fab922594d0c2579294d1792c21125677f8e9d00953e10a",
+    "x": 0.5,
+    "y": 0.48
+  },
+  {
+    "topic": "receipts",
+    "file": "crown-39.webp",
+    "sha256": "e29c048f5a8670f5fe50175b72d2cc84f1fe87b41bb2bb0b68f6d0aa5f56ae1d",
+    "x": 0.5,
+    "y": 0.48
+  },
+  {
+    "topic": "privacy",
+    "file": "crown-40.webp",
+    "sha256": "d332030cdd38b54c659e338eff269857d3c2e2d14c79e232c64b231977daf11f",
+    "x": 0.5,
+    "y": 0.48
+  },
+  {
+    "topic": "contribute",
+    "file": "crown-41.webp",
+    "sha256": "a795cb4ad321a53a7ae11962dd49dc2d3c46e0f96a0b4b060e8af3ca37acd660",
+    "x": 0.5,
+    "y": 0.48
+  },
+  {
+    "topic": "quickstart",
+    "file": "crown-42.webp",
+    "sha256": "e09645bdc5a2227d854f23f983f4875f79f277b0729e36f6e6f62c78f09b9e51",
+    "x": 0.5,
+    "y": 0.48
+  },
+  {
+    "topic": "architecture",
+    "file": "crown-43.webp",
+    "sha256": "ff89d2ba4f891d0dae628d345f694f9fc009a8b11e85343b514738375e934c37",
+    "x": 0.5,
+    "y": 0.48
+  },
+  {
+    "topic": "evidence",
+    "file": "crown-44.webp",
+    "sha256": "ae3ed00873fde4612ee2f8945e2bfe5edb6496a8cd6449203c66889a5af5a123",
+    "x": 0.5,
+    "y": 0.48
+  },
+  {
+    "topic": "sources",
+    "file": "crown-45.webp",
+    "sha256": "7ecaf4b8b8c8baf55a2b2ebfa8917785ef6cc6010630fbb2239f02854cf35136",
+    "x": 0.5,
+    "y": 0.48
+  },
+  {
+    "topic": "words",
+    "file": "crown-46.webp",
+    "sha256": "9a67e6ef35579d26377bae09d3da26188fb41e74531125e56162527d7efcaa2d",
+    "x": 0.5,
+    "y": 0.48
+  },
+  {
+    "topic": "rehearsal",
+    "file": "crown-47.webp",
+    "sha256": "cbbf911f12acf5969380858641252e78c75a6745be27f8d74842d3bb192359bc",
+    "x": 0.5,
+    "y": 0.48
+  },
+  {
+    "topic": "changes",
+    "file": "crown-48.webp",
+    "sha256": "c1bd598f54544064e3c15ae2a950a96574352acc8be02d11e9f2ab493e4d28f1",
+    "x": 0.5,
+    "y": 0.48
   }
 ]

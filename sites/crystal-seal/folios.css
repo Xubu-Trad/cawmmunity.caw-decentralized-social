@@ -1,0 +1,52 @@
+
+/* Gold-leaf endpapers on the Old King pages. The option to read without
+   illustrations stays independent of the color and frame preferences. */
+html .folio-print[hidden],html[data-reading] .folio-print,html:not([data-theme=king]) .folio-print {display:none}
+:root[data-theme=king]:not([data-reading]) button.folio-print:not([hidden]) {
+  display:block; position:relative; overflow:hidden; isolation:isolate;
+  border:1px solid #d1a86794; border-radius:4px; background:#090d13;
+  margin-block:clamp(.7rem,1.9vw,1.6rem); padding:0; margin-inline:0;
+  width:min(100%,42rem); max-width:100%; min-width:0; aspect-ratio:2.7;
+  box-shadow:0 1rem 1.7rem #0005; color:#ffebba;cursor:zoom-in;
+}
+html button.folio-print>img,.folio-view img {
+  display:block; width:100%; height:auto;max-width:100%;aspect-ratio:2.7;object-fit:cover;opacity:1;pointer-events:none;
+}
+.folio-print::before{
+  content:"";position:absolute;inset:5px;border:1px solid #ffdb932c;
+  box-shadow:0 0 0 5px #080b1170;pointer-events:none;z-index:1;
+}
+button.folio-print::after{
+  position:absolute;inset-inline-end:.72rem;inset-block-start:.72rem;
+  background-color:#080b12de;
+  background-origin:content-box;
+  z-index:2;padding:.65rem;box-sizing:content-box;border-radius:50%;
+  box-shadow:inset 0 0 0 1px #d4a961bd;
+}
+html button.folio-print:is(:focus-visible,:hover),.folio-view button:focus-visible{
+  outline:2px solid #ffe4a8;outline-offset:4px;
+}
+html:has(.folio-view[open]) {overflow:hidden}
+dialog.folio-view[open] {
+  display:block;width:min(94vw,1080px,calc(2.7 * (100dvh - 7rem)));
+  min-width:min(20rem,85vw);max-width:calc(100vw - 2rem);margin:auto;
+  max-height:93dvh;overscroll-behavior:contain;box-sizing:border-box;
+  border:1px solid #dbbb78ab;border-radius:.3rem;background:#080b10;
+  color:#fff3db;box-shadow:0 1.8rem 6rem #000b;overflow:auto;padding:0;
+}
+.folio-view::backdrop{background:#03040aeb;backdrop-filter:blur(7px)}
+.folio-view figure {margin:0}
+.folio-view figcaption {
+  display:flex;align-items:center;justify-content:space-between;
+  margin:0;padding:.6rem .9rem;gap:.5rem;flex-wrap:wrap;
+  font:500 1rem/1.4 var(--serif,serif);overflow-wrap:anywhere;
+}
+.folio-view button {
+  cursor:pointer;min-width:44px;min-height:44px;padding:.55rem .8rem;color:inherit;background:#17140d;
+  border:1px solid #dfb96f;border-radius:3px;font:inherit;white-space:normal;
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  html .folio-print img {transition:transform .65s ease}
+  html .folio-print:is(:hover,:focus-visible) img {transform:scale(1.045)}
+}
+@media(forced-colors:active){.folio-view,.folio-print{outline:1px solid CanvasText}}
