@@ -62,7 +62,7 @@ html:not([data-reading])[data-theme=king] #gate::before{
   background:radial-gradient(ellipse 63% 23% at 36% 15%,#ffffffdc,#ffffff1c 79%,transparent 84%),
     radial-gradient(circle at 46% 132%,#fff5,transparent 48%),
     linear-gradient(142deg,#fff 2%,var(--enamel) 22%,color-mix(in srgb,var(--enamel) 70%,white) 39%,var(--enamel) 45%,color-mix(in srgb,var(--enamel) 65%,#01040b) 61%,var(--enamel) 74%,white 96%);
-  -webkit-mask:url("mark.svg") center/contain no-repeat;mask:url("mark.svg") center/contain no-repeat;
+  -webkit-mask:var(--caw-seal) center/contain no-repeat;mask:var(--caw-seal) center/contain no-repeat;
 }
 #gate.wrap .gate-links, #gate .preferences, .edition-row{
   display:flex;align-items:center;flex-wrap:wrap;gap:0;min-width:0;max-width:100%

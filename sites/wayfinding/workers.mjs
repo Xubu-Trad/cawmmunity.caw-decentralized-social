@@ -1,4 +1,4 @@
-// Separate rehearsals for live, UI 1, first and paired reading versions. Adapted from ../reader-review/transition.mjs.
+// Separate rehearsals for live, UI 1.1, first and paired reading versions. Adapted from ../reader-review/transition.mjs.
 // All worker calls, API identities and SQLite rows are local test fixtures.
 import {mkdtempSync,mkdirSync,readFileSync,readdirSync,writeFileSync,copyFileSync,linkSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -27,7 +27,7 @@ for (const [mode,label] of Object.entries(roles)){
   releases[mode]=sha(raw);
   const manifest=JSON.parse(raw);
   assert.equal(manifest.mode,mode);
-  assert.equal(manifest.edition,mode==='english'?'UI 1':'Reading 7');
+  assert.equal(manifest.edition,mode==='english'?'UI 1.1':'Reading 7');
   assert.equal(manifest.publicTransactions,false);
   assert.equal(manifest.live,false);
   assert.equal(manifest.release,'HOLD');

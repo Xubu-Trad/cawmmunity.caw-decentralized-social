@@ -4,9 +4,11 @@ These are website review candidates. The public trial is on hold. Nothing here d
 
 | Edition | Base | Intended use |
 |---|---|---|
-| UI 1 | The English pages from the deployed pair | A presentation update for either domain. The globe describes the English edition and links to draft translations. The existing host code, profile service and database layout are unchanged. |
+| UI 1.1 | The English pages from the deployed pair | A presentation update for either domain. The globe describes the English edition and links to draft translations. The existing host code, profile service and database layout are unchanged. |
 | Reading 7 A | Reproduced Reading 6 | Multilingual preview for the first domain to change. Links to a legacy partner carry no language marker. |
 | Reading 7 P | Reproduced Reading 6 | Paired preview with language-aware links to a compatible partner. |
+
+The original English draft at `8bada09622` is superseded. Its Whispers room exposed a nested complementary landmark at phone and desktop widths. UI 1.1 keeps room, post and explanation prompts in reading order as notes, like the multilingual interface. This changes the markup in the two local scripts. It does not change the API or the database. Rebuild and verify the entire candidate after the change.
 
 The phone menu keeps four direct links and a **More** control. Fees opens the actual example, including when coming back from a thread. In the guide, **More** holds the glossary, proof tools and source. The shortcuts follow the illustration. The signet uses the original CAW mask, highlighted in the chosen accent. The quiet trace is limited to hover and respects reduced motion.
 
@@ -44,6 +46,7 @@ For each mode compare the two `release.json` files, preview inventories, workers
 All stateful tests use generated identities on a temporary local server. They never write to a hosted Journal. Use the SHA-256-pinned axe file from the [review setup](../reader-review/README.md) in `CAW_AXE`. To keep test output manageable, store the captures outside the repository.
 
 ```sh
+python3 -B "$g/illustrations.py" "$r/english"
 for mode in english first paired
 do
   python3 -B "$g/coverage.py" "$r/$mode" "$r/$mode-access.json"
@@ -64,6 +67,8 @@ do
   python3 -B "$g/delivery.py" "$r" "$r/rehearsal/pages" --engine "$browser" --out "$r/capture-$browser"
 done
 ```
+
+The English illustration adapter runs the previous tests on a temporary copy. It adds the King to the roster and checks both measured paintings, retains the old sheet checks and uses More before clicking a collapsed link. The first adapter expected 55 images and tried to decode a nonexistent composite for the King. The corrected check requires all 57 individual images at each width and the same 35 sheets.
 
 Use the [staggered tests](../reader-review/STAGGERED.md) with the newly captured pages for the link matrix. The deliberately incompatible P-to-legacy path is a negative control. Keep it out of the release sequence. The ten local sequences in `workers.mjs` each start, change version, roll back and move forward with generated rows. The worker pins for the original pair stay fixed. The new checks bind each served index to its own mode and revision. Rollback preserves later records.
 

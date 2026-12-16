@@ -59,12 +59,12 @@ export function decorate(html,{revision,guide,reading}){
   assert.match(revision,/^[a-f0-9]{40}$/);
   const home=guide?(html.includes('href="index.html#journal"')?'index.html':'tech.html'):'';
   const target=guide?'':html.includes('href="index.html"')?'index.html':'codes.html';
-  const entry=reading?'Reading 7':'UI 1';
+  const entry=reading?'Reading 7':'UI 1.1';
   const navKeys={journal:'Journal',guide:'Developer guide'};
   const tag=(t,k,attrs='')=>'<'+t+(reading?' data-msg="'+(Object.hasOwn(navKeys,k)?'nav.':'gate.')+k+'"':'')+attrs+'>'+esc(navKeys[k]??labels[k][0])+'</'+t+'>';
   const link=(key,href,extra='')=>tag('a',key,' href="'+href+'"'+extra);
   const rows=guide?
-    [['project',home+'#top'],['journal',home+'#journal'],['boards',home+'#boards'],['release','#release'],
+    [['project',reading?home+'#top':home],['journal',home+'#journal'],['boards',home+'#boards'],['release','#release'],
      ['glossary','#words'],['proof','#account-proof'],['source',url+'/tree/research/deployment-bound-sepolia']]:
     [['journal','#journal'],['boards','#boards'],['fees','#explore'],['status','#status'],['privacy','#privacy'],['guide',target]];
   const nav=rows.map(([name,href])=>link(name,href,' data-sigil="'+name+'"'+(href.startsWith('#')?' data-place="'+href.slice(1)+'"':/^(index|tech|codes)\.html/.test(href)?' data-cross':'')+

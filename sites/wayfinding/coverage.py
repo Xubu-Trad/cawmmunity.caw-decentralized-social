@@ -92,7 +92,10 @@ def extra(page,origin,reading,width,source,rows):
                 wake(page)
                 if not page.evaluate("window.axe!=null"):page.evaluate('() => { '+source+'\n }')
                 if dest=='explore':check_landing(page,'fees')
-                if dest=='boards/messages':expect(page.locator('.reader-banner')).to_be_visible()
+                if dest=='boards/messages':
+                    expect(page.locator('.reader-banner')).to_be_visible()
+                    expect(page.locator('#boards .reader-aside[role="note"]').first).to_be_visible()
+                    expect(page.locator('#boards aside:visible')).to_have_count(0)
                 audit(dest)
 
 if __name__=='__main__':

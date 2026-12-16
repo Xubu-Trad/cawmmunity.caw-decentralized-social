@@ -1,5 +1,5 @@
 """Offline release checks for navigation, original art, the Old King and free local threads."""
-import argparse, hashlib, json, os, runpy, traceback
+import base64, argparse, hashlib, json, os, runpy, traceback
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
@@ -196,7 +196,10 @@ def gallery(page,origin,reading,width,errors,events):
             page.locator('[data-scene-art]').evaluate('img=>img.decode()')
             image=page.locator('[data-scene-art]')
             mask,paint,color,accent=jewel(page)
-            assert 'mark.svg' in mask and 'gradient(' in paint and color and color==accent,(theme,mask,color,accent)
+            shape=mask.split('data:image/svg+xml;base64,',1)[1].rstrip('")\\\'')
+            assert hashlib.sha256(base64.b64decode(shape,validate=True)).hexdigest()==\
+                '28d42c79683aa9115c0365ef79baf04c4f04d07f32ea55a07497067d51fa2431'
+            assert 'gradient(' in paint and color and color==accent,(theme,mask,color,accent)
             assert image.get_attribute('alt')
             if theme=='king':
                 assert image.evaluate('x=>x.naturalWidth')==2060

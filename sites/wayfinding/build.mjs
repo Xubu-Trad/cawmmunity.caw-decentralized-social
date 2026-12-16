@@ -20,8 +20,13 @@ if(!revision||rest.length||!(reading||mode==='english')||!/^[0-9a-f]{40}$/.test(
 const root=resolve(out);
 const manifest=readFileSync(reading?join(src,'SHA256SUMS'):join(sites,'SHA256SUMS'));
 assert.equal(sha(manifest),reading?'f07ebb6d1ae07387f96969d0b1b3648eae871c6efc75bbb3fd22e8d4e35ddb6f':'22390cc24760673a5b89c6c139c2768caed5d1ec060369af33f308948c5a93d9');
-const release={edition:reading?'Reading 7':'UI 1',mode,revision,base:sha(manifest),release:'HOLD',publicTransactions:false,live:false,sites:[]};
-const css='\n'+art()+'\n'+load('gate.css');
+const release={edition:reading?'Reading 7':'UI 1.1',mode,revision,base:sha(manifest),release:'HOLD',publicTransactions:false,live:false,sites:[]};
+// File previews have opaque origins. Use the checked-in CAW seal for the
+// mask in all editions, so even local copies need no additional image fetch.
+const seal=readFileSync(join(src,'cawmmunity.tech','mark.svg'));
+assert.equal(sha(seal),'28d42c79683aa9115c0365ef79baf04c4f04d07f32ea55a07497067d51fa2431');
+const css='\n'+art()+'\n:root{--caw-seal:url("data:image/svg+xml;base64,'+
+  seal.toString('base64')+'")}\n'+load('gate.css');
 const js='\n'+load('gate.js');
 const write=(f,d)=>writeFileSync(f,d,{flag:'wx'});
 const preview=join(root,'preview');
@@ -44,6 +49,16 @@ for (const line of String(manifest).trimEnd().split('\n')){
     next=Buffer.from(gallery(String(bytes),reading)+(reading?'':js));
   }else if(name===(reading?'i-scenes.js':'scenes.js'))next=Buffer.from(scenery(String(bytes)));
   else if(name===(reading?'reading.css':'motion.css'))next=Buffer.concat([bytes,Buffer.from(css)]);
+  else if(!reading && (name==='journal.js' || name==='social.js')){
+    // These prompts belong to the current post or room. Keep them in the
+    // reading order without nesting page-level landmarks inside the board.
+    const code=String(bytes),n=name==='journal.js'?2:1;
+    const tag='<aside class="reader-aside">';
+    assert.equal(code.split(tag).length,n+1);
+    assert.equal(code.split('</aside>').length,n+1);
+    next=Buffer.from(code.replaceAll(tag,'<div class="reader-aside" role="note">')
+      .replaceAll('</aside>','</div>'));
+  }
   else if(reading && name==='reading.js')next=Buffer.concat([bytes,Buffer.from(js)]);
   else if(reading && name==='i18n.js'){
     const code=messages(String(bytes));
@@ -54,7 +69,7 @@ for (const line of String(manifest).trimEnd().split('\n')){
   write(join(preview,key),next);
   lines.push(sha(next)+'  '+key);
 }
-assert.equal(changed.length,reading?14:10);
+assert.equal(changed.length,14);
 assert.equal(lines.length,reading?200:151);
 for(const domain of domains)for(const [file,pin] of Object.entries(kingAssets)){
   const bytes=readFileSync(new URL(file,import.meta.url));
