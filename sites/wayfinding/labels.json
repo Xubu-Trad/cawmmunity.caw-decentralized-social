@@ -1,0 +1,152 @@
+{
+  "boards": [
+    "Boards",
+    "掲示板",
+    "Foros",
+    "تالارها"
+  ],
+  "fees": [
+    "Fees",
+    "手数料",
+    "Tarifas",
+    "کارمزدها"
+  ],
+  "status": [
+    "Status",
+    "公開状況",
+    "Estado",
+    "وضعیت"
+  ],
+  "privacy": [
+    "Privacy",
+    "個人情報",
+    "Privacidad",
+    "حریم خصوصی"
+  ],
+  "project": [
+    "Project",
+    "ホーム",
+    "Inicio",
+    "پروژه"
+  ],
+  "release": [
+    "Sepolia",
+    "Sepolia",
+    "Sepolia",
+    "Sepolia"
+  ],
+  "source": [
+    "GitHub",
+    "GitHub",
+    "GitHub",
+    "GitHub"
+  ],
+  "glossary": [
+    "Glossary",
+    "用語集",
+    "Glosario",
+    "واژه‌نامه"
+  ],
+  "proof": [
+    "Proofs",
+    "証明",
+    "Pruebas",
+    "اثبات‌ها"
+  ],
+  "phase": [
+    "Pre-testnet · CAW payments off",
+    "テストネット公開前 · CAW決済は無効",
+    "Antes de la red de prueba · Pagos en CAW desactivados",
+    "پیش از شبکهٔ آزمایشی · پرداخت با CAW غیرفعال است"
+  ],
+  "changes": [
+    "What changed",
+    "変更点",
+    "Novedades",
+    "تغییرات"
+  ],
+  "news": [
+    "Updates to this site",
+    "サイトの更新情報",
+    "Cambios en este sitio",
+    "تازه‌های این وب‌سایت"
+  ],
+  "newsTech": [
+    "Jump to the free Journal, Boards, fee example or release status from any topic. All hosted boards, including Whispers, are public. Your website profile is separate from an NFT.",
+    "どのトピックからでも、無料のジャーナルや掲示板、手数料の例、公開状況に移動できます。Whispers を含め、このサイトの掲示板はすべて公開です。サイトのプロフィールと NFT は別のものです。",
+    "Desde cualquier tema puedes abrir el Diario gratuito, los foros, el ejemplo de tarifas o el estado del proyecto. Todos los foros de este sitio, incluido Whispers, son públicos. Tu perfil del sitio es independiente de un NFT.",
+    "از هر موضوعی به ژورنالٔ رایگان، تالار‌ها، نمونهٔ کارمزد یا وضعیت انتشار بروید. همهٔ تالار‌های این وب‌سایت از جمله Whispers عمومی‌اند. نمایهٔ وب‌سایت شما از NFT جداست."
+  ],
+  "newsGuide": [
+    "Open the glossary or find the read-only proof tools from the top of the guide. You can read without signing in. The fee calculator uses examples only.",
+    "ページ上部から用語集や読み取り専用の証明確認ツールを開けます。閲覧にログインは不要です。手数料計算はあくまで例です。",
+    "Abre el glosario o las herramientas de verificación de solo lectura desde la cabecera. Puedes leer sin iniciar sesión. La calculadora de comisiones solo muestra ejemplos.",
+    "از بالای راهنما، واژه‌نامه یا ابزارهای فقط‌خواندنی بررسی اثبات را باز کنید. برای مطالعه نیازی به ورود نیست. محاسبه‌گر فقط نمونه‌هایی از کارمزد را نشان می‌دهد."
+  ],
+  "gallery": [
+    "Preview gallery",
+    "プレビュー画像",
+    "Galería de avances",
+    "گالری پیش‌نمایش"
+  ],
+  "help": [
+    "Help with translation",
+    "翻訳に協力する",
+    "Ayuda a traducir",
+    "کمک به ترجمه"
+  ],
+  "report": [
+    "Report a problem",
+    "問題を報告する",
+    "Informar de un problema",
+    "گزارش مشکل"
+  ],
+  "how": [
+    "In the public review, include the page, version, device, language and what went wrong. Leave out personal details, addresses and private files.",
+    "公開レビューにはページ、バージョン、端末、言語、問題の内容を記載してください。個人情報、アドレス、非公開ファイルは含めないでください。",
+    "En la revisión pública indica la página, la versión, el dispositivo, el idioma y el problema. Omite datos personales, direcciones y archivos privados.",
+    "در بررسی عمومی، صفحه، نسخه، دستگاه، زبان و مشکل را بنویسید. اطلاعات شخصی، نشانی‌ها یا فایل‌های خصوصی را به اشتراک نگذارید."
+  ],
+  "back": [
+    "Back to top",
+    "ページ上部へ",
+    "Volver arriba",
+    "بازگشت به بالا"
+  ],
+  "version": [
+    "Website update",
+    "サイト更新",
+    "Actualización del sitio",
+    "به‌روزرسانی وب‌سایت"
+  ],
+  "practice": [
+    "Example only · Posting here is free",
+    "試算のみ · このサイトへの投稿は無料",
+    "Solo un ejemplo · Publicar aquí es gratis",
+    "فقط یک مثال · ارسال پست در این سایت رایگان است"
+  ],
+  "more": [
+    "More",
+    "その他",
+    "Más",
+    "بیشتر"
+  ],
+  "king": [
+    "The Old King",
+    "老王",
+    "El viejo rey",
+    "شاه پیر"
+  ],
+  "woods": [
+    "The Old King among clay tablets and lanterns in a moonlit cedar forest.",
+    "月明かりの杉の森。粘土板とランタンに囲まれた老王。",
+    "El viejo rey entre tablillas de arcilla y faroles en un bosque de cedros bajo la luna.",
+    "شاه پیر در جنگل سدر، میان لوح‌های گِلی و فانوس‌ها زیر نور ماه."
+  ],
+  "mirror": [
+    "The Old King meets his younger gaze in the broken hall of mirrors.",
+    "割れた鏡の広間で、若き日の自分と目を合わせる老王。",
+    "En la sala de los espejos rotos, el viejo rey se ve de joven.",
+    "شاه پیر در تالار آینه‌های شکسته به چشمان جوانی خود می‌نگرد."
+  ]
+}
