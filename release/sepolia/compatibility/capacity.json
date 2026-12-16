@@ -1,0 +1,315 @@
+{
+  "scope": "RESERVATION_ARITHMETIC",
+  "cases": [
+    {
+      "block": 12342843,
+      "role": "TestCaw",
+      "limit": 200000000,
+      "used": 174814740,
+      "limits": [
+        4966000
+      ],
+      "reservation": {
+        "execution": 4966000,
+        "state": 4966000
+      },
+      "scalarRemainder": 25185260,
+      "classification": "ALL_SPLITS",
+      "syntheticExecutionHeavy": {
+        "executionLeft": 25185260,
+        "stateLeft": 200000000,
+        "room": true
+      },
+      "syntheticStateHeavy": {
+        "executionLeft": 200000000,
+        "stateLeft": 25185260,
+        "room": true
+      },
+      "syntheticBothFull": {
+        "executionLeft": 25185260,
+        "stateLeft": 25185260,
+        "room": true
+      }
+    },
+    {
+      "block": 12342843,
+      "role": "CawUsernameRegistration",
+      "limit": 200000000,
+      "used": 174814740,
+      "limits": [
+        11882000
+      ],
+      "reservation": {
+        "execution": 11882000,
+        "state": 11882000
+      },
+      "scalarRemainder": 25185260,
+      "classification": "ALL_SPLITS",
+      "syntheticExecutionHeavy": {
+        "executionLeft": 25185260,
+        "stateLeft": 200000000,
+        "room": true
+      },
+      "syntheticStateHeavy": {
+        "executionLeft": 200000000,
+        "stateLeft": 25185260,
+        "room": true
+      },
+      "syntheticBothFull": {
+        "executionLeft": 25185260,
+        "stateLeft": 25185260,
+        "room": true
+      }
+    },
+    {
+      "block": 12342843,
+      "role": "FundedNames",
+      "limit": 200000000,
+      "used": 174814740,
+      "limits": [
+        19308000
+      ],
+      "reservation": {
+        "execution": 16777216,
+        "state": 19308000
+      },
+      "scalarRemainder": 25185260,
+      "classification": "ALL_SPLITS",
+      "syntheticExecutionHeavy": {
+        "executionLeft": 25185260,
+        "stateLeft": 200000000,
+        "room": true
+      },
+      "syntheticStateHeavy": {
+        "executionLeft": 200000000,
+        "stateLeft": 25185260,
+        "room": true
+      },
+      "syntheticBothFull": {
+        "executionLeft": 25185260,
+        "stateLeft": 25185260,
+        "room": true
+      }
+    },
+    {
+      "block": 12342843,
+      "role": "FundedWallet",
+      "limit": 200000000,
+      "used": 174814740,
+      "limits": [
+        33704000
+      ],
+      "reservation": {
+        "execution": 16777216,
+        "state": 33704000
+      },
+      "scalarRemainder": 25185260,
+      "classification": "DEPENDS_ON_SPLIT",
+      "syntheticExecutionHeavy": {
+        "executionLeft": 25185260,
+        "stateLeft": 200000000,
+        "room": true
+      },
+      "syntheticStateHeavy": {
+        "executionLeft": 200000000,
+        "stateLeft": 25185260,
+        "room": false
+      },
+      "syntheticBothFull": {
+        "executionLeft": 25185260,
+        "stateLeft": 25185260,
+        "room": false
+      }
+    },
+    {
+      "block": 12342843,
+      "role": "all four without credits",
+      "limit": 200000000,
+      "used": 174814740,
+      "limits": [
+        4966000,
+        11882000,
+        19308000,
+        33704000
+      ],
+      "reservation": {
+        "execution": 50402432,
+        "state": 69860000
+      },
+      "scalarRemainder": 25185260,
+      "classification": "NO_SPLIT",
+      "syntheticExecutionHeavy": {
+        "executionLeft": 25185260,
+        "stateLeft": 200000000,
+        "room": false
+      },
+      "syntheticStateHeavy": {
+        "executionLeft": 200000000,
+        "stateLeft": 25185260,
+        "room": false
+      },
+      "syntheticBothFull": {
+        "executionLeft": 25185260,
+        "stateLeft": 25185260,
+        "room": false
+      }
+    },
+    {
+      "block": 12342872,
+      "role": "TestCaw",
+      "limit": 199999428,
+      "used": 129462480,
+      "limits": [
+        4966000
+      ],
+      "reservation": {
+        "execution": 4966000,
+        "state": 4966000
+      },
+      "scalarRemainder": 70536948,
+      "classification": "ALL_SPLITS",
+      "syntheticExecutionHeavy": {
+        "executionLeft": 70536948,
+        "stateLeft": 199999428,
+        "room": true
+      },
+      "syntheticStateHeavy": {
+        "executionLeft": 199999428,
+        "stateLeft": 70536948,
+        "room": true
+      },
+      "syntheticBothFull": {
+        "executionLeft": 70536948,
+        "stateLeft": 70536948,
+        "room": true
+      }
+    },
+    {
+      "block": 12342872,
+      "role": "CawUsernameRegistration",
+      "limit": 199999428,
+      "used": 129462480,
+      "limits": [
+        11882000
+      ],
+      "reservation": {
+        "execution": 11882000,
+        "state": 11882000
+      },
+      "scalarRemainder": 70536948,
+      "classification": "ALL_SPLITS",
+      "syntheticExecutionHeavy": {
+        "executionLeft": 70536948,
+        "stateLeft": 199999428,
+        "room": true
+      },
+      "syntheticStateHeavy": {
+        "executionLeft": 199999428,
+        "stateLeft": 70536948,
+        "room": true
+      },
+      "syntheticBothFull": {
+        "executionLeft": 70536948,
+        "stateLeft": 70536948,
+        "room": true
+      }
+    },
+    {
+      "block": 12342872,
+      "role": "FundedNames",
+      "limit": 199999428,
+      "used": 129462480,
+      "limits": [
+        19308000
+      ],
+      "reservation": {
+        "execution": 16777216,
+        "state": 19308000
+      },
+      "scalarRemainder": 70536948,
+      "classification": "ALL_SPLITS",
+      "syntheticExecutionHeavy": {
+        "executionLeft": 70536948,
+        "stateLeft": 199999428,
+        "room": true
+      },
+      "syntheticStateHeavy": {
+        "executionLeft": 199999428,
+        "stateLeft": 70536948,
+        "room": true
+      },
+      "syntheticBothFull": {
+        "executionLeft": 70536948,
+        "stateLeft": 70536948,
+        "room": true
+      }
+    },
+    {
+      "block": 12342872,
+      "role": "FundedWallet",
+      "limit": 199999428,
+      "used": 129462480,
+      "limits": [
+        33704000
+      ],
+      "reservation": {
+        "execution": 16777216,
+        "state": 33704000
+      },
+      "scalarRemainder": 70536948,
+      "classification": "ALL_SPLITS",
+      "syntheticExecutionHeavy": {
+        "executionLeft": 70536948,
+        "stateLeft": 199999428,
+        "room": true
+      },
+      "syntheticStateHeavy": {
+        "executionLeft": 199999428,
+        "stateLeft": 70536948,
+        "room": true
+      },
+      "syntheticBothFull": {
+        "executionLeft": 70536948,
+        "stateLeft": 70536948,
+        "room": true
+      }
+    },
+    {
+      "block": 12342872,
+      "role": "all four without credits",
+      "limit": 199999428,
+      "used": 129462480,
+      "limits": [
+        4966000,
+        11882000,
+        19308000,
+        33704000
+      ],
+      "reservation": {
+        "execution": 50402432,
+        "state": 69860000
+      },
+      "scalarRemainder": 70536948,
+      "classification": "ALL_SPLITS",
+      "syntheticExecutionHeavy": {
+        "executionLeft": 70536948,
+        "stateLeft": 199999428,
+        "room": true
+      },
+      "syntheticStateHeavy": {
+        "executionLeft": 199999428,
+        "stateLeft": 70536948,
+        "room": true
+      },
+      "syntheticBothFull": {
+        "executionLeft": 70536948,
+        "stateLeft": 70536948,
+        "room": true
+      }
+    }
+  ],
+  "actualHistoricalSplit": false,
+  "transactionInclusionProven": false,
+  "signingEnabled": false,
+  "approvedWei": "0"
+}

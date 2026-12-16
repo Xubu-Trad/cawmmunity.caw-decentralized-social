@@ -53,3 +53,40 @@ The payer at this block had 2.5 Sepolia ETH, nonce zero and empty code. The thre
 At a hypothetical 50 gwei ceiling, core creation reserves 1.8078 test ETH and leaves 0.6922 at the observation. At 100 gwei it exceeds the balance by 1.1156. Independently provisioned roles must cover the participant wallet (1.6852 at 50 gwei), seller (0.19), peer (0.23825), fault controls (0.05) and the selected sponsor (1.8049). The second sponsor must independently be capable of a round. Never bill both for one accepted operation. Sponsor capacity is a model, not a grant. The full 29 operations reserve 5.77615 test ETH across roles in this model. The observed base-fee scenario adds an illustrative 0.1 gwei tip. No fee estimate is a current quote or a request to fund an account.
 
 Refresh independently chosen checkpoint and archive inputs, payer balances, nonces, bytecode, fork, block capacity and fee policy before any future authorized action. Keep sponsor custody separate. No reviewer, operator or user approval follows from this exercise.
+
+## What fits when only the larger resource total is known?
+
+[ahdmesh's review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/87#issuecomment-7776858899) gives two synthetic distributions at the scalar observation from 12,342,843. The [reproduction](capacity.json) compares the four proposed amounts separately and together against each historical header. It reserves all proposed amounts together before any refund. For a transaction limit L, the test reserves min(L, 16,777,216) in execution and L in state. The four-way total is a conservative envelope across four separate operations.
+
+The observed block usage U is the larger cumulative resource amount. Under those assumptions, both totals are at most U and at least one equals U. The split (U,U) leaves the least space for both. Since execution reserves at most as much as state, a plan that could fit any split has room under (U,0). This gives three outcomes.
+
+* `ALL_SPLITS` means both reservations fit even when both totals equal U.
+* `DEPENDS_ON_SPLIT` requires additional resource evidence. The wallet's 33,704,000 limit at 12,342,843 is the example. Leaving 25,185,260 in execution and all 200,000,000 in state works. Exchanging those amounts fails.
+* `NO_SPLIT` means the complete up-front reservation cannot fit any distribution. Actual sequential execution could free unused capacity.
+
+At 12,342,872 the four limits together have 676,948 units of conservative arithmetic margin. No comparison identifies either historical resource split, predicts execution, reserves a place or proves inclusion. Use the locked offline replay environment from above with the module dependencies already present.
+
+~~~sh
+p=release/sepolia/compatibility
+out=$(mktemp -d)
+node --test "$p/capacity.test.mjs"
+node "$p/capacity.mjs" > "$out/pools.json"
+cmp "$p/capacity.json" "$out/pools.json"
+(cd release/sepolia/replay/geth && GOWORK=off GOPROXY=off GOTOOLCHAIN=local CGO_ENABLED=0 go run -mod=readonly ../../compatibility/pools.go) < "$out/pools.json"
+~~~
+
+[The Geth comparison](pools.go) checks the same 30 synthetic reservations. The result digest is `bda0c8fa2486658095d9c7c34ef6e6e68edf8bc2f82d848ffdcbe5cd5a5250a2`.
+
+## Fresh reads of the historical state
+
+The optional [read-only check](recheck.mjs) starts with the header hash from the earlier study. It asks for the four accounts with a canonical block hash and checks each proof with both readers. Providers are fixed public endpoints. Use a fresh filename for each attempt. No signing, account access or deployment is required.
+
+~~~sh
+node "$p/recheck.mjs" --online "$out/one.json" panda
+node "$p/recheck.mjs" verify "$out/one.json"
+node "$p/proof-cases.mjs" "$out/one.json"
+~~~
+
+On 16 December ethPandaOps returned the four proofs twice. Both complete packets had SHA-256 `fb2721e9fab4c980f3dad55125633911ba4eae8bdd76932c7c5ce64f7a6370e2`. The ten deliberately altered inputs failed. A reader with different JSON field order can produce a different file digest even when the proofs verify. [Provider results](read-results.jsonl) retain the two unsuccessful paths. Tenderly and PublicNode both returned the matching header and failed on the first historical proof. Try `tenderly` and `publicnode` separately to see whether availability changes.
+
+A single responding source is useful for reproducing account data. It cannot establish independent custody. The comparison concerns historical state under the previously selected hash. Current balances, public inclusion, independent initial trust and all public acceptance checks remain open.
