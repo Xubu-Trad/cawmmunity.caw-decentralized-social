@@ -4,6 +4,8 @@ This read-only companion to [the archive operator](../operator/README.md) checks
 
 Read [how to reopen and advance a signed point](ADVANCE.md) for the newer two-generation example. It checks the parent execution commitments and ancestry again with Go, including the case where a service is behind the committee. These checks also apply to this earlier packet.
 
+[Verify a later checkpoint and resolve a missed boundary](WINDOW.md) from two sources of state proofs. This third observation needs the newer execution state only for the history proofs. Both JavaScript and Go check the two timestamped beacon roots and block history independently.
+
 ## Recorded public evidence
 
 [WD-27 reported an earlier checkpoint](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7733948123) on December 15, before this collection. The recorded slot is 11,800,064. Verify the **full root** and its provenance separately before considering this example. WD-27 disclosed that this came from public services. The example policy and evidence sitting side by side in this repository do not make the prior root trusted.

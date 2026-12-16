@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {setTimeout as pause} from 'node:timers/promises';
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {mkdirSync,realpathSync,writeFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import {acquire,external} from '../diverse/checkpoint.mjs';
@@ -130,7 +130,7 @@ async function observe(p,dir,attestation) {
   if(proof.finalizedSlot>attestation.checkpoint){
     const parent=readJson(join(dir,'pki/link.json')).headers[0];
     const child=Number(parent.number)+2;
-    execFileSync(process.execPath,[fileURLToPath(new URL('../independent/anchor.mjs',import.meta.url)),
+    execFileSync(process.execPath,[realpathSync(fileURLToPath(new URL('../independent/anchor.mjs',import.meta.url))),
       'collect',proof.finalizedBeaconRoot,proof.executionHash,follow,p.consensus,p.execution,
       String(attestation.checkpoint),String(child),String(child+1)],
       {timeout:135000,stdio:['ignore','pipe','pipe'],maxBuffer:65536});

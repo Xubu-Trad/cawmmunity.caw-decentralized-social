@@ -1,0 +1,129 @@
+// Anchor an earlier signed point using only the *new* state. The historical
+// account from the body witness need not remain in an RPC server's proof window.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {writeFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';
+import {advance} from './advance.mjs';
+import {decode} from '../independent/anchor.mjs';
+import {snapshot} from '../independent/acquire.mjs';
+import {publicReader} from '../../pilot/funding.mjs';
+import {proveSlots,word} from '../../observer/state.mjs';
+import {verifySepoliaHeader} from '../../observer/headers.mjs';
+
+const genesis=1655733600,span=8191,clock=()=>Math.floor(Date.now()/1000);
+const policy=['publicnode','panda'];
+const history='0x0000f90827f1c53a10cb7a02335b175320002935';
+const histCode='0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d';
+const beacon='0x000f3df6d732807ef1319fb7b8bb8522d0beac02';
+const beaconCode='0xf57acd40259872606d76197ef052f3d35588dadf919ee1f0e3cb9b62d3f4b02c';
+const schema='caw/sepolia/two-rings/1';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const json=x=>Buffer.from(JSON.stringify(x)+'\n');
+const quantity=n=>'0x'+n.toString(16);
+const path=f=>fileURLToPath(new URL(f,import.meta.url));
+
+function selection(reopened) {
+  const [prior,current]=reopened.chain.slice(-2);
+  assert.equal(current.prior.root,prior.signedRoot);
+  assert.equal(current.prior.slot,prior.signedSlot);
+  assert.equal(current.priorRoute.length,2,'one execution history window required');
+  const [height,child]=current.priorRoute;
+  const t=genesis+12*(prior.signedSlot+1);
+  assert(height===current.execution&&height>child&&height-child<=span,'block window');
+  assert(current.checkpoint>prior.signedSlot+1&&current.checkpoint-prior.signedSlot<=span,'beacon window');
+  return {prior,current,height,child,t,selector:quantity(height),
+    historyKeys:[word(child%span)],beaconKeys:[word(t%span),word(t%span+span)]};
+}
+function headers(folder,s){
+  const link=decode(snapshot(join(folder,'checkpoint','pki','link.json')));
+  assert.equal(link.headers.length,2);
+  const [head,prior]=link.headers;
+  const now=clock();
+  const inspect=(h,n,d)=>verifySepoliaHeader(h,{number:n,hash:d,now,maxAgeSeconds:now,maxFutureSeconds:0});
+  const current=inspect(head,s.height,s.current.parentHash);
+  assert.equal(current.timestamp,genesis+12*(s.current.checkpoint-1));
+  const child=inspect(prior,s.child,prior.hash);
+  assert.equal(child.timestamp,s.t);
+  assert.equal(prior.parentBeaconBlockRoot,s.prior.signedRoot);
+  return {head,prior,tip:{stateRoot:current.stateRoot,executionHash:s.current.parentHash}};
+}
+async function obtain(s){
+  const at=clock();
+  const sources=await Promise.all(policy.map(async provider=>{
+    const read=publicReader(provider);
+    try{
+      assert.equal(await read('eth_chainId',[]),'0xaa36a7');
+      const blocks=await read('eth_getProof',[history,s.historyKeys,s.selector]);
+      const roots=await read('eth_getProof',[beacon,s.beaconKeys,s.selector]);
+      return {provider,blocks,roots};
+    }catch(e){throw Error(provider+' / '+e.message)}
+  }));
+  return {schema,at,fingerprint:s.current.fingerprint,sources};
+}
+function bridgeInput(s,h,record) {
+  return {older:{slot:s.prior.signedSlot,root:s.prior.signedRoot},checkpoint:s.current.checkpoint,
+    parent:s.current.parentHash,head:h.head,earlier:h.prior,sources:record.sources};
+}
+function crossCheck(s,h,record) {
+  const input=json(bridgeInput(s,h,record));
+  const raw=execFileSync('go',['run','-mod=readonly',path('lineage.go'),'--window'],{
+    cwd:path('../geth/'),input,timeout:180000,killSignal:'SIGKILL',
+    maxBuffer:65536,stdio:['pipe','pipe','pipe'],env:{...process.env,GOFLAGS:'',
+      GOWORK:'off',GOPROXY:'off',CGO_ENABLED:'0',GOTOOLCHAIN:'local'}});
+  assert.deepEqual(decode(raw),{height:s.height,stateRoot:h.tip.stateRoot,child:s.child,
+    childHash:h.prior.hash,timestamp:s.t,beacon:s.prior.signedRoot},'second window reader');
+}
+async function compare(s,h,record){
+  assert.equal(record.schema,schema);
+  assert.equal(record.fingerprint,s.current.fingerprint);
+  assert(Number.isSafeInteger(record.at)&&record.at>=s.current.observedAt&&record.at<=clock()&&
+    record.at<=genesis+12*s.current.checkpoint+3600,'observation time');
+  assert.deepEqual(record.sources.map(x=>x.provider),policy,'two prescribed sources');
+  const ends=[];
+  for(const {blocks,roots} of record.sources){
+    const bh=await proveSlots(h.tip,()=>blocks,history,histCode,s.historyKeys);
+    const br=await proveSlots(h.tip,()=>roots,beacon,beaconCode,s.beaconKeys);
+    const hash=word(bh(s.historyKeys[0]));
+    assert.equal(hash,h.prior.hash,'adjacent execution hash');
+    assert.equal(br(s.beaconKeys[0]),BigInt(s.t),'adjacent timestamp');
+    assert.equal(word(br(s.beaconKeys[1])),s.prior.signedRoot,'earlier signed root');
+    ends.push({child:hash,beacon:s.prior.signedRoot,historyStorage:blocks.storageHash,beaconStorage:roots.storageHash});
+  }
+  assert.deepEqual(ends[0],ends[1]);
+  crossCheck(s,h,record);
+  return {schema,checkpoint:s.current.fingerprint,slot:s.current.checkpoint,observedAt:record.at,
+    header:s.current.parentHash,height:s.height,stateRoot:h.tip.stateRoot,
+    earlierSlot:s.prior.signedSlot,earlierRoot:s.prior.signedRoot,child:s.child,
+    childHash:h.prior.hash,timestamp:s.t,proofs:4,storageWordsPerSource:3,providers:policy,
+    previousStateQueries:0,readersAgree:true,priorCustodyProved:false,offlineProofOfTLS:false,
+    initialTrustEstablished:false,publicTransactions:false};
+}
+
+export async function windowProof(argv){
+  const [mode,...args]=argv;
+  assert(['--online','verify','current'].includes(mode));
+  const live=mode==='--online';
+  const digest=live?null:args.shift();
+  assert(live||/^[0-9a-f]{64}$/.test(digest));
+  const reopened=await advance([mode,...args]);
+  const dir=live?args[2]:args.at(-2),file=join(dir,'window.json');
+  const s=selection(reopened),h=headers(dir,s);
+  const raw=live?json(await obtain(s)):snapshot(file);
+  assert(raw.length<=(1<<20));
+  if(!live)assert.equal(sha(raw),digest,'outside storage fingerprint');
+  const out=await compare(s,h,decode(raw));
+  if(live){
+    assert(clock()-(genesis+12*s.current.checkpoint)<=3600,'repeat with a fresh observation');
+    writeFileSync(file,raw,{mode:0o600,flag:'wx',flush:true});
+  }
+  return {...out,scope:reopened.scope,proofSha256:sha(raw)};
+}
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
+  windowProof(process.argv.slice(2)).then(v=>console.log(JSON.stringify(v,null,2))).catch(e=>{
+    console.error('INCOMPLETE. '+String(e.message).split('\n')[0].slice(0,150));
+    process.exitCode=1;
+  });
+}

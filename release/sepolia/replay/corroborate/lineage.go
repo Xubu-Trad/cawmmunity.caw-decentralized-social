@@ -63,18 +63,27 @@ func leaf(root common.Hash, path []byte, proof []hexutil.Bytes) []byte {
 	need(err == nil && len(raw) > 0)
 	return raw
 }
+
+var blockStore = common.HexToAddress("0x0000f90827f1c53a10cb7a02335b175320002935")
+var blockCode = common.HexToHash("0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d")
+var rootsStore = common.HexToAddress("0x000f3df6d732807ef1319fb7b8bb8522d0beac02")
+var rootsCode = common.HexToHash("0xf57acd40259872606d76197ef052f3d35588dadf919ee1f0e3cb9b62d3f4b02c")
+
 func storage(root common.Hash, nodes []hexutil.Bytes) common.Hash {
-	address := common.HexToAddress("0x0000f90827f1c53a10cb7a02335b175320002935")
-	hash := common.HexToHash("0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d")
+	return storageAt(root, nodes, blockStore, blockCode)
+}
+func storageAt(root common.Hash, nodes []hexutil.Bytes, address common.Address, expected common.Hash) common.Hash {
 	var account types.StateAccount
 	need(rlp.DecodeBytes(leaf(root, address[:], nodes), &account) == nil)
-	need(bytes.Equal(account.CodeHash, hash[:]))
+	need(bytes.Equal(account.CodeHash, expected[:]))
 	return account.Root
 }
 func read(root common.Hash, n uint64, proof []hexutil.Bytes) common.Hash {
+	return wordAt(root, n%interval, proof)
+}
+func wordAt(root common.Hash, slot uint64, proof []hexutil.Bytes) common.Hash {
 	var k common.Hash
-	k[30] = byte((n % interval) >> 8)
-	k[31] = byte(n % interval)
+	binary.BigEndian.PutUint64(k[24:], slot)
 	var b []byte
 	need(rlp.DecodeBytes(leaf(root, k[:], proof), &b) == nil && len(b) > 0 && len(b) <= 32 && b[0] != 0)
 	return common.BytesToHash(b)
@@ -169,10 +178,13 @@ func (v light) binding() pin {
 		g >>= 1
 	}
 	need(g == 1 && d == b.Body)
+	return pin{b.Slot, b.root()}
+}
+func (b beaconHeader) root() common.Hash {
 	z := common.Hash{}
 	low := pair(pair(uintNode(b.Slot), uintNode(b.Proposer)), pair(b.Parent, b.State))
 	high := pair(pair(b.Body, z), pair(z, z))
-	return pin{b.Slot, pair(low, high)}
+	return pair(low, high)
 }
 
 type proofItem struct {
@@ -230,32 +242,34 @@ func executionHeader(raw json.RawMessage, want common.Hash) types.Header {
 	return h
 }
 func (p historyProof) values(state common.Hash, first uint64, neighbor bool) (common.Hash, common.Hash) {
-	need(p.Address == common.HexToAddress("0x0000f90827f1c53a10cb7a02335b175320002935"))
-	need(p.CodeHash == common.HexToHash("0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d"))
-	s := storage(state, p.AccountProof)
-	need(s == p.StorageHash)
-	positions := []uint64{first}
+	positions := []uint64{first % interval}
 	if neighbor {
-		positions = append(positions, first+1)
+		positions = append(positions, (first+1)%interval)
 	}
-	need(len(p.StorageProof) == len(positions))
+	v := p.words(state, blockStore, blockCode, positions...)
+	return v[0], v[1]
+}
+func (p historyProof) words(state common.Hash, address common.Address, code common.Hash, positions ...uint64) [2]common.Hash {
+	need(p.Address == address && p.CodeHash == code)
+	s := storageAt(state, p.AccountProof, address, code)
+	need(s == p.StorageHash && len(positions) > 0 && len(positions) <= 2 && len(p.StorageProof) == len(positions))
 	var hashes [2]common.Hash
 	for i, n := range positions {
 		var key common.Hash
-		binary.BigEndian.PutUint64(key[24:], n%interval)
+		binary.BigEndian.PutUint64(key[24:], n)
 		count := 0
 		for _, v := range p.StorageProof {
 			if v.Key != key {
 				continue
 			}
 			count++
-			got := read(s, n, v.Proof)
+			got := wordAt(s, n, v.Proof)
 			need(v.Value != nil && v.Value.ToInt().Cmp(got.Big()) == 0)
 			hashes[i] = got
 		}
 		need(count == 1)
 	}
-	return hashes[0], hashes[1]
+	return hashes
 }
 func (r bridge) walk(ancestor pin, child uint64) pathResult {
 	h := r.Bootstrap.Data.Header
@@ -317,6 +331,89 @@ func bind(v consensus) checks {
 	return out
 }
 
+// Verify two providers against both predeploys at one execution state.
+// The earlier signed slot, root, current parent hash and current checkpoint
+// come from the committee and ancestry checks, outside these responses.
+type sample struct {
+	Older         pin
+	Checkpoint    uint64
+	Parent        common.Hash
+	Head, Earlier json.RawMessage
+	Sources       []struct {
+		Provider      string
+		Blocks, Roots historyProof
+	}
+}
+type resultPair struct {
+	Height    uint64      `json:"height"`
+	StateRoot common.Hash `json:"stateRoot"`
+	Child     uint64      `json:"child"`
+	ChildHash common.Hash `json:"childHash"`
+	Timestamp uint64      `json:"timestamp"`
+	Beacon    common.Hash `json:"beacon"`
+}
+
+func checkSample(in sample) resultPair {
+	old := in.Older.Slot
+	need(old >= 353024*32 && old < 1<<30 && old%32 == 0 && in.Checkpoint%32 == 0)
+	need(in.Checkpoint > old+1 && in.Checkpoint-old <= interval)
+	need(len(in.Sources) == 2 && in.Sources[0].Provider == "publicnode" && in.Sources[1].Provider == "panda")
+	current := executionHeader(in.Head, in.Parent)
+	need(current.Time+12 == sepoliaGenesis+12*in.Checkpoint)
+	var id struct{ Hash common.Hash }
+	need(json.Unmarshal(in.Earlier, &id) == nil)
+	before := executionHeader(in.Earlier, id.Hash)
+	n, k := current.Number.Uint64(), before.Number.Uint64()
+	need(n > k && n-k <= interval)
+	t := sepoliaGenesis + 12*(old+1)
+	need(before.Time == t && *before.ParentBeaconRoot == in.Older.Root)
+	var when common.Hash
+	binary.BigEndian.PutUint64(when[24:], t)
+	for _, pair := range in.Sources {
+		bh := pair.Blocks.words(current.Root, blockStore, blockCode, k%interval)
+		roots := pair.Roots.words(current.Root, rootsStore, rootsCode, t%interval, t%interval+interval)
+		need(bh[0] == id.Hash && roots[0] == when && roots[1] == in.Older.Root)
+	}
+	return resultPair{n, current.Root, k, id.Hash, t, in.Older.Root}
+}
+
+// Historical epoch boundaries are resolved below finalized state, never
+// promoted to independent external pins, committee votes or new state tips.
+type boundarySample struct {
+	State                    common.Hash
+	Checkpoint, Boundary, At uint64
+	Before, After            beaconHeader
+	Sources                  []struct {
+		Provider string
+		Roots    historyProof
+	}
+}
+type boundaryResult struct {
+	Slot     uint64      `json:"slot"`
+	Root     common.Hash `json:"root"`
+	Next     uint64      `json:"next"`
+	NextRoot common.Hash `json:"nextRoot"`
+}
+
+func checkBoundary(in boundarySample) boundaryResult {
+	b, next, after := in.Boundary, in.After, in.At
+	need(b >= 353024*32 && b < 1<<30 && b%32 == 0)
+	need(in.Checkpoint > b && in.Checkpoint <= b+interval && in.Checkpoint%32 == 0)
+	need(after < in.Checkpoint && after > b+1 && after <= b+16)
+	need(in.Before.Slot <= b && b-in.Before.Slot <= 8 && in.Before.Slot >= 353024*32)
+	need(next.Slot > b && next.Slot <= b+8 && next.Slot < after && after-next.Slot <= 8)
+	need(in.State != (common.Hash{}) && in.Before.root() == next.Parent)
+	need(len(in.Sources) == 2 && in.Sources[0].Provider == "publicnode" && in.Sources[1].Provider == "panda")
+	t := sepoliaGenesis + 12*after
+	var stamp common.Hash
+	binary.BigEndian.PutUint64(stamp[24:], t)
+	for _, source := range in.Sources {
+		pair := source.Roots.words(in.State, rootsStore, rootsCode, t%interval, t%interval+interval)
+		need(pair[0] == stamp && pair[1] == next.root())
+	}
+	return boundaryResult{in.Before.Slot, in.Before.root(), next.Slot, next.root()}
+}
+
 func main() {
 	defer func() {
 		if recover() != nil {
@@ -328,6 +425,18 @@ func main() {
 	b, err := io.ReadAll(io.LimitReader(os.Stdin, limit+1))
 	need(err == nil && len(b) <= limit)
 	dec := json.NewDecoder(bytes.NewReader(b))
+	if len(os.Args) == 2 && os.Args[1] == "--boundary" {
+		var sample boundarySample
+		need(dec.Decode(&sample) == nil && dec.Decode(new(any)) == io.EOF)
+		need(json.NewEncoder(os.Stdout).Encode(checkBoundary(sample)) == nil)
+		return
+	}
+	if len(os.Args) == 2 && os.Args[1] == "--window" {
+		var v sample
+		need(dec.Decode(&v) == nil && dec.Decode(new(any)) == io.EOF)
+		need(json.NewEncoder(os.Stdout).Encode(checkSample(v)) == nil)
+		return
+	}
 	if len(os.Args) == 2 && os.Args[1] == "--consensus" {
 		var v consensus
 		need(dec.Decode(&v) == nil && dec.Decode(new(any)) == io.EOF)

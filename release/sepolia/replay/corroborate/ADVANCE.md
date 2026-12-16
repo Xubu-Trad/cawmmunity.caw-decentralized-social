@@ -26,7 +26,7 @@ Use the [operator tools](README.md) and historical period files from the precedi
 old=reference-lineage/checkpoint
 p1=85001ce00abe3316653afd27116a5f0d54fe34e3a38c606b5d75513cf4c5b3d5
 new=reference-advance/next
-p2=undefined
+p2=f1ec1ea9c1ca736fdd50f831ebdf18582351b649691baaef8a6f9a3c658dffcd
 h=a3efd415e3f5aca28c5623a651df2d6c613afc740674390d42c39b8fa74fa02a
 node advance.mjs verify source.json "$HISTORY" "$old" "$p1" "$new" "$p2"
 node lineage.mjs verify "$new/choice.json" "$HISTORY" "$new/checkpoint" "$p2" reference-advance/full.json "$h"

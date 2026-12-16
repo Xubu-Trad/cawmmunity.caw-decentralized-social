@@ -1,0 +1,19 @@
+{
+  "schema": "caw/sepolia/historical-boundary/1",
+  "boundary": 11809344,
+  "epoch": 369042,
+  "locator": 11809346,
+  "slot": 11809343,
+  "root": "0x70be3b34bba79e3802b4b0ff74ac7468c32a5d3d853673adc072318638f6a2be",
+  "next": 11809345,
+  "nextRoot": "0xba38d7327d174ef6e24e1ea8a31ad33d28ce09194c6cfd60094d835d33014047",
+  "missingAtBoundary": 1,
+  "verifiedUnderSlot": 11809376,
+  "executionHeight": 12351158,
+  "windowSha256": "1bf8097d7cb3b7c268fd009e826abedcf781ced9da2415fd67a262d1a5b4f27b",
+  "packetSha256": "201f25fdc1b77a88b037d47ac0c7aa91e91009f9fc79143006557d8ee0ecf903",
+  "scope": "FINALIZED_ANCESTOR_ONLY",
+  "directCommitteeVoteProved": false,
+  "independentInitialTrust": false,
+  "automaticPromotion": false
+}
