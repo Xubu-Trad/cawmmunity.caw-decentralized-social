@@ -1,0 +1,262 @@
+/* Reading 8. Keep the two home paintings continuous, with the reader separate. */
+:root{--gutter:max(4.6vw,2.4rem);--folio-ink:color-mix(in srgb,var(--gold) 80%,#fff)}
+#folio-frame{position:fixed;z-index:14;inset:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));pointer-events:none;color:var(--shine);border:1px solid #c5ad7175;box-shadow:0 0 1px 1px #0608104f,inset 0 0 6px #05070a2f}
+#folio-frame::before{content:"";position:absolute;inset:4px;border:1px solid color-mix(in srgb,var(--brass) 22%,transparent)}
+#folio-frame .plate{position:absolute;width:clamp(4.5rem,9vw,9rem);height:auto;overflow:visible;filter:drop-shadow(0 1px 1px #010508)}
+.plate:nth-child(1){top:-2px;left:-2px}
+.plate:nth-child(2){top:-2px;right:-2px;transform:scaleX(-1)}
+.plate:nth-child(3){bottom:-2px;left:-2px;transform:scaleY(-1)}
+.plate:nth-child(4){bottom:-2px;right:-2px;transform:scale(-1,-1)}
+[data-frame=arch] #folio-frame{border-color:var(--seam)}
+html:is([data-reading],[data-frame=none]) #folio-frame{display:none}
+body[data-entrance] .theme-picker .borders{margin:1rem 0;padding:.4rem .5rem .65rem;border:1px solid var(--seam);display:flex;gap:.4rem;flex-wrap:wrap;min-inline-size:0}
+.borders legend{padding-inline:.4rem;color:var(--shine);font-size:.94rem}
+.theme-picker .borders button{display:block;width:auto;min-height:44px;font-size:.94rem;flex:1 1 6rem;background:none;border:1px solid var(--seam);color:var(--snow);border-radius:2px;line-height:1.25;padding:.5rem;overflow-wrap:anywhere}
+.theme-picker .borders button:is(:hover,[aria-pressed=true]){border-color:var(--shine);background:var(--tint);box-shadow:inset 0 -2px var(--shine)}
+
+/* An unbroken masthead. The brand stays left even in a right-to-left edition. */
+html body[data-entrance] #gate.wrap{
+  direction:ltr;display:flex;align-items:center;flex-wrap:nowrap;justify-content:space-between;
+  padding:calc(1rem + env(safe-area-inset-top)) max(var(--gutter),env(safe-area-inset-right)) .45rem max(var(--gutter),env(safe-area-inset-left));
+  gap:.35rem;margin:0;container-type:normal;container-name:none;overflow:visible;
+  background:var(--night);min-height:0;z-index:6
+}
+html:not([data-reading]) body[data-entrance] #gate.wrap{background:linear-gradient(180deg,#050a0d,#061012d9)}
+html body[data-entrance] #gate.wrap::before,html #gate.wrap::after,html #gate.wrap .preferences::after,html #gate.wrap #theme-toggle::after{display:none}
+html body #gate.wrap .brand{flex:0 1 auto;font-size:clamp(1rem,1.46vw,1.32rem);letter-spacing:.055em;white-space:nowrap;overflow:visible;text-transform:none;font-variant:normal;line-height:1.2}
+html body #gate.wrap .brand::before{inline-size:1.48em;block-size:1.48em;margin-inline-end:.51em}
+#gate.wrap .brand span{font:normal 1.06em/1.2 Georgia,serif;text-transform:lowercase;color:var(--brass)}
+html #gate.wrap .preferences{align-items:center;flex-wrap:nowrap;flex:0 1 auto;gap:clamp(.55rem,1.75vw,2rem);justify-content:flex-end;min-width:0}
+html #gate.wrap .preferences .language-holder{margin:0;flex:none;min-width:0}
+html #gate.wrap .preferences :is(#theme-toggle:not([hidden]),#plain-toggle:not([hidden]),.language-holder button.choose-language){
+  display:inline-flex;align-items:center;justify-content:center;gap:.48em;width:auto;
+  min-height:44px;min-width:44px;max-width:24ch;background:none;border:0;border-radius:0;
+  color:var(--pearl);padding:.25rem .1rem;box-shadow:none;
+  font:500 clamp(.925rem,1vw,1rem)/1.26 Cinzel,Georgia,serif;letter-spacing:.025em;text-transform:none;white-space:normal;text-shadow:inherit
+}
+html #gate.wrap .preferences .language-holder:has(.translation-flag:not([hidden])) .choose-language{padding-block:.1rem 1.1rem}
+html #gate.wrap .preferences .language-holder .translation-flag{line-height:1.1;bottom:.08rem;inset-inline:auto;font-size:.8rem;letter-spacing:0;max-width:none}
+html #gate.wrap .preferences button[data-sigil]::before{width:1.35em;height:1.35em;flex:none;background-color:var(--brass)}
+html #gate.wrap .preferences button:is(:hover,:focus-visible){color:var(--shine)}
+html #gate.wrap .preferences button:is(:hover,:focus-visible)::before{background-color:currentColor}
+html #gate.wrap :is(button,a,summary):focus-visible{outline:2px solid var(--shine);outline-offset:3px}
+
+#gate #seal{font:500 1rem/1.3 Cinzel,Georgia,serif;position:absolute;right:max(3.7vw,2.2rem,env(safe-area-inset-right));top:calc(100% + 1.4rem);padding:0;margin:0;border:0;background:none;overflow:visible;box-shadow:none;z-index:5;max-width:none}
+#gate #seal summary{position:relative;display:grid;place-items:center;gap:.55rem;list-style:none;letter-spacing:.09em;padding:0;border:0;cursor:pointer;margin:0;background:none;min-height:44px;min-width:44px;font:inherit;overflow:visible}
+#seal summary::-webkit-details-marker,#seal summary::after,#seal summary::before{display:none!important}
+#seal .seal-caption{max-width:10rem;text-align:center;display:block;color:#fff1cc;text-shadow:0 1px 2px black,0 0 6px black;font-size:.91rem;letter-spacing:.08em;background:radial-gradient(ellipse,#0009,transparent 75%);padding:.12rem .45rem}
+.crystal{
+  --lac:var(--seal-tint,var(--neon));display:grid;place-items:center;position:relative;
+  width:clamp(3.25rem,4.2vw,4.45rem);aspect-ratio:1;border-radius:50%;
+  border:1px solid #ebd598;color:var(--lac);
+  background:radial-gradient(ellipse 65% 31% at 30% 11%,#fff9 1%,#cde8ff10 74%,transparent),
+    radial-gradient(ellipse at 50% 105%,color-mix(in srgb,var(--lac) 42%,#253c42),transparent 42%),
+    radial-gradient(circle at 50% 50%,#071416f8 19%,#152022 56%,#1c2e2d 66%,#bdaf95);
+  box-shadow:0 0 0 2px #080e10,0 0 0 3px #c9b485,0 2px 18px #000b,inset 0 0 8px #0009
+}
+.crystal::before,.crystal::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.crystal::before{inset:-8px;border:1px solid #ebd9a194;outline:1px dotted #fcdd99ba;outline-offset:2px}
+.crystal::after{width:27%;height:12%;background:linear-gradient(170deg,#fff9,transparent);transform:rotate(-26deg);left:11%;top:11%}
+.crystal svg{width:73%;display:block;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--lac) 42%,transparent))}
+#seal:is([open],:hover) .crystal{box-shadow:0 0 0 2px #12181b,0 0 0 4px var(--shine),0 2px 16px #000b,0 0 19px color-mix(in srgb,var(--shine) 32%,transparent)}
+#gate #seal .destinations{
+  position:absolute;inset:auto 0 auto auto;top:calc(100% + .5rem);display:grid;grid-template-columns:minmax(0,1fr);
+  width:min(20rem,100vw - 3.2rem);max-height:calc(100dvh - 14.8rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow:auto;overscroll-behavior:contain;gap:0;padding:.45rem .85rem;
+  margin:0;background:linear-gradient(135deg,#0d1b1cec,#050b10fa);border:1px solid var(--brass);
+  box-shadow:0 12px 34px #000b,inset 0 0 0 4px #101417,inset 0 0 0 5px #ad986657;
+  backdrop-filter:blur(14px);border-radius:3px;min-width:0
+}
+#gate #seal:not([open]) .destinations{display:none}
+[dir=rtl] #seal :is(nav,summary){direction:rtl}
+#gate #seal nav a{display:flex;align-items:center;gap:.86rem;margin:0;width:100%;min-height:48px;color:#fff7e7;padding:.63rem .7rem;border:0;font:inherit;letter-spacing:.02em;text-decoration:none;overflow-wrap:anywhere;background:none}
+#gate #seal nav a+a{border-top:1px solid #bda77440}
+#gate #seal nav a:is(:hover,:focus-visible,[aria-current]){color:var(--shine);background:#ffffff0b}
+#gate #seal nav a::before{width:1.36rem;height:1.36rem;background-color:var(--brass);flex:none}
+#gate #seal nav a::after{content:none}
+@media (prefers-reduced-motion:no-preference) {
+  .crystal{transition:box-shadow .24s,transform .24s}
+  #seal:is(:hover,[open]) .crystal{transform:translateY(-2px)}
+  #seal[open] .destinations{animation:unseal .21s ease-out}
+  @keyframes unseal{from{opacity:.15;transform:translateY(-5px)}}
+}
+@media(max-height:510px){
+  #gate #seal{top:calc(100% + .5rem)}
+  #gate #seal .destinations{top:0;right:calc(100% + 1rem);max-height:calc(100dvh - 7.75rem);width:min(20rem,100vw - 11.2rem)}
+}
+
+/* The source art already has a light side and a shadow side. Keep the
+   entrance, moon and painted faces clear of the type. */
+html:not([data-reading]) body[data-entrance] #main.wrap:not(.reading){width:auto;max-width:none;margin-inline:0}
+html:not([data-reading]) #main:not(.reading)>:not(.mast,.hero){
+  width:min(90%,69rem);max-width:100%;margin-inline:auto
+}
+html:not([data-reading]) #main:not(.reading) :is(.hero,.mast){
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  width:auto;min-height:clamp(36rem,calc(93svh - 5rem),63vw);padding:clamp(5.5rem,10vh,10rem) 7.6% clamp(4.6rem,9vh,9rem);
+  isolation:isolate;border:0;color:#fffaf0;direction:ltr
+}
+html:not([data-reading]) #main :is(.hero,.mast) .scene{
+  inset:0;margin:0;width:100%;height:100%;z-index:-2;mask-image:none;opacity:1
+}
+html:not([data-reading]) #main :is(.hero,.mast) .scene img[data-scene-art]{
+  display:block;position:absolute;width:100%;height:100%;inset:0;mask-image:none;transform:none;
+  object-fit:cover;object-position:55% 42%;filter:none
+}
+html:not([data-reading]) #main .mast .scene img[data-scene-art]{object-position:57% 40%}
+html:not([data-reading])[data-theme=vale] #main .hero .scene img[data-scene-art]{object-position:68% 43%}
+html:not([data-reading])[data-theme=vale] #main .mast .scene img[data-scene-art]{object-position:90% 52%}
+html:not([data-reading]) #main :is(.hero,.mast) .scene::before{
+  background:linear-gradient(90deg,#04090df7,#040b10b8 30%,#06111629 59%,transparent 82%),
+    linear-gradient(0deg,var(--night),transparent 24%,transparent 87%,#060c1136);opacity:1;inset:0;
+}
+html:not([data-reading]) #main :is(.hero,.mast) .scene::after{display:none}
+html:not([data-reading]) #main :is(.hero,.mast) figcaption{bottom:5.4%;right:5.1%;color:#fff8e0;font:500 .92rem/1.4 Cinzel,Georgia,serif;letter-spacing:.15em}
+html:not([data-reading]) #main :is(.hero,.mast) figcaption::after{display:none}
+html:not([data-reading]) #main .hero>div,html:not([data-reading]) #main .mast>:not(.scene){
+  margin-inline:0;width:min(42vw,42rem);max-width:100%;padding-inline:0;position:relative
+}
+html:not([data-reading]) #main .hero>div::before,html:not([data-reading]) #main .mast::before{display:none}
+html:not([data-reading]) #main :is(.hero,.mast) .edition-row{font-size:.95rem;line-height:1.4;margin:0 0 1.4rem;letter-spacing:.025em;gap:.38rem 1.3rem;justify-content:flex-start;flex-wrap:wrap}
+html:not([data-reading]) #main :is(.hero,.mast) h1{color:#fcf8e9;letter-spacing:-.035em;text-shadow:0 1px 14px #06090b88;font-size:clamp(2.35rem,4.1vw,5.65rem);line-height:1.1;margin:0 0 1.24rem;overflow-wrap:anywhere;text-wrap:balance}
+html:not([data-reading]) #main .hero h1 span{display:block;line-height:1.04;margin:0 0 .05em;letter-spacing:-.035em;font-size:clamp(5rem,9.3vw,10.9rem)}
+html:not([data-reading]) #main .mast h1{font-size:clamp(3rem,5vw,6.1rem)}
+html:not([data-reading]) #main :is(.hero,.mast) p{max-width:min(100%,39ch);color:#f4f2ea;text-shadow:0 1px 8px #000;font-size:clamp(1.12rem,1.4vw,1.55rem);line-height:1.45;margin:0;text-wrap:pretty}
+html:not([data-reading]) #main :is(.hero,.mast) .actions{display:flex;flex-wrap:wrap;gap:.7rem 1.4rem;margin:1.65rem 0 .65rem;font:500 1rem/1.4 Cinzel,Georgia,serif;color:white;justify-content:flex-start}
+html:not([data-reading]) #main :is(.hero,.mast) .actions a{display:inline-flex;align-items:center;min-height:44px}
+html:not([data-reading]) #main :is(.hero,.mast) .primary{background:linear-gradient(107deg,var(--neon),var(--shine));padding:.86rem 1.3rem;color:#060d10;text-shadow:none}
+html:not([data-reading]) #main .hero-meta{gap:.33rem .98rem;font-size:.97rem;line-height:1.45;color:#d5d9d5}
+html[dir=rtl]:not([data-reading]) #main .mast>:not(.scene),html[dir=rtl]:not([data-reading]) #main .hero>div{direction:rtl;text-align:right}
+html[dir=rtl] #main .hero h1[lang=en]{direction:ltr;text-align:right}
+html[dir=rtl] #main .hero h1[lang=en] span{text-align:right}
+html[dir=rtl] #main .mast .actions{justify-content:flex-start}
+html[data-reading] #gate #seal,body:has(#main.reading) #gate #seal{position:relative;inset:auto;flex:none}
+html[data-reading] #gate #seal summary,body:has(#main.reading) #gate #seal summary{display:flex;min-height:44px;justify-content:center;gap:.6rem}
+html[data-reading] #gate #seal summary .crystal,body:has(#main.reading) #gate #seal summary .crystal{width:1.94rem}
+html[data-reading] #gate .seal-caption,body:has(#main.reading) #gate .seal-caption{display:none}
+html[data-reading] #gate #seal .destinations,body:has(#main.reading) #gate #seal .destinations{right:0;top:calc(100% + .5rem);width:min(20rem,100vw - 3.4rem);max-height:calc(100dvh - 10rem)}
+body:has(#main.reading) #gate.wrap .preferences,html[data-reading] #gate.wrap .preferences{margin-left:auto}
+@media(max-width:1040px){
+  html:not([data-reading]) #main .hero>div,html:not([data-reading]) #main .mast>:not(.scene){width:48vw}
+  html:not([data-reading]) #main .hero h1{font-size:clamp(1.8rem,4.3vw,3.2rem)}
+  html:not([data-reading]) #main .mast h1{font-size:clamp(2.65rem,5vw,4rem)}
+}
+@media(max-width:800px){
+  html body[data-entrance] #gate.wrap{--gutter:1.6rem}
+  html body #gate.wrap .brand{font-size:.925rem;letter-spacing:.025em}
+  html #gate.wrap .preferences{gap:.52rem}
+  html #gate.wrap .preferences :is(#theme-toggle:not([hidden]),#plain-toggle:not([hidden]),.language-holder button.choose-language){font-size:.9rem}
+  html:not([data-reading]) #main:not(.reading) :is(.hero,.mast){
+    --painting:clamp(18rem,48svh,95vw);display:flex;justify-content:flex-end;
+    padding:calc(var(--painting) - 1.7rem) 6.5% 2.6rem;min-height:0;background:var(--night);
+  }
+  html:not([data-reading]) #main .hero>div,html:not([data-reading]) #main .mast>:not(.scene){width:100%}
+  html:not([data-reading]) #main :is(.hero,.mast) .scene{height:var(--painting);max-height:none}
+  html:not([data-reading]) #main :is(.hero,.mast) .scene img[data-scene-art]{object-position:83% center}
+  html:not([data-reading]) #main .mast .scene img[data-scene-art]{object-position:78% center}
+  html:not([data-reading])[data-theme=vale] #main .hero .scene img[data-scene-art]{object-position:81% center}
+  html:not([data-reading])[data-theme=vale] #main .mast .scene img[data-scene-art]{object-position:88% center}
+  html:not([data-reading]) #main :is(.hero,.mast) .scene::before{
+    background:linear-gradient(0deg,var(--night),transparent 30%),linear-gradient(180deg,#03070b24,transparent 13%)
+  }
+  html:not([data-reading]) #main :is(.hero,.mast) .scene figcaption{display:none}
+  html:not([data-reading]) #main :is(.hero,.mast) .edition-row{margin:0 0 .88rem;gap:.38rem 1.2rem;font-size:.89rem}
+  html:not([data-reading]) #main .hero h1{font-size:clamp(2.1rem,7vw,3.35rem);margin:0 0 .9rem}
+  html:not([data-reading]) #main .hero h1 span{font-size:clamp(4.3rem,14vw,6rem)}
+  html:not([data-reading]) #main .mast h1{font-size:clamp(2.35rem,8vw,4rem)}
+  html:not([data-reading]) #main :is(.hero,.mast) p{font-size:1.15rem;line-height:1.42}
+  html:not([data-reading]) #main :is(.hero,.mast) .actions{margin:1.15rem 0 .6rem;gap:.22rem 1.1rem;font-size:.94rem}
+  html:not([data-reading]) #main :is(.hero,.mast) .primary{padding:.75rem .92rem}
+  #gate #seal{right:1.7rem;top:calc(100% + 1.25rem)}
+  #gate #seal .seal-caption{font-size:.825rem;letter-spacing:.035em}
+  #gate #seal .crystal{width:2.9rem}
+}
+@media(max-width:650px){
+  html body[data-entrance] #gate.wrap{padding-top:calc(1.1rem + env(safe-area-inset-top));gap:.17rem}
+  html #gate.wrap .preferences{gap:0}
+  html #gate.wrap .preferences :is(#theme-toggle:not([hidden]),#plain-toggle:not([hidden])){
+    font-size:0;gap:0;padding:0;width:44px
+  }
+  html #gate.wrap .preferences .language-holder{width:auto;position:relative}
+  html #gate.wrap .preferences .language-holder .translation-flag:not([hidden]){font-size:.72rem;inset-inline-start:50%;transform:translateX(-50%);max-width:8.2rem;white-space:nowrap}
+  html #gate.wrap .preferences button[data-sigil]::before{width:1.32rem;height:1.32rem}
+  html body #gate.wrap .brand{font-size:clamp(.84rem,3.85vw,1.05rem)}
+  html body #gate.wrap .brand::before{display:none}
+  #folio-frame{inset:max(5px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left))}
+  #folio-frame .plate{width:4.5rem}
+  html body[data-entrance] #gate.wrap{--gutter:1.1rem}
+  html body #gate.wrap .brand{min-width:0;white-space:normal;letter-spacing:0}
+  html[data-reading] body #gate.wrap .brand,body:has(#main.reading) #gate.wrap .brand{font-size:clamp(.77rem,3.25vw,1rem)}
+  #gate #seal summary .crystal::before{inset:-5px}
+}
+@media(max-width:375px){
+  html[data-reading] body[data-entrance] #gate.wrap,body[data-entrance]:has(#main.reading) #gate.wrap{flex-wrap:wrap}
+  html[data-reading] body #gate.wrap .brand,body:has(#main.reading) #gate.wrap .brand{line-height:1.1;display:block;min-height:0;text-align:left}
+  html[data-reading] body #gate.wrap .brand span,body:has(#main.reading) #gate.wrap .brand span{display:block}
+}
+@media(forced-colors:active){
+  #folio-frame{display:none}
+  #gate #seal .crystal,#gate #seal nav,#gate #seal .seal-caption{border-color:ButtonText;color:ButtonText;background:Canvas}
+  html #gate.wrap .preferences button[data-sigil]::before{forced-color-adjust:none;background:ButtonText}
+}
+html #gate.wrap #plain-toggle{order:5}
+html #gate.wrap .preferences #theme-toggle{order:4}
+#gate #seal .seal-caption{border-radius:1rem;background:radial-gradient(ellipse,#050b0fdf 28%,#050b0f80 62%,transparent);padding:.22rem .65rem;line-height:1.2}
+#gate #seal .destinations{box-shadow:0 8px 28px #000b,inset 0 0 0 3px #101417,inset 0 0 0 4px #ad986670}
+html:not([data-reading]) #main .mast h1{font-size:clamp(2.4rem,4.18vw,5rem)}
+html:not([data-reading]) #main :is(.hero,.mast) .scene::before{
+  background:linear-gradient(90deg,#04090df7,#040b10c7 32%,#06111629 62%,transparent 82%),
+    linear-gradient(0deg,var(--night),transparent 24%,transparent 89%,#060c1136)
+}
+#folio-frame .plate{opacity:.82}
+@media(min-width:801px) {
+  #gate #seal{right:calc(var(--gutter) - 1rem);top:calc(100% + 2.4rem)}
+  html:not([data-reading]) #main :is(.hero,.mast) .scene img[data-scene-art]:not([data-personal]):not([src$="-vale.webp"]){object-position:82% 42%}
+}
+@media(max-width:800px) {
+  html:not([data-reading]) body:not(:has(#main.reading)) #gate #seal{left:1.4rem;right:auto}
+  html:not([data-reading]) body:not(:has(#main.reading)) #gate #seal .destinations{left:0;right:auto}
+  html:not([data-reading]) #main :is(.hero,.mast) .scene::before{background:linear-gradient(0deg,var(--night),transparent 27%),linear-gradient(143deg,#03070b5c,transparent 37%)}
+  #folio-frame .plate:nth-last-child(-n+2){width:3.1rem}
+  html:not([data-reading]) #main .hero h1{font-size:clamp(1.69rem,8.5vw,3.6rem)}
+  html:not([data-reading]) #main .mast h1{font-size:clamp(2rem,8.7vw,3.9rem)}
+  html:not([data-reading]) #main :is(.hero,.mast) .edition-row{gap:.25rem 1rem;letter-spacing:0}
+}
+@media(max-width:800px) and (max-height:510px){
+  html:not([data-reading]) body:not(:has(#main.reading)) #gate #seal .destinations{left:calc(100% + 1rem)}
+}
+@media(max-width:650px){
+  html #gate.wrap .preferences .language-holder{width:auto}
+  html #gate.wrap .preferences .language-holder button.choose-language[data-sigil=globe]{width:max-content!important;font-size:.91rem;gap:.26rem;max-width:6.35rem;font-family:Georgia,serif}
+  html #gate.wrap .language-holder button.choose-language bdi{max-width:5.35rem;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+  html #gate.wrap .language-holder .choose-language[data-sigil=globe]::before{width:1.13rem;height:1.13rem}
+  html #gate.wrap .preferences .language-holder:has(.translation-flag:not([hidden])) .choose-language[data-sigil=globe]{padding-bottom:1rem}
+  html #gate.wrap .preferences .language-holder .translation-flag:not([hidden]){bottom:0;font-size:.75rem;color:var(--gold)}
+  html:not([data-reading]) #main:not(.reading) :is(.hero,.mast){padding-top:calc(var(--painting) - 1.15rem)}
+  html body #gate.wrap .brand{font-size:clamp(.81rem,3.45vw,1.03rem)}
+}
+@media(max-width:365px){
+  html body #gate.wrap .brand{font-size:.78rem}
+}
+@media(max-width:430px){
+  html #gate.wrap .language-holder .choose-language[data-sigil=globe]::before{display:none}
+  html #gate.wrap .language-holder button.choose-language bdi{max-width:3.7rem}
+  html[data-reading] body[data-entrance] #gate.wrap .language-holder button.choose-language bdi,body:has(#main.reading) #gate.wrap .language-holder button.choose-language bdi{max-width:3.35rem}
+}
+
+@media(max-width:650px){
+  html body #gate.wrap .language-holder .choose-language bdi{
+    text-transform:none!important;font:normal .92rem/1.16 "Segoe UI",Arial,sans-serif!important;
+    min-width:max-content;letter-spacing:0;white-space:normal;text-overflow:clip
+  }
+  html body #gate.wrap .preferences .language-holder button.choose-language[data-sigil=globe]{max-width:7.5rem;min-width:44px;display:flex;padding-inline:0}
+  html body #gate.wrap .preferences .language-holder{flex-shrink:0;min-width:44px}
+  html body[data-entrance] #gate.wrap .brand{display:flex;white-space:nowrap;letter-spacing:0;min-width:max-content;max-width:none}
+  html body[data-entrance] #gate.wrap .preferences{flex:0 0 auto}
+  html body[data-entrance] #gate.wrap{flex-wrap:wrap;row-gap:.12rem}
+  html body[data-entrance] #gate.wrap .preferences{margin-left:auto}
+}
+@media(max-width:375px){
+  html body[data-entrance] #gate.wrap .brand{font-size:.8rem;display:grid;gap:0;align-content:center;white-space:nowrap}
+  html body[data-entrance] #gate.wrap .brand span{display:block;font-size:1.04em}
+}

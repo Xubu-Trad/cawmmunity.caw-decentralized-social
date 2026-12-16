@@ -1,0 +1,54 @@
+{
+  "en": {
+    "seal.open": "Open navigation",
+    "seal.close": "Close navigation",
+    "seal.plain": "Plain",
+    "seal.art": "Art",
+    "seal.frame": "Frame",
+    "seal.orb": "Crystal orb",
+    "seal.laurel": "Laurel",
+    "seal.arch": "Gothic arch",
+    "seal.none": "No frame",
+    "seal.menu": "Explore",
+    "seal.partial": "Draft translation. Some pages are still in English."
+  },
+  "ja": {
+    "seal.open": "案内を開く",
+    "seal.close": "案内を閉じる",
+    "seal.plain": "簡易",
+    "seal.art": "絵入り",
+    "seal.frame": "飾り枠",
+    "seal.orb": "水晶の球",
+    "seal.laurel": "月桂樹",
+    "seal.arch": "ゴシックアーチ",
+    "seal.none": "枠なし",
+    "seal.menu": "目次",
+    "seal.partial": "翻訳は確認中です。英語のみの箇所があります。"
+  },
+  "es": {
+    "seal.open": "Abrir navegación",
+    "seal.close": "Cerrar navegación",
+    "seal.plain": "Simple",
+    "seal.art": "Con arte",
+    "seal.frame": "Marco",
+    "seal.orb": "Esfera de cristal",
+    "seal.laurel": "Laurel",
+    "seal.arch": "Arco gótico",
+    "seal.none": "Sin marco",
+    "seal.menu": "Explorar",
+    "seal.partial": "Traducción preliminar. Algunas páginas siguen en inglés."
+  },
+  "fa": {
+    "seal.open": "باز کردن منو",
+    "seal.close": "بستن منو",
+    "seal.plain": "ساده",
+    "seal.art": "با تصویر",
+    "seal.frame": "قاب",
+    "seal.orb": "گوی بلورین",
+    "seal.laurel": "برگ بو",
+    "seal.arch": "طاق گوتیک",
+    "seal.none": "بدون قاب",
+    "seal.menu": "کاوش",
+    "seal.partial": "ترجمهٔ اولیه است. برخی صفحات هنوز به انگلیسی‌اند."
+  }
+}
