@@ -6,6 +6,14 @@ Report `33f64c8aff428106cf64d8d8c50bf042dec5d27e` builds on source `43e60b5b6f80
 
 The independent results are limited to the work described. No accepted evidence digest, reviewer keys or authenticated approval policy were supplied. No wallet, deployment, spending or signing is enabled.
 
+## How to read these results
+
+The same two reviews inform several requirements. A repeated link counts once. The original local gas figure comes from the pinned budget. WD-27 reported 89538718 gas, a difference of 10632. The prerequisite failure (1) and skipped cases (8) are ahdmesh’s observations. The checker extracts these figures from the original comment text.
+
+The public matrix gives 96 rows to recount. The [separate commitment run](controls.json) re-encoded three blocks and reproduced the exact changed roots and rejections for 15 transaction cases and 14 paired receipt cases. It did not repeat the private harness or full client execution.
+
+The peer ZIP supplies the 13 boundary roots without the original input recipe. The fresh comparison between JavaScript and Geth uses its own disclosed inputs at the same sizes. Keep the original vector pass attributed to ahdmesh.
+
 ## Seven requirements
 
 ### publicDecisions · INCOMPLETE
@@ -24,6 +32,8 @@ Independent manifesto readers, authors, prospective buyers, sellers and stakers.
 
 [manifesto](#file-manifesto) · [r2](#file-r2) · [rules](#file-rules) · [trialRules](#file-trialrules) · [asset](#file-asset) · [decision](#file-decision) · [acceptance](#file-acceptance)
 
+[WD-27 · original review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7724820247)
+
 ### reproducibleBuild · INCOMPLETE
 
 WD-27 verified the clean checkout, three locks, the manifest and the four-artifact file. ahdmesh reports a different Ethrex binary digest with equivalent outcomes.
@@ -39,6 +49,8 @@ Rebuild independently with pinned compiler, dependencies and source tree. Authen
 Independent builders on separately controlled installations.
 
 [manifest](#file-manifest) · [contract](#file-contract) · [funded](#file-funded) · [wallet](#file-wallet) · [rights](#file-rights) · [decision](#file-decision) · [build](#file-build) · [browserLock](#file-browserlock) · [consoleLock](#file-consolelock) · [registrationLock](#file-registrationlock)
+
+[WD-27 · original review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7724820247) · [ahdmesh · original review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7724767184)
 
 ### contractsAndAuthority · INCOMPLETE
 
@@ -56,6 +68,8 @@ Independent contract, token and signature implementation reviewers.
 
 [contract](#file-contract) · [rights](#file-rights) · [asset](#file-asset) · [qa](#file-qa) · [ops](#file-ops)
 
+[WD-27 · original review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7724820247)
+
 ### accountingAndTransfer · INCOMPLETE
 
 WD-27 matched six outcomes and all three seeded transcripts. The three-name comparison agreed outside gas. Fresh whole-trial gas was 89,538,718 vs 89,528,086.
@@ -71,6 +85,8 @@ Review direct operator transfers, consent for both parties, no eligible pool, co
 Independent accounting reviewer and users controlling their own separate names.
 
 [handoff](#file-handoff) · [three1](#file-three1) · [three2](#file-three2) · [three3](#file-three3) · [seed731](#file-seed731) · [seed1653](#file-seed1653) · [seed20261214](#file-seed20261214) · [gas1](#file-gas1) · [gas2](#file-gas2) · [gas3](#file-gas3) · [budget](#file-budget) · [qa](#file-qa)
+
+[WD-27 · original review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7724820247)
 
 ### browserAndRelay · INCOMPLETE
 
@@ -88,6 +104,8 @@ A separate client implementer, two independent relay operators, returning partic
 
 [qa](#file-qa) · [recovery](#file-recovery) · [browser](#file-browser) · [pending](#file-pending) · [acceptance](#file-acceptance)
 
+[ahdmesh · original review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7724767184) · [WD-27 · original review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7724820247)
+
 ### deploymentPlan · INCOMPLETE
 
 ahdmesh matched ordered commitments and the historical funding transition under the stated anchor. WD-27 covered local cost measurement only.
@@ -104,6 +122,8 @@ Independent consensus and execution operators, deployment reviewer and owner.
 
 [budget](#file-budget) · [plan](#file-plan) · [ops](#file-ops) · [execution](#file-execution) · [offline](#file-offline) · [preflight](#file-preflight) · [recheck](#file-recheck) · [pending](#file-pending)
 
+[ahdmesh · original review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7724767184) · [WD-27 · original review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7724820247)
+
 ### reviewDisposition · INCOMPLETE
 
 Both public reviews apply to the exact report head. The public archive and both comment texts were checked. The original private harness remains unavailable.
@@ -119,6 +139,8 @@ Publish a disposition for each disagreement. Have reviewers separately authentic
 Independent reviewers agreed for this package only. No permanent protocol role is created.
 
 [manifest](#file-manifest) · [report](#file-report) · [qa](#file-qa) · [stage](#file-stage) · [rules](#file-rules) · [acceptance](#file-acceptance)
+
+[ahdmesh · original review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7724767184) · [WD-27 · original review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7724820247)
 
 ## Fourteen decisions
 

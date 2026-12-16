@@ -1,0 +1,77 @@
+{
+  "scope": "MATCH_REPORTED_ROOTS",
+  "blocks": [
+    {
+      "block": 12332195,
+      "receipts": 105,
+      "transactionsRejected": [
+        "bytes",
+        "order",
+        "missing",
+        "duplicate",
+        "claim"
+      ],
+      "receiptChangesRejected": [
+        "status",
+        "cumulative",
+        "bloom",
+        "address",
+        "topic",
+        "data",
+        "log"
+      ]
+    },
+    {
+      "block": 12333044,
+      "receipts": 117,
+      "transactionsRejected": [
+        "bytes",
+        "order",
+        "missing",
+        "duplicate",
+        "claim"
+      ],
+      "receiptChangesRejected": [
+        "status",
+        "cumulative",
+        "bloom",
+        "address",
+        "topic",
+        "data",
+        "log"
+      ]
+    },
+    {
+      "block": 12339359,
+      "receipts": 162,
+      "transactionsRejected": [
+        "bytes",
+        "order",
+        "missing",
+        "duplicate",
+        "claim"
+      ],
+      "receiptChangesRejected": []
+    }
+  ],
+  "localBoundaryRecipe": "at index i, repeat byte (i mod 251) for 1+(i mod 64) bytes",
+  "localBoundaryRoots": {
+    "1": "0x7da536f7df63a0dfb481590e53be0e3063d9b798925cc3d479a3eb3155d0b394",
+    "2": "0x47a291e1f0920ea2b564d3d828c0f3a4691bc9f2b15813c5a3a3e7e3d6bd17ef",
+    "3": "0xc144af7216ec5666b4cca99ed2d1cd454983d1c13c8e3ac8d7b638a6bc1c0206",
+    "16": "0x76227136489f4f71c36761df83eb3186e75d047666ada0a921c33cc8facc0b39",
+    "17": "0xfd0acc349d10c623311c31910cd43892a036fc692b96340a9ae1ff4225ef8feb",
+    "127": "0xc617402eac760337ba4362aa6cf98c794d55afe21985d9d19d0111ea28b99350",
+    "128": "0x33364fcbf0ba3d6503173036aa86e7eef952910921c6e4d01b0d19c9c2721cbf",
+    "129": "0xa495428123eb14cd9a549496b13f0d1d7af393cf792e91ccb8e3e66e664e27c3",
+    "255": "0x253bde7a289fd17bfc67f3e090fa52de9158a5f6e7027994712106b2272c6167",
+    "256": "0xe8ec94e6e53f88f07d4a3ba3385c06e3fbd07e9abdf9fec00d5e507e79ef1312",
+    "257": "0x474556ce24a571a2d479fddde40b5de479d0e606d9e27c7b25e96f0609ebb7c7",
+    "4095": "0x3aa89d532b95d8b19fc905ff9d75e6b5ad75d0c7c97f66c21e835f5145451d2e",
+    "4096": "0x239b28ddd19e4a1e3a34e17d9d0adb296da0ef3c1f7d44d5542472650d0be0c4"
+  },
+  "peerBoundaryInputs": "NOT_SUPPLIED",
+  "fullClientExecutionRepeated": false,
+  "privateHarnessRerun": false,
+  "publicAcceptance": 0
+}

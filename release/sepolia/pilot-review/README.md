@@ -1,6 +1,6 @@
 # What have independent readers reproduced?
 
-**15 December 2026 · [Read the seven findings and 14 open decisions](REVIEW.md)**
+**16 December 2026 · [Read the seven findings and 14 open decisions](REVIEW.md)**
 
 The [report at 33f64c8](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82) is still at **PREPARATION**. All seven requirements remain incomplete. All twelve public exercises remain `NOT_RUN`. The report and source are unchanged. There are 38 pinned files and two regenerated records in the index. A link to evidence does not grant it approval.
 
@@ -37,7 +37,7 @@ node "$r/review.mjs" > "$out/review.md"
 cmp "$r/REVIEW.md" "$out/review.md"
 ~~~
 
-Expected index SHA-256 `ec95b69e72f788138982d1c8078d45ccc7bd39c56b9ebdaa1b02660df28d3e9a`. To check against another local clone, pass that path instead of `.` and set `CAW_REPORT_CLONE` to it for the tests. The JSON contains the complete file, source and tree identities. The evaluator receives the pinned package digest alone. Every accepted artifact is null. Changing candidate bytes requires a fresh evaluation.
+Expected index SHA-256 `817760c3d676552e9fc1c725660374af522515be0d789d4e6076c8bcc0cbfc9b`. To check against another local clone, pass that path instead of `.` and set `CAW_REPORT_CLONE` to it for the tests. The JSON contains the complete file, source and tree identities. The evaluator receives the pinned package digest alone. Every accepted artifact is null. Changing candidate bytes requires a fresh evaluation.
 
 ## Recheck the review record offline
 
@@ -61,3 +61,23 @@ python3 -B "$r/test_peer.py" "$inputs" "$result"
 ~~~
 
 The check reconstructs both 1,442-byte R2 orderings and both inverses, compares the primary files, checks identities and body hashes, checks seven ZIP member digests, counts dispositions and matches historical commitments. It does not authenticate authorship, reviewer keys, initial trust, independent operator control or public execution. Reviewers must choose and verify their own evidence and policy. No standing protocol role follows from this process.
+
+## Repeat the commitment checks
+
+The Python reader derives the case results from the pinned public inputs. The [control runner](controls.mjs) goes one step further. It takes historical bytes, rebuilds the ordered commitments and recomputes each reported change. Its inputs are ordinary Sepolia archive reads. A reviewer can supply their own source.
+
+For each of 12332195, 12333044 and 12339359, create a directory named NUMBER-reference under an empty directory called `history`. Supply three JSON files with the RPC result values, without the RPC wrapper.
+
+* `header.json` contains the block header including number, hash, transactionsRoot and receiptsRoot.
+* `body.json` contains a transactions array of raw encoded hex values in block order. Use each block transaction's original bytes.
+* `receipts.json` contains the array of RPC receipts in block order.
+
+Use the Go environment in [the replay module](../replay/geth) with its pinned dependencies available. From the repository root, keep the earlier value of `r` and set `history` to the parent of the three directories.
+
+~~~sh
+(cd release/sepolia/replay/geth && GOPROXY=off go run ../../pilot-review/boundary.go) > "$out/boundaries.json"
+node "$r/controls.mjs" "$history" "$out/boundaries.json" > "$out/controls.json"
+cmp "$r/controls.json" "$out/controls.json"
+~~~
+
+The [result](controls.json) covers 384 ordered receipts, all 15 transaction changes and 14 receipt changes. The runner checks the altered roots as well as each refusal. We had the peer's 13 boundary answers only. We took the same list sizes and supplied a new byte recipe to JavaScript and Geth. Agreement there leaves the original input recipe unverified. The three historical headers serve as committed fixtures for this check. No new finality, client execution, operator independence or public acceptance follows.

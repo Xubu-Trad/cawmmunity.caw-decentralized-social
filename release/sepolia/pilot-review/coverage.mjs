@@ -16,7 +16,17 @@ const reportTree='daa6efe3ae3ce990b768a8390e5fc4887d2ff565';
 const source='43e60b5b6f808963944c7a3ae13064eb0fa97d69';
 const tree='6d4bd13eb77f15b552e2623be63669bf5dbb5912';
 const packageHash='0ad68d951098761d927c2e2199b5ec70d46592c5e9f72b322f8788073585618b';
-const peerHash='04e4dc0d37e2e26b9efb2a1973c235668ace3d896886e51e3f906be450574c83';
+const peerHash='d5d8616959ef6436d0c61bc761eabb8e6ddf677fee458fbc06f55edece29d34a';
+const controlsHash='6060c514bca4da0b4c199601ad3906deca3f47e135b94440922645d6a7a51d7a';
+const byRequirement={
+  publicDecisions:['WD-27'],
+  reproducibleBuild:['WD-27','ahdmesh'],
+  contractsAndAuthority:['WD-27'],
+  accountingAndTransfer:['WD-27'],
+  browserAndRelay:['ahdmesh','WD-27'],
+  deploymentPlan:['ahdmesh','WD-27'],
+  reviewDisposition:['ahdmesh','WD-27']
+};
 const read=f=>readFileSync(new URL(f,import.meta.url));
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const print=x=>JSON.stringify(x,null,2)+'\n';
@@ -159,9 +169,27 @@ export function assemble(){
   for(const [name,out] of [['decision',d],['rights',a]])
     files[name]={recompute:'node release/sepolia/pilot/'+(name==='decision'?'decisions':'rights')+'.mjs',sha256:hash(print(out))};
   const evidence=ids=>ids.map(id=>{assert.ok(files[id],id);return {id,sha256:files[id].sha256};});
+  const links=id=>byRequirement[id].map(login=>{
+    const item=p.comments.find(c=>c.login===login);
+    assert.ok(item);
+    const url='https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-'+item.id;
+    return {login,url,body:item.lfBodySha256};
+  });
+  const operator=p.comments.find(c=>c.login==='WD-27').reviewerReported;
+  const trial=JSON.parse(raw.budget).costs.wholeTrial.measured;
+  assert.equal(operator.comparisonGas,trial);
+  const reported=p.comments.find(c=>c.login==='ahdmesh').reviewerReported;
+  const bytes=read('controls.json');
+  assert.equal(hash(bytes),controlsHash);
+  const result=JSON.parse(bytes);
+  const sum=key=>result.blocks.reduce((n,r)=>n+r[key].length,0);
+  assert.equal(sum('transactionsRejected'),p.archive.controls.transactions.length);
+  assert.equal(sum('receiptChangesRejected'),p.archive.controls.paired.length);
+  assert.equal(result.privateHarnessRerun,false);
+  assert.equal(result.peerBoundaryInputs,'NOT_SUPPLIED');
   const coverage=Object.entries(entries).map(([id,[items,independent,open,next,reviewers]])=>({
     id,status:'INCOMPLETE',head,packageSha256:packageHash,evidence:evidence(items),peerRecordSha256:peerHash,
-    independent,open,next,reviewers,acceptedArtifactSha256:null
+    independent,reviewSources:links(id),open,next,reviewers,acceptedArtifactSha256:null
   }));
   const rows=body=>body.toString().split('\n').filter(line=>/^\| [0-9]{2} · /.test(line)).map(line=>line.split('|').slice(1,-1).map(s=>s.trim()));
   const canonical=rows(raw.rules),pilot=rows(raw.trialRules);
@@ -179,8 +207,15 @@ export function assemble(){
     status:'INCOMPLETE',label:'Evidence index only. No authenticated rounds supplied.',
     claims:{candidateChanged:false,operatorIndependence:false,publicDeployment:false,approvedWei:m.checks.maxApprovedWei},
     peerRecordSha256:peerHash,peers:p.comments,coverage,choices,publicAcceptance:d.acceptance,
-    comparisonOnly:{costs:m.checks.gasCeiling,localWholeTrial:89528086,secondWholeTrial:89538718,
-      difference:89538718-89528086,reviewerPrerequisiteFailure:1,reviewerSkipped:8,
+    evidenceMethod:{
+      attributed:{wholeTrialGas:'WD-27',prerequisiteFailure:'ahdmesh',skipped:'ahdmesh'},
+      recounted:{matrixRows:p.archive.rows,archive:p.archive.sha256},
+      recomputed:{controlsHash,transactions:sum('transactionsRejected'),paired:sum('receiptChangesRejected'),
+        localBoundaryCases:Object.keys(result.localBoundaryRoots).length},
+      peerBoundaryInputs:result.peerBoundaryInputs,privateHarnessRerun:result.privateHarnessRerun
+    },
+    comparisonOnly:{costs:m.checks.gasCeiling,localWholeTrial:trial,secondWholeTrial:operator.wholeTrialGas,
+      difference:operator.wholeTrialGas-trial,reviewerPrerequisiteFailure:reported.prerequisiteFailure,reviewerSkipped:reported.skipped,
       earlierBuilderObservations:JSON.parse(raw.qa).earlierRunObservations.length},
     artifacts:files};
 }

@@ -42,6 +42,22 @@ class TestRecord(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '12332195 order'):
             peer.receipt_record(data, result)
 
+    def test_controls(self):
+        from io import BytesIO
+        from zipfile import ZipFile
+        with ZipFile(BytesIO((folder/'peer.zip').read_bytes())) as z:
+            roots, v, tx = (json.loads(z.read(f+'.json')) for f in ('roots', 'vectors', 'tx'))
+            text = z.read('independent-results.txt').decode()
+        controls = peer.check_controls(roots, v, tx, text)
+        self.assertEqual(len(controls['paired']), 14)
+        for bad in (text.replace('paired 1 ', 'paired 0 ', 1), text.replace('bytes ', 'order ', 1)):
+            with self.assertRaises(ValueError):
+                peer.check_controls(roots, v, tx, bad)
+        with self.assertRaises(ValueError):
+            peer.check_controls(roots, {**v, '1': v['2']}, tx, text)
+        with self.assertRaises(ValueError):
+            peer.check_controls(roots, v, tx[:-1], text)
+
     def test_primary(self):
         with TemporaryDirectory() as tmp:
             for filename in ['manifesto', 'cipher', 'origin']:

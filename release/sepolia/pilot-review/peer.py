@@ -9,6 +9,7 @@ from io import BytesIO, StringIO
 from pathlib import Path
 from zipfile import ZipFile
 import json
+import re
 import sys
 
 
@@ -75,7 +76,49 @@ def comment(path, number):
     body = doc['body'].replace('\r\n', '\n')
     need(REPORT in body and SOURCE in body and TREE in body, 'review scope')
     need(sha(body.encode()) == digest, 'comment changed, review the new revision')
-    return dict(id=number, login=user, lfBodySha256=digest)
+    if user == 'WD-27':
+        m = re.search(r'wholeTrial\.measured` was ([0-9,]+) against your ([0-9,]+)', body)
+        need(m is not None, 'attributed trial gas')
+        reported = dict(wholeTrialGas=int(m[1].replace(',', '')), comparisonGas=int(m[2].replace(',', '')))
+    else:
+        m = re.search(r'(\w+) prerequisite failure and (\w+) skipped cases', body)
+        words = {'one': 1, 'eight': 8}
+        need(m is not None and all(k in words for k in m.groups()), 'attributed incomplete runs')
+        reported = dict(prerequisiteFailure=words[m[1]], skipped=words[m[2]])
+    return dict(id=number, login=user, lfBodySha256=digest, reviewerReported=reported)
+
+
+def check_controls(roots, vectors, tx, text):
+    def root(value):
+        return isinstance(value, str) and re.fullmatch('0x[0-9a-f]{64}', value)
+    sizes = (1, 2, 3, 16, 17, 127, 128, 129, 255, 256, 257, 4095, 4096)
+    need(set(vectors) == {str(x) for x in sizes} and all(map(root, vectors.values())), 'boundary inventory')
+    need(len(set(vectors.values())) == len(sizes), 'repeated boundary answer')
+    kinds = ('bytes', 'order', 'missing', 'duplicate', 'claim')
+    wanted = {(int(n), kind) for n in roots for kind in kinds}
+    seen, paired = set(), []
+    lines = text.splitlines()
+    need(len(lines) == len(tx) + 14, 'result count')
+    for i, (number, kind, calculated, presented) in enumerate(tx):
+        need((number, kind) in wanted - seen and root(calculated) and root(presented), 'transaction control')
+        seen.add((number, kind))
+        need(lines[i].split() == [str(number), kind, calculated, presented], 'transaction record')
+        need(calculated != presented, 'transaction accepted')
+        unchanged = calculated if kind == 'claim' else presented
+        need(unchanged == roots[str(number)]['tx'], 'wrong transaction side')
+    need(seen == wanted, 'incomplete transaction controls')
+    for line in lines[len(tx):]:
+        number, label, case, index, changed = line.split()
+        need(label == 'paired' and number in ('12332195', '12333044'), 'paired block')
+        need(root(changed) and changed != roots[number]['geth'], 'paired receipt accepted')
+        need(0 < int(index) < roots[number]['count']-1, 'receipt position')
+        paired.append([int(number), int(case), int(index), changed])
+    need({(n, i) for n, i, _, _ in paired} == {(b, i) for b in (12332195, 12333044)
+                                             for i in range(7)}, 'paired coverage')
+    # The public ZIP supplies roots without the value generator. Keep them
+    # separate from new, explicitly defined boundary tests.
+    return dict(roots=roots, transactions=tx, paired=paired, boundaryAnswers=vectors,
+                peerBoundaryInputs='NOT_SUPPLIED', privateHarnessReexecuted=False)
 
 
 def receipt_record(blob, linked):
@@ -112,9 +155,12 @@ def receipt_record(blob, linked):
                  b['negative']['twoEnginePlusOne'] == 'REJECTED', n+' two-engine reproduction')
     vectors = json.loads(members['vectors.json'])
     tx = json.loads(members['tx.json'])
-    need(len(vectors) == 13 and len(tx) == 15, 'reported control counts')
+    controls = check_controls(roots, vectors, tx, members['independent-results.txt'].decode())
     return dict(bytes=len(blob), sha256=sha(blob), verifiedMembers=len(pins), rows=len(rows),
-                rejected80=82, rejected82=94, sharedRejected82=42, supplementalOpenIn82=remaining,
+                rejected80=sum(r['result80'] == 'reject' for r in rows),
+                rejected82=sum(r['result82'] == 'reject' for r in rows),
+                sharedRejected82=sum(r['result82'] == 'reject' and r['group'] == 'shared' for r in rows),
+                supplementalOpenIn82=remaining, controls=controls,
                 threeOverlappingRootsAndOrdersMatched=True, privateHarnessRerun=False,
                 externalReviewOfNewGasCheck=False, linkedResultSha256=LINKED)
 

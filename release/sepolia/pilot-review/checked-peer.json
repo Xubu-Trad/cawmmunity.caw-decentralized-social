@@ -17,12 +17,20 @@
     {
       "id": 7724767184,
       "login": "ahdmesh",
-      "lfBodySha256": "713c772811e5b908c2c33bfcfde6bd0665b47aa912507aa25c394cf96f29cd36"
+      "lfBodySha256": "713c772811e5b908c2c33bfcfde6bd0665b47aa912507aa25c394cf96f29cd36",
+      "reviewerReported": {
+        "prerequisiteFailure": 1,
+        "skipped": 8
+      }
     },
     {
       "id": 7724820247,
       "login": "WD-27",
-      "lfBodySha256": "d7a9fd0d6370e93dc34c18090d31e7c714bdcd88f812b4a013eb61d86261e026"
+      "lfBodySha256": "d7a9fd0d6370e93dc34c18090d31e7c714bdcd88f812b4a013eb61d86261e026",
+      "reviewerReported": {
+        "wholeTrialGas": 89538718,
+        "comparisonGas": 89528086
+      }
     }
   ],
   "archive": {
@@ -36,6 +44,229 @@
     "supplementalOpenIn82": {
       "12332195": "executionGas",
       "12333044": "stateGas"
+    },
+    "controls": {
+      "roots": {
+        "12332195": {
+          "tx": "0x5056144c5cb7f590917c06ef8e6234d5541be7eee0d581f9e3940eedf644d9a3",
+          "geth": "0x5608cf435c531a6a2fea1a5253702688c91f2d254cc9539ab638c25bcc7d04d1",
+          "eels": "0x5608cf435c531a6a2fea1a5253702688c91f2d254cc9539ab638c25bcc7d04d1",
+          "count": 105,
+          "size": 84753,
+          "ordered": "7999b7ba5ddf5ec2dfd6498066ae2822de094a6a8291e615b5cf9f4aeaff5af4"
+        },
+        "12333044": {
+          "tx": "0x6f35e44c60e1355f9c02a548ee782e250fd6ed48973a28a4611f6d5ee4863c91",
+          "geth": "0x5474c6413a3982b34bb7c3203f2c79465402fa296dfa5d0f3ce64d0e01f39300",
+          "eels": "0x5474c6413a3982b34bb7c3203f2c79465402fa296dfa5d0f3ce64d0e01f39300",
+          "count": 117,
+          "size": 98246,
+          "ordered": "cb6383edc94c1e7c419d775cc64f9673ba4d8ab838c1135912a17bd13b943423"
+        },
+        "12339359": {
+          "tx": "0x041cdb952cfebc5970b35cb5a26f8e4fb2331f1314c71f51e13d5cd7ca2fea97",
+          "geth": "0x3cce60c356684744b65e441d0200e0e8f98609f8f47a173589e6355c82158041",
+          "eels": "0x3cce60c356684744b65e441d0200e0e8f98609f8f47a173589e6355c82158041",
+          "count": 162,
+          "size": 133064,
+          "ordered": "db5203cf0885886c05eb77e991a5ec70302060140b0ce0c52266c13018842bce"
+        }
+      },
+      "transactions": [
+        [
+          12332195,
+          "bytes",
+          "0x133fd13f82c2abeb329fca5b4e2e3c19eef0eca8bcd5527ecee2f1e6b08ed13d",
+          "0x5056144c5cb7f590917c06ef8e6234d5541be7eee0d581f9e3940eedf644d9a3"
+        ],
+        [
+          12332195,
+          "order",
+          "0x8dbd05a75a7ed2a6ec89318ffae11d05f27f9ab5a6096104e29c406e04c91a2d",
+          "0x5056144c5cb7f590917c06ef8e6234d5541be7eee0d581f9e3940eedf644d9a3"
+        ],
+        [
+          12332195,
+          "missing",
+          "0xe1f2eb429146d7a6ac99493b0bb6ecbc0152029129d3ec8a0f3dbb4b502922c1",
+          "0x5056144c5cb7f590917c06ef8e6234d5541be7eee0d581f9e3940eedf644d9a3"
+        ],
+        [
+          12332195,
+          "duplicate",
+          "0x04d626c13c19f08ca653070572e382597c9cae422d556cc983b8042c8e30639a",
+          "0x5056144c5cb7f590917c06ef8e6234d5541be7eee0d581f9e3940eedf644d9a3"
+        ],
+        [
+          12332195,
+          "claim",
+          "0x5056144c5cb7f590917c06ef8e6234d5541be7eee0d581f9e3940eedf644d9a3",
+          "0x5056144c5cb7f590917c06ef8e6234d5541be7eee0d581f9e3940eedf644d9af"
+        ],
+        [
+          12333044,
+          "bytes",
+          "0xc5442f6bdc58c237ea540a3e1ce2b5a1af290f96ba68ef3c6d7040814e6a29de",
+          "0x6f35e44c60e1355f9c02a548ee782e250fd6ed48973a28a4611f6d5ee4863c91"
+        ],
+        [
+          12333044,
+          "order",
+          "0x86f84e6304c5a38402d207b46b358c3481ec3e6cbbfbc7aebc868cc95e41271d",
+          "0x6f35e44c60e1355f9c02a548ee782e250fd6ed48973a28a4611f6d5ee4863c91"
+        ],
+        [
+          12333044,
+          "missing",
+          "0xd06a6c2897e3a71e6632b49ee684f20c8d77e0897b8a076434453b404db5cc9f",
+          "0x6f35e44c60e1355f9c02a548ee782e250fd6ed48973a28a4611f6d5ee4863c91"
+        ],
+        [
+          12333044,
+          "duplicate",
+          "0x134c4f48f6cc738072a5cae93b5a4cec2d214b78881a7d391f4ee933989cbaee",
+          "0x6f35e44c60e1355f9c02a548ee782e250fd6ed48973a28a4611f6d5ee4863c91"
+        ],
+        [
+          12333044,
+          "claim",
+          "0x6f35e44c60e1355f9c02a548ee782e250fd6ed48973a28a4611f6d5ee4863c91",
+          "0x6f35e44c60e1355f9c02a548ee782e250fd6ed48973a28a4611f6d5ee4863c9f"
+        ],
+        [
+          12339359,
+          "bytes",
+          "0x1a0ee371d69bc5dd451802a2869c0cf0599b2b6119bd6a180819437d45e7bf53",
+          "0x041cdb952cfebc5970b35cb5a26f8e4fb2331f1314c71f51e13d5cd7ca2fea97"
+        ],
+        [
+          12339359,
+          "order",
+          "0xdde2eb313eb989cba6f01751efdd9bce876c384768e928603f4978d23de21f57",
+          "0x041cdb952cfebc5970b35cb5a26f8e4fb2331f1314c71f51e13d5cd7ca2fea97"
+        ],
+        [
+          12339359,
+          "missing",
+          "0xeb143aff1c6957a6837329160dc87cb0cb2b0bba1b25d119b27ce2eb76e15f6c",
+          "0x041cdb952cfebc5970b35cb5a26f8e4fb2331f1314c71f51e13d5cd7ca2fea97"
+        ],
+        [
+          12339359,
+          "duplicate",
+          "0x8122d57c96928bc396fc671d3b992e4ccda2ace06bfacb2da7e207163817ccfc",
+          "0x041cdb952cfebc5970b35cb5a26f8e4fb2331f1314c71f51e13d5cd7ca2fea97"
+        ],
+        [
+          12339359,
+          "claim",
+          "0x041cdb952cfebc5970b35cb5a26f8e4fb2331f1314c71f51e13d5cd7ca2fea97",
+          "0x041cdb952cfebc5970b35cb5a26f8e4fb2331f1314c71f51e13d5cd7ca2fea9f"
+        ]
+      ],
+      "paired": [
+        [
+          12332195,
+          0,
+          5,
+          "0xe63f4bd49a3645e2892889587a74c1033b6cbbe2a0a6cadf894f58957f56b661"
+        ],
+        [
+          12332195,
+          1,
+          5,
+          "0x21edf56def18fdba05f71427f047257c64408f3a7614a298ef081e6b283db519"
+        ],
+        [
+          12332195,
+          2,
+          5,
+          "0xedb7a10d472d1de1800de93baabe4c1ab9ca28f01dc7eb91726532e3aa6d9625"
+        ],
+        [
+          12332195,
+          3,
+          5,
+          "0xf0957c02bfdd0d29fa236ac219576d1f76ee94361ec95982657973cfd8db6e98"
+        ],
+        [
+          12332195,
+          4,
+          5,
+          "0xa3c92eeb08fd275983c5034b5bc6946a9b0a12b4f1ce00fd4c29df05a4ad8ab9"
+        ],
+        [
+          12332195,
+          5,
+          5,
+          "0x56e68f5e42b5ac6153b5b645d0eb5cf2f951a8b9aee68635e0ab3a2369b25726"
+        ],
+        [
+          12332195,
+          6,
+          5,
+          "0x0a554385478ae6ad027adb07bfc38a70fda2bb06b21c139f497d4bff21726c9b"
+        ],
+        [
+          12333044,
+          0,
+          1,
+          "0x75099ff0aa0953799fa360d470b1e2435bed5362c12476304268ceeb7b7989a0"
+        ],
+        [
+          12333044,
+          1,
+          1,
+          "0xdbc5095d83ea4a2375faf3169daddf11673681cb27d3747d7438e19549cbea66"
+        ],
+        [
+          12333044,
+          2,
+          1,
+          "0x1be5924ce70697fb0fe984bad35698274803b993b4bd34c3db985378104d3db6"
+        ],
+        [
+          12333044,
+          3,
+          1,
+          "0xa28cd4d5c1ae94438365dc18b7a16c743e7140e89a54f4951080142bfc07fa5e"
+        ],
+        [
+          12333044,
+          4,
+          1,
+          "0x7ba1c0d3affdd32b7e61a3fd00473bbe041961d0385004bbbe789ad958b406b5"
+        ],
+        [
+          12333044,
+          5,
+          1,
+          "0x60a3fafab3484aca84935c7e56e2bc08b9c3dd7ac8ba767269eb38f6dd28eb57"
+        ],
+        [
+          12333044,
+          6,
+          1,
+          "0xc52c7bb110fd7735719de7bb885f3f594a868ad8042186e61399b9e982c26c59"
+        ]
+      ],
+      "boundaryAnswers": {
+        "1": "0x7da536f7df63a0dfb481590e53be0e3063d9b798925cc3d479a3eb3155d0b394",
+        "2": "0xb2090dec64fcc146f31e0241305c58360ff4b47dc85d46633c18b5fd4d6829bb",
+        "3": "0x609ac142050c5120405348e9a98058d98630ae8c483446b97ab586b183819acc",
+        "16": "0xb554e95efe4735ba71e8d756f8feb80247f6a1a59c262ab6d5ed1afef096c29c",
+        "17": "0x7bac49a2f58b958ecdc92688fdab3823d43bd360352ef1db9e7b50be35f0c3e2",
+        "127": "0xd1630a394db4611301e82a14ab0c1fc99199bf9efe3f15109c9cb6ad2d8b3367",
+        "128": "0x557f32dec2c77fd54b0413cb55eae1832c50c2077a120b0298fb6417c8fba53e",
+        "129": "0xe5e36992bcd8e19ec6e251cd43c85452a81bd660a9379df36b6be1ebeb47f217",
+        "255": "0xeab148111eb802c73a62d3e74b728f0e581bda8601aeb814a13cf91e2182e785",
+        "256": "0x07d2f33e65cbd1d9ffffd77f9b295328c72a6ba8dca2ec79e3f8485a943fa043",
+        "257": "0x77d5e67d099dbf6a15a78e9cb6fd64f2f734307645522df22c592e2142d3836d",
+        "4095": "0xe1466934fb7eee4411a3d1d992ceb606c9432c47dc7952daf50b34bd7b290f48",
+        "4096": "0xd9bc2bfc84bd2fbf1bcf4e03f3985b94a8a987ef182c03975b156f266563dd94"
+      },
+      "peerBoundaryInputs": "NOT_SUPPLIED",
+      "privateHarnessReexecuted": false
     },
     "threeOverlappingRootsAndOrdersMatched": true,
     "privateHarnessRerun": false,

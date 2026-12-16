@@ -12,7 +12,7 @@ const table=assemble();
 const file=JSON.stringify(table,null,2)+'\n';
 test('frozen report tree, report path bytes, regenerated index and reading copy',()=>{
   identity(process.env.CAW_REPORT_CLONE||fileURLToPath(new URL('../../../',import.meta.url)),Object.values(table.artifacts).filter(row=>row.path));
-  assert.equal(createHash('sha256').update(file).digest('hex'),'ec95b69e72f788138982d1c8078d45ccc7bd39c56b9ebdaa1b02660df28d3e9a');
+  assert.equal(createHash('sha256').update(file).digest('hex'),'817760c3d676552e9fc1c725660374af522515be0d789d4e6076c8bcc0cbfc9b');
   assert.equal(readFileSync(new URL('REVIEW.md',import.meta.url),'utf8'),render(table));
 });
 test('coverage follows the actual stage evaluator with zero accepted evidence',()=>{
@@ -63,4 +63,22 @@ test('unrelated report, edited primary text or reviewer content and changed outc
     const changed=Buffer.from(JSON.stringify({...JSON.parse(raw[item]),[path]:value}));
     assert.throws(()=>tie({...raw,[item]:changed},bytes),assert.AssertionError,item);
   }
+});
+
+test('review links, measurement sources and reproduced outcomes stay distinct',()=>{
+  const peer=JSON.parse(bytes);
+  for(const r of table.coverage){
+    assert.ok(r.reviewSources.length);
+    for(const s of r.reviewSources){
+      const c=peer.comments.find(x=>x.login===s.login);
+      assert.equal(s.body,c.lfBodySha256);
+      assert.ok(s.url.endsWith('/82#issuecomment-'+c.id));
+    }
+  }
+  assert.equal(table.evidenceMethod.attributed.wholeTrialGas,'WD-27');
+  assert.equal(table.evidenceMethod.recomputed.paired,14);
+  assert.equal(table.evidenceMethod.recomputed.transactions,15);
+  assert.equal(table.evidenceMethod.recomputed.localBoundaryCases,13);
+  assert.equal(table.evidenceMethod.peerBoundaryInputs,'NOT_SUPPLIED');
+  assert.equal(table.evidenceMethod.privateHarnessRerun,false);
 });
