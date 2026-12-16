@@ -1,0 +1,147 @@
+{
+  "en": [
+    "Move",
+    "Reset position",
+    "Tap to place the seal, or use the arrow keys and press Enter."
+  ],
+  "ja": [
+    "移動",
+    "位置をリセット",
+    "置きたい場所をタップするか、矢印キーで紋章を動かして Enter キーを押してください。"
+  ],
+  "fa": [
+    "جابه‌جایی",
+    "بازنشانی جای نشان",
+    "روی جای دلخواه بزنید یا با کلیدهای جهت نشان را جابه‌جا کنید و Enter را بزنید."
+  ],
+  "es": [
+    "Mover",
+    "Restablecer posición",
+    "Toca donde quieras colocar el sello o usa las flechas y pulsa Intro."
+  ],
+  "ar": [
+    "نقل",
+    "إعادة الموضع",
+    "اضغط على موضع الختم أو حرّكه بمفاتيح الأسهم ثم اضغط على مفتاح الإدخال."
+  ],
+  "zh-Hans": [
+    "移动",
+    "恢复原位",
+    "轻触要放置印章的位置，或用方向键移动后按回车键。"
+  ],
+  "zh-Hant": [
+    "移動",
+    "回到原位",
+    "輕觸要放置印章的位置，或用方向鍵移動後按下 Enter。"
+  ],
+  "ko": [
+    "이동",
+    "위치 재설정",
+    "인장을 놓을 곳을 누르거나 방향키로 옮긴 뒤 Enter 키를 누르세요."
+  ],
+  "ru": [
+    "Переместить",
+    "Сбросить позицию",
+    "Коснитесь нужного места или переместите печать стрелками и нажмите Enter."
+  ],
+  "tr": [
+    "Taşı",
+    "Konumu sıfırla",
+    "Mührü koymak istediğiniz yere dokunun veya ok tuşlarıyla taşıyıp Enter’a basın."
+  ],
+  "pt": [
+    "Mover",
+    "Repor posição",
+    "Toque onde quer colocar o selo ou use as setas e pressione Enter."
+  ],
+  "fr": [
+    "Déplacer",
+    "Position initiale",
+    "Touchez l’emplacement du sceau ou déplacez-le avec les flèches puis appuyez sur Entrée."
+  ],
+  "de": [
+    "Verschieben",
+    "Position zurücksetzen",
+    "Tippe auf die gewünschte Stelle oder verschiebe das Siegel mit den Pfeiltasten und drücke Enter."
+  ],
+  "it": [
+    "Sposta",
+    "Ripristina posizione",
+    "Tocca dove posizionare il sigillo o usa le frecce e premi Invio."
+  ],
+  "hi": [
+    "खिसकाएँ",
+    "मूल स्थान पर रखें",
+    "मुहर रखने की जगह पर टैप करें या तीर कुंजियों से खिसकाकर Enter दबाएँ।"
+  ],
+  "ur": [
+    "منتقل کریں",
+    "اصل جگہ پر رکھیں",
+    "مہر رکھنے کی جگہ پر ٹیپ کریں یا تیر والے بٹنوں سے منتقل کر کے Enter دبائیں۔"
+  ],
+  "bn": [
+    "সরান",
+    "আগের অবস্থানে নিন",
+    "সিলটি যেখানে রাখতে চান সেখানে ট্যাপ করুন অথবা তীর চিহ্নের কী দিয়ে সরিয়ে Enter চাপুন।"
+  ],
+  "id": [
+    "Pindah",
+    "Atur ulang posisi",
+    "Ketuk tempat untuk menaruh segel, atau gunakan tombol panah lalu tekan Enter."
+  ],
+  "vi": [
+    "Di chuyển",
+    "Đặt lại vị trí",
+    "Chạm vào vị trí đặt ấn hoặc dùng các phím mũi tên rồi nhấn Enter."
+  ],
+  "th": [
+    "ย้าย",
+    "คืนตำแหน่งเดิม",
+    "แตะตำแหน่งที่ต้องการวางตรา หรือเลื่อนด้วยปุ่มลูกศรแล้วกด Enter"
+  ],
+  "fil": [
+    "Ilipat",
+    "Ibalik ang puwesto",
+    "I-tap ang paglalagyan ng selyo o gamitin ang mga arrow key at pindutin ang Enter."
+  ],
+  "uk": [
+    "Перемістити",
+    "Скинути позицію",
+    "Торкніться потрібного місця або перемістіть печатку стрілками й натисніть Enter."
+  ],
+  "nl": [
+    "Verplaatsen",
+    "Positie herstellen",
+    "Tik waar je het zegel wilt plaatsen of verplaats het met de pijltjestoetsen en druk op Enter."
+  ],
+  "pl": [
+    "Przesuń",
+    "Przywróć pozycję",
+    "Dotknij miejsca na pieczęć lub przesuń ją strzałkami i naciśnij Enter."
+  ],
+  "el": [
+    "Μετακίνηση",
+    "Επαναφορά θέσης",
+    "Αγγίξτε τη νέα θέση της σφραγίδας ή μετακινήστε τη με τα βέλη και πατήστε Enter."
+  ],
+  "he": [
+    "הזזה",
+    "איפוס מיקום",
+    "אפשר להקיש על המיקום הרצוי לחותם או להזיז אותו במקשי החצים וללחוץ על Enter."
+  ],
+  "ro": [
+    "Mută",
+    "Resetează poziția",
+    "Atinge locul dorit pentru sigiliu sau mută-l cu săgețile și apasă Enter."
+  ],
+  "ms": [
+    "Alih",
+    "Tetapkan semula kedudukan",
+    "Ketik tempat untuk meletakkan mohor atau gunakan kekunci anak panah dan tekan Enter."
+  ],
+  "sw": [
+    "Hamisha",
+    "Rudisha mahali pa awali",
+    "Gusa mahali pa kuweka muhuri au usogeze kwa vitufe vya vishale kisha ubonyeze Enter."
+  ]
+}

@@ -1,0 +1,75 @@
+/* Physical placement is intentional in all 29 locales. The artwork carries
+   the seal by default. A position the reader chooses travels while scrolling. */
+html body[data-entrance] #gate.wrap #seal[data-place-mode] {
+  --edge-top:env(safe-area-inset-top,0px); --edge-bottom:env(safe-area-inset-bottom,0px);
+  --edge-left:env(safe-area-inset-left,0px); --edge-right:env(safe-area-inset-right,0px);
+  position:absolute;inset:var(--pin-y) auto auto var(--pin-x);
+  width:max-content;height:max-content;direction:ltr;
+}
+html body[data-entrance] #gate.wrap #seal[data-place-mode=fixed]{position:fixed}
+html #gate #seal[data-place-mode] summary{
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;
+}
+html #gate #seal[data-moving] summary{cursor:grabbing}
+#gate #seal[data-place-mode] summary > *{pointer-events:none}
+#seal[data-moving] .crystal{outline:1px solid var(--shine);outline-offset:7px;box-shadow:0 0 22px var(--shine)}
+#gate #seal[data-place-mode] .seal-caption{
+  font-size:.9rem;max-width:min(10rem,44vw);overflow-wrap:anywhere;
+  color:#fff4da;letter-spacing:.06em;
+  text-shadow:0 1px 2px #070506,0 0 4px #070506;
+  background:radial-gradient(ellipse,#010506ed 27%,#01050699 58%,transparent 75%);
+}
+html:not([data-reading]) #main :is(.hero,.mast) .scene figcaption{
+  right:var(--seal-room,9rem);left:auto;max-width:calc(51% - var(--seal-room,9rem));
+  text-align:right;overflow-wrap:anywhere
+}
+html body[data-entrance] #gate.wrap #seal[data-place-mode] nav.destinations{
+  box-sizing:border-box;inset:var(--list-y,auto) auto auto var(--list-x,auto);
+  width:var(--list-w,18rem);max-height:var(--list-h,42vh);
+  scroll-padding:12px;overscroll-behavior:contain;grid-auto-rows:max-content;
+}
+#gate #seal .pin-tools:not([hidden]){
+  display:flex;align-items:stretch;border-top:1px solid var(--seam);padding-top:.32rem;
+  gap:.4rem;justify-content:space-between;flex-wrap:wrap;
+}
+html #gate #seal .pin-tools button,#place-seal button{
+  min-height:44px;border:1px solid transparent;
+  border-radius:3px;padding:.34rem .52rem;
+  font:500 .94rem/1.26 system-ui,sans-serif;color:var(--pearl);background:none;
+  letter-spacing:normal;box-shadow:none;white-space:normal;min-width:44px;
+  display:inline-flex;justify-content:center;align-items:center;gap:.4rem;overflow-wrap:anywhere;
+}
+html #gate #seal .pin-tools .pin-move, #place-seal button.pin-finish{color:var(--shine)}
+#gate #seal .pin-tools .pin-move::before{
+  content:"";width:1.05rem;height:1.05rem;flex:none;
+  background:radial-gradient(circle,currentColor 1.45px, transparent 1.7px) center/33.33% 33.33%;
+}
+html #gate #seal .pin-tools button:disabled{display:none}
+html #gate #seal .pin-tools button:is(:hover,:focus-visible),#place-seal button:is(:hover,:focus-visible){
+  background:var(--tint);border-color:var(--brass);outline-offset:1px;
+}
+#place-seal:not([open]){display:none}
+#place-seal[open]{
+  position:fixed;box-sizing:border-box;inset:0;margin:0;
+  width:100%;height:100%;max-width:none;max-height:none;border:0;
+  background:transparent;color:var(--pearl);padding:0;box-shadow:none;
+  border-radius:0;overflow:hidden;backdrop-filter:none;cursor:crosshair;
+}
+#place-seal::backdrop{background:#03040725;backdrop-filter:none}
+html:has(#place-seal[open]){overflow:hidden}
+#place-seal div{
+  position:absolute;left:50%;transform:translateX(-50%);
+  top:max(24px,env(safe-area-inset-top));width:min(24rem,89vw);
+  box-sizing:border-box;padding:.7rem .95rem;cursor:default;
+  box-shadow:0 7px 24px #000b,inset 0 0 0 3px var(--night),inset 0 0 0 4px #ad986670;
+  background:linear-gradient(140deg,#0d191bfd,#06080bfb);
+  border:1px solid var(--brass);border-radius:4px;
+  text-align:center;font:400 1rem/1.45 system-ui,sans-serif;
+}
+#place-seal[data-low] div{top:auto;bottom:max(24px,env(safe-area-inset-bottom))}
+#place-seal p{font:inherit;letter-spacing:normal;color:inherit;margin:.25rem 0;outline:none}
+#place-seal button{cursor:pointer;padding-inline:1rem}
+@media(forced-colors:active){
+  #place-seal div,#gate #seal .pin-tools button,#place-seal button{background:Canvas;color:ButtonText;border-color:ButtonText}
+}

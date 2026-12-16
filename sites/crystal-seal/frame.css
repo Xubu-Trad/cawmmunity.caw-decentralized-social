@@ -214,8 +214,8 @@ html:not([data-reading]) #main :is(.hero,.mast) .scene::before{
   html:not([data-reading]) #main :is(.hero,.mast) .scene img[data-scene-art]:not([data-personal]):not([src$="-vale.webp"]){object-position:82% 42%}
 }
 @media(max-width:800px) {
-  html:not([data-reading]) body:not(:has(#main.reading)) #gate #seal{left:1.4rem;right:auto}
-  html:not([data-reading]) body:not(:has(#main.reading)) #gate #seal .destinations{left:0;right:auto}
+  html:not([data-reading]) body:not(:has(#main.reading)) #gate #seal:not([data-place-mode]){left:1.4rem;right:auto}
+  html:not([data-reading]) body:not(:has(#main.reading)) #gate #seal:not([data-place-mode]) .destinations{left:0;right:auto}
   html:not([data-reading]) #main :is(.hero,.mast) .scene::before{background:linear-gradient(0deg,var(--night),transparent 27%),linear-gradient(143deg,#03070b5c,transparent 37%)}
   #folio-frame .plate:nth-last-child(-n+2){width:3.1rem}
   html:not([data-reading]) #main .hero h1{font-size:clamp(1.69rem,8.5vw,3.6rem)}
@@ -223,7 +223,7 @@ html:not([data-reading]) #main :is(.hero,.mast) .scene::before{
   html:not([data-reading]) #main :is(.hero,.mast) .edition-row{gap:.25rem 1rem;letter-spacing:0}
 }
 @media(max-width:800px) and (max-height:510px){
-  html:not([data-reading]) body:not(:has(#main.reading)) #gate #seal .destinations{left:calc(100% + 1rem)}
+  html:not([data-reading]) body:not(:has(#main.reading)) #gate #seal:not([data-place-mode]) .destinations{left:calc(100% + 1rem)}
 }
 @media(max-width:650px){
   html #gate.wrap .preferences .language-holder{width:auto}

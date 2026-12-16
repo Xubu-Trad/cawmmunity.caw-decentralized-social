@@ -30,8 +30,15 @@ const entries = read(join(base,'preview/SHA256SUMS'),parent.inventory).toString(
 assert.equal(entries.length,204);
 const text = JSON.parse(asset('labels.json'));
 const css = asset('frame.css'), js = asset('seal.js');
-const edition = 'Reading 11 · The King’s Atlas';
+const edition = 'Reading 12 · The Wandering Seal';
 const stamp = edition+' · '+revision.slice(0,10)+' · 2026-12-16';
+const positions = JSON.parse(asset('placement.json'));
+assert.equal(Object.keys(positions).length,29);
+for (const entry of Object.values(positions)) {
+  assert(Array.isArray(entry) && entry.length===3 && entry.every(s=>
+    typeof s==='string' && s.trim() && s.length<256 && !/[<>{}]/.test(s)));
+}
+const place=asset('placement.js').replace('__PLACEMENT_TEXT__',()=>JSON.stringify(positions));
 const previous = parent.stamp;
 const collection = JSON.parse(asset("paintings.json"));
 assert(collection.length>0 && collection.length<=48);
@@ -54,7 +61,7 @@ const release = {
   edition,stamp,revision,base:parent.inventory,parentRevision:parent.revision,mode:'paired',
   publicTransactions:false,live:false,translations:'draft',sites:[],changed:[],
   plates:collection.length,
-  source:Object.fromEntries(['folios.js','folios.css','paintings.mjs','paintings.json','paintings.css','seal.js','frame.css','labels.json','build.mjs','opener.html','catalogs.mjs',
+  source:Object.fromEntries(['folios.js','folios.css','paintings.mjs','paintings.json','paintings.css','placement.js','placement.json','placement.css','seal.js','frame.css','labels.json','build.mjs','opener.html','catalogs.mjs',
     ...readdirSync(join(here,'drafts')).sort().map(name=>'drafts/'+name)]
     .map(file=>[file,sha(asset(file))]))
 };
@@ -75,12 +82,12 @@ function edit(name,s) {
     return s.replaceAll(previous,stamp);
   }
   if (name==='i-scenes.js') return installPaintings(s,collection);
-  if (name==='reading.css') return s+'\n'+css+'\n'+asset('paintings.css')+'\n'+asset('folios.css');
+  if (name==='reading.css') return s+'\n'+css+'\n'+asset('paintings.css')+'\n'+asset('folios.css')+'\n'+asset('placement.css');
   if (name==='reading.js') {
     const start=s.indexOf("    const menu=gate.querySelector('#gate-more');");
     const end=s.indexOf("    const view=document.querySelector('.quick-choice');",start);
     assert(start>0 && end>start && s.slice(start,end).includes('function fold'));
-    return s.slice(0,start)+"    gate.dataset.ready='true';\n"+s.slice(end)+'\n'+js+'\n'+asset('folios.js').replace('__ROYAL_PRINTS__',JSON.stringify(collection.slice(35).map(({topic,file})=>[topic,file])));
+    return s.slice(0,start)+"    gate.dataset.ready='true';\n"+s.slice(end)+'\n'+js+'\n'+place+'\n'+asset('folios.js').replace('__ROYAL_PRINTS__',JSON.stringify(collection.slice(35).map(({topic,file})=>[topic,file])));
   }
   if (name==='i18n.js') {
     const target = /const messages = (.+);\n/.exec(s);
@@ -91,6 +98,7 @@ function edit(name,s) {
       Object.assign(cat,text[lang]);
     }
     s=installDrafts(s,messages,asset);
+    assert.deepEqual(Object.keys(messages).sort(),Object.keys(positions).sort());
     return s.replace(target[0],()=> 'const messages = '+JSON.stringify(messages)+';\n');
   }
   return s;
