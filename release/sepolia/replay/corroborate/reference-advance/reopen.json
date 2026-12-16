@@ -1,0 +1,60 @@
+{
+  "schema": "caw/sepolia/signed-advance/1",
+  "scope": "HISTORICAL_ONLY",
+  "network": 11155111,
+  "chain": [
+    {
+      "fingerprint": "85001ce00abe3316653afd27116a5f0d54fe34e3a38c606b5d75513cf4c5b3d5",
+      "checkpoint": 11809088,
+      "beacon": "0x39625554584d2cbfdfbdb6a8cf8e19c39a245e610cc54df0d9c197d10822129a",
+      "execution": 12350899,
+      "parentHash": "0x87f8c4ee6460457097bdafbff3c26fef2fccc8466a3633f19c0c0fbc842ba2e0",
+      "signedSlot": 11809088,
+      "signedRoot": "0x39625554584d2cbfdfbdb6a8cf8e19c39a245e610cc54df0d9c197d10822129a",
+      "signatureSlot": 11809153,
+      "participants": 456,
+      "observedAt": 1797443451,
+      "priorRoute": [
+        12350899,
+        12342708,
+        12342548
+      ],
+      "carry": [],
+      "prior": {
+        "slot": 11800064,
+        "root": "0xb06ed9b7f9950036a9bcb2276aef3921d53a0498228dc14c9d1609a32dc68211"
+      },
+      "periods": 339
+    },
+    {
+      "fingerprint": "f1ec1ea9c1ca736fdd50f831ebdf18582351b649691baaef8a6f9a3c658dffcd",
+      "checkpoint": 11809248,
+      "beacon": "0x394a9f645e41389e245a2bc4fe5255affe8d627a45149f0aec4d576fcb1e3738",
+      "execution": 12351039,
+      "parentHash": "0xf3f48ddecf1f0d8d25aab13e5e4c30894388d7fd1e4d17eb8bd3274b6aee8325",
+      "signedSlot": 11809248,
+      "signedRoot": "0x394a9f645e41389e245a2bc4fe5255affe8d627a45149f0aec4d576fcb1e3738",
+      "signatureSlot": 11809314,
+      "participants": 470,
+      "observedAt": 1797445634,
+      "priorRoute": [
+        12351039,
+        12350901
+      ],
+      "carry": [],
+      "prior": {
+        "slot": 11809088,
+        "root": "0x39625554584d2cbfdfbdb6a8cf8e19c39a245e610cc54df0d9c197d10822129a"
+      },
+      "periods": 339
+    }
+  ],
+  "latestFingerprint": "f1ec1ea9c1ca736fdd50f831ebdf18582351b649691baaef8a6f9a3c658dffcd",
+  "signaturesAndExecutionAgree": true,
+  "initialTrustEstablished": false,
+  "offlineProofOfTLS": false,
+  "distinctOperatorsProved": false,
+  "fundedDeployment": false,
+  "signingEnabled": false,
+  "publicTransactions": false
+}

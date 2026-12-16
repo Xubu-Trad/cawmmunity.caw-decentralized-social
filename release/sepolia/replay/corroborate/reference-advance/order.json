@@ -1,0 +1,21 @@
+{
+  "schema": "caw/sepolia/signed-advance/1",
+  "offline": true,
+  "base": "85001ce00abe3316653afd27116a5f0d54fe34e3a38c606b5d75513cf4c5b3d5",
+  "latest": "f1ec1ea9c1ca736fdd50f831ebdf18582351b649691baaef8a6f9a3c658dffcd",
+  "passed": 12,
+  "controls": [
+    "repeated observation",
+    "omitted previous pin",
+    "incomplete outside pin",
+    "wrong original pin",
+    "wrong last pin",
+    "inverted generations",
+    "new trusted point selected by bundle",
+    "substituted service pin",
+    "substituted previous beacon",
+    "alternate ancestry height",
+    "report without raw evidence",
+    "older witness replaces successor"
+  ]
+}

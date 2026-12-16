@@ -1,0 +1,167 @@
+{
+  "schema": "caw/sepolia/from-finality/1",
+  "chain": 11155111,
+  "checkpoint": "f1ec1ea9c1ca736fdd50f831ebdf18582351b649691baaef8a6f9a3c658dffcd",
+  "slot": 11809248,
+  "beacon": "0x394a9f645e41389e245a2bc4fe5255affe8d627a45149f0aec4d576fcb1e3738",
+  "route": [
+    {
+      "number": 12351039,
+      "hash": "0xf3f48ddecf1f0d8d25aab13e5e4c30894388d7fd1e4d17eb8bd3274b6aee8325",
+      "stateRoot": "0xa8de2ec9d667c334e38a78f6c6fc97e3288386d987e60a5973a2cefbb35fdd8d"
+    },
+    {
+      "number": 12342848,
+      "hash": "0xf6fc9c9a80aa4d2a609ef0b346c3e2b96c849e2c4a9da2894239d1830c4b5e92",
+      "stateRoot": "0xdb0ba7698a9c29c520bc2328d076d43286333f7e0d2ea22d852b59ab759a55ca"
+    },
+    {
+      "number": 12334657,
+      "hash": "0x7241ae6680cc66a7836d20af1224683f8a280f1bbccf441e8712a2eae25173d2",
+      "stateRoot": "0x4fe0048bd5aab5bc55b73a9380354d5d937c68fd07c693f6d8a16cfb5425f88b"
+    }
+  ],
+  "historyResponses": 4,
+  "historySlots": 12,
+  "headers": [
+    {
+      "number": 12332194,
+      "hash": "0x6d6791d496050bdc0fe8e4d1bf11f88d60793274542d7dbd5552bc69d351828f",
+      "parent": "0x31d8a8433b824e21bcf41b24de6dca1e96743afa2552011c03b1fc085bdf5b58",
+      "stateRoot": "0xfb3217d50377fda4cb8366b04bcd21bbffde470e4e1c9db875954f26fb0cda3b",
+      "timestamp": 1797204552,
+      "transactionsRoot": "0x0988bd407c796680f535b80791f58b3884f8a5bc99ad0bc1ffbfb83f3401e102",
+      "receiptsRoot": "0x3f30ff793a2f3d951258b85b3bba33c7f28735ee1abff97751780db18ea85f6d",
+      "gasUsed": "168177600",
+      "parentBeaconBlockRoot": "0x804c514139b812b810ad036809d76fa41ae3ece8a6cc7f41b4943f986d1e9490"
+    },
+    {
+      "number": 12332195,
+      "hash": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+      "parent": "0x6d6791d496050bdc0fe8e4d1bf11f88d60793274542d7dbd5552bc69d351828f",
+      "stateRoot": "0xd045337c7a3924d2bcac1829ffb32a67fa6e44894b17b0188e3cec142ad24170",
+      "timestamp": 1797204564,
+      "transactionsRoot": "0x5056144c5cb7f590917c06ef8e6234d5541be7eee0d581f9e3940eedf644d9a3",
+      "receiptsRoot": "0x5608cf435c531a6a2fea1a5253702688c91f2d254cc9539ab638c25bcc7d04d1",
+      "gasUsed": "44160390",
+      "parentBeaconBlockRoot": "0xad46d37ad058bc6052902a3ccd8a7af74b1ea609d5ff66d166c8d82a9879a1f9"
+    },
+    {
+      "number": 12332196,
+      "hash": "0x7ff0feeda2caf522a2c802fe0855f6bf15d873a61fa65ee8d562812d1b178641",
+      "parent": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+      "stateRoot": "0x5a48234a5b0a8cbe5cb662f07084c5a6fab1ebf8653a71c5378d1f16cc240f57",
+      "timestamp": 1797204576,
+      "transactionsRoot": "0x18fd29d9f03c1eff6f248662f8e5259395fad654e43cd9b4f6e9e17b474f28bf",
+      "receiptsRoot": "0x87c9b204f502f93dc8c65c33d337995b4c9629703d1484931be27fb04d80ee8a",
+      "gasUsed": "194787360",
+      "parentBeaconBlockRoot": "0x776712c62e11258e0a251c5404e324813d658b9a7eabe998ade33554a6e57f16"
+    },
+    {
+      "number": 12332197,
+      "hash": "0xcb7c932dc602824d06057cc2a189e8062324d048fa92e65a6dc0269fc9b1dcfc",
+      "parent": "0x7ff0feeda2caf522a2c802fe0855f6bf15d873a61fa65ee8d562812d1b178641",
+      "stateRoot": "0xa6acbb96d978eeec756d3365bae34a4cd5e7549e4d4d00294f5c4dc9859581f3",
+      "timestamp": 1797204588,
+      "transactionsRoot": "0xa7c7738d15e8b20efc8a4308d74997d4ef5617f7b05b3fb906cf3e2fba21f2ed",
+      "receiptsRoot": "0x1d47cb2ffdbd1d3531f7f0bbe8c6408d8d39012ace2c52a1657d9be087b81b3d",
+      "gasUsed": "194114160",
+      "parentBeaconBlockRoot": "0x9d647e34a1c402076a6f0a65ad6b9fc1539ffebb7a4583cb4e44251b6591dd5e"
+    },
+    {
+      "number": 12333043,
+      "hash": "0x2e9df447a55e305ebc53c3bc2fe530fb55fd6ecee5b18caf85b4571b93057bc0",
+      "parent": "0x7ad2e0153606ece002f8c99324da813ed4ca05c046ca980675197a336954b44a",
+      "stateRoot": "0xa9a3362f8bb218e8b7df148c69f6edf43a906ce3416299784c0939b4146322c6",
+      "timestamp": 1797215304,
+      "transactionsRoot": "0x8dc68cb855ec6992e86a89c404b8e8773acd038ee7bb4d57c59a384ad1943dac",
+      "receiptsRoot": "0xbcccbfe90495997f83093f5c3de714fb01be8cf87fa2e1c187d5fc9e30189845",
+      "gasUsed": "43372440",
+      "parentBeaconBlockRoot": "0x13fdd268f30bdf8f539906c06efba5896552bea8de96cffdc915baf38fcd6f36"
+    },
+    {
+      "number": 12333044,
+      "hash": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4",
+      "parent": "0x2e9df447a55e305ebc53c3bc2fe530fb55fd6ecee5b18caf85b4571b93057bc0",
+      "stateRoot": "0x4b211d946d00923c2a317295343235d2eedd285108504b618649fbe5f587e5af",
+      "timestamp": 1797215316,
+      "transactionsRoot": "0x6f35e44c60e1355f9c02a548ee782e250fd6ed48973a28a4611f6d5ee4863c91",
+      "receiptsRoot": "0x5474c6413a3982b34bb7c3203f2c79465402fa296dfa5d0f3ce64d0e01f39300",
+      "gasUsed": "18720599",
+      "parentBeaconBlockRoot": "0x6839d17d809bda984d6f2113ec9c115f2c4e53a2a0ab909d43ec276e72c419c4"
+    },
+    {
+      "number": 12333045,
+      "hash": "0x4f9f3a9f712456889bb329f63450357a17416e2dc066f2470a4e1434a6b81353",
+      "parent": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4",
+      "stateRoot": "0x17e8b88bb2feba480c700009b3cd437331e264b8e7d7fe9fcc85ea62fe885534",
+      "timestamp": 1797215328,
+      "transactionsRoot": "0x14f392cf9488ced1775e3330a5c27b082abcfa820b09471a823ee781e6068057",
+      "receiptsRoot": "0x822683ee82ee1c99c4d087dabe016273d504d75d2cd2d90e3ecfa1a30872e94b",
+      "gasUsed": "96390000",
+      "parentBeaconBlockRoot": "0x60e71c7260e3cba1e41fac3fbbd0e1fedbb5dc48cc434404085a4f28f7848a40"
+    },
+    {
+      "number": 12333046,
+      "hash": "0x435c60637dff7105edad53befdc8f8edee3d5af5f4a575c37b241ca74a831529",
+      "parent": "0x4f9f3a9f712456889bb329f63450357a17416e2dc066f2470a4e1434a6b81353",
+      "stateRoot": "0x7bce4fc4808a98b02ec4a505b4b4760e8258219db8687908e961d332fd7e00fb",
+      "timestamp": 1797215340,
+      "transactionsRoot": "0xc797dabc2378de1758ed81de9415aff3498217e54f05f1c260670d7795de0cce",
+      "receiptsRoot": "0xeb30eb494899ea51bcedf78578b66786b5abea08383a8e6e61b2ab0b5e57b4ad",
+      "gasUsed": "126160740",
+      "parentBeaconBlockRoot": "0xc888099c6b78b84173a6ddde493586fd36a4adf256d1e52a90f015f5e9b0ce0e"
+    },
+    {
+      "number": 12333074,
+      "hash": "0x6d2696e1605cd586e768b17bb2a22ecdc62bb278a11db272af8e2a72ca132ebb",
+      "parent": "0x442f2276022ee06af999d38308196abe7980f7a5f41e494602acab264365dc8a",
+      "stateRoot": "0x66d285ae44f4f1050c16292e2e4b6bcbaab8dba3a85f592fc66398532b8bb94c",
+      "timestamp": 1797215676,
+      "transactionsRoot": "0x6312c7c28b30d4320e7133d1ad9c0703140fee22882b43b8c0962501dc44e0ce",
+      "receiptsRoot": "0xeea8f9ca1c2c19af55abad3f62cafad9899790dc1f62865b9c7e02c9bb59001a",
+      "gasUsed": "186442740",
+      "parentBeaconBlockRoot": "0x49a07a7aafe3dcb4bc96d83d7701ce254f99a8d66cf5d64ce508ea87ae2bbb0d"
+    },
+    {
+      "number": 12333097,
+      "hash": "0x61a1384593c239fb5b5f30b4f62e6939487c7850740241a86b181286e4113e76",
+      "parent": "0x65d5de772976ab83fe8818e422aef504dbe6c8f2d7c8c9e81aed8addeb8d4661",
+      "stateRoot": "0xc84f852a586bd546267473e0b0f4c3c467a961244dd04952fd771525a3aaf2bc",
+      "timestamp": 1797215964,
+      "transactionsRoot": "0x86452574d9e74198b8a48e4afaf12a8fd7684338c055521d47c99ea8b14c0a6b",
+      "receiptsRoot": "0x8b94d228f132f7fd250f7d2592fabd99e0ca4b8e983a2fe2d10c209883253b3b",
+      "gasUsed": "140862510",
+      "parentBeaconBlockRoot": "0xa5645551aca6ffdf734a910a4929a497d699500f3896e42437a2039404b1658b"
+    }
+  ],
+  "commitments": [
+    {
+      "block": 12332195,
+      "slot": 11789248,
+      "beacon": "0x9d647e34a1c402076a6f0a65ad6b9fc1539ffebb7a4583cb4e44251b6591dd5e",
+      "hash": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+      "childHash": "0xcb7c932dc602824d06057cc2a189e8062324d048fa92e65a6dc0269fc9b1dcfc"
+    },
+    {
+      "block": 12333044,
+      "slot": 11790144,
+      "beacon": "0xc888099c6b78b84173a6ddde493586fd36a4adf256d1e52a90f015f5e9b0ce0e",
+      "hash": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4",
+      "childHash": "0x435c60637dff7105edad53befdc8f8edee3d5af5f4a575c37b241ca74a831529"
+    }
+  ],
+  "implementationAgreement": [
+    "JavaScript",
+    "Geth"
+  ],
+  "scope": "SEPOLIA_HEADER_LINKS_ONLY",
+  "executionReplayed": false,
+  "donorExecutionVerified": false,
+  "archiveIndependenceEstablished": false,
+  "initialTrustEstablished": false,
+  "fundedAccountRecovered": false,
+  "signingEnabled": false,
+  "publicTransactions": false,
+  "packetSha256": "a3efd415e3f5aca28c5623a651df2d6c613afc740674390d42c39b8fa74fa02a"
+}

@@ -2,6 +2,8 @@
 
 This read-only companion to [the archive operator](../operator/README.md) checks whether a new finalized execution parent descends from a root an operator chose independently. The normal archive reader still requires its own chain, checkpoint and target checks. There is no wallet, signing, contract, private messaging or testnet activation in this tool.
 
+Read [how to reopen and advance a signed point](ADVANCE.md) for the newer two-generation example. It checks the parent execution commitments and ancestry again with Go, including the case where a service is behind the committee. These checks also apply to this earlier packet.
+
 ## Recorded public evidence
 
 [WD-27 reported an earlier checkpoint](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7733948123) on December 15, before this collection. The recorded slot is 11,800,064. Verify the **full root** and its provenance separately before considering this example. WD-27 disclosed that this came from public services. The example policy and evidence sitting side by side in this repository do not make the prior root trusted.

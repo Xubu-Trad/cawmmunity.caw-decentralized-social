@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
+import {setTimeout as pause} from 'node:timers/promises';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {pathToFileURL,fileURLToPath} from 'node:url';
@@ -63,11 +64,27 @@ export function rotate(p,start,steps,at) {
 
 async function observe(p,dir,attestation) {
   const prefix=p.consensus+'/eth/v1/beacon/';
-  const consensus=path=>read(prefix+path);
+  // A rejected or incomplete proof never becomes an accepted observation.
+  // Share one bounded rate-limit budget across the reads in this collection.
+  const opened=now();
+  let delays=0;
+  async function fetchRecord(what,url,body){
+    for(;;){
+      try{return await read(url,body)}
+      catch(e){
+        if(e.message!=='Provider returned 429'||delays>=2)
+          throw Error(what+' / '+e.message);
+        const wait=[20000,40000][delays++];
+        if(now()+wait/1000-opened>240)throw Error(what+' / retry window');
+        await pause(wait);
+      }
+    }
+  }
+  const consensus=path=>fetchRecord('beacon '+path.split('/').slice(0,2).join('/').split('?')[0],prefix+path);
   const bootstrap=root=>consensus('light_client/bootstrap/'+root);
   let id=0;
   async function rpc(method,params){
-    const reply=await read(p.execution,{jsonrpc:'2.0',id:++id,method,params});
+    const reply=await fetchRecord('execution '+method,p.execution,{jsonrpc:'2.0',id:++id,method,params});
     assert(reply.id===id && reply.jsonrpc==='2.0' && reply.result && !reply.error,method);
     return reply.result;
   }
@@ -128,7 +145,7 @@ async function observe(p,dir,attestation) {
 // An independent implementation rechecks the same signed tip, starting at
 // the checkpoint compiled into the pinned Go client. There is no Go program,
 // path to execute, URL, shell command or public key supplied by the packet.
-function corroborate(dir,record,javascript) {
+function corroborate(dir,record,javascript,checkBinding) {
   const locked=snapshot(fileURLToPath(new URL('../checkpoint-cases/periods.sha256',import.meta.url)),8192);
   assert.equal(sha(locked),'9fa0cae359f3f066b277e2db4e0d7fb14799049a9458a4272eb1eb7745f9be05','history manifest');
   const manifest=new Map(locked.toString().trim().split('\n').map(row=>row.split('  ').reverse()));
@@ -171,8 +188,38 @@ function corroborate(dir,record,javascript) {
   assert.equal(result.SignatureSlot,javascript.signatureSlot,'signature slots');
   assert.equal(result.Participants,javascript.participants,'signer counts');
   assert.equal(result.Rotations,history.length-2,'rotations');
+  checkBinding(result);
   return {start:result.Start,root:result.Source,periods:result.Rotations,
     minParticipants:result.MinParticipants,segments:segments.length,historyInput:sha(input)};
+}
+
+
+// Check the raw consensus-to-execution evidence again. The independently
+// verified tip is the only later root sent in as a trust input. No JS header
+// hashes, expected node values or routing decisions are used to build a path.
+function binding(prior,r,sub,live,x,signed,root,tail){
+  const check=(name,pin)=>{
+    const b=snapshot(name);
+    assert.equal(sha(b),pin,'link changed');
+    return decode(b);
+  };
+  const receipt=check(join(sub,'receipt.json'),live.receiptSha256);
+  const link=check(join(sub,'link.json'),receipt.linkSha256);
+  const input=bytes({
+    prior:{slot:prior.slot,root:prior.root},child:prior.child,
+    signed:{slot:root.Slot,root:root.Beacon},start:r.start.data.header,
+    tip:r.tip.data.finalized_header,execution:r.execution,link,
+    carry:tail?check(tail.file,r.follow):null
+  });
+  const path=f=>fileURLToPath(new URL(f,import.meta.url));
+  const got=decode(execFileSync('go',['run','-mod=readonly',path('lineage.go'),'--consensus'],{
+    cwd:path('../geth/'),input,timeout:180000,maxBuffer:65536,killSignal:'SIGKILL',
+    stdio:['pipe','pipe','pipe'],env:{...process.env,GOPROXY:'off',GOFLAGS:'',
+    GOWORK:'off',CGO_ENABLED:'0',GOTOOLCHAIN:'local'}}));
+  const expected=item=>({slot:item.checkpoint,root:item.beacon,parent:item.execution,
+    route:item.route,neighbor:item.blocks[item.route.at(-1)+1]});
+  assert.deepEqual(got,{link:expected(x),carry:tail?expected(tail.proof):null,
+    signedHeight:signed.executionBlock,signedParent:signed.executionHash},'independent execution binding');
 }
 
 export async function verify(dir,policyPath,history,fingerprintFromOutside,current=false) {
@@ -197,6 +244,7 @@ export async function verify(dir,policyPath,history,fingerprintFromOutside,curre
   assert(signed.finalizedSlot>=x.checkpoint && signed.finalizedSlot>p.slot &&
     signed.finalizedSlot%32===0,'finalized epoch order');
   const trace=[];
+  let carry=null;
   if(signed.finalizedSlot===x.checkpoint){
     assert(r.follow===null && signed.finalizedBeaconRoot===x.beacon &&
       signed.executionHash===x.execution,'checkpoint does not match signed tip');
@@ -207,8 +255,9 @@ export async function verify(dir,policyPath,history,fingerprintFromOutside,curre
     assert(link.startingRoot===x.beacon && link.slot===x.checkpoint &&
       link.route.at(-1)===x.route[0]+2 && sha(snapshot(tail))===r.follow,'wrong carry ancestor');
     trace.push(...link.route);
+    carry={file:tail,proof:link};
   }
-  const geth=corroborate(history,r,signed);
+  const geth=corroborate(history,r,signed,result=>binding(p,r,sub,live,x,signed,result,carry));
   const age=now()-slotTime(x.checkpoint);
   if(current)assert(age>=0 && age<=3600,'stale observation');
   return {scope:current?'RECENT_RELATIVE_TO_CALLER_ROOT':'HISTORICAL_ONLY',
