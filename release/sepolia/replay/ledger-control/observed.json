@@ -1,0 +1,39 @@
+{
+  "scope": "EXTERNAL_TESTNET_STORAGE_CONTROL_ONLY",
+  "ethereum": {
+    "chain": 11155111,
+    "height": 12351158,
+    "timestamp": 1797446100,
+    "hash": "0x704e05ead4112ad3cdbcc42c33c677962fa7d85e09c81af6cd5495b3b88d780a",
+    "root": "0xabcfd2fb9973cf17627807f14f676375c96ff4703ef3b655a25144d0fd8e9da2"
+  },
+  "base": {
+    "chain": 84532,
+    "height": 72698795,
+    "timestamp": 1797461627,
+    "hash": "0xbb06702dc83ddf5851640f0f489f48c92b38484006b50c2d39346398d0121ce8",
+    "root": "0x64bc327610a6ce24afb38b9a1d7a9029348b5786722fb12d08816b0e60f79267"
+  },
+  "profiles": 77,
+  "proofBatches": 22,
+  "slots": 468,
+  "sha256OfCheckedSlotPairs": "6dc4c7959fe2bdc1bf76e89ad8989c00539cf467f9fc06edd7890d3db777eff2",
+  "readers": [
+    "JavaScript",
+    "Geth"
+  ],
+  "ethereumLedgerWithShares": 0,
+  "baseLedgerWithShares": 74,
+  "baseLedgerWithUnits": 74,
+  "emptyBaseNames": 17,
+  "emptyBaseHolders": 4,
+  "matchingNames": 60,
+  "matchingOwners": 73,
+  "positiveWithMatchingNameAndOwner": 60,
+  "observationGapSeconds": 15527,
+  "baseConsensusFinalityProved": false,
+  "crossChainOwnershipProved": false,
+  "communityCawHistoryRecovered": false,
+  "independentFundedCustody": false,
+  "authorityRestored": false
+}
