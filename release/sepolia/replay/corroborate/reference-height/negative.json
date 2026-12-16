@@ -1,0 +1,32 @@
+{
+  "scope": "HISTORICAL_SEPOLIA_PILOT_PROJECTION",
+  "packet": "a7f937649f85fc9a52697c140892db202c5d72b2ef64c38cd3fd285e1ef44da7",
+  "control": "original passed before and after",
+  "refused": [
+    "network",
+    "root",
+    "height",
+    "differentPath",
+    "extraHeader",
+    "missingHeader",
+    "firstState",
+    "lastState",
+    "missingHop",
+    "extraHop",
+    "contract",
+    "index",
+    "historyBranch",
+    "blockAnswer",
+    "payer",
+    "payerBalance",
+    "payerNonce",
+    "accountProof",
+    "unrelatedSlots",
+    "missingProjection",
+    "extraProjection",
+    "substitute",
+    "reorder",
+    "differentAbsentBranch",
+    "approval"
+  ]
+}

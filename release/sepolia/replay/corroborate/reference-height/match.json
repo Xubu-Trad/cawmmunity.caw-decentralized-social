@@ -1,0 +1,61 @@
+{
+  "commonResult": {
+    "schema": "caw/sepolia/by-height/1",
+    "network": 11155111,
+    "checkpoint": "f337a9fdf51ee43f36d8bd2ac0af4902000daa113055a22677d74e159cac42e6",
+    "height": 12342872,
+    "route": [
+      12350530,
+      12342872
+    ],
+    "blockHash": "0x3e2d1e84e99e238d525540c96af0e319ab5c6a4662c5ad7a0da9aa8ec70fb146",
+    "stateRoot": "0xc900f05d4f0d51d1ce09f40b3fadb8e9b4052f5c848d0c29c56acd5fd48f88b0",
+    "timestamp": 1797338580,
+    "account": {
+      "address": "0x96a410ea1f13b954a8657ae9fe32c4eb8d6a7cd0",
+      "exists": true,
+      "wei": "2500000000000000000",
+      "nonce": "0",
+      "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+    },
+    "targets": [
+      {
+        "role": "TestCaw",
+        "address": "0xa5c79cd801a0b0461663056a5fbf332606847c04",
+        "exists": false,
+        "codeHash": null
+      },
+      {
+        "role": "CawUsernameRegistration",
+        "address": "0xe6e980ef2d2949ce976dc6efcd8d81e6f240b6be",
+        "exists": false,
+        "codeHash": null
+      },
+      {
+        "role": "FundedNames",
+        "address": "0x77e8268a8627294f3d953b797526d21a03d33886",
+        "exists": false,
+        "codeHash": null
+      }
+    ],
+    "accountProofs": 4,
+    "historyProofs": 1,
+    "scope": "HISTORICAL_SEPOLIA_PILOT_PROJECTION",
+    "independentCustody": false,
+    "initialTrustEstablished": false,
+    "fundedUsernameRecovered": false,
+    "signingEnabled": false,
+    "currentBalanceProven": false,
+    "spendingApprovedWei": "0",
+    "publicTransactions": false
+  },
+  "observedSlot": 11808672,
+  "historicalOnly": true,
+  "packets": [
+    "a7f937649f85fc9a52697c140892db202c5d72b2ef64c38cd3fd285e1ef44da7",
+    "710f3b559fb6d02583efc14ef46be90c7a33f8bef7b42e2a5e7c8f047ffb673c"
+  ],
+  "decodedAgreement": true,
+  "independentOperationEstablished": false,
+  "initialTrustEstablished": false
+}
