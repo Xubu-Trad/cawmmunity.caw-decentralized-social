@@ -1,0 +1,696 @@
+{
+  "scope": "SYNTHETIC_SEQUENTIAL_RESERVATIONS",
+  "sourceComment": "7790616213",
+  "actualHistoricalSplit": false,
+  "actualCharges": false,
+  "validDeploymentOrderTested": false,
+  "transactionInclusionProven": false,
+  "signingEnabled": false,
+  "approvedWei": "0",
+  "samples": [
+    {
+      "block": 12342843,
+      "limit": 200000000,
+      "used": 174814740,
+      "simultaneous": "NO_SPLIT"
+    },
+    {
+      "block": 12342872,
+      "limit": 199999428,
+      "used": 129462480,
+      "simultaneous": "ALL_SPLITS"
+    }
+  ],
+  "rows": [
+    {
+      "role": "TestCaw",
+      "limit": 4966000,
+      "execution": 1000000,
+      "state": 400000
+    },
+    {
+      "role": "CawUsernameRegistration",
+      "limit": 11882000,
+      "execution": 1000000,
+      "state": 600000
+    },
+    {
+      "role": "FundedNames",
+      "limit": 19308000,
+      "execution": 4000000,
+      "state": 2000000
+    },
+    {
+      "role": "FundedWallet",
+      "limit": 33704000,
+      "execution": 12000000,
+      "state": 5000000
+    }
+  ],
+  "labels": [
+    "execution-heavy",
+    "state-heavy",
+    "both",
+    "joint-peak",
+    "one-below-execution",
+    "state-peak",
+    "one-below-state",
+    "later-both"
+  ],
+  "passed": [
+    8,
+    0,
+    0,
+    24,
+    0,
+    24,
+    0,
+    24
+  ],
+  "permutations": [
+    {
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "peak": {
+        "execution": 22777216,
+        "state": 36704000,
+        "executionAt": 4,
+        "stateAt": 4,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "peak": {
+        "execution": 30777216,
+        "state": 34704000,
+        "executionAt": 4,
+        "stateAt": 3,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "peak": {
+        "execution": 22777216,
+        "state": 36704000,
+        "executionAt": 4,
+        "stateAt": 4,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "peak": {
+        "execution": 28882000,
+        "state": 36104000,
+        "executionAt": 4,
+        "stateAt": 3,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "peak": {
+        "execution": 30777216,
+        "state": 34104000,
+        "executionAt": 4,
+        "stateAt": 2,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "peak": {
+        "execution": 29777216,
+        "state": 34104000,
+        "executionAt": 3,
+        "stateAt": 2,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "peak": {
+        "execution": 22777216,
+        "state": 36704000,
+        "executionAt": 4,
+        "stateAt": 4,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "peak": {
+        "execution": 30777216,
+        "state": 34704000,
+        "executionAt": 4,
+        "stateAt": 3,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "peak": {
+        "execution": 22777216,
+        "state": 36704000,
+        "executionAt": 4,
+        "stateAt": 4,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "peak": {
+        "execution": 21966000,
+        "state": 36304000,
+        "executionAt": 4,
+        "stateAt": 3,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "peak": {
+        "execution": 30777216,
+        "state": 34304000,
+        "executionAt": 4,
+        "stateAt": 2,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "peak": {
+        "execution": 29777216,
+        "state": 34304000,
+        "executionAt": 3,
+        "stateAt": 2,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "peak": {
+        "execution": 22777216,
+        "state": 36704000,
+        "executionAt": 4,
+        "stateAt": 4,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "peak": {
+        "execution": 28882000,
+        "state": 36104000,
+        "executionAt": 4,
+        "stateAt": 3,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "peak": {
+        "execution": 22777216,
+        "state": 36704000,
+        "executionAt": 4,
+        "stateAt": 4,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "peak": {
+        "execution": 21966000,
+        "state": 36304000,
+        "executionAt": 4,
+        "stateAt": 3,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "peak": {
+        "execution": 28882000,
+        "state": 35704000,
+        "executionAt": 4,
+        "stateAt": 2,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "peak": {
+        "execution": 27882000,
+        "state": 35704000,
+        "executionAt": 3,
+        "stateAt": 2,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "peak": {
+        "execution": 30777216,
+        "state": 33704000,
+        "executionAt": 4,
+        "stateAt": 1,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "peak": {
+        "execution": 29777216,
+        "state": 33704000,
+        "executionAt": 3,
+        "stateAt": 1,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "peak": {
+        "execution": 30777216,
+        "state": 33704000,
+        "executionAt": 4,
+        "stateAt": 1,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "peak": {
+        "execution": 29777216,
+        "state": 33704000,
+        "executionAt": 3,
+        "stateAt": 1,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "peak": {
+        "execution": 28882000,
+        "state": 33704000,
+        "executionAt": 4,
+        "stateAt": 1,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "peak": {
+        "execution": 28777216,
+        "state": 33704000,
+        "executionAt": 2,
+        "stateAt": 1,
+        "chargedE": 18000000,
+        "chargedS": 8000000
+      },
+      "outcomes": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    }
+  ]
+}

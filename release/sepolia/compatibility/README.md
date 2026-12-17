@@ -75,7 +75,7 @@ cmp "$p/capacity.json" "$out/pools.json"
 (cd release/sepolia/replay/geth && GOWORK=off GOPROXY=off GOTOOLCHAIN=local CGO_ENABLED=0 go run -mod=readonly ../../compatibility/pools.go) < "$out/pools.json"
 ~~~
 
-[The Geth comparison](pools.go) checks the same 30 synthetic reservations. The result digest is `bda0c8fa2486658095d9c7c34ef6e6e68edf8bc2f82d848ffdcbe5cd5a5250a2`.
+[The Geth comparison](pools.go) checks the same 30 synthetic reservations. SHA-256 of `capacity.json` (the input file to the comparison) is `bda0c8fa2486658095d9c7c34ef6e6e68edf8bc2f82d848ffdcbe5cd5a5250a2`.
 
 ## Fresh reads of the historical state
 
@@ -90,3 +90,29 @@ node "$p/proof-cases.mjs" "$out/one.json"
 On 16 December ethPandaOps returned the four proofs twice. Both complete packets had SHA-256 `fb2721e9fab4c980f3dad55125633911ba4eae8bdd76932c7c5ce64f7a6370e2`. The ten deliberately altered inputs failed. A reader with different JSON field order can produce a different file digest even when the proofs verify. [Provider results](read-results.jsonl) retain the two unsuccessful paths. Tenderly and PublicNode both returned the matching header and failed on the first historical proof. Try `tenderly` and `publicnode` separately to see whether availability changes.
 
 A single responding source is useful for reproducing account data. It cannot establish independent custody. The comparison concerns historical state under the previously selected hash. Current balances, public inclusion, independent initial trust and all public acceptance checks remain open.
+
+## When can a different order fit?
+
+[ahdmesh’s sequential observation](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/87#issuecomment-7790616213) gives a counterexample to treating `NO_SPLIT` as a veto on every ordering. For each resource separately, take the largest sum of previous charges plus the current reservation. The two maxima can occur at different steps. The charges below are hypothetical.
+
+| Proposal | Execution charged | State charged |
+| --- | ---: | ---: |
+| TestCaw | 1,000,000 | 400,000 |
+| CawUsernameRegistration | 1,000,000 | 600,000 |
+| FundedNames | 4,000,000 | 2,000,000 |
+| FundedWallet | 12,000,000 | 5,000,000 |
+
+Of the 24 abstract orders at the 12,342,843 observation, eight fit with only execution at the measured scalar, zero with only state there and zero with both there. In table order, execution needs 22,777,216. Moving the last item to the front raises it to 30,777,216. Available execution room in that example is 25,185,260. At the later observation all 24 fit even with both resources at the measured scalar.
+
+The [reader](sequential.mjs) and [Geth gas pool](sequential/check.go) agree in 192 comparisons. These include the reviewer’s 120, plus 24 at the state peak, 24 one unit below it and 24 at the second observation. An exhaustive two-item test also compares 41,209 small inputs with direct subtraction. The Go harness uses the same Geth dependency as the previous comparison. The study does not model creation dependencies, actual historical charges, usable deployment order, fees or inclusion.
+
+~~~sh
+p=release/sepolia/compatibility
+out=$(mktemp -d)
+node --test "$p/capacity.test.mjs" "$p/sequential.test.mjs"
+node "$p/sequential.mjs" > "$out/sequential.json"
+cmp "$p/sequential.json" "$out/sequential.json"
+(cd release/sepolia/replay/geth && GOWORK=off GOPROXY=off GOTOOLCHAIN=local CGO_ENABLED=0 go run -mod=readonly ../../compatibility/sequential/check.go) < "$out/sequential.json"
+~~~
+
+The [sequential JSON](sequential.json) has SHA-256 `28a89798c0c45dae8d46c01daa075201da2a4c5ea86e47b851a5ad1689aabddf`. On 17 December UTC the local ethPandaOps read matched the earlier four-proof packet file digest and all ten altered inputs failed. Tenderly and PublicNode still stopped at the first proof here. The reviewer independently verified recorded proofs and reported no fresh set from their environment. Both observations stand. This does not change the release decision.
