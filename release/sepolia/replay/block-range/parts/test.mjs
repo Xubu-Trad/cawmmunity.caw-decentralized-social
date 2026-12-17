@@ -8,6 +8,9 @@ import {tmpdir} from 'node:os';
 import {resolve,join} from 'node:path';
 import {readFileSync,writeFileSync,rmSync,mkdtempSync,mkdirSync,renameSync,symlinkSync} from 'node:fs';
 import {localArchive} from '../collect.mjs';
+import {fromPieces,split} from '../../fragments/funded.mjs';
+import {MissingPiece} from '../../fragments/store.mjs';
+import {open} from './browse.mjs';
 import {executable} from '../tip.mjs';
 import {assemble,recover,Missing} from './join.mjs';
 import {blocks,proofs,readRecord,proofFile} from './capture.mjs';
@@ -139,6 +142,26 @@ try{
   assert.equal(selected.Verified.escrow,'0');
   assert.equal(measured.names.nightjar.owner,after.owner);
   assert.equal(measured.names.nightjar.posts[0].Writer,before.owner);
+  // Exercise the real fragmented receiver on the same stopped-source trial.
+  // No username is selected until after the reconstructed binary files match.
+  const proofFiles=plan.request.targets.map((addr,i)=>join(i<2?one:two,proofFile(170,addr)));
+  const pieces=split(proofFiles,3);
+  const sliced=await fromPieces(...reader,parts,pieces.slice().reverse(),folder('fragmented'));
+  for(const key of ['blocksSha256','nodesSha256','endReport'])assert.equal(sliced[key],answer[key]);
+  const rebuilt=open(checker,lock,folder('fragmented'),170,tip,97);
+  assert.equal(rebuilt.evidence.selected,'DERIVED_BY_REPLAY');
+  assert.equal(rebuilt.account('nightjar').owner,after.owner);
+  assert.equal(rebuilt.find('@nightjar')[0].author,before.owner);
+  const terminal=open(checker,lock,folder('fragmented'),170,tip,170);
+  assert(terminal.evidence.directProofAtSelection);
+  for(let i=0;i<3;i++){
+    const bad=folder('missing-'+i);
+    await assert.rejects(fromPieces(...reader,parts,pieces.filter((_,k)=>k!==i),bad),
+      err=>err instanceof MissingPiece&&err.kind==='node');
+    assert.throws(()=>readFileSync(join(bad,'complete.json')));
+  }
+  assert.equal(servers.size,0);
+
   // Withheld roots do not participate in reconstruction, account selection or
   // normalization. The only direct earlier lookup happens after the above.
   const direct=executable(checker,lock,'--rlp',170,tip,97,withheld,input);

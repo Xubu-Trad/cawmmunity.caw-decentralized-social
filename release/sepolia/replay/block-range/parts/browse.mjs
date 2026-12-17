@@ -6,6 +6,7 @@ import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {basis} from './evidence.mjs';
 import {executable} from '../tip.mjs';
 import {readBytes,pathOf,hash,height} from './capture.mjs';
 
@@ -64,7 +65,7 @@ export function open(reader,lock,folder,end,tip,at){
     externalCustodyProved:false,publicFinality:false
   };
   return {
-    info,
+    info,evidence:basis(answer,at,end,tip),
     account(name){
       const selected=accounts.get(name);
       assert(selected,'no such name in recovered state');
@@ -87,7 +88,7 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
     const [reader,lock,dir,end,tip,at,mode='report',...data]=process.argv.slice(2);
     assert(/^\d{1,4}$/.test(end)&&/^\d{1,4}$/.test(at));
     const results=open(reader,lock,dir,+end,tip,+at);
-    const response={...results.info};
+    const response={...results.info,evidence:results.evidence};
     if(mode==='report')assert.equal(data.length,0);
     else{
       assert(['account','find','post'].includes(mode)&&data.length===1);

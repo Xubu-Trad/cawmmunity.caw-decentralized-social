@@ -4,6 +4,14 @@ An archive can disappear halfway through an export. Keep the valid records and a
 
 **Current limit.** Both funded histories below came from one operator. No independently operated archive of the same Community.CAW chain has been demonstrated. The public Sepolia check demonstrates that independent sources can supply the input format. The historical Sepolia blocks do not contain these local trials.
 
+## What the final proof binds
+
+[ahdmesh's second review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/88#issuecomment-7789401995) distinguishes choosing a username after collection from recovering an arbitrary application. This collection is name-independent. The four deployments in blocks 1–4, trial clock, chain, height bound and pinned program lock remain specific to these trials. The reader takes the tip from the caller and cannot certify its origin.
+
+The CLI now prints an `evidence` field with each report, account, post or search result. Only the four terminal account proofs bind the trial's storage roots, which include touched zero-valued slots. The zero-omitting roots are internal comparisons. For an earlier selection both representations are derived through replay. Seeing equal root bytes does not upgrade their provenance. `differentAtSelection` and `differentAtEnd` identify the contracts where representation matters. The historical aggregate digests remain unchanged in format.
+
+If an archive retained fragments of account proofs, use the [offline repair procedure](../../fragments/README.md). Its public five-path comparison also runs without a trial archive. Do not publish raw trial data.
+
 ## First check for someone without a trial archive
 
 Use the [offline build](../ORDINARY.md#build-offline) for `out/decode` and `out/check`. It sets `d`, `lock` and `out` from the repository root. The programs use Node 24 on a POSIX filesystem. Only the explicitly named capture steps read from providers.

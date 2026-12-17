@@ -1,0 +1,65 @@
+{
+  "scope": "SAVED_SEPOLIA_PROOFS_AND_CODE",
+  "height": 12351158,
+  "stateRoot": "0xabcfd2fb9973cf17627807f14f676375c96ff4703ef3b655a25144d0fd8e9da2",
+  "programBytes": [
+    83,
+    97
+  ],
+  "programHashes": [
+    "0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d",
+    "0xf57acd40259872606d76197ef052f3d35588dadf919ee1f0e3cb9b62d3f4b02c"
+  ],
+  "results": [
+    {
+      "source": "publicnode",
+      "paths": 5,
+      "nodeOccurrences": 66,
+      "uniqueNodes": 38,
+      "expandedBytes": 27324,
+      "uniqueBytes": 14288,
+      "dependencyCounts": {
+        "1": 29,
+        "4": 8,
+        "5": 1
+      },
+      "failedPaths": 66,
+      "restoredPaths": 66,
+      "codeDependencies": {
+        "1": 2,
+        "4": 2
+      },
+      "splitSourcePaths": 0,
+      "combinedPaths": 5,
+      "duplicateAndReverseOrderMatched": true,
+      "wrongRootRefused": true
+    },
+    {
+      "source": "panda",
+      "paths": 5,
+      "nodeOccurrences": 66,
+      "uniqueNodes": 38,
+      "expandedBytes": 27324,
+      "uniqueBytes": 14288,
+      "dependencyCounts": {
+        "1": 29,
+        "4": 8,
+        "5": 1
+      },
+      "failedPaths": 66,
+      "restoredPaths": 66,
+      "codeDependencies": {
+        "1": 2,
+        "4": 2
+      },
+      "splitSourcePaths": 0,
+      "combinedPaths": 5,
+      "duplicateAndReverseOrderMatched": true,
+      "wrongRootRefused": true
+    }
+  ],
+  "trustedRootEstablished": false,
+  "independentCustodyEstablished": false,
+  "executionPerformed": false,
+  "fundedRecoveryPerformed": false
+}
