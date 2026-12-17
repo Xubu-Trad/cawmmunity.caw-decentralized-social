@@ -93,3 +93,18 @@ TEST_URL=http://127.0.0.1:31418 python3 "$d/text-scale.py" "$NEW_TEXT_GUIDE"
 ~~~
 
 The [builder](build.mjs) compiles the changes into each actual Worker. The [inventory tests](inventory.test.mjs) recalculate file counts, uncompressed bytes and SHA-256 sums from each website and compare them against the pair. Use `preview/SHA256SUMS.cawmmunity.tech` or `preview/SHA256SUMS.cawmmunity.codes` for a single website. The file `preview/SHA256SUMS` contains the union. Never substitute the paired hash for a site-specific one.
+
+## A reader who left the previous edition open
+
+An older Journal renders every returned caption as an inline JPEG, even when the new edition would wait for a deliberate play action. An older tab now receives its post text and only the consecutive JPEG captions before the first clip. Later images keep their original positions for current readers. Filtering out a clip and shifting the remaining indices could make an image request point to a recording. Reload the sending page to see the full mixed gallery. Save any unsent draft first. A fresh sign-in is required before posting from the current edition.
+
+[Run both Workers](continuity.test.mjs) with synthetic names in **one disposable in-memory database** created from the older migration files. The [test adapter](example-db.mjs) is also used by the loopback preview. With the sample clips and the two local release roots defined above, run
+
+~~~sh
+READING13="$READING13" READING_PAIR="$NEW_OUTPUT" CAW_SAMPLES="$CAW_SAMPLES" \
+  node --test "$d/continuity.test.mjs" "$d/inventory.test.mjs" "$d/isolation.test.mjs" "$d/media.test.mjs"
+~~~
+
+On 17 December 2026 UTC, Node 24 reported 22 passes including nested tests. The exercise checked two original profile exports, a portrait, an old image, a reply, a follow, a like, a reCAW and a new photo–sound–photo reply. A fresh Worker module read the existing test database, repeated the same submission without duplicating it and removed a test reply while preserving the other author's export. This is a code restart in one process. A hosted restore and separate signed-in browsers require their own evidence.
+
+**Rollback boundary.** Preserve the live records, identities, schema and moderation choices. Restore a previously verified media-aware and session-aware service with a compatible presentation. After mixed attachments exist, the pre-media Worker can mislabel a clip as JPEG. Do not restore that Worker over current records or replace the database to reverse a presentation change. Keep a verified compatible fallback before opening publication.

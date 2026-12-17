@@ -2,9 +2,8 @@
 // Fictional visitors only. No persistent accounts, cookies from the public
 // site, remote sign-in, remote calls, or connection to a hosted database.
 import {createServer} from 'node:http';
-import {DatabaseSync} from 'node:sqlite';
+import {exampleDB} from './example-db.mjs';
 import {randomUUID} from 'node:crypto';
-import {readFileSync,readdirSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {once} from 'node:events';
@@ -14,44 +13,7 @@ const [dir,port='0',site='tech']=process.argv.slice(2);
 assert(dir && /^\d{1,5}$/.test(port) && ['tech','codes'].includes(site));
 const root=resolve(dir,'cawmmunity.'+site), origin='https://cawmmunity.'+site;
 const {default:worker}=await import(pathToFileURL(join(root,'dist/server/index.js')));
-const conn=new DatabaseSync(':memory:');
-conn.exec('PRAGMA foreign_keys=ON');
-if (site==='tech') for (const name of readdirSync(join(root,'drizzle')).sort()) {
-  assert(/^\d+_[a-z_]+\.sql$/.test(name));
-  conn.exec(readFileSync(join(root,'drizzle',name),'utf8'));
-}
-const DB={
-  prepare(sql) {
-    // node:sqlite handles numbered placeholders differently from D1.
-    let last=0;
-    const order=[];
-    const text=sql.replace(/\?(\d*)/g,(_,n)=>{
-      const num=n?Number(n):last+1;
-      order.push(num-1);
-      last=Math.max(num,last);
-      return '?';
-    });
-    const prepared=conn.prepare(text);
-    return {bind(...args) {
-      assert.equal(args.length,last);
-      const values=order.map(i=>args[i]);
-      return {
-        first:async()=>prepared.get(...values)??null,
-        all:async()=>({results:prepared.all(...values)}),
-        run:async()=>({meta:prepared.run(...values)})
-      };
-    }};
-  },
-  async batch(items) {
-    conn.exec('BEGIN');
-    try {
-      const result=[];
-      for (const item of items) result.push(await item.run());
-      conn.exec('COMMIT');
-      return result;
-    } catch (e) {conn.exec('ROLLBACK');throw e;}
-  }
-};
+const {conn,DB}=exampleDB(root,site);
 const PEOPLE=['nightferry','willowink','paperlantern','reedflute'];
 const visitor=name=>'fictional-loopback-'+name;
 const enc=new TextEncoder();

@@ -144,8 +144,20 @@ export async function flockAPI(request, db) {
       const more = result.results.length > 25;
       const entry = ({photo_labels,...post}) => {
         const labels=JSON.parse(photo_labels);
-        // Preserve the existing array of caption strings. Legacy rows have
-        // no integrity claims. Never download full media to list a feed.
+        // An already-open Reading 13 tab requests every caption as an inline
+        // JPEG. Offer only its JPEG prefix. Filtering out a middle clip would
+        // silently renumber the remaining URLs. Preserve the body unchanged.
+        if (!fresh || !request.headers.has('X-CAW-View')) {
+          const photos=[];
+          for (const item of labels) {
+            if (typeof item==='string') photos.push(item);
+            else if (item?.kind==='jpg') photos.push(item.alt);
+            else break;
+          }
+          return {...post,photos};
+        }
+        // Keep old string captions without inventing a digest. A current
+        // reader gets all original indices, never clip bytes on a feed read.
         return {...post,photos:labels.map(m=>typeof m==='string'?m:m.alt),
           media:labels.map(m=>typeof m==='string'?null:m)};
       };
