@@ -121,6 +121,30 @@ export async function deletions(observer,base,log=()=>{},review=[]){
   }finally{rmSync(work,{recursive:true,force:true})}
 }
 
+// Narrow execution path for a reader evaluating the last sibling from #96.
+// No variant is considered until prepare() accepts the complete second block.
+// The production planner still needs every selected path. This creates no
+// reduced witness cache or executable, and never reads a prior verdict.
+export async function lastSibling(observer,base,log=()=>{},review=[]){
+  const api=await modules(observer);
+  const binary=selectBinary(api.reviewedBinary,review);
+  const work=scratch();
+  try{
+    const block=12333044,tools=api.drivers(work);
+    const p=await prepare(block,join(base,String(block)));
+    assert.deepEqual(p.plan.map(x=>x.path),['ad0','a59d','6c','a3']);
+    const rows=[];
+    for(const mask of [15,7,14,6]){
+      const row=run(p,p.subset(mask),api,tools,binary);
+      log(block,row);
+      rows.push(row);
+    }
+    const result={block,hash:p.data.header.hash,requestRoot:p.full.requestRoot,plan:p.plan,rows};
+    return {scope:'HISTORICAL_A3_COMPARISON_ONLY',binary,result,
+      initialTrustEstablished:false,independentOperator:false,standardPlanChanged:false,publicActivation:false};
+  }finally{rmSync(work,{recursive:true,force:true})}
+}
+
 if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   try{
     const {paths,review}=splitReview(process.argv.slice(2),true);

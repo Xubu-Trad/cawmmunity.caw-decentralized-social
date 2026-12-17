@@ -232,3 +232,27 @@ node "$a/compare.mjs" "$out/extended.json" "$out/storage.json" "$out/subsets.jso
 ## Report results without overstating them
 
 See [the measured results](RESULTS.md) and the [independent evidence requirements](../operator/EVIDENCE.md). Report the code revision, operator, system, source ownership, overlap, acquisition dates, failures, skipped stages and both ordered digests. Distinguish a proof received from an endpoint from one synthesized using its committed trie nodes. Identify the authenticated source and age of any starting point separately. No run here can make a public CAW release, current checkpoint, private account recovery or funding decision.
+
+## Recheck the single omission from the independent review
+
+[The fifth review on #96](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/96#issuecomment-7791788707) distinguished reported checks from independently running the second payload without `a3`. The shorter [four-case command](a3.mjs) starts by rebuilding the **complete** canonical input. It then tests both settings of the `a3` bit with and without the necessary `ad0` neighbor. It runs the entire block on each case. The policy for the ordinary planner is unchanged.
+
+Follow the environment above including all three locked JavaScript installations, the independently checked observer and the reviewed native engine. You can use [the shared dictionary](../fragments/shared/README.md) to create `READY` from both sets of four base records. From the repository root, supply the parent directory of `12333044` as `READY`.
+
+~~~sh
+a=release/sepolia/replay/archive-recovery
+node --test "$a"/a3.test.mjs "$a"/deletions.test.mjs "$a"/review.test.mjs
+node "$a/a3.mjs" "$OBSERVER" "$READY" > "$out/a3.json"
+cmp "$out/a3.json" "$a/a3-result.json"
+~~~
+
+The observer review flag described above also applies to `a3.mjs`. A different approved engine binary will change the binary digest in the result. Compare the digest separately and keep the mismatch. The execution path never imports the results. The reporting predicate and its tests cannot establish execution on their own.
+
+| Mask | ad0 | a3 | Geth, EELS, Ethrex | Receipt result |
+| ---: | --- | --- | --- | --- |
+| 15 | included | included | accepted | 117, including 3 reverted |
+| 7 | included | omitted | accepted | same ordered and gas reports |
+| 14 | omitted | included | rejected | Geth identified ad0 |
+| 6 | omitted | omitted | rejected | Geth identified ad0 |
+
+[Four observed runs](a3-result.json) on 17 December 2026 UTC matched the corresponding entries from the [24-case experiment](observed.json). These used freshly restored files from [681a3d0](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/681a3d00d8bd86e3972d2b1193db37a1055e2bc2/release/sepolia/replay/fragments/shared). All four included `a59d` and `6c`. Receipt comparisons are between Geth and EELS. Ethrex checks the payload only. These are repeated observations by one operator on the same historical block. They add zero unique receipts and give no general permission to omit a sibling. Timeouts, absent dependencies or unclassified errors leave the run incomplete.

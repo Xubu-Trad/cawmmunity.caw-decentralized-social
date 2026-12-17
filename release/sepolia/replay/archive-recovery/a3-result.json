@@ -1,0 +1,133 @@
+{
+  "scope": "HISTORICAL_A3_COMPARISON_ONLY",
+  "binary": "bb40d59c656bb707fcbd146fd2eb2d1e6a5b8792f24618fa8188517cb5defeaf",
+  "result": {
+    "block": 12333044,
+    "hash": "0xb15385f8e82e943ef3bc0d79d754b78daf1d172f109715ff2a5bbf43565c17c4",
+    "requestRoot": "0xfce11d927f03e9c4471920cf61829a3c784f4431685bf5d10d936bc8b9c9226f",
+    "plan": [
+      {
+        "address": "0xc29f28eb1f8e64733f0c95d24fb9aab9517370b7",
+        "hash": "0x19f3e52f125ad9257254554e486464a6d6db4939658db28f057d44fa45c88a48",
+        "path": "ad0",
+        "key": "0x0000000000000000000000000000000000000000000000000000000000000939"
+      },
+      {
+        "address": "0xdafbbe645dd77c8ec08abb58fa5a9436c1c4422e",
+        "hash": "0x79c047bf01927fae076ecf59e011a43569749328c2113322c66256bdc41f3c27",
+        "path": "a59d",
+        "key": "0x0000000000000000000000000000000000000000000000000000000000006a3f"
+      },
+      {
+        "address": "0xc29f28eb1f8e64733f0c95d24fb9aab9517370b7",
+        "hash": "0x7e35c8e2cfc957f89cfa8e2a179477f28cd8dcfae66809acc1ffb461f813e572",
+        "path": "6c",
+        "key": "0x00000000000000000000000000000000000000000000000000000000000000e7"
+      },
+      {
+        "address": "0xc29f28eb1f8e64733f0c95d24fb9aab9517370b7",
+        "hash": "0x8b80e90907592819ccf3995df0de957edea894cd42b77cce30e48c720e5272df",
+        "path": "a3",
+        "key": "0x0000000000000000000000000000000000000000000000000000000000000182"
+      }
+    ],
+    "rows": [
+      {
+        "mask": 15,
+        "included": [
+          "ad0",
+          "a59d",
+          "6c",
+          "a3"
+        ],
+        "inputSha256": "80291bf1cebe4ddfbdc0ec9588e08c54ec5282a54a8d858aa0ab40dd3a60abe1",
+        "geth": true,
+        "eels": true,
+        "ethrex": true,
+        "receipts": {
+          "matched": 117,
+          "successful": 114,
+          "reverted": 3,
+          "logs": 343,
+          "executionGas": "18720599",
+          "stateGas": "12368520",
+          "cumulativeGas": "30341116",
+          "blockGas": "18720599",
+          "countsByType": [
+            15,
+            1,
+            80,
+            21,
+            0
+          ],
+          "orderedSha256": "cb6383edc94c1e7c419d775cc64f9673ba4d8ab838c1135912a17bd13b943423",
+          "consensusReceiptsVerified": true,
+          "gasRowsSha256": "36911ddb0dd49823fb9b2e0f71e9f05a1fbfdf97be71d3758f9e7be87a04d071",
+          "independentlyComputedCharges": true
+        }
+      },
+      {
+        "mask": 7,
+        "included": [
+          "ad0",
+          "a59d",
+          "6c"
+        ],
+        "inputSha256": "7a9eeca78722e7a19b11ca9d8c18dc33230688286f5c20fab5600f71f91f27b6",
+        "geth": true,
+        "eels": true,
+        "ethrex": true,
+        "receipts": {
+          "matched": 117,
+          "successful": 114,
+          "reverted": 3,
+          "logs": 343,
+          "executionGas": "18720599",
+          "stateGas": "12368520",
+          "cumulativeGas": "30341116",
+          "blockGas": "18720599",
+          "countsByType": [
+            15,
+            1,
+            80,
+            21,
+            0
+          ],
+          "orderedSha256": "cb6383edc94c1e7c419d775cc64f9673ba4d8ab838c1135912a17bd13b943423",
+          "consensusReceiptsVerified": true,
+          "gasRowsSha256": "36911ddb0dd49823fb9b2e0f71e9f05a1fbfdf97be71d3758f9e7be87a04d071",
+          "independentlyComputedCharges": true
+        }
+      },
+      {
+        "mask": 14,
+        "included": [
+          "a59d",
+          "6c",
+          "a3"
+        ],
+        "inputSha256": "0a16fc97768294bfbd16b784e6a5d54262a6348d6597e2d7e80b396b36bb78af",
+        "missing": "ad0",
+        "geth": false,
+        "eels": false,
+        "ethrex": false
+      },
+      {
+        "mask": 6,
+        "included": [
+          "a59d",
+          "6c"
+        ],
+        "inputSha256": "2f2ae8dc5d85e5855bcbc06141e60f4d19542fbd10e365d6b4c6ecd53d457328",
+        "missing": "ad0",
+        "geth": false,
+        "eels": false,
+        "ethrex": false
+      }
+    ]
+  },
+  "initialTrustEstablished": false,
+  "independentOperator": false,
+  "standardPlanChanged": false,
+  "publicActivation": false
+}
