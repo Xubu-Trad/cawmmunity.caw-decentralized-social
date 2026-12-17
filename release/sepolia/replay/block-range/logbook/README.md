@@ -16,7 +16,7 @@ node "$d/verify.mjs" example
 node --test "$d"/*.test.mjs "$d"/../state/*.test.mjs
 ~~~
 
-Compare the [aggregate answer](results/example.json). Expect 12 headers, 17 receipts, one revert, two names and two posts, plus six refusals and two successful repairs. These [inputs](example) are **invented**. Their receipt roots and two storage snapshots were constructed in a separate Python implementation. Earlier state and transaction roots are placeholders. No transaction was signed, executed or broadcast to create the example.
+Compare the [aggregate answer](results/example.json). Expect 12 headers, 17 receipts, one revert, two names and two posts, plus six refusals and two successful repairs. These [inputs](example) are **invented**. Their receipt roots and two storage snapshots were constructed in a separate Python implementation. The state roots for blocks 1–10 are placeholders. At 11 and 12 we build actual example state tries. All 11 non-empty transaction roots, **including block 12**, and all 17 transaction hashes are invented labels. Block 11 has an empty transaction trie. [Two regression checks](example-scope.test.mjs) reproduce these boundaries and the unit conversion. No transaction was signed, executed or broadcast to create the example.
 
 Try a private query with the **example pins only**. The returned text is data and must never be evaluated or inserted as HTML.
 
@@ -29,7 +29,7 @@ for point in 11 12; do
 done
 ~~~
 
-Try `fern` with the same three files. In this exercise `mist` changes hands between 11 and 12. Its 51,900 units of credit already include the 5,400 pending units. Its 100 staked units and its original writer are unchanged. Direct income and rewards describe the account and must never be added again to the credit. All quantities in the output use integer base units.
+Try `fern` with the same three files. In this exercise `mist` changes hands between 11 and 12. One whole test unit equals 10¹⁸ integer base units. The 51,900 in credit is `51900000000000000000000` base units, including 5,400 whole units pending plus 46,500 already credited. Its 100 whole units staked are separate and the original writer is unchanged. Direct income and rewards describe the account and must never be added again to the credit. All quantities in the output use integer base units.
 
 ## Independent run on a retained local trial
 
