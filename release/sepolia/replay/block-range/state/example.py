@@ -55,6 +55,10 @@ def test_world(roles, epoch):
     post = hash32(word(11155111) + word(program) + word(1) + a + word(1) + hash32(body.encode()))
     at = mapping(post, 12)
     pool.update({at: int.from_bytes(a, "big"), plus(at, 1): old, plus(at, 2): 1})
+    return world(roles, token, registry, pool, [[hx(a), "1", body]])
+
+
+def world(roles, token, registry, pool, entries):
     db = Trie(secured=True, default=None)
     branch = [b""] * 17
     accounts, nodes = [], []
@@ -72,7 +76,7 @@ def test_world(roles, epoch):
     top = rlp.encode(branch)
     need(hash32(top) == root(db), "world trie")
     nodes.append(hx(top))
-    return root(db), [SCHEMA, [], sorted(nodes), accounts, [[hx(a), "1", body]]]
+    return root(db), [SCHEMA, [], sorted(nodes), accounts, entries]
 
 
 def build():

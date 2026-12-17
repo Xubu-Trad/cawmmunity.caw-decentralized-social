@@ -4,6 +4,8 @@ What does a reader need if the builder's site has disappeared and nobody will se
 
 The **reader** can run offline with Node 24 alone. Preparing new files with the supplied Python exporter still needs an archive holder with the full local history. All our trial inputs were retained by one operator. A different person must still demonstrate independent acquisition, authentication and retention. This is a read-only account view. It cannot recover a key or permission to spend.
 
+If hash-only blocks, receipts and four end proofs survived, [the receipt reader](../logbook) can restore publication heights and the earlier transfer, even without the storage files. It also checks these snapshots when present.
+
 ## Try it in a clean checkout
 
 From the repository root. No install, RPC, Go, website, wallet, environment secrets or original trial files are needed for this example.

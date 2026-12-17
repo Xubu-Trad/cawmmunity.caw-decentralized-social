@@ -23,7 +23,7 @@ function headerHash(fields) {
   need(tuple(fields,20),'fields');
   return hash(rlp(fields.map(v=>data(v))));
 }
-function ordinary(row) {
+export function ordinary(row) {
   if(row.jsonrpc!==undefined){
     need(row.jsonrpc==='2.0'&&Object.hasOwn(row,'result')&&!Object.hasOwn(row,'error'),'rpc');
     row=row.result;

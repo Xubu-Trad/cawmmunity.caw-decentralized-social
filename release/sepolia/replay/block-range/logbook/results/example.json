@@ -1,0 +1,59 @@
+{
+  "scope": "INVENTED_RECEIPT_EXAMPLE",
+  "blocks": 12,
+  "receiptRoots": 12,
+  "receipts": 17,
+  "reverted": 1,
+  "names": 2,
+  "publications": 2,
+  "authenticatedProgramPaths": 4,
+  "handoff": {
+    "fromHeight": 11,
+    "toHeight": 12,
+    "holderChanged": true,
+    "epochAdvanced": true,
+    "positiveComponentsPreserved": true,
+    "priorWriterAndPostHeightPreserved": true
+  },
+  "compared": [
+    {
+      "storagePoint": 11,
+      "accountPaths": 4,
+      "names": 2,
+      "posts": 2,
+      "balances": 4,
+      "supplyChecked": true,
+      "liabilitiesChecked": true,
+      "accountStorageCompared": true
+    },
+    {
+      "storagePoint": 12,
+      "accountPaths": 4,
+      "names": 2,
+      "posts": 2,
+      "balances": 4,
+      "supplyChecked": true,
+      "liabilitiesChecked": true,
+      "accountStorageCompared": true
+    }
+  ],
+  "loss": {
+    "scope": "RECEIPT_INVENTORY_REPAIR",
+    "end": 12,
+    "receipts": 17,
+    "missingBlock": 7,
+    "missingReceipt": 12,
+    "missingAccountProofs": 1,
+    "refusals": 6,
+    "repairs": 2,
+    "matchedViews": 2,
+    "independentCustody": false,
+    "transactionReplay": false
+  },
+  "transactionReplay": false,
+  "transactionAssociation": false,
+  "publicFinality": false,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "signingAuthorityRecovered": false
+}

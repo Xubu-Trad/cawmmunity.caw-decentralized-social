@@ -1,0 +1,165 @@
+// Unprivileged receiver for ordinary retained block, receipt and account
+// responses. No installer, wallet, full transaction, CAW website or RPC client.
+import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+import {parseBoundedJson} from '../../../../../public/bounded-json.mjs';
+import {inspectEthereumStateProof} from '../../../../../reference/ethereum-state-proof.mjs';
+import {data,hash,need,trialHeaders} from '../state/trie.mjs';
+import {ordinary} from '../state/pieces.mjs';
+import {input,privateResult,selection} from '../state/state.mjs';
+import {inspectRows,emptyRoot} from './receipts.mjs';
+import {Ledger} from './ledger.mjs';
+
+export const flags={transactionReplay:false,transactionAssociation:false,publicFinality:false,
+  initialTrustEstablished:false,independentCustody:false,signingAuthorityRecovered:false};
+export const bindingOf=pairs=>createHash('sha256').update(JSON.stringify(['caw/local-storage/1',pairs])).digest('hex');
+const fmt=n=>'0x'+n.toString(16);
+function bucket(byHeight,n,record){
+  const items=byHeight.get(n)??[];
+  need(items.length<4,'too many alternatives');
+  items.push(record);byHeight.set(n,items);
+}
+function height(v,end){
+  const n=Number(v);
+  need(Number.isSafeInteger(n)&&n>=1&&n<=end&&v===fmt(n),'height range');
+  return n;
+}
+
+export function unpack(buffers,end){
+  need(Number.isSafeInteger(end)&&end>=5&&end<=4096,'boundary');
+  need(Array.isArray(buffers)&&buffers.length>0&&buffers.length<=64,'input files');
+  const blocks=new Map(),batches=new Map(),proofs=[];
+  let size=0,lines=0;
+  for(const raw of buffers){
+    need(Buffer.isBuffer(raw)&&raw.length>0&&raw.length<=8*1024*1024,'source size');
+    size+=raw.length;need(size<=32*1024*1024,'source total');
+    const body=new TextDecoder('utf8',{fatal:true}).decode(raw);
+    for(const line of body.split(/\r?\n/)){
+      if(!line)continue;
+      need(++lines<=16384,'row limit');
+      let item=parseBoundedJson(line);
+      need(item&&typeof item==='object','result');
+      if(Object.hasOwn(item,'jsonrpc')||Object.hasOwn(item,'result')){
+        need(item.jsonrpc==='2.0'&&Object.hasOwn(item,'result')&&
+          Object.keys(item).every(k=>['id','jsonrpc','result'].includes(k)),'RPC envelope');
+        item=item.result;
+      }
+      need(item&&typeof item==='object','no RPC error');
+      if(Array.isArray(item)){
+        // A bare empty result carries no height. Empty receipt sets are
+        // established from the header itself, including gas and bloom.
+        if(item.length)bucket(batches,height(item[0].blockNumber,end),item);
+      }else if(Object.hasOwn(item,'number')){
+        bucket(blocks,height(item.number,end),item);
+      }else{
+        need(Array.isArray(item.accountProof)&&proofs.length<16,'proof set');
+        proofs.push(item);
+      }
+    }
+  }
+  return {blocks,batches,proofs};
+}
+
+function first(rows,attempt,reason){
+  for(const row of rows??[]){
+    try{return attempt(row)}catch{/* This candidate does not open the selected commitment. */}
+  }
+  throw Error('missing valid '+reason);
+}
+
+// Authenticate the four programs under the terminal header. The pin must
+// come from outside these files. Do not accept a provider's proposed roles.
+export function programs(proofs,stateRoot,binding){
+  need(typeof binding==='string'&&/^[a-f0-9]{64}$/.test(binding),'program pin');
+  const found=new Map();
+  for(const proof of proofs){
+    try{
+      const v=inspectEthereumStateProof(proof,{address:proof.address,storageKeys:[],stateRoot});
+      if(v.proofVerified&&v.accountExists&&v.codeHash!==hash(Buffer.alloc(0))){
+        found.set(v.address,v.codeHash);
+      }
+    }catch{/* Do not let a spare wrong proof satisfy a role. */}
+  }
+  need(found.size===4,'missing valid four program paths');
+  function ordered(prefix,remaining){
+    if(!remaining.length)return bindingOf(prefix)===binding?prefix:null;
+    for(const x of remaining){
+      const p=ordered([...prefix,x],remaining.filter(y=>y!==x));
+      if(p)return p;
+    }
+  }
+  const result=ordered([],[...found.entries()]);
+  need(result,'program order');
+  return result.map(p=>p[0]);
+}
+
+export function recover(buffers,{end,tip,binding,points}){
+  data(tip,32);
+  const {blocks,batches,proofs}=unpack(buffers,end);
+  need(Array.isArray(points)&&points.length>0&&points.length<=16&&
+    points.every((v,i)=>Number.isSafeInteger(v)&&v>=5&&v<=end&&(!i||points[i-1]<v)),'points');
+  let wanted=tip,gas=0n,count=0;
+  const headers=Array(end),claims=Array(end);
+  for(let n=end;n>=1;--n){
+    const header=first(blocks.get(n),b=>{
+      need(b.hash===wanted,'fork');
+      return ordinary(b);
+    },'block '+n);
+    headers[n-1]=header;claims[n-1]=wanted;wanted=header[0];
+  }
+  trialHeaders(headers,end,tip);
+  const roles=programs(proofs,headers.at(-1)[3],binding);
+  const book=new Ledger(roles),views=new Map();
+  for(let i=0;i<end;i++){
+    const h=headers[i],n=i+1;
+    need(h[16]===emptyRoot,'withdrawals');
+    const choices=batches.get(n)??[];
+    const rows=first(choices.length?choices:[[]],r=>inspectRows(h,claims[i],n,r),'receipts '+n);
+    need(n>4||rows.length===1,'creation schedule');
+    if(h[10]!=='0x')gas+=BigInt(h[10]);
+    need(gas<=500000000n,'gas budget');
+    for(const row of rows){
+      need(row.type!=='0x3','blob receipt');
+      book.apply(n,row);count++;
+    }
+    if(points.includes(n))views.set(n,{...book.snapshot(),head:claims[i],gas:Number(gas)});
+  }
+  return {end,tip,binding,roles,headers,views,receipts:count};
+}
+
+export function selected(history,point,name){
+  need(typeof name==='string'&&/^[a-z0-9]{1,64}$/.test(name),'name');
+  const v=history.views.get(point),token=hash(Buffer.from(name));
+  const account=v?.records.get(token);
+  need(account,'unknown name at height');
+  return {scope:'LOCAL_RECEIPT_HISTORY_ONLY',point,end:history.end,head:v.head,
+    allReceipts:history.receipts,receiptsThroughPoint:v.receipts,failedThroughPoint:v.reverted,
+    account,transfers:v.transfers.filter(t=>t.ID===token),pool:v.pool,walletTokens:v.walletTokens,
+    aggregate:{names:v.records.size,posts:v.posts,creditedDeposits:v.deposited,withdrawn:v.withdrawn,
+      surplus:v.surplus,transfers:v.moves,applied:v.applied},
+    terminalProgramProofs:4,accountStorageCompared:false,walletNonceRecovered:false,...flags};
+}
+
+export function argumentsFor(point,end,tip,binding,paths){
+  need([point,end].every(s=>/^[1-9][0-9]{0,3}$/.test(s))&&paths.length>0&&paths.length<=64,'arguments');
+  let bytes=0;
+  const buffers=paths.map(path=>{
+    const raw=input(path);bytes+=raw.length;
+    need(bytes<=32*1024*1024,'total bytes');return raw;
+  });
+  return recover(buffers,{end:Number(end),tip,binding,points:[Number(point)]});
+}
+
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+  try{
+    const [point,end,tip,binding,...paths]=process.argv.slice(2);
+    const hist=argumentsFor(point,end,tip,binding,paths);
+    privateResult(selected(hist,Number(point),selection()));
+  }catch(err){
+    // Never include RPC bodies, names, file paths or parser exceptions.
+    const message=String(err?.message);
+    const visible=/^(missing valid (?:block [0-9]+|receipts [0-9]+|four program paths)|program order|unknown name at height)$/.test(message);
+    console.error('INCOMPLETE. '+(visible?message:'Check the pinned local history, four program proofs and selected point.'));
+    process.exitCode=2;
+  }
+}

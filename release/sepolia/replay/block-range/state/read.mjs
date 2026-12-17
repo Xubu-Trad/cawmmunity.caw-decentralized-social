@@ -12,7 +12,7 @@ function address(n) {
   return '0x'+n.toString(16).padStart(40,'0');
 }
 
-function accountsAt(root,nodes,accounts,binding) {
+export function accountsAt(root,nodes,accounts,binding) {
   need(tuple(accounts,4)&&typeof binding==='string'&&/^[0-9a-f]{64}$/.test(binding),'program pin');
   const pairs=accounts.map(row=>{
     need(tuple(row,3),'program');

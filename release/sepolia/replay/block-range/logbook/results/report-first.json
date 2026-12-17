@@ -1,0 +1,38 @@
+{
+  "scope": "LOCAL_RECEIPT_TRIAL",
+  "blocks": 170,
+  "receiptRoots": 170,
+  "receipts": 29,
+  "reverted": 2,
+  "names": 2,
+  "publications": 3,
+  "authenticatedProgramPaths": 4,
+  "handoff": {
+    "fromHeight": 19,
+    "toHeight": 20,
+    "holderChanged": true,
+    "epochAdvanced": true,
+    "positiveComponentsPreserved": true,
+    "priorWriterAndPostHeightPreserved": true
+  },
+  "compared": [],
+  "loss": {
+    "scope": "RECEIPT_INVENTORY_REPAIR",
+    "end": 170,
+    "receipts": 29,
+    "missingBlock": 78,
+    "missingReceipt": 20,
+    "missingAccountProofs": 1,
+    "refusals": 6,
+    "repairs": 2,
+    "matchedViews": 11,
+    "independentCustody": false,
+    "transactionReplay": false
+  },
+  "transactionReplay": false,
+  "transactionAssociation": false,
+  "publicFinality": false,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "signingAuthorityRecovered": false
+}

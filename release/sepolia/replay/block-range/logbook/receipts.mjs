@@ -1,0 +1,96 @@
+// Verify only the committed part of every supplied receipt. No transaction
+// hash, sender, service clock or fee label in a provider response is trusted.
+import {data,hash,need,rlp,tuple} from '../state/trie.mjs';
+
+const nibble=(s,i)=>Number.parseInt(s[i],16);
+const empty=()=>Buffer.alloc(0);
+export const emptyRoot=hash(rlp(empty()));
+const q=n=>n?'0x'+n.toString(16):'0x0';
+const hex=b=>'0x'+b.toString('hex');
+function integer(n){
+  const x=n.toString(16);
+  return n===0n?empty():Buffer.from((x.length%2?'0':'')+x,'hex');
+}
+function quantity(x){
+  need(typeof x==='string'&&/^0x(?:0|[1-9a-f][0-9a-f]{0,63})$/.test(x),'quantity');
+  return BigInt(x);
+}
+
+// Receipt trie indices 0..127 encode as exactly one byte in RLP.
+// Empty lists and the first index (80) need separate handling. References
+// shorter than 32 bytes remain embedded, never hashed as opaque strings.
+export function receiptsRoot(values){
+  need(Array.isArray(values)&&values.length<=128,'receipt count');
+  if(!values.length)return emptyRoot;
+  const items=values.map((v,i)=>{
+    need(Buffer.isBuffer(v)&&v.length>0&&v.length<=131072,'encoded receipt');
+    return [rlp(integer(BigInt(i))).toString('hex'),v];
+  });
+  const compact=(p,leaf)=>Buffer.from(((leaf?2:0)+p.length%2).toString(16)+(p.length%2?'':'0')+p,'hex');
+  const link=node=>{const bytes=rlp(node);return bytes.length<32?node:data(hash(bytes),32)};
+  function node(group,i){
+    if(group.length===1)return [compact(group[0][0].slice(i),true),group[0][1]];
+    need(i<2,'duplicate index');
+    const children=Array.from({length:16},()=>[]);
+    for(const item of group)children[nibble(item[0],i)].push(item);
+    const at=children.findIndex(x=>x.length===group.length);
+    if(at>=0)return [compact(at.toString(16),false),link(node(group,i+1))];
+    return [...children.map(c=>c.length?link(node(c,i+1)):empty()),empty()];
+  }
+  return hash(rlp(node(items,0)));
+}
+
+function accumulate(bloom,value){
+  const h=data(hash(value),32);
+  for(let i=0;i<6;i+=2){
+    const bit=h.readUInt16BE(i)&2047;
+    bloom[255-(bit>>3)]|=1<<(bit&7);
+  }
+}
+
+export function inspectRows(header,blockHash,height,rows){
+  need(tuple(header,20)&&Array.isArray(rows)&&rows.length<=128,'receipt inventory');
+  data(blockHash,32);
+  need(Number.isSafeInteger(height)&&height>0&&BigInt(header[8])===BigInt(height),'block number');
+  need(hash(rlp(header.map(v=>data(v))))===blockHash,'header identity');
+  const gas=header[10]==='0x'?0n:BigInt(header[10]);
+  need(gas<=BigInt(header[9])&&((!rows.length)===(gas===0n)),'gas budget');
+  need((header[4]===emptyRoot)===(!rows.length),'body condition');
+  const bloom=Buffer.alloc(256),encoded=[],verified=[];
+  let cumulative=0n,events=0,bytes=0;
+  for(const [index,receipt] of rows.entries()){
+    const {type,status,cumulativeGasUsed,blockNumber,transactionIndex,logsBloom,logs}=receipt;
+    need(['0x0','0x1','0x2','0x3'].includes(type)&&['0x0','0x1'].includes(status),'transaction profile');
+    need(receipt.blockHash===blockHash&&blockNumber===q(height)&&transactionIndex===q(index),'receipt position');
+    const used=quantity(cumulativeGasUsed);
+    need(used>cumulative&&used<=gas,'cumulative gas');
+    cumulative=used;
+    need(Array.isArray(logs)&&logs.length<=128&&(status==='0x1'||!logs.length),'log inventory');
+    const topicsBloom=Buffer.alloc(256),clean=[];
+    const entries=logs.map(log=>{
+      const {address,topics,data:body}=log;
+      need(events<1024&&Array.isArray(topics)&&topics.length<=4,'event bound');
+      for(const [key,value] of Object.entries({removed:false,blockHash,blockNumber,transactionIndex,logIndex:q(events)})){
+        need(!Object.hasOwn(log,key)||log[key]===value,'log position');
+      }
+      events++;
+      const from=data(address,20),labels=topics.map(x=>data(x,32));
+      accumulate(topicsBloom,from);
+      for(const label of labels)accumulate(topicsBloom,label);
+      need(typeof body==='string'&&body.length<=32770,'log length');
+      const payload=data(body,(body.length-2)/2);
+      clean.push({address,topics:topics.slice(),data:body});
+      return [from,labels,payload];
+    });
+    need(hex(topicsBloom)===logsBloom,'receipt bloom');
+    for(let i=0;i<bloom.length;i++)bloom[i]|=topicsBloom[i];
+    const payload=rlp([integer(BigInt(status)),integer(used),topicsBloom,entries]);
+    const value=type==='0x0'?payload:Buffer.concat([Buffer.from([Number(type)]),payload]);
+    bytes+=value.length;
+    need(bytes<=1048576,'total receipt length');
+    encoded.push(value);
+    verified.push({type,ok:status==='0x1',logs:clean});
+  }
+  need(cumulative===gas&&hex(bloom)===header[6]&&receiptsRoot(encoded)===header[5],'receipt commitment');
+  return verified;
+}

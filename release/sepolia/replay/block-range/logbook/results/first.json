@@ -1,0 +1,145 @@
+{
+  "scope": "LOCAL_RECEIPT_RECONSTRUCTION_COMPARISON",
+  "blocks": 170,
+  "receiptRoots": 170,
+  "receipts": 29,
+  "failed": 2,
+  "applied": 14,
+  "moves": 9,
+  "ownershipEvents": 3,
+  "originalWriterPreserved": true,
+  "postHeightMatched": true,
+  "fundedHandoffMatched": true,
+  "allControlViewsCompared": true,
+  "points": [
+    {
+      "point": 7,
+      "names": 1,
+      "posts": 0,
+      "moves": 3,
+      "receipts": 7,
+      "failed": 0,
+      "actions": 0
+    },
+    {
+      "point": 13,
+      "names": 2,
+      "posts": 0,
+      "moves": 6,
+      "receipts": 13,
+      "failed": 0,
+      "actions": 2
+    },
+    {
+      "point": 17,
+      "names": 2,
+      "posts": 1,
+      "moves": 7,
+      "receipts": 17,
+      "failed": 0,
+      "actions": 5
+    },
+    {
+      "point": 19,
+      "names": 2,
+      "posts": 2,
+      "moves": 7,
+      "receipts": 19,
+      "failed": 0,
+      "actions": 7
+    },
+    {
+      "point": 20,
+      "names": 2,
+      "posts": 2,
+      "moves": 7,
+      "receipts": 20,
+      "failed": 0,
+      "actions": 7
+    },
+    {
+      "point": 25,
+      "names": 2,
+      "posts": 3,
+      "moves": 7,
+      "receipts": 25,
+      "failed": 2,
+      "actions": 10
+    },
+    {
+      "point": 97,
+      "names": 2,
+      "posts": 3,
+      "moves": 7,
+      "receipts": 25,
+      "failed": 2,
+      "actions": 10
+    },
+    {
+      "point": 98,
+      "names": 2,
+      "posts": 3,
+      "moves": 7,
+      "receipts": 26,
+      "failed": 2,
+      "actions": 11
+    },
+    {
+      "point": 99,
+      "names": 2,
+      "posts": 3,
+      "moves": 8,
+      "receipts": 27,
+      "failed": 2,
+      "actions": 12
+    },
+    {
+      "point": 169,
+      "names": 2,
+      "posts": 3,
+      "moves": 9,
+      "receipts": 29,
+      "failed": 2,
+      "actions": 14
+    },
+    {
+      "point": 170,
+      "names": 2,
+      "posts": 3,
+      "moves": 9,
+      "receipts": 29,
+      "failed": 2,
+      "actions": 14
+    }
+  ],
+  "accountStorage": [
+    {
+      "storagePoint": 97,
+      "accountPaths": 4,
+      "names": 2,
+      "posts": 3,
+      "balances": 5,
+      "supplyChecked": true,
+      "liabilitiesChecked": true,
+      "accountStorageCompared": true
+    },
+    {
+      "storagePoint": 170,
+      "accountPaths": 4,
+      "names": 2,
+      "posts": 3,
+      "balances": 6,
+      "supplyChecked": true,
+      "liabilitiesChecked": true,
+      "accountStorageCompared": true
+    }
+  ],
+  "nonceFromReceipts": false,
+  "source": "local projections and retained terminal proofs",
+  "transactionReplay": false,
+  "transactionAssociation": false,
+  "publicFinality": false,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "signingAuthorityRecovered": false
+}

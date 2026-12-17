@@ -85,7 +85,17 @@ export function table(cells) {
 
 const lengths=[32,32,20,32,32,32,256,null,null,null,null,null,null,32,8,null,32,null,null,32];
 export function chain(headers,point,end,tip) {
-  need(Number.isSafeInteger(point)&&Number.isSafeInteger(end)&&5<=point&&point<=end&&end<=4096
+  need(point>=5,'interval');
+  return linked(headers,point,end,tip);
+}
+
+export function trialHeaders(headers,end,tip) {
+  linked(headers,1,end,tip);
+  need(end>=5&&headers[0][0]==='0x881bae04f97f2cf9581d7718c2ac6bf326ec5d5d779a0075a377e76aa0cbcc92','trial genesis');
+}
+
+function linked(headers,point,end,tip) {
+  need(Number.isSafeInteger(point)&&Number.isSafeInteger(end)&&1<=point&&point<=end&&end<=4096
     &&tuple(headers,end-point+1),'interval');
   data(tip,32);
   let wanted=tip;
