@@ -12,7 +12,7 @@ import {reader,save,Missing} from './acquire.mjs';
 import {transfer} from './verify.mjs';
 
 const tally=()=>({headers:0,receipts:0,proofs:0});
-async function serve(records,index){
+export async function serve(records,index,beforeHeader){
   const counts=tally();
   let requests=0;
   const server=createServer(async(req,res)=>{
@@ -29,6 +29,7 @@ async function serve(records,index){
       requests++;
       if(method==='eth_chainId')result='0xaa36a7';
       else if(method==='eth_getBlockByNumber'&&params[1]===false){
+        if(beforeHeader)await beforeHeader(Number(params[0]));
         result=records.blocks.get(Number(params[0]))?.[0];
         if(result)counts.headers++;
       }else if(method==='eth_getBlockReceipts'){

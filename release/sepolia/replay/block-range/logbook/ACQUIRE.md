@@ -2,6 +2,8 @@
 
 A replacement service does not have to run the social app or even hold the entire history. Give the [collector](acquire.mjs) a separately verified end hash, the four known program identities and up to four local RPC connections. It checks each returned header, receipt batch and account path, asks the next source when one fails and then passes the assembled inventory to the [offline reader](README.md). You choose a name after disconnecting.
 
+If a source may disappear while you are reading, [retain the individual records](RETENTION.md) before starting. The original collector below writes only after a complete pass.
+
 ## Try the two-source rehearsal
 
 Run with Node 24 on Linux. A fresh folder and local loopback access are required. Both servers listen only on 127.0.0.1 and close before the second read. This exercise uses the invented fixture and contacts no outside service.

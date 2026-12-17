@@ -78,12 +78,18 @@ function encoded(list){
   need(bytes.length>0&&bytes.length<=8388608,'inventory size');
   return bytes;
 }
-export async function collect(sources,{end,tip,binding,roles,points=[end]}){
+export function checkRequest({end,tip,binding,roles,points=[end]}){
   need(Number.isSafeInteger(end)&&end>=5&&end<=4096&&hex32(tip),'boundary');
   need(Array.isArray(roles)&&roles.length===4&&roles.every(r=>Array.isArray(r)&&r.length===2)&&
     new Set(roles.map(x=>x[0])).size===4&&bindingOf(roles)===binding,'independent program binding');
   for(const [address,code] of roles){data(address,20);data(code,32)}
-  need(Array.isArray(points)&&points.length>0&&points.length<=16&&points.includes(end),'views');
+  need(Array.isArray(points)&&points.length>0&&points.length<=16&&points.includes(end)&&
+    points.every((v,i)=>Number.isSafeInteger(v)&&v>=5&&v<=end&&(!i||points[i-1]<v)),'views');
+}
+
+export async function collect(sources,options,record){
+  checkRequest(options);
+  const {end,tip,binding,roles,points=[end]}=options;
   const {choose,metrics}=await inventory(sources);
   const blocks=[],receipts=[],proofs=[];
   let target=tip,size=0;
@@ -91,6 +97,14 @@ export async function collect(sources,{end,tip,binding,roles,points=[end]}){
     size+=Buffer.byteLength(JSON.stringify(value))+1;
     need(size<=24*1024*1024,'inventory bytes');
     rows.push(value);
+  }
+  async function takeProofs(){
+    for(const [i,[address,code]] of roles.entries()){
+      const proof=await choose('account',i,'eth_getProof',[address,[],q(end)],
+        item=>checkedPath(item,address,code,blocks[0].stateRoot));
+      keep(proofs,proof);
+      if(record)await record('account',i,proof);
+    }
   }
   for(let n=end;n>=1;n--){
     const block=await choose('header',n,'eth_getBlockByNumber',[q(n),false],b=>{
@@ -103,6 +117,12 @@ export async function collect(sources,{end,tip,binding,roles,points=[end]}){
     });
     const h=ordinary(block);
     keep(blocks,block);
+    // Retain the terminal paths while they are available. Reopening a
+    // directory goes through the same validations as a new RPC response.
+    if(record){
+      await record('header',n,block);
+      if(n===end)await takeProofs();
+    }
     if(h[5]===emptyRoot){
       // The header itself must prove emptiness, including the transaction
       // root, gas and bloom. A timeout or empty RPC array is never enough.
@@ -118,14 +138,11 @@ export async function collect(sources,{end,tip,binding,roles,points=[end]}){
           logsBloom:rows[i].logsBloom,logs}));
       });
       keep(receipts,batch);
+      if(record)await record('receipts',n,batch);
     }
     target=block.parentHash;
   }
-  for(const [i,[address,code]] of roles.entries()){
-    const proof=await choose('account',i,'eth_getProof',[address,[],q(end)],
-      item=>checkedPath(item,address,code,blocks[0].stateRoot));
-    keep(proofs,proof);
-  }
+  if(!record)await takeProofs();
   const files=[encoded(blocks.reverse()),encoded(receipts.reverse()),encoded(proofs)];
   const h=recover(files,{tip,end,binding,points});
   const v=h.views.get(end);
