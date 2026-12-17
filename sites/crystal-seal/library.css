@@ -1,0 +1,95 @@
+/* The index is a replaceable reading aid. It never covers the composer. */
+#main .leaf-search {
+  --leaf:var(--lf-accent,#39ff77);--cut:color-mix(in srgb,var(--leaf) 34%,transparent);
+  --pen:var(--lf-paper,#071612);--type:var(--lf-light,#effbf3);
+  display:block;min-width:0;max-width:100%;margin:0 0 1.1rem;padding:0;border:0;
+  text-align:start;color:var(--type);font:400 1rem/1.45 var(--lf-sans,system-ui,sans-serif);
+  letter-spacing:normal;background:none;overflow-wrap:anywhere;
+}
+#main .leaf-index {
+  --leaf:var(--neon,#dfcc9c);--type:var(--ink,#f3f1e8);--pen:color-mix(in srgb,var(--leaf) 4%,#090c10);
+  margin-block:1.3rem;
+}
+html[data-reading=light] #main .leaf-search {--leaf:#0b583a;--pen:#fff;--type:#122117}
+html[data-reading=dark] #main .leaf-search {--leaf:#bde7d0;--pen:#111814;--type:#f0f5f2}
+#main .leaf-search :is([hidden], .leaf-list[hidden]),#main .note .leaf-feedback[hidden]{display:none!important}
+#main .leaf-bar,#main .leaf-input,#main .leaf-tray,#main .leaf-line,#main .leaf-audit{
+  display:flex;align-items:center;min-width:0;gap:.6rem;max-width:100%
+}
+#main .leaf-bar{align-items:stretch;flex-wrap:wrap;gap:.55rem}
+#main .leaf-search .leaf-input {
+  flex:1 1 15.4rem;gap:.55rem;padding:0 .8rem;margin:0;
+  background:var(--pen);border:1px solid var(--cut);border-radius:7px;
+  color:var(--leaf);box-shadow:inset 0 2px 6px #0002
+}
+#main .leaf-search .leaf-query{
+  flex:1;width:1px;min-width:0;max-width:100%;outline:0;min-height:46px;border:0;
+  padding:.55rem 0;margin:0;color:var(--type);background:none;box-shadow:none;
+  font:400 max(1rem,16px)/1.45 var(--lf-sans,system-ui,sans-serif);
+  letter-spacing:normal;text-transform:none;font-variant:normal;caret-color:var(--leaf)
+}
+#main .leaf-search .leaf-query::placeholder{color:color-mix(in srgb,var(--type) 78%,var(--pen));opacity:1}
+#main .leaf-search svg,#main .reader .note .leaf-save svg {
+  width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round
+}
+#main .reader .note .note-actions .leaf-save{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;
+  gap:.35rem;padding-inline:.7rem;max-width:100%;overflow-wrap:anywhere
+}
+#main .reader .note .leaf-save[aria-pressed=true] svg{fill:currentColor}
+#main .leaf-search :is(.leaf-tray,.leaf-audit,.leaf-hit,.leaf-remove){
+  display:flex;align-items:center;justify-content:center;min-height:46px;
+  margin:0;color:var(--leaf);background:color-mix(in srgb,var(--leaf) 5%,var(--pen));
+  text-shadow:none;box-shadow:none;font:500 .94rem/1.35 var(--lf-sans,system-ui,sans-serif);
+  text-transform:none;letter-spacing:normal;font-variant:normal;border-radius:7px;
+  border:1px solid var(--cut);padding:.55rem .9rem;text-decoration:none;max-width:100%;
+  overflow-wrap:anywhere;white-space:normal;gap:.45rem
+}
+#main .leaf-search .leaf-number{font-variant-numeric:tabular-nums;min-width:1ch}
+#main .leaf-search .leaf-tray[aria-expanded=true]{border-color:var(--leaf);background:color-mix(in srgb,var(--leaf) 14%,var(--pen))}
+#main .leaf-search .leaf-tray[aria-expanded=true] svg{fill:currentColor}
+#main .leaf-search .leaf-list {
+  max-height:min(38dvh,22rem);overflow-y:auto;overscroll-behavior:contain;list-style:none;
+  padding:.2rem;margin:.45rem 0 0;scroll-padding-block:5px;
+  border:1px solid var(--cut);border-radius:7px;background:var(--pen)
+}
+#main .leaf-list .leaf-line{list-style:none;padding:.12rem;margin:0;gap:.2rem}
+#main .leaf-line+.leaf-line{border-top:1px solid var(--cut)}
+#main .leaf-search .leaf-hit,#main .leaf-search .leaf-remove{border-color:transparent;background:none}
+#main .leaf-search .leaf-hit{
+  flex:1;min-width:0;text-align:start;justify-content:start;padding-inline:.6rem;flex-wrap:wrap;
+  row-gap:.14rem
+}
+#main .leaf-search .leaf-remove{min-width:44px;flex:none;padding-inline:.4rem}
+#main .leaf-search .leaf-name{max-width:100%;overflow-wrap:anywhere}
+#main .leaf-search .leaf-excerpt{
+  max-width:100%;flex:1 0 min(11rem,100%);min-width:0;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;font-weight:400;color:var(--type)
+}
+#main .leaf-search :is(.leaf-note,.leaf-count),#main .reader .note .leaf-feedback {
+  color:inherit;font:400 .89rem/1.48 var(--lf-sans,system-ui,sans-serif);
+  margin:.48rem 0 0;flex-basis:100%;overflow-wrap:anywhere
+}
+#main .leaf-search .leaf-count{color:var(--leaf)}
+#main .leaf-search .leaf-input:focus-within,#main .leaf-search :is(button,a):focus-visible,
+#main [data-reader-hit]{outline:2px solid var(--leaf,var(--lf-accent,currentColor));outline-offset:2px}
+#main .leaf-list .leaf-line :is(button,a):focus-visible{outline-offset:-2px}
+@media(hover:hover){
+  #main .leaf-search :is(button,a):hover{color:var(--type);border-color:var(--leaf);background:color-mix(in srgb,var(--leaf) 11%,var(--pen))}
+}
+@media(max-width:620px){
+  #main .leaf-search :is(.leaf-tray,.leaf-audit){flex:1 0 100%;padding-block:.5rem}
+  #main .leaf-search .leaf-input{flex-basis:100%}
+}
+@media(forced-colors:active){
+  #main .leaf-search .leaf-input:focus-within{outline-color:Highlight}
+}
+/* The input and magnifier form one visible keyboard focus target. */
+#main .leaf-search .leaf-input:focus-within .leaf-query:focus-visible {
+  outline:none!important;box-shadow:none!important
+}
+@media(min-width:370px) and (max-width:620px){
+  html:lang(en) #main .leaf-search:not(.leaf-index) .leaf-input{flex-basis:12.6rem}
+  html:lang(en) #main .leaf-search .leaf-tray{flex:0 1 auto;padding-inline:.65rem}
+}

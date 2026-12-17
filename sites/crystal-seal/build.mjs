@@ -30,7 +30,7 @@ const entries = read(join(base,'preview/SHA256SUMS'),parent.inventory).toString(
 assert.equal(entries.length,204);
 const text = JSON.parse(asset('labels.json'));
 const css = asset('frame.css'), js = asset('seal.js');
-const edition = 'Reading 12 · The Wandering Seal';
+const edition = 'Reading 13 · The Keeper’s Index';
 const stamp = edition+' · '+revision.slice(0,10)+' · 2026-12-16';
 const positions = JSON.parse(asset('placement.json'));
 assert.equal(Object.keys(positions).length,29);
@@ -39,6 +39,13 @@ for (const entry of Object.values(positions)) {
     typeof s==='string' && s.trim() && s.length<256 && !/[<>{}]/.test(s)));
 }
 const place=asset('placement.js').replace('__PLACEMENT_TEXT__',()=>JSON.stringify(positions));
+const lex=JSON.parse(asset('library.json'));
+assert.deepEqual(Object.keys(lex).sort(),Object.keys(positions).sort());
+for (const labels of Object.values(lex)) {
+  assert(labels.length===12 && labels.every(s=>typeof s==='string' && s.trim() && s.length<260 && !/[<>{}]/.test(s)));
+}
+const index=asset('library.js').replace('__LIBRARY_TEXT__',()=>JSON.stringify(lex));
+assert(!/__LIBRARY_TEXT__|\bfetch\s*\(|\.innerHTML|sendBeacon|XMLHttpRequest/.test(index));
 const previous = parent.stamp;
 const collection = JSON.parse(asset("paintings.json"));
 assert(collection.length>0 && collection.length<=48);
@@ -61,7 +68,7 @@ const release = {
   edition,stamp,revision,base:parent.inventory,parentRevision:parent.revision,mode:'paired',
   publicTransactions:false,live:false,translations:'draft',sites:[],changed:[],
   plates:collection.length,
-  source:Object.fromEntries(['folios.js','folios.css','paintings.mjs','paintings.json','paintings.css','placement.js','placement.json','placement.css','seal.js','frame.css','labels.json','build.mjs','opener.html','catalogs.mjs',
+  source:Object.fromEntries(['library.js','library.css','library.json','folios.js','folios.css','paintings.mjs','paintings.json','paintings.css','placement.js','placement.json','placement.css','seal.js','frame.css','labels.json','build.mjs','opener.html','catalogs.mjs',
     ...readdirSync(join(here,'drafts')).sort().map(name=>'drafts/'+name)]
     .map(file=>[file,sha(asset(file))]))
 };
@@ -82,12 +89,12 @@ function edit(name,s) {
     return s.replaceAll(previous,stamp);
   }
   if (name==='i-scenes.js') return installPaintings(s,collection);
-  if (name==='reading.css') return s+'\n'+css+'\n'+asset('paintings.css')+'\n'+asset('folios.css')+'\n'+asset('placement.css');
+  if (name==='reading.css') return s+'\n'+css+'\n'+asset('paintings.css')+'\n'+asset('folios.css')+'\n'+asset('placement.css')+'\n'+asset('library.css');
   if (name==='reading.js') {
     const start=s.indexOf("    const menu=gate.querySelector('#gate-more');");
     const end=s.indexOf("    const view=document.querySelector('.quick-choice');",start);
     assert(start>0 && end>start && s.slice(start,end).includes('function fold'));
-    return s.slice(0,start)+"    gate.dataset.ready='true';\n"+s.slice(end)+'\n'+js+'\n'+place+'\n'+asset('folios.js').replace('__ROYAL_PRINTS__',JSON.stringify(collection.slice(35).map(({topic,file})=>[topic,file])));
+    return s.slice(0,start)+"    gate.dataset.ready='true';\n"+s.slice(end)+'\n'+js+'\n'+place+'\n'+index+'\n'+asset('folios.js').replace('__ROYAL_PRINTS__',JSON.stringify(collection.slice(35).map(({topic,file})=>[topic,file])));
   }
   if (name==='i18n.js') {
     const target = /const messages = (.+);\n/.exec(s);
