@@ -1,0 +1,61 @@
+/* Surround the visible display. Use physical edges for the four mirrored
+   engravings, even with RTL text. Keep safe-area corners on the glass. */
+html body > #folio-frame{
+  --rim:clamp(5px,.56vmin,8px);
+  --rim-l:max(var(--rim),env(safe-area-inset-left,0px));
+  --rim-r:max(var(--rim),env(safe-area-inset-right,0px));
+  --rim-t:max(var(--rim),env(safe-area-inset-top,0px));
+  --rim-b:max(var(--rim),env(safe-area-inset-bottom,0px));
+  --display-w:100%;--display-h:100%;--display-h:100dvh;
+  position:fixed;inset:auto;z-index:14;
+  left:calc(var(--display-x,0px) + var(--rim-l));
+  top:calc(var(--display-y,0px) + var(--rim-t));
+  width:max(0px,calc(var(--display-w) - var(--rim-l) - var(--rim-r)));
+  height:max(0px,calc(var(--display-h) - var(--rim-t) - var(--rim-b)));
+  margin:0;box-sizing:border-box;pointer-events:none;user-select:none;
+  transform:none;overflow:visible;isolation:isolate;opacity:1;
+  border:1px solid color-mix(in srgb,var(--brass,#c8b17d) 66%,transparent);
+  box-shadow:0 0 0 1px #01030655,inset 0 0 13px #0303082b;
+}
+html body > #folio-frame * {pointer-events:none}
+html[data-frame=arch] body > #folio-frame {border-color:var(--seam)}
+html body > #folio-frame::before{inset:3px}
+html body > #folio-frame .plate:nth-child(n){
+  width:min(clamp(45px,7.6vmin,112px),15%);height:auto;
+  max-width:none;max-height:none;opacity:.9;
+}
+html[data-theme=ryoshi] body > #folio-frame .plate:nth-child(n){width:min(clamp(42px,6.8vmin,88px),14%)}
+@media (max-width:500px),(max-height:500px){
+  html body > #folio-frame .plate:nth-child(n){width:min(44px,12%)}
+  html body > #folio-frame::before{inset:2px}
+}
+@media print,(forced-colors:active){html body > #folio-frame{display:none}}
+html:is([data-reading],[data-frame=none]) body > #folio-frame{display:none}
+dialog[data-local-choice] {
+  position:fixed;inset:0;margin:auto;box-sizing:border-box;
+  width:min(32rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);
+  max-height:calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  padding:clamp(1.15rem,4vw,1.9rem);border:1px solid #39ff77;
+  border-radius:12px;background:linear-gradient(120deg,#0b211adc,#070b10e8),#060c0d;
+  color:#f3f6ef;box-shadow:0 0 28px #39ff771f,0 24px 80px #000a;
+  font:400 1rem/1.55 var(--lf-sans,system-ui,sans-serif);
+  overflow:auto;overflow-wrap:anywhere;overscroll-behavior:contain;
+}
+dialog[data-local-choice]::backdrop{background:#03070bdb;backdrop-filter:blur(9px)}
+dialog[data-local-choice] h2{
+  color:inherit;font:600 1.34rem/1.26 var(--lf-sans,system-ui,sans-serif);
+  padding-block-end:1rem;margin:0;border-bottom:1px solid #39ff7740;
+}
+dialog[data-local-choice] p{color:inherit;margin:1rem 0 1.4rem;font:inherit}
+dialog[data-local-choice] div{display:flex;gap:.65rem;flex-wrap:wrap;align-items:stretch}
+dialog[data-local-choice] button{color:inherit;font:600 .97rem/1.35 var(--lf-sans,system-ui,sans-serif);
+  flex:1 1 9.25rem;min-height:46px;border-radius:6px;background:#0b1917;
+  padding:.68rem .86rem;border:1px solid #39ff7770;white-space:normal;
+  overflow-wrap:anywhere;max-width:100%;cursor:pointer}
+dialog[data-local-choice] button[data-local-continue]{background:#39ff77;border-color:#39ff77;color:#04140d}
+dialog[data-local-choice] button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+html:has(dialog[data-local-choice][open]){overflow:hidden}
+html[data-reading=light] dialog[data-local-choice]{background:#fffcf5;color:#162721;border-color:#18683e}
+html[data-reading=light] dialog[data-local-choice] button:not([data-local-continue]){color:#f3f6ef}
+html[data-reading=light] dialog[data-local-choice] button:focus-visible{outline-color:#165636}
+html .commons .only-here {display:block;color:inherit;font-size:.88rem;line-height:1.48}

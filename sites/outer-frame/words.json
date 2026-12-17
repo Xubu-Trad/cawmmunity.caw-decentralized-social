@@ -1,0 +1,176 @@
+{
+  "en": {
+    "tab.title": "Open your account in this tab?",
+    "tab.notice": "Reloading or leaving this page closes your account controls. Your profile and posts stay public.",
+    "tab.continue": "Continue in this tab",
+    "tab.guest": "Read as a guest"
+  },
+  "ja": {
+    "tab.title": "このタブでアカウントを開きますか？",
+    "tab.notice": "再読み込みしたり、このページを離れたりすると、アカウントの操作はできなくなります。プロフィールと投稿は引き続き公開されます。",
+    "tab.continue": "このタブで続ける",
+    "tab.guest": "ゲストとして読む"
+  },
+  "es": {
+    "tab.title": "¿Abrir tu cuenta en esta pestaña?",
+    "tab.notice": "Al recargar o salir de esta página se cierran los controles de tu cuenta. Tu perfil y tus publicaciones siguen siendo públicos.",
+    "tab.continue": "Continuar aquí",
+    "tab.guest": "Leer como visitante"
+  },
+  "fa": {
+    "tab.title": "حسابتان در این زبانه باز شود؟",
+    "tab.notice": "با بارگیری دوباره یا ترک این صفحه، دسترسی به کنترل‌های حساب بسته می‌شود. نمایه و نوشته‌هایتان عمومی می‌مانند.",
+    "tab.continue": "ادامه در این زبانه",
+    "tab.guest": "خواندن به‌عنوان مهمان"
+  },
+  "ar": {
+    "tab.title": "هل تريد فتح حسابك في علامة التبويب هذه؟",
+    "tab.notice": "تُغلق أدوات حسابك عند إعادة تحميل هذه الصفحة أو مغادرتها. يظل ملفك الشخصي ومنشوراتك متاحة للعموم.",
+    "tab.continue": "المتابعة هنا",
+    "tab.guest": "القراءة كزائر"
+  },
+  "zh-Hans": {
+    "tab.title": "在此标签页打开你的账户？",
+    "tab.notice": "重新加载或离开此页面后将关闭账户操作功能。你的个人资料和帖子仍然公开。",
+    "tab.continue": "在此继续",
+    "tab.guest": "以访客身份阅读"
+  },
+  "zh-Hant": {
+    "tab.title": "在此分頁開啟你的帳戶？",
+    "tab.notice": "重新載入或離開此頁面後，帳戶操作功能將關閉。你的個人檔案和貼文仍然公開。",
+    "tab.continue": "在此繼續",
+    "tab.guest": "以訪客身分閱讀"
+  },
+  "ko": {
+    "tab.title": "이 탭에서 계정을 열까요?",
+    "tab.notice": "새로고침하거나 이 페이지를 떠나면 계정 메뉴가 닫힙니다. 프로필과 게시물은 계속 공개됩니다.",
+    "tab.continue": "이 탭에서 계속",
+    "tab.guest": "방문자로 읽기"
+  },
+  "ru": {
+    "tab.title": "Открыть аккаунт в этой вкладке?",
+    "tab.notice": "При перезагрузке или уходе со страницы управление аккаунтом закроется. Профиль и публикации останутся общедоступными.",
+    "tab.continue": "Продолжить здесь",
+    "tab.guest": "Читать как гость"
+  },
+  "tr": {
+    "tab.title": "Hesabınız bu sekmede açılsın mı?",
+    "tab.notice": "Sayfayı yenilediğinizde veya sayfadan ayrıldığınızda hesap kontrolleri kapanır. Profiliniz ve gönderileriniz herkese açık kalır.",
+    "tab.continue": "Bu sekmede devam et",
+    "tab.guest": "Misafir olarak oku"
+  },
+  "pt": {
+    "tab.title": "Abrir a sua conta nesta aba?",
+    "tab.notice": "Ao recarregar ou sair desta página, os controles da conta são fechados. Seu perfil e suas publicações continuam públicos.",
+    "tab.continue": "Continuar nesta aba",
+    "tab.guest": "Ler como visitante"
+  },
+  "fr": {
+    "tab.title": "Ouvrir votre compte dans cet onglet ?",
+    "tab.notice": "Si vous rechargez ou quittez cette page, les commandes de votre compte se ferment. Votre profil et vos publications restent publics.",
+    "tab.continue": "Continuer ici",
+    "tab.guest": "Lire en visiteur"
+  },
+  "de": {
+    "tab.title": "Konto in diesem Tab öffnen?",
+    "tab.notice": "Wenn du diese Seite neu lädst oder verlässt, schließen sich die Kontofunktionen. Dein Profil und deine Beiträge bleiben öffentlich.",
+    "tab.continue": "Hier fortfahren",
+    "tab.guest": "Als Gast lesen"
+  },
+  "it": {
+    "tab.title": "Aprire il tuo account in questa scheda?",
+    "tab.notice": "Se ricarichi o lasci questa pagina, i comandi del tuo account si chiudono. Il tuo profilo e i tuoi post restano pubblici.",
+    "tab.continue": "Continua qui",
+    "tab.guest": "Leggi come ospite"
+  },
+  "hi": {
+    "tab.title": "इस टैब में अपना खाता खोलें?",
+    "tab.notice": "पेज फिर से लोड करने या छोड़ने पर खाते के नियंत्रण बंद हो जाते हैं। आपकी प्रोफ़ाइल और पोस्ट सार्वजनिक रहती हैं।",
+    "tab.continue": "इसी टैब में जारी रखें",
+    "tab.guest": "अतिथि के रूप में पढ़ें"
+  },
+  "ur": {
+    "tab.title": "اس ٹیب میں اپنا اکاؤنٹ کھولیں؟",
+    "tab.notice": "صفحہ دوبارہ لوڈ کرنے یا چھوڑنے پر اکاؤنٹ کے اختیارات بند ہو جائیں گے۔ آپ کی پروفائل اور پوسٹس سب کو نظر آئیں گی۔",
+    "tab.continue": "اسی ٹیب میں جاری رکھیں",
+    "tab.guest": "بطور مہمان پڑھیں"
+  },
+  "bn": {
+    "tab.title": "এই ট্যাবে আপনার অ্যাকাউন্ট খুলবেন?",
+    "tab.notice": "পৃষ্ঠাটি আবার লোড করলে বা ছেড়ে গেলে অ্যাকাউন্টের নিয়ন্ত্রণ বন্ধ হয়ে যাবে। আপনার প্রোফাইল ও পোস্ট সবার জন্য উন্মুক্ত থাকবে।",
+    "tab.continue": "এই ট্যাবে চালিয়ে যান",
+    "tab.guest": "অতিথি হিসেবে পড়ুন"
+  },
+  "id": {
+    "tab.title": "Buka akun Anda di tab ini?",
+    "tab.notice": "Saat Anda memuat ulang atau meninggalkan halaman ini, kontrol akun ditutup. Profil dan kiriman Anda tetap terlihat oleh publik.",
+    "tab.continue": "Lanjutkan di sini",
+    "tab.guest": "Baca sebagai tamu"
+  },
+  "vi": {
+    "tab.title": "Mở tài khoản trong thẻ này?",
+    "tab.notice": "Khi bạn tải lại hoặc rời trang, các chức năng quản lý tài khoản sẽ đóng. Hồ sơ và bài đăng của bạn vẫn công khai.",
+    "tab.continue": "Tiếp tục tại đây",
+    "tab.guest": "Đọc với tư cách khách"
+  },
+  "th": {
+    "tab.title": "เปิดบัญชีของคุณในแท็บนี้ไหม",
+    "tab.notice": "เมื่อโหลดใหม่หรือออกจากหน้านี้ ส่วนควบคุมบัญชีจะปิดลง โปรไฟล์และโพสต์ยังคงเป็นสาธารณะ",
+    "tab.continue": "ดำเนินการต่อที่นี่",
+    "tab.guest": "อ่านในฐานะผู้เยี่ยมชม"
+  },
+  "fil": {
+    "tab.title": "Buksan ang account mo sa tab na ito?",
+    "tab.notice": "Kapag ni-reload mo o iniwan ang pahinang ito, magsasara ang mga kontrol ng account. Mananatiling pampubliko ang profile at mga post mo.",
+    "tab.continue": "Magpatuloy dito",
+    "tab.guest": "Magbasa bilang bisita"
+  },
+  "uk": {
+    "tab.title": "Відкрити обліковий запис у цій вкладці?",
+    "tab.notice": "Якщо оновити або залишити сторінку, елементи керування закриються. Профіль і дописи залишаться загальнодоступними.",
+    "tab.continue": "Продовжити тут",
+    "tab.guest": "Читати як гість"
+  },
+  "nl": {
+    "tab.title": "Je account openen in dit tabblad?",
+    "tab.notice": "Als je deze pagina vernieuwt of verlaat, sluiten de accountopties. Je profiel en berichten blijven openbaar.",
+    "tab.continue": "Hier doorgaan",
+    "tab.guest": "Lezen als gast"
+  },
+  "pl": {
+    "tab.title": "Otworzyć konto w tej karcie?",
+    "tab.notice": "Po odświeżeniu lub opuszczeniu strony opcje konta zostaną zamknięte. Profil i wpisy pozostaną publiczne.",
+    "tab.continue": "Kontynuuj tutaj",
+    "tab.guest": "Czytaj jako gość"
+  },
+  "el": {
+    "tab.title": "Άνοιγμα του λογαριασμού σε αυτή την καρτέλα;",
+    "tab.notice": "Αν ανανεώσετε ή αφήσετε τη σελίδα, τα στοιχεία ελέγχου του λογαριασμού κλείνουν. Το προφίλ και οι αναρτήσεις σας παραμένουν δημόσια.",
+    "tab.continue": "Συνέχεια εδώ",
+    "tab.guest": "Ανάγνωση ως επισκέπτης"
+  },
+  "he": {
+    "tab.title": "לפתוח את החשבון בכרטיסייה זו?",
+    "tab.notice": "טעינה מחדש או עזיבת הדף יסגרו את אפשרויות ניהול החשבון. הפרופיל והפוסטים שלך יישארו גלויים לציבור.",
+    "tab.continue": "להמשיך כאן",
+    "tab.guest": "לקרוא כאורח"
+  },
+  "ro": {
+    "tab.title": "Deschizi contul în această filă?",
+    "tab.notice": "Dacă reîncarci sau părăsești pagina, comenzile contului se închid. Profilul și postările tale rămân publice.",
+    "tab.continue": "Continuă aici",
+    "tab.guest": "Citește ca vizitator"
+  },
+  "ms": {
+    "tab.title": "Buka akaun anda dalam tab ini?",
+    "tab.notice": "Kawalan akaun ditutup apabila anda memuat semula atau meninggalkan halaman ini. Profil dan hantaran anda kekal terbuka kepada umum.",
+    "tab.continue": "Teruskan di sini",
+    "tab.guest": "Baca sebagai tetamu"
+  },
+  "sw": {
+    "tab.title": "Ufungue akaunti yako katika kichupo hiki?",
+    "tab.notice": "Ukipakia ukurasa huu upya au kuondoka, vidhibiti vya akaunti vitafungwa. Wasifu na machapisho yako yataendelea kuonekana kwa umma.",
+    "tab.continue": "Endelea hapa",
+    "tab.guest": "Soma kama mgeni"
+  }
+}
