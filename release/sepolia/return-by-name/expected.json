@@ -1,0 +1,333 @@
+{
+  "scope": "ISOLATED_RETURN_BY_NAME",
+  "units": "tCAW × 10^-18",
+  "stages": {
+    "before": {
+      "headers": 97,
+      "transactions": 25,
+      "reverted": 2,
+      "accounts": 47,
+      "words": 93,
+      "reads": 288,
+      "pages": [
+        [
+          66,
+          97
+        ],
+        [
+          34,
+          65
+        ],
+        [
+          2,
+          33
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "earlierSearch": {
+        "status": "INCOMPLETE",
+        "reason": "No verified name match in the local window",
+        "resend": false
+      },
+      "snapshots": [
+        {
+          "block": 7,
+          "credit": "0",
+          "direct": "0",
+          "epoch": "1",
+          "pending": "0",
+          "rewards": "0",
+          "stake": "0",
+          "walletNonce": "0",
+          "walletTokens": "0",
+          "holder": "seller"
+        },
+        {
+          "block": 19,
+          "credit": "109900000000000000000000",
+          "direct": "24000000000000000000000",
+          "epoch": "1",
+          "pending": "11000000000000000000000",
+          "rewards": "11000000000000000000000",
+          "stake": "100000000000000000000",
+          "walletNonce": "0",
+          "walletTokens": "0",
+          "holder": "seller"
+        },
+        {
+          "block": 20,
+          "credit": "109900000000000000000000",
+          "direct": "24000000000000000000000",
+          "epoch": "2",
+          "pending": "11000000000000000000000",
+          "rewards": "11000000000000000000000",
+          "stake": "100000000000000000000",
+          "walletNonce": "0",
+          "walletTokens": "0",
+          "holder": "wallet"
+        },
+        {
+          "block": 24,
+          "credit": "115900000000000000000000",
+          "direct": "27600000000000000000000",
+          "epoch": "2",
+          "pending": "13400000000000000000000",
+          "rewards": "13400000000000000000000",
+          "stake": "100000000000000000000",
+          "walletNonce": "0",
+          "walletTokens": "0",
+          "holder": "wallet"
+        },
+        {
+          "block": 25,
+          "credit": "110900000000000000000000",
+          "direct": "27600000000000000000000",
+          "epoch": "2",
+          "pending": "0",
+          "rewards": "13400000000000000000000",
+          "stake": "100000000000000000000",
+          "walletNonce": "1",
+          "walletTokens": "0",
+          "holder": "wallet"
+        },
+        {
+          "block": 97,
+          "credit": "110900000000000000000000",
+          "direct": "27600000000000000000000",
+          "epoch": "2",
+          "pending": "0",
+          "rewards": "13400000000000000000000",
+          "stake": "100000000000000000000",
+          "walletNonce": "1",
+          "walletTokens": "0",
+          "holder": "wallet"
+        }
+      ],
+      "operations": [
+        [
+          25,
+          "publish"
+        ]
+      ],
+      "posts": [
+        [
+          17,
+          "1",
+          "The watch begins."
+        ],
+        [
+          25,
+          "2",
+          "A new keeper."
+        ]
+      ]
+    },
+    "after": {
+      "headers": 170,
+      "transactions": 29,
+      "reverted": 2,
+      "accounts": 68,
+      "words": 132,
+      "reads": 430,
+      "pages": [
+        [
+          139,
+          170
+        ],
+        [
+          107,
+          138
+        ],
+        [
+          75,
+          106
+        ],
+        [
+          43,
+          74
+        ],
+        [
+          11,
+          42
+        ],
+        [
+          1,
+          10
+        ]
+      ],
+      "earlierSearch": {
+        "status": "INCOMPLETE",
+        "reason": "No verified name match in the local window",
+        "resend": false
+      },
+      "snapshots": [
+        {
+          "block": 7,
+          "credit": "0",
+          "direct": "0",
+          "epoch": "1",
+          "pending": "0",
+          "rewards": "0",
+          "stake": "0",
+          "walletNonce": "0",
+          "walletTokens": "0",
+          "holder": "seller"
+        },
+        {
+          "block": 19,
+          "credit": "109900000000000000000000",
+          "direct": "24000000000000000000000",
+          "epoch": "1",
+          "pending": "11000000000000000000000",
+          "rewards": "11000000000000000000000",
+          "stake": "100000000000000000000",
+          "walletNonce": "0",
+          "walletTokens": "0",
+          "holder": "seller"
+        },
+        {
+          "block": 20,
+          "credit": "109900000000000000000000",
+          "direct": "24000000000000000000000",
+          "epoch": "2",
+          "pending": "11000000000000000000000",
+          "rewards": "11000000000000000000000",
+          "stake": "100000000000000000000",
+          "walletNonce": "0",
+          "walletTokens": "0",
+          "holder": "wallet"
+        },
+        {
+          "block": 24,
+          "credit": "115900000000000000000000",
+          "direct": "27600000000000000000000",
+          "epoch": "2",
+          "pending": "13400000000000000000000",
+          "rewards": "13400000000000000000000",
+          "stake": "100000000000000000000",
+          "walletNonce": "0",
+          "walletTokens": "0",
+          "holder": "wallet"
+        },
+        {
+          "block": 25,
+          "credit": "110900000000000000000000",
+          "direct": "27600000000000000000000",
+          "epoch": "2",
+          "pending": "0",
+          "rewards": "13400000000000000000000",
+          "stake": "100000000000000000000",
+          "walletNonce": "1",
+          "walletTokens": "0",
+          "holder": "wallet"
+        },
+        {
+          "block": 97,
+          "credit": "110900000000000000000000",
+          "direct": "27600000000000000000000",
+          "epoch": "2",
+          "pending": "0",
+          "rewards": "13400000000000000000000",
+          "stake": "100000000000000000000",
+          "walletNonce": "1",
+          "walletTokens": "0",
+          "holder": "wallet"
+        },
+        {
+          "block": 98,
+          "credit": "111000000000000000000000",
+          "direct": "27600000000000000000000",
+          "epoch": "2",
+          "pending": "0",
+          "rewards": "13400000000000000000000",
+          "stake": "0",
+          "walletNonce": "2",
+          "walletTokens": "0",
+          "holder": "wallet"
+        },
+        {
+          "block": 99,
+          "credit": "0",
+          "direct": "27600000000000000000000",
+          "epoch": "2",
+          "pending": "0",
+          "rewards": "13400000000000000000000",
+          "stake": "0",
+          "walletNonce": "3",
+          "walletTokens": "111000000000000000000000",
+          "holder": "wallet"
+        },
+        {
+          "block": 170,
+          "credit": "0",
+          "direct": "27600000000000000000000",
+          "epoch": "2",
+          "pending": "0",
+          "rewards": "13400000000000000000000",
+          "stake": "0",
+          "walletNonce": "3",
+          "walletTokens": "111000000000000000000000",
+          "holder": "wallet"
+        }
+      ],
+      "operations": [
+        [
+          25,
+          "publish"
+        ],
+        [
+          98,
+          "unstake"
+        ],
+        [
+          99,
+          "withdraw"
+        ]
+      ],
+      "posts": [
+        [
+          17,
+          "1",
+          "The watch begins."
+        ],
+        [
+          25,
+          "2",
+          "A new keeper."
+        ]
+      ]
+    }
+  },
+  "checks": [
+    "wrong chain",
+    "mismatched end pin",
+    "outside 192-block bound",
+    "different name",
+    "noncanonical spelling",
+    "duplicate response",
+    "missing ancestor",
+    "altered parent",
+    "empty-looking transfer block",
+    "changed raw transaction",
+    "missing exit receipt",
+    "changed receipt outcome",
+    "changed historical post",
+    "substituted runtime",
+    "missing wallet proof",
+    "changed nonce",
+    "corrupt empty root witness",
+    "missing account path"
+  ],
+  "originalReferenceRequired": false,
+  "originalSellerAuthorizedAfterTransfer": false,
+  "localPayerChanged": true,
+  "publicAcceptance": "NOT_RUN",
+  "independentOperators": false,
+  "trustRoot": "LOCAL_FIXTURE",
+  "authorityRestored": false,
+  "automaticResend": false,
+  "publicTransactions": 0
+}
