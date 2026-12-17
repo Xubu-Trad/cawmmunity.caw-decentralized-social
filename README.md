@@ -37,11 +37,13 @@ The destination is a system others can reproduce and operate without Xubu's acco
 
 ## Where the build stands
 
-**16 December 2026 · Website alpha live · Funded accounts local · Public Sepolia blocked**
+**17 December 2026 UTC · Website alpha live · Funded accounts local · Public Sepolia blocked**
 
-[Current roadmap](docs/ROADMAP.md) · [Compare implementations](docs/IMPLEMENTATION_COMPARISON.md) · [Try the archive check without a funded trial](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/1c72bd6c43b20b41db8c33223814076bd7c45b94/release/sepolia/replay/block-range/parts/README.md#first-check-for-someone-without-a-trial-archive)
+[Current roadmap](docs/ROADMAP.md) · [Compare implementations](docs/IMPLEMENTATION_COMPARISON.md) · [Try the archive check without a funded trial](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/f0bfdf82d9a20126d2ccfada5e265cb9424de668/release/sepolia/replay/block-range/logbook/README.md#try-it-from-a-clean-checkout)
 
-The [public sites](https://cawmmunity.codes/) now put **Explore** at the lower right of each illustrated banner. Drag the seal, or choose **Move** and tap a destination. You can also move it with the arrow keys. **Reset position** restores the default. Each site remembers placement for the current theme in your browser.
+[Reading 13](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/bd8bc4cb70731affcc27ab817d36809801ae5440) puts **Explore** at the lower right of each illustrated banner. Drag the seal, or choose **Move** and tap a destination. You can also move it with the arrow keys. **Reset position** restores the default. Each site remembers placement for the current theme in your browser.
+
+Search loaded posts and Board replies in the [Journal](https://cawmmunity.tech/#journal), or look up a topic in the [guide](https://cawmmunity.codes/). Save up to 100 links on this device. Other people who use the same browser may see those saved links. The sites offer 11 themes and 29 language choices. Preliminary translations are labeled.
 
 You can read the [Journal](https://cawmmunity.tech/#journal) without an account. Sign in with ChatGPT to choose a website name, share pictures, follow someone or reply on the [Boards](https://cawmmunity.tech/#boards). Posts are public, including discussions on the Whispers board. A website name stays in the hosting database. It costs no CAW and reserves no NFT.
 
@@ -53,9 +55,9 @@ The default, **The Moonlit Vale**, follows twelve landscapes from the workshop g
 
 ### What happens when a username changes hands?
 
-The [research checkout](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/bcc12d85cbf25e247ce39b58ae5bcf39ae42afaa) contains the funded app and rehearsal. Follow the [current recovery code](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/1c72bd6c43b20b41db8c33223814076bd7c45b94/release/sepolia/replay/block-range/parts/README.md) on the review branch.
+The [research checkout](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/bcc12d85cbf25e247ce39b58ae5bcf39ae42afaa) contains the funded app and rehearsal. Follow the [current recovery code](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/f0bfdf82d9a20126d2ccfada5e265cb9424de668/release/sepolia/replay/block-range/logbook/README.md) on the review branch.
 
-We followed **@nightjar** through a transfer on two local Anvil nodes. The first post still identified its original writer. When another user liked and reCAWed that post after the sale, the 6,000 test CAW went to the account under its new owner.
+We followed **@nightjar** through a transfer on two local Anvil nodes. The first post still identified its original writer. The like and reCAW after the transfer cost 6,000 test CAW in total. The name earned 3,600 directly. The remaining 2,400 went to the staking pool. In this trial the same name earned that whole share too. [See the two checks](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/f0bfdf82d9a20126d2ccfada5e265cb9424de668/release/sepolia/replay/block-range/logbook/ACTIVITY.md).
 
 | Step | Available test CAW | Staked test CAW |
 | --- | ---: | ---: |
@@ -72,9 +74,11 @@ The second node replayed all 29 signed transactions, including a rejected withdr
 
 ### What still needs an independent check?
 
-The next question is whether an operator with **independently retained history** can recover a funded username while the original builder is offline. Our latest reader reconstructed two local histories from partial exports and four end proofs per trial. [Geth and Python](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/1c72bd6c43b20b41db8c33223814076bd7c45b94/release/sepolia/replay/block-range/eels/README.md) agreed at eleven heights on each history. Both histories still share an operator.
+**Could a different operator bring the account back if the builder disappeared?** Our [interrupted recovery test](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/f0bfdf82d9a20126d2ccfada5e265cb9424de668/release/sepolia/replay/block-range/logbook/RETENTION.md) now survives losing the first archive during collection. A fresh process reused 92 headers and four program proofs, obtained the remaining 78 headers and required receipts, then reopened with both sources disconnected. The resulting account views matched [Geth and Python](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/f0bfdf82d9a20126d2ccfada5e265cb9424de668/release/sepolia/replay/block-range/eels/README.md) at eleven heights on each of two histories. The original builder was offline. One operator held the data.
 
-[ahdmesh](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/88#issuecomment-7760307042) independently reproduced an earlier local handoff. [WD-27](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/96#issuecomment-7778197677) reproduced 222 historical Sepolia receipts. Independent custody of the new funded ranges is still open. If you can run [the new check](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/1c72bd6c43b20b41db8c33223814076bd7c45b94/release/sepolia/replay/block-range/parts/README.md), share your revision, the input sources, the result digests or the first missing record. Keep trial transactions, proof files and personal data private.
+[ahdmesh](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/88#issuecomment-7791919378) confirmed the reporting correction. [WD-27](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/96#issuecomment-7792593230) reproduced 222 historical Sepolia receipts and 24 test combinations and [checked the invented storage exercise](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/88#issuecomment-7793046501). Neither reviewer held an independent copy of the funded trials with a separate trusted end hash.
+
+[Try the public exercise](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/f0bfdf82d9a20126d2ccfada5e265cb9424de668/release/sepolia/replay/block-range/logbook/README.md#try-it-from-a-clean-checkout) without a wallet or a trial archive. If you have matching retained records, [test with the builder offline](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/f0bfdf82d9a20126d2ccfada5e265cb9424de668/release/sepolia/replay/block-range/logbook/RETENTION.md#what-an-outside-archive-operator-can-do) and [report the revision, acquisition method, digest or first missing record](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/88). Keep raw records, account data and access details private.
 
 Public deployment also needs independent checkpoint and finality evidence, review of the [unresolved economic rules](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/bcc12d85cbf25e247ce39b58ae5bcf39ae42afaa/sources/SPEC_CONFLICTS.md) and an agreed release decision. Use test data only.
 
