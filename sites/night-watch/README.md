@@ -40,7 +40,7 @@ TEST_URL=http://127.0.0.1:31417 python3 "$d/bounds.py" "$NEW_GEOMETRY"
 node "$d/windows.mjs" "$NEW_OUTPUT" "$NEW_WINDOWS" chrome msedge
 ~~~
 
-The [session checks](evidence/isolation.json) include a slow and a canceled native redirect. A previous 200 ms timer started a feed read in the tab while it was leaving. The new code clears the page synchronously and leaves a public refresh button if navigation is interrupted. The button makes no claim about whether the host has signed out. The [earlier Windows tests](evidence/windows.json) included ten checks in each installed desktop browser. Recheck the full candidate separately at release time. The [57 geometry checks](evidence/bounds.json) compare the displayed area, painting, frame, usable width and seal. On GTK, changing a simulated mobile viewport left the CSS layout at its previous width. The test rejects mismatched widths, checks fresh mobile pages in each orientation and tests live resizes separately on touch viewports. Only the local release worker saw fictional sign-ins. Native Safari, hardware rotation and two independent hosted accounts remain unverified. No production release is implied.
+The [session checks](evidence/isolation.json) include a slow and a canceled native redirect. A previous 200 ms timer started a feed read in the tab while it was leaving. The new code clears the page synchronously and leaves a public refresh button if navigation is interrupted. The button makes no claim about whether the host has signed out. The [Windows tests](evidence/windows.json) passed 19 checks each in clean Chrome 158 and Edge 159 contexts. [Simultaneous profiles](evidence/separate.json) added ten checks on one Windows machine with two regular, disposable browser profiles and a separate private window. Two invented people kept separate editors. A third saw no personal controls. Returning through history stayed public after sign-out. When both deliberately chose the same fictional identity, one could still sign out without changing the other. The [57 geometry checks](evidence/bounds.json) compare the displayed area, painting, frame, usable width and seal. On GTK, changing a simulated mobile viewport left the CSS layout at its previous width. The test rejects mismatched widths, checks fresh mobile pages in each orientation and tests live resizes separately on touch viewports. Only the local release worker saw fictional sign-ins. Native Safari, hardware rotation and two independent hosted accounts remain unverified. No production release is implied.
 
 ## Designing a reading room
 
@@ -79,7 +79,10 @@ bash "$d/media-samples.sh" "$CAW_SAMPLES"
 READING_PAIR="$NEW_OUTPUT" node --test "$d/isolation.test.mjs" "$d/media.test.mjs" "$d/inventory.test.mjs"
 TEST_URL=http://127.0.0.1:31417 python3 "$d/media-browsers.py" "$NEW_MEDIA" "$CAW_SAMPLES"
 TEST_URL=http://127.0.0.1:31417 python3 "$d/tour.py" "$NEW_SCREENS"
+node "$d/separate.mjs" "$NEW_OUTPUT" "$NEW_PROFILES"
 ~~~
+
+The [discussion walkthrough](evidence/walk.json) records 13 checks at each of three widths. [Media playback and recovery](evidence/media-browsers.json) cover 54 checks per engine. Use the Node Playwright package and installed Chrome and Edge for [separate profiles](separate.mjs). They run together in new temporary directories with no connection to the hosted Journal or the operator's normal browsers. The fresh-profile and Worker transition checks use [148703b](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/148703b922ededec378366c3839ecdc76b05b77a). The three-engine and earlier Windows runs use [ed79484](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/ed79484ef781a8f51bc31355a482bfecaff73280), before the compatibility change to the older client's feed response.
 
 ## Japanese reading and enlarged text
 

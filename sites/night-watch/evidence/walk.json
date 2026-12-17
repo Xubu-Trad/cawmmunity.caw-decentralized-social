@@ -1,0 +1,117 @@
+{
+ "source": "Compiled local pair. In-memory profiles and drafts. No live accounts.",
+ "physical": false,
+ "runs": [
+  {
+   "engine": "chromium",
+   "version": "145.0.7632.6",
+   "width": 1440,
+   "screens": [
+    "chromium-1440-journal.jpg",
+    "chromium-1440-latest.jpg",
+    "chromium-1440-expanded.jpg",
+    "chromium-1440-message.jpg",
+    "chromium-1440-boards.jpg",
+    "chromium-1440-thread.jpg",
+    "chromium-1440-reply.jpg",
+    "chromium-1440-conversation.jpg",
+    "chromium-1440-whispers.jpg",
+    "chromium-1440-king.jpg",
+    "chromium-1440-lake.jpg",
+    "chromium-1440-ja.jpg",
+    "chromium-1440-composer.jpg",
+    "chromium-1440-reply-composer.jpg"
+   ],
+   "checks": [
+    "Post text remains readable inline",
+    "A keyboard selection opens a single post",
+    "Next changes the selected post",
+    "Previous returns to the first post",
+    "Escape restores the exact feed position and focus",
+    "The private sketch offers no send action or public form",
+    "Sketch survives close and reopen",
+    "Expanded conversation retains the replies",
+    "Public Whispers explicitly identified",
+    "Read-only activity and the message sketch sent no writes",
+    "The same author keeps their draft and caption",
+    "An unsent draft never wrote to the Journal",
+    "Page errors and off-origin requests"
+   ],
+   "ok": true
+  },
+  {
+   "engine": "webkit",
+   "version": "26.0",
+   "width": 390,
+   "screens": [
+    "webkit-390-journal.jpg",
+    "webkit-390-latest.jpg",
+    "webkit-390-expanded.jpg",
+    "webkit-390-message.jpg",
+    "webkit-390-boards.jpg",
+    "webkit-390-thread.jpg",
+    "webkit-390-reply.jpg",
+    "webkit-390-conversation.jpg",
+    "webkit-390-whispers.jpg",
+    "webkit-390-king.jpg",
+    "webkit-390-lake.jpg",
+    "webkit-390-ja.jpg",
+    "webkit-390-composer.jpg",
+    "webkit-390-reply-composer.jpg"
+   ],
+   "checks": [
+    "Post text remains readable inline",
+    "A keyboard selection opens a single post",
+    "Next changes the selected post",
+    "Previous returns to the first post",
+    "Escape restores the exact feed position and focus",
+    "The private sketch offers no send action or public form",
+    "Sketch survives close and reopen",
+    "Expanded conversation retains the replies",
+    "Public Whispers explicitly identified",
+    "Read-only activity and the message sketch sent no writes",
+    "The same author keeps their draft and caption",
+    "An unsent draft never wrote to the Journal",
+    "Page errors and off-origin requests"
+   ],
+   "ok": true
+  },
+  {
+   "engine": "webkit",
+   "version": "26.0",
+   "width": 820,
+   "screens": [
+    "webkit-820-journal.jpg",
+    "webkit-820-latest.jpg",
+    "webkit-820-expanded.jpg",
+    "webkit-820-message.jpg",
+    "webkit-820-boards.jpg",
+    "webkit-820-thread.jpg",
+    "webkit-820-reply.jpg",
+    "webkit-820-conversation.jpg",
+    "webkit-820-whispers.jpg",
+    "webkit-820-king.jpg",
+    "webkit-820-lake.jpg",
+    "webkit-820-ja.jpg",
+    "webkit-820-composer.jpg",
+    "webkit-820-reply-composer.jpg"
+   ],
+   "checks": [
+    "Post text remains readable inline",
+    "A keyboard selection opens a single post",
+    "Next changes the selected post",
+    "Previous returns to the first post",
+    "Escape restores the exact feed position and focus",
+    "The private sketch offers no send action or public form",
+    "Sketch survives close and reopen",
+    "Expanded conversation retains the replies",
+    "Public Whispers explicitly identified",
+    "Read-only activity and the message sketch sent no writes",
+    "The same author keeps their draft and caption",
+    "An unsent draft never wrote to the Journal",
+    "Page errors and off-origin requests"
+   ],
+   "ok": true
+  }
+ ]
+}
