@@ -6,6 +6,7 @@ import {writeFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
+import {route,selector} from './route.mjs';
 import {advance} from './advance.mjs';
 import {decode} from '../independent/anchor.mjs';
 import {snapshot} from '../independent/acquire.mjs';
@@ -14,12 +15,10 @@ import {proveSlots,word} from '../../observer/state.mjs';
 import {verifySepoliaHeader} from '../../observer/headers.mjs';
 
 const genesis=1655733600,span=8191,clock=()=>Math.floor(Date.now()/1000);
-const policy=['publicnode','panda'];
 const history='0x0000f90827f1c53a10cb7a02335b175320002935';
 const histCode='0x6e49e66782037c0555897870e29fa5e552daf4719552131a0abce779daec0a5d';
 const beacon='0x000f3df6d732807ef1319fb7b8bb8522d0beac02';
 const beaconCode='0xf57acd40259872606d76197ef052f3d35588dadf919ee1f0e3cb9b62d3f4b02c';
-const schema='caw/sepolia/two-rings/1';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const json=x=>Buffer.from(JSON.stringify(x)+'\n');
 const quantity=n=>'0x'+n.toString(16);
@@ -50,14 +49,16 @@ function headers(folder,s){
   assert.equal(prior.parentBeaconBlockRoot,s.prior.signedRoot);
   return {head,prior,tip:{stateRoot:current.stateRoot,executionHash:s.current.parentHash}};
 }
-async function obtain(s){
+async function obtain(s,expected){
+  const {schema,providers:policy}=expected;
+  const atBlock=selector(s,expected);
   const at=clock();
   const sources=await Promise.all(policy.map(async provider=>{
     const read=publicReader(provider);
     try{
       assert.equal(await read('eth_chainId',[]),'0xaa36a7');
-      const blocks=await read('eth_getProof',[history,s.historyKeys,s.selector]);
-      const roots=await read('eth_getProof',[beacon,s.beaconKeys,s.selector]);
+      const blocks=await read('eth_getProof',[history,s.historyKeys,atBlock]);
+      const roots=await read('eth_getProof',[beacon,s.beaconKeys,atBlock]);
       return {provider,blocks,roots};
     }catch(e){throw Error(provider+' / '+e.message)}
   }));
@@ -67,16 +68,17 @@ function bridgeInput(s,h,record) {
   return {older:{slot:s.prior.signedSlot,root:s.prior.signedRoot},checkpoint:s.current.checkpoint,
     parent:s.current.parentHash,head:h.head,earlier:h.prior,sources:record.sources};
 }
-function crossCheck(s,h,record) {
+function crossCheck(s,h,record,expected) {
   const input=json(bridgeInput(s,h,record));
-  const raw=execFileSync('go',['run','-mod=readonly',path('lineage.go'),'--window'],{
+  const raw=execFileSync('go',['run','-mod=readonly',path('lineage.go'),expected.mode],{
     cwd:path('../geth/'),input,timeout:180000,killSignal:'SIGKILL',
     maxBuffer:65536,stdio:['pipe','pipe','pipe'],env:{...process.env,GOFLAGS:'',
       GOWORK:'off',GOPROXY:'off',CGO_ENABLED:'0',GOTOOLCHAIN:'local'}});
   assert.deepEqual(decode(raw),{height:s.height,stateRoot:h.tip.stateRoot,child:s.child,
     childHash:h.prior.hash,timestamp:s.t,beacon:s.prior.signedRoot},'second window reader');
 }
-async function compare(s,h,record){
+async function compare(s,h,record,expected){
+  const {providers:policy,schema}=expected;
   assert.equal(record.schema,schema);
   assert.equal(record.fingerprint,s.current.fingerprint);
   assert(Number.isSafeInteger(record.at)&&record.at>=s.current.observedAt&&record.at<=clock()&&
@@ -93,7 +95,7 @@ async function compare(s,h,record){
     ends.push({child:hash,beacon:s.prior.signedRoot,historyStorage:blocks.storageHash,beaconStorage:roots.storageHash});
   }
   assert.deepEqual(ends[0],ends[1]);
-  crossCheck(s,h,record);
+  crossCheck(s,h,record,expected);
   return {schema,checkpoint:s.current.fingerprint,slot:s.current.checkpoint,observedAt:record.at,
     header:s.current.parentHash,height:s.height,stateRoot:h.tip.stateRoot,
     earlierSlot:s.prior.signedSlot,earlierRoot:s.prior.signedRoot,child:s.child,
@@ -102,19 +104,20 @@ async function compare(s,h,record){
     initialTrustEstablished:false,publicTransactions:false};
 }
 
-export async function windowProof(argv){
+export async function windowProof(argv,alternateFrom){
   const [mode,...args]=argv;
   assert(['--online','verify','current'].includes(mode));
   const live=mode==='--online';
   const digest=live?null:args.shift();
   assert(live||/^[0-9a-f]{64}$/.test(digest));
-  const reopened=await advance([mode,...args]);
+  const reopened=await advance([mode,...args],alternateFrom);
+  const expected=route(reopened.chain.length,alternateFrom);
   const dir=live?args[2]:args.at(-2),file=join(dir,'window.json');
   const s=selection(reopened),h=headers(dir,s);
-  const raw=live?json(await obtain(s)):snapshot(file);
+  const raw=live?json(await obtain(s,expected)):snapshot(file);
   assert(raw.length<=(1<<20));
   if(!live)assert.equal(sha(raw),digest,'outside storage fingerprint');
-  const out=await compare(s,h,decode(raw));
+  const out=await compare(s,h,decode(raw),expected);
   if(live){
     assert(clock()-(genesis+12*s.current.checkpoint)<=3600,'repeat with a fresh observation');
     writeFileSync(file,raw,{mode:0o600,flag:'wx',flush:true});
@@ -125,7 +128,7 @@ export async function windowProof(argv){
 // Check every stored state bridge in the suffix, including the intermediate
 // ones, under a single independently reopened consensus lineage. Callers
 // supply the expected number and order of checkpoints, and every fingerprint.
-export async function retainedWindows(argv){
+export async function retainedWindows(argv,alternateFrom){
   const [mode,source,history,start,startPin,next,nextPin,...suffix]=argv;
   assert(mode==='verify'||mode==='current','offline verification only');
   assert(suffix.length===6||suffix.length===9,'two or three consecutive proof triples');
@@ -141,13 +144,13 @@ export async function retainedWindows(argv){
     assert.equal(sha(raw),digest,'outside storage fingerprint');
     steps.push({folder,pin,digest,raw});
   }
-  const lineage=await advance([mode,source,history,...pairs]);
+  const lineage=await advance([mode,source,history,...pairs],alternateFrom);
   assert.equal(lineage.chain.length,steps.length+2);
   const windows=[];
   for(const [i,{folder,pin,digest,raw}] of steps.entries()){
     const s=selection({chain:lineage.chain.slice(i+1,i+3)});
     assert.equal(s.current.fingerprint,pin);
-    const row=await compare(s,headers(folder,s),decode(raw));
+    const row=await compare(s,headers(folder,s),decode(raw),route(i+3,alternateFrom));
     if(i)assert.equal(row.earlierSlot,windows[i-1].slot,'consecutive state links');
     windows.push({...row,proofSha256:digest});
   }

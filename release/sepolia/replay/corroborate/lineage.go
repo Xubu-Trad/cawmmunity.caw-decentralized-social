@@ -353,11 +353,11 @@ type resultPair struct {
 	Beacon    common.Hash `json:"beacon"`
 }
 
-func checkSample(in sample) resultPair {
+func checkSample(in sample, second string) resultPair {
 	old := in.Older.Slot
 	need(old >= 353024*32 && old < 1<<30 && old%32 == 0 && in.Checkpoint%32 == 0)
 	need(in.Checkpoint > old+1 && in.Checkpoint-old <= interval)
-	need(len(in.Sources) == 2 && in.Sources[0].Provider == "publicnode" && in.Sources[1].Provider == "panda")
+	need(len(in.Sources) == 2 && in.Sources[0].Provider == "publicnode" && in.Sources[1].Provider == second)
 	current := executionHeader(in.Head, in.Parent)
 	need(current.Time+12 == sepoliaGenesis+12*in.Checkpoint)
 	var id struct{ Hash common.Hash }
@@ -431,10 +431,14 @@ func main() {
 		need(json.NewEncoder(os.Stdout).Encode(checkBoundary(sample)) == nil)
 		return
 	}
-	if len(os.Args) == 2 && os.Args[1] == "--window" {
+	if len(os.Args) == 2 && (os.Args[1] == "--window" || os.Args[1] == "--window-tenderly") {
+		second := "panda"
+		if os.Args[1] == "--window-tenderly" {
+			second = "tenderly"
+		}
 		var v sample
 		need(dec.Decode(&v) == nil && dec.Decode(new(any)) == io.EOF)
-		need(json.NewEncoder(os.Stdout).Encode(checkSample(v)) == nil)
+		need(json.NewEncoder(os.Stdout).Encode(checkSample(v, second)) == nil)
 		return
 	}
 	if len(os.Args) == 2 && os.Args[1] == "--consensus" {

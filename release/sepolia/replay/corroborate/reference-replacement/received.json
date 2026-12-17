@@ -1,0 +1,29 @@
+{
+  "schema": "caw/sepolia/two-rings-by-hash/1",
+  "checkpoint": "08a51e7267739d402b38f74c31cb6952f422613489696207b2482da4d03f6392",
+  "slot": 11811872,
+  "observedAt": 1797477211,
+  "header": "0x9830b40b0cdb6ec192f8d29a3de0925205665a55c1b310b69f854c6890910954",
+  "height": 12353429,
+  "stateRoot": "0x21cba2f5bf4facdd94a75b54bb297275a27ae6af19d86557c9e337e63201a6b9",
+  "earlierSlot": 11811296,
+  "earlierRoot": "0xb745c7d506670d19ddc7a23ee2dcb95cadc747c6eefd7dfbf72256682c9eddb5",
+  "child": 12352906,
+  "childHash": "0xe35ddb3db69b14d5bb87594d2daba31ce061a9c222e823f32d02f560d2acd124",
+  "timestamp": 1797469164,
+  "proofs": 4,
+  "storageWordsPerSource": 3,
+  "providers": [
+    "publicnode",
+    "tenderly"
+  ],
+  "previousStateQueries": 0,
+  "readersAgree": true,
+  "priorCustodyProved": false,
+  "offlineProofOfTLS": false,
+  "initialTrustEstablished": false,
+  "publicTransactions": false,
+  "scope": "RECENT_RELATIVE_TO_CALLER_ROOT",
+  "proofSha256": "2d59b6459cc99e599a772510d460a3063fbb932e8e01e38614304a702c65b8e8",
+  "firstReplacement": 5
+}

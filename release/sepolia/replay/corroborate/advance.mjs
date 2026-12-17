@@ -7,6 +7,7 @@ import {mkdirSync,mkdtempSync,writeFileSync,unlinkSync,rmdirSync} from 'node:fs'
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {executionChoice,route} from './route.mjs';
 import {snapshot} from '../independent/acquire.mjs';
 import {decode} from '../independent/anchor.mjs';
 import {verify,run as witness} from './witness.mjs';
@@ -55,12 +56,14 @@ function row(r){
 //        verify|current CHOICE HISTORY BASE SHA DIR SHA [DIR SHA ...]
 // BASE is an existing witness directory. DIR is an advance directory.
 // Keep each SHA outside the directories. Reports never serve as pins.
-export async function advance(argv){
+export async function advance(argv,alternateFrom){
   const [mode,source,history,...args]=argv;
   assert(['verify','current','--online'].includes(mode) && source && history,'mode and inputs');
   const online=mode==='--online',fresh=online?args.shift():null;
   assert((!online||fresh) && args.length%2===0 && args.length>=(online?2:4) &&
     args.length<=(online?8:10),'one through four advances');
+  const total=args.length/2+Number(online);
+  if(alternateFrom!==undefined)assert(route(total,alternateFrom).byHash,'unused replacement');
   const pins=new Set();
   for(let i=0;i<args.length;i+=2){
     assert(args[i]&&pin(args[i+1])&&!pins.has(args[i+1]),'each witness needs a distinct outside pin');
@@ -78,7 +81,7 @@ export async function advance(argv){
     let previous=null,path=args[0],selection=original;
     for(let i=0;i<args.length;i+=2){
       if(i){
-        selection=derive(original,previous,path);
+        selection=executionChoice(derive(original,previous,path),chain.length+1,alternateFrom);
         assert(snapshot(join(args[i],'choice.json'),4096).equals(bytes(selection)),'wrong derived choice');
         path=join(args[i],'checkpoint');
       }
@@ -88,7 +91,7 @@ export async function advance(argv){
       chain.push(row(item));
     }
     if(online){
-      selection=derive(original,previous,path);
+      selection=executionChoice(derive(original,previous,path),chain.length+1,alternateFrom);
       const now=Math.floor(Date.now()/1000);
       assert(now>=previous.observedAt && now-(genesis+12*selection.slot)<4*8192*12,
         'outside bounded recovery window');
