@@ -1,0 +1,18 @@
+{
+  "scope": "LOCAL_STORAGE_COMPARISON",
+  "point": 170,
+  "end": 170,
+  "bytes": 11147,
+  "headers": 1,
+  "uniqueAccountNodes": 10,
+  "storageWords": 66,
+  "provedContracts": 4,
+  "matchedNames": 2,
+  "matchedPosts": 3,
+  "comparisonViewSha256": "a28432baf86b07e637a05148d3f953993e3d00ffcb13e75a0dbbe9d6a6450720",
+  "allFieldsAgreed": true,
+  "postHeightCompared": false,
+  "signedBodiesInStatePacket": false,
+  "operatorIndependenceProved": false,
+  "publicFinality": false
+}

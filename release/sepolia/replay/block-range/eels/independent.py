@@ -390,7 +390,7 @@ class Journal:
                     canonicalRoots=normal, contractRoots=local)
 
 
-def replay(raw, tip_nodes, lock_raw, height, tip, earlier, query=None):
+def replay(raw, tip_nodes, lock_raw, height, tip, earlier, query=None, *, observe=None):
     need(not sys.flags.optimize and digest(lock_raw) == LOCK, "build lock")
     lock = json.loads(lock_raw)
     need(earlier == sorted(set(earlier)) and len(earlier) <= 16 and
@@ -417,6 +417,8 @@ def replay(raw, tip_nodes, lock_raw, height, tip, earlier, query=None):
                 view = book.snapshot(n, identifier, state, tracker)
                 need(query is None or query in view["names"], "name not present at selected height")
                 views.append(view)
+                if observe is not None:
+                    observe(n, block.header, view, state, addresses, tracker)
         proof.confirm(head, state, addresses, lock, views[-1]["contractRoots"])
     finally:
         set_evm_trace(prev_trace)

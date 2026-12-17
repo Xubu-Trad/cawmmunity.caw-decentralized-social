@@ -1,0 +1,18 @@
+{
+  "scope": "LOCAL_OFFLINE_REASSEMBLY",
+  "point": 97,
+  "end": 170,
+  "authenticatedHeaderLinks": 73,
+  "replacedPostRecords": 3,
+  "refusals": [
+    "changed publication 1",
+    "wrong-height storage",
+    "absent headers"
+  ],
+  "byteEqualAtBothHeights": true,
+  "accountNameUsedToAssemble": false,
+  "headerSource": "HASH_ONLY_PROJECTION_OF_RETAINED_ORDINARY_BLOCKS",
+  "networkDuringRecovery": false,
+  "separateCustodyEstablished": false,
+  "publicFinality": false
+}

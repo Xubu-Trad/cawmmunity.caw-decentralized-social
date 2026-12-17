@@ -4,6 +4,8 @@ A reader can start with ordinary full blocks and four account proofs, then recov
 
 **Independent operation is still open.** Both measured local trials were retained by one operator. A separately administered archive holding the matching blocks and proofs and an independently authenticated end hash are still required. Public Sepolia does not contain these local histories. This experiment is for the locked local Cancun profile only. Never send these records to the public chain.
 
+If a reader cannot hold any signed transaction bodies, [the storage-only route](../state/README.md) tests a narrower claim from the output of a holder's full replay. Its public example requires only Node and invented test records. A holder still needs a matching history to prepare new proven points.
+
 ## What a second operator needs
 
 1. Obtain the end height and block hash by a route independent of the archive. Record how, who controlled each source and when the developer and the original services were unavailable. The command cannot prove provenance. Starting with the repository's example hashes only repeats a chosen history.

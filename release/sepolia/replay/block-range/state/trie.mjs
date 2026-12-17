@@ -1,0 +1,109 @@
+// Private, read-only trial format. Never change the generic Ethereum
+// proof verifier to accept the trial's noncanonical retained-zero storage.
+import {keccak256Hex} from '../../../../../reference/keccak256.mjs';
+
+export function need(ok,reason) {
+  if(!ok)throw Error(reason);
+}
+export const tuple=(row,n)=>Array.isArray(row)&&row.length===n;
+export const hash=b=>keccak256Hex('0x'+b.toString('hex'));
+export const concat=(...items)=>Buffer.concat(items);
+
+export function data(s,length) {
+  need(typeof s==='string'&&s.length<=2+2*(length??1024)&&/^0x(?:[0-9a-f]{2})*$/.test(s)
+    &&(length===undefined||s.length===2+2*length),'data');
+  return Buffer.from(s.slice(2),'hex');
+}
+function minimal(n) {
+  if(!n)return Buffer.alloc(0);
+  const hex=n.toString(16);
+  return Buffer.from((hex.length%2?'0':'')+hex,'hex');
+}
+export function word(n) {
+  need(typeof n==='bigint'&&n>=0n&&n<(1n<<256n),'word range');
+  return Buffer.from(n.toString(16).padStart(64,'0'),'hex');
+}
+export const path=key=>hash(key);
+export const mapping=(key,slot)=>data(hash(concat(key,word(slot))),32);
+
+function prefix(base,payload) {
+  if(payload.length<=55)return concat(Buffer.from([base+payload.length]),payload);
+  const bytes=minimal(payload.length);
+  return concat(Buffer.from([base+55+bytes.length]),bytes,payload);
+}
+export function rlp(x) {
+  if(Array.isArray(x))return prefix(192,Buffer.concat(x.map(rlp)));
+  need(Buffer.isBuffer(x),'RLP bytes');
+  return x.length===1&&x[0]<128?x:prefix(128,x);
+}
+function compact(path,isLeaf) {
+  const odd=path.length%2;
+  return Buffer.from(String((isLeaf?2:0)+odd)+(odd?'':'0')+path,'hex');
+}
+function child(node) {
+  const encoded=rlp(node);
+  return encoded.length<32?node:data(hash(encoded),32);
+}
+// Keys are already Keccak(slot), exactly 64 hex nibbles long and sorted.
+// Leaves store the encoded scalar as bytes, including 0x80 for a touched zero.
+function build(rows,depth) {
+  const first=rows[0][0], last=rows.at(-1)[0];
+  if(rows.length===1)return [compact(first.slice(depth),true),rows[0][1]];
+  let end=depth;
+  while(end<64&&first[end]===last[end])end++;
+  need(end<64,'duplicate key');
+  if(end>depth)return [compact(first.slice(depth,end),false),child(build(rows,end))];
+  const node=Array(17).fill(Buffer.alloc(0));
+  for(let i=0;i<rows.length;){
+    const nibble=rows[i][0][depth];
+    let j=i+1;
+    while(j<rows.length&&rows[j][0][depth]===nibble)j++;
+    node[Number.parseInt(nibble,16)]=child(build(rows.slice(i,j),depth+1));
+    i=j;
+  }
+  return node;
+}
+
+export function table(cells) {
+  need(Array.isArray(cells)&&cells.length<=4096,'cell count');
+  let previous='';
+  const values=new Map(),rows=[];
+  for(const entry of cells) {
+    need(tuple(entry,2),'cell');
+    const [key,value]=entry;
+    data(key,32);
+    need(previous<key,'cell order');
+    need(typeof value==='string'&&/^0x(?:0|[1-9a-f][0-9a-f]{0,63})$/.test(value),'cell quantity');
+    previous=key;
+    const v=BigInt(value);
+    values.set(key,v);
+    rows.push([key.slice(2),rlp(minimal(v))]);
+  }
+  const root=hash(rlp(rows.length?build(rows,0):Buffer.alloc(0)));
+  return {root,get:key=>values.get(path(key))??0n};
+}
+
+const lengths=[32,32,20,32,32,32,256,null,null,null,null,null,null,32,8,null,32,null,null,32];
+export function chain(headers,point,end,tip) {
+  need(Number.isSafeInteger(point)&&Number.isSafeInteger(end)&&5<=point&&point<=end&&end<=4096
+    &&tuple(headers,end-point+1),'interval');
+  data(tip,32);
+  let wanted=tip;
+  for(let i=headers.length-1;i>=0;i--) {
+    const row=headers[i];
+    need(tuple(row,lengths.length),'Cancun header');
+    const fields=row.map((v,j)=>data(v,lengths[j]??undefined));
+    const num=j=>{
+      const b=fields[j];
+      need(b.length<=32&&b[0]!==0,'header quantity');
+      return b.length?BigInt(row[j]):0n;
+    };
+    need(num(8)===BigInt(point+i)&&num(11)===BigInt(1900000000+point+i),'header position');
+    need(row[1]===hash(rlp([]))&&num(7)===0n&&num(17)===0n&&fields[12].length<=32
+      &&num(9)<=1000000000n&&num(10)<=num(9),'trial header');
+    num(15);num(18);
+    need(hash(rlp(fields))===wanted,'header hash');
+    wanted=row[0];
+  }
+  return headers[0][3];
+}
