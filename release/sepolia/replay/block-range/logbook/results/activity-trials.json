@@ -1,0 +1,30 @@
+{
+  "scope": "LOCAL_ACTIVITY_COMPARISON",
+  "selectedHeights": 11,
+  "accountChecks": 21,
+  "postChecks": 23,
+  "counts": {
+    "publish": 3,
+    "like": 1,
+    "recaw": 1,
+    "follow": 1
+  },
+  "failedReceiptsExcluded": 2,
+  "postWriterPreserved": true,
+  "creditToNewEpoch": true,
+  "postTransferLikeAndReCAW": {
+    "totalChargedTestCaw": "6000",
+    "directTestCaw": "3600",
+    "stakingPoolTestCaw": "2400"
+  },
+  "recipientLifetimeDeltasMatched": true,
+  "incomingMatchesOutgoing": true,
+  "followBothDirections": true,
+  "noBuilderCalls": true,
+  "transactionReplay": false,
+  "transactionAssociation": false,
+  "publicFinality": false,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "signingAuthorityRecovered": false
+}

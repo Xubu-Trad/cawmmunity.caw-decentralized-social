@@ -1,0 +1,23 @@
+{
+  "scope": "LOCAL_RECEIPT_ACTIVITY",
+  "height": 12,
+  "end": 12,
+  "names": 2,
+  "counts": {
+    "publish": 2,
+    "like": 1,
+    "recaw": 0,
+    "follow": 0
+  },
+  "failedThroughPoint": 1,
+  "actionsCreditingDifferentHolderThanWriter": 0,
+  "directMatched": true,
+  "submissionEnabled": false,
+  "privateMessaging": false,
+  "transactionReplay": false,
+  "transactionAssociation": false,
+  "publicFinality": false,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "signingAuthorityRecovered": false
+}

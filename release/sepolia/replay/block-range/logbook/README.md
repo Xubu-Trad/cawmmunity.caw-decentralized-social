@@ -4,7 +4,7 @@ A reader can now choose the name **after** acquiring hash-only blocks, block rec
 
 **Result on 17 December 2026 UTC.** Both local histories matched, with all five original services stopped. We retained the source data ourselves and projected the block and receipt responses from those histories. Another operator has not yet demonstrated possession of matching archives and separately authenticated tips. An available download or successful example cannot establish that.
 
-[Resume after a sudden stop](RETENTION.md) · [Collect from partial archives](ACQUIRE.md) · [Repeat a public Sepolia receipt check](public/README.md) · [Independent storage example](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/88#issuecomment-7793046501)
+[Rebuild social activity and search](ACTIVITY.md) · [Resume after a sudden stop](RETENTION.md) · [Collect from partial archives](ACQUIRE.md) · [Repeat a public Sepolia receipt check](public/README.md) · [Independent storage example](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/88#issuecomment-7793046501)
 
 ## Try it from a clean checkout
 

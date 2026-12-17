@@ -88,7 +88,7 @@ export class Ledger {
       this.failed++;
       return;
     }
-    let action,posted,payment,allocation,entry,exit;
+    let action,posted,payment,allocation,entry,exit,social;
     for(const log of receipt.logs){
       const {address:src,topics:t,data:body}=log;
       if(src===this.registry&&t[0]===transfer){
@@ -156,11 +156,21 @@ export class Ledger {
           need(v-income[k]===allocation[0],'staking amount');
           this.distribution.reward(a,...allocation);
           this.allocated+=allocation[0];
+          // These are the holders at this receipt, not transaction senders.
+          // Return a result only after the accounting checks below.
+          const recipient=payment?this.owner(payment.to):null;
+          social={kind:['publish','like','recaw','follow'][k-4],
+            actor:a.id,actorHolder:a.owner,actorEpoch:String(a.epoch),
+            post:k===7?null:k===4?posted.topics[1]:target,
+            recipient:recipient?.id??null,recipientHolder:recipient?.owner??null,
+            recipientEpoch:recipient?String(recipient.epoch):null,
+            charge:String(v),direct:String(income[k]),pool:String(allocation[0])};
         }
       }
       this.actions++;
     }
     need(this.withdraw<=this.deposit&&this.at(this.pool)===this.deposit-this.withdraw+this.extra,'custody');
+    return social;
   }
   snapshot(){
     const records=new Map();

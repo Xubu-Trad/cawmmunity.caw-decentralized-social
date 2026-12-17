@@ -93,7 +93,7 @@ export function programs(proofs,stateRoot,binding){
   return result.map(p=>p[0]);
 }
 
-export function recover(buffers,{end,tip,binding,points}){
+export function recover(buffers,{end,tip,binding,points,includeActivity=false}){
   data(tip,32);
   const {blocks,batches,proofs}=unpack(buffers,end);
   need(Array.isArray(points)&&points.length>0&&points.length<=16&&
@@ -109,7 +109,7 @@ export function recover(buffers,{end,tip,binding,points}){
   }
   trialHeaders(headers,end,tip);
   const roles=programs(proofs,headers.at(-1)[3],binding);
-  const book=new Ledger(roles),views=new Map();
+  const book=new Ledger(roles),views=new Map(),events=[];
   for(let i=0;i<end;i++){
     const h=headers[i],n=i+1;
     need(h[16]===emptyRoot,'withdrawals');
@@ -118,13 +118,16 @@ export function recover(buffers,{end,tip,binding,points}){
     need(n>4||rows.length===1,'creation schedule');
     if(h[10]!=='0x')gas+=BigInt(h[10]);
     need(gas<=500000000n,'gas budget');
-    for(const row of rows){
+    for(const [index,row] of rows.entries()){
       need(row.type!=='0x3','blob receipt');
-      book.apply(n,row);count++;
+      const social=book.apply(n,row);
+      if(includeActivity&&social)
+        events.push({height:n,blockHash:claims[i],receiptIndex:index,...social});
+      count++;
     }
     if(points.includes(n))views.set(n,{...book.snapshot(),head:claims[i],gas:Number(gas)});
   }
-  return {end,tip,binding,roles,headers,views,receipts:count};
+  return {end,tip,binding,roles,headers,views,receipts:count,...(includeActivity?{events}:{})};
 }
 
 export function selected(history,point,name){
