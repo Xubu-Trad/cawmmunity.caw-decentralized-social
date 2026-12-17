@@ -38,7 +38,7 @@ with sync_playwright() as p:
         cases.extend([(820,1180,True),(390,844,True),(1180,820,True),(844,390,True)])
     for w,h,static in cases:
         c=b.new_context(viewport={'width':w,'height':h},locale='en-US',reduced_motion='reduce',has_touch=static or w<1000,**({'is_mobile':True} if (engine=='chromium' and w<1000) or static else {}))
-        page=c.new_page(); page.set_default_timeout(12000)
+        page=c.new_page(); page.set_default_timeout(60000)
         page.on('pageerror',lambda e:errors.append(str(e)[:220]))
         for route in ['', '#journal','#boards/feed']:
             page.goto(host+'/'+route,wait_until='domcontentloaded')

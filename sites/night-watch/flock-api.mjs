@@ -1,3 +1,6 @@
+import {journalMedia} from './media.mjs';
+const clips=journalMedia();
+
 // The composer produces single-scan JPEGs. Validate their envelope, dimensions,
 // tables and scan boundaries. Drop metadata, including any EXIF or comments.
 function journalPhoto(data) {
@@ -56,11 +59,23 @@ export async function flockAPI(request, db) {
   try {
     const photo = url.pathname.match(/^\/api\/photo\/([1-9]\d*)\/([0-3])$/);
     if (photo && request.method==='GET' && positive(Number(photo[1]))) {
-      const result = await first("SELECT json_extract(photos,?) AS data FROM notes WHERE id=? AND removed=0",
-        '$['+photo[2]+']',Number(photo[1]));
+      const index='$['+photo[2]+']';
+      const result = await first("SELECT json_extract(photos,?) AS data,photo_labels FROM notes WHERE id=? AND removed=0",
+        index,Number(photo[1]));
       if (!result?.data) return fail('Image unavailable.',404);
-      const bytes = Uint8Array.from(atob(result.data), c => c.charCodeAt(0));
-      return new Response(bytes, {headers:{...headers,'Content-Type':'image/jpeg','Content-Security-Policy':"default-src 'none'; sandbox"}});
+      const meta=JSON.parse(result.photo_labels)[Number(photo[2])];
+      const data=clips.bytes(result.data);
+      const picture=typeof meta==='string'||meta?.kind==='jpg';
+      if (!picture && (!meta || !['gif','wav','mp4'].includes(meta.kind)))return fail('Media unavailable.',404);
+      if (typeof meta!=='string' && (meta?.version!==1 || meta.bytes!==data.length || meta.cid!==await clips.cid(data)))
+        return fail('Media unavailable.',404);
+      // Existing photos remain ordinary images. A clip is a download until a
+      // reader deliberately checks its CID and recreates the typed blob.
+      return new Response(data, {headers:{...headers,
+        'Content-Type':picture?'image/jpeg':'application/octet-stream',
+        'Content-Disposition':picture?'inline':'attachment',
+        'Content-Length':String(data.length),
+        'Content-Security-Policy':"default-src 'none'; sandbox"}});
     }
     if (url.pathname.startsWith('/api/portrait/')) {
       const id = Number(url.pathname.split('/')[3]);
@@ -127,14 +142,20 @@ export async function flockAPI(request, db) {
       const result = await sql(fields + clauses.join(' AND ') + ' ORDER BY n.id DESC LIMIT 26', ...args).all();
       const focus = parent ? await first(fields + 'n.id=?', viewer, parent) : null;
       const more = result.results.length > 25;
-      const entry = ({photo_labels,...post}) => ({...post,photos:JSON.parse(photo_labels)});
+      const entry = ({photo_labels,...post}) => {
+        const labels=JSON.parse(photo_labels);
+        // Preserve the existing array of caption strings. Legacy rows have
+        // no integrity claims. Never download full media to list a feed.
+        return {...post,photos:labels.map(m=>typeof m==='string'?m:m.alt),
+          media:labels.map(m=>typeof m==='string'?null:m)};
+      };
       return reply({signedIn:Boolean(user),me:me || null,author,focus:focus ? entry(focus) : null,posts:result.results.slice(0,25).map(entry),more});
     }
     if (request.method !== 'POST') return fail('Use GET or POST.',405);
     if (request.headers.get('origin') !== url.origin || request.headers.get('content-type') !== 'application/json')
       return fail('Please use the website to post.',403);
     if (!principal) return fail('Sign in first.',401);
-    // Four encoded pictures plus text and descriptions. Count streamed bytes
+    // Four encoded attachments plus text and descriptions. Count streamed bytes
     // as well as the declared length, including when the length is unavailable.
     const limit = 1250000;
     if (Number(request.headers.get('content-length')) > limit) return fail('File is too large.',413);
@@ -206,17 +227,32 @@ export async function flockAPI(request, db) {
     }
     if (action === 'publish') {
       const {body,parent,board,ticket,photos=[]} = data;
-      if (!Array.isArray(photos) || photos.length>4) return fail('Choose up to four images.');
+      if (!Array.isArray(photos) || photos.length>4) return fail('Media budget exceeded.');
       if (typeof body !== 'string' || (!body.trim() && !photos.length) || [...body].length>420 || /[\u0000\ud800-\udfff]/u.test(body) ||
           !boards.has(board) || typeof ticket !== 'string' || !/^[a-f0-9-]{36}$/.test(ticket)) return fail('Add an image or write up to 420 characters in a valid board.');
       const images=[], labels=[];
+      let total=0;
       for (const photo of photos) {
         if (typeof photo?.alt!=='string' || [...photo.alt].length>240 || /[\u0000\ud800-\udfff]/u.test(photo.alt))
           return fail('Use up to 240 characters per image description.');
-        const encoded=journalPhoto(photo.data);
-        if (!encoded) return fail('Use a photo prepared by the website. Choose another image and try again.');
-        images.push(encoded);
-        labels.push(photo.alt.trim());
+        try {
+          // Never take a claimed digest, MIME type, caption markup, duration,
+          // dimensions or storage cost from the browser as authority.
+          const alt=photo.alt.trim();
+          if (photo.kind===undefined || photo.kind==='jpg') {
+            const encoded=journalPhoto(photo.data);
+            if (!encoded) return fail('Use a photo prepared by the website. Choose another image and try again.');
+            const bytes=clips.bytes(encoded);
+            images.push(encoded);
+            labels.push({version:1,kind:'jpg',alt,bytes:bytes.length,cid:await clips.cid(bytes)});
+          } else {
+            const canonical=await clips.prepare(photo.kind,clips.bytes(photo.data));
+            images.push(canonical.data);
+            labels.push({...canonical.label,alt});
+          }
+          total+=labels.at(-1).bytes;
+          if(total>clips.budget)return fail('Media budget exceeded.',413);
+        } catch { return fail('Invalid media.'); }
       }
       if (parent !== null && (!positive(parent) || !await first('SELECT id FROM notes WHERE id=? AND board=? AND removed=0',parent,board))) return fail('That conversation is unavailable.',409);
       const now=Date.now();

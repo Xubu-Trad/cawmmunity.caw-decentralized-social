@@ -231,6 +231,7 @@
     window.scrollTo({left:session.x,top:session.y,behavior:'instant'});
   }
   function dismiss(restore = true) {
+    if(active)document.dispatchEvent(new Event('caw:desk-close'));
     if (!active) return;
     const last = active;
     active = null;
@@ -372,7 +373,7 @@
     }});
   }
 
-  // A preview is always text. It is outside the translation feature, has no
+  // Preview formatting produces inert DOM. It is outside translation, has no
   // submission handler and cannot create a notification or a reCAW.
   function draftPreview(input, dm) {
     const box = node('section','lf-proof');
@@ -389,12 +390,14 @@
       action.disabled = !input.value.trim() || [...input.value].length>420;
       if (!box.hidden) {
         text.textContent = input.value;
+        if(!dm)text.dispatchEvent(new CustomEvent('caw:format-preview',{detail:input,bubbles:true}));
         if (!input.value.trim()) hide();
       }
     };
     function hide() {
       box.hidden = true;
       text.textContent = '';
+      preview.querySelector('.folio-links')?.remove();
       action.setAttribute('aria-expanded','false');
     }
     if (!dm) {
@@ -525,6 +528,7 @@
       labels(dm?'lf.preview':trigger.closest('#boards')?'nav.boards':'feed.title',
         dm?'lf.private':reply?'lf.reply':'lf.draft',dm?'lf.draftKept':'lf.previewTip');
       content.append(inside);
+      if(!dm)input.dispatchEvent(new Event('caw:draft-tools',{bubbles:true}));
     }});
   }
   function previewMessage() {
@@ -553,6 +557,7 @@
       else expand.removeAttribute('title');
     };
     input.addEventListener('input',flag);
+    input.addEventListener('caw:media',flag);
     cancel.onclick=()=>dismiss();
     flag();
     expand.onclick = () => open(expand,{kind:'compose',draw() {

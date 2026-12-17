@@ -5,6 +5,9 @@
   const {message: say, label: L, bind, count} = window.cawLanguage;
   const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;')
     .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+  // Compiled from the same normalization functions as the Worker.
+  const clips=journalMedia();
+  const deskTools=journalDesk({say,bind,clips,preparePhoto,photoBytes:journalPhoto});
   const drafts = new Map();
   const readHere = new Set(); // tab memory only, no public browsing history on disk
   const reading=document.getElementById('reading-mode');
@@ -41,6 +44,7 @@
     setTimeout(()=>URL.revokeObjectURL(a.href),60000);
   }
   function issue(text) {
+    if(text==='Invalid media.' || text==='Media budget exceeded.' || text==='Audio limit.')return 'watch.invalidMedia';
     return window.cawErrors.get(text) || 'error.unknown';
   }
   function attr(kind, key, args) {
@@ -143,8 +147,16 @@
     if (!a || a.origin!==location.origin || event.defaultPrevented) return;
     if (a.pathname==='/signout-with-chatgpt') {
       leave({announce:true,redraw:false});
-      // Native top-level sign-out still runs. A canceled navigation stays public.
-      setTimeout(()=>{ if (!document.hidden) leave(); },200);
+      // Do not queue another feed request during the host redirect. If it
+      // stalls or is cancelled, offer a manual return in the public scope.
+      for (const slot of document.querySelectorAll('.commons')) {
+        const back=document.createElement('button');
+        back.type='button';
+        back.className='guest-return';
+        back.textContent=say('feed.refresh');
+        back.addEventListener('click',()=>location.reload());
+        slot.append(back);
+      }
     } else if (a.pathname==='/signin-with-chatgpt' && event.isTrusted &&
         !event.ctrlKey && !event.shiftKey && !event.metaKey && !event.altKey) {
       a.setAttribute('href','/signin-with-chatgpt?return_to='+destination());
@@ -304,12 +316,14 @@
   }
   function gallery(post) {
     if (!post.photos?.length) return '';
-    return '<div class="note-photos" data-photos="'+post.photos.length+'">'+post.photos.map((alt,i)=>{
+    const images=post.photos.map((alt,index)=>({alt,index,kind:post.media?.[index]?.kind})).filter(item=>!item.kind||item.kind==='jpg');
+    if(!images.length)return '';
+    return '<div class="note-photos" data-photos="'+images.length+'">'+images.map(({alt,index:slot},i)=>{
       const index=i+1;
-      const info=attr('access','photo.open',{index,total:post.photos.length,alt:alt?' · '+alt:''});
+      const info=attr('access','photo.open',{index,total:images.length,alt:alt?' · '+alt:''});
       const description=alt?'alt="'+escape(alt)+'"':attr('description','photo.item',{index,name:post.name});
       return `<button type="button" data-act="enlarge" ${info}><img loading="lazy" decoding="async"
-        src="/api/photo/${post.id}/${i}" translate="no" ${description}></button>`;
+        src="/api/photo/${post.id}/${slot}" translate="no" ${description}></button>`;
     }).join('')+'</div>';
   }
   function enlarge(button) {
@@ -382,7 +396,9 @@
     function follow(person,id) {
       return !state.me || state.me.id===id ? '' : action('follow',id,L(person.followed?'feed.followed':'feed.follow'),person.followed);
     }
+    const mediaByID=new Map();
     function note(p) {
+      if (p.media?.some(Boolean))mediaByID.set(String(p.id),p);
       if (p.removed) return '<p data-msg="feed.removed"></p>';
       const link = '#journal/post/'+p.id, user = '#journal/u/'+p.name;
       const room=p.board==='feed'?'#journal':p.board==='general'?'#journal/general':'#boards/'+p.board;
@@ -442,13 +458,17 @@
         <label for="ink">${avatar(state.me)} @${escape(state.me.name)} <small>${state.focus?L('post.to',{name:state.focus.name}):L('post.write')+' · '+L(label(board||'feed'))}</small></label>
         <textarea rows="3" id="ink" autocomplete="off" translate="no" aria-describedby="${whispers ? 'desk-warning ' : ''}photo-help" data-hint="post.prompt" dir="auto">${escape(value)}</textarea>
         <div id="attached-photos"></div>
-        <input type="file" id="photo-files" hidden multiple accept="image/jpeg,image/png,image/webp">
+        <input type="file" id="photo-files" hidden multiple accept="image/jpeg,image/png,image/webp,image/gif,audio/mpeg,audio/wav,audio/x-wav,audio/mp4,audio/aac,audio/ogg,audio/webm,audio/flac,video/mp4,.mp3,.wav,.m4a,.gif,.mp4">
         <div class="note-actions"><button type="button" data-act="attach" aria-describedby="photo-help">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65">
           <rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/>
-          <path d="m3 18 5-4 3 2 5-6 6 7"/></svg> ${L('post.attach')}</button><span id="count">${[...value].length} / 420</span>
+          <path d="m3 18 5-4 3 2 5-6 6 7"/></svg> <span data-msg="watch.attach"></span></button><span id="count">${[...value].length} / 420</span>
         <button type="button" class="primary" data-act="publish" data-msg="${verb}"></button></div>
-        <small id="photo-help" data-msg="post.help"></small>
+        <small id="photo-help" data-msg="watch.media"></small>
+        <div class="folio-budget"><meter min="0" max="917504" value="0" aria-labelledby="photo-help"></meter><bdi dir="ltr"></bdi></div>
+        <details class="folio-format"><summary data-msg="watch.formats"></summary>
+          <div><p data-msg="watch.limits"></p><p data-msg="watch.embedding"></p><code dir="ltr">ipfs://…#gif · #mp4 · #wav · #jpg</code></div>
+        </details>
         <small class="image-status" role="status"></small></div>`;
     }
     function syncComposer() {
@@ -463,12 +483,22 @@
     function previews() {
       const tray=root.querySelector('#attached-photos');
       if (!tray) return;
-      tray.innerHTML=draft().photos.map((photo,i)=>
-        `<div class="photo-draft"><img src="data:image/jpeg;base64,${photo.data}" ${attr('description','photo.preview',{index:i+1})}>
-          <label>${L('photo.caption',{index:i+1})}<input data-caption="${i}" translate="no" maxlength="240" value="${escape(photo.alt)}"
+      const {photos}=draft();
+      const used=photos.reduce((s,e)=>s+e.label.bytes,0);
+      tray.innerHTML=photos.map((photo,i)=>
+        `<div class="photo-draft">${photo.kind==='jpg'?'<img src="data:image/jpeg;base64,'+photo.data+'" '+attr('description','photo.preview',{index:i+1})+'>':'<div data-clip></div>'}
+          <label><span><span data-msg="watch.caption"></span> <bdi>${i+1}</bdi></span><input data-caption="${i}" translate="no" maxlength="240" value="${escape(photo.alt)}"
            data-hint="photo.optional"></label><button type="button" data-act="detach" data-key="${i}"
-           ${attr('access','photo.remove',{index:i+1})}>×</button></div>`).join('');
+           aria-label="${escape(say('watch.detach')+' '+(i+1))}">×</button></div>`).join('');
+      photos.forEach((photo,i)=>{
+        const box=tray.children[i].querySelector('[data-clip]');
+        if(box)box.replaceChildren(deskTools.player(photo.label,photo));
+      });
+      const budget=root.querySelector('.folio-budget');
+      budget.querySelector('meter').value=used;
+      budget.querySelector('bdi').textContent=deskTools.size(used)+' / 896 KiB';
       syncComposer();
+      root.querySelector('#ink')?.dispatchEvent(new Event('caw:media'));
     }
     async function addPhotos(event) {
       const files = [...event.target.files];
@@ -477,7 +507,7 @@
       const item=draft();
       const status=root.querySelector('.image-status');
       if (files.length+item.photos.length>4) {
-        bind(status,'error.four');
+        bind(status,'watch.invalidMedia');
         return;
       }
       preparing=true;
@@ -485,18 +515,21 @@
       try {
         const ready=[];
         for (const file of files) {
-          bind(status,'post.preparing',{index:ready.length+1,total:files.length});
-          ready.push(await preparePhoto(file));
+          bind(status,'watch.preparing');
+          ready.push(await deskTools.attachment(file));
           if (!current()) return;
         }
+        if ([...item.photos,...ready].reduce((s,x)=>s+x.label.bytes,0)>clips.budget)
+          throw Error('Media budget exceeded.');
         item.photos.push(...ready);
         item.ticket=ticket();
-        bind(status,'post.ready');
+        bind(status,'watch.ready');
         previews();
       } catch(error) { bind(status,issue(error.message)); }
       finally { preparing=false; syncComposer(); }
     }
     function render() {
+      mediaByID.clear();
       if (edit) {
         const h=root.closest('.reader')?.querySelector('.reader-banner h1');
         if (h) {h.replaceChildren(bind(document.createElement('span'),state.signedIn?'profile.title':'feed.signIn'));window.cawLanguage.title();}
@@ -560,13 +593,7 @@
         const source=row.querySelector('.note-copy');
         if (source) {
           const whole=source.textContent;
-          const split=whole.indexOf('\n');
-          if (split>0 && split<=82 && whole.slice(split).trim()) {
-            const title=document.createElement('strong');
-            title.className='ink-title';
-            title.textContent=whole.slice(0,split);
-            source.replaceChildren(title,whole.slice(split));
-          }
+          deskTools.rich(source,whole);
           if ([...whole].length>=218 || whole.split('\n').length>=7) {
             const more=bind(document.createElement('button'),'watch.show');
             more.className='ink-more';
@@ -583,11 +610,23 @@
             source.after(more);
           }
         }
+        const record=mediaByID.get(row.dataset.note);
+        if(record){
+          const files=deskTools.trayPhotos(record);
+          if(files)row.querySelector('.note-actions').before(files);
+        }
+        if(me&&canWrite){
+          const quote=bind(document.createElement('button'),'watch.quote');
+          quote.type='button';quote.dataset.act='quote';
+          row.querySelector('.note-actions .reply-link').after(quote);
+        }
         if (readHere.has(key) || String(focus?.id)===row.dataset.note) seen();
         marker.addEventListener('click',seen);
         row.addEventListener('caw:seen',seen);
         row.querySelector('.reply-link').addEventListener('click',seen);
       }
+      const pen=root.querySelector('#ink');
+      if(pen)deskTools.toolbar(pen);
       previews();
       root.querySelector('#photo-files')?.addEventListener('change',addPhotos);
       if (edit) root.querySelector('#portrait-file')?.addEventListener('change',async event=>{
@@ -639,6 +678,13 @@
       if (!current() || paused || !button || busy || preparing) return;
       const action = button.dataset.act;
       if (action==='enlarge') return enlarge(button);
+      if (action==='quote'){
+        const article=button.closest('article.note');
+        button.closest('dialog')?.querySelector('.lf-close')?.click();
+        root.querySelector('.lf-expand-desk')?.click();
+        deskTools.cite(root.querySelector('#ink'),article);
+        return;
+      }
       if (action==='attach') return root.querySelector('#photo-files').click();
       if (action==='detach') {
         const item=draft();
@@ -675,7 +721,7 @@
       } else if (action === 'publish') {
         const {body,photos,ticket}=draft();
         if ((!body.trim() && !photos.length) || [...body].length>420) return message('error.message');
-        data = {action,body,photos,board:state.focus?.board || board || 'feed',parent:state.focus?.id || null,ticket};
+        data = {action,body,photos:photos.map(({kind,data,alt})=>({kind,data,alt})),board:state.focus?.board || board || 'feed',parent:state.focus?.id || null,ticket};
       } else if (action !== 'older' && action !== 'refresh') {
         if (action === 'remove' && !confirm(say('feed.confirmRemove'))) return;
         data = {action,id:Number(button.dataset.key),on:button.getAttribute('aria-pressed')!=='true'};

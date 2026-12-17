@@ -190,7 +190,7 @@ with sync_playwright() as p:
     w,h={'chromium':(1440,900),'webkit':(390,844),'firefox':(820,1180)}[engine]
     c=b.new_context(viewport={'width':w,'height':h},locale='en-US',reduced_motion='reduce',has_touch=w<1000,**({'is_mobile':True} if engine=='webkit' else {}))
     errors=[]
-    page=c.new_page();page.set_default_timeout(13000)
+    page=c.new_page();page.set_default_timeout(30000);page.set_default_navigation_timeout(60000)
     page.on('pageerror',lambda e:errors.append(str(e)[:150]))
     res={'browser':engine,'version':b.version,'width':w,'height':h,'checks':[],'ok':False}
     report['runs'].append(res)

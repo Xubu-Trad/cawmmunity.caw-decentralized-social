@@ -35,14 +35,45 @@ function replace(text,find,value) {
   assert.equal(text.split(find).length,2,find.slice(0,80));
   return text.replace(find,()=>value);
 }
+// Inline the exact same bounded parsers into both targets. The official
+// builder consumes one self-contained Worker source and a fixed asset list.
+const media=replace(asset('media.mjs'),'export function journalMedia()', 'function journalMedia()');
+const api=asset('flock-api.mjs');
+const jpg=api.slice(api.indexOf('function journalPhoto('),api.indexOf('// Public website only.'));
+assert(jpg.startsWith('function journalPhoto(')&&!jpg.includes('request.headers'));
+const hostAPI=replace(api,"import {journalMedia} from './media.mjs';",media);
 function patch(name,text,tech) {
   if (name.endsWith('.html')) text=text.replaceAll(parent.stamp,stamp);
   if (name==='reading.css') text+='\n'+asset('isolation.css');
-  if (name==='i-social.js') text=asset('journal.js');
+  if (name==='i-social.js') {
+    const prelude=media+'\n'+jpg+'\n'+asset('desk.js');
+    text=replace(asset('journal.js'),'(() => {\n  const {message: say', '(() => {\n'+prelude+'\n  const {message: say');
+  }
+  if (name==='reading.css') text+='\n'+asset('media.css');
+  if (tech && name==='index.html') {
+    text=replace(text,"media-src 'self'; connect-src 'self';", "media-src 'self' blob:; connect-src 'self' https://ipfs.io/ipfs/;");
+    assert(text.includes("default-src 'none'; script-src 'self';"));
+  }
   if (name==='i-journal.js') text=replace(text,"part === 'profile' ? 'profile.title'", "part === 'profile' ? 'feed.signIn'");
   if (name==='i-veil.js') text=asset('focus.js');
   if (name==='reading.css') text+='\n'+asset('journal.css');
   if (name==='i18n.js') {
+    // Correct the original entries in both documents. A later language
+    // switch or partial dictionary must not resurrect superseded wording.
+    const changes=JSON.parse(asset('reading-ja.json'));
+    const offset=text.indexOf('const messages = ')+17;
+    const end=text.indexOf('};',offset)+1;
+    assert(offset>16 && end>offset);
+    const catalog=JSON.parse(text.slice(offset,end));
+    for (const [key,value] of Object.entries(changes)) {
+      assert(Object.hasOwn(catalog.ja,key)&&typeof value==='string'&&value.length);
+      assert(!/[{}]/.test(catalog.ja[key]+value));
+      catalog.ja[key]=value;
+    }
+    text=text.slice(0,offset)+JSON.stringify(catalog)+text.slice(end);
+    text=replace(text,'    btn.append(icon,name);',
+      "    const copy=make('span','language-copy');copy.append(name,flag);btn.append(icon,copy);");
+    text=replace(text,'    host.replaceChildren(btn,flag);','    host.replaceChildren(btn);');
     const overlay=JSON.parse(asset('words.json'));
     const key='window.cawLanguage = startLanguage(messages);';
     text=replace(text,key,'for (const [lang,section] of Object.entries('+JSON.stringify(overlay)+')) Object.assign(messages[lang],section);\n  '+key);
@@ -115,7 +146,7 @@ function patch(name,text,tech) {
   if (name==='reading.css') {
     text=replace(text,'#folio-frame{position:fixed;z-index:14;',
       '#folio-frame{position:absolute;z-index:6;');
-    text+='\n'+asset('folio.css');
+    text+='\n'+asset('folio.css')+'\n'+asset('masthead.css');
   }
   return text;
 }
@@ -162,7 +193,7 @@ for (const site of parent.sites) {
   write(join(dest,'build-worker.mjs'),read(join(original,'build-worker.mjs'),builder));
   if (database) {
     read(join(original,'flock-api.mjs'),'3fc91ccc4e100846d8cf290a1a8289059a8ef62cf0bb1db33e144fdbbfb11c94');
-    write(join(dest,'flock-api.mjs'),asset('flock-api.mjs'));
+    write(join(dest,'flock-api.mjs'),hostAPI);
     release.changed.push(domain+'/flock-api.mjs');
     for (const [name,digest] of Object.entries({
       'drizzle/0000_flock.sql':'fcf7f9898aa39d15987d0b7a5b01be2adb213c0b12f1706db0edd51aa36313dd',
@@ -187,7 +218,16 @@ for (const site of parent.sites) {
     const body=read(join(dest,'public',name)).toString();
     assert(body.includes(stamp)&&!body.includes(parent.stamp));
   }
-  release.sites.push({...site,assets:readdirSync(join(dest,'public')).length,inventory:release.inventory,worker:sha(worker)});
+  const scoped=files.filter(line=>line.split('  ')[1].startsWith(domain+'/'));
+  const names=readdirSync(join(dest,'public'));
+  assert.deepEqual(scoped.map(line=>line.split('  ')[1].split('/')[1]).sort(),names.sort());
+  const list=scoped.join('\n')+'\n';
+  const inventoryFile='SHA256SUMS.'+domain;
+  write(join(preview,inventoryFile),list);
+  release.sites.push({...site,assets:scoped.length,bytes:names.reduce((n,f)=>n+read(join(dest,'public',f)).length,0),
+    inventory:sha(list),inventoryFile,worker:sha(worker)});
 }
+assert.equal(new Set(release.sites.map(site=>site.inventory)).size,2);
+assert.equal(release.sites.reduce((n,site)=>n+site.assets,0),files.length);
 write(join(root,'release.json'),JSON.stringify(release,null,2)+'\n');
 console.log(stamp,release.inventory,...release.sites.map(s=>s.worker));

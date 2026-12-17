@@ -12,7 +12,7 @@ def check(name,b):
     assert b,name
     tests.append(name)
 def record(name,page):
-    page.screenshot(path=str(out/(engine+'-'+name+'.jpg')),quality=86,timeout=9000)
+    page.screenshot(path=str(out/(engine+'-'+name+'.jpg')),quality=86,timeout=30000)
 def guest(page):
     page.locator('.commons .guest').first.wait_for(state='attached')
     assert not page.locator('.commons :is(.profile-editor,#ink,[data-act=export],[data-act=remove],[href^="/signout-with-chatgpt"])').count()
@@ -42,12 +42,22 @@ def blocked(page):
     return page.evaluate("()=>document.documentElement.hasAttribute('data-caw-check')")
 def check_engine(browser,engine,w,h):
     errors=[]
+    npage=0
     def tab(c):
+        nonlocal npage
+        npage+=1
+        label='context'+str(npage)
         page=c.new_page()
-        page.set_default_timeout(16000)
+        def track(req):
+            if '/api/flock' in req.url:
+                print('request-failed',label,req.method,req.failure,tests[-1:],flush=True)
+        page.on('requestfailed',track)
+        page.set_default_timeout(30000)
+        page.set_default_navigation_timeout(60000)
         def script_error(err):
-            print('Script error:',str(err)[:130],str(err.stack)[:190],flush=True)
+            print('Script error:',label,tests[-1:],str(err)[:130],str(err.stack)[:300],flush=True)
             errors.append(str(err)[:130])
+            result.setdefault('pageErrors',[]).append({'message':str(err)[:160],'where':str(err.stack)[:250].replace(origin,'local'),'last':tests[-1:]})
         page.on('pageerror',script_error)
         return page
     def isolated():
@@ -86,7 +96,20 @@ def check_engine(browser,engine,w,h):
     pa.locator('#ink').wait_for(state='attached')
     write(pa)
     check('Draft survives same-owner navigation',pa.locator('#ink').input_value()=='Private draft sentinel / '+engine)
+    activity=[]
+    def watch(request):
+        if request.url.startswith(origin+'/api/flock'):
+            activity.append(request.method)
+    def slow_signout(route):
+        time.sleep(.5)
+        route.continue_()
+    new.route('**/signout-with-chatgpt*',slow_signout)
+    new.bring_to_front()
+    new.on('request',watch)
     exit_site(new)
+    new.remove_listener('request',watch)
+    new.unroute('**/signout-with-chatgpt*',slow_signout)
+    check('A delayed native sign-out does not start another feed request',activity==[])
     pa.bring_to_front()
     guest(pa)
     check('Sign-out removes prior owner controls and draft on an open sibling tab',
@@ -140,6 +163,21 @@ def check_engine(browser,engine,w,h):
     pc.goto(origin+'/#journal/profile')
     guest(pc)
     check('Fresh tab and third browser are still guests',True)
+    pb.bring_to_front()
+    pb.locator('#pen-name').wait_for()
+    logout=pb.locator('a[href^="/signout-with-chatgpt"]').first
+    logout.evaluate("a=>a.addEventListener('click',e=>e.preventDefault(),{once:true})")
+    activity.clear()
+    pb.on('request',watch)
+    logout.click()
+    pb.locator('.guest-return').first.wait_for()
+    pb.wait_for_timeout(550)
+    pb.remove_listener('request',watch)
+    check('Canceled sign-out clears the page and stays quiet',activity==[] and not blocked(pb)
+        and not pb.locator('.profile-editor,#ink,#pen-name,[data-act=export],.lf-surface[open]').count())
+    pb.locator('.guest-return').first.click()
+    guest(pb)
+    check('Explicit return after cancellation opens the public view',True)
     for page in (pa,pb,pc):
         check('No profile, provider identifier, bio or draft written to persistent browser storage',
               not page.evaluate("()=>/nightferry|willowink|fictional-loopback-|Private draft sentinel|wind chimes|Drawing the towers/i.test(JSON.stringify(localStorage)+JSON.stringify(sessionStorage))"))

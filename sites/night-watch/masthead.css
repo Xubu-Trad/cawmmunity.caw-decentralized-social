@@ -1,0 +1,59 @@
+/* The draft note is part of the language control. Keep it in flow so
+   enlarged translated type can set its own height and hit area. */
+html body[data-entrance] #gate.wrap {
+  flex-wrap:wrap;row-gap:.35rem;column-gap:clamp(4px,1.6vw,1.3rem);
+}
+html body[data-entrance] #gate.wrap .brand {
+  flex:0 0 auto;min-inline-size:0;max-inline-size:100%;flex-wrap:wrap;
+  overflow-wrap:normal;white-space:normal;word-break:normal;
+}
+html body[data-entrance] #gate.wrap .preferences {
+  flex:0 0 auto;max-inline-size:100%;min-inline-size:0;
+  margin-left:auto;flex-wrap:wrap;row-gap:.4rem;
+}
+html body[data-entrance] #gate.wrap .preferences :is(#plain-toggle,#paper-mode,#theme-toggle,.language-holder){
+  flex:none;max-inline-size:100%;overflow-wrap:normal;word-break:normal;
+}
+html body[data-entrance] #gate.wrap .preferences .language-holder button.choose-language[data-sigil=globe] {
+  display:inline-flex;min-block-size:44px;min-inline-size:44px;align-items:center;
+  width:auto!important;max-width:100%;height:auto;justify-content:center;
+  padding:.2rem .18rem;gap:.4rem;
+}
+html body[data-entrance] #gate.wrap .language-copy {
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  max-inline-size:min(12rem,53vw);min-inline-size:0;gap:.08rem;
+}
+html body[data-entrance] #gate.wrap .preferences .language-holder .language-copy bdi,
+html body[data-entrance] #gate.wrap .preferences .language-holder .language-copy .translation-flag:not([hidden]){
+  display:block;position:static;inset:auto;transform:none;max-inline-size:100%;
+  width:auto;height:auto;min-width:0;max-width:100%;margin:0;padding:0;line-height:1.25;
+  white-space:normal;overflow:visible;text-align:center;word-break:normal;
+  overflow-wrap:anywhere;font-variant:normal;text-transform:none;letter-spacing:normal;
+}
+html body[data-entrance] #gate.wrap .preferences .language-holder .language-copy .translation-flag:not([hidden]) {
+  font:500 .76rem/1.25 system-ui,sans-serif;color:var(--brass);
+}
+html[data-reading] body[data-entrance] #gate.wrap .preferences .language-holder .language-copy .translation-flag:not([hidden]) {
+  color:var(--lf-muted);
+}
+html body[data-entrance] #gate.wrap .preferences .language-holder .language-copy .translation-flag[hidden]{display:none}
+html body[data-entrance] #gate.wrap .preferences :is(button,a):focus-visible{outline-offset:0}
+html body[data-entrance] #gate.wrap #seal[data-place-mode] .seal-caption {
+  max-width:min(49vw,12rem);overflow-wrap:normal;word-break:normal;text-wrap:balance;
+  letter-spacing:.045em;
+}
+@media (max-width:800px) {
+  html body[data-entrance] #gate.wrap{padding-inline:max(min(1.1rem,4.4vw),env(safe-area-inset-left)) max(min(1.1rem,4.4vw),env(safe-area-inset-right))}
+  html body[data-entrance] #gate.wrap .preferences .language-holder button.choose-language[data-sigil=globe] {
+    padding-inline:3px;gap:.18rem
+  }
+  html body[data-entrance] #gate.wrap .preferences .language-holder .language-copy bdi {min-width:0!important;font-size:.92rem!important}
+  html body[data-entrance] #gate.wrap .preferences :is(#theme-toggle,#plain-toggle)::before{max-width:32px;max-height:32px}
+  html body[data-entrance] #gate.wrap .preferences :is(#theme-toggle,#plain-toggle){min-width:44px}
+}
+@media (max-width:390px) {
+  html body[data-entrance] #gate.wrap{column-gap:3px}
+}
+/* Native media controls keep their familiar behavior on the chosen paper. */
+html #main .reader .commons .media-content :is(audio,video){color-scheme:dark}
+html[data-reading=light] #main .reader .commons .media-content :is(audio,video){color-scheme:light}

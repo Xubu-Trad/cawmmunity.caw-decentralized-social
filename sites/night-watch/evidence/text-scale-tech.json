@@ -1,0 +1,3052 @@
+{
+ "scope": "Local CSS text zoom approximation. No native accessibility claim.",
+ "physical": false,
+ "cases": [
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 188,
+   "root": 32,
+   "lang": "ja",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     17,
+     35,
+     264,
+     44
+    ],
+    [
+     "choose-language",
+     191,
+     90,
+     93,
+     83
+    ],
+    [
+     "theme-toggle",
+     285,
+     110,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     329,
+     110,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     273,
+     578,
+     93,
+     154
+    ]
+   ],
+   "engine": "chromium",
+   "part": "art",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 160,
+   "root": 32,
+   "lang": "ja",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     22,
+     15,
+     295,
+     44
+    ],
+    [
+     "choose-language",
+     140,
+     61,
+     93,
+     83
+    ],
+    [
+     "theme-toggle",
+     233,
+     81,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     324,
+     81,
+     44,
+     44
+    ],
+    [
+     "paper-mode",
+     277,
+     77,
+     47,
+     52
+    ],
+    [
+     "SUMMARY",
+     139,
+     1721,
+     208,
+     76
+    ]
+   ],
+   "engine": "chromium",
+   "part": "paper",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 188,
+   "root": 32,
+   "lang": "es",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     17,
+     35,
+     264,
+     44
+    ],
+    [
+     "choose-language",
+     163,
+     90,
+     122,
+     83
+    ],
+    [
+     "theme-toggle",
+     285,
+     110,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     329,
+     110,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     195,
+     578,
+     171,
+     154
+    ]
+   ],
+   "engine": "chromium",
+   "part": "art",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 194,
+   "root": 32,
+   "lang": "es",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     22,
+     15,
+     295,
+     44
+    ],
+    [
+     "choose-language",
+     120,
+     61,
+     114,
+     117
+    ],
+    [
+     "theme-toggle",
+     233,
+     98,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     324,
+     98,
+     44,
+     44
+    ],
+    [
+     "paper-mode",
+     277,
+     94,
+     47,
+     52
+    ],
+    [
+     "SUMMARY",
+     60,
+     1838,
+     287,
+     76
+    ]
+   ],
+   "engine": "chromium",
+   "part": "paper",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 188,
+   "root": 32,
+   "lang": "fa",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     17,
+     35,
+     264,
+     44
+    ],
+    [
+     "choose-language",
+     176,
+     90,
+     109,
+     83
+    ],
+    [
+     "theme-toggle",
+     285,
+     110,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     329,
+     110,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     264,
+     578,
+     102,
+     154
+    ]
+   ],
+   "engine": "chromium",
+   "part": "art",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 160,
+   "root": 32,
+   "lang": "fa",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     22,
+     15,
+     295,
+     44
+    ],
+    [
+     "choose-language",
+     125,
+     61,
+     109,
+     83
+    ],
+    [
+     "theme-toggle",
+     233,
+     81,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     324,
+     81,
+     44,
+     44
+    ],
+    [
+     "paper-mode",
+     277,
+     77,
+     47,
+     52
+    ],
+    [
+     "SUMMARY",
+     129,
+     1601,
+     218,
+     76
+    ]
+   ],
+   "engine": "chromium",
+   "part": "paper",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 188,
+   "root": 32,
+   "lang": "ar",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     17,
+     35,
+     264,
+     44
+    ],
+    [
+     "choose-language",
+     198,
+     90,
+     87,
+     83
+    ],
+    [
+     "theme-toggle",
+     285,
+     110,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     329,
+     110,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     230,
+     578,
+     136,
+     154
+    ]
+   ],
+   "engine": "chromium",
+   "part": "art",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 160,
+   "root": 32,
+   "lang": "ar",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     22,
+     15,
+     295,
+     44
+    ],
+    [
+     "choose-language",
+     147,
+     61,
+     87,
+     83
+    ],
+    [
+     "theme-toggle",
+     233,
+     81,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     324,
+     81,
+     44,
+     44
+    ],
+    [
+     "paper-mode",
+     277,
+     77,
+     47,
+     52
+    ],
+    [
+     "SUMMARY",
+     95,
+     1413,
+     252,
+     76
+    ]
+   ],
+   "engine": "chromium",
+   "part": "paper",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 155,
+   "root": 32,
+   "lang": "en",
+   "draft": false,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     17,
+     35,
+     264,
+     44
+    ],
+    [
+     "choose-language",
+     172,
+     90,
+     113,
+     50
+    ],
+    [
+     "theme-toggle",
+     285,
+     93,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     329,
+     93,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     214,
+     545,
+     152,
+     154
+    ]
+   ],
+   "engine": "chromium",
+   "part": "art",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 129,
+   "root": 32,
+   "lang": "en",
+   "draft": false,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     22,
+     15,
+     295,
+     44
+    ],
+    [
+     "choose-language",
+     121,
+     62,
+     113,
+     50
+    ],
+    [
+     "theme-toggle",
+     233,
+     65,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     324,
+     65,
+     44,
+     44
+    ],
+    [
+     "paper-mode",
+     277,
+     61,
+     47,
+     52
+    ],
+    [
+     "SUMMARY",
+     79,
+     1585,
+     268,
+     76
+    ]
+   ],
+   "engine": "chromium",
+   "part": "paper",
+   "designWidth": 390
+  },
+  {
+   "width": 320,
+   "pageWidth": 320,
+   "header": 206,
+   "root": 32,
+   "lang": "ja",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     14,
+     35,
+     193,
+     63
+    ],
+    [
+     "choose-language",
+     125,
+     109,
+     93,
+     83
+    ],
+    [
+     "theme-toggle",
+     218,
+     129,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     262,
+     129,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     203,
+     597,
+     93,
+     154
+    ]
+   ],
+   "engine": "chromium",
+   "part": "art",
+   "designWidth": 320
+  },
+  {
+   "width": 320,
+   "pageWidth": 320,
+   "header": 206,
+   "root": 32,
+   "lang": "es",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     14,
+     35,
+     193,
+     63
+    ],
+    [
+     "choose-language",
+     96,
+     109,
+     122,
+     83
+    ],
+    [
+     "theme-toggle",
+     218,
+     129,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     262,
+     129,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     139,
+     597,
+     157,
+     154
+    ]
+   ],
+   "engine": "chromium",
+   "part": "art",
+   "designWidth": 320
+  },
+  {
+   "width": 320,
+   "pageWidth": 320,
+   "header": 206,
+   "root": 32,
+   "lang": "fa",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     14,
+     35,
+     193,
+     63
+    ],
+    [
+     "choose-language",
+     109,
+     109,
+     109,
+     83
+    ],
+    [
+     "theme-toggle",
+     218,
+     129,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     262,
+     129,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     194,
+     597,
+     102,
+     154
+    ]
+   ],
+   "engine": "chromium",
+   "part": "art",
+   "designWidth": 320
+  },
+  {
+   "width": 320,
+   "pageWidth": 320,
+   "header": 206,
+   "root": 32,
+   "lang": "ar",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     14,
+     35,
+     193,
+     63
+    ],
+    [
+     "choose-language",
+     131,
+     109,
+     87,
+     83
+    ],
+    [
+     "theme-toggle",
+     218,
+     129,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     262,
+     129,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     160,
+     597,
+     136,
+     154
+    ]
+   ],
+   "engine": "chromium",
+   "part": "art",
+   "designWidth": 320
+  },
+  {
+   "width": 320,
+   "pageWidth": 320,
+   "header": 174,
+   "root": 32,
+   "lang": "en",
+   "draft": false,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     14,
+     35,
+     193,
+     63
+    ],
+    [
+     "choose-language",
+     105,
+     109,
+     113,
+     50
+    ],
+    [
+     "theme-toggle",
+     218,
+     112,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     262,
+     112,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     144,
+     564,
+     152,
+     154
+    ]
+   ],
+   "engine": "chromium",
+   "part": "art",
+   "designWidth": 320
+  },
+  {
+   "width": 820,
+   "pageWidth": 820,
+   "header": 191,
+   "root": 32,
+   "lang": "ja",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     77,
+     32,
+     416,
+     47
+    ],
+    [
+     "choose-language",
+     283,
+     91,
+     151,
+     86
+    ],
+    [
+     "theme-toggle",
+     451,
+     106,
+     153,
+     56
+    ],
+    [
+     "plain-toggle",
+     621,
+     106,
+     122,
+     56
+    ],
+    [
+     "SUMMARY",
+     686,
+     1818,
+     104,
+     170
+    ]
+   ],
+   "engine": "chromium",
+   "part": "art",
+   "designWidth": 820
+  },
+  {
+   "width": 820,
+   "pageWidth": 820,
+   "header": 191,
+   "root": 32,
+   "lang": "es",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     77,
+     32,
+     416,
+     47
+    ],
+    [
+     "choose-language",
+     212,
+     91,
+     189,
+     86
+    ],
+    [
+     "theme-toggle",
+     418,
+     106,
+     144,
+     56
+    ],
+    [
+     "plain-toggle",
+     579,
+     106,
+     164,
+     56
+    ],
+    [
+     "SUMMARY",
+     594,
+     1674,
+     196,
+     170
+    ]
+   ],
+   "engine": "chromium",
+   "part": "art",
+   "designWidth": 820
+  },
+  {
+   "width": 820,
+   "pageWidth": 820,
+   "header": 191,
+   "root": 32,
+   "lang": "fa",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     77,
+     32,
+     408,
+     47
+    ],
+    [
+     "choose-language",
+     287,
+     91,
+     163,
+     86
+    ],
+    [
+     "theme-toggle",
+     468,
+     106,
+     135,
+     56
+    ],
+    [
+     "plain-toggle",
+     620,
+     106,
+     124,
+     56
+    ],
+    [
+     "SUMMARY",
+     677,
+     1649,
+     113,
+     170
+    ]
+   ],
+   "engine": "chromium",
+   "part": "art",
+   "designWidth": 820
+  },
+  {
+   "width": 820,
+   "pageWidth": 820,
+   "header": 191,
+   "root": 32,
+   "lang": "ar",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     77,
+     32,
+     408,
+     47
+    ],
+    [
+     "choose-language",
+     284,
+     91,
+     141,
+     86
+    ],
+    [
+     "theme-toggle",
+     443,
+     106,
+     151,
+     56
+    ],
+    [
+     "plain-toggle",
+     611,
+     106,
+     133,
+     56
+    ],
+    [
+     "SUMMARY",
+     636,
+     1495,
+     154,
+     170
+    ]
+   ],
+   "engine": "chromium",
+   "part": "art",
+   "designWidth": 820
+  },
+  {
+   "width": 820,
+   "pageWidth": 820,
+   "header": 161,
+   "root": 32,
+   "lang": "en",
+   "draft": false,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     77,
+     32,
+     416,
+     47
+    ],
+    [
+     "choose-language",
+     210,
+     91,
+     185,
+     56
+    ],
+    [
+     "theme-toggle",
+     412,
+     91,
+     163,
+     56
+    ],
+    [
+     "plain-toggle",
+     593,
+     91,
+     150,
+     56
+    ],
+    [
+     "SUMMARY",
+     616,
+     1472,
+     174,
+     170
+    ]
+   ],
+   "engine": "chromium",
+   "part": "art",
+   "designWidth": 820
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 187,
+   "root": 32,
+   "lang": "ja",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     17,
+     35,
+     264,
+     44
+    ],
+    [
+     "choose-language",
+     190,
+     90,
+     95,
+     83
+    ],
+    [
+     "theme-toggle",
+     285,
+     110,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     329,
+     110,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     273,
+     579,
+     93,
+     153
+    ]
+   ],
+   "engine": "webkit",
+   "part": "art",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 160,
+   "root": 32,
+   "lang": "ja",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     22,
+     15,
+     276,
+     44
+    ],
+    [
+     "choose-language",
+     139,
+     61,
+     95,
+     83
+    ],
+    [
+     "theme-toggle",
+     233,
+     81,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     324,
+     81,
+     44,
+     44
+    ],
+    [
+     "paper-mode",
+     277,
+     77,
+     47,
+     51
+    ],
+    [
+     "SUMMARY",
+     139,
+     1703,
+     208,
+     76
+    ]
+   ],
+   "engine": "webkit",
+   "part": "paper",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 187,
+   "root": 32,
+   "lang": "es",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     17,
+     35,
+     264,
+     44
+    ],
+    [
+     "choose-language",
+     172,
+     90,
+     113,
+     83
+    ],
+    [
+     "theme-toggle",
+     285,
+     110,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     329,
+     110,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     193,
+     579,
+     173,
+     153
+    ]
+   ],
+   "engine": "webkit",
+   "part": "art",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 160,
+   "root": 32,
+   "lang": "es",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     22,
+     15,
+     276,
+     44
+    ],
+    [
+     "choose-language",
+     121,
+     61,
+     113,
+     83
+    ],
+    [
+     "theme-toggle",
+     233,
+     81,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     324,
+     81,
+     44,
+     44
+    ],
+    [
+     "paper-mode",
+     277,
+     77,
+     47,
+     51
+    ],
+    [
+     "SUMMARY",
+     58,
+     1730,
+     289,
+     76
+    ]
+   ],
+   "engine": "webkit",
+   "part": "paper",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 187,
+   "root": 32,
+   "lang": "fa",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     17,
+     35,
+     264,
+     44
+    ],
+    [
+     "choose-language",
+     176,
+     90,
+     109,
+     83
+    ],
+    [
+     "theme-toggle",
+     285,
+     110,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     329,
+     110,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     260,
+     579,
+     106,
+     153
+    ]
+   ],
+   "engine": "webkit",
+   "part": "art",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 160,
+   "root": 32,
+   "lang": "fa",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     22,
+     15,
+     276,
+     44
+    ],
+    [
+     "choose-language",
+     125,
+     61,
+     109,
+     83
+    ],
+    [
+     "theme-toggle",
+     233,
+     81,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     324,
+     81,
+     44,
+     44
+    ],
+    [
+     "paper-mode",
+     277,
+     77,
+     47,
+     51
+    ],
+    [
+     "SUMMARY",
+     125,
+     1488,
+     222,
+     76
+    ]
+   ],
+   "engine": "webkit",
+   "part": "paper",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 187,
+   "root": 32,
+   "lang": "ar",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     17,
+     35,
+     264,
+     44
+    ],
+    [
+     "choose-language",
+     198,
+     90,
+     87,
+     83
+    ],
+    [
+     "theme-toggle",
+     285,
+     110,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     329,
+     110,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     223,
+     579,
+     143,
+     153
+    ]
+   ],
+   "engine": "webkit",
+   "part": "art",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 160,
+   "root": 32,
+   "lang": "ar",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     22,
+     15,
+     276,
+     44
+    ],
+    [
+     "choose-language",
+     147,
+     61,
+     87,
+     83
+    ],
+    [
+     "theme-toggle",
+     233,
+     81,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     324,
+     81,
+     44,
+     44
+    ],
+    [
+     "paper-mode",
+     277,
+     77,
+     47,
+     51
+    ],
+    [
+     "SUMMARY",
+     88,
+     1400,
+     259,
+     76
+    ]
+   ],
+   "engine": "webkit",
+   "part": "paper",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 155,
+   "root": 32,
+   "lang": "en",
+   "draft": false,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     17,
+     35,
+     264,
+     44
+    ],
+    [
+     "choose-language",
+     182,
+     90,
+     103,
+     50
+    ],
+    [
+     "theme-toggle",
+     285,
+     93,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     329,
+     93,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     213,
+     546,
+     153,
+     153
+    ]
+   ],
+   "engine": "webkit",
+   "part": "art",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 128,
+   "root": 32,
+   "lang": "en",
+   "draft": false,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     22,
+     15,
+     276,
+     44
+    ],
+    [
+     "choose-language",
+     131,
+     62,
+     103,
+     50
+    ],
+    [
+     "theme-toggle",
+     233,
+     65,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     324,
+     65,
+     44,
+     44
+    ],
+    [
+     "paper-mode",
+     277,
+     61,
+     47,
+     51
+    ],
+    [
+     "SUMMARY",
+     78,
+     1459,
+     269,
+     76
+    ]
+   ],
+   "engine": "webkit",
+   "part": "paper",
+   "designWidth": 390
+  },
+  {
+   "width": 320,
+   "pageWidth": 320,
+   "header": 204,
+   "root": 32,
+   "lang": "ja",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     14,
+     35,
+     192,
+     61
+    ],
+    [
+     "choose-language",
+     123,
+     107,
+     95,
+     83
+    ],
+    [
+     "theme-toggle",
+     218,
+     127,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     262,
+     127,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     203,
+     596,
+     93,
+     153
+    ]
+   ],
+   "engine": "webkit",
+   "part": "art",
+   "designWidth": 320
+  },
+  {
+   "width": 320,
+   "pageWidth": 320,
+   "header": 204,
+   "root": 32,
+   "lang": "es",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     14,
+     35,
+     192,
+     61
+    ],
+    [
+     "choose-language",
+     105,
+     107,
+     113,
+     83
+    ],
+    [
+     "theme-toggle",
+     218,
+     127,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     262,
+     127,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     139,
+     596,
+     157,
+     153
+    ]
+   ],
+   "engine": "webkit",
+   "part": "art",
+   "designWidth": 320
+  },
+  {
+   "width": 320,
+   "pageWidth": 320,
+   "header": 204,
+   "root": 32,
+   "lang": "fa",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     14,
+     35,
+     192,
+     61
+    ],
+    [
+     "choose-language",
+     109,
+     107,
+     109,
+     83
+    ],
+    [
+     "theme-toggle",
+     218,
+     127,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     262,
+     127,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     190,
+     596,
+     106,
+     153
+    ]
+   ],
+   "engine": "webkit",
+   "part": "art",
+   "designWidth": 320
+  },
+  {
+   "width": 320,
+   "pageWidth": 320,
+   "header": 204,
+   "root": 32,
+   "lang": "ar",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     14,
+     35,
+     192,
+     61
+    ],
+    [
+     "choose-language",
+     131,
+     107,
+     87,
+     83
+    ],
+    [
+     "theme-toggle",
+     218,
+     127,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     262,
+     127,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     153,
+     596,
+     143,
+     153
+    ]
+   ],
+   "engine": "webkit",
+   "part": "art",
+   "designWidth": 320
+  },
+  {
+   "width": 320,
+   "pageWidth": 320,
+   "header": 172,
+   "root": 32,
+   "lang": "en",
+   "draft": false,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     14,
+     35,
+     192,
+     61
+    ],
+    [
+     "choose-language",
+     115,
+     107,
+     103,
+     50
+    ],
+    [
+     "theme-toggle",
+     218,
+     110,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     262,
+     110,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     143,
+     563,
+     153,
+     153
+    ]
+   ],
+   "engine": "webkit",
+   "part": "art",
+   "designWidth": 320
+  },
+  {
+   "width": 820,
+   "pageWidth": 820,
+   "header": 189,
+   "root": 32,
+   "lang": "ja",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     77,
+     32,
+     416,
+     47
+    ],
+    [
+     "choose-language",
+     286,
+     91,
+     149,
+     85
+    ],
+    [
+     "theme-toggle",
+     453,
+     105,
+     152,
+     56
+    ],
+    [
+     "plain-toggle",
+     622,
+     105,
+     121,
+     56
+    ],
+    [
+     "SUMMARY",
+     686,
+     1574,
+     104,
+     170
+    ]
+   ],
+   "engine": "webkit",
+   "part": "art",
+   "designWidth": 820
+  },
+  {
+   "width": 820,
+   "pageWidth": 820,
+   "header": 189,
+   "root": 32,
+   "lang": "es",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     77,
+     32,
+     416,
+     47
+    ],
+    [
+     "choose-language",
+     212,
+     91,
+     188,
+     85
+    ],
+    [
+     "theme-toggle",
+     417,
+     105,
+     144,
+     56
+    ],
+    [
+     "plain-toggle",
+     579,
+     105,
+     164,
+     56
+    ],
+    [
+     "SUMMARY",
+     593,
+     1614,
+     197,
+     170
+    ]
+   ],
+   "engine": "webkit",
+   "part": "art",
+   "designWidth": 820
+  },
+  {
+   "width": 820,
+   "pageWidth": 820,
+   "header": 189,
+   "root": 32,
+   "lang": "fa",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     77,
+     32,
+     407,
+     47
+    ],
+    [
+     "choose-language",
+     282,
+     91,
+     163,
+     85
+    ],
+    [
+     "theme-toggle",
+     462,
+     105,
+     137,
+     56
+    ],
+    [
+     "plain-toggle",
+     617,
+     105,
+     126,
+     56
+    ],
+    [
+     "SUMMARY",
+     672,
+     1636,
+     118,
+     170
+    ]
+   ],
+   "engine": "webkit",
+   "part": "art",
+   "designWidth": 820
+  },
+  {
+   "width": 820,
+   "pageWidth": 820,
+   "header": 189,
+   "root": 32,
+   "lang": "ar",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     77,
+     32,
+     407,
+     47
+    ],
+    [
+     "choose-language",
+     278,
+     91,
+     141,
+     85
+    ],
+    [
+     "theme-toggle",
+     437,
+     105,
+     154,
+     56
+    ],
+    [
+     "plain-toggle",
+     608,
+     105,
+     135,
+     56
+    ],
+    [
+     "SUMMARY",
+     628,
+     1482,
+     162,
+     170
+    ]
+   ],
+   "engine": "webkit",
+   "part": "art",
+   "designWidth": 820
+  },
+  {
+   "width": 820,
+   "pageWidth": 820,
+   "header": 161,
+   "root": 32,
+   "lang": "en",
+   "draft": false,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     77,
+     32,
+     416,
+     47
+    ],
+    [
+     "choose-language",
+     210,
+     91,
+     184,
+     56
+    ],
+    [
+     "theme-toggle",
+     411,
+     91,
+     164,
+     56
+    ],
+    [
+     "plain-toggle",
+     593,
+     91,
+     151,
+     56
+    ],
+    [
+     "SUMMARY",
+     616,
+     1461,
+     174,
+     170
+    ]
+   ],
+   "engine": "webkit",
+   "part": "art",
+   "designWidth": 820
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 188,
+   "root": 32,
+   "lang": "ja",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     17,
+     35,
+     264,
+     44
+    ],
+    [
+     "choose-language",
+     190,
+     90,
+     95,
+     83
+    ],
+    [
+     "theme-toggle",
+     285,
+     110,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     329,
+     110,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     273,
+     578,
+     93,
+     154
+    ]
+   ],
+   "engine": "firefox",
+   "part": "art",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 160,
+   "root": 32,
+   "lang": "ja",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     22,
+     15,
+     276,
+     44
+    ],
+    [
+     "choose-language",
+     139,
+     61,
+     95,
+     83
+    ],
+    [
+     "theme-toggle",
+     233,
+     81,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     324,
+     81,
+     44,
+     44
+    ],
+    [
+     "paper-mode",
+     277,
+     77,
+     47,
+     52
+    ],
+    [
+     "SUMMARY",
+     139,
+     1721,
+     208,
+     76
+    ]
+   ],
+   "engine": "firefox",
+   "part": "paper",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 188,
+   "root": 32,
+   "lang": "es",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     17,
+     35,
+     264,
+     44
+    ],
+    [
+     "choose-language",
+     163,
+     90,
+     122,
+     83
+    ],
+    [
+     "theme-toggle",
+     285,
+     110,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     329,
+     110,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     193,
+     578,
+     173,
+     154
+    ]
+   ],
+   "engine": "firefox",
+   "part": "art",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 194,
+   "root": 32,
+   "lang": "es",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     22,
+     15,
+     276,
+     44
+    ],
+    [
+     "choose-language",
+     120,
+     61,
+     114,
+     117
+    ],
+    [
+     "theme-toggle",
+     233,
+     98,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     324,
+     98,
+     44,
+     44
+    ],
+    [
+     "paper-mode",
+     277,
+     94,
+     47,
+     52
+    ],
+    [
+     "SUMMARY",
+     58,
+     1742,
+     289,
+     76
+    ]
+   ],
+   "engine": "firefox",
+   "part": "paper",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 188,
+   "root": 32,
+   "lang": "fa",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     17,
+     35,
+     264,
+     44
+    ],
+    [
+     "choose-language",
+     176,
+     90,
+     109,
+     83
+    ],
+    [
+     "theme-toggle",
+     285,
+     110,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     329,
+     110,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     260,
+     578,
+     106,
+     154
+    ]
+   ],
+   "engine": "firefox",
+   "part": "art",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 160,
+   "root": 32,
+   "lang": "fa",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     22,
+     15,
+     275,
+     44
+    ],
+    [
+     "choose-language",
+     125,
+     61,
+     109,
+     83
+    ],
+    [
+     "theme-toggle",
+     233,
+     81,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     324,
+     81,
+     44,
+     44
+    ],
+    [
+     "paper-mode",
+     277,
+     77,
+     47,
+     52
+    ],
+    [
+     "SUMMARY",
+     125,
+     1546,
+     222,
+     76
+    ]
+   ],
+   "engine": "firefox",
+   "part": "paper",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 188,
+   "root": 32,
+   "lang": "ar",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     17,
+     35,
+     264,
+     44
+    ],
+    [
+     "choose-language",
+     198,
+     90,
+     87,
+     83
+    ],
+    [
+     "theme-toggle",
+     285,
+     110,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     329,
+     110,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     223,
+     578,
+     143,
+     154
+    ]
+   ],
+   "engine": "firefox",
+   "part": "art",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 160,
+   "root": 32,
+   "lang": "ar",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     22,
+     15,
+     275,
+     44
+    ],
+    [
+     "choose-language",
+     147,
+     61,
+     87,
+     83
+    ],
+    [
+     "theme-toggle",
+     233,
+     81,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     324,
+     81,
+     44,
+     44
+    ],
+    [
+     "paper-mode",
+     277,
+     77,
+     47,
+     52
+    ],
+    [
+     "SUMMARY",
+     88,
+     1413,
+     259,
+     76
+    ]
+   ],
+   "engine": "firefox",
+   "part": "paper",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 155,
+   "root": 32,
+   "lang": "en",
+   "draft": false,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     17,
+     35,
+     264,
+     44
+    ],
+    [
+     "choose-language",
+     172,
+     90,
+     113,
+     50
+    ],
+    [
+     "theme-toggle",
+     285,
+     93,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     329,
+     93,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     213,
+     545,
+     153,
+     154
+    ]
+   ],
+   "engine": "firefox",
+   "part": "art",
+   "designWidth": 390
+  },
+  {
+   "width": 390,
+   "pageWidth": 390,
+   "header": 129,
+   "root": 32,
+   "lang": "en",
+   "draft": false,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     22,
+     15,
+     276,
+     44
+    ],
+    [
+     "choose-language",
+     121,
+     62,
+     113,
+     50
+    ],
+    [
+     "theme-toggle",
+     233,
+     65,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     324,
+     65,
+     44,
+     44
+    ],
+    [
+     "paper-mode",
+     277,
+     61,
+     47,
+     52
+    ],
+    [
+     "SUMMARY",
+     78,
+     1432,
+     269,
+     76
+    ]
+   ],
+   "engine": "firefox",
+   "part": "paper",
+   "designWidth": 390
+  },
+  {
+   "width": 320,
+   "pageWidth": 320,
+   "header": 207,
+   "root": 32,
+   "lang": "ja",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     14,
+     35,
+     192,
+     63
+    ],
+    [
+     "choose-language",
+     123,
+     109,
+     95,
+     83
+    ],
+    [
+     "theme-toggle",
+     218,
+     129,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     262,
+     129,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     203,
+     597,
+     93,
+     154
+    ]
+   ],
+   "engine": "firefox",
+   "part": "art",
+   "designWidth": 320
+  },
+  {
+   "width": 320,
+   "pageWidth": 320,
+   "header": 207,
+   "root": 32,
+   "lang": "es",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     14,
+     35,
+     192,
+     63
+    ],
+    [
+     "choose-language",
+     96,
+     109,
+     122,
+     83
+    ],
+    [
+     "theme-toggle",
+     218,
+     129,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     262,
+     129,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     139,
+     597,
+     157,
+     154
+    ]
+   ],
+   "engine": "firefox",
+   "part": "art",
+   "designWidth": 320
+  },
+  {
+   "width": 320,
+   "pageWidth": 320,
+   "header": 207,
+   "root": 32,
+   "lang": "fa",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     14,
+     35,
+     192,
+     63
+    ],
+    [
+     "choose-language",
+     109,
+     109,
+     109,
+     83
+    ],
+    [
+     "theme-toggle",
+     218,
+     129,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     262,
+     129,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     190,
+     597,
+     106,
+     154
+    ]
+   ],
+   "engine": "firefox",
+   "part": "art",
+   "designWidth": 320
+  },
+  {
+   "width": 320,
+   "pageWidth": 320,
+   "header": 207,
+   "root": 32,
+   "lang": "ar",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     14,
+     35,
+     192,
+     63
+    ],
+    [
+     "choose-language",
+     131,
+     109,
+     87,
+     83
+    ],
+    [
+     "theme-toggle",
+     218,
+     129,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     262,
+     129,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     153,
+     597,
+     143,
+     154
+    ]
+   ],
+   "engine": "firefox",
+   "part": "art",
+   "designWidth": 320
+  },
+  {
+   "width": 320,
+   "pageWidth": 320,
+   "header": 174,
+   "root": 32,
+   "lang": "en",
+   "draft": false,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     14,
+     35,
+     192,
+     63
+    ],
+    [
+     "choose-language",
+     105,
+     109,
+     113,
+     50
+    ],
+    [
+     "theme-toggle",
+     218,
+     112,
+     44,
+     44
+    ],
+    [
+     "plain-toggle",
+     262,
+     112,
+     44,
+     44
+    ],
+    [
+     "SUMMARY",
+     143,
+     564,
+     153,
+     154
+    ]
+   ],
+   "engine": "firefox",
+   "part": "art",
+   "designWidth": 320
+  },
+  {
+   "width": 820,
+   "pageWidth": 820,
+   "header": 191,
+   "root": 32,
+   "lang": "ja",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     77,
+     32,
+     416,
+     47
+    ],
+    [
+     "choose-language",
+     286,
+     91,
+     149,
+     86
+    ],
+    [
+     "theme-toggle",
+     453,
+     106,
+     152,
+     56
+    ],
+    [
+     "plain-toggle",
+     622,
+     106,
+     121,
+     56
+    ],
+    [
+     "SUMMARY",
+     686,
+     1818,
+     104,
+     170
+    ]
+   ],
+   "engine": "firefox",
+   "part": "art",
+   "designWidth": 820
+  },
+  {
+   "width": 820,
+   "pageWidth": 820,
+   "header": 191,
+   "root": 32,
+   "lang": "es",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     77,
+     32,
+     416,
+     47
+    ],
+    [
+     "choose-language",
+     212,
+     91,
+     188,
+     86
+    ],
+    [
+     "theme-toggle",
+     417,
+     106,
+     144,
+     56
+    ],
+    [
+     "plain-toggle",
+     579,
+     106,
+     164,
+     56
+    ],
+    [
+     "SUMMARY",
+     593,
+     1674,
+     197,
+     170
+    ]
+   ],
+   "engine": "firefox",
+   "part": "art",
+   "designWidth": 820
+  },
+  {
+   "width": 820,
+   "pageWidth": 820,
+   "header": 191,
+   "root": 32,
+   "lang": "fa",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     77,
+     32,
+     407,
+     47
+    ],
+    [
+     "choose-language",
+     282,
+     91,
+     163,
+     86
+    ],
+    [
+     "theme-toggle",
+     462,
+     106,
+     137,
+     56
+    ],
+    [
+     "plain-toggle",
+     617,
+     106,
+     126,
+     56
+    ],
+    [
+     "SUMMARY",
+     672,
+     1649,
+     118,
+     170
+    ]
+   ],
+   "engine": "firefox",
+   "part": "art",
+   "designWidth": 820
+  },
+  {
+   "width": 820,
+   "pageWidth": 820,
+   "header": 191,
+   "root": 32,
+   "lang": "ar",
+   "draft": true,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     77,
+     32,
+     407,
+     47
+    ],
+    [
+     "choose-language",
+     278,
+     91,
+     141,
+     86
+    ],
+    [
+     "theme-toggle",
+     437,
+     106,
+     154,
+     56
+    ],
+    [
+     "plain-toggle",
+     608,
+     106,
+     135,
+     56
+    ],
+    [
+     "SUMMARY",
+     628,
+     1495,
+     162,
+     170
+    ]
+   ],
+   "engine": "firefox",
+   "part": "art",
+   "designWidth": 820
+  },
+  {
+   "width": 820,
+   "pageWidth": 820,
+   "header": 161,
+   "root": 32,
+   "lang": "en",
+   "draft": false,
+   "problems": [],
+   "pairs": [
+    [
+     "brand",
+     77,
+     32,
+     416,
+     47
+    ],
+    [
+     "choose-language",
+     210,
+     91,
+     184,
+     56
+    ],
+    [
+     "theme-toggle",
+     411,
+     91,
+     164,
+     56
+    ],
+    [
+     "plain-toggle",
+     593,
+     91,
+     151,
+     56
+    ],
+    [
+     "SUMMARY",
+     616,
+     1472,
+     174,
+     170
+    ]
+   ],
+   "engine": "firefox",
+   "part": "art",
+   "designWidth": 820
+  }
+ ],
+ "errors": []
+}
