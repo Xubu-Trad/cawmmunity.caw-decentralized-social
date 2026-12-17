@@ -1,0 +1,333 @@
+/* Ink wash. The painter has left the scene. One lantern for each visitor. */
+html[data-theme=ryoshi],.visions [data-preset=ryoshi] {
+  --night:#09090d;--neon:#ff9c85;--shine:#f7d6a8;--brass:#c69d69;
+  --snow:#f6edde;--fog:#cfbdaf;--seam:#664139;--rule:#4b3232;
+  --tint:#241619;--seal-tint:#ff7965;--pearl:#fff2da
+}
+html[data-theme=ryoshi]:not([data-reading]) :is(.hero,.mast,.reader-banner,.passage) :is(h1,h2,strong,figcaption) {
+  font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",Cinzel,Georgia,serif
+}
+html:not([data-reading])[data-theme=ryoshi]:not([data-custom-banner]) #main :is(.hero,.mast) .scene img[data-scene-art] {
+  object-position:70% 53%
+}
+html:not([data-reading])[data-theme=ryoshi] #main :is(.hero,.mast) .scene::before {
+  background:linear-gradient(90deg, #08080cef 0%,#08080cb8 22%,#08080c31 55%,transparent 82%),
+    linear-gradient(0deg,#08090cdf 0%,transparent 28%)
+}
+html:not([data-reading])[data-theme=ryoshi] #main :is(.hero,.mast) .scene figcaption {
+  color:#f7dec5;border-inline-start:3px solid #b94335;padding-inline-start:.74rem;letter-spacing:.23em
+}
+html:not([data-reading])[data-theme=ryoshi] #main .reader-banner::after{
+  background:linear-gradient(95deg,#09090df2,#09090d91 38%,transparent 78%)
+}
+html[data-theme=ryoshi] #folio-frame{color:#d99c7c}
+html[data-theme=ryoshi] #main .scene #folio-frame .plate{width:clamp(3rem,6vw,6.4rem)}
+html[data-theme=ryoshi] .reader-banner .reader-art {mask-image:none}
+html[data-theme=ryoshi] .reader-banner .reader-art .reader-cell {padding:0}
+.visions [data-preset=ryoshi] img{object-position:69% 55%}
+html[data-theme=blank]:not([data-custom-banner]) #main .scene :is(img,figcaption,canvas),
+html[data-theme=blank] #main :is(.reader-art,.passage>img){display:none}
+html[data-theme=blank]:not([data-custom-banner]) #main .scene,html[data-theme=blank] #main .reader-banner{
+  background:linear-gradient(135deg,var(--night),var(--tint))
+}
+@media(max-width:800px){
+  html:not([data-reading])[data-theme=ryoshi]:not([data-custom-banner]) #main :is(.hero,.mast) .scene img[data-scene-art]{
+    object-position:90% 52%
+  }
+  html:not([data-reading])[data-theme=ryoshi] #main :is(.hero,.mast) .scene::before{
+    background:linear-gradient(0deg,#09090de0,transparent 22%),linear-gradient(140deg,#09090d42,transparent 30%)
+  }
+  html:not([data-reading])[data-theme=blank]:not([data-custom-banner]) #main :is(.hero,.mast) {--painting:11rem}
+}
+/* Studio. Small paint sample and the resulting legible foreground. */
+html .theme-picker .customize{scroll-margin-top:3.8rem}
+html .theme-picker .customize .studio,html .theme-picker .customize .pigment {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.84rem .9rem;
+  align-items:end;margin-block:.6rem;min-width:0;
+}
+html .theme-picker .customize .studio .cover-sample{
+  aspect-ratio:3.3;max-height:12.25rem;border:1px solid var(--seam);border-radius:5px
+}
+html .theme-picker .customize :is(.pigment,#banner-hint,.cover-field,#motion-note,.cover-options,#design-panel-paper,.pigment-parts,#design-warn,.pigment-proof){grid-column:1/-1}
+html .theme-picker .customize .pigment{
+  padding:.7rem 1rem 1rem;border-radius:7px;border:1px solid var(--seam);
+  background:color-mix(in srgb,var(--tint),transparent 42%);margin-inline:0;
+}
+.theme-picker .pigment legend {font:500 1.03rem/1.42 Cinzel,Georgia,serif;color:var(--shine);padding-inline:.48rem}
+html .theme-picker .pigment-line,html .theme-picker .customize label {min-width:0;line-height:1.36;overflow-wrap:anywhere}
+html .theme-picker .customize :is(button,select,input){font:500 1rem/1.35 var(--lf-sans);min-width:0;min-height:44px}
+html .theme-picker .customize select{padding-inline:.56rem 1.65rem;color-scheme:dark}
+html .theme-picker .customize .studio :is(button,input:not([type=range],[type=file]),select) {
+  border:1px solid var(--seam);border-radius:4px;color:var(--snow);background:var(--night);
+}
+html .theme-picker .customize .studio input[type=color] {display:block;padding:.24rem;cursor:pointer}
+html .theme-picker .customize .studio :is(button,input,select):focus-visible{
+  outline:2px solid var(--shine);outline-offset:2px
+}
+html .theme-picker .customize .studio button {display:inline-flex;justify-content:center;align-items:center;
+  text-align:center;max-width:100%;padding:.52rem .74rem;letter-spacing:normal;overflow-wrap:anywhere}
+html .theme-picker .customize .studio button:hover{border-color:var(--shine)}
+html .theme-picker .customize .studio :is(button,[id])[hidden]{display:none}
+html .theme-picker .customize .studio button.pigment-reset {font-size:.92rem;color:var(--shine);background:none;border-color:transparent}
+html .theme-picker .customize .studio button.pigment-reset:hover{border-color:var(--seam)}
+html .theme-picker .customize .studio #design-save{background:var(--shine);color:var(--night);border-color:transparent;font-weight:650}
+html .theme-picker .customize .pigment-parts{display:grid;gap:.45rem;grid-template-columns:minmax(6.4rem,1.5fr) repeat(3,minmax(3.5rem,1fr))}
+.theme-picker .pigment-parts label{font:500 .88rem var(--mono);line-height:1.38}
+.theme-picker .pigment-parts input{width:100%;padding:.35rem .44rem;font-family:var(--mono)}
+html .theme-picker .customize .studio input[aria-invalid=true]{outline:2px solid #eb7b64;outline-offset:1px}
+.theme-picker .pigment-range{display:flex;gap:.3rem;align-items:center;justify-content:space-between}
+.theme-picker .pigment-range input[type=range]{margin:0;min-width:0;flex:1 1 4rem}
+#design-value{min-width:4ch;font-variant-numeric:tabular-nums}
+#design-panel-paper,#design-swatch{border-radius:7px}
+#design-swatch{border:1px solid;padding:.87rem 1rem;display:grid;gap:.45rem;line-height:1.55}
+#design-sample-heading{font:500 1.12rem/1.35 Georgia,"Yu Mincho",serif}
+.theme-picker .pigment-proof{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.56rem;font-size:.91rem;line-height:1.44}
+#design-warn{color:var(--shine);line-height:1.46;font-size:.94rem}
+html .theme-picker .customize .studio .cover-options:not([hidden]){
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.56rem .72rem;align-items:end
+}
+html .theme-picker .designs{display:grid;width:100%;gap:.4rem;grid-template-columns:minmax(0,1fr)}
+html .theme-picker .design-item{display:flex;align-items:stretch;border:1px solid var(--seam);border-radius:5px;margin-top:.4rem}
+html .theme-picker .design-item button{font:500 .94rem/1.3 var(--lf-sans);min-width:44px;min-height:44px;
+  padding:.45rem .6rem;border:none;flex:0 1 auto}
+html .theme-picker .design-item button:first-child{flex:1 1 38%;text-align:start}
+html .theme-picker .design-item button[aria-pressed=true]{border-block-end:2px solid currentColor}
+html .theme-picker .design-item button:last-child{font-size:1.2rem}
+@media(max-width:520px){
+  html .theme-picker .customize .studio,html .theme-picker .customize .pigment{gap:.55rem .34rem}
+  html .theme-picker .customize .studio .pigment{padding:.65rem}
+  html .theme-picker .customize .pigment-parts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html .theme-picker .customize .pigment-parts label:first-child{grid-column:1/-1}
+  html .theme-picker .customize .studio button{font-size:.9rem;padding:.45rem .42rem;max-width:8rem}
+  html .theme-picker .customize .studio #design-save{max-width:none}
+  html .theme-picker .customize .studio .cover-sample{aspect-ratio:2.55}
+  html .theme-picker .design-item{flex-wrap:wrap}
+  html .theme-picker .design-item button:first-child{flex:1 1 100%}
+  html .theme-picker .design-item button:not(:first-child){flex:1 1 2rem}
+}
+@media(max-width:365px){
+  html .theme-picker .customize .studio,html .theme-picker .customize .pigment,
+  html .theme-picker .customize .studio .cover-options:not([hidden]){grid-template-columns:minmax(0,1fr)}
+  html .theme-picker .customize .studio button.pigment-reset{justify-self:end;min-height:44px}
+}
+/* Panel-specific colors never change authentication, upload or action state.
+   Boundaries remain visible even at zero opacity. */
+html[data-custom-panel] #main .reader :is(article.note,.writing-desk,.person,.profile-editor,.lf-card,.lf-surface){
+  --lf-ink:var(--pigment-ink);--lf-muted:var(--pigment-muted);
+  --lf-light:var(--pigment-shine);--lf-accent:var(--pigment-shine);
+  --lf-edge:var(--pigment-border);--lf-line:var(--pigment-border);
+  --lf-inset:var(--pigment-surface);--lf-glass:var(--pigment-ground);
+  --lf-paper:var(--pigment-ground);--lf-button:var(--pigment-ground);
+  color:var(--lf-ink)
+}
+html[data-custom-panel] #main .reader .lf-surface{background:var(--lf-glass)}
+html[data-custom-panel] #main .reader .lf-surface :is(.note,.lf-card,.person,.writing-desk){
+  background:var(--pigment-ground)
+}
+html[data-custom-panel] #main .reader :is(.note,.player,.lf-surface,.writing-desk,.profile-editor) :is(button,input,select,textarea,a,.leaf-save){
+  color:var(--pigment-shine);border-color:var(--pigment-border);background:var(--pigment-ground)
+}
+html[data-custom-panel] #main .reader :is(.note,.lf-surface,.writing-desk,.profile-editor) :is(textarea,input,select,.by>a){color:var(--pigment-ink)}
+html[data-custom-panel] #main .reader .note :is(.by>a,.note-source a,.reply-link){background:none}
+html[data-custom-panel] #main .reader :is(.note,.lf-surface,.writing-desk,.profile-editor)
+  :is(button.primary,a.primary,button[aria-pressed=true],button.lf-review):not(:disabled){
+  background:var(--pigment-shine);color:var(--pigment-ground)
+}
+/* Two quiet editions. Keep the ink, paper and type scale consistent
+   from the first page through the reading desk and its dialogs. */
+html[data-reading] {
+  --quiet-serif:"Iowan Old Style","Palatino Linotype","Yu Mincho","Hiragino Mincho ProN",Georgia,serif;
+  --quiet-type:system-ui,"Yu Gothic","Hiragino Sans",sans-serif;
+  --lf-sans:var(--quiet-type);--lf-copy:var(--quiet-type);
+  --night:#101619!important;--snow:#f5f2e6!important;--copy:#e1e6df!important;
+  --neon:#afd8bf!important;--shine:#d2e9cd!important;--fog:#bbcac6!important;
+  --pearl:#f5f2e6;--brass:#ceb980;--gold:#d1bd89!important;
+  --quiet-card:#172122;--quiet-deep:#131d1d;--quiet-ink:#d2e9cd;
+  --seam:#3c5350;--rule:#30423f;--tint:#1b2b29;
+  --lf-ink:#f0f1e8;--lf-muted:#bbccc8;--lf-accent:#b0e2c3;--lf-light:#c6ecd8;
+  --lf-edge:#465e55;--lf-line:#40544e;--lf-shadow:0 12px 48px #03070861;
+  --lf-inset:var(--quiet-card);--lf-glass:var(--quiet-deep);--lf-paper:var(--quiet-deep);
+  --lf-button:var(--night);--leaf:var(--lf-accent);--type:var(--snow);--pen:var(--quiet-card)
+}
+html[data-reading=light] {
+  --night:#f7f4eb!important;--snow:#212b28!important;--copy:#2e3934!important;
+  --neon:#205846!important;--shine:#194b3b!important;--fog:#4e5d55!important;
+  --pearl:#1d302a;--brass:#866835;--gold:#785626!important;
+  --quiet-card:#fffdf7;--quiet-deep:#f5f4ec;--quiet-ink:#244537;--seam:#b9bbae;--rule:#ccd2c6;--tint:#e8ede3;
+  --lf-ink:#1a2720;--lf-muted:#49594e;--lf-accent:#17553a;--lf-light:#154d35;
+  --lf-edge:#aab9ab;--lf-line:#bec8bd;--lf-shadow:0 10px 40px #352b1b29;
+  --lf-glass:#fffdf7;--lf-inset:#fffdf7;--lf-paper:#f9f8f1;--lf-button:#fffefa
+}
+html[data-reading] body[data-entrance]{
+  color:var(--copy);background:var(--night);font:400 1rem/1.64 var(--quiet-type)
+}
+html[data-reading] #main :is(h1,h2,h3,strong,.reader-banner h1>span,.reader-aside summary,.ink-title) {
+  font-family:var(--quiet-serif);text-shadow:none;filter:none;letter-spacing:-.018em;color:var(--snow)
+}
+html[data-reading] #main :is(h1,h2,h3,.hero h1 span){
+  color:var(--snow);-webkit-text-fill-color:currentColor;background:none;
+  text-transform:none;line-height:1.12
+}
+html[data-reading] #main :is(.hero,.mast) h1{font:500 clamp(2.33rem,5vw,4.85rem)/1.06 var(--quiet-serif);margin:.5rem 0 1rem;letter-spacing:-.038em}
+html[data-reading] #main .hero h1 span{
+  display:inline-block;vertical-align:baseline;font-family:var(--quiet-serif);font-weight:500;
+  color:var(--brass);font-size:1.02em;letter-spacing:-.04em;margin-inline-end:.08em;line-height:1.1
+}
+html[data-reading] #main:not(.reading) :is(.hero,.mast){
+  position:relative;display:block;border:1px solid var(--seam);
+  padding:clamp(1.6rem,3.4vw,3.6rem) clamp(1.2rem,4.5vw,4.5rem) 5.35rem;
+  border-radius:7px;background:var(--quiet-card);isolation:isolate;margin-block:1.15rem;
+  height:auto;min-height:0;min-width:0;max-width:100%
+}
+html[data-reading] #main .hero>div {width:100%;min-width:0;padding:0;max-width:100%}
+html[data-reading] #main :is(.hero,.mast) p{
+  font:400 clamp(1.18rem,1.78vw,1.53rem)/1.48 var(--quiet-serif);max-width:55ch;color:var(--copy);text-shadow:none
+}
+html[data-reading] #main .hero .hero-meta{color:var(--fog);font:400 .97rem/1.6 var(--quiet-type);margin-top:1rem}
+html[data-reading] #main .hero .actions {display:flex;flex-wrap:wrap;align-items:center;gap:1.15rem;margin-top:1.6rem}
+html[data-reading] #main .reader-banner{
+  border-top:1px solid var(--seam);border-bottom:none;display:block;padding:1.4rem 0 .65rem;
+  min-height:0;margin-top:.72rem;background:none
+}
+html[data-reading] #main .reader-banner h1[tabindex="-1"]{
+  font:500 clamp(2rem,4.5vw,4rem)/1.1 var(--quiet-serif);color:var(--snow);text-shadow:none;
+  margin:.19em 0 0;max-width:100%;letter-spacing:-.02em;width:100%;outline:0
+}
+html[data-reading] #main .reader-banner .kicker,html[data-reading] #main .scope-line,
+html[data-reading] #main :is(.kicker,.eyebrow,.edition-row){
+  font:600 .81rem/1.5 var(--quiet-type);color:var(--fog);letter-spacing:.047em;text-transform:none;text-shadow:none
+}
+html[data-reading] #main .reader-banner .kicker::before{color:var(--brass);box-shadow:none}
+html[data-reading] #gate.wrap{background:var(--night);border-bottom:1px solid var(--seam);padding-block:.64rem}
+html[data-reading] #gate.wrap :is(.brand,button,a,summary) {text-shadow:none;filter:none;color:var(--snow);background:none}
+html[data-reading] #gate.wrap .brand {font:600 1.17rem/1.4 var(--quiet-serif);letter-spacing:.03em}
+html[data-reading] #gate.wrap .preferences :is(button[id],button[data-sigil],.choose-language){
+  font:540 .96rem/1.3 var(--quiet-type);min-height:44px;letter-spacing:.006em
+}
+#gate #paper-mode[hidden]{display:none}
+html[data-reading] #gate.wrap .preferences #paper-mode:not([hidden]){
+  display:inline-grid;place-content:center;min-width:44px;min-height:44px;font-size:1.55rem;line-height:1;
+  padding:0;border:1px solid var(--seam);border-radius:50%;color:var(--shine);background:var(--quiet-card);
+  box-shadow:none
+}
+html[data-reading] #gate.wrap #seal summary .seal-caption{background:none;color:var(--snow);text-shadow:none}
+html[data-reading] #gate.wrap #seal .destinations{background:var(--quiet-card);color:var(--snow);border-color:var(--seam);box-shadow:var(--lf-shadow)}
+html[data-reading] #gate.wrap #seal .destinations a{color:var(--snow);border-color:var(--seam);font-family:var(--quiet-type)}
+html[data-reading] #main :is(.note,.writing-desk,.reader-aside,.reader-topic,.reader-chapter,.guest,.reader-entry,.person,.profile-editor,.access-card,.access-detail,.reader-record,.lantern,.try-amount,.entry,.available){
+  box-shadow:none;filter:none;border-color:var(--seam);border-radius:.42rem;background:var(--quiet-card);color:var(--snow)
+}
+html[data-reading] #main .reader .reader-aside.about-journal{background:var(--quiet-card)}
+html[data-reading] #main :is(.about-body a,.about-body .lf-message,.reader-tabs a,.reader-end a) {font-family:var(--quiet-type)}
+html[data-reading] #main .reader :is(.reader-aside summary,.live-heading h2){font-weight:600}
+html[data-reading] #main .reader .reader-aside.about-journal>summary{font-size:1.22rem;letter-spacing:0}
+html[data-reading] #main .note .by .portrait{
+  color:var(--lf-accent);font-family:var(--quiet-serif);background:var(--tint);outline:none;
+  border:1px solid var(--lf-edge)
+}
+html[data-reading] #main .reader .note .by .ink-seen::before{box-shadow:none}
+html[data-reading] #main :is(p,.reader-note,li,td,dd){text-shadow:none}
+html[data-reading] #main .reader .note .note-copy{color:var(--snow);line-height:1.7}
+html[data-reading] #main :is(a,button,input,textarea,select){text-shadow:none;filter:none}
+html[data-reading] body :is(.commons,.veil-controls,#shortcuts,.theme-picker,.fees,.reader,.lantern,.field-dialog)
+  :is(button,input,textarea,select):not([hidden]){
+  background-color:var(--quiet-card);color:var(--snow);border-color:var(--lf-edge);box-shadow:none
+}
+html[data-reading] #main .reader .compose-slot .launch-ink,
+html[data-reading] #main :is(a.primary,button.primary,.lf-review,.lf-confirm-clear),
+html[data-reading] .theme-picker .customize .studio #design-save{
+  background:var(--shine);color:var(--night);font-family:var(--quiet-type);border-radius:5px;
+  box-shadow:none;filter:none;clip-path:none;font-weight:610;letter-spacing:0;text-shadow:none
+}
+html[data-reading] #main :is(a,button):is(.primary,.launch-ink,.lf-review):hover{background:var(--neon);color:var(--night)}
+html[data-reading] #main a[href]:not(.primary),html[data-reading] #main summary{color:var(--shine);text-decoration-thickness:.06em;text-underline-offset:.18em}
+html[data-reading] #main .reader .reader-tabs a[aria-current]{color:var(--lf-accent);font-weight:620}
+html[data-reading] #main .reader .reader-tabs a:not([aria-current]){color:var(--fog)}
+html[data-reading] #main .leaf-search{--leaf:var(--shine);--pen:var(--quiet-card);--type:var(--snow)}
+html[data-reading] #main .reader .note-actions .leaf-save {color:var(--lf-light)}
+html[data-reading] #main .reader .note-actions>button[aria-pressed=true]{background:var(--shine);color:var(--night)}
+html[data-reading] #main .reader .lf-surface{border-color:var(--lf-edge);box-shadow:var(--lf-shadow);background:var(--lf-glass)}
+html[data-reading] #main .reader .lf-page .lf-card{color:var(--lf-ink);background:var(--quiet-card)}
+html[data-reading] #main .reader .lf-surface .lf-title{font:600 1.66rem/1.3 var(--quiet-serif)}
+html[data-reading] body :is(button,summary,a,select,textarea,input):focus-visible{outline:2px solid var(--shine);outline-offset:3px}
+html[data-reading] body[data-entrance] :is(.preferences,#shortcuts,.reader,.theme-picker,.leaf-search,.fees) :is(a,button,summary):not([disabled]):hover{
+  text-decoration:underline;text-underline-offset:.2em
+}
+html[data-reading] .theme-picker{background:var(--night);border-color:var(--seam);color:var(--snow)}
+html[data-reading] .theme-picker .visions button,html[data-reading] .theme-picker .design-item button{background:#101718;color:#fff;filter:none}
+html[data-reading] .theme-picker .customize select{color-scheme:inherit}
+@media(max-width:760px){
+  html[data-reading] #main:not(.reading) :is(.hero,.mast){padding-inline:1.1rem;margin-block:.8rem}
+  html[data-reading] #main .hero .actions{gap:.6rem 1rem}
+  html[data-reading] #gate.wrap .brand{font-size:.95rem}
+  html[data-reading] #gate.wrap .preferences{gap:.22rem}
+  html[data-reading] #gate.wrap{padding-inline:.72rem}
+  html[data-reading] body[data-entrance] #gate.wrap .preferences .language-holder button.choose-language bdi{font-size:.85rem}
+  html[data-reading] #main .reader .reader-aside.about-journal>summary{font-size:1.14rem}
+}
+@media(forced-colors:active){html body *:focus-visible{outline:2px solid Highlight}}
+
+/* Each choice keeps a strip of clear space above its title for the tick.
+   A narrow viewport can wrap the title without crossing the badge. */
+html body[data-entrance] dialog.theme-picker .visions button[data-preset]{
+  display:flex;align-items:end;text-align:start;justify-content:start;min-height:7.8rem;
+  min-width:0;height:auto;padding:3rem .85rem .78rem;white-space:normal;isolation:isolate;
+  overflow-wrap:anywhere;line-height:1.17;letter-spacing:.01em;text-shadow:0 1px 6px #000;
+  font:500 clamp(.95rem,1.18vw,1.18rem)/1.22 Cinzel,Georgia,serif;color:#fffaf1
+}
+html body[data-entrance] dialog.theme-picker .visions button[data-preset]::before{
+  background:linear-gradient(0deg,#05090b 0%,#04080ad9 25%,#0001 76%);
+  box-shadow:inset 0 -2px var(--neon)
+}
+html body[data-entrance] dialog.theme-picker .visions button[data-preset][aria-pressed=true]{
+  outline:2px solid var(--neon);outline-offset:-2px
+}
+html body[data-entrance] dialog.theme-picker .visions button[data-preset]:focus-visible{
+  outline:2px solid var(--snow);outline-offset:2px
+}
+html .theme-picker .between .close{min-width:44px;min-height:44px}
+html body .theme-picker .visions button img{display:block}
+html body[data-entrance] dialog.theme-picker .visions button[data-preset=vale]:not([aria-pressed=true])::after{
+  content:attr(data-caption);background:#080a0dd9;color:#efe4c4;text-shadow:none;max-width:calc(100% - 1.6rem);
+  line-height:1.26;overflow-wrap:anywhere;inset-block-start:.55rem;inset-inline-start:.5rem;inset-inline-end:auto
+}
+html body[data-entrance] dialog.theme-picker .visions button[data-preset][aria-pressed=true]::after{color:#040709;text-shadow:none;inset-block-start:.5rem;inset-inline-start:.5rem;inset-inline-end:auto}
+@media(max-width:600px){
+  html body[data-entrance] dialog.theme-picker .visions button[data-preset]{min-height:7.1rem;padding:3rem .58rem .7rem;font-size:.93rem}
+  html body[data-entrance] dialog.theme-picker .visions button[data-preset] img{object-position:78% 24%}
+  html[data-reading] #main .hero h1#title span{display:block;letter-spacing:.012em;font-size:.53em;line-height:1.32;margin-block:.3rem}
+  html[data-reading] #main .hero h1#title{font-size:clamp(1.63rem,7.62vw,2.75rem);line-height:1.14;letter-spacing:-.03em;text-wrap:balance}
+  html[data-reading] #main .hero .actions a:not(.primary){font:550 .94rem/1.36 var(--quiet-type)}
+  html[data-reading] #main .hero .actions{gap:.62rem 1.1rem}
+  html[data-reading] body[data-entrance] #gate.wrap :is(.brand,.preferences){margin-block:0}
+  html[data-reading] body[data-entrance] #gate.wrap .preferences{gap:0}
+}
+html #gate.wrap .preferences #paper-mode{order:4}
+html[data-reading] body[data-entrance] #gate.wrap #seal:not([data-place-mode]){margin-inline-start:auto}
+@media(max-width:460px){
+  html[data-reading] body[data-entrance] #gate.wrap{padding-inline:.68rem;gap:.08rem;padding-block:.46rem}
+  html[data-reading] body[data-entrance] #gate.wrap .brand{font:600 .82rem/1.2 var(--quiet-serif);letter-spacing:0}
+  html[data-reading] body[data-entrance]:has(#main.reading) #gate.wrap .brand{display:grid;align-content:center;line-height:1.16;font-size:clamp(.68rem,3.05vw,.86rem)}
+  html[data-reading] body[data-entrance]:has(#main.reading) #gate.wrap .brand span{display:block}
+}
+html[data-reading] body #main .availability{border-color:var(--seam);border-radius:6px;background:var(--quiet-card);color:var(--snow)}
+html[data-reading] body #main .availability :is(b,span,strong){color:var(--shine)}
+html[data-reading] body #main .availability .availability-lead span{color:var(--copy)}
+html[data-reading] body #main .availability .availability-body,html[data-reading] body #main .availability summary{
+  background:var(--quiet-card);box-shadow:none;border-color:var(--seam)
+}
+html[data-reading] body #main #shortcuts button{background:transparent}
+html[data-reading] body #main #shortcuts button:is(:hover,:focus-visible){background:var(--tint)}
+html[data-reading] #main #shortcuts{margin-block:1rem;align-items:center}
+html[data-reading] #main #shortcuts button{min-height:44px;line-height:1.2;font-family:var(--quiet-type)}
+html[data-reading] body[data-entrance] #gate.wrap .brand::before{color:var(--shine)}
+html[data-reading] .theme-picker .design-item button{background-color:#101718}
+/* A very low mist moves over the still lake once and settles. */
+@media(prefers-reduced-motion:no-preference){
+  html[data-theme=ryoshi]:not([data-reading],[data-custom-banner],[data-motion-paused]) body[data-entrance=tech] #main:not(.reading) .hero .scene::after{
+    content:"";position:absolute;inset:34% 8% 23%;z-index:2;pointer-events:none;
+    background:radial-gradient(ellipse 39% 13% at 64% 49%,#fee5ca66,transparent),
+      radial-gradient(ellipse 42% 7% at 47% 55%,#ffe4ca50,transparent);
+    opacity:0;animation:ryoshi-haze 4.8s ease-out 1 both;mix-blend-mode:screen
+  }
+  @keyframes ryoshi-haze{0%{transform:translateX(-6%);opacity:0}36%{opacity:.78}100%{transform:translateX(4%);opacity:0}}
+}

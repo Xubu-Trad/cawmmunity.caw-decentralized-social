@@ -119,18 +119,19 @@
     const label = node('label','lf-color'), select = node('select');
     label.append(node('span','','lf.panel'),select);
     select.id = 'lf-color';
-    for (const id of ['green','theme']) {
-      const option = node('option','','lf.'+id);
+    for (const [id,key] of [['green','lf.green'],['theme','lf.theme'],['custom','watch.panel']]) {
+      const option = node('option','',key);
       option.value = id;
       select.append(option);
     }
     const pref = 'caw.lantern.appearance.1';
-    try { if (localStorage.getItem(pref)==='theme') select.value = 'theme'; } catch {}
+    try {
+      const style=localStorage.getItem(pref);
+      if (style==='theme' || style==='custom') select.value=style;
+    } catch {}
     html.dataset.lantern = select.value;
-    select.addEventListener('change', () => {
-      html.dataset.lantern = select.value==='theme'?'theme':'green';
-      try { localStorage.setItem(pref,html.dataset.lantern); } catch {}
-    });
+    document.dispatchEvent(new CustomEvent('caw:panel-init'));
+    select.addEventListener('change', () => document.dispatchEvent(new CustomEvent('caw:panel',{detail:select.value})));
     controls.querySelector('small')?.before(label);
     if (!label.isConnected) controls.append(label);
   }

@@ -25,7 +25,7 @@ The first profile visit after upgrading requires choosing sign-in again. Sign-ou
 
 ## Evidence and release boundary
 
-On 17 December 2026 UTC, three fresh contexts per engine checked each of the public Journal, profile and board on Reading 13. All 27 application responses were private, no-store, and signed out with no self-profile. The [candidate browser tests](evidence/isolation.json) use two separate fictional users plus a guest. Nineteen checks per engine and seven server cases passed in this run. WebKit is a browser engine test, not physical iPhone Safari.
+On 17 December 2026 UTC, three fresh contexts per engine checked each of the public Journal, profile and board on Reading 13. All 27 application responses were private, no-store, and signed out with no self-profile. The [candidate browser tests](evidence/isolation.json) use two separate fictional users plus a guest. Twenty checks per engine and seven server cases passed in this run. WebKit is a browser engine test, not physical iPhone Safari.
 
 These local results cannot establish third-party session revocation, unrelated physical-device behavior or an independent provider account test. Before public release, verify a new browser and a separate account cannot see another visitor's controls, that signing out invalidates the intended browser only, and that back navigation cannot redisplay a prior editor. Record only visible outcomes, never cookies, prompts with personal details, raw headers or visitor records. The owner-only preview has its own empty store and must never be routed to the public database. The production audience and both live deployments remain unchanged by this build.
 
@@ -41,3 +41,22 @@ node "$d/windows.mjs" "$NEW_OUTPUT" "$NEW_WINDOWS" chrome msedge
 ~~~
 
 The [session checks](evidence/isolation.json) cover 20 cases in each of Chromium, Firefox and WebKit. [Windows tests](evidence/windows.json) include 10 additional checks in each installed desktop browser. The [57 geometry checks](evidence/bounds.json) compare the displayed area, painting, frame, usable width and seal. On GTK, changing a simulated mobile viewport left the CSS layout at its previous width. The test rejects mismatched widths, checks fresh mobile pages in each orientation and tests live resizes separately on touch viewports. Only the local release worker saw fictional sign-ins. Native Safari, hardware rotation and two independent hosted accounts remain unverified. No production release is implied.
+
+## Designing a reading room
+
+Choose any of twelve paintings in one tap, including A Hunter’s Dream II. In the theme maker, use a preset or an empty canvas, change the color or transparency of the panels, then name the result. The sample shows the text contrast on the selected base. The reader can keep the background even when text needs to shift to stay legible. Translucent samples are estimates over the selected paper. Check the result over illustrations too. Restore one value or a whole preset. A copy is independent. Up to eight custom designs live only in this browser. Uploaded covers never enter the Journal.
+
+The new Ryoshi pictures are interpretations of a creator's absence. The [landing](art/ryoshi-lake.webp) has an abandoned straw hat and a crow, the [desk](art/ryoshi-desk.webp) looks onto a rain-soaked courtyard and the [shrine](art/ryoshi-shrine.webp) holds the community's wooden tablets. Three original AI-assisted paintings were made for the site, with no source game artwork or depiction of an identifiable person. The builder verifies each encoded asset and verifies every file again inside both release workers.
+
+The old plain views reset the appearance of nearly every descendant of the page. The new ink and paper rules retain heading levels, clear reading controls and a distinct discussion column. Both plain editions keep the current illustration preference for the return to art mode. A small sun or half moon toggles paper without returning to illustrations. Translations are preliminary.
+
+Run each site in its own temporary directory with an empty local store. This example assumes the same build and Playwright setup as above.
+
+~~~sh
+node "$d/preview.mjs" "$NEW_OUTPUT" 31418 codes
+# Run in a second terminal with the two local servers running.
+TEST_URL=http://127.0.0.1:31417 python3 "$d/themes.py" "$TECH_PROOFS"
+TEST_URL=http://127.0.0.1:31418 python3 "$d/themes.py" "$GUIDE_PROOFS"
+~~~
+
+See the [public site checks](evidence/themes-tech.json) and [guide checks](evidence/themes-codes.json). These are compiled builds on loopback. A test with a blank design exposed a base-selection reset on reopening. The test now checks all three of the preserved name, color and base before saving and checking again after reload.

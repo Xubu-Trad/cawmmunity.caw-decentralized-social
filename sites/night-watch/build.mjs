@@ -47,6 +47,59 @@ function patch(name,text,tech) {
     const key='window.cawLanguage = startLanguage(messages);';
     text=replace(text,key,'for (const [lang,section] of Object.entries('+JSON.stringify(overlay)+')) Object.assign(messages[lang],section);\n  '+key);
   }
+  // The primary and companion documents use i-tools. The retained English
+  // fallback must also accept saved Hunter links without a gesture puzzle.
+  if (name==='i-tools.js') {
+    const start=text.indexOf('function gallery() {'),end=text.indexOf('\ngallery();',start);
+    assert(start>0 && end>start);
+    text=text.slice(0,start)+asset('studio.js')+text.slice(end);
+  }
+  if (name==='tools.js') {
+    const cut=(begin,finish,value='')=>{
+      const first=text.indexOf(begin),last=text.indexOf(finish,first+1);
+      assert(first>0&&last>first);
+      text=text.slice(0,first)+value+text.slice(last);
+    };
+    text=replace(text,'A Hunters Dream 2','A Hunter’s Dream II');
+    text=replace(text,'let saved, presses = 0;', 'let saved;');
+    text=replace(text,"const found = new Set(['vale', 'dream']);","const found = new Set(presets.keys());");
+    text=replace(text,'  // A shareable cosmetic unlock. Each domain has its own storage.','');
+    text=replace(text,"  if (requested === 'hunter' && params.get('sigil') === '5') found.add('hunter');",'');
+    text=replace(text,"if (id === 'hunter') url.searchParams.set('sigil', '5');\n    else url.searchParams.delete('sigil');","url.searchParams.delete('sigil');");
+    cut("    if (id === 'hunter' && !found.has(id)) {","    choices.append(button);",
+      "    button.dataset.preset = id;\n    button.textContent = name;\n    button.onclick=()=>choose(id);\n");
+    cut("  modal.addEventListener('keydown',", "  modal.addEventListener('close',");
+    cut("    const lock = choices.querySelector('[data-unlock]');","  modal.querySelector('.close')","  });\n");
+    text=replace(text,".filter(([key])=>key!=='hunter'||found.has(key))","");
+    text=replace(text,"if (d.art==='hunter' && !found.has(d.art)) continue;","");
+    text=replace(text," && (requested !== 'hunter' || found.has(requested))","");
+  }
+  if (name==='style.css') {
+    text=replace(text,', [data-unlock=hunter]','');
+    const start=text.indexOf('.visions [data-unlock] {'),end=text.indexOf('.visions [data-preset]::before',start);
+    assert(start>0 && end>start);
+    text=text.slice(0,start)+text.slice(end);
+  }
+  if (name==='i-scenes.js') {
+    text=replace(text,"'punk', 'king'];", "'punk', 'king', 'ryoshi'];");
+    text=replace(text, "    }else{\n      delete frame.dataset.plate;", asset('paint-ryoshi.js')+"    }else{\n      delete frame.dataset.plate;");
+    text=replace(text,"if (!leaf && theme !== 'vale' &&", "if (!leaf && theme !== 'ryoshi' && theme !== 'vale' &&");
+  }
+  if (name==='reading.css') text+='\n'+asset('palette.css');
+  if (name==='reading.js') {
+    const start=text.indexOf('  function updateView() {'), end=text.indexOf('  if (view) {',start);
+    assert(start>0&&end>start);
+    text=text.slice(0,start)+asset('switch-shade.js')+text.slice(end);
+  }
+  if (name==='town.css') {
+    // Replace the old blanket element reset. It erased typography, link
+    // hierarchy, contrasts, focus and even the controls for changing modes.
+    const start=text.indexOf('html[data-reading] body,html[data-reading] body *');
+    const end=text.indexOf('html[data-reading] .reader [data-topic]',start);
+    assert(start>0 && end>start);
+    text=text.slice(0,start)+text.slice(end);
+  }
+  if(name.endsWith('.js')&&name!=='i18n.js')assert(!text.includes('dataset.unlock'),name);
   if (name==='reading.js') {
     text=replace(text,'The frame is a screen-edge ornament.', 'The frame follows each illustration.');
     text=replace(text,'  document.body.append(frame);',asset('mount-frame.js'));
@@ -76,6 +129,14 @@ for (const {domain} of parent.sites) {
     }
     write(join(preview,path),bytes);
     files.push(sha(bytes)+'  '+path);
+  }
+  for (const [plate,digest] of Object.entries({
+  "desk": "badc77bb85070a2b26cc49ad097065ee3997e465046dc404da8f59b73a59f639",
+  "lake": "4a35c8802edcc886c910890cad8c1f2070b5befa9730d4598197bfbb9786f1fa",
+  "shrine": "aa76c38f534b900c6df79cb03eb6ac6c7ceeb5c372e8dac6c2b6877b8c53dc27"
+})) {
+    const name='ryoshi-'+plate+'.webp';
+    add(name,read(join(here,'art',name),digest));
   }
   for (const line of entries) {
     const [digest,path]=line.split('  ');
