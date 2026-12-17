@@ -1,0 +1,54 @@
+{
+  "scope": "PARTIAL_RPC_REHEARSAL",
+  "height": 12,
+  "receipts": 17,
+  "oneSourceFailures": 2,
+  "listenersClosed": true,
+  "reopenedViews": 2,
+  "transferPreserved": true,
+  "sameOperator": true,
+  "sources": [
+    {
+      "chain": true,
+      "header": {
+        "used": 6,
+        "unavailable": 6,
+        "invalid": 0
+      },
+      "receipts": {
+        "used": 5,
+        "unavailable": 6,
+        "invalid": 0
+      },
+      "account": {
+        "used": 2,
+        "unavailable": 2,
+        "invalid": 0
+      }
+    },
+    {
+      "chain": true,
+      "header": {
+        "used": 6,
+        "unavailable": 0,
+        "invalid": 0
+      },
+      "receipts": {
+        "used": 6,
+        "unavailable": 0,
+        "invalid": 0
+      },
+      "account": {
+        "used": 2,
+        "unavailable": 0,
+        "invalid": 0
+      }
+    }
+  ],
+  "transactionReplay": false,
+  "transactionAssociation": false,
+  "publicFinality": false,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "signingAuthorityRecovered": false
+}

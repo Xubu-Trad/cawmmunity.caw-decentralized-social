@@ -1,0 +1,41 @@
+{
+  "scope": "UNRELATED_PUBLIC_RECEIPTS",
+  "height": 12352904,
+  "timestamp": 1797469140,
+  "hash": "0x76c98f78e23e1eb798c0cc2880065d21c1f0032d3d172a10948564f5415fffec",
+  "stateRoot": "0x9e88bb437dfe24d280e4bab78716323fe4aa8c46eb55cd119129cfda62555b63",
+  "root": "0x4cfe4c9682cbc4b2f4de31b8dbea240c788a229e74c0c2b22869ef85e94f0ce9",
+  "receipts": 154,
+  "reverted": 14,
+  "events": 426,
+  "types": [
+    0,
+    2,
+    3,
+    4
+  ],
+  "blockGas": 107130600,
+  "receiptGas": 170552673,
+  "providers": [
+    "publicnode",
+    "tenderly"
+  ],
+  "readers": [
+    "JavaScript",
+    "Geth"
+  ],
+  "crossSourceRepairs": 2,
+  "retention": {
+    "point": 12352904,
+    "previouslyRetainedSystemProofs": 4,
+    "previouslyRetainedStorageChecks": 6,
+    "profileProofsUsed": 0,
+    "freshSystemProofsClaimed": false
+  },
+  "executionChecked": false,
+  "transactionAssociation": false,
+  "independentCustody": false,
+  "initialTrustEstablished": false,
+  "liveFinality": false,
+  "fundedCAW": false
+}
