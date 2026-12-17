@@ -1,0 +1,91 @@
+{
+  "scope": "LOCAL_RETAINED_HOLDINGS",
+  "answers": [
+    {
+      "point": 97,
+      "end": 170,
+      "headers": 74,
+      "roles": 4,
+      "selections": 2,
+      "planned": [
+        {
+          "plannedCalls": 5,
+          "rounds": 2,
+          "sameBlockRepairRequests": 1,
+          "repairKeys": 2,
+          "paths": 17,
+          "trialOnlyLeaves": 1
+        },
+        {
+          "plannedCalls": 5,
+          "rounds": 2,
+          "sameBlockRepairRequests": 1,
+          "repairKeys": 2,
+          "paths": 16,
+          "trialOnlyLeaves": 2
+        }
+      ],
+      "uniqueSlots": 24,
+      "localRetainedZeros": 2,
+      "ordinaryProofsSufficient": false,
+      "strictFullHistoryRejectedWithoutPosts": true,
+      "correctRemedyRestoredEveryView": true,
+      "missingRolesRefused": 2,
+      "wrongTipRefused": true,
+      "absentHeadersRefused": true,
+      "wrongBindingOrderRefused": true,
+      "matchedTableAndPaths": true,
+      "responseBytes": 37642,
+      "tableBytes": 9882,
+      "postBodyBytesUsed": 0,
+      "historyStatus": "INCOMPLETE_HISTORY"
+    },
+    {
+      "point": 170,
+      "end": 170,
+      "headers": 1,
+      "roles": 4,
+      "selections": 2,
+      "planned": [
+        {
+          "plannedCalls": 4,
+          "rounds": 1,
+          "sameBlockRepairRequests": 1,
+          "repairKeys": 2,
+          "paths": 13,
+          "trialOnlyLeaves": 6
+        },
+        {
+          "plannedCalls": 4,
+          "rounds": 1,
+          "sameBlockRepairRequests": 1,
+          "repairKeys": 2,
+          "paths": 13,
+          "trialOnlyLeaves": 6
+        }
+      ],
+      "uniqueSlots": 17,
+      "localRetainedZeros": 7,
+      "ordinaryProofsSufficient": false,
+      "strictFullHistoryRejectedWithoutPosts": true,
+      "correctRemedyRestoredEveryView": true,
+      "missingRolesRefused": 2,
+      "wrongTipRefused": true,
+      "absentHeadersRefused": true,
+      "wrongBindingOrderRefused": true,
+      "matchedTableAndPaths": true,
+      "responseBytes": 26819,
+      "tableBytes": 9647,
+      "postBodyBytesUsed": 0,
+      "historyStatus": "INCOMPLETE_HISTORY"
+    }
+  ],
+  "source": "PROJECTION_FROM_RETAINED_STATE",
+  "noLiveArchiveQueries": true,
+  "executionComparison": true,
+  "operatorIndependenceProved": false,
+  "tipAuthenticationEstablished": false,
+  "transferHistoryRecovered": false,
+  "publicFinality": false,
+  "signingAuthorityRecovered": false
+}

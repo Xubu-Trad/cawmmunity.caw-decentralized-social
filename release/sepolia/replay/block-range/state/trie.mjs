@@ -46,25 +46,55 @@ function child(node) {
 }
 // Keys are already Keccak(slot), exactly 64 hex nibbles long and sorted.
 // Leaves store the encoded scalar as bytes, including 0x80 for a touched zero.
-function build(rows,depth) {
+function build(rows,depth,index) {
+  const node=subtree(rows,depth,index);
+  if(index){
+    const bytes=rlp(node);
+    // Only the root and externally addressed children occur in a proof.
+    if(!depth||bytes.length>=32)index.set(rows[0][0].slice(0,depth),'0x'+bytes.toString('hex'));
+  }
+  return node;
+}
+function subtree(rows,depth,index) {
   const first=rows[0][0], last=rows.at(-1)[0];
   if(rows.length===1)return [compact(first.slice(depth),true),rows[0][1]];
   let end=depth;
   while(end<64&&first[end]===last[end])end++;
   need(end<64,'duplicate key');
-  if(end>depth)return [compact(first.slice(depth,end),false),child(build(rows,end))];
+  if(end>depth)return [compact(first.slice(depth,end),false),child(build(rows,end,index))];
   const node=Array(17).fill(Buffer.alloc(0));
   for(let i=0;i<rows.length;){
     const nibble=rows[i][0][depth];
     let j=i+1;
     while(j<rows.length&&rows[j][0][depth]===nibble)j++;
-    node[Number.parseInt(nibble,16)]=child(build(rows.slice(i,j),depth+1));
+    node[Number.parseInt(nibble,16)]=child(build(rows.slice(i,j),depth+1,index));
     i=j;
   }
   return node;
 }
 
 export function table(cells) {
+  return checkedTable(cells);
+}
+
+// Optional projector for the offline archive rehearsal only. The receiver
+// verifies projected paths with the general Ethereum proof checker. It
+// never needs the complete tables and does not trust this helper.
+export function tableWitness(cells) {
+  const index=new Map();
+  const {root,get}=checkedTable(cells,index);
+  function proof(slot) {
+    const k=path(slot).slice(2),out=[];
+    for(let i=0;i<=k.length;i++){
+      const entry=index.get(k.slice(0,i));
+      if(entry)out.push(entry);
+    }
+    return {key:'0x'+slot.toString('hex'),value:'0x'+get(slot).toString(16),proof:out};
+  }
+  return {root,get,proof};
+}
+
+function checkedTable(cells,index) {
   need(Array.isArray(cells)&&cells.length<=4096,'cell count');
   let previous='';
   const values=new Map(),rows=[];
@@ -79,7 +109,7 @@ export function table(cells) {
     values.set(key,v);
     rows.push([key.slice(2),rlp(minimal(v))]);
   }
-  const root=hash(rlp(rows.length?build(rows,0):Buffer.alloc(0)));
+  const root=hash(rlp(rows.length?build(rows,0,index):Buffer.alloc(0)));
   return {root,get:key=>values.get(path(key))??0n};
 }
 

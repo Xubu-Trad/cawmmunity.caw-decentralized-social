@@ -50,7 +50,9 @@ export function split(raw){
 
 // Read a mixture of storage captures, publication candidates, and bare or
 // wrapped responses from eth_getBlockByNumber(n,false). No network here.
-export function recover(rawParts,pins){
+// Parsing and selecting by claimed header hashes is not yet verification. Both
+// readers subsequently call chain() and require all four proven programs.
+export function collectParts(rawParts,pins){
   const {point,end,tip}=pins;
   need(Number.isSafeInteger(point)&&Number.isSafeInteger(end)&&5<=point&&point<=end&&end<=4096
     &&hex32(tip),'interval');
@@ -98,7 +100,12 @@ export function recover(rawParts,pins){
     chain.push(header);
     desired=header[0];
   }
-  return restoreFrame(chain.reverse(),copies,posts,pins);
+  return {headers:chain.reverse(),copies,posts};
+}
+
+export function recover(rawParts,pins){
+  const {headers,copies,posts}=collectParts(rawParts,pins);
+  return restoreFrame(headers,copies,posts,pins);
 }
 
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){

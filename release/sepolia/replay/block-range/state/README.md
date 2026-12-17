@@ -6,6 +6,8 @@ The **reader** can run offline with Node 24 alone. Preparing new files with the 
 
 If hash-only blocks, receipts and four end proofs survived, [the receipt reader](../logbook) can restore publication heights and the earlier transfer, even without the storage files. It also checks these snapshots when present.
 
+If only holdings and the end anchors survived, use the [explicit holdings-only reader](HOLDINGS.md). It can plan a proof request for one name and replace a missing response from a second holder at exactly the same block. Its result is always marked `INCOMPLETE_HISTORY`. It can never turn an incomplete Journal read into a complete one.
+
 ## Try it in a clean checkout
 
 From the repository root. No install, RPC, Go, website, wallet, environment secrets or original trial files are needed for this example.

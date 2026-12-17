@@ -12,15 +12,19 @@ function address(n) {
   return '0x'+n.toString(16).padStart(40,'0');
 }
 
-export function accountsAt(root,nodes,accounts,binding) {
-  need(tuple(accounts,4)&&typeof binding==='string'&&/^[0-9a-f]{64}$/.test(binding),'program pin');
-  const pairs=accounts.map(row=>{
-    need(tuple(row,3),'program');
-    data(row[0],20);data(row[1],32);
-    need(row[1]!==hash(Buffer.alloc(0)),'missing code');
-    return row.slice(0,2);
-  });
+export function verifyRoles(pairs,binding) {
+  need(tuple(pairs,4)&&typeof binding==='string'&&/^[0-9a-f]{64}$/.test(binding),'program pin');
+  for(const entry of pairs){
+    need(tuple(entry,2),'program');
+    data(entry[0],20);data(entry[1],32);
+    need(entry[1]!==hash(Buffer.alloc(0)),'missing code');
+  }
   need(new Set(pairs.map(p=>p[0])).size===4&&sha(JSON.stringify([SCHEMA,pairs]))===binding,'program order');
+}
+
+export function accountsAt(root,nodes,accounts,binding) {
+  need(tuple(accounts,4),'program count');
+  verifyRoles(accounts.map(row=>{need(tuple(row,3),'program');return row.slice(0,2);}),binding);
   need(Array.isArray(nodes)&&nodes.length>0&&nodes.length<=260&&nodes.every((n,i)=>
     typeof n==='string'&&n.length<=2050&&(i===0||nodes[i-1]<n)),'account nodes');
   const db=openFragments([{nodes,code:[]}]);
@@ -37,24 +41,36 @@ export function accountsAt(root,nodes,accounts,binding) {
   return result;
 }
 
+// Enumerate only after the index and depth have been checked. A complete
+// reward route is deterministic even before its weights arrive.
+export function rewardKeys(depth,index) {
+  need(depth>=0n&&depth<=64n&&index>=0n&&index<(1n<<depth),'reward tree');
+  const key=(level,pos)=>data(hash(concat(word(pos),mapping(word(level),9n))),32);
+  const nodes=[];
+  for(let level=depth;level>0n;level--){
+    const parent=key(level,index>>level);
+    const remainder=word(BigInt('0x'+parent.toString('hex'))+1n);
+    const child=index>>(level-1n);
+    const left=key(level-1n,child&~1n);
+    nodes.push({parent,remainder,child,left});
+  }
+  return {nodes,leaf:key(0n,index)};
+}
 export function pendingAt(get,token,stake) {
   if(!stake)return 0n;
   const depth=get(word(10n)),index=get(mapping(token,8n));
-  need(depth<=64n&&index<(1n<<depth),'reward tree');
-  const key=(level,pos)=>data(hash(concat(word(pos),mapping(word(level),9n))),32);
+  const route=rewardKeys(depth,index);
   let carry=0n;
-  for(let level=depth;level>0n;level--){
-    const parent=key(level,index>>level);
-    const record=get(parent),weight=record&mask;
-    const remainder=get(word(BigInt('0x'+parent.toString('hex'))+1n))&mask;
-    const child=index>>(level-1n);
-    const left=get(key(level-1n,child&~1n))&mask;
+  for(const node of route.nodes){
+    const record=get(node.parent),weight=record&mask;
+    const remainder=get(node.remainder)&mask;
+    const child=node.child,left=get(node.left)&mask;
     need(remainder<weight&&left<=weight,'weights');
     carry+=record>>128n;
     const share=(carry*left+remainder)/weight;
     carry=(child&1n)?carry-share:share;
   }
-  const leaf=get(key(0n,index));
+  const leaf=get(route.leaf);
   need((leaf&mask)===stake,'stake leaf');
   return carry+(leaf>>128n);
 }
@@ -84,6 +100,28 @@ function postsAt(entries,pool,contract,selected) {
   return found.length?found:null;
 }
 
+// Pure accounting shared by the complete and holdings-only readers. The
+// supplied getters must be proven under the same independently supplied pin.
+// Missing values in a sparse proof must throw, never default to zero.
+export function holding([asset,registry,pool,wallet],accounts,name) {
+  need(typeof name==='string'&&/^[a-z0-9]{1,64}$/.test(name),'selection');
+  const tokenId=hash(Buffer.from(name)),token=data(tokenId,32);
+  const owner=address(registry(mapping(token,2n))),epoch=registry(mapping(token,8n));
+  need(epoch>0n,'unregistered');
+  const stake=pool(mapping(token,2n)),pending=pendingAt(pool,token,stake);
+  const credit=pool(mapping(token,1n))+pending;
+  const balance=addr=>asset(mapping(word(BigInt(addr)),0n));
+  const total=pool(word(5n)),staked=pool(word(6n)),escrow=balance(accounts[2][0]);
+  need(total>=credit&&staked>=stake&&escrow>=total+staked,'pool coverage');
+  return {
+    account:{tokenId,owner,Epoch:quantity(epoch),Credit:quantity(credit),Stake:quantity(stake),
+      Direct:quantity(pool(mapping(token,3n))),Rewards:quantity(pool(mapping(token,4n))+pending),
+      Pending:quantity(pending)},
+    pool:{totalCredit:quantity(total),totalStaked:quantity(staked),escrow:quantity(escrow)},
+    walletNonce:quantity(wallet(word(0n))),walletTokens:quantity(balance(accounts[3][0])),
+  };
+}
+
 export function readState(raw,{point,end,tip,binding,name}) {
   need(Buffer.isBuffer(raw)&&raw.length>0&&raw.length<=8*1024*1024,'file bound');
   // Arrays contain only strings and nested arrays. Re-encoding catches
@@ -94,22 +132,11 @@ export function readState(raw,{point,end,tip,binding,name}) {
   const [,headers,nodes,accounts,entries]=packet;
   const root=chain(headers,point,end,tip);
   const [asset,registry,pool,wallet]=accountsAt(root,nodes,accounts,binding);
-  const tokenId=hash(Buffer.from(name)),token=data(tokenId,32);
-  const owner=address(registry(mapping(token,2n))),epoch=registry(mapping(token,8n));
-  need(epoch>0n,'unregistered');
-  const stake=pool(mapping(token,2n)),pending=pendingAt(pool,token,stake);
-  const credit=pool(mapping(token,1n))+pending;
-  const posts=postsAt(entries,pool,accounts[2][0],tokenId);
-  const balance=addr=>asset(mapping(word(BigInt(addr)),0n));
-  const total=pool(word(5n)),staked=pool(word(6n)),escrow=balance(accounts[2][0]);
-  need(total>=credit&&staked>=stake&&escrow>=total+staked,'pool coverage');
+  const values=holding([asset,registry,pool,wallet],accounts,name);
+  const posts=postsAt(entries,pool,accounts[2][0],values.account.tokenId);
   return {
     scope:'LOCAL_STORAGE_MEMBERSHIP_ONLY',point,end,headers:headers.length,
-    account:{tokenId,owner,Epoch:quantity(epoch),Credit:quantity(credit),Stake:quantity(stake),
-      Direct:quantity(pool(mapping(token,3n))),Rewards:quantity(pool(mapping(token,4n))+pending),
-      Pending:quantity(pending),posts},
-    pool:{totalCredit:quantity(total),totalStaked:quantity(staked),escrow:quantity(escrow)},
-    walletNonce:quantity(wallet(word(0n))),walletTokens:quantity(balance(accounts[3][0])),
+    ...values,account:{...values.account,posts},
     proofs:4,checkedPublications:entries.length,accountHistoryComplete:false,
     operatorIndependenceProved:false,tipAuthenticationEstablished:false,transactionReplay:false,
     signingAuthorityRecovered:false,publicFinality:false,
