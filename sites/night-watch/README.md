@@ -1,5 +1,7 @@
 # The Watch at Dusk
 
+[Reading 14 is public](PUBLIC.md) on the [Journal](https://cawmmunity.tech/) and [developer guide](https://cawmmunity.codes/). The release record distinguishes public guest checks from tests with fictional accounts.
+
 ## Build the pair
 
 Use Node 24 and the unmodified [Reading 13 revision](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/bd8bc4cb70731affcc27ab817d36809801ae5440/sites/crystal-seal). Follow its builder with the paired Reading 7 input and revision bd8bc4cb70731affcc27ab817d36809801ae5440. This stage checks the complete Reading 13 release manifest, every preview file and the original database migrations before compiling the actual Workers.
@@ -27,7 +29,7 @@ The first profile visit after upgrading requires choosing sign-in again. Sign-ou
 
 On 17 December 2026 UTC, three fresh contexts per engine checked each of the public Journal, profile and board on Reading 13. All 27 application responses were private, no-store, and signed out with no self-profile. The [candidate browser tests](evidence/isolation.json) use two separate fictional users plus a guest. Twenty-three checks per engine and seven server cases passed in this run. WebKit here runs on Linux. It does not cover physical iPhone Safari.
 
-These local results cannot establish third-party session revocation, unrelated physical-device behavior or an independent provider account test. Before public release, verify a new browser and a separate account cannot see another visitor's controls, that signing out invalidates the intended browser only, and that back navigation cannot redisplay a prior editor. Record only visible outcomes, never cookies, prompts with personal details, raw headers or visitor records. The owner-only preview has its own empty store and must never be routed to the public database. The production audience and both live deployments remain unchanged by this build.
+These local results cannot establish third-party session revocation, unrelated physical-device behavior or an independent provider account test. The following independent check remains open. Verify a new browser and a separate account cannot see another visitor's controls, that signing out invalidates the intended browser only, and that back navigation cannot redisplay a prior editor. Record only visible outcomes, never cookies, prompts with personal details, raw headers or visitor records. The owner-only preview has its own empty store and must never be routed to the public database. The build command alone has no hosting effects. See the [public release record](PUBLIC.md) for the subsequent deployments.
 
 ## A page of the Journal
 
@@ -110,7 +112,7 @@ READING13="$READING13" READING_PAIR="$NEW_OUTPUT" CAW_SAMPLES="$CAW_SAMPLES" \
 
 On 17 December 2026 UTC, Node 24 reported 22 passes including nested tests. The exercise checked two original profile exports, a portrait, an old image, a reply, a follow, a like, a reCAW and a new photo–sound–photo reply. A fresh Worker module read the existing test database, repeated the same submission without duplicating it and removed a test reply while preserving the other author's export. This is a code restart in one process. A hosted restore and separate signed-in browsers require their own evidence.
 
-**Rollback boundary.** Preserve the live records, identities, schema and moderation choices. Restore a previously verified media-aware and session-aware service with a compatible presentation. After mixed attachments exist, the pre-media Worker can mislabel a clip as JPEG. Do not restore that Worker over current records or replace the database to reverse a presentation change. Keep a verified compatible fallback before opening publication.
+**Rollback boundary.** Preserve the live records, identities, schema and moderation choices. Restore a previously verified media-aware and session-aware service with a compatible presentation. After mixed attachments exist, the pre-media Worker can mislabel a clip as JPEG. Do not restore that Worker over current records or replace the database to reverse a presentation change. Keep the published media-aware version as the recovery target for subsequent changes.
 
 ## Twelve paintings, two languages and ten viewports
 

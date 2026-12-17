@@ -1,0 +1,1103 @@
+{
+  "time": "2026-12-17T08:27:02.476283+00:00",
+  "scope": "Ordinary public HTTPS in fresh browser contexts, get requests only. Phone and tablet are emulations.",
+  "revision": "148703b922ededec378366c3839ecdc76b05b77a",
+  "runs": [
+    {
+      "site": "codes",
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "https://cawmmunity.codes/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 14",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-vale.webp",
+          "insets": [
+            6.5,
+            6.5,
+            6.5,
+            6.5
+          ],
+          "right": 52.7,
+          "bottom": 41.6
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-hunter.webp",
+          "insets": [
+            6.5,
+            6.5,
+            6.5,
+            6.5
+          ],
+          "right": 52.7,
+          "bottom": 41.6
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-king.webp",
+          "insets": [
+            6.5,
+            6.5,
+            6.5,
+            6.5
+          ],
+          "right": 52.7,
+          "bottom": 41.6
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            6.5,
+            6.5,
+            6.5,
+            6.5
+          ],
+          "right": 52.7,
+          "bottom": 41.6
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            6.5,
+            6.5,
+            6.5,
+            6.5
+          ],
+          "right": 52.5,
+          "bottom": 41.6
+        }
+      ],
+      "publicReads": [],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 14 · The Watch at Dusk · 148703b922 · 2026-12-17"
+    },
+    {
+      "site": "tech",
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "https://cawmmunity.tech/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 14",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese",
+        "#journal/profile",
+        "#journal",
+        "#boards/feed"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-vale.webp",
+          "insets": [
+            6.5,
+            6.5,
+            6.5,
+            6.5
+          ],
+          "right": 52.7,
+          "bottom": 41.6
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-hunter.webp",
+          "insets": [
+            6.5,
+            6.5,
+            6.5,
+            6.5
+          ],
+          "right": 52.7,
+          "bottom": 41.6
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-king.webp",
+          "insets": [
+            6.5,
+            6.5,
+            6.5,
+            6.5
+          ],
+          "right": 52.7,
+          "bottom": 41.6
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            6.5,
+            6.5,
+            6.5,
+            6.5
+          ],
+          "right": 52.7,
+          "bottom": 41.6
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            6.5,
+            6.5,
+            6.5,
+            6.5
+          ],
+          "right": 52.5,
+          "bottom": 41.6
+        }
+      ],
+      "publicReads": [
+        {
+          "page": "#journal/profile",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true
+        },
+        {
+          "page": "#journal",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true
+        },
+        {
+          "page": "#boards/feed",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true
+        }
+      ],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 14 · The Watch at Dusk · 148703b922 · 2026-12-17"
+    },
+    {
+      "site": "codes",
+      "engine": "webkit",
+      "version": "26.0",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "https://cawmmunity.codes/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 14",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-vale.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 24.3,
+          "bottom": 24.1
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-hunter.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 24.3,
+          "bottom": 24.1
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-king.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 24.3,
+          "bottom": 24.1
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 24.3,
+          "bottom": 24.1
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 23.6,
+          "bottom": 24.1
+        }
+      ],
+      "publicReads": [],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 14 · The Watch at Dusk · 148703b922 · 2026-12-17"
+    },
+    {
+      "site": "tech",
+      "engine": "webkit",
+      "version": "26.0",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "https://cawmmunity.tech/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 14",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese",
+        "#journal/profile",
+        "#journal",
+        "#boards/feed"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-vale.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 24.3,
+          "bottom": 24.1
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-hunter.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 24.3,
+          "bottom": 24.1
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-king.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 24.3,
+          "bottom": 24.1
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 24.3,
+          "bottom": 24.1
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 23.6,
+          "bottom": 24.1
+        }
+      ],
+      "publicReads": [
+        {
+          "page": "#journal/profile",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true
+        },
+        {
+          "page": "#journal",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true
+        },
+        {
+          "page": "#boards/feed",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true
+        }
+      ],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 14 · The Watch at Dusk · 148703b922 · 2026-12-17"
+    },
+    {
+      "site": "codes",
+      "engine": "webkit",
+      "version": "26.0",
+      "viewport": [
+        820,
+        1180
+      ],
+      "url": "https://cawmmunity.codes/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 14",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-vale.webp",
+          "insets": [
+            3.7,
+            3.7,
+            3.7,
+            3.7
+          ],
+          "right": 30,
+          "bottom": 33.3
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-hunter.webp",
+          "insets": [
+            3.7,
+            3.7,
+            3.7,
+            3.7
+          ],
+          "right": 30,
+          "bottom": 33.3
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-king.webp",
+          "insets": [
+            3.7,
+            3.7,
+            3.7,
+            3.7
+          ],
+          "right": 30,
+          "bottom": 33.3
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            3.7,
+            3.7,
+            3.7,
+            3.7
+          ],
+          "right": 30,
+          "bottom": 33.3
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            3.7,
+            3.7,
+            3.7,
+            3.7
+          ],
+          "right": 30,
+          "bottom": 31.4
+        }
+      ],
+      "publicReads": [],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 14 · The Watch at Dusk · 148703b922 · 2026-12-17"
+    },
+    {
+      "site": "tech",
+      "engine": "webkit",
+      "version": "26.0",
+      "viewport": [
+        820,
+        1180
+      ],
+      "url": "https://cawmmunity.tech/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 14",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese",
+        "#journal/profile",
+        "#journal",
+        "#boards/feed"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-vale.webp",
+          "insets": [
+            3.7,
+            3.7,
+            3.7,
+            3.7
+          ],
+          "right": 30,
+          "bottom": 36.6
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-hunter.webp",
+          "insets": [
+            3.7,
+            3.7,
+            3.7,
+            3.7
+          ],
+          "right": 30,
+          "bottom": 36.6
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-king.webp",
+          "insets": [
+            3.7,
+            3.7,
+            3.7,
+            3.7
+          ],
+          "right": 30,
+          "bottom": 36.6
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            3.7,
+            3.7,
+            3.7,
+            3.7
+          ],
+          "right": 30,
+          "bottom": 36.6
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            3.7,
+            3.7,
+            3.7,
+            3.7
+          ],
+          "right": 30,
+          "bottom": 40.7
+        }
+      ],
+      "publicReads": [
+        {
+          "page": "#journal/profile",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true
+        },
+        {
+          "page": "#journal",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true
+        },
+        {
+          "page": "#boards/feed",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true
+        }
+      ],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 14 · The Watch at Dusk · 148703b922 · 2026-12-17"
+    },
+    {
+      "site": "codes",
+      "engine": "firefox",
+      "version": "146.0.1",
+      "viewport": [
+        1280,
+        800
+      ],
+      "url": "https://cawmmunity.codes/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 14",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-vale.webp",
+          "insets": [
+            5.8,
+            5.8,
+            5.8,
+            5.8
+          ],
+          "right": 46.9,
+          "bottom": 36.3
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-hunter.webp",
+          "insets": [
+            5.8,
+            5.8,
+            5.8,
+            5.8
+          ],
+          "right": 46.9,
+          "bottom": 36.3
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-king.webp",
+          "insets": [
+            5.8,
+            5.8,
+            5.8,
+            5.8
+          ],
+          "right": 46.9,
+          "bottom": 36.3
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            5.8,
+            5.8,
+            5.8,
+            5.8
+          ],
+          "right": 46.9,
+          "bottom": 36.3
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            5.8,
+            5.8,
+            5.8,
+            5.8
+          ],
+          "right": 47.3,
+          "bottom": 36.3
+        }
+      ],
+      "publicReads": [],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 14 · The Watch at Dusk · 148703b922 · 2026-12-17"
+    },
+    {
+      "site": "tech",
+      "engine": "firefox",
+      "version": "146.0.1",
+      "viewport": [
+        1280,
+        800
+      ],
+      "url": "https://cawmmunity.tech/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 14",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese",
+        "#journal/profile",
+        "#journal",
+        "#boards/feed"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-vale.webp",
+          "insets": [
+            5.8,
+            5.8,
+            5.8,
+            5.8
+          ],
+          "right": 46.9,
+          "bottom": 36.3
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-hunter.webp",
+          "insets": [
+            5.8,
+            5.8,
+            5.8,
+            5.8
+          ],
+          "right": 46.9,
+          "bottom": 36.3
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-king.webp",
+          "insets": [
+            5.8,
+            5.8,
+            5.8,
+            5.8
+          ],
+          "right": 46.9,
+          "bottom": 36.3
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            5.8,
+            5.8,
+            5.8,
+            5.8
+          ],
+          "right": 46.9,
+          "bottom": 36.3
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            5.8,
+            5.8,
+            5.8,
+            5.8
+          ],
+          "right": 47.3,
+          "bottom": 38.5
+        }
+      ],
+      "publicReads": [
+        {
+          "page": "#journal/profile",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true
+        },
+        {
+          "page": "#journal",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true
+        },
+        {
+          "page": "#boards/feed",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true
+        }
+      ],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 14 · The Watch at Dusk · 148703b922 · 2026-12-17"
+    },
+    {
+      "site": "codes",
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "viewport": [
+        412,
+        915
+      ],
+      "url": "https://cawmmunity.codes/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 14",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-vale.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 24.4,
+          "bottom": 24.4
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-hunter.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 24.4,
+          "bottom": 24.4
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-king.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 24.4,
+          "bottom": 24.4
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 24.4,
+          "bottom": 24.4
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 23.6,
+          "bottom": 24.4
+        }
+      ],
+      "publicReads": [],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 14 · The Watch at Dusk · 148703b922 · 2026-12-17"
+    },
+    {
+      "site": "tech",
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "viewport": [
+        412,
+        915
+      ],
+      "url": "https://cawmmunity.tech/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 14",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese",
+        "#journal/profile",
+        "#journal",
+        "#boards/feed"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-vale.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 24.4,
+          "bottom": 24.4
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-hunter.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 24.4,
+          "bottom": 24.4
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-king.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 24.4,
+          "bottom": 24.4
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 24.4,
+          "bottom": 24.4
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "right": 23.6,
+          "bottom": 24.4
+        }
+      ],
+      "publicReads": [
+        {
+          "page": "#journal/profile",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true
+        },
+        {
+          "page": "#journal",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true
+        },
+        {
+          "page": "#boards/feed",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true
+        }
+      ],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 14 · The Watch at Dusk · 148703b922 · 2026-12-17"
+    }
+  ],
+  "complete": true
+}

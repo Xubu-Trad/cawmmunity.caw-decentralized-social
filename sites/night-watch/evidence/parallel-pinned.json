@@ -1,0 +1,20 @@
+{
+  "source": "One local machine, separate empty Chrome and Edge profiles, loopback fictional users. No third-party account or physical device test.",
+  "checks": [
+    "An independently launched regular profile is a guest during a Chrome sign-in",
+    "Independent profiles still have their own editor after a fresh read",
+    "Simultaneous private browsing sees the guest controls",
+    "Back after sign-out cannot restore a member editor",
+    "Chrome sign-out leaves the separate Edge reader signed in",
+    "The same fictional reader can deliberately sign in twice",
+    "Signing out in Edge revokes only its local session, even for that same reader",
+    "Both Edge windows stay guests through refresh",
+    "Both independent regular profiles end in guest mode",
+    "No page errors"
+  ],
+  "browsers": {
+    "chrome": "158.0.8127.108",
+    "msedge": "159.0.4402.55"
+  },
+  "ok": true
+}

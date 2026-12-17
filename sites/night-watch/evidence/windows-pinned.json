@@ -1,0 +1,58 @@
+[
+  {
+    "channel": "chrome",
+    "version": "158.0.8127.108",
+    "checks": [
+      "Two different fresh visitors sign in separately and a third stays a guest",
+      "Editor stays collapsed when browsing",
+      "Four prepared attachments with no automatic playback",
+      "Draft returns after Escape",
+      "Files preserved on reopening",
+      "New post attributed to the requested fictional profile",
+      "A guest has no editing tools on another author’s post",
+      "All media references survive a different browser context",
+      "Paused native audio with duration and controls",
+      "Manual muted playback for audio",
+      "Paused native video with duration and controls",
+      "Manual muted playback for video",
+      "GIF decodes only on request",
+      "No players left in the note after close",
+      "Post returns to its exact focus control",
+      "One profile signed out without affecting the other",
+      "Phone layout has no horizontal scroll",
+      "Discussion column is between 65 and 75 percent",
+      "No page script errors"
+    ],
+    "errors": [],
+    "realHostedAccounts": false,
+    "os": "win32"
+  },
+  {
+    "channel": "msedge",
+    "version": "159.0.4402.55",
+    "checks": [
+      "Two different fresh visitors sign in separately and a third stays a guest",
+      "Editor stays collapsed when browsing",
+      "Four prepared attachments with no automatic playback",
+      "Draft returns after Escape",
+      "Files preserved on reopening",
+      "New post attributed to the requested fictional profile",
+      "A guest has no editing tools on another author’s post",
+      "All media references survive a different browser context",
+      "Paused native audio with duration and controls",
+      "Manual muted playback for audio",
+      "Paused native video with duration and controls",
+      "Manual muted playback for video",
+      "GIF decodes only on request",
+      "No players left in the note after close",
+      "Post returns to its exact focus control",
+      "One profile signed out without affecting the other",
+      "Phone layout has no horizontal scroll",
+      "Discussion column is between 65 and 75 percent",
+      "No page script errors"
+    ],
+    "errors": [],
+    "realHostedAccounts": false,
+    "os": "win32"
+  }
+]
