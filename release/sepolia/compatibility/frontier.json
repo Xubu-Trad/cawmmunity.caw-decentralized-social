@@ -1,0 +1,304 @@
+{
+  "scope": "SYNTHETIC_ORDER_FRONTIER",
+  "review": "7792526490",
+  "actualCharges": false,
+  "actualHistoricalSplit": false,
+  "validDeploymentOrderTested": false,
+  "publicInclusion": false,
+  "spending": false,
+  "signing": false,
+  "approvedWei": "0",
+  "free": {
+    "orders": 24,
+    "frontier": [
+      {
+        "execution": 21966000,
+        "state": 36304000,
+        "witnesses": [
+          "1230",
+          "2130"
+        ]
+      },
+      {
+        "execution": 27882000,
+        "state": 35704000,
+        "witnesses": [
+          "2310"
+        ]
+      },
+      {
+        "execution": 28777216,
+        "state": 33704000,
+        "witnesses": [
+          "3210"
+        ]
+      }
+    ],
+    "separate": [
+      21966000,
+      33704000
+    ],
+    "separateFits": false
+  },
+  "dependency": {
+    "orders": 1,
+    "frontier": [
+      {
+        "execution": 22777216,
+        "state": 36704000,
+        "witnesses": [
+          "0123"
+        ]
+      }
+    ],
+    "separate": [
+      22777216,
+      36704000
+    ],
+    "separateFits": true
+  },
+  "minimal": {
+    "orders": 2,
+    "frontier": [
+      {
+        "execution": 8,
+        "state": 13,
+        "witnesses": [
+          "01"
+        ]
+      },
+      {
+        "execution": 13,
+        "state": 8,
+        "witnesses": [
+          "10"
+        ]
+      }
+    ],
+    "separate": [
+      8,
+      8
+    ],
+    "separateFits": false
+  },
+  "comparisons": 864,
+  "grid": [
+    {
+      "execution": 21965999,
+      "state": 33703999,
+      "orders": []
+    },
+    {
+      "execution": 21965999,
+      "state": 33704000,
+      "orders": []
+    },
+    {
+      "execution": 21965999,
+      "state": 35703999,
+      "orders": []
+    },
+    {
+      "execution": 21965999,
+      "state": 35704000,
+      "orders": []
+    },
+    {
+      "execution": 21965999,
+      "state": 36303999,
+      "orders": []
+    },
+    {
+      "execution": 21965999,
+      "state": 36304000,
+      "orders": []
+    },
+    {
+      "execution": 21966000,
+      "state": 33703999,
+      "orders": []
+    },
+    {
+      "execution": 21966000,
+      "state": 33704000,
+      "orders": []
+    },
+    {
+      "execution": 21966000,
+      "state": 35703999,
+      "orders": []
+    },
+    {
+      "execution": 21966000,
+      "state": 35704000,
+      "orders": []
+    },
+    {
+      "execution": 21966000,
+      "state": 36303999,
+      "orders": []
+    },
+    {
+      "execution": 21966000,
+      "state": 36304000,
+      "orders": [
+        "1230",
+        "2130"
+      ]
+    },
+    {
+      "execution": 27881999,
+      "state": 33703999,
+      "orders": []
+    },
+    {
+      "execution": 27881999,
+      "state": 33704000,
+      "orders": []
+    },
+    {
+      "execution": 27881999,
+      "state": 35703999,
+      "orders": []
+    },
+    {
+      "execution": 27881999,
+      "state": 35704000,
+      "orders": []
+    },
+    {
+      "execution": 27881999,
+      "state": 36303999,
+      "orders": []
+    },
+    {
+      "execution": 27881999,
+      "state": 36304000,
+      "orders": [
+        "1230",
+        "2130"
+      ]
+    },
+    {
+      "execution": 27882000,
+      "state": 33703999,
+      "orders": []
+    },
+    {
+      "execution": 27882000,
+      "state": 33704000,
+      "orders": []
+    },
+    {
+      "execution": 27882000,
+      "state": 35703999,
+      "orders": []
+    },
+    {
+      "execution": 27882000,
+      "state": 35704000,
+      "orders": [
+        "2310"
+      ]
+    },
+    {
+      "execution": 27882000,
+      "state": 36303999,
+      "orders": [
+        "2310"
+      ]
+    },
+    {
+      "execution": 27882000,
+      "state": 36304000,
+      "orders": [
+        "1230",
+        "2130",
+        "2310"
+      ]
+    },
+    {
+      "execution": 28777215,
+      "state": 33703999,
+      "orders": []
+    },
+    {
+      "execution": 28777215,
+      "state": 33704000,
+      "orders": []
+    },
+    {
+      "execution": 28777215,
+      "state": 35703999,
+      "orders": []
+    },
+    {
+      "execution": 28777215,
+      "state": 35704000,
+      "orders": [
+        "2310"
+      ]
+    },
+    {
+      "execution": 28777215,
+      "state": 36303999,
+      "orders": [
+        "2310"
+      ]
+    },
+    {
+      "execution": 28777215,
+      "state": 36304000,
+      "orders": [
+        "1230",
+        "2130",
+        "2310"
+      ]
+    },
+    {
+      "execution": 28777216,
+      "state": 33703999,
+      "orders": []
+    },
+    {
+      "execution": 28777216,
+      "state": 33704000,
+      "orders": [
+        "3210"
+      ]
+    },
+    {
+      "execution": 28777216,
+      "state": 35703999,
+      "orders": [
+        "3210"
+      ]
+    },
+    {
+      "execution": 28777216,
+      "state": 35704000,
+      "orders": [
+        "2310",
+        "3210"
+      ]
+    },
+    {
+      "execution": 28777216,
+      "state": 36303999,
+      "orders": [
+        "2310",
+        "3210"
+      ]
+    },
+    {
+      "execution": 28777216,
+      "state": 36304000,
+      "orders": [
+        "1230",
+        "2130",
+        "2310",
+        "3210"
+      ]
+    }
+  ]
+}

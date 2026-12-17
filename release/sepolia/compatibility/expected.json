@@ -1,0 +1,314 @@
+{
+  "scope": "SYNTHETIC_31337_AND_HISTORICAL_RULES",
+  "chainId": 31337,
+  "revision": "43e60b5b6f808963944c7a3ae13064eb0fa97d69",
+  "tree": "6d4bd13eb77f15b552e2623be63669bf5dbb5912",
+  "sourceInventory": "23cd36d5861257e305f0fbb4dc714442714f71bceedaff9bbdb8ca9263ddcc8b",
+  "artifactSha256": "7b4032920e82582ff5d5e5cf5957e4f9ead8396e96101a94d823b900efd59bb7",
+  "block": 12342872,
+  "hash": "0x3e2d1e84e99e238d525540c96af0e319ab5c6a4662c5ad7a0da9aa8ec70fb146",
+  "reviewTimeBoundaryChecks": 4,
+  "changedRevisionChecks": 4,
+  "rejected": [
+    "separate actor",
+    "public deployer",
+    "wrong base fee",
+    "wrong state root",
+    "other domain",
+    "other public binding",
+    "order",
+    "malformed",
+    "digest 0",
+    "address 0",
+    "runtime 0",
+    "digest 1",
+    "address 1",
+    "runtime 1",
+    "digest 2",
+    "address 2",
+    "runtime 2",
+    "digest 3",
+    "address 3",
+    "runtime 3"
+  ],
+  "observedRules": {
+    "allFourReservation": 69860000,
+    "blockSlackLowerBound": 70536948,
+    "coreReservation": 36156000,
+    "envelopeChainId": 31337,
+    "forkActivation": 1791294816,
+    "headerGasLimit": 199999428,
+    "headerGasUsed": 129462480,
+    "inclusionProven": false,
+    "initCap": 131072,
+    "memoryMessageRules": 11155111,
+    "regularCap": 16777216,
+    "runtimeCap": 65536,
+    "testTokenOnFixture": "TEST_CHAIN_ONLY",
+    "totalCap": 4294967295
+  },
+  "creations": [
+    {
+      "Role": "TestCaw",
+      "InitBytes": 3074,
+      "RuntimeBytes": 2076,
+      "Limit": 4966000,
+      "AfterAmsterdam": true,
+      "BeforeAmsterdam": true,
+      "DeployedCodeMatches": true,
+      "SenderMatches": true,
+      "ConstructorMatches": true
+    },
+    {
+      "Role": "CawUsernameRegistration",
+      "InitBytes": 6619,
+      "RuntimeBytes": 5608,
+      "Limit": 11882000,
+      "AfterAmsterdam": true,
+      "BeforeAmsterdam": true,
+      "DeployedCodeMatches": true,
+      "SenderMatches": true,
+      "ConstructorMatches": true
+    },
+    {
+      "Role": "FundedNames",
+      "InitBytes": 10064,
+      "RuntimeBytes": 9475,
+      "Limit": 19308000,
+      "AfterAmsterdam": true,
+      "BeforeAmsterdam": false,
+      "DeployedCodeMatches": true,
+      "SenderMatches": true,
+      "ConstructorMatches": true
+    },
+    {
+      "Role": "FundedWallet",
+      "InitBytes": 19627,
+      "RuntimeBytes": 16666,
+      "Limit": 33704000,
+      "AfterAmsterdam": true,
+      "BeforeAmsterdam": false,
+      "DeployedCodeMatches": true,
+      "SenderMatches": true,
+      "ConstructorMatches": true
+    }
+  ],
+  "costModel": {
+    "cases": [
+      {
+        "assumedWeiPerGas": "100965053",
+        "coreReserveAfterWei": "2496349507543732000",
+        "coreCoveredAtModel": true,
+        "separatelyAvailablePerSponsorWei": "3644636483194000",
+        "bothSponsorsStandbyWei": "7289272966388000",
+        "oneTrialOnlyWei": "11663785817719000",
+        "roles": [
+          {
+            "role": "deployer",
+            "measuredGas": 28090952,
+            "limit": 36156000,
+            "measuredWei": "2836204457500456",
+            "maximumWei": "3650492456268000"
+          },
+          {
+            "role": "participantWallet",
+            "measuredGas": 26012895,
+            "limit": 33704000,
+            "measuredWei": "2626393322358435",
+            "maximumWei": "3402926146312000"
+          },
+          {
+            "role": "seller",
+            "measuredGas": 2941985,
+            "limit": 3800000,
+            "measuredWei": "297037671450205",
+            "maximumWei": "383667201400000"
+          },
+          {
+            "role": "peer",
+            "measuredGas": 3590656,
+            "limit": 4765000,
+            "measuredWei": "362530773344768",
+            "maximumWei": "481098477545000"
+          },
+          {
+            "role": "rejectionAllowance",
+            "measuredGas": 122859,
+            "limit": 1000000,
+            "measuredWei": "12404465446527",
+            "maximumWei": "100965053000000"
+          },
+          {
+            "role": "sponsored",
+            "measuredGas": 28768739,
+            "limit": 36098000,
+            "measuredWei": "2904637257878167",
+            "maximumWei": "3644636483194000"
+          }
+        ]
+      },
+      {
+        "assumedWeiPerGas": "1000000000",
+        "coreReserveAfterWei": "2463844000000000000",
+        "coreCoveredAtModel": true,
+        "separatelyAvailablePerSponsorWei": "36098000000000000",
+        "bothSponsorsStandbyWei": "72196000000000000",
+        "oneTrialOnlyWei": "115523000000000000",
+        "roles": [
+          {
+            "role": "deployer",
+            "measuredGas": 28090952,
+            "limit": 36156000,
+            "measuredWei": "28090952000000000",
+            "maximumWei": "36156000000000000"
+          },
+          {
+            "role": "participantWallet",
+            "measuredGas": 26012895,
+            "limit": 33704000,
+            "measuredWei": "26012895000000000",
+            "maximumWei": "33704000000000000"
+          },
+          {
+            "role": "seller",
+            "measuredGas": 2941985,
+            "limit": 3800000,
+            "measuredWei": "2941985000000000",
+            "maximumWei": "3800000000000000"
+          },
+          {
+            "role": "peer",
+            "measuredGas": 3590656,
+            "limit": 4765000,
+            "measuredWei": "3590656000000000",
+            "maximumWei": "4765000000000000"
+          },
+          {
+            "role": "rejectionAllowance",
+            "measuredGas": 122859,
+            "limit": 1000000,
+            "measuredWei": "122859000000000",
+            "maximumWei": "1000000000000000"
+          },
+          {
+            "role": "sponsored",
+            "measuredGas": 28768739,
+            "limit": 36098000,
+            "measuredWei": "28768739000000000",
+            "maximumWei": "36098000000000000"
+          }
+        ]
+      },
+      {
+        "assumedWeiPerGas": "50000000000",
+        "coreReserveAfterWei": "692200000000000000",
+        "coreCoveredAtModel": true,
+        "separatelyAvailablePerSponsorWei": "1804900000000000000",
+        "bothSponsorsStandbyWei": "3609800000000000000",
+        "oneTrialOnlyWei": "5776150000000000000",
+        "roles": [
+          {
+            "role": "deployer",
+            "measuredGas": 28090952,
+            "limit": 36156000,
+            "measuredWei": "1404547600000000000",
+            "maximumWei": "1807800000000000000"
+          },
+          {
+            "role": "participantWallet",
+            "measuredGas": 26012895,
+            "limit": 33704000,
+            "measuredWei": "1300644750000000000",
+            "maximumWei": "1685200000000000000"
+          },
+          {
+            "role": "seller",
+            "measuredGas": 2941985,
+            "limit": 3800000,
+            "measuredWei": "147099250000000000",
+            "maximumWei": "190000000000000000"
+          },
+          {
+            "role": "peer",
+            "measuredGas": 3590656,
+            "limit": 4765000,
+            "measuredWei": "179532800000000000",
+            "maximumWei": "238250000000000000"
+          },
+          {
+            "role": "rejectionAllowance",
+            "measuredGas": 122859,
+            "limit": 1000000,
+            "measuredWei": "6142950000000000",
+            "maximumWei": "50000000000000000"
+          },
+          {
+            "role": "sponsored",
+            "measuredGas": 28768739,
+            "limit": 36098000,
+            "measuredWei": "1438436950000000000",
+            "maximumWei": "1804900000000000000"
+          }
+        ]
+      },
+      {
+        "assumedWeiPerGas": "100000000000",
+        "coreReserveAfterWei": "-1115600000000000000",
+        "coreCoveredAtModel": false,
+        "separatelyAvailablePerSponsorWei": "3609800000000000000",
+        "bothSponsorsStandbyWei": "7219600000000000000",
+        "oneTrialOnlyWei": "11552300000000000000",
+        "roles": [
+          {
+            "role": "deployer",
+            "measuredGas": 28090952,
+            "limit": 36156000,
+            "measuredWei": "2809095200000000000",
+            "maximumWei": "3615600000000000000"
+          },
+          {
+            "role": "participantWallet",
+            "measuredGas": 26012895,
+            "limit": 33704000,
+            "measuredWei": "2601289500000000000",
+            "maximumWei": "3370400000000000000"
+          },
+          {
+            "role": "seller",
+            "measuredGas": 2941985,
+            "limit": 3800000,
+            "measuredWei": "294198500000000000",
+            "maximumWei": "380000000000000000"
+          },
+          {
+            "role": "peer",
+            "measuredGas": 3590656,
+            "limit": 4765000,
+            "measuredWei": "359065600000000000",
+            "maximumWei": "476500000000000000"
+          },
+          {
+            "role": "rejectionAllowance",
+            "measuredGas": 122859,
+            "limit": 1000000,
+            "measuredWei": "12285900000000000",
+            "maximumWei": "100000000000000000"
+          },
+          {
+            "role": "sponsored",
+            "measuredGas": 28768739,
+            "limit": 36098000,
+            "measuredWei": "2876873900000000000",
+            "maximumWei": "3609800000000000000"
+          }
+        ]
+      }
+    ],
+    "independentSponsorsProven": false,
+    "amountApprovedWei": "0",
+    "feeQuote": false
+  },
+  "rawReturnsSaved": false,
+  "publicTransactions": 0,
+  "spendingApprovedWei": "0"
+}
