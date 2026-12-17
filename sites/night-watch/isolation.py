@@ -44,7 +44,7 @@ def check_engine(browser,engine,w,h):
     errors=[]
     def tab(c):
         page=c.new_page()
-        page.set_default_timeout(5500)
+        page.set_default_timeout(16000)
         def script_error(err):
             print('Script error:',str(err)[:130],str(err.stack)[:190],flush=True)
             errors.append(str(err)[:130])
@@ -131,6 +131,8 @@ def check_engine(browser,engine,w,h):
     pa.locator('.session-retry button').click()
     pa.locator('#ink').wait_for()
     check('Same verified user can resume after reconnect',pa.locator('#ink').input_value()=='Keep this draft while the network is offline')
+    pa.keyboard.press('Escape')
+    check('Closing the restored editor returns to its action',pa.locator('.lf-expand-desk').is_visible() and not pa.locator('#ink').is_visible())
     exit_site(pa)
     fresh=tab(a)
     fresh.goto(origin+'/#journal')

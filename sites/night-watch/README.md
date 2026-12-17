@@ -28,3 +28,16 @@ The first profile visit after upgrading requires choosing sign-in again. Sign-ou
 On 17 December 2026 UTC, three fresh contexts per engine checked each of the public Journal, profile and board on Reading 13. All 27 application responses were private, no-store, and signed out with no self-profile. The [candidate browser tests](evidence/isolation.json) use two separate fictional users plus a guest. Nineteen checks per engine and seven server cases passed in this run. WebKit is a browser engine test, not physical iPhone Safari.
 
 These local results cannot establish third-party session revocation, unrelated physical-device behavior or an independent provider account test. Before public release, verify a new browser and a separate account cannot see another visitor's controls, that signing out invalidates the intended browser only, and that back navigation cannot redisplay a prior editor. Record only visible outcomes, never cookies, prompts with personal details, raw headers or visitor records. The owner-only preview has its own empty store and must never be routed to the public database. The production audience and both live deployments remain unchanged by this build.
+
+## A page of the Journal
+
+Each painting now owns its frame. The Explore seal returns to the lower right unless its reader has pinned it. A narrow, folding About panel makes room for the Journal, Boards and replies. The post or reply button opens the original editor in the Lantern dialog. Closing it preserves a draft for that profile and route in this page. A cached view stays masked until the same profile is confirmed. Sign-out clears drafts. The diamond records reading progress in tab memory only. A changed reply count marks a thread as new again. Public Whispers remain public and the message sketch cannot deliver anything.
+
+Run the following against the same temporary worker as above. A standard Windows installation of Playwright with Chrome and Edge can also run the native desktop checks against a local build.
+
+~~~sh
+TEST_URL=http://127.0.0.1:31417 python3 "$d/bounds.py" "$NEW_GEOMETRY"
+node "$d/windows.mjs" "$NEW_OUTPUT" "$NEW_WINDOWS" chrome msedge
+~~~
+
+The [session checks](evidence/isolation.json) cover 20 cases in each of Chromium, Firefox and WebKit. [Windows tests](evidence/windows.json) include 10 additional checks in each installed desktop browser. The [57 geometry checks](evidence/bounds.json) compare the displayed area, painting, frame, usable width and seal. On GTK, changing a simulated mobile viewport left the CSS layout at its previous width. The test rejects mismatched widths, checks fresh mobile pages in each orientation and tests live resizes separately on touch viewports. Only the local release worker saw fictional sign-ins. Native Safari, hardware rotation and two independent hosted accounts remain unverified. No production release is implied.

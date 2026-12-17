@@ -6,6 +6,7 @@
   const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;')
     .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
   const drafts = new Map();
+  const readHere = new Set(); // tab memory only, no public browsing history on disk
   const reading=document.getElementById('reading-mode');
   if (reading) {
     function apply(value) {
@@ -103,6 +104,7 @@
       channel?.postMessage(change);
     }
     writeChoice('public');
+    readHere.clear();
     document.dispatchEvent(new Event('caw:forget'));
     drafts.clear();
     for (const form of document.querySelectorAll('.commons')) form.replaceChildren();
@@ -383,17 +385,21 @@
     function note(p) {
       if (p.removed) return '<p data-msg="feed.removed"></p>';
       const link = '#journal/post/'+p.id, user = '#journal/u/'+p.name;
-      return `<article class="note" data-note="${p.id}">
-        <div class="by"><a href="${user}" translate="no">${avatar(p)} @${escape(p.name)}</a>
-          <time data-when="${Number(p.stamp)}" datetime="${new Date(p.stamp).toISOString()}"></time>${follow(p,p.author)}</div>
-        <div class="note-source">${p.parent ? '<a href="#journal/post/'+p.parent+'" data-msg="feed.older"></a> · ' : ''}
-          <a href="${p.board==='feed'?'#journal':p.board==='general'?'#journal/general':'#boards/'+p.board}" data-msg="${label(p.board)}"></a></div>
-        ${p.body ? '<p dir="auto" translate="no">'+escape(p.body)+'</p>' : ''}
+      const room=p.board==='feed'?'#journal':p.board==='general'?'#journal/general':'#boards/'+p.board;
+      return `<article class="note" data-new data-note="${p.id}" data-answers="${p.replies}" ${p.parent?'data-parent="'+p.parent+'"':''}>
+        <div class="by"><a href="${user}" translate="no">${avatar(p)} <bdi>@${escape(p.name)}</bdi></a>
+          <time data-when="${Number(p.stamp)}" datetime="${new Date(p.stamp).toISOString()}"></time>
+          <button type="button" class="ink-seen" data-access="watch.mark" title="${escape(say('watch.mark'))}">
+          <span class="ink-fresh" data-msg="watch.new"></span><span class="ink-known" data-msg="watch.seen"></span></button>
+          ${follow(p,p.author)}</div>
+        <div class="note-source">${p.parent ? '<a href="#journal/post/'+p.parent+'">'+L('feed.older')+' <bdi>#'+p.parent+'</bdi></a>' : ''}
+          <a href="${room}" data-msg="${label(p.board)}"></a><a class="folio-number" href="${link}" dir="ltr">#${p.id}</a></div>
+        ${p.body ? '<p class="note-copy" dir="auto" translate="no">'+escape(p.body)+'</p>' : ''}
         ${gallery(p)}
         <div class="note-actions">
-          <a href="${link}">${L('feed.reply')} · ${count(p.replies)}</a>
+          <a href="${link}" class="reply-link">${L('feed.reply')} <bdi>${count(p.replies)}</bdi></a>
           ${state.me ? action('like',p.id,'♡ '+L('feed.like')+' · '+count(p.likes),p.liked)+action('recaw',p.id,'↻ '+L('feed.share')+' · '+count(p.shares),p.shared)
-            : '<span>♡ '+count(p.likes)+' &nbsp; ↻ '+count(p.shares)+'</span>'}
+            : '<span class="ink-numbers"><span>'+L('feed.like')+' '+count(p.likes)+'</span><span>'+L('feed.share')+' '+count(p.shares)+'</span></span>'}
           ${state.me?.id===p.author ? action('remove',p.id,L('feed.remove')) : ''}
         </div>
       </article>`;
@@ -431,10 +437,10 @@
       if (view==='post' && !board && (!state.focus || state.focus.removed)) return '';
       const value = draft().body;
       const verb = state.focus ? 'post.reply' : 'post.publish';
-      return `<div class="writing-desk">
+      return `${notice}<div class="writing-desk">
+        ${whispers ? '<p class="public-warning" id="desk-warning" data-msg="post.warning"></p>' : ''}
         <label for="ink">${avatar(state.me)} @${escape(state.me.name)} <small>${state.focus?L('post.to',{name:state.focus.name}):L('post.write')+' · '+L(label(board||'feed'))}</small></label>
-        ${notice}
-        <textarea rows="3" id="ink" autocomplete="off" translate="no" aria-describedby="${whispers ? 'public-warning ' : ''}photo-help" data-hint="post.prompt" dir="auto">${escape(value)}</textarea>
+        <textarea rows="3" id="ink" autocomplete="off" translate="no" aria-describedby="${whispers ? 'desk-warning ' : ''}photo-help" data-hint="post.prompt" dir="auto">${escape(value)}</textarea>
         <div id="attached-photos"></div>
         <input type="file" id="photo-files" hidden multiple accept="image/jpeg,image/png,image/webp">
         <div class="note-actions"><button type="button" data-act="attach" aria-describedby="photo-help">
@@ -504,19 +510,84 @@
       const center = params.has('post') ? (focus ? note(focus) : '<p data-msg="error.post"></p>') : card;
       const empty = params.has('following') ? 'feed.noFollowing' : params.has('threads') ? 'feed.noThreads' :
         focus ? 'feed.noReplies' : person ? 'feed.noPosts' : 'feed.first';
-      const list = `<div class="live-grid"><div>${center}${!person ? composer() : ''}
-        <div class="live-heading"><h2 data-msg="${focus?'feed.replies':board?'feed.inBoard':view==='following'?'feed.following':view==='threads'?'feed.threads':'feed.posts'}"></h2>
-        <button data-act="refresh" data-msg="feed.refresh"></button></div>
-        <div class="notes">${posts.map(note).join('') || '<p class="reader-note" data-msg="'+empty+'"></p>'}</div>
-        ${state.more?'<button data-act="older" data-msg="feed.more"></button>':''}</div>
-        <div class="reader-aside" role="note"><h2 data-msg="${board?'feed.room':'feed.about'}"></h2>
-          <p data-msg="feed.notice"></p>
+      const hasTarget=!params.has('post') || (focus && !focus.removed);
+      const canWrite=hasTarget && !person;
+      const actionBar=me?'<div class="session-member"><a href="#journal/u/'+me.name+'" translate="no">@'+escape(me.name)+'</a>'+
+        (board?'<a href="#journal/profile" data-msg="feed.profile"></a>':'')+
+        '<a target="_top" href="/signout-with-chatgpt?return_to=%2F" data-msg="feed.signOut"></a></div>':'';
+      const help=board && board!=='general' && topics.some(([_,slug])=>slug===board)
+        ? '<p class="about-topic" data-msg="about.'+board+'"></p>' : '';
+      const aside=`<details class="reader-aside about-journal">
+        <summary data-msg="${board?'feed.room':'feed.about'}"></summary>
+        <div class="about-body">${help}<p data-msg="feed.notice"></p>
           ${me?'<a href="#journal/u/'+me.name+'" data-msg="feed.mine"></a>':''}
           <a href="#boards" data-msg="feed.boardLink"></a>
           <a href="#journal/thread" data-msg="feed.example"></a>
-        </div></div>`;
-      root.innerHTML = (board?'':tabs()) +
-        (state.signedIn && !edit ? '<div class="session-member"><a href="#journal/profile" data-msg="feed.profile"></a><a target="_top" href="/signout-with-chatgpt?return_to=%2F" data-msg="feed.signOut"></a></div>' : '') + '<p class="flock-message" role="status"></p>' + (edit?profileEditor():list);
+          <a href="#privacy" data-msg="feed.data"></a>
+          <div class="about-messages"></div>
+        </div></details>`;
+      const list = `<div class="live-grid">${aside}<div class="reading-column">
+        ${board?'<a class="return-to-boards" href="#boards" data-msg="feed.boardLink"></a>':tabs()}
+        ${actionBar}
+        ${center}
+        <div class="live-heading">
+          <h2 data-msg="${focus?'feed.replies':board?'feed.inBoard':view==='following'?'feed.following':view==='threads'?'feed.threads':'feed.posts'}"></h2>
+          <button type="button" data-act="refresh" data-msg="feed.refresh"></button>
+          <div class="compose-slot"></div>
+        </div>
+        ${canWrite ? composer() : !me ? guest() : ''}
+        <div class="notes${focus?' conversation':''}">${posts.map(note).join('') || '<p class="reader-note" data-msg="'+empty+'"></p>'}</div>
+        ${state.more?'<button data-act="older" data-msg="feed.more"></button>':''}</div></div>`;
+      const about = root.querySelector('.about-journal');
+      const keepOpen=about ? about.open : matchMedia('(min-width: 960px)').matches;
+      root.innerHTML = '<p class="flock-message" role="status"></p>' + (edit?tabs()+profileEditor():list);
+      const description=root.querySelector('.about-journal');
+      if(description) description.open=keepOpen;
+      for (const row of root.querySelectorAll('.note[data-note]')) {
+        const marker=row.querySelector('.ink-seen');
+        const key=row.dataset.note+'/'+row.dataset.answers;
+        const seen=()=> {
+          if (!readHere.has(key)) {
+            if (readHere.size>=600) readHere.delete(readHere.values().next().value);
+            readHere.add(key);
+          }
+          row.removeAttribute('data-new');
+          marker.setAttribute('aria-label',say('watch.seen'));
+          marker.dataset.access='watch.seen';
+          marker.title=say('watch.seen');
+          marker.setAttribute('aria-disabled','true');
+        };
+        const source=row.querySelector('.note-copy');
+        if (source) {
+          const whole=source.textContent;
+          const split=whole.indexOf('\n');
+          if (split>0 && split<=82 && whole.slice(split).trim()) {
+            const title=document.createElement('strong');
+            title.className='ink-title';
+            title.textContent=whole.slice(0,split);
+            source.replaceChildren(title,whole.slice(split));
+          }
+          if ([...whole].length>=218 || whole.split('\n').length>=7) {
+            const more=bind(document.createElement('button'),'watch.show');
+            more.className='ink-more';
+            more.type='button';
+            more.setAttribute('aria-expanded','false');
+            source.classList.add('ink-fold');
+            more.onclick=()=>{
+              const folded=source.classList.toggle('ink-fold');
+              more.setAttribute('aria-expanded',String(!folded));
+              bind(more,folded?'watch.show':'watch.hide');
+              if (folded && row.getBoundingClientRect().top<0) row.scrollIntoView({block:'start'});
+              seen();
+            };
+            source.after(more);
+          }
+        }
+        if (readHere.has(key) || String(focus?.id)===row.dataset.note) seen();
+        marker.addEventListener('click',seen);
+        row.addEventListener('caw:seen',seen);
+        row.querySelector('.reply-link').addEventListener('click',seen);
+      }
       previews();
       root.querySelector('#photo-files')?.addEventListener('change',addPhotos);
       if (edit) root.querySelector('#portrait-file')?.addEventListener('change',async event=>{

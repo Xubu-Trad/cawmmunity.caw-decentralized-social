@@ -40,8 +40,30 @@ function patch(name,text,tech) {
   if (name==='reading.css') text+='\n'+asset('isolation.css');
   if (name==='i-social.js') text=asset('journal.js');
   if (name==='i-journal.js') text=replace(text,"part === 'profile' ? 'profile.title'", "part === 'profile' ? 'feed.signIn'");
-  if (name==='i-veil.js') text=replace(text,'  const localDrafts = new Map();',
-    "  const localDrafts = new Map();\n  document.addEventListener('caw:forget',()=>{dismiss(false);localDrafts.clear();});");
+  if (name==='i-veil.js') text=asset('focus.js');
+  if (name==='reading.css') text+='\n'+asset('journal.css');
+  if (name==='i18n.js') {
+    const overlay=JSON.parse(asset('words.json'));
+    const key='window.cawLanguage = startLanguage(messages);';
+    text=replace(text,key,'for (const [lang,section] of Object.entries('+JSON.stringify(overlay)+')) Object.assign(messages[lang],section);\n  '+key);
+  }
+  if (name==='reading.js') {
+    text=replace(text,'The frame is a screen-edge ornament.', 'The frame follows each illustration.');
+    text=replace(text,'  document.body.append(frame);',asset('mount-frame.js'));
+    text=replace(text,"!art || root.hasAttribute('data-reading') || !art.isConnected", "!art || !art.isConnected");
+    text=replace(text,"null : main.querySelector('.hero .scene,.mast .scene');",
+      "null : main.querySelector(root.hasAttribute('data-reading') ? '.hero,.mast' : '.hero .scene,.mast .scene');");
+    text=replace(text,'const side=clamp(scene.width*.041,22,72);','const side=clamp(scene.width*.037,24,62);');
+    text=replace(text,'const gap=clamp(scene.height*.055,32,52);',
+      "const gap=Math.max(clamp(scene.height*.055,24,48),18+(parseFloat(getComputedStyle(seal).getPropertyValue('--edge-bottom'))||0));");
+    text=replace(text,'const p=preview||pin;',"const p=preview||pin;\n    seal.toggleAttribute('data-paper',root.hasAttribute('data-reading'));");
+    text=replace(text,'delete seal.dataset.placeMode;', "delete seal.dataset.placeMode;\n      seal.removeAttribute('data-paper');");
+  }
+  if (name==='reading.css') {
+    text=replace(text,'#folio-frame{position:fixed;z-index:14;',
+      '#folio-frame{position:absolute;z-index:6;');
+    text+='\n'+asset('folio.css');
+  }
   return text;
 }
 for (const {domain} of parent.sites) {

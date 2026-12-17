@@ -1,0 +1,40 @@
+/* Gilding follows the painting, including the short portrait layout.
+   Both horizontal and vertical dimensions come from the same element. */
+html #main :is(.scene,.reader-banner) > #folio-frame {
+  position:absolute;inset:clamp(3px,.45vw,8px);z-index:6;pointer-events:none;
+  box-sizing:border-box;opacity:1;transform:none;overflow:visible;
+  border-color:color-mix(in srgb,var(--brass,#c8b17d) 65%,transparent);
+  box-shadow:0 0 0 1px #01030666,inset 0 0 16px #04040836;
+}
+html #main .scene #folio-frame .plate {width:clamp(3rem,8vw,8.2rem);height:auto}
+html #main .reader-banner #folio-frame .plate {width:clamp(2.5rem,5.5vw,5.6rem);height:auto}
+html #main :is(.scene,.reader-banner) #folio-frame::before {inset:3px}
+html:not([data-reading]):not([data-frame=none]) #main .reader-banner {
+  padding-inline:clamp(1.5rem,4.2vw,4.8rem);padding-block:clamp(2.2rem,3.7vw,3.8rem);border-bottom:0;
+}
+html:not([data-reading]) #main .reader-banner>.reader-art{inset:0;width:100%}
+html:not([data-reading]) #main .reader-banner h1:focus-visible{
+  outline:1px solid var(--shine);outline-offset:.25rem
+}
+html #main .reader-banner h1:focus:not(:focus-visible){outline:none}
+html #main .reader-banner h1 {scroll-margin-top:1rem;text-wrap:balance}
+html #main .reader-banner .illuminate{inset-inline-end:clamp(2.4rem,6vw,5rem)}
+@media(max-width:800px){
+  html:not([data-reading]) #main:not(.reading) :is(.hero,.mast) {
+    padding-top:calc(var(--painting) + 1.1rem)
+  }
+  html:not([data-reading]) #main .reader-banner h1{font-size:clamp(1.48rem,6vw,2.9rem);line-height:1.13}
+  html:not([data-reading]) #main .reader-banner .kicker{max-width:78%;line-height:1.45}
+  html:not([data-reading]) #main .reader-banner{min-height:clamp(9rem,26vw,13rem)}
+  html #gate #seal[data-place-mode=art] .seal-caption{font-size:.76rem}
+}
+
+html[data-reading] #main:not(.reading) :is(.hero,.mast){padding-bottom:5.25rem}
+html[data-reading] #gate #seal[data-paper] .seal-caption{
+  display:inline-block;max-width:34vw;background:none;color:var(--snow);text-shadow:none
+}
+html[data-reading] #gate #seal[data-paper] summary{
+  border:1px solid var(--seam);background:var(--night);padding:.3rem .72rem;border-radius:4px;gap:.4rem
+}
+html[data-reading] #gate #seal[data-paper] .crystal{width:1.72rem}
+html #main :is(.scene,.reader-banner)>#folio-frame .plate{max-width:none;max-height:none}
