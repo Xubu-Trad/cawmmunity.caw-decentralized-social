@@ -1,0 +1,90 @@
+{
+  "environment": "Isolated loopback. Fictional identities. In-memory SQLite. No external account access.",
+  "physical": false,
+  "tests": [
+    {
+      "browser": "webkit",
+      "version": "26.0",
+      "width": 390,
+      "height": 844,
+      "checks": [
+        "Two distinct profiles and a third signed-out browser",
+        "Guest account heading is a sign-in invitation",
+        "Public boards remain available",
+        "Uninitiated tab stays public even with an active host login",
+        "An intentional post is accepted from the active fictional author",
+        "Draft survives same-owner navigation",
+        "Sign-out removes prior owner controls and draft on an open sibling tab",
+        "Other independent browser stays signed in",
+        "Returning visitor never inherits a previous draft",
+        "Account change on the same device removes the stale editor",
+        "Old draft could not publish as the replacement user",
+        "Cached page masks account content",
+        "A failed recheck remains masked",
+        "Same verified user can resume after reconnect",
+        "Fresh tab and third browser are still guests",
+        "No profile, provider identifier, bio or draft written to persistent browser storage",
+        "No profile, provider identifier, bio or draft written to persistent browser storage",
+        "No profile, provider identifier, bio or draft written to persistent browser storage",
+        "No browser script errors"
+      ],
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "version": "145.0.7632.6",
+      "width": 1440,
+      "height": 900,
+      "checks": [
+        "Two distinct profiles and a third signed-out browser",
+        "Guest account heading is a sign-in invitation",
+        "Public boards remain available",
+        "Uninitiated tab stays public even with an active host login",
+        "An intentional post is accepted from the active fictional author",
+        "Draft survives same-owner navigation",
+        "Sign-out removes prior owner controls and draft on an open sibling tab",
+        "Other independent browser stays signed in",
+        "Returning visitor never inherits a previous draft",
+        "Account change on the same device removes the stale editor",
+        "Old draft could not publish as the replacement user",
+        "Cached page masks account content",
+        "A failed recheck remains masked",
+        "Same verified user can resume after reconnect",
+        "Fresh tab and third browser are still guests",
+        "No profile, provider identifier, bio or draft written to persistent browser storage",
+        "No profile, provider identifier, bio or draft written to persistent browser storage",
+        "No profile, provider identifier, bio or draft written to persistent browser storage",
+        "No browser script errors"
+      ],
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "version": "146.0.1",
+      "width": 820,
+      "height": 1180,
+      "checks": [
+        "Two distinct profiles and a third signed-out browser",
+        "Guest account heading is a sign-in invitation",
+        "Public boards remain available",
+        "Uninitiated tab stays public even with an active host login",
+        "An intentional post is accepted from the active fictional author",
+        "Draft survives same-owner navigation",
+        "Sign-out removes prior owner controls and draft on an open sibling tab",
+        "Other independent browser stays signed in",
+        "Returning visitor never inherits a previous draft",
+        "Account change on the same device removes the stale editor",
+        "Old draft could not publish as the replacement user",
+        "Cached page masks account content",
+        "A failed recheck remains masked",
+        "Same verified user can resume after reconnect",
+        "Fresh tab and third browser are still guests",
+        "No profile, provider identifier, bio or draft written to persistent browser storage",
+        "No profile, provider identifier, bio or draft written to persistent browser storage",
+        "No profile, provider identifier, bio or draft written to persistent browser storage",
+        "No browser script errors"
+      ],
+      "ok": true
+    }
+  ]
+}

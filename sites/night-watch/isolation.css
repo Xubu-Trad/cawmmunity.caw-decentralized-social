@@ -1,0 +1,19 @@
+/* No last-user content during lifecycle restoration or an identity change. */
+html[data-caw-check] :is(.commons,.commons *,.lf-surface,.lf-surface *,.photo-viewer,.photo-viewer *) {
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+html[data-caw-check] :is(.lf-surface,.photo-viewer)::backdrop {background:#040809}
+.session-retry {
+  max-inline-size:min(28rem,86vw);
+  background:#07110f;
+  color:#effbf5;
+  padding:1.25rem;
+  border:1px solid #39ff77;
+  border-radius:.625rem;
+  line-height:1.65;
+}
+.session-retry::backdrop {background:#020608d9}
+.session-retry :is(a,button) {display:block;color:#a2ffbd;text-align:start;padding:1rem}
+.session-member {display:flex;gap:1rem;justify-content:end;align-items:center;flex-wrap:wrap}
+.session-member a {min-block-size:44px;display:inline-flex;align-items:center}
