@@ -4,6 +4,8 @@ If a holder has lost post bodies, the complete reader still fails. A reader who 
 
 A missing value stops the read. A verified exclusion path can prove zero. A second archive can answer just the missing keys. Both are checked against the same block, on a header chain ending at an externally held hash. Neither archive gets to select a replacement checkpoint or a different implementation.
 
+[Choose between two strategies](COMPACT.md). The original first request asks for 13 positions. A compact first request asks for 11 and defers the two reward-tree inputs until a positive stake is proven. It needs an additional round for a staked name. Both check the same amounts. See [the reviewer's observation](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73#issuecomment-7798730431).
+
 ## Run with the invented example
 
 Use Node 24 from the repository root. No install, public RPC, live signing or wallet.
@@ -41,7 +43,7 @@ Only the authenticated stake, tree depth and index determine the next keys. If t
 node "$s/account.mjs" proofs "$point" "$end" "$tip" "$binding" roles.json answers1.ndjson answers2.ndjson -- blocks.ndjson <choice >view.json
 ~~~
 
-When only part of a response set survives, supply the nonempty surviving files to `repair`. A failed proof is an error. It is not evidence for another block or for a zero. Remove an invalid file from the input set and obtain a fresh response from an alternative holder under the original pins. The planner requests missing first-round positions before deriving any reward paths. Repeat the command with the additional answer files. Empty output means that the planner has no further requests. Only `account.mjs` verifies the final amounts.
+When only part of a response set survives, supply the nonempty surviving files to `repair`. A failed proof is an error. It is not evidence for another block or for a zero. Remove an invalid file from the input set and obtain a fresh response from an alternative holder under the original pins. The planner requests missing basic positions first. It asks for missing depth and index only for proven positive stake. It then derives any reward paths. Repeat the command with the additional answer files. Empty output means that the planner has no further requests. Only `account.mjs` verifies the final amounts.
 
 ~~~sh
 node "$s/plan.mjs" repair "$point" "$end" "$tip" "$binding" roles.json surviving.ndjson -- blocks.ndjson <choice >request-again.ndjson

@@ -142,7 +142,7 @@ export function gaps(headers,roles,raws,pins,trial,initial,follow) {
   const base=missing(initial);
   if(base.some(group=>group.length))return {headers:from.headers,keys:base,second:false};
   need(completeRoles,'unproven role');
-  return {headers:from.headers,keys:missing(follow(access)),second:true};
+  return {headers:from.headers,keys:missing(follow(access,missing)),second:true};
 }
 
 function sparse(headers,roles,raws,pins,trial) {

@@ -1,0 +1,83 @@
+{
+  "scope": "LOCAL_TRIAL_PROOF_COSTS",
+  "views": [
+    {
+      "point": 97,
+      "fast": {
+        "slots": [
+          13,
+          4
+        ],
+        "unique": 17,
+        "responseBytes": 29569
+      },
+      "compact": {
+        "slots": [
+          11,
+          2,
+          4
+        ],
+        "unique": 17,
+        "responseBytes": 31440
+      }
+    },
+    {
+      "point": 97,
+      "fast": {
+        "slots": [
+          13,
+          3
+        ],
+        "unique": 16,
+        "responseBytes": 28326
+      },
+      "compact": {
+        "slots": [
+          11,
+          2,
+          3
+        ],
+        "unique": 16,
+        "responseBytes": 30197
+      }
+    },
+    {
+      "point": 170,
+      "fast": {
+        "slots": [
+          13
+        ],
+        "unique": 13,
+        "responseBytes": 22666
+      },
+      "compact": {
+        "slots": [
+          11
+        ],
+        "unique": 11,
+        "responseBytes": 19991
+      }
+    },
+    {
+      "point": 170,
+      "fast": {
+        "slots": [
+          13
+        ],
+        "unique": 13,
+        "responseBytes": 22781
+      },
+      "compact": {
+        "slots": [
+          11
+        ],
+        "unique": 11,
+        "responseBytes": 20170
+      }
+    }
+  ],
+  "status": "INCOMPLETE_HISTORY",
+  "originalBuilderContacted": false,
+  "operatorIndependenceProved": false,
+  "tipAuthenticationEstablished": false
+}

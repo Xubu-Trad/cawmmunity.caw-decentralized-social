@@ -1,0 +1,106 @@
+{
+  "scope": "INVENTED_PROOF_COSTS",
+  "views": [
+    {
+      "point": 12,
+      "fast": {
+        "slots": [
+          13
+        ],
+        "unique": 13,
+        "responseBytes": 8219
+      },
+      "compact": {
+        "slots": [
+          11
+        ],
+        "unique": 11,
+        "responseBytes": 7466
+      }
+    },
+    {
+      "point": 11,
+      "fast": {
+        "slots": [
+          13,
+          3
+        ],
+        "unique": 16,
+        "responseBytes": 19106
+      },
+      "compact": {
+        "slots": [
+          11,
+          2,
+          3
+        ],
+        "unique": 16,
+        "responseBytes": 19908
+      }
+    },
+    {
+      "point": 11,
+      "fast": {
+        "slots": [
+          13,
+          4
+        ],
+        "unique": 17,
+        "responseBytes": 20925
+      },
+      "compact": {
+        "slots": [
+          11,
+          2,
+          4
+        ],
+        "unique": 17,
+        "responseBytes": 21727
+      }
+    },
+    {
+      "point": 12,
+      "fast": {
+        "slots": [
+          13,
+          3
+        ],
+        "unique": 16,
+        "responseBytes": 19106
+      },
+      "compact": {
+        "slots": [
+          11,
+          2,
+          3
+        ],
+        "unique": 16,
+        "responseBytes": 19908
+      }
+    },
+    {
+      "point": 12,
+      "fast": {
+        "slots": [
+          13,
+          4
+        ],
+        "unique": 17,
+        "responseBytes": 20925
+      },
+      "compact": {
+        "slots": [
+          11,
+          2,
+          4
+        ],
+        "unique": 17,
+        "responseBytes": 21727
+      }
+    }
+  ],
+  "status": "INCOMPLETE_HISTORY",
+  "originalBuilderContacted": false,
+  "operatorIndependenceProved": false,
+  "tipAuthenticationEstablished": false
+}
