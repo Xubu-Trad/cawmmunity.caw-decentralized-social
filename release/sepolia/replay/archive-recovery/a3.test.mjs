@@ -20,3 +20,11 @@ test('missing rows, changed receipts, lost verdicts and misattribution stop comp
     assert.throws(()=>sameEffect(v));
   }
 });
+
+test('either omitted path is a valid first report when both were absent',()=>{
+  const v=structuredClone(sample);
+  v.rows[3].missing='a3';
+  sameEffect(v);
+  v.rows[3].missing='6c';
+  assert.throws(()=>sameEffect(v));
+});

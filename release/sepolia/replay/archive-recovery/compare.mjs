@@ -5,6 +5,7 @@ import {resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {snapshot} from '../independent/acquire.mjs';
 import {decode} from '../independent/anchor.mjs';
+import {compareOmissions} from './omissions.mjs';
 import {limits} from './references.mjs';
 
 const read=f=>JSON.parse(JSON.stringify(decode(snapshot(f,256*1024))));
@@ -55,6 +56,7 @@ export function compareReport(report,storage,subsets){
   assert.deepEqual(report.counts,historical.counts);
   assert.deepEqual(report.matches,historical.matches);
   assert.deepEqual(report.blocks,blocks);
+  let alternativeFirstMissing;
   const checks=['history','receipts','state','references'];
   if(!local)checks.push('gas dimensions');
   assert.equal(storage===undefined,subsets===undefined);
@@ -66,13 +68,14 @@ export function compareReport(report,storage,subsets){
         assert.equal(item[field],false);
     assert.deepEqual(storage.results,expected.storage);
     assert.equal(subsets.disagreements,0);
-    assert.deepEqual(subsets.blocks,expected.subsets);
+    alternativeFirstMissing=compareOmissions(subsets.blocks,expected.subsets);
     binaries.push(subsets.binary);
     checks.push('storage matrix','execution matrix');
   }
   assert.equal(new Set(binaries).size,1);
   assert.match(binaries[0],/^[a-f0-9]{64}$/);
-  return {scope:'OBSERVATION_COMPARISON_ONLY',matched:checks,sameBinary:binaries[0]===sources.binary,...limits};
+  return {scope:'OBSERVATION_COMPARISON_ONLY',matched:checks,sameBinary:binaries[0]===sources.binary,
+    ...(alternativeFirstMissing?{alternativeFirstMissing}:{}),...limits};
 }
 
 if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url){

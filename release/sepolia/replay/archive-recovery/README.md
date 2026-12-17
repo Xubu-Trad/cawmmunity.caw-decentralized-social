@@ -227,7 +227,7 @@ node "$a/compare.mjs" "$out/local.json"
 node "$a/compare.mjs" "$out/extended.json" "$out/storage.json" "$out/subsets.json"
 ```
 
-`compare.mjs` is optional **after** execution. It compares your observations with [the measured data](observed.json). Its only success label is `OBSERVATION_COMPARISON_ONLY`, with execution credit disabled. It can detect a difference but cannot authenticate the reports, operator or machine. It reports a different local executable digest independently as `sameBinary: false`. Preserve the original files and compare exact fields when a check differs. Use a separately reviewed toolchain for every run.
+`compare.mjs` is optional **after** execution. It compares your observations with [the measured data](observed.json). Its only success label is `OBSERVATION_COMPARISON_ONLY`, with execution credit disabled. It can detect a difference but cannot authenticate the reports, operator or machine. It reports a different local executable digest independently as `sameBinary: false`. For rejected masks inspect `alternativeFirstMissing` as explained below. Preserve the original files and compare exact fields when a check differs. Use a separately reviewed toolchain for every run.
 
 ## Report results without overstating them
 
@@ -253,6 +253,16 @@ The observer review flag described above also applies to `a3.mjs`. A different a
 | 15 | included | included | accepted | 117, including 3 reverted |
 | 7 | included | omitted | accepted | same ordered and gas reports |
 | 14 | omitted | included | rejected | Geth identified ad0 |
-| 6 | omitted | omitted | rejected | Geth identified ad0 |
+| 6 | omitted | omitted | rejected | Geth identified ad0 in this run |
 
 [Four observed runs](a3-result.json) on 17 December 2026 UTC matched the corresponding entries from the [24-case experiment](observed.json). These used freshly restored files from [681a3d0](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/681a3d00d8bd86e3972d2b1193db37a1055e2bc2/release/sepolia/replay/fragments/shared). All four included `a59d` and `6c`. Receipt comparisons are between Geth and EELS. Ethrex checks the payload only. These are repeated observations by one operator on the same historical block. They add zero unique receipts and give no general permission to omit a sibling. Timeouts, absent dependencies or unclassified errors leave the run incomplete.
+
+## Comparing an independently built engine
+
+[WD-27’s replay](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/96#issuecomment-7792593230) on 17 December 2026 reproduced both sets of ordered receipts and all 24 execution outcomes. Seven masks gave different first diagnostics between two runs with identical inputs. For example, removing both `966b8` and `ffa` at mask 4 on the first block can expose either path first. We previously required the identical first diagnostic. That rejected a valid comparison.
+
+[The comparison](omissions.mjs) still requires the identical plan, mask, included paths, input digest, individual engine verdicts, receipt report, gas and all other fields. A rejection must include one of the paths actually absent according to that plan and mask. An accepted case cannot claim a missing path. The four-case check follows the same rule. The live engine still has to name the exact hash of a missing node. An unclassified failure remains incomplete.
+
+On a full comparison, `alternativeFirstMissing` lists the block, mask and both diagnostic paths for every difference. Input reports and [original observations](observed.json) are preserved. Only the comparison copy normalizes these validated diagnostics. The [tests](compare.test.mjs) try each path on each row, including 43 admissible and 45 invalid assignments. They also construct alternatives for all seven masks from the review. Only the first example comes from the reviewer’s raw description. The other alternatives are generated tests.
+
+WD-27 used an independently built binary and the same historical batch source. This independent execution does not demonstrate separate archival custody, authenticate the initial root or reproduce the local funded-name histories.

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {diagnostic,splitReview} from './review.mjs';
+import {validateOmission} from './omissions.mjs';
 import {lastSibling} from './deletions.mjs';
 
 export function sameEffect(result){
@@ -14,16 +15,13 @@ export function sameEffect(result){
   assert.equal(new Set(rows.map(r=>r.inputSha256)).size,4);
   for(const row of rows){
     assert.match(row.inputSha256,/^[0-9a-f]{64}$/);
-    assert.deepEqual(row.included,plan.filter((_,i)=>row.mask&(1<<i)).map(p=>p.path));
+    validateOmission(plan,row);
     const ok=(row.mask&1)===1;
     for(const impl of ['geth','eels','ethrex'])assert.equal(row[impl],ok);
     if(ok){
       assert.equal(row.receipts.matched,117);
       assert.equal(row.receipts.reverted,3);
-      assert.equal(row.missing,undefined);
-    }else{
-      assert.equal(row.missing,'ad0');
-      assert.equal(row.receipts,undefined);
+      assert.equal(row.receipts.successful,114);
     }
   }
   assert.deepEqual(rows[0].receipts,rows[1].receipts);
