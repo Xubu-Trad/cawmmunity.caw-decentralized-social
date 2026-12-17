@@ -2,6 +2,20 @@
 
 **PASS_WITHIN_SCOPE · local Anvil only. F02 and independent reproduction remain open.** Part of the review of [#82](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82), pinned to `33f64c8aff428106cf64d8d8c50bf042dec5d27e`. All code in this directory is separate from the pilot. No public contract, owner credential, hosted account, browser cache, sponsor log, transaction reference or saved authorization digest is used as a lookup input.
 
+## Three different measurements
+
+[ahdmesh identified](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/88#issuecomment-7760307042) that the old summary reported the stored file digest after comparing the actual output. The runner now computes the observed digest **before** decoding the expectation.
+
+| Field | Input |
+| --- | --- |
+| `fixtureSha256` | The original UTF-8 file including its indentation and final newline. The pinned file starts with digest `b194500b`. |
+| `measuredNormalizedSha256` | The newly returned stable observation from `compare`, normalized without consulting the file. |
+| `expectedNormalizedSha256` | The parsed file passed separately through the same normalizer. |
+
+For these JSON data types, sort object keys using JavaScript's default UTF-16 order. Keep array order, JSON string escaping and safe integer values. Use compact UTF-8 JSON with a single final LF. The two normalized digests must agree and the original strict structural comparison still has to pass. Each run's tip, archive and per-reader report values remain in `runs`. They are outside this stable digest.
+
+Run `node --test release/sepolia/return-by-name/measure.test.mjs` for format and mismatch controls without starting a chain. A computed digest of the example file alone cannot stand in for a new run. No fresh funded trial is claimed by this reporting change.
+
 ## Reproduce
 
 Use a clean temporary checkout and the [pilot prerequisites](../pilot/RUN.md) including the three locked JavaScript installs, Node 24.20.0, Anvil 1.5.1 and the pinned offline Geth module (Go 1.27.5, Geth 1.17.11). Rebuild `four.json` from the frozen package. The output used for this check had SHA-256 `7b4032920e82582ff5d5e5cf5957e4f9ead8396e96101a94d823b900efd59bb7`. The runner also checks the four individual compiler outputs and original harness pin independently.

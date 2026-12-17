@@ -5,7 +5,7 @@ import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {verifyFundedArtifacts} from '../funded-build.mjs';
-import {sha} from '../pilot/roots.mjs';
+import {checkedDigests} from './measure.mjs';
 import {build,compare} from './check.mjs';
 import {fixture,baseline} from './fixture.mjs';
 assert.equal(process.argv.length,3,'Pass only the independently rebuilt four.json');
@@ -18,9 +18,9 @@ try{
   // This returns only after the runner and both local Anvil nodes exit.
   const pins=fixture(local,dir);
   const {stable,volatile}=await compare({exe,local,dir,pins});
-  assert.deepEqual(stable,JSON.parse(expected));
+  const fingerprints=checkedDigests(stable,expected);
   const {before,after}=stable.stages;
-  console.log(JSON.stringify({result:'PASS_WITHIN_SCOPE',baseline,fixtureSha256:sha(expected),
+  console.log(JSON.stringify({result:'PASS_WITHIN_SCOPE',baseline,...fingerprints,
     scope:stable.scope,independentOperators:false,publicTransactions:0,
     readerSearchMisses:2,oldSearchResults:[before.earlierSearch.status,after.earlierSearch.status],
     afterShutdown:true,checkedSnapshots:after.snapshots.length,
