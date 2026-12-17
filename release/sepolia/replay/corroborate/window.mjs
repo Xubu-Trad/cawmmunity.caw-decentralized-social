@@ -121,6 +121,45 @@ export async function windowProof(argv){
   }
   return {...out,scope:reopened.scope,proofSha256:sha(raw)};
 }
+
+// Check every stored state bridge in the suffix, including the intermediate
+// ones, under a single independently reopened consensus lineage. Callers
+// supply the expected number and order of checkpoints, and every fingerprint.
+export async function retainedWindows(argv){
+  const [mode,source,history,start,startPin,next,nextPin,...suffix]=argv;
+  assert(mode==='verify'||mode==='current','offline verification only');
+  assert(suffix.length===6||suffix.length===9,'two or three consecutive proof triples');
+  const steps=[],seen=new Set(),pairs=[start,startPin,next,nextPin];
+  for(let i=0;i<suffix.length;i+=3){
+    const [folder,pin,digest]=suffix.slice(i,i+3);
+    assert(typeof folder==='string'&&folder&&/^[0-9a-f]{64}$/.test(digest)&&!seen.has(digest),
+      'a distinct proof fingerprint for each step');
+    seen.add(digest);
+    pairs.push(folder,pin);
+    // Capture the exact bytes now. No second read after consensus verification.
+    const raw=snapshot(join(folder,'window.json'));
+    assert.equal(sha(raw),digest,'outside storage fingerprint');
+    steps.push({folder,pin,digest,raw});
+  }
+  const lineage=await advance([mode,source,history,...pairs]);
+  assert.equal(lineage.chain.length,steps.length+2);
+  const windows=[];
+  for(const [i,{folder,pin,digest,raw}] of steps.entries()){
+    const s=selection({chain:lineage.chain.slice(i+1,i+3)});
+    assert.equal(s.current.fingerprint,pin);
+    const row=await compare(s,headers(folder,s),decode(raw));
+    if(i)assert.equal(row.earlierSlot,windows[i-1].slot,'consecutive state links');
+    windows.push({...row,proofSha256:digest});
+  }
+  if(mode==='current'){
+    const age=clock()-(genesis+12*windows.at(-1).slot);
+    assert(age>=0&&age<=3600,'new observation required');
+  }
+  return {schema:'caw/sepolia/retained-windows/1',scope:lineage.scope,
+    checkpoints:lineage.chain.length,latestFingerprint:lineage.latestFingerprint,
+    olderLinksHistorical:true,windows,initialTrustEstablished:false,
+    distinctOperatorsProved:false,fundedDeployment:false,publicTransactions:false};
+}
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   windowProof(process.argv.slice(2)).then(v=>console.log(JSON.stringify(v,null,2))).catch(e=>{
     console.error('INCOMPLETE. '+String(e.message).split('\n')[0].slice(0,150));

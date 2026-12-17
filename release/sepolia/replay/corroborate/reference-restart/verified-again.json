@@ -1,0 +1,28 @@
+{
+  "schema": "caw/sepolia/two-rings/1",
+  "checkpoint": "fdb0a74263aa71c158542326f7993b5d4efa7c8ec3b01854a810779d7ad8d3f2",
+  "slot": 11811296,
+  "observedAt": 1797470306,
+  "header": "0x76c98f78e23e1eb798c0cc2880065d21c1f0032d3d172a10948564f5415fffec",
+  "height": 12352904,
+  "stateRoot": "0x9e88bb437dfe24d280e4bab78716323fe4aa8c46eb55cd119129cfda62555b63",
+  "earlierSlot": 11809376,
+  "earlierRoot": "0x30395358e65adee0602402cce05fe23a2341112a0a3c7eed4bf356d59ba82fe0",
+  "child": 12351160,
+  "childHash": "0x8db50587378a846ef4a6f188effcfafe888ea11f3d766de2414dcb62fdb6c0fa",
+  "timestamp": 1797446124,
+  "proofs": 4,
+  "storageWordsPerSource": 3,
+  "providers": [
+    "publicnode",
+    "panda"
+  ],
+  "previousStateQueries": 0,
+  "readersAgree": true,
+  "priorCustodyProved": false,
+  "offlineProofOfTLS": false,
+  "initialTrustEstablished": false,
+  "publicTransactions": false,
+  "scope": "HISTORICAL_ONLY",
+  "proofSha256": "916e0884dcfe2d59c94b3f280fb437f683b968cca30f10c0b43e923f08e1a63f"
+}

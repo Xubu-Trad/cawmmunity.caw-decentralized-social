@@ -42,6 +42,10 @@ node boundary.mjs verify "$file" 11809344 11809346 "$bp" "$wp" "${chain[@]}"
 node boundary-cases.mjs "$file" "$bp" 11809344 11809346 "$wp" "${chain[@]}"
 ```
 
+## Reopen consecutive windows
+
+[The four-checkpoint restart](RESTART.md) verifies the retained pair above together with a subsequent pair at 12,352,904. It checks the earlier storage file on the way to the newest point.
+
 ## Read a new point
 
 ```bash

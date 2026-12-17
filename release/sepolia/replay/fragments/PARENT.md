@@ -113,3 +113,18 @@ cmp "$r/loss-12333044.json" "$out/b.json"
 | Additional bytes to replace the one removed program | 437 | 437 |
 
 The holder returned only the missing root and the missing program. Each new plan then produced the same input digest as the original complete capture. The removal trials deliberately use one locally held copy per block. The cross-provider first-path test above has a different boundary. Neither proves availability of a full independently operated archive. The planner checks inputs. [Execution and finality](../corroborate/LINEAGE.md) require separate checks.
+
+## Did the repaired inputs actually execute?
+
+Yes, for the two retained examples. After rebuilding the input directories, we supplied only those repaired directories to the execution reader. Use the [portable procedure](../portable-inputs/README.md) for the pinned observer, periods, execution engines and prerequisite checks. Continue from the removal example above, at repository root with absolute paths.
+
+~~~sh
+p=release/sepolia/replay/portable-inputs
+mkdir "$out/recovered"
+cp -R "$out/trial-a/repaired" "$out/recovered/12332195"
+cp -R "$out/trial-b/repaired" "$out/recovered/12333044"
+node "$p/reproduce.mjs" "$periods" "$observer" "$out/recovered" files > "$out/after-repair.json"
+cmp "$out/after-repair.json" "$p/result.json"
+~~~
+
+The isolated full repeat on 17 December UTC passed all 11 portable tests. Geth and EELS agreed on 105 and 117 receipts in order, including four and three reverts. Ethrex checked payloads only. The report matched the published one byte for byte, SHA-256 `4e1fa4ee4363f83ed1aab1cb70b568e9b7dad6ac94c0ec0710b0bdb150d9930a`. An earlier concurrent run was interrupted during the second case. We reran the second case alone, then both cases from the repaired inputs. These are local execution results under the existing historical anchor. They do not establish another operator's retention.

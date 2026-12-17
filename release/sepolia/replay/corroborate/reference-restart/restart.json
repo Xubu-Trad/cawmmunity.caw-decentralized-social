@@ -1,0 +1,104 @@
+{
+  "schema": "caw/sepolia/signed-advance/1",
+  "scope": "RECENT_RELATIVE_TO_CALLER_ROOT",
+  "network": 11155111,
+  "chain": [
+    {
+      "fingerprint": "85001ce00abe3316653afd27116a5f0d54fe34e3a38c606b5d75513cf4c5b3d5",
+      "checkpoint": 11809088,
+      "beacon": "0x39625554584d2cbfdfbdb6a8cf8e19c39a245e610cc54df0d9c197d10822129a",
+      "execution": 12350899,
+      "parentHash": "0x87f8c4ee6460457097bdafbff3c26fef2fccc8466a3633f19c0c0fbc842ba2e0",
+      "signedSlot": 11809088,
+      "signedRoot": "0x39625554584d2cbfdfbdb6a8cf8e19c39a245e610cc54df0d9c197d10822129a",
+      "signatureSlot": 11809153,
+      "participants": 456,
+      "observedAt": 1797443451,
+      "priorRoute": [
+        12350899,
+        12342708,
+        12342548
+      ],
+      "carry": [],
+      "prior": {
+        "slot": 11800064,
+        "root": "0xb06ed9b7f9950036a9bcb2276aef3921d53a0498228dc14c9d1609a32dc68211"
+      },
+      "periods": 339
+    },
+    {
+      "fingerprint": "f1ec1ea9c1ca736fdd50f831ebdf18582351b649691baaef8a6f9a3c658dffcd",
+      "checkpoint": 11809248,
+      "beacon": "0x394a9f645e41389e245a2bc4fe5255affe8d627a45149f0aec4d576fcb1e3738",
+      "execution": 12351039,
+      "parentHash": "0xf3f48ddecf1f0d8d25aab13e5e4c30894388d7fd1e4d17eb8bd3274b6aee8325",
+      "signedSlot": 11809248,
+      "signedRoot": "0x394a9f645e41389e245a2bc4fe5255affe8d627a45149f0aec4d576fcb1e3738",
+      "signatureSlot": 11809314,
+      "participants": 470,
+      "observedAt": 1797445634,
+      "priorRoute": [
+        12351039,
+        12350901
+      ],
+      "carry": [],
+      "prior": {
+        "slot": 11809088,
+        "root": "0x39625554584d2cbfdfbdb6a8cf8e19c39a245e610cc54df0d9c197d10822129a"
+      },
+      "periods": 339
+    },
+    {
+      "fingerprint": "2d21b236f3e171b4eddf4507dc90c17d5752535babf6c885e7714124816adcee",
+      "checkpoint": 11809376,
+      "beacon": "0x30395358e65adee0602402cce05fe23a2341112a0a3c7eed4bf356d59ba82fe0",
+      "execution": 12351158,
+      "parentHash": "0x704e05ead4112ad3cdbcc42c33c677962fa7d85e09c81af6cd5495b3b88d780a",
+      "signedSlot": 11809376,
+      "signedRoot": "0x30395358e65adee0602402cce05fe23a2341112a0a3c7eed4bf356d59ba82fe0",
+      "signatureSlot": 11809442,
+      "participants": 470,
+      "observedAt": 1797447102,
+      "priorRoute": [
+        12351158,
+        12351041
+      ],
+      "carry": [],
+      "prior": {
+        "slot": 11809248,
+        "root": "0x394a9f645e41389e245a2bc4fe5255affe8d627a45149f0aec4d576fcb1e3738"
+      },
+      "periods": 339
+    },
+    {
+      "fingerprint": "fdb0a74263aa71c158542326f7993b5d4efa7c8ec3b01854a810779d7ad8d3f2",
+      "checkpoint": 11811296,
+      "beacon": "0xb745c7d506670d19ddc7a23ee2dcb95cadc747c6eefd7dfbf72256682c9eddb5",
+      "execution": 12352904,
+      "parentHash": "0x76c98f78e23e1eb798c0cc2880065d21c1f0032d3d172a10948564f5415fffec",
+      "signedSlot": 11811296,
+      "signedRoot": "0xb745c7d506670d19ddc7a23ee2dcb95cadc747c6eefd7dfbf72256682c9eddb5",
+      "signatureSlot": 11811361,
+      "participants": 470,
+      "observedAt": 1797470269,
+      "priorRoute": [
+        12352904,
+        12351160
+      ],
+      "carry": [],
+      "prior": {
+        "slot": 11809376,
+        "root": "0x30395358e65adee0602402cce05fe23a2341112a0a3c7eed4bf356d59ba82fe0"
+      },
+      "periods": 339
+    }
+  ],
+  "latestFingerprint": "fdb0a74263aa71c158542326f7993b5d4efa7c8ec3b01854a810779d7ad8d3f2",
+  "signaturesAndExecutionAgree": true,
+  "initialTrustEstablished": false,
+  "offlineProofOfTLS": false,
+  "distinctOperatorsProved": false,
+  "fundedDeployment": false,
+  "signingEnabled": false,
+  "publicTransactions": false
+}

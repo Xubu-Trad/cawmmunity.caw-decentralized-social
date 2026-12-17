@@ -1,0 +1,67 @@
+{
+  "schema": "caw/sepolia/retained-windows/1",
+  "scope": "RECENT_RELATIVE_TO_CALLER_ROOT",
+  "checkpoints": 4,
+  "latestFingerprint": "fdb0a74263aa71c158542326f7993b5d4efa7c8ec3b01854a810779d7ad8d3f2",
+  "olderLinksHistorical": true,
+  "windows": [
+    {
+      "schema": "caw/sepolia/two-rings/1",
+      "checkpoint": "2d21b236f3e171b4eddf4507dc90c17d5752535babf6c885e7714124816adcee",
+      "slot": 11809376,
+      "observedAt": 1797447135,
+      "header": "0x704e05ead4112ad3cdbcc42c33c677962fa7d85e09c81af6cd5495b3b88d780a",
+      "height": 12351158,
+      "stateRoot": "0xabcfd2fb9973cf17627807f14f676375c96ff4703ef3b655a25144d0fd8e9da2",
+      "earlierSlot": 11809248,
+      "earlierRoot": "0x394a9f645e41389e245a2bc4fe5255affe8d627a45149f0aec4d576fcb1e3738",
+      "child": 12351041,
+      "childHash": "0xbaa7d49b8905f4d6d5dcc3a5f3a5cd13eaf949ff153a10e8040cbff3d183aa0c",
+      "timestamp": 1797444588,
+      "proofs": 4,
+      "storageWordsPerSource": 3,
+      "providers": [
+        "publicnode",
+        "panda"
+      ],
+      "previousStateQueries": 0,
+      "readersAgree": true,
+      "priorCustodyProved": false,
+      "offlineProofOfTLS": false,
+      "initialTrustEstablished": false,
+      "publicTransactions": false,
+      "proofSha256": "1bf8097d7cb3b7c268fd009e826abedcf781ced9da2415fd67a262d1a5b4f27b"
+    },
+    {
+      "schema": "caw/sepolia/two-rings/1",
+      "checkpoint": "fdb0a74263aa71c158542326f7993b5d4efa7c8ec3b01854a810779d7ad8d3f2",
+      "slot": 11811296,
+      "observedAt": 1797470306,
+      "header": "0x76c98f78e23e1eb798c0cc2880065d21c1f0032d3d172a10948564f5415fffec",
+      "height": 12352904,
+      "stateRoot": "0x9e88bb437dfe24d280e4bab78716323fe4aa8c46eb55cd119129cfda62555b63",
+      "earlierSlot": 11809376,
+      "earlierRoot": "0x30395358e65adee0602402cce05fe23a2341112a0a3c7eed4bf356d59ba82fe0",
+      "child": 12351160,
+      "childHash": "0x8db50587378a846ef4a6f188effcfafe888ea11f3d766de2414dcb62fdb6c0fa",
+      "timestamp": 1797446124,
+      "proofs": 4,
+      "storageWordsPerSource": 3,
+      "providers": [
+        "publicnode",
+        "panda"
+      ],
+      "previousStateQueries": 0,
+      "readersAgree": true,
+      "priorCustodyProved": false,
+      "offlineProofOfTLS": false,
+      "initialTrustEstablished": false,
+      "publicTransactions": false,
+      "proofSha256": "916e0884dcfe2d59c94b3f280fb437f683b968cca30f10c0b43e923f08e1a63f"
+    }
+  ],
+  "initialTrustEstablished": false,
+  "distinctOperatorsProved": false,
+  "fundedDeployment": false,
+  "publicTransactions": false
+}
