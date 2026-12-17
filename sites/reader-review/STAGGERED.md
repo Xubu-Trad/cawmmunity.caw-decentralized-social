@@ -23,6 +23,24 @@ Obtain the site-specific reviews and owner authorization before any change. The 
 
 For authorized rollback follow the chosen column in reverse. If keeping one site new, put it on its compatibility build **before** returning its partner to legacy. Retain the current database and all later writes. Stop and obtain operator assistance for a storage mismatch. Recheck both domains, deep links, HTTPS and www redirects at every step.
 
+### Open tabs during a rollback
+
+**Reproduced on 17 December 2026 UTC.** In [the original set](resident-first.json) and [release 6](resident-six.json), all 36 still-open senders missed the intended destination. Reloading the sender restored all 36 targets. The runs used the real links in Persian at 390 and 1440 CSS pixels in Chromium, Firefox and Linux WebKit. This only checks these two historical pairs against their specified legacy receivers. It does not measure a hosting rollback or physical Safari.
+
+A successful deployment changes the next document fetched. It cannot replace the click handler in a tab someone has left open. [Finding 93-R01-F04](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/93#issuecomment-7797010247) demonstrates why checking only a new tab gives false reassurance. A paired sender can still send `#~fa/journal`, `#~fa/boards` or `#~fa/account-proof` to a legacy receiver. The account proof heading can be present but out of view.
+
+1. Keep a compatible receiver available while old tabs can send marked links. Prefer the last known-good version that understands both formats. A time delay alone cannot drain an open or suspended tab.
+2. If rollback to a truly legacy receiver is unavoidable, restore compatibility on the sender first. Explain that readers with an open tab should keep any draft they want, reload the **sending** page and follow the link again. Reloading just the legacy destination can leave the old fragment in place. Direct plain links are [Journal](https://cawmmunity.tech/#journal), [Boards](https://cawmmunity.tech/#boards) and [account proof](https://cawmmunity.codes/#account-proof).
+3. Test an already-open sender and a refreshed sender, in both directions. Click the real control and check the visible destination. Count a stale tab as affected until it can be refreshed or the dual-format receiver is restored. Never roll back Journal records to repair navigation.
+
+This procedure concerns a rollback to the old single-language software. Reading 13 understands language fragments. Its public hosting versions have separate numbers from the historical Worker fixtures below. Never choose a rollback by a version number alone.
+
+Run this [regression](resident_tabs.py) against the historical #93 transition directory or the exact release 6 directory produced below. The first of two pre-existing documents must reproduce the stale route. Only the second reloads to get the compatible handler. A navigation error, wrong host, invisible destination after reload or missing capture is a test failure. No real traffic, accounts or deployment are involved.
+
+~~~sh
+python3 -B "$a/resident_tabs.py" "$work/proof/pages" "$work/resident.json"
+~~~
+
 ## Identify the first release
 
 The only differences from the paired release 6 inventory are the two copies of `i18n.js`. No catalog, fee rule, theme, illustration, ledger file, API or schema change.

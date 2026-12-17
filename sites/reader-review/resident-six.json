@@ -1,0 +1,475 @@
+{
+  "scope": "Local historical site captures. No hosted deployment or user data.",
+  "transitionSha256": "31961d14644bd2d9c5994a34d860747dc00666c6b9f5e8489cfd84a32691992a",
+  "rows": [
+    {
+      "browser": "chromium",
+      "version": "145.0.7632.6",
+      "sender": "codes-P",
+      "receiver": "tech11",
+      "goal": "journal",
+      "language": "fa",
+      "width": 390,
+      "served": [
+        "codes-P",
+        "codes-P",
+        "tech11",
+        "codes-A",
+        "tech11"
+      ],
+      "stale": {
+        "fragment": "~fa/journal",
+        "visible": false,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "journal",
+        "visible": true,
+        "inView": true
+      }
+    },
+    {
+      "browser": "chromium",
+      "version": "145.0.7632.6",
+      "sender": "codes-P",
+      "receiver": "tech11",
+      "goal": "boards",
+      "language": "fa",
+      "width": 390,
+      "served": [
+        "codes-P",
+        "codes-P",
+        "tech11",
+        "codes-A",
+        "tech11"
+      ],
+      "stale": {
+        "fragment": "~fa/boards",
+        "visible": false,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "boards",
+        "visible": true,
+        "inView": true
+      }
+    },
+    {
+      "browser": "chromium",
+      "version": "145.0.7632.6",
+      "sender": "tech-P",
+      "receiver": "codes14",
+      "goal": "account-proof",
+      "language": "fa",
+      "width": 390,
+      "served": [
+        "tech-P",
+        "tech-P",
+        "codes14",
+        "tech-A",
+        "codes14"
+      ],
+      "stale": {
+        "fragment": "~fa/account-proof",
+        "visible": true,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "account-proof",
+        "visible": true,
+        "inView": true
+      }
+    },
+    {
+      "browser": "chromium",
+      "version": "145.0.7632.6",
+      "sender": "codes-P",
+      "receiver": "tech11",
+      "goal": "journal",
+      "language": "fa",
+      "width": 1440,
+      "served": [
+        "codes-P",
+        "codes-P",
+        "tech11",
+        "codes-A",
+        "tech11"
+      ],
+      "stale": {
+        "fragment": "~fa/journal",
+        "visible": false,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "journal",
+        "visible": true,
+        "inView": true
+      }
+    },
+    {
+      "browser": "chromium",
+      "version": "145.0.7632.6",
+      "sender": "codes-P",
+      "receiver": "tech11",
+      "goal": "boards",
+      "language": "fa",
+      "width": 1440,
+      "served": [
+        "codes-P",
+        "codes-P",
+        "tech11",
+        "codes-A",
+        "tech11"
+      ],
+      "stale": {
+        "fragment": "~fa/boards",
+        "visible": false,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "boards",
+        "visible": true,
+        "inView": true
+      }
+    },
+    {
+      "browser": "chromium",
+      "version": "145.0.7632.6",
+      "sender": "tech-P",
+      "receiver": "codes14",
+      "goal": "account-proof",
+      "language": "fa",
+      "width": 1440,
+      "served": [
+        "tech-P",
+        "tech-P",
+        "codes14",
+        "tech-A",
+        "codes14"
+      ],
+      "stale": {
+        "fragment": "~fa/account-proof",
+        "visible": true,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "account-proof",
+        "visible": true,
+        "inView": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "26.0",
+      "sender": "codes-P",
+      "receiver": "tech11",
+      "goal": "journal",
+      "language": "fa",
+      "width": 390,
+      "served": [
+        "codes-P",
+        "codes-P",
+        "tech11",
+        "codes-A",
+        "tech11"
+      ],
+      "stale": {
+        "fragment": "~fa/journal",
+        "visible": false,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "journal",
+        "visible": true,
+        "inView": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "26.0",
+      "sender": "codes-P",
+      "receiver": "tech11",
+      "goal": "boards",
+      "language": "fa",
+      "width": 390,
+      "served": [
+        "codes-P",
+        "codes-P",
+        "tech11",
+        "codes-A",
+        "tech11"
+      ],
+      "stale": {
+        "fragment": "~fa/boards",
+        "visible": false,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "boards",
+        "visible": true,
+        "inView": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "26.0",
+      "sender": "tech-P",
+      "receiver": "codes14",
+      "goal": "account-proof",
+      "language": "fa",
+      "width": 390,
+      "served": [
+        "tech-P",
+        "tech-P",
+        "codes14",
+        "tech-A",
+        "codes14"
+      ],
+      "stale": {
+        "fragment": "~fa/account-proof",
+        "visible": true,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "account-proof",
+        "visible": true,
+        "inView": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "26.0",
+      "sender": "codes-P",
+      "receiver": "tech11",
+      "goal": "journal",
+      "language": "fa",
+      "width": 1440,
+      "served": [
+        "codes-P",
+        "codes-P",
+        "tech11",
+        "codes-A",
+        "tech11"
+      ],
+      "stale": {
+        "fragment": "~fa/journal",
+        "visible": false,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "journal",
+        "visible": true,
+        "inView": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "26.0",
+      "sender": "codes-P",
+      "receiver": "tech11",
+      "goal": "boards",
+      "language": "fa",
+      "width": 1440,
+      "served": [
+        "codes-P",
+        "codes-P",
+        "tech11",
+        "codes-A",
+        "tech11"
+      ],
+      "stale": {
+        "fragment": "~fa/boards",
+        "visible": false,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "boards",
+        "visible": true,
+        "inView": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "26.0",
+      "sender": "tech-P",
+      "receiver": "codes14",
+      "goal": "account-proof",
+      "language": "fa",
+      "width": 1440,
+      "served": [
+        "tech-P",
+        "tech-P",
+        "codes14",
+        "tech-A",
+        "codes14"
+      ],
+      "stale": {
+        "fragment": "~fa/account-proof",
+        "visible": true,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "account-proof",
+        "visible": true,
+        "inView": true
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "146.0.1",
+      "sender": "codes-P",
+      "receiver": "tech11",
+      "goal": "journal",
+      "language": "fa",
+      "width": 390,
+      "served": [
+        "codes-P",
+        "codes-P",
+        "tech11",
+        "codes-A",
+        "tech11"
+      ],
+      "stale": {
+        "fragment": "~fa/journal",
+        "visible": false,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "journal",
+        "visible": true,
+        "inView": true
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "146.0.1",
+      "sender": "codes-P",
+      "receiver": "tech11",
+      "goal": "boards",
+      "language": "fa",
+      "width": 390,
+      "served": [
+        "codes-P",
+        "codes-P",
+        "tech11",
+        "codes-A",
+        "tech11"
+      ],
+      "stale": {
+        "fragment": "~fa/boards",
+        "visible": false,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "boards",
+        "visible": true,
+        "inView": true
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "146.0.1",
+      "sender": "tech-P",
+      "receiver": "codes14",
+      "goal": "account-proof",
+      "language": "fa",
+      "width": 390,
+      "served": [
+        "tech-P",
+        "tech-P",
+        "codes14",
+        "tech-A",
+        "codes14"
+      ],
+      "stale": {
+        "fragment": "~fa/account-proof",
+        "visible": true,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "account-proof",
+        "visible": true,
+        "inView": true
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "146.0.1",
+      "sender": "codes-P",
+      "receiver": "tech11",
+      "goal": "journal",
+      "language": "fa",
+      "width": 1440,
+      "served": [
+        "codes-P",
+        "codes-P",
+        "tech11",
+        "codes-A",
+        "tech11"
+      ],
+      "stale": {
+        "fragment": "~fa/journal",
+        "visible": false,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "journal",
+        "visible": true,
+        "inView": true
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "146.0.1",
+      "sender": "codes-P",
+      "receiver": "tech11",
+      "goal": "boards",
+      "language": "fa",
+      "width": 1440,
+      "served": [
+        "codes-P",
+        "codes-P",
+        "tech11",
+        "codes-A",
+        "tech11"
+      ],
+      "stale": {
+        "fragment": "~fa/boards",
+        "visible": false,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "boards",
+        "visible": true,
+        "inView": true
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "146.0.1",
+      "sender": "tech-P",
+      "receiver": "codes14",
+      "goal": "account-proof",
+      "language": "fa",
+      "width": 1440,
+      "served": [
+        "tech-P",
+        "tech-P",
+        "codes14",
+        "tech-A",
+        "codes14"
+      ],
+      "stale": {
+        "fragment": "~fa/account-proof",
+        "visible": true,
+        "inView": false
+      },
+      "afterReload": {
+        "fragment": "account-proof",
+        "visible": true,
+        "inView": true
+      }
+    }
+  ],
+  "complete": true
+}
