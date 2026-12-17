@@ -116,3 +116,30 @@ cmp "$p/sequential.json" "$out/sequential.json"
 ~~~
 
 The [sequential JSON](sequential.json) has SHA-256 `28a89798c0c45dae8d46c01daa075201da2a4c5ea86e47b851a5ad1689aabddf`. On 17 December UTC the local ethPandaOps read matched the earlier four-proof packet file digest and all ten altered inputs failed. Tenderly and PublicNode still stopped at the first proof here. The reviewer independently verified recorded proofs and reported no fresh set from their environment. Both observations stand. This does not change the release decision.
+
+## Two limits have to fit the same order
+
+[ahdmesh’s third review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/87#issuecomment-7792526490) showed why using the two smallest numbers from different orders gives the wrong answer. For these four hypothetical charges, no order fits 21,966,000 units of execution room and 33,704,000 units of state room together. The table keeps the orders that actually achieve each trade-off. Item numbers are zero based in the order of the original four proposals.
+
+| Execution room | State room | Orders |
+| ---: | ---: | --- |
+| 21,966,000 | 36,304,000 | 1230, 2130 |
+| 27,882,000 | 35,704,000 | 2310 |
+| 28,777,216 | 33,704,000 | 3210 |
+
+If only 0123 is allowed, the minimum pair becomes 22,777,216 and 36,704,000. In a smaller example two items each reserve eight on each dimension. They charge (0,5) and (5,0). Either (8,13) or (13,8) works, but (8,8) fails in both orders.
+
+[The reader](frontier.mjs) accepts up to eight proposals and optional precedence edges, keeps tied orders and rejects cyclic prerequisites. The [results](frontier.json) cover all 24 orders at the 36 intersections formed by the three execution thresholds, three state thresholds and one unit below each. [Geth](sequential/frontier_test.go) matched all 864 choices, including cases with no feasible order, then checked 0123 separately and the two-item example. The JavaScript tests also compare direct enumeration under all 64 subsets of forward edges.
+
+We checked the review ZIP (SHA-256 `01f122121d2df45347cb53a78dd831d53f9ab52334ca1f95138d482c5b0eab26`) and all 15 listed files. The reviewer’s 192 outcomes and peaks, and all 36 sets of admitted orders, match this calculation. The reviewer reports HTTP 403 on ethPandaOps and unavailable historical proofs from the two other providers. A retained proof that verifies in both places still leaves fresh acquisition unresolved.
+
+~~~sh
+p=release/sepolia/compatibility
+out=$(mktemp -d)
+node --test "$p/capacity.test.mjs" "$p/sequential.test.mjs" "$p/frontier.test.mjs"
+node "$p/frontier.mjs" > "$out/frontier.json"
+cmp "$p/frontier.json" "$out/frontier.json"
+(cd release/sepolia/replay/geth && GOWORK=off GOPROXY=off GOTOOLCHAIN=local CGO_ENABLED=0 go test -count=1 -v -mod=readonly ../../compatibility/sequential/check.go ../../compatibility/sequential/frontier_test.go)
+~~~
+
+The charges and the prerequisite examples are synthetic. Actual constructor dependencies, nonces, measured resource use and public inclusion are still open. The release decision and zero spending allowance are unchanged.
