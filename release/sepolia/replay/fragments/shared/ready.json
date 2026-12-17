@@ -1,0 +1,53 @@
+{
+  "scope": "HISTORICAL_INPUTS_ONLY",
+  "inputs": [
+    {
+      "status": "PASS_WITHIN_SCOPE",
+      "stage": "input checks only",
+      "network": false,
+      "requests": [],
+      "block": 12332195,
+      "requestRoot": "0x5a8e4afb5e0f212fbbb69e30b7befb20ee5213848cddb3dad0363061f953e79f",
+      "inputSha256": "17428977b98e2ee8b1b82b14657be33e689a58033d4a8b06f1b9e101b372eae8",
+      "initialTrustEstablished": false,
+      "executionVerified": false,
+      "operatorIndependenceEstablished": false,
+      "restored": [
+        {
+          "stage": "parent and proof paths",
+          "written": 362
+        },
+        {
+          "stage": "code and deletion siblings",
+          "written": 172
+        }
+      ],
+      "allPreimagesUsed": true
+    },
+    {
+      "status": "PASS_WITHIN_SCOPE",
+      "stage": "input checks only",
+      "network": false,
+      "requests": [],
+      "block": 12333044,
+      "requestRoot": "0xfce11d927f03e9c4471920cf61829a3c784f4431685bf5d10d936bc8b9c9226f",
+      "inputSha256": "80291bf1cebe4ddfbdc0ec9588e08c54ec5282a54a8d858aa0ab40dd3a60abe1",
+      "initialTrustEstablished": false,
+      "executionVerified": false,
+      "operatorIndependenceEstablished": false,
+      "restored": [
+        {
+          "stage": "parent and proof paths",
+          "written": 427
+        },
+        {
+          "stage": "code and deletion siblings",
+          "written": 210
+        }
+      ],
+      "allPreimagesUsed": true
+    }
+  ],
+  "executionVerified": false,
+  "independentCustody": false
+}

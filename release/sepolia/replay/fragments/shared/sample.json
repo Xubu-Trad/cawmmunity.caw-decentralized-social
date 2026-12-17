@@ -1,0 +1,78 @@
+{
+  "scope": "TWO_PUBLIC_PATHS_EACH",
+  "paths": [
+    {
+      "block": 12332195,
+      "parent": "0x6d6791d496050bdc0fe8e4d1bf11f88d60793274542d7dbd5552bc69d351828f",
+      "stateRoot": "0xfb3217d50377fda4cb8366b04bcd21bbffde470e4e1c9db875954f26fb0cda3b",
+      "result": [
+        {
+          "name": "proof-0-0.json",
+          "address": "0x0000000000000000000000000000000000000001",
+          "nodes": 8,
+          "bytes": 7500,
+          "fileSha256": "27ed8d54dbe6db50b057aae5a3c335c1dc7d67f6a0a4a07c75468238334c0a18",
+          "normalizedProofSha256": "1bdcdc653aa65d5d82d14b36961405d70b46a0a2888114713ca648eaae062803"
+        },
+        {
+          "name": "proof-1-0.json",
+          "address": "0x0000000000000000000000000000000000000002",
+          "nodes": 8,
+          "bytes": 7370,
+          "fileSha256": "72154b922593c85db15a3fc60c803a19e1e619b74f8093c97fc01971eb6fe74e",
+          "normalizedProofSha256": "dac08d2de28531fd4b54fdd5fbba09426f49a822c97f6b661e5d142316eb682f"
+        }
+      ]
+    },
+    {
+      "block": 12333044,
+      "parent": "0x2e9df447a55e305ebc53c3bc2fe530fb55fd6ecee5b18caf85b4571b93057bc0",
+      "stateRoot": "0xa9a3362f8bb218e8b7df148c69f6edf43a906ce3416299784c0939b4146322c6",
+      "result": [
+        {
+          "name": "proof-0-0.json",
+          "address": "0x0000000000000000000000000000000000000001",
+          "nodes": 8,
+          "bytes": 7500,
+          "fileSha256": "d3a1aebb01170b2c85a95163993a79cc37a9ae8d72d562f4f88b4b5056366e19",
+          "normalizedProofSha256": "50f85b3edd8e2d2fce1de4ee75022d03ec436b4fec0ab6ffd3a8b0c0bd6b6cc4"
+        },
+        {
+          "name": "proof-1-0.json",
+          "address": "0x0000000000000000000000000000000000000002",
+          "nodes": 8,
+          "bytes": 7370,
+          "fileSha256": "4796a8bf193419f189e4133ac92b656e0dc3b29a6aa9948cc6baacf9e2ac54b3",
+          "normalizedProofSha256": "647fa3418b20751173e0d72014791ac47ddfe669e0f8cf52bc0ba99638e2f536"
+        }
+      ]
+    }
+  ],
+  "dictionary": {
+    "nodes": {
+      "perBlock": [
+        4305,
+        5869
+      ],
+      "shared": 293,
+      "records": 9881,
+      "rawBytes": 3192924,
+      "sharedBytes": 70066,
+      "decodedSha256": "a8677be9900cf71f0fe0294220a4c48975466ea2153188424a0e36a4f27e2b75"
+    },
+    "code": {
+      "perBlock": [
+        169,
+        206
+      ],
+      "shared": 58,
+      "records": 317,
+      "rawBytes": 2327519,
+      "sharedBytes": 503055,
+      "decodedSha256": "f5b7939073b5ddd9f4ef5a6a9917224e5656818c72da42d63981d7639ba63101"
+    }
+  },
+  "executionVerified": false,
+  "freshAcquisition": false,
+  "independentCustody": false
+}

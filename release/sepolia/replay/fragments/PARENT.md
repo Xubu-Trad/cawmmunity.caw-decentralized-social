@@ -2,6 +2,10 @@
 
 [The independent review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/96#issuecomment-7789745550) stopped at the first missing account proof on one route and the two HTTP archive downloads on the other. This is a third way to supply bytes **if another holder actually has them**. An execution client cannot recover an arbitrary missing preimage from its hash.
 
+## If you retained the four base files per block
+
+The [two-parent dictionary](shared/README.md) supplies the public proof nodes and runtime code for **all** the remaining requests, including `proof-1-0.json` reported in [R-05](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/96#issuecomment-7791788707). You can also verify the first two addresses under both roots without the base files. Separate input checks, actual execution and independent acquisition when describing your result.
+
 ## Small check for anyone with the checkout
 
 Use Node 24. No network, installation step or patient retry of a refused request is required for this data check.
