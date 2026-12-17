@@ -1,0 +1,1482 @@
+{
+  "revision": "dca612b60d669a2df8c2e0dcef2e405f3eacc25d",
+  "scope": "Signed-out public GETs in clean browser contexts on Windows. The phone and tablet dimensions are emulations. No hosted account action.",
+  "runs": [
+    {
+      "site": "tech",
+      "spec": "chrome",
+      "engine": "chromium",
+      "version": "159.0.8154.59",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "https://cawmmunity.tech/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 15",
+        "#journal/profile",
+        "#journal",
+        "#boards/feed",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-vale.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 53,
+          "bottom": 41.6
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-hunter.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 53,
+          "bottom": 41.6
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-king.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 53,
+          "bottom": 41.6
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 53,
+          "bottom": 41.6
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 52.5,
+          "bottom": 41.6
+        }
+      ],
+      "publicReads": [
+        {
+          "page": "#journal/profile",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true,
+          "display": [
+            {
+              "scroll": 0,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            },
+            {
+              "scroll": 440,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            }
+          ]
+        },
+        {
+          "page": "#journal",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true,
+          "display": [
+            {
+              "scroll": 0,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            },
+            {
+              "scroll": 440,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            }
+          ]
+        },
+        {
+          "page": "#boards/feed",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true,
+          "display": [
+            {
+              "scroll": 0,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            },
+            {
+              "scroll": 440,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            }
+          ]
+        }
+      ],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 15 · The Outer Frame · dca612b60d · 2026-12-17",
+      "series": "win-live"
+    },
+    {
+      "site": "codes",
+      "spec": "chrome",
+      "engine": "chromium",
+      "version": "159.0.8154.59",
+      "viewport": [
+        1440,
+        900
+      ],
+      "url": "https://cawmmunity.codes/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 15",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-vale.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 53,
+          "bottom": 41.6
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-hunter.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 53,
+          "bottom": 41.6
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-king.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 53,
+          "bottom": 41.6
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 53,
+          "bottom": 41.6
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 52.5,
+          "bottom": 41.6
+        }
+      ],
+      "publicReads": [],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 15 · The Outer Frame · dca612b60d · 2026-12-17",
+      "series": "win-live"
+    },
+    {
+      "site": "tech",
+      "spec": "iphoneSize",
+      "engine": "chromium",
+      "version": "159.0.8154.59",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "https://cawmmunity.tech/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 15",
+        "#journal/profile",
+        "#journal",
+        "#boards/feed",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-vale.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 24.3,
+          "bottom": 24.5
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-hunter.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 24.3,
+          "bottom": 24.5
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-king.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 24.3,
+          "bottom": 24.5
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 24.3,
+          "bottom": 24.5
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 23.6,
+          "bottom": 24.5
+        }
+      ],
+      "publicReads": [
+        {
+          "page": "#journal/profile",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true,
+          "display": [
+            {
+              "scroll": 0,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            },
+            {
+              "scroll": 440,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            }
+          ]
+        },
+        {
+          "page": "#journal",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true,
+          "display": [
+            {
+              "scroll": 0,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            },
+            {
+              "scroll": 440,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            }
+          ]
+        },
+        {
+          "page": "#boards/feed",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true,
+          "display": [
+            {
+              "scroll": 0,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            },
+            {
+              "scroll": 440,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            }
+          ]
+        }
+      ],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 15 · The Outer Frame · dca612b60d · 2026-12-17",
+      "series": "win-live"
+    },
+    {
+      "site": "codes",
+      "spec": "iphoneSize",
+      "engine": "chromium",
+      "version": "159.0.8154.59",
+      "viewport": [
+        390,
+        844
+      ],
+      "url": "https://cawmmunity.codes/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 15",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-vale.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 24.3,
+          "bottom": 24.5
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-hunter.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 24.3,
+          "bottom": 24.5
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-king.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 24.3,
+          "bottom": 24.5
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 24.3,
+          "bottom": 24.5
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 23.6,
+          "bottom": 24.5
+        }
+      ],
+      "publicReads": [],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 15 · The Outer Frame · dca612b60d · 2026-12-17",
+      "series": "win-live"
+    },
+    {
+      "site": "tech",
+      "spec": "ipadSize",
+      "engine": "chromium",
+      "version": "159.0.8154.59",
+      "viewport": [
+        820,
+        1180
+      ],
+      "url": "https://cawmmunity.tech/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 15",
+        "#journal/profile",
+        "#journal",
+        "#boards/feed",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-vale.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 30,
+          "bottom": 34.7
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-hunter.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 30,
+          "bottom": 34.7
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-king.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 30,
+          "bottom": 34.7
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 30,
+          "bottom": 34.7
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 30,
+          "bottom": 41.4
+        }
+      ],
+      "publicReads": [
+        {
+          "page": "#journal/profile",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true,
+          "display": [
+            {
+              "scroll": 0,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            },
+            {
+              "scroll": 191,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            }
+          ]
+        },
+        {
+          "page": "#journal",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true,
+          "display": [
+            {
+              "scroll": 0,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            },
+            {
+              "scroll": 440,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            }
+          ]
+        },
+        {
+          "page": "#boards/feed",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true,
+          "display": [
+            {
+              "scroll": 0,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            },
+            {
+              "scroll": 440,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            }
+          ]
+        }
+      ],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 15 · The Outer Frame · dca612b60d · 2026-12-17",
+      "series": "win-live"
+    },
+    {
+      "site": "codes",
+      "spec": "ipadSize",
+      "engine": "chromium",
+      "version": "159.0.8154.59",
+      "viewport": [
+        820,
+        1180
+      ],
+      "url": "https://cawmmunity.codes/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 15",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-vale.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 30,
+          "bottom": 31.1
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-hunter.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 30,
+          "bottom": 31.1
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-king.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 30,
+          "bottom": 31.1
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 30,
+          "bottom": 31.1
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 30,
+          "bottom": 31.1
+        }
+      ],
+      "publicReads": [],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 15 · The Outer Frame · dca612b60d · 2026-12-17",
+      "series": "win-live"
+    },
+    {
+      "site": "tech",
+      "spec": "android",
+      "engine": "chromium",
+      "version": "159.0.8154.59",
+      "viewport": [
+        412,
+        915
+      ],
+      "url": "https://cawmmunity.tech/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 15",
+        "#journal/profile",
+        "#journal",
+        "#boards/feed",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-vale.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 24.3,
+          "bottom": 24.4
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-hunter.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 24.3,
+          "bottom": 24.4
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-king.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 24.3,
+          "bottom": 24.4
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 24.3,
+          "bottom": 24.4
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 23.6,
+          "bottom": 24.4
+        }
+      ],
+      "publicReads": [
+        {
+          "page": "#journal/profile",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true,
+          "display": [
+            {
+              "scroll": 0,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            },
+            {
+              "scroll": 440,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            }
+          ]
+        },
+        {
+          "page": "#journal",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true,
+          "display": [
+            {
+              "scroll": 0,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            },
+            {
+              "scroll": 440,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            }
+          ]
+        },
+        {
+          "page": "#boards/feed",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true,
+          "display": [
+            {
+              "scroll": 0,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            },
+            {
+              "scroll": 440,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            }
+          ]
+        }
+      ],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 15 · The Outer Frame · dca612b60d · 2026-12-17",
+      "series": "win-live"
+    },
+    {
+      "site": "codes",
+      "spec": "android",
+      "engine": "chromium",
+      "version": "159.0.8154.59",
+      "viewport": [
+        412,
+        915
+      ],
+      "url": "https://cawmmunity.codes/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 15",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-vale.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 24.3,
+          "bottom": 24.4
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-hunter.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 24.3,
+          "bottom": 24.4
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-king.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 24.3,
+          "bottom": 24.4
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 24.3,
+          "bottom": 24.4
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "right": 23.6,
+          "bottom": 24.4
+        }
+      ],
+      "publicReads": [],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 15 · The Outer Frame · dca612b60d · 2026-12-17",
+      "series": "win-live"
+    },
+    {
+      "site": "tech",
+      "spec": "msedge",
+      "engine": "chromium",
+      "version": "159.0.4402.55",
+      "viewport": [
+        1280,
+        900
+      ],
+      "url": "https://cawmmunity.tech/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 15",
+        "#journal/profile",
+        "#journal",
+        "#boards/feed",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-vale.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 47,
+          "bottom": 41.3
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-hunter.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 47,
+          "bottom": 41.3
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "tech-king.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 47,
+          "bottom": 41.3
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 47,
+          "bottom": 41.3
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-lake.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 47.3,
+          "bottom": 41.3
+        }
+      ],
+      "publicReads": [
+        {
+          "page": "#journal/profile",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true,
+          "display": [
+            {
+              "scroll": 0,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            },
+            {
+              "scroll": 426,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            }
+          ]
+        },
+        {
+          "page": "#journal",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true,
+          "display": [
+            {
+              "scroll": 0,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            },
+            {
+              "scroll": 440,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            }
+          ]
+        },
+        {
+          "page": "#boards/feed",
+          "status": 200,
+          "signedOut": true,
+          "noSelf": true,
+          "private": true,
+          "display": [
+            {
+              "scroll": 0,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            },
+            {
+              "scroll": 440,
+              "offsets": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "fixed": true,
+              "inBounds": true
+            }
+          ]
+        }
+      ],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 15 · The Outer Frame · dca612b60d · 2026-12-17",
+      "series": "win-live"
+    },
+    {
+      "site": "codes",
+      "spec": "msedge",
+      "engine": "chromium",
+      "version": "159.0.4402.55",
+      "viewport": [
+        1280,
+        900
+      ],
+      "url": "https://cawmmunity.codes/",
+      "emptyStart": true,
+      "stages": [
+        "Reading 15",
+        "Explore",
+        "hunter",
+        "king",
+        "ryoshi",
+        "Japanese"
+      ],
+      "frames": [
+        {
+          "theme": "vale",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-vale.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 47,
+          "bottom": 41.3
+        },
+        {
+          "theme": "hunter",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-hunter.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 47,
+          "bottom": 41.3
+        },
+        {
+          "theme": "king",
+          "lang": "en",
+          "issues": [],
+          "src": "codes-king.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 47,
+          "bottom": 41.3
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "en",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 47,
+          "bottom": 41.3
+        },
+        {
+          "theme": "ryoshi",
+          "lang": "ja",
+          "issues": [],
+          "src": "ryoshi-desk.webp",
+          "insets": [
+            5,
+            5,
+            5.1,
+            5.1
+          ],
+          "right": 47.3,
+          "bottom": 41.3
+        }
+      ],
+      "publicReads": [],
+      "errors": 0,
+      "blockedWrites": 0,
+      "passed": true,
+      "http": 200,
+      "stamp": "Reading 15 · The Outer Frame · dca612b60d · 2026-12-17",
+      "series": "win-live"
+    }
+  ],
+  "failed": []
+}

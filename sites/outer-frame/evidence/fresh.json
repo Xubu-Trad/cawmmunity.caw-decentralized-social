@@ -1,0 +1,16 @@
+{
+  "source": "One local machine, disposable browser contexts, loopback fictional users. No third-party account or physical device test.",
+  "checks": [
+    "A child tab with an opener is a guest",
+    "Ordinary new tab is a guest",
+    "Independent mobile context is a guest",
+    "Reload is a guest",
+    "Deliberate sign-in and sign-out still work",
+    "No page errors"
+  ],
+  "browsers": {
+    "chrome": "159.0.8154.59"
+  },
+  "ok": true,
+  "revision": "dca612b60d669a2df8c2e0dcef2e405f3eacc25d"
+}
