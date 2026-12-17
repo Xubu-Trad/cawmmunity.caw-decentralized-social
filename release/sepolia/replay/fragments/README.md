@@ -27,7 +27,7 @@ node "$r/repeat.mjs" | diff -u "$r/observed.json" -
 
 Keep redundant copies of heavily shared records. Deduplication without redundancy increases the impact of losing one record. The two captures are comparison sources. They do not demonstrate separate ownership, present availability, or independent custody.
 
-[Rebuild ordinary parent responses](PARENT.md) from the remaining fragments. The small offline example uses the later public data and reports the first missing bytes by hash.
+[Rebuild ordinary parent responses](PARENT.md) from the remaining fragments. The new [offline first-file recovery](PARENT.md#reconstruct-the-first-unavailable-file-on-each-parent) also covers both earlier public parents, using the actual records at the first point of failure.
 
 ## Input and trust
 
@@ -52,4 +52,4 @@ node "$d/parts/browse.mjs" "$out/check" "$lock" "$out/from-parts" 170 "$TIP" 97 
 
 The funded reader uses `proofOnly` solely as input to the existing decoder. The complete prefix must regenerate the four contracts from the original creation transactions. [Geth replay](../block-range/recover.go) checks their runtime bytes against the pinned build and account code hashes before accepting output. The program layout, local chain, clock assumptions and 4,096-height limit remain. No public state is accepted by this funded command.
 
-The [trial test](../block-range/parts/test.mjs) checks this additional route against the intact reader, including loss of each part. **A fresh end-to-end run of this added route is pending.** The earlier [ordinary export results](../block-range/parts/first.json) predate this extension. Neither a local split nor a public proof repair establishes independent custody of the Community.CAW trial or restores signing authority.
+The [trial test](../block-range/parts/test.mjs) checks this additional route against the intact reader, including loss of each part. On 17 December UTC both 170-block local histories were replayed with all five exporters stopped before recovery. Recombining three terminal proof fragments in reverse order reproduced the original bodies, proof nodes and final report. Omitting each fragment in turn prevented completion in all six cases. The later checks at height 97 matched a separately withheld proof. [Ordinary export results](../block-range/parts/first.json) keep the same format. Neither a local split nor a public proof repair establishes independent custody of the Community.CAW trial or restores signing authority.
