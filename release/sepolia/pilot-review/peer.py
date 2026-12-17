@@ -69,6 +69,34 @@ def primary(folder):
                 originalAuthorIdentityEstablished=False)
 
 
+SMALL = ('zero one two three four five six seven eight nine ten eleven twelve '
+         'thirteen fourteen fifteen sixteen seventeen eighteen nineteen').split()
+
+
+def parse_observation(user, body):
+    if user == 'WD-27':
+        amount = r'((?:0|[1-9][0-9]{0,2}(?:,[0-9]{3})+|[1-9][0-9]*))'
+        rows = re.findall(r'wholeTrial\.measured\x60 was ' + amount + r' against your ' +
+                          amount + r'(?![\w,]|\.[0-9])', body)
+        need(len(rows) == 1, 'attributed trial gas')
+        a, b = (int(value.replace(',', '')) for value in rows[0])
+        need(max(a, b) <= 2**53-1, 'trial gas range')
+        return dict(wholeTrialGas=a, comparisonGas=b)
+    need(user == 'ahdmesh', 'observation author')
+    rows = re.findall(r'(?<![\w.,+-])([a-z]+|0|[1-9][0-9]{0,5}) prerequisite failures? and '
+                      r'([a-z]+|0|[1-9][0-9]{0,5}) skipped cases?\b', body, re.ASCII | re.I)
+    need(len(rows) == 1, 'attributed incomplete runs')
+
+    def number(token):
+        if token.isdigit():
+            return int(token)
+        need(token.lower() in SMALL, 'unsupported count')
+        return SMALL.index(token.lower())
+
+    a, b = map(number, rows[0])
+    return dict(prerequisiteFailure=a, skipped=b)
+
+
 def comment(path, number):
     doc = json.loads(take(path, 1_000_000))
     user, digest = COMMENTS[number]
@@ -76,15 +104,7 @@ def comment(path, number):
     body = doc['body'].replace('\r\n', '\n')
     need(REPORT in body and SOURCE in body and TREE in body, 'review scope')
     need(sha(body.encode()) == digest, 'comment changed, review the new revision')
-    if user == 'WD-27':
-        m = re.search(r'wholeTrial\.measured` was ([0-9,]+) against your ([0-9,]+)', body)
-        need(m is not None, 'attributed trial gas')
-        reported = dict(wholeTrialGas=int(m[1].replace(',', '')), comparisonGas=int(m[2].replace(',', '')))
-    else:
-        m = re.search(r'(\w+) prerequisite failure and (\w+) skipped cases', body)
-        words = {'one': 1, 'eight': 8}
-        need(m is not None and all(k in words for k in m.groups()), 'attributed incomplete runs')
-        reported = dict(prerequisiteFailure=words[m[1]], skipped=words[m[2]])
+    reported = parse_observation(user, body)
     return dict(id=number, login=user, lfBodySha256=digest, reviewerReported=reported)
 
 

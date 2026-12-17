@@ -9,6 +9,19 @@ import peer
 
 
 class TestRecord(unittest.TestCase):
+    def test_observation(self):
+        note = 'two prerequisite failures and 12 skipped cases'
+        self.assertEqual(peer.parse_observation('ahdmesh', note),
+                         dict(prerequisiteFailure=2, skipped=12))
+        amount = 'wholeTrial.measured` was 12,345 against your 101'
+        self.assertEqual(peer.parse_observation('WD-27', amount),
+                         dict(wholeTrialGas=12345, comparisonGas=101))
+        for login, report in [('ahdmesh', note+' '+note), ('ahdmesh', note.replace('two', '-1')),
+                              ('ahdmesh', note.replace('two', 'unknown')), ('WD-27', amount+' '+amount),
+                              ('WD-27', amount.replace('12,345', '1,2')), ('WD-27', amount+'.1')]:
+            with self.assertRaises(ValueError):
+                peer.parse_observation(login, report)
+
     def test_public(self):
         value = peer.check(folder, dimensions)
         data = (json.dumps(value, indent=2) + '\n').encode()

@@ -12,7 +12,7 @@ The same two reviews inform several requirements. A repeated link counts once. T
 
 The public matrix gives 96 rows to recount. The [separate commitment run](controls.json) re-encoded three blocks and reproduced the exact changed roots and rejections for 15 transaction cases and 14 paired receipt cases. It did not repeat the private harness or full client execution.
 
-The peer ZIP supplies the 13 boundary roots without the original input recipe. The fresh comparison between JavaScript and Geth uses its own disclosed inputs at the same sizes. Keep the original vector pass attributed to ahdmesh.
+The original ZIP provided 13 answers. [ahdmesh subsequently disclosed the recipe](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/86#issuecomment-7788855471). The [offline calculation](series.json) reproduces those answers and all 13 replacement roots separately. The additional series is available for comparison. See the [repeat instructions](README.md#reproduce-the-three-boundary-series-offline).
 
 ## Seven requirements
 
@@ -345,6 +345,8 @@ F01. WD-27 reproduced all six and requested bilateral limits for a sale. A gift 
 Warn before approval as well as transfer. Keep any payment coupled to delivery, distinguish gifts from sales, and test both parties’ consent. The separate #83 EOA experiment does not constrain a direct NFT transfer.
 
 [handoff](#file-handoff) · [decision](#file-decision) · [three1](#file-three1) · [rights](#file-rights) · [contract](#file-contract)
+
+[WD-27 · six transfer outcomes](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7724820247)
 
 ### 11 · M41 “direct messages”, M65 “trustless handshake” · OPEN
 

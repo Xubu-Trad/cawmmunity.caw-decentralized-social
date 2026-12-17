@@ -30,6 +30,19 @@ const byRequirement={
 const read=f=>readFileSync(new URL(f,import.meta.url));
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const print=x=>JSON.stringify(x,null,2)+'\n';
+const smallNumbers='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+export function observedText(operator,reported,trial){
+  const count=n=>smallNumbers[n]??String(n);
+  for(const n of [operator.wholeTrialGas,trial,reported.prerequisiteFailure,reported.skipped])
+    assert.ok(Number.isSafeInteger(n)&&n>=0,'review count');
+  const gas=n=>n.toLocaleString('en-US');
+  const failures=reported.prerequisiteFailure;
+  const skips=reported.skipped;
+  return {
+    gas:gas(operator.wholeTrialGas)+' vs '+gas(trial),
+    incomplete:count(failures)+' prerequisite failure'+(failures===1?'':'s')+' and '+count(skips)+' skip'+(skips===1?'':'s')
+  };
+}
 const entries={
   publicDecisions:[
     ['manifesto','r2','rules','trialRules','asset','decision','acceptance'],
@@ -51,7 +64,7 @@ const entries={
     'Independent contract, token and signature implementation reviewers.'],
   accountingAndTransfer:[
     ['handoff','three1','three2','three3','seed731','seed1653','seed20261214','gas1','gas2','gas3','budget','qa'],
-    'WD-27 matched six outcomes and all three seeded transcripts. The three-name comparison agreed outside gas. Fresh whole-trial gas was 89,538,718 vs 89,528,086.',
+    measured=>'WD-27 matched six outcomes and all three seeded transcripts. The three-name comparison agreed outside gas. Fresh whole-trial gas was '+measured.gas+'.',
     'F01 remains open. Equal totals can conceal stake changes. Historical earnings counters do not create additional credit. Rounding and multiple controllers need review.',
     'Review direct operator transfers, consent for both parties, no eligible pool, conservation through exits, grant exhaustion and alternative distributions.',
     'Independent accounting reviewer and users controlling their own separate names.'],
@@ -70,7 +83,7 @@ const entries={
   reviewDisposition:[
     ['manifest','report','qa','stage','rules','acceptance'],
     'Both public reviews apply to the exact report head. The public archive and both comment texts were checked. The original private harness remains unavailable.',
-    'Receipt changes accepted only within tested scope. Retain smaller gas cases, one prerequisite failure and eight skips. No release policy, key authentication or approval rounds are provided.',
+    measured=>'Receipt changes accepted only within tested scope. Retain smaller gas cases, '+measured.incomplete+'. No release policy, key authentication or approval rounds are provided.',
     'Publish a disposition for each disagreement. Have reviewers separately authenticate policy, keys, artifacts and previous stage, then run the existing evaluator on their own inputs.',
     'Independent reviewers agreed for this package only. No permanent protocol role is created.']
 };
@@ -187,9 +200,11 @@ export function assemble(){
   assert.equal(sum('receiptChangesRejected'),p.archive.controls.paired.length);
   assert.equal(result.privateHarnessRerun,false);
   assert.equal(result.peerBoundaryInputs,'NOT_SUPPLIED');
+  const measured=observedText(operator,reported,trial);
+  const prose=x=>typeof x==='function'?x(measured):x;
   const coverage=Object.entries(entries).map(([id,[items,independent,open,next,reviewers]])=>({
     id,status:'INCOMPLETE',head,packageSha256:packageHash,evidence:evidence(items),peerRecordSha256:peerHash,
-    independent,reviewSources:links(id),open,next,reviewers,acceptedArtifactSha256:null
+    independent:prose(independent),reviewSources:links(id),open:prose(open),next,reviewers,acceptedArtifactSha256:null
   }));
   const rows=body=>body.toString().split('\n').filter(line=>/^\| [0-9]{2} · /.test(line)).map(line=>line.split('|').slice(1,-1).map(s=>s.trim()));
   const canonical=rows(raw.rules),pilot=rows(raw.trialRules);

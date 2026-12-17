@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {assemble,catalog,identity,tie} from './coverage.mjs';
+import {assemble,catalog,identity,tie,observedText} from './coverage.mjs';
 import {render} from './review.mjs';
 
 const bytes=readFileSync(new URL('checked-peer.json',import.meta.url));
@@ -81,4 +81,12 @@ test('review links, measurement sources and reproduced outcomes stay distinct',(
   assert.equal(table.evidenceMethod.recomputed.localBoundaryCases,13);
   assert.equal(table.evidenceMethod.peerBoundaryInputs,'NOT_SUPPLIED');
   assert.equal(table.evidenceMethod.privateHarnessRerun,false);
+});
+
+test('review narratives derive figures and name the transfer source',()=>{
+  const sample=observedText({wholeTrialGas:42000},{prerequisiteFailure:2,skipped:10},40000);
+  assert.deepEqual(sample,{gas:'42,000 vs 40,000',incomplete:'two prerequisite failures and ten skips'});
+  const decision=render(table).split('### 10 · ')[1].split('### 11 · ')[0];
+  assert.ok(decision.includes('/82#issuecomment-7724820247'));
+  assert.throws(()=>observedText({wholeTrialGas:-1},{prerequisiteFailure:2,skipped:3},5));
 });

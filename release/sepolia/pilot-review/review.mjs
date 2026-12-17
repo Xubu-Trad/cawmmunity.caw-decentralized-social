@@ -11,7 +11,7 @@ export function render(r){
     '## How to read these results','',
     'The same two reviews inform several requirements. A repeated link counts once. The original local gas figure comes from the pinned budget. WD-27 reported '+r.comparisonOnly.secondWholeTrial+' gas, a difference of '+r.comparisonOnly.difference+'. The prerequisite failure ('+r.comparisonOnly.reviewerPrerequisiteFailure+') and skipped cases ('+r.comparisonOnly.reviewerSkipped+') are ahdmesh’s observations. The checker extracts these figures from the original comment text.','',
     'The public matrix gives '+r.evidenceMethod.recounted.matrixRows+' rows to recount. The [separate commitment run](controls.json) re-encoded three blocks and reproduced the exact changed roots and rejections for '+r.evidenceMethod.recomputed.transactions+' transaction cases and '+r.evidenceMethod.recomputed.paired+' paired receipt cases. It did not repeat the private harness or full client execution.','',
-    'The peer ZIP supplies the 13 boundary roots without the original input recipe. The fresh comparison between JavaScript and Geth uses its own disclosed inputs at the same sizes. Keep the original vector pass attributed to ahdmesh.','',
+    'The original ZIP provided 13 answers. [ahdmesh subsequently disclosed the recipe](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/86#issuecomment-7788855471). The [offline calculation](series.json) reproduces those answers and all 13 replacement roots separately. The additional series is available for comparison. See the [repeat instructions](README.md#reproduce-the-three-boundary-series-offline).','',
     '## Seven requirements',''];
   for(const v of r.coverage){
     out.push('### '+v.id+' · '+v.status,'',v.independent,'',v.open,'',
@@ -23,6 +23,11 @@ export function render(r){
     out.push('### '+v.primary+' · '+v.disposition,'',v.current,'',v.alternative,'',
       '**Money and control**','',v.economics+' '+v.authority,'','**Open question**','',v.objection,'',
       '**Proposed next step**','',v.recommendation,'',refs(v),'');
+    if(v.id==='10'){
+      const evidence=r.coverage.find(row=>row.id==='accountingAndTransfer');
+      const wd=evidence.reviewSources.find(link=>link.login==='WD-27');
+      out.push('[WD-27 · six transfer outcomes]('+wd.url+')','');
+    }
   }
   out.push('## Exact evidence','',
     'Links use the frozen report commit. The last two results come from locally regenerated JSON with a final newline. The register also checks each file against the Git tree.','');

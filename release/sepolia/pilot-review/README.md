@@ -80,4 +80,22 @@ node "$r/controls.mjs" "$history" "$out/boundaries.json" > "$out/controls.json"
 cmp "$r/controls.json" "$out/controls.json"
 ~~~
 
-The [result](controls.json) covers 384 ordered receipts, all 15 transaction changes and 14 receipt changes. The runner checks the altered roots as well as each refusal. We had the peer's 13 boundary answers only. We took the same list sizes and supplied a new byte recipe to JavaScript and Geth. Agreement there leaves the original input recipe unverified. The three historical headers serve as committed fixtures for this check. No new finality, client execution, operator independence or public acceptance follows.
+The [result](controls.json) covers 384 ordered receipts, all 15 transaction changes and 14 receipt changes. The runner checks the altered roots as well as each refusal. We had the peer's 13 boundary answers only. We took the same list sizes and supplied a new byte recipe to JavaScript and Geth. The subsequent disclosure and fresh reproduction follow below. The three historical headers serve as committed fixtures for this check. No new finality, client execution, operator independence or public acceptance follows.
+
+## Reproduce the three boundary series offline
+
+From the repository root, run `node --test release/sepolia/pilot-review/series.test.mjs`. This check needs only Node and the checkout. It imports the repository's Keccak implementation. It constructs the trie independently of the ordered commitment runner and reads the two hash-pinned tables only for comparison.
+
+| Inputs | What to check |
+|---|---|
+| [ahdmesh’s original recipe](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/86#issuecomment-7788855471) | The 13 resulting roots match the original answers transcribed in [checked-peer.json](checked-peer.json). |
+| [Replacement bytes](boundary.go) | All 13 match [controls.json](controls.json). Only the one-entry case coincides with the first series. |
+| [ahdmesh’s additional recipe](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/86#issuecomment-7789501990) | [series.json](series.json) includes the 13 computed roots. The review provides the recipe but no third table for a byte comparison. |
+
+The third series hashes the ASCII domain `CAW-PR86-R02-V09` followed by the four-byte, unsigned, big-endian index starting at zero. All series use raw bytes at RLP-encoded integer keys. The test also checks the refusal of empty and 4,097-entry inputs. The ZIP’s `NOT_SUPPLIED` describes its contents when reviewed. The later disclosure is a separate source. This calculation uses the pinned public records. It does not depend on a fresh copy of the ZIP or a private test harness.
+
+## Reviewer attribution
+
+Both comment digests cover the UTF-8 body with CRLF normalized to LF. They do not bind the complete REST object or edit history. After checking identity, revision and digest, the reader requires one unambiguous observation for each commenter. Trial gas, the failed prerequisite and skipped work flow into the prose from the same records as the numeric comparison. Changed comments still require explicit review. Decision 10 links directly to WD-27’s six transfer outcomes.
+
+The historical 94/96 result, other two gas dimensions, seven requirements, fourteen open decisions and all twelve public exercises keep their own status. A matching trie calculation does not authenticate a chain, execute its transactions or authorize a funded release.
