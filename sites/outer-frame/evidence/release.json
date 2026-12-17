@@ -1,0 +1,67 @@
+{
+  "release": "Reading 15 · The Outer Frame · dca612b60d · 2026-12-17",
+  "revision": "dca612b60d669a2df8c2e0dcef2e405f3eacc25d",
+  "inventory": "3d0e68e6c6b5c0538027a0a8fe52a1548b7dcc784e68c8802a39151ebb1a6d1f",
+  "domains": [
+    {
+      "version": 34,
+      "source": "66c3beac2560ef6e5995c394e63801ab1a922572",
+      "live": "https://cawmmunity.codes",
+      "access": "public",
+      "state": "active",
+      "date": "2026-12-17T08:58:45.842990+00:00",
+      "release": "succeeded",
+      "verifiedDeployment": true,
+      "domains": [
+        [
+          "cawmmunity.codes",
+          "active",
+          "active"
+        ],
+        [
+          "www.cawmmunity.codes",
+          "active",
+          "active"
+        ]
+      ],
+      "previousVersion": 33,
+      "siteWorker": "cb67fdc5735fe5833a3d58a19f8434fa3a84d99373848006236a7c20395dab03"
+    },
+    {
+      "version": 31,
+      "source": "3bdcd29f7d7a4ac600a3d4a1c99ad14ceb354bed",
+      "live": "https://cawmmunity.tech",
+      "access": "public",
+      "state": "active",
+      "date": "2026-12-17T09:05:57.718737+00:00",
+      "release": "succeeded",
+      "verifiedDeployment": true,
+      "domains": [
+        [
+          "cawmmunity.tech",
+          "active",
+          "active"
+        ],
+        [
+          "www.cawmmunity.tech",
+          "active",
+          "active"
+        ]
+      ],
+      "previousVersion": 30,
+      "siteWorker": "71e0ecf50c98c186ad87f4f1bc5fdb3012b77b859b95529a1d847d59779eeb08"
+    }
+  ],
+  "https": [
+    "https://cawmmunity.codes/?theme=ryoshi|200|1|0 Reading 15 · The Outer Frame · dca612b60d · 2026-12-17",
+    "https://cawmmunity.codes/|200|0 <title>Community.CAW · Developer guide</title> True",
+    "https://cawmmunity.tech/?theme=ryoshi|200|1|0 Reading 15 · The Outer Frame · dca612b60d · 2026-12-17",
+    "https://cawmmunity.tech/|200|0 <title>Community.CAW · A Hunter’s Dream</title> True"
+  ],
+  "limits": [
+    "No consenting signed-in account test at the host.",
+    "No physical iOS or Android measurement.",
+    "No account control over provider sessions.",
+    "No changes to DNS, databases, contracts, transfers or public payment activation."
+  ]
+}
