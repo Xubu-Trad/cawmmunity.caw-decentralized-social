@@ -111,3 +111,22 @@ READING13="$READING13" READING_PAIR="$NEW_OUTPUT" CAW_SAMPLES="$CAW_SAMPLES" \
 On 17 December 2026 UTC, Node 24 reported 22 passes including nested tests. The exercise checked two original profile exports, a portrait, an old image, a reply, a follow, a like, a reCAW and a new photo–sound–photo reply. A fresh Worker module read the existing test database, repeated the same submission without duplicating it and removed a test reply while preserving the other author's export. This is a code restart in one process. A hosted restore and separate signed-in browsers require their own evidence.
 
 **Rollback boundary.** Preserve the live records, identities, schema and moderation choices. Restore a previously verified media-aware and session-aware service with a compatible presentation. After mixed attachments exist, the pre-media Worker can mislabel a clip as JPEG. Do not restore that Worker over current records or replace the database to reverse a presentation change. Keep a verified compatible fallback before opening publication.
+
+## Twelve paintings, two languages and ten viewports
+
+[Journal site](evidence/matrix-tech.json) and [guide](evidence/matrix-codes.json) each passed 240 combinations on 17 December 2026 UTC. The tested pair was built from [148703b](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/148703b922ededec378366c3839ecdc76b05b77a/sites/night-watch). Its combined public file list digest was `f44ce325024315ba0f00865cee273a7dfafaebe8308f92ca0ed7d06409f955c9`. These are compiled previews served over loopback.
+
+| Engine | Viewports in CSS pixels |
+| --- | --- |
+| Chromium | 412 × 915, 915 × 412, 1440 × 900 |
+| WebKit | 390 × 844, 844 × 390, 820 × 1180, 1180 × 820 |
+| Firefox | 768 × 1024, 1024 × 768, 1280 × 800 |
+
+The [test](matrix.py) uses the actual theme menu and switches from English to draft Japanese. It verifies which image decoded, the selected theme, the language, the position of all four frame edges, the default Explore button, top controls and horizontal fit. Every size gets a fresh browser context. This complements the earlier resize checks. Hardware rotation, phone keyboards, iPhone and iPad Safari and Android Chrome still need separate runs.
+
+Start the two disposable previews described above. Use new output directories for each run.
+
+~~~sh
+TEST_URL=http://127.0.0.1:31417 python3 "$d/matrix.py" "$TECH_MATRIX"
+TEST_URL=http://127.0.0.1:31418 python3 "$d/matrix.py" "$GUIDE_MATRIX"
+~~~
