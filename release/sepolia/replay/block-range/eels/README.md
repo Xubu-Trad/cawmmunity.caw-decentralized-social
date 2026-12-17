@@ -6,6 +6,8 @@ Can someone who has the block bodies and the four terminal account paths reconst
 
 This profile is for the two retained local histories from the [return-by-name review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/88). The local chain shares an ID with Sepolia. Its genesis, clock and fork differ. It is never a substitute for [public checkpoint authentication](../../corroborate/WINDOW.md).
 
+[Run directly on ordinary JSON-RPC files with Python](ORDINARY.md) when the Geth toolchain or original builder is unavailable. This alternate route requires no preconverted RLP or balance report. It verifies the same locked trial profile. A separate operator holding a matching history is still needed.
+
 ## What the two readers compare
 
 1. The Python reader authenticates the range against the supplied tip and fixed genesis, validates signed transaction origins, checks creation bytes and dependencies, and derives all four contract addresses. It verifies code templates and exact account commitments through the local state trie.

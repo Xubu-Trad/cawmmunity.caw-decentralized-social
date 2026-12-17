@@ -12,6 +12,8 @@ The CLI now prints an `evidence` field with each report, account, post or search
 
 If an archive retained fragments of account proofs, use the [offline repair procedure](../../fragments/README.md). Its public five-path comparison also runs without a trial archive. Do not publish raw trial data.
 
+**Python-only receiver.** An operator holding ordinary RPC response files can [derive the requests and recover the transfer with the execution specification alone](../eels/ORDINARY.md). This removes the need to compile Geth for that path. The original two-engine comparison remains available.
+
 ## First check for someone without a trial archive
 
 Use the [offline build](../ORDINARY.md#build-offline) for `out/decode` and `out/check`. It sets `d`, `lock` and `out` from the repository root. The programs use Node 24 on a POSIX filesystem. Only the explicitly named capture steps read from providers.

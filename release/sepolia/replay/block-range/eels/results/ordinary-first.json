@@ -1,0 +1,113 @@
+{
+  "measurement": {
+    "scope": "LOCAL_EELS_ORDINARY_ARCHIVE",
+    "blocksSha256": "48377fee51e6089af38d8be4089c2303bfbf89de582e942afd925e317872877c",
+    "nodesSha256": "6c35694f43524fb33a78747555d52c88a28e7125431cb68a0bc7d1891368e2bf",
+    "accountViews": [
+      {
+        "height": 7,
+        "sha256": "13d0f3cd0075d468124313ec76a89d8149aea1abf61d85c645ad4b2eea2935e7"
+      },
+      {
+        "height": 13,
+        "sha256": "847286b924411c8675f3637f4eb6ed28f67c4c1263427f520c14118026337e46"
+      },
+      {
+        "height": 17,
+        "sha256": "3e39216cd6786e6e258d62f6f61407391283acc0704a6a6ec6c584abf674664e"
+      },
+      {
+        "height": 19,
+        "sha256": "89e80d633829abc5bf6778314f2f6d41be94709affcb14cd67bfaef3e846973f"
+      },
+      {
+        "height": 20,
+        "sha256": "d8123701baf09aa759230c8d286d533b32dfd5356e727c5444c183ed3d0f4154"
+      },
+      {
+        "height": 25,
+        "sha256": "b51d2fe11ede9466aff0265e1daa509353b6ee9becf2c7f9a9eb465f1a269940"
+      },
+      {
+        "height": 97,
+        "sha256": "2285c9f701be5734756115dca355a321afbbdb5d937b46c304c4b0cbea64e010"
+      },
+      {
+        "height": 98,
+        "sha256": "56da17dc968b9cbe566264da21e071ba1d9313a7ac3df37aa949136a8f92e1c7"
+      },
+      {
+        "height": 99,
+        "sha256": "d3b4f6a0558e98e7b5adb01b2e6701330bfd4ea7823514e79443de5e0fdc4032"
+      },
+      {
+        "height": 169,
+        "sha256": "bd1f51e55e17d66f55a70126d48c9da35f40f05bee26173cc8bade85396bdb7f"
+      },
+      {
+        "height": 170,
+        "sha256": "bca6a3e446a2a5758c3f16518b1859f4f390903fc11c44c9c6b19ccf7419bb7b"
+      }
+    ],
+    "directProofHeight": 170,
+    "provedContracts": 4,
+    "earlierAccountsProved": 0,
+    "zeroOmittingStorage": "INTERNAL_COMPARISON_ONLY",
+    "usesGeth": false,
+    "usesApplication": false,
+    "usesProviderReceipts": false,
+    "fullWorldState": false,
+    "independentCustodyEstablished": false,
+    "authenticatedTipEstablished": false,
+    "signingAuthorityRecovered": false,
+    "nativeSignatureRecheck": false,
+    "publicFinality": false
+  },
+  "inputControls": {
+    "scope": "LOCAL_INPUT_CONTROLS_ONLY",
+    "blocksSha256": "48377fee51e6089af38d8be4089c2303bfbf89de582e942afd925e317872877c",
+    "nodesSha256": "6c35694f43524fb33a78747555d52c88a28e7125431cb68a0bc7d1891368e2bf",
+    "wrongTipRefused": 1,
+    "missingBlocksRefused": 3,
+    "alteredBlocksRefused": 3,
+    "falseOriginRefused": 1,
+    "missingAccountProofsRefused": 4,
+    "falseNonceRefused": 4,
+    "malformedPathsRefused": 4,
+    "replacementBlockTests": 4,
+    "replacementProofTests": 4,
+    "replayed": false,
+    "separateCustodyEstablished": false
+  },
+  "transferComparison": {
+    "scope": "DOCUMENTED_TRANSFER_COMPARISON",
+    "matchedViews": 11,
+    "selectedAt": [
+      19,
+      20,
+      97
+    ],
+    "transferAt": 20,
+    "sameToken": true,
+    "changedOwner": true,
+    "epochAdvanced": true,
+    "originalWriterPreserved": true,
+    "unchangedAtTransfer": [
+      "Credit",
+      "Stake",
+      "Direct",
+      "Rewards",
+      "Pending"
+    ],
+    "positiveAtTransfer": [
+      "Credit",
+      "Stake",
+      "Direct",
+      "Rewards",
+      "Pending"
+    ],
+    "comparisonOnly": true,
+    "separateCustodyEstablished": false,
+    "signingAuthorityRecovered": false
+  }
+}
