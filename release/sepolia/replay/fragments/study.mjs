@@ -6,7 +6,7 @@ import {openFragments,MissingPiece} from './store.mjs';
 // Runtime sections of the public domain deployment examples in
 // https://eips.ethereum.org/EIPS/eip-2935 and https://eips.ethereum.org/EIPS/eip-4788
 // (strip the 9-byte initialization prefix). Data only, never invoked.
-const code=[
+export const code=[
   "0x3373fffffffffffffffffffffffffffffffffffffffe14604657602036036042575f35600143038111604257611fff81430311604257611fff9006545f5260205ff35b5f5ffd5b5f35611fff60014303065500",
   "0x3373fffffffffffffffffffffffffffffffffffffffe14604d57602036146024575f5ffd5b5f35801560495762001fff810690815414603c575f5ffd5b62001fff01545f5260205ff35b5f5ffd5b62001fff42064281555f359062001fff015500"
 ];

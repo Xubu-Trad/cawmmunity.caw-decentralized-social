@@ -27,6 +27,8 @@ node "$r/repeat.mjs" | diff -u "$r/observed.json" -
 
 Keep redundant copies of heavily shared records. Deduplication without redundancy increases the impact of losing one record. The two captures are comparison sources. They do not demonstrate separate ownership, present availability, or independent custody.
 
+[Rebuild ordinary parent responses](PARENT.md) from the remaining fragments. The small offline example uses the later public data and reports the first missing bytes by hash.
+
 ## Input and trust
 
 `openFragments([{nodes,code}, ...])` takes unordered arrays of encoded trie nodes and runtime bytes in lowercase hex with a leading `0x`. Each identifier is computed from the bytes with Ethereum Keccak. A provider cannot choose the lookup key or a balance. The reader needs an independently selected state root, address and zero to sixteen 32-byte storage keys. It bounds the aggregate to sixteen parts and 4 MiB of decoded input. Per part it permits 1,024 nodes of at most 1,024 bytes and 64 programs of at most 65,536 bytes.

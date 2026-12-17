@@ -1,0 +1,32 @@
+[
+  {
+    "proofBatches": 3,
+    "storageOpenings": 5,
+    "codeRequests": 2,
+    "additionalPathChecks": 1,
+    "missingCodeRecords": 2,
+    "missingCommonNode": {
+      "kind": "node",
+      "hash": "0xabcfd2fb9973cf17627807f14f676375c96ff4703ef3b655a25144d0fd8e9da2",
+      "firstFile": "proof-0-0.json",
+      "blocked": 6
+    },
+    "repaired": 6,
+    "invalidRequestsRefused": 7
+  },
+  {
+    "proofBatches": 3,
+    "storageOpenings": 5,
+    "codeRequests": 2,
+    "additionalPathChecks": 1,
+    "missingCodeRecords": 2,
+    "missingCommonNode": {
+      "kind": "node",
+      "hash": "0xabcfd2fb9973cf17627807f14f676375c96ff4703ef3b655a25144d0fd8e9da2",
+      "firstFile": "proof-0-0.json",
+      "blocked": 6
+    },
+    "repaired": 6,
+    "invalidRequestsRefused": 7
+  }
+]
