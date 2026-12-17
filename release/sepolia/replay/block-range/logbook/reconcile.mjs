@@ -13,7 +13,7 @@ const fields=['tokenId','owner','Epoch','Credit','Stake','Direct','Rewards','Pen
 const poolFields=['totalCredit','totalStaked','escrow'];
 const blockAt=(history,n)=>n===history.end?history.tip:history.headers[n][0];
 const seconds=(history,n)=>BigInt(history.headers[n-1][11]).toString();
-function headerFrames(history,point){
+export function headerFrames(history,point){
   const rows=history.headers.slice(point-1);
   // Bound individual pieces separately, like the ordinary archive reader.
   const packets=[];
@@ -78,8 +78,12 @@ function combine(history,proofFiles,options,prior,reader){
 function run(files,proofFiles,pins,prior,reader){
   need(Array.isArray(proofFiles)&&proofFiles.length>0&&proofFiles.length<=32,'proof inputs');
   const {point,end,tip,binding}=pins;
-  const history=recover(files,{end,tip,binding,points:[point],includeActivity:true});
-  return combine(history,proofFiles,pins,prior,reader);
+  const history=recover(files,{end,tip,binding,points:[point],includeActivity:true,includePrograms:true});
+  // The externally held binding fixes the program order. A reader can
+  // derive that exact ordered file from the four verified terminal proofs.
+  // Still validate any explicitly supplied list.
+  const roles=pins.roles===undefined?history.pairs:pins.roles;
+  return combine(history,proofFiles,{...pins,roles},prior,reader);
 }
 export function reconcile(files,proofFiles,pins,prior=null){
   return run(files,proofFiles,pins,prior,fromProofs);
@@ -108,7 +112,7 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
     const join=paths.indexOf('--');
     need(['proofs','trial-paths'].includes(mode)&&[p,n].every(x=>/^[1-9][0-9]{0,3}$/.test(x))&&
       join>0&&join<=64&&join===paths.lastIndexOf('--')&&paths.length>join+1&&paths.length<=join+33,'arguments');
-    const pins={point:Number(p),end:Number(n),tip,binding,roles:small(roles),name:selection()};
+    const pins={point:Number(p),end:Number(n),tip,binding,roles:roles==='-'?undefined:small(roles),name:selection()};
     const old=positionFile==='-'?null:small(positionFile);
     if(positionFile!=='-')need(Array.isArray(old),'cursor');
     const read=mode==='proofs'?reconcile:reconcileTrial;

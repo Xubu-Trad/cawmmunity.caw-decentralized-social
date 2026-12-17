@@ -103,9 +103,14 @@ function postsAt(entries,pool,contract,selected) {
 // Pure accounting shared by the complete and holdings-only readers. The
 // supplied getters must be proven under the same independently supplied pin.
 // Missing values in a sparse proof must throw, never default to zero.
-export function holding([asset,registry,pool,wallet],accounts,name) {
+export function holding(getters,accounts,name) {
   need(typeof name==='string'&&/^[a-z0-9]{1,64}$/.test(name),'selection');
-  const tokenId=hash(Buffer.from(name)),token=data(tokenId,32);
+  return holdingById(getters,accounts,hash(Buffer.from(name)));
+}
+
+// Bulk comparison uses the IDs in the independently reconstructed receipts.
+export function holdingById([asset,registry,pool,wallet],accounts,tokenId) {
+  const token=data(tokenId,32);
   const owner=address(registry(mapping(token,2n))),epoch=registry(mapping(token,8n));
   need(epoch>0n,'unregistered');
   const stake=pool(mapping(token,2n)),pending=pendingAt(pool,token,stake);

@@ -69,7 +69,7 @@ function first(rows,attempt,reason){
 
 // Authenticate the four programs under the terminal header. The pin must
 // come from outside these files. Do not accept a provider's proposed roles.
-export function programs(proofs,stateRoot,binding){
+function programPairs(proofs,stateRoot,binding){
   need(typeof binding==='string'&&/^[a-f0-9]{64}$/.test(binding),'program pin');
   const found=new Map();
   for(const proof of proofs){
@@ -90,10 +90,13 @@ export function programs(proofs,stateRoot,binding){
   }
   const result=ordered([],[...found.entries()]);
   need(result,'program order');
-  return result.map(p=>p[0]);
+  return result;
+}
+export function programs(proofs,stateRoot,binding){
+  return programPairs(proofs,stateRoot,binding).map(p=>p[0]);
 }
 
-export function recover(buffers,{end,tip,binding,points,includeActivity=false}){
+export function recover(buffers,{end,tip,binding,points,includeActivity=false,includePrograms=false}){
   data(tip,32);
   const {blocks,batches,proofs}=unpack(buffers,end);
   need(Array.isArray(points)&&points.length>0&&points.length<=16&&
@@ -108,7 +111,8 @@ export function recover(buffers,{end,tip,binding,points,includeActivity=false}){
     headers[n-1]=header;claims[n-1]=wanted;wanted=header[0];
   }
   trialHeaders(headers,end,tip);
-  const roles=programs(proofs,headers.at(-1)[3],binding);
+  const pairs=programPairs(proofs,headers.at(-1)[3],binding);
+  const roles=pairs.map(p=>p[0]);
   const book=new Ledger(roles),views=new Map(),events=[];
   for(let i=0;i<end;i++){
     const h=headers[i],n=i+1;
@@ -127,7 +131,7 @@ export function recover(buffers,{end,tip,binding,points,includeActivity=false}){
     }
     if(points.includes(n))views.set(n,{...book.snapshot(),head:claims[i],gas:Number(gas)});
   }
-  return {end,tip,binding,roles,headers,views,receipts:count,...(includeActivity?{events}:{})};
+  return {end,tip,binding,roles,headers,views,receipts:count,...(includePrograms?{pairs}:{}),...(includeActivity?{events}:{})};
 }
 
 export function selected(history,point,name){

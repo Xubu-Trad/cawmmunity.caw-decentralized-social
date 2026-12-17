@@ -75,6 +75,46 @@ export function repair(headers,roles,responses,pins,{localTrial=false}={}){
     }));
   return requests(roles,gap.keys,gap.headers,gap.second?(metadata?5:6):1);
 }
+// Plan every ID in the verified receipt book. No name, cursor or preferred
+// profile as input. After a partial response, repeat with all retained files.
+// The first pass uses the claimed stake only as a request-size hint. There is
+// no reward path until the state independently proves that stake.
+export function inventoryRequests(headers,roles,responses,pins,records,{localTrial=false}={}){
+  verifyRoles(roles,pins.binding);
+  need(records instanceof Map && records.size>0 && records.size*6+5<=1024,'inventory size');
+  const ids=[...records.keys()].sort();
+  const groups=roles.map(()=>new Map());
+  let count=0;
+  function add(keys){
+    const unique=roles.map(()=>[]);
+    for(const [i,slots] of keys.entries())for(const slot of slots){
+      const k=slot.toString('hex');
+      if(!groups[i].has(k)){
+        need(++count<=1024,'inventory bound');
+        groups[i].set(k,slot);
+        unique[i].push(slot);
+      }
+    }
+    return unique;
+  }
+  for(const id of ids){
+    const row=records.get(id);
+    need(row.tokenId===id&&typeof row.Stake==='string'&&/^(0|[1-9][0-9]{0,77})$/.test(row.Stake),'record');
+    add(baseKeys(roles,data(id,32),row.Stake==='0'));
+  }
+  const initial=groups.map(m=>[...m.values()]);
+  const gap=gaps(headers,roles,responses,pins,localTrial,initial,access=>{
+    const more=roles.map(()=>[]);
+    for(const id of ids){
+      const token=data(id,32);
+      need(String(access[2](mapping(token,2n)))===records.get(id).Stake,'stake mismatch');
+      for(const [i,keys] of add(route(access,token)).entries())more[i].push(...keys);
+    }
+    return more;
+  });
+  return requests(roles,gap.keys,gap.headers,gap.second?101:1);
+}
+
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   try{
     const [mode,p,n,tip,binding,manifest,...files]=process.argv.slice(2);
