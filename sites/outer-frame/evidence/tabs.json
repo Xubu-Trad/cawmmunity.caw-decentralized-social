@@ -1,0 +1,49 @@
+{
+  "scope": "Loopback on one machine. Fictional profiles only. The changed build here was a pre-release build. See local.json for the separate final-package test.",
+  "reading14": [
+    {
+      "browser": "chromium",
+      "tabWithOpener": "account",
+      "newTab": "guest",
+      "independentProfile": "guest",
+      "reload": "account"
+    },
+    {
+      "browser": "webkit",
+      "tabWithOpener": "account",
+      "newTab": "guest",
+      "independentProfile": "guest",
+      "reload": "account"
+    },
+    {
+      "browser": "firefox",
+      "tabWithOpener": "account",
+      "newTab": "guest",
+      "independentProfile": "guest",
+      "reload": "account"
+    }
+  ],
+  "reading15Preview": [
+    {
+      "browser": "chromium",
+      "tabWithOpener": "guest",
+      "newTab": "guest",
+      "independentProfile": "guest",
+      "reload": "guest"
+    },
+    {
+      "browser": "webkit",
+      "tabWithOpener": "guest",
+      "newTab": "guest",
+      "independentProfile": "guest",
+      "reload": "guest"
+    },
+    {
+      "browser": "firefox",
+      "tabWithOpener": "guest",
+      "newTab": "guest",
+      "independentProfile": "guest",
+      "reload": "guest"
+    }
+  ]
+}
