@@ -5,7 +5,7 @@ import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {verifyFundedArtifacts} from '../funded-build.mjs';
-import {checkedDigests} from './measure.mjs';
+import {checkedDigests,MeasurementFailure} from './measure.mjs';
 import {build,compare} from './check.mjs';
 import {fixture,baseline} from './fixture.mjs';
 assert.equal(process.argv.length,3,'Pass only the independently rebuilt four.json');
@@ -27,4 +27,9 @@ try{
     acceptedInclusions:after.transactions-after.reverted,verifiedReverts:after.reverted,
     distinctNegativeControls:stable.checks.length,secondReader:'Geth 1.17.11',
     authorityRecovery:false,publishedTestnet:false,runs:volatile},null,2));
+}catch(error){
+  if(!(error instanceof MeasurementFailure))throw error;
+  console.error(JSON.stringify({result:'INCOMPLETE',reason:error.code,
+    measuredNormalizedSha256:error.measuredNormalizedSha256}));
+  process.exitCode=1;
 }finally{rmSync(dir,{recursive:true,force:true});}

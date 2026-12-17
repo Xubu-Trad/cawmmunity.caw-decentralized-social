@@ -14,6 +14,10 @@
 
 For these JSON data types, sort object keys using JavaScript's default UTF-16 order. Keep array order, JSON string escaping and safe integer values. Use compact UTF-8 JSON with a single final LF. The two normalized digests must agree and the original strict structural comparison still has to pass. Each run's tip, archive and per-reader report values remain in `runs`. They are outside this stable digest.
 
+[ahdmesh's follow-up](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/88#issuecomment-7791919378) showed that the measured digest was lost on a failed comparison. Once a valid aggregate has been measured, a bad expectation now yields `REFERENCE_INVALID` and a failed comparison yields `MEASUREMENT_MISMATCH`. Both terminate unsuccessfully with a JSON diagnostic on standard error containing only the reason, `INCOMPLETE` and `measuredNormalizedSha256`. Neither path emits a successful report or a data diff. A failure before measuring a valid aggregate does not acquire a digest. Only compare aggregate digests between operators. A digest of a small or predictable value can be guessed. Do not pass private messages or other raw observations to this function.
+
+The reviewer could reproduce 18 of 19 fields from constants or the reference alone. A matching digest cannot prove an execution occurred. Document the independently obtained inputs and the actual run separately. The [offline storage exercise](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/f6e929527863a12f23825d9def4224fd06d57e0f/release/sepolia/replay/block-range/state) includes an invented, downloadable two-name example with no raw trial data.
+
 Run `node --test release/sepolia/return-by-name/measure.test.mjs` for format and mismatch controls without starting a chain. A computed digest of the example file alone cannot stand in for a new run. No fresh funded trial is claimed by this reporting change.
 
 ## Reproduce

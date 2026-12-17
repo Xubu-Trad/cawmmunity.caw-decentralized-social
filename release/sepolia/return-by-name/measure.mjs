@@ -20,12 +20,28 @@ function ordered(x){
 export function measurementSha256(data){
   return digest(ordered(data)+'\n');
 }
+// Failure is still terminal. Record only a digest of the stable aggregate,
+// never the observed fields, decoded expectation or an assertion diff.
+export class MeasurementFailure extends Error {
+  constructor(code,measuredNormalizedSha256){
+    super('INCOMPLETE '+code+' measuredNormalizedSha256='+measuredNormalizedSha256);
+    this.code=code;
+    this.measuredNormalizedSha256=measuredNormalizedSha256;
+  }
+}
 export function checkedDigests(stable,reference){
   // Hash the actual observation before decoding the stored expectation.
   const measuredNormalizedSha256=measurementSha256(stable);
-  const expected=JSON.parse(reference);
-  const expectedNormalizedSha256=measurementSha256(expected);
-  assert.deepEqual(stable,expected);
-  assert.equal(measuredNormalizedSha256,expectedNormalizedSha256);
-  return {fixtureSha256:digest(reference),measuredNormalizedSha256,expectedNormalizedSha256};
+  let stage='REFERENCE_INVALID';
+  try{
+    const expected=JSON.parse(reference);
+    const expectedNormalizedSha256=measurementSha256(expected);
+    const fixtureSha256=digest(reference);
+    stage='MEASUREMENT_MISMATCH';
+    assert.deepEqual(stable,expected);
+    assert.equal(measuredNormalizedSha256,expectedNormalizedSha256);
+    return {fixtureSha256,measuredNormalizedSha256,expectedNormalizedSha256};
+  }catch{
+    throw new MeasurementFailure(stage,measuredNormalizedSha256);
+  }
 }
