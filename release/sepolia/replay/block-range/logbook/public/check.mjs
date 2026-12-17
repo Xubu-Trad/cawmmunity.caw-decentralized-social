@@ -14,13 +14,13 @@ import {need} from '../../state/trie.mjs';
 import {inventory} from '../acquire.mjs';
 import {inspectAmsterdam} from '../receipts.mjs';
 
-const endpoints={
+export const endpoints=Object.freeze({
   publicnode:'https://ethereum-sepolia-rpc.publicnode.com',
   tenderly:'https://sepolia.gateway.tenderly.co'
-};
-const pin={height:12352904,timestamp:1797469140,
+});
+export const pin=Object.freeze({height:12352904,timestamp:1797469140,
   hash:'0x76c98f78e23e1eb798c0cc2880065d21c1f0032d3d172a10948564f5415fffec',
-  stateRoot:'0x9e88bb437dfe24d280e4bab78716323fe4aa8c46eb55cd119129cfda62555b63'};
+  stateRoot:'0x9e88bb437dfe24d280e4bab78716323fe4aa8c46eb55cd119129cfda62555b63'});
 const sample='0x'+pin.height.toString(16);
 const json=x=>JSON.stringify(x)+'\n';
 const parse=b=>parseBoundedJson(new TextDecoder('utf8',{fatal:true}).decode(b));
@@ -32,12 +32,12 @@ const specs=[
   ['roots','0x000f3df6d732807ef1319fb7b8bb8522d0beac02','0xf57acd40259872606d76197ef052f3d35588dadf919ee1f0e3cb9b62d3f4b02c',
     [slot(1797446124%8191),slot(1797446124%8191+8191)],['0x6b22d9ec','0x30395358e65adee0602402cce05fe23a2341112a0a3c7eed4bf356d59ba82fe0']]
 ];
-const head=h=>{
+export const head=h=>{
   const check=verifySepoliaHeader(h,{number:pin.height,hash:pin.hash,now:pin.timestamp,maxFutureSeconds:0,maxAgeSeconds:0});
   need(check.profile==='amsterdam-23'&&check.stateRoot===pin.stateRoot,'header');
   return h;
 };
-function receiptReport(header,receipts,engine){
+export function receiptReport(header,receipts,engine){
   const parsed=inspectAmsterdam(header,receipts,pin);
   const failed=parsed.filter(x=>!x.ok).length;
   const events=parsed.reduce((n,r)=>n+r.logs.length,0);

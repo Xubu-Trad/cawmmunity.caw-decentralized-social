@@ -30,7 +30,7 @@ function failure({status,signal,out,err},expected){
   assert.equal(err,'INCOMPLETE. no verified '+expected+'\n');
 }
 
-export async function shutdown(dir,files,options,at,cut){
+export async function shutdown(dir,files,options,at,cut,byHash=false){
   const {end,tip,binding,roles}=options;
   assert(Number.isSafeInteger(cut)&&cut>0&&cut<end);
   const src=unpack(files,end);
@@ -61,15 +61,22 @@ export async function shutdown(dir,files,options,at,cut){
   // Only the older part of the range remains. No terminal header, new
   // receipts or account paths can be fetched from this second source.
   const older=items=>new Map([...items].filter(([height])=>height<=cut));
-  const next=await serve({blocks:older(src.blocks),batches:older(src.batches),proofs:[]},1);
+  const next=await serve({blocks:older(src.blocks),batches:older(src.batches),proofs:[]},1,undefined,byHash);
+  const url=(byHash?'tx+':'')+next.url;
   let retained;
   try{
     const fresh=path('without-cache');
-    failure(await run('--retain',fresh,...args,next.url).done,'header '+end);
+    failure(await run('--retain',fresh,...args,url).done,'header '+end);
     const count=next.requests;
-    retained=success(await run('--retain',cache,...args,next.url).done);
-    assert.equal(next.requests-count,1+cut+older(src.batches).size);
-    assert.equal(next.counts.headers,cut);assert.equal(next.counts.proofs,0);
+    retained=success(await run('--retain',cache,...args,url).done);
+    const batches=older(src.batches);
+    const total=[...batches.values()].reduce((n,[rows])=>n+rows.length,0);
+    const extraHeads=byHash?batches.size:0;
+    const lookups=byHash?total:batches.size;
+    assert.equal(next.requests-count,1+cut+extraHeads+lookups);
+    assert.equal(next.counts.headers,cut+extraHeads);
+    assert.equal(next.counts.receipts,lookups);
+    assert.equal(next.counts.proofs,0);
     assert.equal(retained.metrics[0].header.used,end-cut);
     assert.equal(retained.metrics[0].account.used,4);
     assert.equal(retained.metrics[1].account.used,0);
@@ -98,12 +105,15 @@ export async function shutdown(dir,files,options,at,cut){
     allSourcesOfflineAtReopen:true,viewsCompared:reopened.views.size,
     names:report.names,posts:report.posts,reverted:report.failed,handoff,
     completeViewsSHA256:fingerprint(reopened),
+    ...(byHash?{secondSource:'individual receipts only',individualLookups:next.counts.receipts}:{}),
     separateAdministration:false,powerLossTested:false,...flags};
 }
 
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   try{
-    const [dir,mode,...extra]=process.argv.slice(2);
+    const [dir,task,...extra]=process.argv.slice(2);
+    const byHash=task?.startsWith('individual-');
+    const mode=byHash?task.slice('individual-'.length):task;
     let args;
     if(mode==='example'&&!extra.length)args=[...example(),7];
     else{
@@ -113,7 +123,7 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
       const points=[7,13,17,19,20,25,97,98,99,169,170];
       args=[paths.map(p=>input(p)),{end:170,tip,binding,points,roles},20,78];
     }
-    console.log(JSON.stringify(await shutdown(dir,...args),null,2));
+    console.log(JSON.stringify(await shutdown(dir,...args,byHash),null,2));
   }catch{
     console.error('INCOMPLETE. Check the source history, selected pins, fresh POSIX directory and loopback fixture.');
     process.exitCode=2;

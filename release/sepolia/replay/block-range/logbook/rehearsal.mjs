@@ -12,9 +12,19 @@ import {reader,save,Missing} from './acquire.mjs';
 import {transfer} from './verify.mjs';
 
 const tally=()=>({headers:0,receipts:0,proofs:0});
-export async function serve(records,index,beforeHeader){
+export async function serve(records,index,beforeHeader,byHash=false){
   const counts=tally();
   let requests=0;
+  const singles=new Map();
+  if(byHash){
+    for(const [n,[b]] of records.blocks){
+      const rows=records.batches.get(n)?.[0]??[];
+      for(const [i,tx] of b.transactions.entries())if(rows[i]){
+        assert(!singles.has(tx));
+        singles.set(tx,{...rows[i],transactionHash:tx});
+      }
+    }
+  }
   const server=createServer(async(req,res)=>{
     try{
       assert.equal(req.method,'POST');assert.equal(req.url,'/');
@@ -32,7 +42,10 @@ export async function serve(records,index,beforeHeader){
         if(beforeHeader)await beforeHeader(Number(params[0]));
         result=records.blocks.get(Number(params[0]))?.[0];
         if(result)counts.headers++;
-      }else if(method==='eth_getBlockReceipts'){
+      }else if(byHash&&method==='eth_getTransactionReceipt'&&params.length===1){
+        result=singles.get(params[0]);
+        if(result)counts.receipts++;
+      }else if(!byHash&&method==='eth_getBlockReceipts'){
         result=records.batches.get(Number(params[0]))?.[0];
         if(result)counts.receipts++;
       }else if(method==='eth_getProof'&&params[1]?.length===0){
@@ -51,7 +64,7 @@ export async function serve(records,index,beforeHeader){
   server.listen(0,'127.0.0.1');
   await once(server,'listening');
   const url='http://127.0.0.1:'+server.address().port;
-  return {url,rpc:reader(url),counts,index,get requests(){return requests},stop:async()=>{
+  return {url,rpc:reader(byHash?'tx+'+url:url),counts,index,get requests(){return requests},stop:async()=>{
     const closed=once(server,'close');server.close();server.closeAllConnections();await closed;
   }};
 }

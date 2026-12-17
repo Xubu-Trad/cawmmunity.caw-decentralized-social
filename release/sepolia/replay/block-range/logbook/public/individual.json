@@ -1,0 +1,41 @@
+{
+  "scope": "PUBLIC_SEPOLIA_RECEIPTS_BY_HASH",
+  "height": 12352904,
+  "hash": "0x76c98f78e23e1eb798c0cc2880065d21c1f0032d3d172a10948564f5415fffec",
+  "root": "0x4cfe4c9682cbc4b2f4de31b8dbea240c788a229e74c0c2b22869ef85e94f0ce9",
+  "receipts": 154,
+  "reverted": 14,
+  "events": 426,
+  "types": [
+    0,
+    2,
+    3,
+    4
+  ],
+  "blockGas": 107130600,
+  "receiptGas": 170552673,
+  "lookups": [
+    {
+      "source": "publicnode",
+      "first": 0,
+      "stride": 2,
+      "receipts": 77
+    },
+    {
+      "source": "tenderly",
+      "first": 1,
+      "stride": 2,
+      "receipts": 77
+    }
+  ],
+  "singleSourceFullRange": false,
+  "locallyAlteredCasesRefused": 5,
+  "readers": [
+    "JavaScript",
+    "Geth"
+  ],
+  "consensusFinality": false,
+  "transactionAssociation": false,
+  "independentFundedCustody": false,
+  "communityCAW": false
+}
