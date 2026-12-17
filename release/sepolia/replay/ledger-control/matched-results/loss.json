@@ -1,0 +1,64 @@
+{
+  "scope": "HISTORICAL_COMPARISON_ONLY",
+  "facts": [
+    {
+      "observation": "1",
+      "digest": "3a9bcea6aeb40e52c3b0ca39ca6c4a6446f0263318fb1562aba17b4ed57574c7",
+      "profiles": 77,
+      "positive": 74,
+      "positiveWithSameNameAndHolder": 60,
+      "positiveWithoutName": 14,
+      "positiveWithoutHolder": 1,
+      "conflictingNonemptyName": 0,
+      "conflictingNonemptyHolder": 0
+    },
+    {
+      "observation": "2",
+      "digest": "3a9bcea6aeb40e52c3b0ca39ca6c4a6446f0263318fb1562aba17b4ed57574c7",
+      "profiles": 77,
+      "positive": 74,
+      "positiveWithSameNameAndHolder": 60,
+      "positiveWithoutName": 14,
+      "positiveWithoutHolder": 1,
+      "conflictingNonemptyName": 0,
+      "conflictingNonemptyHolder": 0
+    },
+    {
+      "observation": "3",
+      "digest": "3a9bcea6aeb40e52c3b0ca39ca6c4a6446f0263318fb1562aba17b4ed57574c7",
+      "profiles": 77,
+      "positive": 74,
+      "positiveWithSameNameAndHolder": 60,
+      "positiveWithoutName": 14,
+      "positiveWithoutHolder": 1,
+      "conflictingNonemptyName": 0,
+      "conflictingNonemptyHolder": 0
+    }
+  ],
+  "refused": 18,
+  "failures": [
+    "missing storage batch",
+    "missing Base proof",
+    "mismatched header",
+    "later parent",
+    "whole later proof",
+    "same observation",
+    "unrelated target",
+    "wrong donor height",
+    "changed account path",
+    "reordered requests",
+    "wrong storage value",
+    "Geth / old policy",
+    "Geth / other selected block",
+    "Geth / unrelated parent",
+    "Geth / missing batch",
+    "Geth / missing path",
+    "Geth / claimed value",
+    "Geth / other header time"
+  ],
+  "restoredBatches": 5,
+  "restoredValues": 214,
+  "localChangesOnly": true,
+  "baseFinalityVerified": false,
+  "independentCommunityCawCustody": false
+}

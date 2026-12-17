@@ -2,6 +2,8 @@
 
 This is a historical control on **GilgameshCaw test deployments**. It uses no builder API, application database, search service, bridge client, wallet or private credentials. Community.CAW uses neither these accounts nor their transport for settlement. The separate [funded Community.CAW experiment](../block-range/ORDINARY.md) still needs another holder of the same range.
 
+[Three later comparisons at matching block times](MATCHED.md) also test how to replace a lost storage proof without trusting a later balance.
+
 ## What the two sources actually say
 
 | Pinned record | What we checked |

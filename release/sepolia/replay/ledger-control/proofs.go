@@ -1,4 +1,4 @@
-// Reconstruct the three headers with the repository's pinned Geth implementation.
+// Reconstruct the selected headers with the repository's pinned Geth implementation.
 // Verify each consumed account and storage path, including absence, independently.
 // Only the digest of the checked (key, value) rows leaves this process.
 package main
@@ -87,16 +87,43 @@ func main() {
 	raw, err := io.ReadAll(io.LimitReader(os.Stdin, 2<<20))
 	need(err == nil && len(raw) < 2<<20)
 	var in packet
-	need(json.Unmarshal(raw, &in) == nil && len(in.Headers) == 3 && len(in.Proofs) == 22)
+	matched := len(os.Args) == 4 && os.Args[1] == "--matched"
+	need(matched || len(os.Args) == 1)
+	need(json.Unmarshal(raw, &in) == nil && len(in.Proofs) == 22)
+	need((matched && len(in.Headers) == 4) || (!matched && len(in.Headers) == 3))
 	chosen := []hash{
 		common.HexToHash("0x704e05ead4112ad3cdbcc42c33c677962fa7d85e09c81af6cd5495b3b88d780a"),
 		common.HexToHash("0xbb06702dc83ddf5851640f0f489f48c92b38484006b50c2d39346398d0121ce8")}
+	if matched {
+		// Hashes come from the caller, never the supplied data stream.
+		for i, s := range os.Args[2:] {
+			need(chosen[i].UnmarshalText([]byte(s)) == nil && chosen[i] != (hash{}))
+		}
+		need(chosen[0] != chosen[1])
+	}
 	var roots [3]hash
+	var second, baseNumber uint64
+	var parent hash
 	for i, h := range in.Headers {
 		var block types.Header
 		var label struct{ Hash hash }
 		need(json.Unmarshal(h, &block) == nil && json.Unmarshal(h, &label) == nil)
-		need(block.Hash() == label.Hash && label.Hash == chosen[min(i, 1)])
+		need(block.Hash() == label.Hash && block.Number != nil && block.Number.IsUint64())
+		if matched {
+			switch i {
+			case 0:
+				second = block.Time
+			case 1:
+				need(block.Time == second)
+				parent, baseNumber = block.ParentHash, block.Number.Uint64()
+			case 2:
+				need(block.Time == second && block.ParentHash == parent && block.Number.Uint64() == baseNumber)
+			case 3:
+				need(label.Hash == parent && baseNumber > 0 && block.Number.Uint64() == baseNumber-1 && block.Time < second)
+				continue
+			}
+		}
+		need(label.Hash == chosen[min(i, 1)])
 		roots[i] = block.Root
 	}
 	need(roots[1] == roots[2])

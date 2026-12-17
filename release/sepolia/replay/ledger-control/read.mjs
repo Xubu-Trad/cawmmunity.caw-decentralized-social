@@ -14,7 +14,7 @@ import {l1,l2,profile,ethereumLedger,baseLedger,ids,profileKeys,l1Keys,l2Keys,
 
 const decoder=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true});
 const sha=s=>createHash('sha256').update(s).digest('hex');
-function plain(file){
+export function plain(file){
   const fd=openSync(file,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
   try{
     const st=fstatSync(fd);
@@ -84,7 +84,12 @@ export function unpack(P,A,B){
 }
 
 export function load(folder){
-  const read=s=>plain(resolve(folder,s+'.json'));
+  return inventory(s=>plain(resolve(folder,s+'.json')),l1,l2);
+}
+
+// Keep the historical three-header reader unchanged. The optional time-matched
+// control also supplies the previous Base header so Geth can verify the edge.
+export function inventory(read,l1,l2,previous){
   const headers=['ethereum','base','second'].map(c=>read(c+'-header'));
   verifySepoliaHeader(headers[0],{number:l1.height,hash:l1.hash,now:l1.timestamp,maxAgeSeconds:0,maxFutureSeconds:0});
   for(const [i,h] of headers.entries()){
@@ -107,15 +112,28 @@ export function load(folder){
     assert(table.size===keys.length);
     groups.push(table);
   }
+  if(previous!==undefined) {
+    assert.equal(l1.timestamp,l2.timestamp,'time skew');
+    assert.equal(headers[1].parentHash,previous.hash,'parent hash');
+    assert.equal(headers[2].parentHash,previous.hash,'second parent');
+    assert.equal(Number(previous.number),l2.height-1,'parent height');
+    assert(Number(previous.timestamp)<l2.timestamp,'not first block in second');
+    headers.push(previous);
+  }
   return {headers,proofs,groups};
 }
 export function inspect(folder,engine){
-  const {headers,proofs,groups}=load(folder);
+  return replay(load(folder),engine,l1,l2);
+}
+
+export function replay({headers,proofs,groups},engine,l1,l2){
+  assert(headers.length===3 || headers.length===4);
   const slots=groups.reduce((n,m)=>n+m.size,0);
   const records=unpack(...groups);
   const lines=groups.flatMap(g=>Array.from(g,([key,value])=>key+' '+value+'\n')).join('');
   const digest=sha(lines);
-  const raw=execFileSync(resolve(engine),[],{env:{},input:JSON.stringify({headers,proofs}),
+  const args=headers.length===4?['--matched',l1.hash,l2.hash]:[];
+  const raw=execFileSync(resolve(engine),args,{env:{},input:JSON.stringify({headers,proofs}),
     timeout:30000,maxBuffer:4096,killSignal:'SIGKILL',stdio:['pipe','pipe','pipe']});
   assert.equal(raw.toString(),digest+'\n','Geth must reproduce all header and trie commitments');
   const count=fn=>records.filter(fn).length;
