@@ -1,5 +1,7 @@
 # Can an ordinary archive recover a funded username?
 
+**Check a specific block.** [Compare the receipt history with the name’s funded account](RECONCILIATION.md) using only its selected storage proofs. On a restart, count new activity from the last checked block. Rebuild the count when the branch changes.
+
 A reader can now choose the name **after** acquiring hash-only blocks, block receipts and four terminal account proofs. No social index, builder service, wallet, transaction body or preselected username is needed. The reader restores who held the name **when a post was written**, even if the current holder has changed.
 
 **Result on 17 December 2026 UTC.** Both local histories matched, with all five original services stopped. We retained the source data ourselves and projected the block and receipt responses from those histories. Another operator has not yet demonstrated possession of matching archives and separately authenticated tips. An available download or successful example cannot establish that.

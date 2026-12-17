@@ -1,0 +1,46 @@
+{
+  "scope": "OFFLINE_LOCAL_RECONCILIATION",
+  "answers": [
+    {
+      "height": 97,
+      "accounts": 2,
+      "actualBlockTimeChecked": true,
+      "source": "TRIAL_PATHS",
+      "retainedZeroRecords": 2,
+      "incoming": 3,
+      "outgoing": 6,
+      "newlyReceived": null,
+      "selectedPathsMatched": true,
+      "missingRegistryRejected": true,
+      "priorStateAtNewPoint": "NO_PRIOR_POINT",
+      "samePositionRepeated": true,
+      "duplicateNotices": 0
+    },
+    {
+      "height": 170,
+      "accounts": 2,
+      "actualBlockTimeChecked": true,
+      "source": "TRIAL_PATHS",
+      "retainedZeroRecords": 7,
+      "incoming": 3,
+      "outgoing": 6,
+      "newlyReceived": 0,
+      "selectedPathsMatched": true,
+      "missingRegistryRejected": true,
+      "priorStateAtNewPoint": "REJECTED",
+      "samePositionRepeated": true,
+      "duplicateNotices": 0
+    }
+  ],
+  "creditRebuiltFromReceipts": true,
+  "accountPathsProjectedLocally": true,
+  "comparedToEarlierExecution": true,
+  "wallTimeUsed": false,
+  "networkRequired": false,
+  "transactionReplay": false,
+  "transactionAssociation": false,
+  "publicFinality": false,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "signingAuthorityRecovered": false
+}
