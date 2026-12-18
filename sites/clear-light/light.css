@@ -1,0 +1,25 @@
+/* Let the darker side end just beyond the translated text column.
+   Both landscapes keep the artwork and their individual colour. */
+@media (width > 800px) {
+  html:not([data-reading]) body[data-entrance] #main:not(.reading) :is(.mast,.hero) {
+    --letter-edge:calc(7.6% + min(42vw,42rem));
+    --letter-ink:4 10 15;
+  }
+  html[data-theme=ryoshi]:not([data-reading]) body[data-entrance] #main:not(.reading) :is(.mast,.hero) {
+    --letter-ink:9 8 12;
+  }
+  @media (max-width:1040px) {
+    html:not([data-reading]) body[data-entrance] #main:not(.reading) :is(.mast,.hero) {
+      --letter-edge:57.5%;
+    }
+  }
+  html:not([data-reading]) body[data-entrance] #main:not(.reading) :is(.hero,.mast) .scene::before {
+    background:
+      linear-gradient(90deg, rgb(var(--letter-ink)/.96),rgb(var(--letter-ink)/.8) 20%,
+        rgb(var(--letter-ink)/.765) calc(var(--letter-edge) - 6%),
+        rgb(var(--letter-ink)/.75) var(--letter-edge),
+        rgb(var(--letter-ink)/.32) calc(var(--letter-edge) + 9%),
+        rgb(var(--letter-ink)/.07) calc(var(--letter-edge) + 18%), transparent calc(var(--letter-edge) + 27%)),
+      linear-gradient(0deg,var(--night),transparent 24%,transparent 87%,#060c1136);
+  }
+}
