@@ -60,9 +60,10 @@ func (db nodes) prove(root common.Hash, key []byte) ([]byte, []hexutil.Bytes) {
 }
 
 type server struct {
-	blocks     map[hexutil.Uint64]json.RawMessage
-	hash, root common.Hash
-	db         nodes
+	allowTrialZero bool
+	blocks         map[hexutil.Uint64]json.RawMessage
+	hash, root     common.Hash
+	db             nodes
 }
 
 func load() *server {
@@ -75,7 +76,9 @@ func load() *server {
 	input, err := io.ReadAll(io.LimitReader(os.Stdin, (8<<20)+1))
 	require(err == nil && len(input) > 0 && len(input) <= 8<<20)
 	decode(input, &source)
-	s := &server{blocks: make(map[hexutil.Uint64]json.RawMessage)}
+	permit := len(os.Args) == 2 && os.Args[1] == "--local-zero-v1"
+	require(len(os.Args) == 1 || permit)
+	s := &server{blocks: make(map[hexutil.Uint64]json.RawMessage), allowTrialZero: permit}
 	if len(source.Blocks) > 0 {
 		require(len(source.Header) == 0 && len(source.Tables) == 0 && len(source.Nodes) == 0)
 		for _, raw := range source.Blocks {
@@ -110,7 +113,7 @@ func load() *server {
 			k, err := hexutil.Decode(pair[0])
 			require(err == nil && len(k) == 32 && bytes.Compare(prior, k) < 0)
 			value, err := hexutil.DecodeBig(pair[1])
-			require(err == nil && value.Sign() > 0)
+			require(err == nil && (value.Sign() > 0 || s.allowTrialZero))
 			leaf, err := rlp.EncodeToBytes(value)
 			require(err == nil)
 			require(tree.Update(k, leaf) == nil)
@@ -143,7 +146,7 @@ func (s *server) proof(params []json.RawMessage) obj {
 		data, path := s.db.prove(a.Root, slot[:])
 		value := new(big.Int)
 		if data != nil {
-			require(rlp.DecodeBytes(data, value) == nil && value.Sign() > 0)
+			require(rlp.DecodeBytes(data, value) == nil && (value.Sign() > 0 || s.allowTrialZero))
 		}
 		proofs = append(proofs, obj{"key": slot, "value": hexutil.EncodeBig(value), "proof": path})
 	}

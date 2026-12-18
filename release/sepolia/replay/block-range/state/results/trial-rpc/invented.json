@@ -1,0 +1,49 @@
+{
+  "scope": "INVENTED_RETAINED_ZERO",
+  "sameOperator": true,
+  "comparedWithEarlierExecution": false,
+  "separateCustody": "NOT_RUN",
+  "status": "INCOMPLETE_HISTORY",
+  "tipIndependentlyAuthenticated": false,
+  "builderContacted": false,
+  "archiveProcessesOverlap": false,
+  "allSourcesStoppedBeforeFinalRead": true,
+  "records": [
+    {
+      "point": 12,
+      "headers": 1,
+      "strategy": "start",
+      "views": [
+        {
+          "rounds": 2,
+          "queriesAnswered": 4,
+          "keys": 13,
+          "missingRegistryKeys": 2,
+          "retainedLeaves": 1,
+          "refusedMissingRegistry": true,
+          "ordinaryRejectedRawAndTagged": true,
+          "checkedOffline": true,
+          "matchedCompleteStorage": true
+        }
+      ]
+    },
+    {
+      "point": 12,
+      "headers": 1,
+      "strategy": "compact",
+      "views": [
+        {
+          "rounds": 2,
+          "queriesAnswered": 4,
+          "keys": 11,
+          "missingRegistryKeys": 2,
+          "retainedLeaves": 1,
+          "refusedMissingRegistry": true,
+          "ordinaryRejectedRawAndTagged": true,
+          "checkedOffline": true,
+          "matchedCompleteStorage": true
+        }
+      ]
+    }
+  ]
+}

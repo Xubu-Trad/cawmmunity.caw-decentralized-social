@@ -2,6 +2,8 @@
 
 A reader can collect evidence from a local archive, stop, and continue against another one. The only inputs retained from an archive are checked header fields and verified proof results. Recovering balances does not prove how a name changed hands. Every successful view says **INCOMPLETE_HISTORY**.
 
+The two historical rehearsals retained nonstandard zero leaves. Their [separate offline diagnostic](TRIAL-RPC.md) is limited to those local fixtures. Never use it as a fallback for a failed ordinary proof.
+
 ## What the reader trusts
 
 Bring the end height and its independently authenticated hash, the intended point, the program binding and the [four roles in order](HOLDINGS.md#with-an-ordinary-archive-of-a-matching-trial). Check the implementations and layout before interpreting amounts. Use only matching test data. An endpoint cannot replace the pins or choose a fallback block. The chain ID check is a routing check. A person can run many endpoints.

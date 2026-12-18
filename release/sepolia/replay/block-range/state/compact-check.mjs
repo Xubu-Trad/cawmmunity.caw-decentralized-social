@@ -18,7 +18,7 @@ const encode=v=>Buffer.from(JSON.stringify(v)+'\n');
 // An invented one-header accounting fixture. Reuse the existing example's
 // four program labels and header format only. Make an all-new state root.
 // This is a state-only exercise. There is no matching event log or execution.
-export function unbonded() {
+export function unbonded({retainZero=false}={}) {
   const [,headers,,original]=JSON.parse(read('after.json'));
   const header=headers.at(-1),name='ash';
   const token=data(hash(Buffer.from(name)),32);
@@ -33,6 +33,7 @@ export function unbonded() {
       cell(mapping(token,4n),9n),cell(word(5n),790n)],
     [cell(word(0n),5n)]
   ];
+  if(retainZero)cells[2].push(cell(word(6n),0n)); // Legacy trial fixture only.
   const nodes=[];
   const record=node=>{const bytes=rlp(node);nodes.push('0x'+bytes.toString('hex'));return hash(bytes);};
   const accounts=roles.map(([address,program],i)=>{
