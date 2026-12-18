@@ -1,0 +1,112 @@
+{
+  "scope": "INVENTED_GETH_TRIE_FIXTURE",
+  "sameOperator": true,
+  "independentArchiveCustody": "NOT_RUN",
+  "checkpointIndependentlyAuthenticated": false,
+  "completeHistory": false,
+  "status": "INCOMPLETE_HISTORY",
+  "freshReaders": true,
+  "allSourcesStoppedForFinalRead": true,
+  "rows": [
+    {
+      "strategy": "start",
+      "headersOnDisk": 1,
+      "rounds": 1,
+      "proofResponses": 4,
+      "slots": 13,
+      "bytes": 8219,
+      "missingStateRejected": true,
+      "offlineMatched": true
+    },
+    {
+      "strategy": "compact",
+      "headersOnDisk": 1,
+      "rounds": 1,
+      "proofResponses": 4,
+      "slots": 11,
+      "bytes": 7466,
+      "missingStateRejected": true,
+      "offlineMatched": true
+    },
+    {
+      "strategy": "start",
+      "headersOnDisk": 2,
+      "rounds": 2,
+      "proofResponses": 5,
+      "slots": 16,
+      "bytes": 18304,
+      "missingStateRejected": true,
+      "offlineMatched": true
+    },
+    {
+      "strategy": "compact",
+      "headersOnDisk": 2,
+      "rounds": 3,
+      "proofResponses": 6,
+      "slots": 16,
+      "bytes": 18304,
+      "missingStateRejected": true,
+      "offlineMatched": true
+    },
+    {
+      "strategy": "start",
+      "headersOnDisk": 2,
+      "rounds": 2,
+      "proofResponses": 5,
+      "slots": 17,
+      "bytes": 20123,
+      "missingStateRejected": true,
+      "offlineMatched": true
+    },
+    {
+      "strategy": "compact",
+      "headersOnDisk": 2,
+      "rounds": 3,
+      "proofResponses": 6,
+      "slots": 17,
+      "bytes": 20123,
+      "missingStateRejected": true,
+      "offlineMatched": true
+    },
+    {
+      "strategy": "start",
+      "headersOnDisk": 1,
+      "rounds": 2,
+      "proofResponses": 5,
+      "slots": 16,
+      "bytes": 18304,
+      "missingStateRejected": true,
+      "offlineMatched": true
+    },
+    {
+      "strategy": "compact",
+      "headersOnDisk": 1,
+      "rounds": 3,
+      "proofResponses": 6,
+      "slots": 16,
+      "bytes": 18304,
+      "missingStateRejected": true,
+      "offlineMatched": true
+    },
+    {
+      "strategy": "start",
+      "headersOnDisk": 1,
+      "rounds": 2,
+      "proofResponses": 5,
+      "slots": 17,
+      "bytes": 20123,
+      "missingStateRejected": true,
+      "offlineMatched": true
+    },
+    {
+      "strategy": "compact",
+      "headersOnDisk": 1,
+      "rounds": 3,
+      "proofResponses": 6,
+      "slots": 17,
+      "bytes": 20123,
+      "missingStateRejected": true,
+      "offlineMatched": true
+    }
+  ]
+}

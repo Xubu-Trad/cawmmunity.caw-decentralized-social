@@ -24,6 +24,8 @@ node "$s/combine-check.mjs"
 
 The 11-key start still took three rounds for each staked example against two with the default. This reduces offline handoff size in those examples. It does not save any upstream requests. Other encodings and other proof shapes can change the sizes. There is no fee or gas claim.
 
+[Collect, pack and reopen locally](REFILL.md) to use the same checks with a replacement archive after an interruption.
+
 ## Local handoff
 
 Use the [independent inputs and precautions](HOLDINGS.md) first. Retain original responses as evidence. These files reveal selected paths and could identify the account. Keep them private. Use fresh output names and check for successful exit before moving a file.
