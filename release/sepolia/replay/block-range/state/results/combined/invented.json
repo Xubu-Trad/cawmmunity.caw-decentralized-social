@@ -1,0 +1,115 @@
+{
+  "scope": "PUBLIC_INVENTED_EXAMPLES",
+  "status": "INCOMPLETE_HISTORY",
+  "completeHistory": false,
+  "externalCustody": "NOT_RUN",
+  "networkSavingsMeasured": false,
+  "cases": [
+    {
+      "normal": {
+        "rounds": 1,
+        "inputRecords": 4,
+        "outputRecords": 4,
+        "storagePaths": 13,
+        "duplicatePaths": 0,
+        "inputBytes": 8219,
+        "outputBytes": 8219
+      },
+      "compact": {
+        "rounds": 1,
+        "inputRecords": 4,
+        "outputRecords": 4,
+        "storagePaths": 11,
+        "duplicatePaths": 0,
+        "inputBytes": 7466,
+        "outputBytes": 7466
+      },
+      "equalBundle": false
+    },
+    {
+      "normal": {
+        "rounds": 2,
+        "inputRecords": 5,
+        "outputRecords": 4,
+        "storagePaths": 16,
+        "duplicatePaths": 0,
+        "inputBytes": 19106,
+        "outputBytes": 18304
+      },
+      "compact": {
+        "rounds": 3,
+        "inputRecords": 6,
+        "outputRecords": 4,
+        "storagePaths": 16,
+        "duplicatePaths": 0,
+        "inputBytes": 19908,
+        "outputBytes": 18304
+      },
+      "equalBundle": true
+    },
+    {
+      "normal": {
+        "rounds": 2,
+        "inputRecords": 5,
+        "outputRecords": 4,
+        "storagePaths": 17,
+        "duplicatePaths": 0,
+        "inputBytes": 20925,
+        "outputBytes": 20123
+      },
+      "compact": {
+        "rounds": 3,
+        "inputRecords": 6,
+        "outputRecords": 4,
+        "storagePaths": 17,
+        "duplicatePaths": 0,
+        "inputBytes": 21727,
+        "outputBytes": 20123
+      },
+      "equalBundle": true
+    },
+    {
+      "normal": {
+        "rounds": 2,
+        "inputRecords": 5,
+        "outputRecords": 4,
+        "storagePaths": 16,
+        "duplicatePaths": 0,
+        "inputBytes": 19106,
+        "outputBytes": 18304
+      },
+      "compact": {
+        "rounds": 3,
+        "inputRecords": 6,
+        "outputRecords": 4,
+        "storagePaths": 16,
+        "duplicatePaths": 0,
+        "inputBytes": 19908,
+        "outputBytes": 18304
+      },
+      "equalBundle": true
+    },
+    {
+      "normal": {
+        "rounds": 2,
+        "inputRecords": 5,
+        "outputRecords": 4,
+        "storagePaths": 17,
+        "duplicatePaths": 0,
+        "inputBytes": 20925,
+        "outputBytes": 20123
+      },
+      "compact": {
+        "rounds": 3,
+        "inputRecords": 6,
+        "outputRecords": 4,
+        "storagePaths": 17,
+        "duplicatePaths": 0,
+        "inputBytes": 21727,
+        "outputBytes": 20123
+      },
+      "equalBundle": true
+    }
+  ],
+  "viewsRechecked": 10
+}

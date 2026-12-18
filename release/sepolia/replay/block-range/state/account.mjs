@@ -1,5 +1,6 @@
 // Deliberately separate from the complete reader. Never run in response to an
 // error from the post, receipt, full-history, or execution readers.
+import {parseBoundedJson} from '../../../../../public/bounded-json.mjs';
 import {pathToFileURL} from 'node:url';
 import {inspectEthereumStateProof,inspectTrieProof} from '../../../../../reference/ethereum-state-proof.mjs';
 import {chain,data,hash,need,tuple} from './trie.mjs';
@@ -50,7 +51,7 @@ function rows(raws,visit){
       const s=text.slice(at,i<0?text.length:i).replace(/\r$/,'');
       at=i<0?text.length:i+1;
       need(s.length&&s.length<=192*1024&&++records<=512,'record bounds');
-      const line=JSON.parse(s);
+      const line=parseBoundedJson(s,192*1024);
       if(line?.jsonrpc!==undefined){
         need(line.jsonrpc==='2.0'&&Object.hasOwn(line,'result')&&!Object.hasOwn(line,'error'),'rpc');
         visit(line.result);
@@ -80,7 +81,7 @@ export function fromTrialProofs(headers,roles,raws,pins) {
 
 // Exported for the offline request planner. This returns no view. Its getters
 // still throw when a required, independently verifiable slot is missing.
-function inspectParts(headers,roles,raws,pins,trial) {
+function inspectParts(headers,roles,raws,pins,trial,checkedRows) {
   verifyRoles(roles,pins.binding);
   const {from,root}=checkpoint(headers,pins);
   need(from.copies.length===0,'headers only');
@@ -104,6 +105,7 @@ function inspectParts(headers,roles,raws,pins,trial) {
     const keys=line.storageProof.map(s=>keyOf(s.key));
     const claim=inspectEthereumStateProof(line,{stateRoot:root,address:line.address,storageKeys:keys});
     need(claim.proofVerified&&claim.accountExists&&claim.codeHash===target.code,'program proof');
+    if(checkedRows)checkedRows.push(line);
     target.root=claim.storageHash;
     for(const {key,value} of claim.storage)add(target,key,BigInt(value));
   });
@@ -127,6 +129,15 @@ function inspectParts(headers,roles,raws,pins,trial) {
   });
   return {access,from,count,zeros:oldZeros.length,missing,
     completeRoles:[...targets.values()].every(role=>!!role.root)};
+}
+
+// For transport and local consolidation only. Unlike verifiedPaths this
+// accepts deliberately partial sets. No values are returned until the
+// complete supplied set has passed verification under the same root.
+export function checkedProofRows(headers,roles,raws,pins) {
+  const verified=[];
+  const {count}=inspectParts(headers,roles,raws,pins,false,verified);
+  return {verified,count};
 }
 
 export function verifiedPaths(headers,roles,raws,pins,trial=false) {
@@ -164,13 +175,22 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
       need(['proofs','trial-paths'].includes(mode)&&limit>=2&&limit<files.length-1&&files.lastIndexOf('--')===limit,'arguments');
       const raw=input(files[0]);
       need(raw.length<=2048,'roles');
-      const roles=JSON.parse(raw.toString('utf8'));
+      const roles=parseBoundedJson(new TextDecoder('utf-8',{fatal:true}).decode(raw));
       const reader=mode==='proofs'?fromProofs:fromTrialProofs;
       privateResult(reader(take(files.slice(limit+1)),roles,take(files.slice(1,limit)),pins));
     }
   }catch(err){
-    const safe=/^(missing (?:header|storage at) [0-9]{1,4}|missing holding path|exclude publications)$/.test(err.message);
-    console.error('INCOMPLETE. '+(safe?err.message:'Check held proofs, external pins, selected point and local name.'));
+    const mode=process.argv[2];
+    const plan=mode==='trial-paths'?'trial-repair':mode==='proofs'?'repair':null;
+    const gap=err.message==='unproven role'||err.message==='missing holding path';
+    const safe=/^(missing (?:header|storage at) [0-9]{1,4}|exclude publications)$/.test(err.message);
+    // Only name a repair route for missing evidence, never for a bad proof.
+    // Do not interpolate any path, selection, selector or pin from the request.
+    const detail=gap&&plan
+      ? (err.message==='unproven role'?'Missing account proof':'Missing storage proof')+
+        '. Run plan.mjs '+plan+' with the same block, pins and retained replies. Then verify again.'
+      : safe ? err.message : 'Check held proofs, external pins, selected point and local name.';
+    console.error('INCOMPLETE. '+detail);
     process.exitCode=1;
   }
 }

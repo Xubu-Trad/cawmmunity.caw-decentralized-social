@@ -11,6 +11,8 @@
 
 The first option stays the default. The second can save data when there is no active stake. For a staked name, it usually costs another round and a repeated account witness. This comparison establishes no universal minimum.
 
+After collecting responses, [pack and recheck repeated account proofs](COMBINE.md) for another reader. This can reduce the size of the handoff without changing the request strategy.
+
 ## Using the smaller first request
 
 Follow the [holdings instructions](HOLDINGS.md) to obtain the trusted end, program binding, role list and header responses. Work only on a local trial, using a private directory. These commands produce request files offline. An archive operator supplies the corresponding answers.
