@@ -191,7 +191,7 @@ if __name__=='__main__':
     p.add_argument('--presets',nargs='+',choices=presets,default=presets)
     args=p.parse_args()
     pair=json.loads((args.release/'release.json').read_text())
-    assert pair['edition'] in ('Reading 15 · The Outer Frame','Reading 16 · In Clear Light')
+    assert pair['edition'] in ('Reading 15 · The Outer Frame','Reading 16 · In Clear Light','Reading 16.1 · In Clear Light')
     pins={r['domain'].split('.')[-1]:r['worker'] for r in pair['sites']}
     assert len(pins)==2
     assert all(300<=w<=2560 for w in args.widths)

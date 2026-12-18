@@ -7,7 +7,7 @@ home=Path(sys.argv[1])
 out=Path(sys.argv[2])
 out.mkdir(parents=True,exist_ok=False)
 target=json.loads((home/'release.json').read_text())
-assert target['revision']!='preview' and target['edition']=='Reading 16 · In Clear Light'
+assert target['revision']!='preview' and target['edition'] in ('Reading 16 · In Clear Light','Reading 16.1 · In Clear Light')
 report=dict(stamp=target['stamp'],utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
             source='Fresh contexts, HTTPS only, no login. Emulated sizes, no physical device or Safari claim.',views=[],complete=False)
 modes={'phone':('webkit',390,844),'tablet':('webkit',820,1180),'landscape':('webkit',1180,820),'desktop':('firefox',1440,900)}
@@ -58,7 +58,7 @@ def test(browser,engine,w,h,mode,suffix):
         a=p.goto(origin+r,wait_until='domcontentloaded')
         row['status']=a.status
         assert a.status==200 and p.url.startswith(origin)
-        ok('Reading 16',p.locator('meta[name="caw-version"]').get_attribute('content')==target['stamp'])
+        ok(target['edition'],p.locator('meta[name="caw-version"]').get_attribute('content')==target['stamp'])
         p.locator('#gate[data-ready=true]').wait_for()
         p.locator('#caw-intro').wait_for(state='hidden')
         p.evaluate('document.fonts.ready')

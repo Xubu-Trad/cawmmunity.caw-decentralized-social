@@ -7,7 +7,7 @@ const pw=createRequire(import.meta.url)('playwright');
 const [root,out,...names]=process.argv.slice(2);
 assert(root&&out&&names.length);
 const {stamp,revision,edition}=JSON.parse(readFileSync(join(root,'release.json')));
-assert(edition==='Reading 16 · In Clear Light' && /^[a-f0-9]{40}$/.test(revision));
+assert(['Reading 16 · In Clear Light','Reading 16.1 · In Clear Light'].includes(edition) && /^[a-f0-9]{40}$/.test(revision));
 assert(stamp===edition+' · '+revision.slice(0,10)+' · 2026-12-18');
 const measure=async ({width,key,lang})=>{
     await document.fonts.ready;
@@ -93,7 +93,7 @@ async function test(browser,spec,n){
     await page.locator('#gate[data-ready=true]').waitFor();
     await page.locator('#caw-intro').waitFor({state:'hidden'});
     await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(480);
-    stage('Reading 16');await inspect('vale','en');await shot('home');
+    stage(edition);await inspect('vale','en');await shot('home');
     if(n==='tech'){
       for(const path of ['#journal/profile','#journal','#boards/feed']){
         const event=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/flock'&&r.request().method()==='GET',{timeout:70000});

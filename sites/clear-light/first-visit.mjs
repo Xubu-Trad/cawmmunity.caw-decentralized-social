@@ -7,7 +7,7 @@ import {join} from 'node:path';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const [root,out]=process.argv.slice(2);
 const {revision,edition,stamp}=JSON.parse(readFileSync(join(root,'release.json')));
-assert.equal(edition,'Reading 16 · In Clear Light');
+assert(['Reading 16 · In Clear Light','Reading 16.1 · In Clear Light'].includes(edition));
 assert(/^[0-9a-f]{40}$/.test(revision)&&stamp===edition+' · '+revision.slice(0,10)+' · 2026-12-18');
 mkdirSync(out);
 const site='https://cawmmunity.tech';

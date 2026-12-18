@@ -1,0 +1,10 @@
+/* Reserve the first screen until the response is ready. The links
+   following the feed must not become the scroll anchor on arrival. */
+#main.reading .reader > .commons:has(> [data-msg="feed.loading"]) {
+  min-block-size:100vh;
+  min-block-size:100svh;
+}
+
+/* On direct fragment arrival keep the theme and language controls above
+   both reader headings. Do not override manual scroll or Back restoration. */
+#main.reading > :is(#journal,#boards).reader {scroll-margin-block-start:12rem}
