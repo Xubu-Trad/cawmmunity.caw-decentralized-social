@@ -39,10 +39,22 @@ node "$p/ancestry.mjs" "$periods" "$p/points" > "$out/chain.json"
 for n in 12332195 12333044; do
   node "$p/plan.mjs" "$n" "$archive/$n" > "$out/plan-$n.json"
 done
+# With the reference Ethrex binary
 node "$p/reproduce.mjs" "$periods" "$observer" "$archive" files > "$out/observed.json"
 ~~~
 
-A different, independently reviewed Ethrex build may require `--operator-reviewed-binary` followed by the approved local digest at the end of the last command. Keep both digests and any mismatches. Do not silently replace the reference. Compare every observation with [the example report](result.json). An alternate set of paths may produce a different input SHA-256. Compare the decoded data, local results and roots before attributing such a difference to serialization. The program checks an empty first source, both lookups, receipt counts, before and after account evidence and [negative cases](controls.mjs). A request for an absent or ambiguous intent must remain unresolved. An unreadable archive reports the first missing stage and height for that attempt, without recording home directories or the selected sender. Keep those diagnostics even if the next source works. Commands are read-only with respect to the chain.
+**For a different, independently reviewed Ethrex build**, replace the final command with the following one. The reviewing operator supplies `APPROVED_SHA256` independently. It must equal the separately configured `CAW_ETHREX_SHA256`. Never set either value from an unreviewed local binary, a reply, the archive or a measurement report.
+
+~~~sh
+node "$p/reproduce.mjs" "$periods" "$observer" "$archive" files \
+  --operator-reviewed-binary "$APPROVED_SHA256" > "$out/observed.json"
+~~~
+
+After [WD-27’s report](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/96#issuecomment-7827397501), the command validates the observer checkout, approval and executable **before** scanning history. A rejected approval and an unreadable or changed executable have separate errors. Execution still checks the pinned binary bytes again. A failed command leaves no valid report. Keep stderr and the exit code. Run `node "$p/check-review.mjs" "$observer"` to exercise the refusal cases with the pinned observer and reference binary. No replay or network is needed for that check.
+
+On 18 December 2026 the offline check accepted the default and explicit reference selections and rejected 12 invalid cases. The 11 portable tests passed. Replaying both historical inputs from the restored directories with the reference build on Linux produced the [same report](result.json) byte for byte (SHA-256 `4e1fa4ee4363f83ed1aab1cb70b568e9b7dad6ac94c0ec0710b0bdb150d9930a`). The 222 receipts include seven reversions. These local checks reuse the original public inputs and shared dictionary. They establish neither a trusted starting point nor independent custody.
+
+Keep both digests and any mismatches. Do not silently replace the reference. Compare every observation with [the example report](result.json). An alternate set of paths may produce a different input SHA-256. Compare the decoded data, local results and roots before attributing such a difference to serialization. The program checks an empty first source, both lookups, receipt counts, before and after account evidence and [negative cases](controls.mjs). A request for an absent or ambiguous intent must remain unresolved. An unreadable archive reports the first missing stage and height for that attempt, without recording home directories or the selected sender. Keep those diagnostics even if the next source works. Commands are read-only with respect to the chain.
 
 ### What was removed in the rehearsal
 
@@ -68,7 +80,10 @@ The two payloads were read from ChainSafe's public Lodestar Sepolia service. The
 mkdir -m 700 "$out/examples"
 node "$p/prestate.mjs" --online 12332195 panda "$out/examples/12332195-panda"
 node "$p/prestate.mjs" --online 12333044 thirdweb "$out/examples/12333044-thirdweb"
+# With the reference binary
 node "$p/reproduce.mjs" "$periods" "$observer" "$out/examples" examples > "$out/observed-examples.json"
+# Alternative for the independently reviewed build only
+# node "$p/reproduce.mjs" "$periods" "$observer" "$out/examples" examples --operator-reviewed-binary "$APPROVED_SHA256" > "$out/observed-examples.json"
 ~~~
 
 These examples retain source labels in `origin.json`. In `files` mode those labels are neither required nor credited. A source label does not establish independence. This exercise reuses pinned control heights, committee evidence and comparison values. For an independent result, document how trust was established, select a recent checkpoint separately, obtain independent historical responses and preserve the first unavailable input. Record what survived the loss of a browser, original relay, service or machine, and which alternative operator held each piece of data. No deployment, signing, payment, new grant or public acceptance is involved.

@@ -9,7 +9,7 @@ import {snapshot} from '../independent/acquire.mjs';
 import {blocks} from './ancestry.mjs';
 import {search,describeFailure} from './search.mjs';
 import {positions} from './positions.mjs';
-import {measure} from './measure.mjs';
+import {measure,preflight,reviewDiagnostic} from './measure.mjs';
 import {headerControls,stateControls} from './controls.mjs';
 
 const points=fileURLToPath(new URL('points/',import.meta.url));
@@ -47,6 +47,8 @@ export function sameObservation(row,account,gas){
 // insists on a missing first copy, and checks the recorded success and revert.
 export async function reproduce(periods,observer,archive,profile,args=[],progress=()=>{}){
   assert.ok(profile==='files' || profile==='examples');
+  progress('observer checkout and Ethrex review pin');
+  await preflight(observer,args);
   const records=decode(snapshot(selectors,1024));
   const missing=mkdtempSync(join(tmpdir(),'caw-empty-'));
   try{
@@ -92,7 +94,7 @@ if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta
     console.log(JSON.stringify(result,null,2));
   }catch(err){
     for(const step of describeFailure(err))console.error(JSON.stringify(step));
-    console.error('INCOMPLETE. Keep the last attempted phase and inspect each command separately. Do not resend.');
+    console.error(reviewDiagnostic(err)??'INCOMPLETE. Keep the last attempted phase and inspect each command separately. Do not resend.');
     process.exitCode=1;
   }
 }
