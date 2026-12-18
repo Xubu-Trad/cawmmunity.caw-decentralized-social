@@ -1,0 +1,232 @@
+{
+  "revision": "269598db3915c4a3ae12e79e2d8f4f32befe12cc",
+  "scope": "Local copies and fabricated hosting identities. No provider access, production database or physical-device tests.",
+  "profileSwitch": [
+    {
+      "version": "15",
+      "accounts": 2,
+      "bothUnregistered": true,
+      "presenceAfterSwitch": 200,
+      "formAfterSwitch": 200,
+      "localWrites": 1
+    },
+    {
+      "version": "16",
+      "accounts": 2,
+      "bothUnregistered": true,
+      "presenceAfterSwitch": 409,
+      "formAfterSwitch": 409,
+      "localWrites": 0,
+      "sameAccount": 200
+    }
+  ],
+  "server": [
+    "a visit never opts into an existing host identity",
+    "explicit sign-in reads only the current host user and returns a public profile",
+    "no authorization comes from storage or the public account number",
+    "changed account suppresses the previous view and blocks every mutation before reading form data",
+    "a public, old, unbound or unrelated origin write cannot persist",
+    "registration, signed-out and registered visitors remain distinct",
+    "an active matching author retains ordinary write ability",
+    "prior pages have to reload before resuming a profile or editing after upgrade",
+    "an account without a profile cannot inherit a different visitor’s unfinished form",
+    "the extra check cannot authenticate, identify a public visitor or survive an unrelated sign-in",
+    "mismatched context stops every subsequent account action before SQL"
+  ],
+  "browserIsolation": {
+    "engineChecks": [
+      [
+        "chromium",
+        "145.0.7632.6",
+        [
+          1440,
+          900
+        ],
+        34
+      ],
+      [
+        "webkit",
+        "26.0",
+        [
+          390,
+          844
+        ],
+        34
+      ],
+      [
+        "firefox",
+        "146.0.1",
+        [
+          820,
+          1180
+        ],
+        34
+      ]
+    ],
+    "assertions": [
+      "Two distinct profiles and a third signed-out browser",
+      "Guest account heading is a sign-in invitation",
+      "Public boards remain available",
+      "Public profile has attribution without private controls",
+      "Uninitiated tab stays public even with an active host login",
+      "Old saved preference is removed and cannot reopen the editor",
+      "A return with a valid host login has no editor before a local choice",
+      "Dismissing the choice stays public across reload",
+      "An intentional post is accepted from the active fictional author",
+      "Draft survives same-owner navigation",
+      "A delayed native sign-out does not start another feed request",
+      "Sign-out removes prior owner controls and draft on an open sibling tab",
+      "Other independent browser stays signed in",
+      "Returning visitor never inherits a previous draft",
+      "Account change on the same device removes the stale editor",
+      "Old draft could not publish as the replacement user",
+      "Pending presence check masks member controls",
+      "A failed recheck remains masked",
+      "Same verified user can resume after reconnect",
+      "Closing the restored editor returns to its action",
+      "Removed editors and drafts before storing a history entry",
+      "A restored page starts as a guest without reopening the editor",
+      "Fresh tab and third browser are still guests",
+      "Canceled sign-out clears the page and stays quiet",
+      "Explicit return after cancellation opens the public view",
+      "Unannounced switch between two people without a profile stops a save",
+      "The second newcomer received neither the name nor the unfinished bio",
+      "A recheck closes the first visitor’s blank profile after an identity change",
+      "The same newcomer can register and keep using their own profile",
+      "No view comparison persisted on the client",
+      "No profile, provider identifier, bio or draft written to persistent browser storage",
+      "No profile, provider identifier, bio or draft written to persistent browser storage",
+      "No profile, provider identifier, bio or draft written to persistent browser storage",
+      "No browser script errors"
+    ]
+  },
+  "windows": {
+    "regular": {
+      "source": "One local machine, separate empty Chrome and Edge profiles, loopback fictional users. No third-party account or physical device test.",
+      "checks": [
+        "An independently launched regular profile is a guest during a Chrome sign-in",
+        "A fresh document in the first regular profile is a guest even with a valid host sign-in",
+        "Independent profiles still have their own editor after a fresh read",
+        "Simultaneous private browsing sees the guest controls",
+        "Back after sign-out cannot restore a member editor",
+        "Chrome sign-out leaves the separate Edge reader signed in",
+        "The same fictional reader can deliberately sign in twice",
+        "Signing out in Edge revokes only its local session, even for that same reader",
+        "Both Edge windows stay guests through refresh",
+        "Both independent regular profiles end in guest mode",
+        "No page errors"
+      ],
+      "browsers": {
+        "chrome": "159.0.8154.59",
+        "msedge": "159.0.4402.55"
+      },
+      "ok": true
+    },
+    "tab": {
+      "source": "One local machine, disposable browser contexts, loopback fictional users. No third-party account or physical device test.",
+      "checks": [
+        "A child tab with an opener is a guest",
+        "Ordinary new tab is a guest",
+        "Independent mobile context is a guest",
+        "Reload is a guest",
+        "Deliberate sign-in and sign-out still work",
+        "No page errors"
+      ],
+      "browsers": {
+        "chrome": "159.0.8154.59"
+      },
+      "ok": true
+    },
+    "discussion": [
+      [
+        "chrome",
+        "159.0.8154.59",
+        19
+      ],
+      [
+        "msedge",
+        "159.0.4402.55",
+        19
+      ]
+    ],
+    "discussionAssertions": [
+      "Two different fresh visitors sign in separately and a third stays a guest",
+      "Editor stays collapsed when browsing",
+      "Four prepared attachments with no automatic playback",
+      "Draft returns after Escape",
+      "Files preserved on reopening",
+      "New post attributed to the requested fictional profile",
+      "A guest has no editing tools on another author’s post",
+      "All media references survive a different browser context",
+      "Paused native audio with duration and controls",
+      "Manual muted playback for audio",
+      "Paused native video with duration and controls",
+      "Manual muted playback for video",
+      "GIF decodes only on request",
+      "No players left in the note after close",
+      "Post returns to its exact focus control",
+      "One profile signed out without affecting the other",
+      "Phone layout has no horizontal scroll",
+      "Discussion column is between 65 and 75 percent",
+      "No page script errors"
+    ]
+  },
+  "frame": {
+    "site": "tech",
+    "checks": 96,
+    "errors": 0,
+    "mode": "illustrated",
+    "themes": [
+      "vale"
+    ],
+    "widths": [
+      "820x1180",
+      "1180x820",
+      "390x844",
+      "844x390",
+      "1440x900"
+    ],
+    "views": [
+      "/",
+      "#journal",
+      "#boards/feed"
+    ],
+    "counts": {
+      "chromium": 24,
+      "webkit": 48,
+      "firefox": 24
+    },
+    "casesWithScroll": 39,
+    "widestOverflowPx": 0
+  },
+  "textResize": {
+    "checks": 48,
+    "widthPx": 390,
+    "rootPx": 32,
+    "engines": {
+      "chromium": "145.0.7632.6",
+      "webkit": "26.0",
+      "firefox": "146.0.1"
+    },
+    "sites": [
+      "tech",
+      "codes"
+    ],
+    "language": [
+      "ja",
+      "es",
+      "en",
+      "fa"
+    ],
+    "modes": [
+      "art",
+      "paper"
+    ],
+    "failed": 0
+  },
+  "notes": [
+    "Early local runs stalled at the first-profile invitation. Diagnostic rerun and complete sealed run passed.",
+    "The controlled failures include rejected saves after account change and simulated network loss.",
+    "Opening personal controls on real, unrelated devices with independent provider accounts remains untested."
+  ]
+}

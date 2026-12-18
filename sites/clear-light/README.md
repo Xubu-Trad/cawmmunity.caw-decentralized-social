@@ -2,6 +2,8 @@
 
 A website change for both public readers. No wallet connections, signing, protocol changes, database replacements or new login providers.
 
+[Public versions, guest checks, measured readability and remaining limits](HOSTED.md)
+
 ## What changed
 
 The Journal remains public until someone chooses sign-in in the current document, returns through the host and accepts the local invitation. Regular public requests omit credentials and the Worker ignores any host identity for that route. A reload, a second browser, a copied link or a child tab cannot restore an editor from browser storage.
@@ -33,6 +35,7 @@ Using Python Playwright with Chromium, Firefox and WebKit installed, plus Pillow
 ~~~sh
 python3 "$s/accounts.py" candidate browser-results
 python3 "$s/ink.py" candidate wide.json --require-clear
+python3 "$s/tally.py" candidate wide.json
 python3 "$s/ink.py" candidate enlarged.json --large
 # Set TEST_URL to the running tech preview URL above.
 TEST_URL="$TEST_URL" python3 "$s/bounds.py" frame-results

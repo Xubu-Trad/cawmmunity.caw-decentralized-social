@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 HERE=Path(__file__).resolve().parent
 presets='vale king dream hunter xubu eileen ryoshi punk cipher gilgamesh enkidu shiba'.split()
-widths=[390,795,796,1024,1440,1920]
+widths=[390,795,796,800,801,1024,1440,1920]
 langs=['en','ja','fa','es']
 
 @contextlib.contextmanager

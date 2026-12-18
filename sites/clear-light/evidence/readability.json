@@ -1,0 +1,240 @@
+{
+  "revision": "269598db3915c4a3ae12e79e2d8f4f32befe12cc",
+  "workers": {
+    "codes": "2de372922d22a2be70f077831818410bc9c8400c894b45378f8519d68d797bec",
+    "tech": "74ea140f3c1a6850e4c6b87900d9706aa40b2d48b66afd0f0407d7fbbdc7b1c8"
+  },
+  "engines": {
+    "chromium": "145.0.7632.6"
+  },
+  "scope": "Local published bytes, initial viewport, selected opaque text only. See HOSTED.md for coverage and limitations.",
+  "widths": [
+    390,
+    795,
+    796,
+    800,
+    801,
+    1024,
+    1440,
+    1920
+  ],
+  "themes": [
+    "vale",
+    "king",
+    "dream",
+    "hunter",
+    "xubu",
+    "eileen",
+    "ryoshi",
+    "punk",
+    "cipher",
+    "gilgamesh",
+    "enkidu",
+    "shiba"
+  ],
+  "languages": [
+    "en",
+    "ja",
+    "fa",
+    "es"
+  ],
+  "views": 768,
+  "runs": 15026,
+  "flaggedRuns": 0,
+  "flaggedViews": 0,
+  "viewsWithExclusions": 384,
+  "rows": [
+    {
+      "site": "tech",
+      "width": 390,
+      "views": 48,
+      "viewsFlagged": 0,
+      "runs": 780,
+      "flaggedRuns": 0,
+      "glyphSamples": 454215,
+      "lowestSampledRatio": 5.5245,
+      "viewsWithExclusions": {
+        "opacity or filter": 48
+      }
+    },
+    {
+      "site": "tech",
+      "width": 795,
+      "views": 48,
+      "viewsFlagged": 0,
+      "runs": 780,
+      "flaggedRuns": 0,
+      "glyphSamples": 620184,
+      "lowestSampledRatio": 6.857,
+      "viewsWithExclusions": {
+        "opacity or filter": 48
+      }
+    },
+    {
+      "site": "tech",
+      "width": 796,
+      "views": 48,
+      "viewsFlagged": 0,
+      "runs": 780,
+      "flaggedRuns": 0,
+      "glyphSamples": 620317,
+      "lowestSampledRatio": 6.857,
+      "viewsWithExclusions": {
+        "opacity or filter": 48
+      }
+    },
+    {
+      "site": "tech",
+      "width": 800,
+      "views": 48,
+      "viewsFlagged": 0,
+      "runs": 780,
+      "flaggedRuns": 0,
+      "glyphSamples": 621592,
+      "lowestSampledRatio": 5.429,
+      "viewsWithExclusions": {
+        "opacity or filter": 48
+      }
+    },
+    {
+      "site": "tech",
+      "width": 801,
+      "views": 48,
+      "viewsFlagged": 0,
+      "runs": 1244,
+      "flaggedRuns": 0,
+      "glyphSamples": 739519,
+      "lowestSampledRatio": 5.8653,
+      "viewsWithExclusions": {
+        "opacity or filter": 48
+      }
+    },
+    {
+      "site": "tech",
+      "width": 1024,
+      "views": 48,
+      "viewsFlagged": 0,
+      "runs": 1224,
+      "flaggedRuns": 0,
+      "glyphSamples": 820347,
+      "lowestSampledRatio": 5.9004,
+      "viewsWithExclusions": {
+        "opacity or filter": 48
+      }
+    },
+    {
+      "site": "tech",
+      "width": 1440,
+      "views": 48,
+      "viewsFlagged": 0,
+      "runs": 1008,
+      "flaggedRuns": 0,
+      "glyphSamples": 840935,
+      "lowestSampledRatio": 5.8592,
+      "viewsWithExclusions": {
+        "opacity or filter": 48
+      }
+    },
+    {
+      "site": "tech",
+      "width": 1920,
+      "views": 48,
+      "viewsFlagged": 0,
+      "runs": 912,
+      "flaggedRuns": 0,
+      "glyphSamples": 1094154,
+      "lowestSampledRatio": 5.6827,
+      "viewsWithExclusions": {
+        "opacity or filter": 48
+      }
+    },
+    {
+      "site": "codes",
+      "width": 390,
+      "views": 48,
+      "viewsFlagged": 0,
+      "runs": 768,
+      "flaggedRuns": 0,
+      "glyphSamples": 446625,
+      "lowestSampledRatio": 6.8247,
+      "viewsWithExclusions": {}
+    },
+    {
+      "site": "codes",
+      "width": 795,
+      "views": 48,
+      "viewsFlagged": 0,
+      "runs": 816,
+      "flaggedRuns": 0,
+      "glyphSamples": 729382,
+      "lowestSampledRatio": 6.857,
+      "viewsWithExclusions": {}
+    },
+    {
+      "site": "codes",
+      "width": 796,
+      "views": 48,
+      "viewsFlagged": 0,
+      "runs": 816,
+      "flaggedRuns": 0,
+      "glyphSamples": 729453,
+      "lowestSampledRatio": 6.857,
+      "viewsWithExclusions": {}
+    },
+    {
+      "site": "codes",
+      "width": 800,
+      "views": 48,
+      "viewsFlagged": 0,
+      "runs": 816,
+      "flaggedRuns": 0,
+      "glyphSamples": 730988,
+      "lowestSampledRatio": 6.857,
+      "viewsWithExclusions": {}
+    },
+    {
+      "site": "codes",
+      "width": 801,
+      "views": 48,
+      "viewsFlagged": 0,
+      "runs": 1254,
+      "flaggedRuns": 0,
+      "glyphSamples": 784972,
+      "lowestSampledRatio": 5.5537,
+      "viewsWithExclusions": {}
+    },
+    {
+      "site": "codes",
+      "width": 1024,
+      "views": 48,
+      "viewsFlagged": 0,
+      "runs": 1140,
+      "flaggedRuns": 0,
+      "glyphSamples": 764456,
+      "lowestSampledRatio": 5.2113,
+      "viewsWithExclusions": {}
+    },
+    {
+      "site": "codes",
+      "width": 1440,
+      "views": 48,
+      "viewsFlagged": 0,
+      "runs": 936,
+      "flaggedRuns": 0,
+      "glyphSamples": 829889,
+      "lowestSampledRatio": 5.455,
+      "viewsWithExclusions": {}
+    },
+    {
+      "site": "codes",
+      "width": 1920,
+      "views": 48,
+      "viewsFlagged": 0,
+      "runs": 972,
+      "flaggedRuns": 0,
+      "glyphSamples": 1168652,
+      "lowestSampledRatio": 5.4604,
+      "viewsWithExclusions": {}
+    }
+  ]
+}

@@ -1,0 +1,337 @@
+{
+  "published": true,
+  "revision": "269598db3915c4a3ae12e79e2d8f4f32befe12cc",
+  "stamp": "Reading 16 · In Clear Light · 269598db39 · 2026-12-18",
+  "inventorySHA256": "ddb58640165c471f27ea8a77fa8727f1632a64ab29fe89cc381e19745d9801b3",
+  "previousSource": "dca612b60d669a2df8c2e0dcef2e405f3eacc25d",
+  "publishedInOrder": [
+    {
+      "url": "https://cawmmunity.codes/",
+      "version": 35,
+      "hostSource": "c05ac94d02eda8c15c9f15e7de2a2591624c9f2f",
+      "activeAtUTC": "2026-12-18T13:34:05.120966+00:00",
+      "previousVersion": 34,
+      "access": "public",
+      "deploy": "succeeded",
+      "workerSHA256": "2de372922d22a2be70f077831818410bc9c8400c894b45378f8519d68d797bec",
+      "ssl": "active on apex and www",
+      "redirectFromWWW": 308,
+      "crossLink": {
+        "from": "https://cawmmunity.codes/tech.html",
+        "to": "https://cawmmunity.tech/",
+        "status": 308
+      },
+      "httpsCheckedUTC": "2026-12-18T13:39:20.226Z",
+      "compared": [
+        {
+          "url": "https://cawmmunity.codes/i-social.js",
+          "sourceSHA256": "8fd49eccebeeb1f3924240c1a43c8df10c5a49cc0f3155ee0ccb6db0d5d308d0",
+          "bytes": 74476,
+          "byteIdentical": true,
+          "addedChallengeBytes": 0
+        },
+        {
+          "url": "https://cawmmunity.codes/",
+          "sourceSHA256": "2979888aa1ee86f06afaba1a6311eab1a495d1334a64eed0ad2da9fbd9d28f2e",
+          "bytes": 18796,
+          "byteIdentical": false,
+          "addedChallengeBytes": 1114
+        },
+        {
+          "url": "https://cawmmunity.codes/reading.css",
+          "sourceSHA256": "ded5ff2a797777abeb37e6bf9f1ef84de72eb7c0fc0db895316f66e61b2e1b00",
+          "bytes": 186859,
+          "byteIdentical": true,
+          "addedChallengeBytes": 0
+        }
+      ]
+    },
+    {
+      "url": "https://cawmmunity.tech/",
+      "version": 32,
+      "hostSource": "010cc600d7ada649615c7a5cc96dc5e15356d25c",
+      "activeAtUTC": "2026-12-18T13:37:56.870926+00:00",
+      "previousVersion": 31,
+      "access": "public",
+      "deploy": "succeeded",
+      "workerSHA256": "74ea140f3c1a6850e4c6b87900d9706aa40b2d48b66afd0f0407d7fbbdc7b1c8",
+      "ssl": "active on apex and www",
+      "redirectFromWWW": 308,
+      "crossLink": {
+        "from": "https://cawmmunity.tech/codes.html",
+        "to": "https://cawmmunity.codes/",
+        "status": 308
+      },
+      "httpsCheckedUTC": "2026-12-18T13:39:29.895Z",
+      "compared": [
+        {
+          "url": "https://cawmmunity.tech/i-social.js",
+          "sourceSHA256": "8fd49eccebeeb1f3924240c1a43c8df10c5a49cc0f3155ee0ccb6db0d5d308d0",
+          "bytes": 74476,
+          "byteIdentical": true,
+          "addedChallengeBytes": 0
+        },
+        {
+          "url": "https://cawmmunity.tech/",
+          "sourceSHA256": "2b35a536fef7fc0403740d1110256042dd8c4d91834fa21471178fe96d3ee196",
+          "bytes": 19816,
+          "byteIdentical": false,
+          "addedChallengeBytes": 1114
+        },
+        {
+          "url": "https://cawmmunity.tech/reading.css",
+          "sourceSHA256": "ded5ff2a797777abeb37e6bf9f1ef84de72eb7c0fc0db895316f66e61b2e1b00",
+          "bytes": 186859,
+          "byteIdentical": true,
+          "addedChallengeBytes": 0
+        }
+      ]
+    }
+  ],
+  "guideSmokeBeforeJournal": {
+    "utc": "2026-12-18T13:34:51.456Z",
+    "views": 2,
+    "passed": true
+  },
+  "publicChecks": {
+    "scope": "Signed-out HTTPS loads from a single machine. Phone, Android and tablet refer to browser viewport tests. Every API observation returned HTTP 200, a fresh request match, no viewer, no active identity and private no-store caching. No public posts created.",
+    "windowsStart": "2026-12-18T13:38:24.004Z",
+    "linuxStart": "2026-12-18T13:43:04.348592+00:00",
+    "regularStart": "2026-12-18T13:50:50.457Z",
+    "freshViews": [
+      {
+        "report": "chrome",
+        "site": "https://cawmmunity.tech/",
+        "browser": "159.0.8154.59",
+        "viewport": [
+          1440,
+          900
+        ],
+        "frameChecks": 11,
+        "guestReads": 3
+      },
+      {
+        "report": "chrome",
+        "site": "https://cawmmunity.codes/",
+        "browser": "159.0.8154.59",
+        "viewport": [
+          1440,
+          900
+        ],
+        "frameChecks": 5,
+        "guestReads": 0
+      },
+      {
+        "report": "iphoneSize",
+        "site": "https://cawmmunity.tech/",
+        "browser": "159.0.8154.59",
+        "viewport": [
+          390,
+          844
+        ],
+        "frameChecks": 11,
+        "guestReads": 3
+      },
+      {
+        "report": "iphoneSize",
+        "site": "https://cawmmunity.codes/",
+        "browser": "159.0.8154.59",
+        "viewport": [
+          390,
+          844
+        ],
+        "frameChecks": 5,
+        "guestReads": 0
+      },
+      {
+        "report": "ipadSize",
+        "site": "https://cawmmunity.tech/",
+        "browser": "159.0.8154.59",
+        "viewport": [
+          820,
+          1180
+        ],
+        "frameChecks": 11,
+        "guestReads": 3
+      },
+      {
+        "report": "ipadSize",
+        "site": "https://cawmmunity.codes/",
+        "browser": "159.0.8154.59",
+        "viewport": [
+          820,
+          1180
+        ],
+        "frameChecks": 5,
+        "guestReads": 0
+      },
+      {
+        "report": "android",
+        "site": "https://cawmmunity.tech/",
+        "browser": "159.0.8154.59",
+        "viewport": [
+          412,
+          915
+        ],
+        "frameChecks": 11,
+        "guestReads": 3
+      },
+      {
+        "report": "android",
+        "site": "https://cawmmunity.codes/",
+        "browser": "159.0.8154.59",
+        "viewport": [
+          412,
+          915
+        ],
+        "frameChecks": 5,
+        "guestReads": 0
+      },
+      {
+        "report": "msedge",
+        "site": "https://cawmmunity.tech/",
+        "browser": "159.0.4402.55",
+        "viewport": [
+          1280,
+          900
+        ],
+        "frameChecks": 11,
+        "guestReads": 3
+      },
+      {
+        "report": "msedge",
+        "site": "https://cawmmunity.codes/",
+        "browser": "159.0.4402.55",
+        "viewport": [
+          1280,
+          900
+        ],
+        "frameChecks": 5,
+        "guestReads": 0
+      },
+      {
+        "report": "webkit",
+        "site": "https://cawmmunity.tech/",
+        "browser": "26.0",
+        "viewport": [
+          390,
+          844
+        ],
+        "frameChecks": 9,
+        "guestReads": 3
+      },
+      {
+        "report": "webkit",
+        "site": "https://cawmmunity.codes/",
+        "browser": "26.0",
+        "viewport": [
+          390,
+          844
+        ],
+        "frameChecks": 3,
+        "guestReads": 0
+      },
+      {
+        "report": "webkit",
+        "site": "https://cawmmunity.tech/",
+        "browser": "26.0",
+        "viewport": [
+          820,
+          1180
+        ],
+        "frameChecks": 9,
+        "guestReads": 3
+      },
+      {
+        "report": "webkit",
+        "site": "https://cawmmunity.codes/",
+        "browser": "26.0",
+        "viewport": [
+          820,
+          1180
+        ],
+        "frameChecks": 3,
+        "guestReads": 0
+      },
+      {
+        "report": "webkit",
+        "site": "https://cawmmunity.tech/",
+        "browser": "26.0",
+        "viewport": [
+          1180,
+          820
+        ],
+        "frameChecks": 9,
+        "guestReads": 3
+      },
+      {
+        "report": "webkit",
+        "site": "https://cawmmunity.codes/",
+        "browser": "26.0",
+        "viewport": [
+          1180,
+          820
+        ],
+        "frameChecks": 3,
+        "guestReads": 0
+      },
+      {
+        "report": "firefox",
+        "site": "https://cawmmunity.tech/",
+        "browser": "146.0.1",
+        "viewport": [
+          1440,
+          900
+        ],
+        "frameChecks": 9,
+        "guestReads": 3
+      },
+      {
+        "report": "firefox",
+        "site": "https://cawmmunity.codes/",
+        "browser": "146.0.1",
+        "viewport": [
+          1440,
+          900
+        ],
+        "frameChecks": 3,
+        "guestReads": 0
+      }
+    ],
+    "visits": 18,
+    "frameChecks": 128,
+    "guestReads": 33,
+    "emptyRegularProfilesNormalCache": [
+      {
+        "report": "chrome",
+        "steps": [
+          "direct",
+          "reload",
+          "www"
+        ],
+        "guestReads": 3
+      },
+      {
+        "report": "msedge",
+        "steps": [
+          "direct",
+          "reload",
+          "www"
+        ],
+        "guestReads": 3
+      }
+    ],
+    "errors": 0,
+    "independentDevices": "NOT_RUN",
+    "nativeSafari": "NOT_RUN",
+    "originalIncident": "OPEN",
+    "minInsetPx": 5,
+    "maxInsetPx": 5.1,
+    "note": "Rounded to whole or tenth CSS pixels depending on test. Include header, scroll and language states. The 18 counted visits exclude advance guide smoke tests and the two additional cache checks.",
+    "twoLiveAccounts": "NOT_RUN"
+  },
+  "scope": "Hosted website only. Earlier builds are visual references. Retain both new account guards in any presentation rollback.",
+  "storageReplaced": false,
+  "publicChainActivation": false,
+  "translations": "Draft labels retained"
+}
