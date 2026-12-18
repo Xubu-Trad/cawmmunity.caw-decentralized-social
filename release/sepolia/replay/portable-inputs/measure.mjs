@@ -41,14 +41,37 @@ export function requireObserver(dir){
   return source;
 }
 
+// The observer remains the sole authority for selecting an allowed digest.
+// Only these fixed diagnostics may cross the CLI boundary. Never echo argv,
+// environment values, the executable location or an assertion containing them.
+class ReviewFailure extends Error {}
+export function reviewDiagnostic(error){
+  return error instanceof ReviewFailure ? error.message : null;
+}
+async function reviewedTool(source,args){
+  const {reviewedBinary}=await import(pathToFileURL(join(source,'reviewed.mjs')).href);
+  try{return reviewedBinary(args,process.env.CAW_ETHREX_SHA256)}
+  catch{
+    throw new ReviewFailure('INCOMPLETE. Ethrex review pin rejected. For a separately approved build pass --operator-reviewed-binary "$APPROVED_SHA256" after files or examples and check CAW_ETHREX_SHA256. Do not infer approval from the installed file.');
+  }
+}
+
+export async function preflight(dir,args=[]){
+  const binarySha256=await reviewedTool(requireObserver(dir),args);
+  try{
+    assert.equal(sha(snapshot(process.env.CAW_ETHREX,64*1048576)),binarySha256);
+  }catch{
+    throw new ReviewFailure('INCOMPLETE. The local Ethrex file is missing, unreadable or differs from the approved SHA-256. Check CAW_ETHREX against the reviewed build before replay.');
+  }
+}
+
 export async function measure(dir,block,provider,cache,args=[]){
   const source=requireObserver(dir);
   const loader=name=>import(pathToFileURL(join(source,name+'.mjs')).href);
   const {drivers,python}=await loader('driver');
   const {verify,controls}=await loader('compare');
   const {parent}=await loader('inputs');
-  const {reviewedBinary}=await loader('reviewed');
-  const binarySha256=reviewedBinary(args,process.env.CAW_ETHREX_SHA256);
+  const binarySha256=await reviewedTool(source,args);
   const reference=JSON.parse(readFileSync(join(source,'result.json')));
   const expected=reference.blocks.find(x=>x.block===block);
   assert.ok(expected && [12332195,12333044].includes(block));
@@ -124,9 +147,10 @@ if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta
   try{
     const [dir,n,provider,source,...extra]=process.argv.slice(2);
     assert.ok(dir && source);
+    await preflight(resolve(dir),extra);
     console.log(JSON.stringify(await measure(resolve(dir),Number(n),provider,resolve(source),extra),null,2));
-  }catch{
-    console.error('INCOMPLETE. Check observer revision, cache, implementation pins, both executions and controls.');
+  }catch(error){
+    console.error(reviewDiagnostic(error)??'INCOMPLETE. Check observer revision, cache, implementation pins, both executions and controls.');
     process.exitCode=1;
   }
 }
