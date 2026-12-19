@@ -1,0 +1,102 @@
+{
+  "result": "PASS_WITHIN_SCOPE",
+  "scope": "R02_HISTORICAL_BEACON_ACCOUNT_REPLAY",
+  "chainId": 11155111,
+  "observer": 11800224,
+  "start": 11789184,
+  "startingRoot": "0xf3ffa3af8a7e4df558483a663ecb48b7fc970ddb3c0f8a012dc969a902633daf",
+  "historicalClock": 1797205661,
+  "finalized": 11789248,
+  "participants": 495,
+  "route": [
+    12342693,
+    12334502,
+    12332134
+  ],
+  "laterSlot": 11801184,
+  "rotations": 338,
+  "inputSha256": "12ee99a151bb96ca27ecf26e8e7959a1daa717cb1c83fb233f2576f62956ed73",
+  "executionReplayed": true,
+  "retainedInputs": true,
+  "initialTrustEstablished": false,
+  "independentlyOperated": false,
+  "externalArchiveVerified": false,
+  "publicCawDeploymentVerified": false,
+  "signingEnabled": false,
+  "deploymentEnabled": false,
+  "outcome": {
+    "block": 12332195,
+    "hash": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+    "transactions": 105,
+    "stateRoot": "0xd045337c7a3924d2bcac1829ffb32a67fa6e44894b17b0188e3cec142ad24170",
+    "transactionsRoot": "0x5056144c5cb7f590917c06ef8e6234d5541be7eee0d581f9e3940eedf644d9a3",
+    "receiptsRoot": "0x5608cf435c531a6a2fea1a5253702688c91f2d254cc9539ab638c25bcc7d04d1",
+    "attempts": [
+      "INCOMPLETE",
+      "PASS_WITHIN_SCOPE"
+    ],
+    "summary": {
+      "previousTime": 1797106272,
+      "previousRoot": "0x8073e88e5594d7331a75c3ef41106b1356c90bce072eab06ea0aa6f83351cf5c",
+      "block": 12332195,
+      "hash": "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+      "stateRoot": "0xd045337c7a3924d2bcac1829ffb32a67fa6e44894b17b0188e3cec142ad24170",
+      "timestamp": 1797204564,
+      "parentBeaconBlockRoot": "0xad46d37ad058bc6052902a3ccd8a7af74b1ea609d5ff66d166c8d82a9879a1f9",
+      "beaconStorageVerified": true,
+      "publicCawDeploymentVerified": false
+    },
+    "transcriptSha256": "b18d3d75d1eb222e8a056ac76c1651b97ff1faa91a59b2d9bb35fdbf8ed1dafd",
+    "anchors": [
+      [
+        "0x6d6791d496050bdc0fe8e4d1bf11f88d60793274542d7dbd5552bc69d351828f",
+        "0xfb3217d50377fda4cb8366b04bcd21bbffde470e4e1c9db875954f26fb0cda3b"
+      ],
+      [
+        "0xdc1cbfea6d8a45809ba775d0f6f3180018ff1d74c60212f1095e7b0caf3c0ef5",
+        "0xd045337c7a3924d2bcac1829ffb32a67fa6e44894b17b0188e3cec142ad24170"
+      ]
+    ],
+    "accounts": {
+      "before": 1,
+      "after": 1,
+      "proofs": 2,
+      "slots": 4,
+      "code": 0,
+      "getters": 0,
+      "matched": 2,
+      "orderedSha256": "eebaa76ec31aadd6c019b57541a095a0086db7b5da47e8db232617984b6a187e"
+    },
+    "engines": [
+      "Geth",
+      "Ethrex",
+      "EELS"
+    ],
+    "requestRoot": "0x5a8e4afb5e0f212fbbb69e30b7befb20ee5213848cddb3dad0363061f953e79f",
+    "validationResult": "5a8e4afb5e0f212fbbb69e30b7befb20ee5213848cddb3dad0363061f953e79f01a736aa00000000000115",
+    "binarySha256": "bb40d59c656bb707fcbd146fd2eb2d1e6a5b8792f24618fa8188517cb5defeaf",
+    "receiptEngines": [
+      "Geth",
+      "EELS"
+    ],
+    "receipts": {
+      "matched": 105,
+      "successful": 101,
+      "reverted": 4,
+      "logs": 285,
+      "executionGas": "17974497",
+      "stateGas": "44160390",
+      "cumulativeGas": "60663023",
+      "blockGas": "44160390",
+      "countsByType": [
+        4,
+        0,
+        89,
+        11,
+        1
+      ],
+      "orderedSha256": "7999b7ba5ddf5ec2dfd6498066ae2822de094a6a8291e615b5cf9f4aeaff5af4",
+      "consensusReceiptsVerified": true
+    }
+  }
+}
