@@ -1,0 +1,67 @@
+{
+  "schema": "caw/sepolia/recovered-pair/1",
+  "scope": "RECENT_RELATIVE_TO_CALLER_ROOT",
+  "network": 11155111,
+  "checkpoints": 7,
+  "prefix": "08a51e7267739d402b38f74c31cb6952f422613489696207b2482da4d03f6392",
+  "previousWindows": 3,
+  "checkedFrom": {
+    "slot": 11811872,
+    "root": "0x91270672200780cace662a8978fdb9dbe9f7f48e1b64798218d6e0a34767e995"
+  },
+  "gap": {
+    "fingerprint": "cae8da63f9988d22222efb901f387e9de2a129b19da3f59404b5291cb482387a",
+    "slot": 11833568,
+    "signedSlot": 11833568,
+    "root": "0xa4cb583923cb4b874ae620fe14220784a29efe0549e10048b964293deb7cb9ee",
+    "execution": 12373644,
+    "route": [
+      12373644,
+      12365453,
+      12357262,
+      12353431
+    ],
+    "committeeChanges": 3,
+    "participants": 479,
+    "gethRotations": 342,
+    "executionSources": 1,
+    "priorWindowReused": false
+  },
+  "latest": {
+    "schema": "caw/sepolia/two-rings-by-hash/1",
+    "checkpoint": "d55bbb5e9f03d4678c27318aad4bbc77001e79cbcda36d007d327bd6c0f19fc7",
+    "slot": 11833600,
+    "observedAt": 1797737720,
+    "header": "0x2686d4621bcd4810dd53840f6cc31867837f2ffc94ca1d31cb0fef34a88a0912",
+    "height": 12373674,
+    "stateRoot": "0x870ce576e058177b5e364c6d16c3d135cb487e03cf4158d1bc37a24bdaa2dc91",
+    "earlierSlot": 11833568,
+    "earlierRoot": "0xa4cb583923cb4b874ae620fe14220784a29efe0549e10048b964293deb7cb9ee",
+    "child": 12373646,
+    "childHash": "0xf6ad32e3f2c46542f4d816c1227f1b79f42ef52b7357c43c2d904a95c9081734",
+    "timestamp": 1797736428,
+    "proofs": 4,
+    "storageWordsPerSource": 3,
+    "providers": [
+      "publicnode",
+      "tenderly"
+    ],
+    "previousStateQueries": 0,
+    "readersAgree": true,
+    "priorCustodyProved": false,
+    "offlineProofOfTLS": false,
+    "initialTrustEstablished": false,
+    "publicTransactions": false,
+    "scope": "RECENT_RELATIVE_TO_CALLER_ROOT",
+    "proofSha256": "6f279260971665ee902c4995be87d988afb7aa8109280c15a54727395e365678"
+  },
+  "paired": true,
+  "headersAndStorageRechecked": true,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "distinctOperatorsProved": false,
+  "offlineProofOfTLS": false,
+  "fundedDeployment": false,
+  "signingEnabled": false,
+  "publicTransactions": false
+}

@@ -7,7 +7,7 @@ import {resolve,join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {route,selector} from './route.mjs';
-import {advance} from './advance.mjs';
+import {advance,checkedAdvance} from './advance.mjs';
 import {decode} from '../independent/anchor.mjs';
 import {snapshot} from '../independent/acquire.mjs';
 import {publicReader} from '../../pilot/funding.mjs';
@@ -129,6 +129,12 @@ export async function windowProof(argv,alternateFrom){
 // ones, under a single independently reopened consensus lineage. Callers
 // supply the expected number and order of checkpoints, and every fingerprint.
 export async function retainedWindows(argv,alternateFrom){
+  return (await checkedWindows(argv,alternateFrom)).report;
+}
+
+// Supply the original operator policy and last verified leaf only after
+// all required state links pass the same tests as the public reader.
+export async function checkedWindows(argv,alternateFrom){
   const [mode,source,history,start,startPin,next,nextPin,...suffix]=argv;
   assert(mode==='verify'||mode==='current','offline verification only');
   assert(suffix.length===6||suffix.length===9,'two or three consecutive proof triples');
@@ -144,7 +150,8 @@ export async function retainedWindows(argv,alternateFrom){
     assert.equal(sha(raw),digest,'outside storage fingerprint');
     steps.push({folder,pin,digest,raw});
   }
-  const lineage=await advance([mode,source,history,...pairs],alternateFrom);
+  const context=await checkedAdvance([mode,source,history,...pairs],alternateFrom);
+  const lineage=context.report;
   assert.equal(lineage.chain.length,steps.length+2);
   const windows=[];
   for(const [i,{folder,pin,digest,raw}] of steps.entries()){
@@ -158,10 +165,12 @@ export async function retainedWindows(argv,alternateFrom){
     const age=clock()-(genesis+12*windows.at(-1).slot);
     assert(age>=0&&age<=3600,'new observation required');
   }
-  return {schema:'caw/sepolia/retained-windows/1',scope:lineage.scope,
+  const report={schema:'caw/sepolia/retained-windows/1',scope:lineage.scope,
     checkpoints:lineage.chain.length,latestFingerprint:lineage.latestFingerprint,
     olderLinksHistorical:true,windows,initialTrustEstablished:false,
     distinctOperatorsProved:false,fundedDeployment:false,publicTransactions:false};
+  const {original,last,lastPath}=context;
+  return {report,original,last,lastPath};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   windowProof(process.argv.slice(2)).then(v=>console.log(JSON.stringify(v,null,2))).catch(e=>{

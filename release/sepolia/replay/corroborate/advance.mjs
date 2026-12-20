@@ -23,7 +23,7 @@ const verifiedLeaf=(dir,digest)=>{
   return decode(data);
 };
 
-function derive(original,previous,dir){
+export function derive(original,previous,dir){
   const signed=verifiedLeaf(dir,previous.fingerprint);
   const slot=previous.signedSlot,root=previous.signedRoot;
   const n=Number(signed.execution.number);
@@ -36,7 +36,7 @@ function derive(original,previous,dir){
   return {...original,slot,root,child:n+2};
 }
 
-function next(old,expected,tip){
+export function next(old,expected,tip){
   assert.equal(tip.prior.root,expected.root,'wrong earlier root');
   assert.equal(tip.prior.slot,expected.slot,'wrong earlier slot');
   assert(tip.observedAt>old.observedAt && tip.checkpoint>old.signedSlot &&
@@ -57,6 +57,12 @@ function row(r){
 // BASE is an existing witness directory. DIR is an advance directory.
 // Keep each SHA outside the directories. Reports never serve as pins.
 export async function advance(argv,alternateFrom){
+  return (await checkedAdvance(argv,alternateFrom)).report;
+}
+
+// Keep the verified values in process when another reader needs to
+// continue. Never deserialize this context from a progress report.
+export async function checkedAdvance(argv,alternateFrom){
   const [mode,source,history,...args]=argv;
   assert(['verify','current','--online'].includes(mode) && source && history,'mode and inputs');
   const online=mode==='--online',fresh=online?args.shift():null;
@@ -101,6 +107,8 @@ export async function advance(argv,alternateFrom){
       const item=await witness(['--online',choice,history,dir]);
       next(previous,selection,item);
       verifiedLeaf(dir,item.fingerprint);
+      previous=item;
+      path=dir;
       chain.push(row(item));
       // The file is written last. Reopening always regenerates it from the
       // previous signed tip and checks the caller's separate fingerprints.
@@ -111,12 +119,13 @@ export async function advance(argv,alternateFrom){
       const age=Math.floor(Date.now()/1000)-(genesis+12*last.checkpoint);
       assert(age>=0&&age<=3600,'new observation required');
     }
-    return {schema:'caw/sepolia/signed-advance/1',
+    const report={schema:'caw/sepolia/signed-advance/1',
       scope:mode==='verify'?'HISTORICAL_ONLY':'RECENT_RELATIVE_TO_CALLER_ROOT',
       network:11155111,chain,latestFingerprint:last.fingerprint,
       signaturesAndExecutionAgree:true,initialTrustEstablished:false,
       offlineProofOfTLS:false,distinctOperatorsProved:false,
       fundedDeployment:false,signingEnabled:false,publicTransactions:false};
+    return {report,original,last:previous,lastPath:path};
   }finally{
     for(const name of created)unlinkSync(name);
     rmdirSync(privateDir);
