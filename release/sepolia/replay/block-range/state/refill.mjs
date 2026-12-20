@@ -1,6 +1,5 @@
 // Bounded local holdings recovery. No builder DB, frame, publication, author
 // key or remote endpoint. This does not select or authenticate a checkpoint.
-import {createHash} from 'node:crypto';
 import {lstatSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -9,29 +8,17 @@ import {inspectEthereumStateProof} from '../../../../../reference/ethereum-state
 import {read} from '../../../observer/transport.mjs';
 import {storeLocation,file,install} from '../logbook/private-files.mjs';
 import {ordinary} from './pieces.mjs';
-import {chain,data,need,tuple} from './trie.mjs';
+import {chain,need,tuple} from './trie.mjs';
 import {input,privateResult,selection} from './state.mjs';
-import {verifyRoles} from './read.mjs';
+import {scopeFor,proofName} from './refill-scope.mjs';
 import {fromProofs} from './account.mjs';
 import {start,repair} from './plan.mjs';
 import {combine} from './combine.mjs';
 
 const encode=v=>Buffer.from(JSON.stringify(v)+'\n');
 const decode=(b,max)=>parseBoundedJson(new TextDecoder('utf-8',{fatal:true}).decode(b),max);
-const digest=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const q=n=>'0x'+n.toString(16);
 const maxProof=192*1024, maxHeader=8192;
-
-function validate(options){
-  const {point,end,tip,binding,roles,name,compact}=options;
-  need(Number.isSafeInteger(point)&&Number.isSafeInteger(end)&&point>=5&&point<=end&&end<=4096,'height');
-  data(tip,32);
-  verifyRoles(roles,binding);
-  need(typeof name==='string'&&/^[a-z0-9]{1,64}$/.test(name)&&typeof compact==='boolean','selection');
-  // Scope reusable across names, but never across different external pins.
-  // File keys derive from the *locally regenerated* request, never a remote URL.
-  return Buffer.from(digest(['holdings-refill-v1',point,end,tip,binding])+'\n');
-}
 
 export class Gap extends Error{
   constructor(part){super('missing '+part);this.part=part}
@@ -117,7 +104,7 @@ async function walk(dir,options,sources){
       const [address,storageKeys,block]=request.params;
       need(request.method==='eth_getProof'&&tuple(request.params,3)&&programs.has(address)&&
         block.requireCanonical===true&&storageKeys.length>0&&storageKeys.length<=16,'query');
-      const key='storage-'+digest(request.params)+'.json';
+      const key=proofName(request);
       try{
         const reply=await obtain(key,request,proof=>{
           const claim=inspectEthereumStateProof(proof,{address,stateRoot,storageKeys});
@@ -148,14 +135,14 @@ async function walk(dir,options,sources){
 // A completion marker or cached report can never replace a proof.
 export async function offline(path,options){
   const copy=structuredClone(options);
-  return walk(storeLocation(path,validate(copy)),copy,[]);
+  return walk(storeLocation(path,scopeFor(copy)),copy,[]);
 }
 export async function refill(path,options,endpoints){
   need(Array.isArray(endpoints)&&endpoints.length>=1&&endpoints.length<=3&&
     new Set(endpoints).size===endpoints.length,'one to three archives');
   need(!process.execArgv.includes('--use-env-proxy')&&process.env.NODE_USE_ENV_PROXY!=='1'&&
     !process.env.NODE_OPTIONS?.includes('--use-env-proxy'),'use direct loopback');
-  const copy=structuredClone(options),scope=validate(copy);
+  const copy=structuredClone(options),scope=scopeFor(copy);
   const sources=endpoints.map(archive);
   const collected=await walk(storeLocation(path,scope,true),copy,sources);
   const reopened=await offline(path,copy);

@@ -1,0 +1,151 @@
+{
+  "dataset": "INVENTED_GETH_TRIE_FIXTURE",
+  "sameOperator": true,
+  "independentCustody": "NOT_RUN",
+  "authenticatedTip": "NOT_RUN",
+  "status": "INCOMPLETE_HISTORY",
+  "checkedPublications": 0,
+  "sourcesStoppedForFinalRead": true,
+  "cases": [
+    {
+      "opening": "start",
+      "headersPerSide": 1,
+      "inputs": [
+        2,
+        2
+      ],
+      "refusedIndividual": 2,
+      "missingRounds": 0,
+      "requests": 0,
+      "bytes": 8219,
+      "slots": 13,
+      "offlineVerified": true
+    },
+    {
+      "opening": "compact",
+      "headersPerSide": 1,
+      "inputs": [
+        2,
+        2
+      ],
+      "refusedIndividual": 2,
+      "missingRounds": 0,
+      "requests": 0,
+      "bytes": 7466,
+      "slots": 11,
+      "offlineVerified": true
+    },
+    {
+      "opening": "start",
+      "headersPerSide": 2,
+      "inputs": [
+        3,
+        2
+      ],
+      "refusedIndividual": 2,
+      "missingRounds": 1,
+      "requests": 1,
+      "bytes": 18304,
+      "slots": 16,
+      "offlineVerified": true
+    },
+    {
+      "opening": "compact",
+      "headersPerSide": 2,
+      "inputs": [
+        3,
+        2
+      ],
+      "refusedIndividual": 2,
+      "missingRounds": 2,
+      "requests": 2,
+      "bytes": 18304,
+      "slots": 16,
+      "offlineVerified": true
+    },
+    {
+      "opening": "start",
+      "headersPerSide": 2,
+      "inputs": [
+        3,
+        2
+      ],
+      "refusedIndividual": 2,
+      "missingRounds": 1,
+      "requests": 1,
+      "bytes": 20123,
+      "slots": 17,
+      "offlineVerified": true
+    },
+    {
+      "opening": "compact",
+      "headersPerSide": 2,
+      "inputs": [
+        3,
+        2
+      ],
+      "refusedIndividual": 2,
+      "missingRounds": 2,
+      "requests": 2,
+      "bytes": 20123,
+      "slots": 17,
+      "offlineVerified": true
+    },
+    {
+      "opening": "start",
+      "headersPerSide": 1,
+      "inputs": [
+        3,
+        2
+      ],
+      "refusedIndividual": 2,
+      "missingRounds": 1,
+      "requests": 1,
+      "bytes": 18304,
+      "slots": 16,
+      "offlineVerified": true
+    },
+    {
+      "opening": "compact",
+      "headersPerSide": 1,
+      "inputs": [
+        3,
+        2
+      ],
+      "refusedIndividual": 2,
+      "missingRounds": 2,
+      "requests": 2,
+      "bytes": 18304,
+      "slots": 16,
+      "offlineVerified": true
+    },
+    {
+      "opening": "start",
+      "headersPerSide": 1,
+      "inputs": [
+        3,
+        2
+      ],
+      "refusedIndividual": 2,
+      "missingRounds": 1,
+      "requests": 1,
+      "bytes": 20123,
+      "slots": 17,
+      "offlineVerified": true
+    },
+    {
+      "opening": "compact",
+      "headersPerSide": 1,
+      "inputs": [
+        3,
+        2
+      ],
+      "refusedIndividual": 2,
+      "missingRounds": 2,
+      "requests": 2,
+      "bytes": 20123,
+      "slots": 17,
+      "offlineVerified": true
+    }
+  ]
+}

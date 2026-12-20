@@ -2,6 +2,8 @@
 
 A reader can collect evidence from a local archive, stop, and continue against another one. The only inputs retained from an archive are checked header fields and verified proof results. Recovering balances does not prove how a name changed hands. Every successful view says **INCOMPLETE_HISTORY**.
 
+[Join two incomplete private stores](REOPEN.md) after the original sources disappear. Check the result in a fresh process or carry back only the missing replies without updating the original files.
+
 The two historical rehearsals retained nonstandard zero leaves. Their [separate offline diagnostic](TRIAL-RPC.md) is limited to those local fixtures. Never use it as a fallback for a failed ordinary proof.
 
 ## What the reader trusts
