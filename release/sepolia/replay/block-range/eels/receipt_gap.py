@@ -168,8 +168,8 @@ def place(headers, last, incoming):
     return found, pending
 
 
-def recover(headers, lock, requests, found):
-    last = max(5, max(requests))
+def prefix_bytes(headers, last, found):
+    """Assemble only the committed raw groups needed for the selected height."""
     blocks = []
     size = 0
     for n in range(1, last+1):
@@ -184,7 +184,12 @@ def recover(headers, lock, requests, found):
         size += len(block)
         need(len(block) <= MiB and size <= 16*MiB, "block bounds")
         blocks.append(block)
-    parsed = engine["decode_chain"](b"".join(blocks), last, hx(headers[last][1]))
+    return b"".join(blocks)
+
+
+def recover(headers, lock, requests, found):
+    last = max(5, max(requests))
+    parsed = engine["decode_chain"](prefix_bytes(headers, last, found), last, hx(headers[last][1]))
     state, _ = engine["empty_state"](parsed, json.loads(lock))
     past = [engine["GENESIS"]]
     output = []

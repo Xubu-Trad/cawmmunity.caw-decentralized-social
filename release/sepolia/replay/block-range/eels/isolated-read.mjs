@@ -8,8 +8,8 @@ import {fileURLToPath} from 'node:url';
 const here=name=>fileURLToPath(new URL(name,import.meta.url));
 
 export function worker(folder,isolated,main){
-  assert(['receipt_gap.py','activity_reader.py','activity_probe.py'].includes(main));
-  const gap=main==='receipt_gap.py';
+  assert(['receipt_gap.py','replay_slots.py','activity_reader.py','activity_probe.py'].includes(main));
+  const gap=main==='receipt_gap.py'||main==='replay_slots.py';
   const exe=process.env.CAW_EELS_PYTHON,src=process.env.CAW_EELS_SOURCE;
   const entry=here(main);
   const boot='import sys,runpy;sys.path.insert(0,sys.argv.pop(1));sys.argv=sys.argv[1:];runpy.run_path(sys.argv[0],run_name="__main__")';
@@ -26,7 +26,7 @@ export function worker(folder,isolated,main){
   assert(venv!==runtime&&dirname(exe)===join(venv,'bin'));
   const modules=['ordinary.py','independent.py','receipt_projection.py','receipt_gap.py'];
   if(!gap)modules.push('event_accounts.py','receipt_history.py','activity_reader.py');
-  if(main==='activity_probe.py')modules.push(main);
+  if(main==='activity_probe.py'||main==='replay_slots.py')modules.push(main);
   const allow=[runtime,join(venv,'lib'),join(venv,'pyvenv.cfg'),src,folder,...modules.map(here)];
   if(gap)allow.push(here('../../../funded-build.json'));
   const args=['--unshare-user','--unshare-net','--unshare-pid','--unshare-ipc','--unshare-uts',
