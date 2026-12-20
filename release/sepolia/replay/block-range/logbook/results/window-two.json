@@ -1,0 +1,58 @@
+{
+  "scope": "INVENTED_UNLABELED_WINDOW",
+  "points": [
+    11,
+    12
+  ],
+  "oneOperator": true,
+  "providerAvailabilityRequired": false,
+  "receivedHeightLabels": false,
+  "selectionCodeFiles": 30,
+  "selectionProducerReadDenied": true,
+  "selectionWritePermission": false,
+  "joinUsesRuntimeFileLimits": false,
+  "actualOwnerKeyChecked": true,
+  "pointsMissingTheNewOwner": 1,
+  "ownerKeysRequested": 1,
+  "missingAtTransfer": 18,
+  "filledFromUnchangedStorage": 17,
+  "neededFromChangedStorage": 1,
+  "reusedAfterRestart": 4,
+  "interruptedProcesses": 2,
+  "repairedFiles": 2,
+  "viewsCompared": 16,
+  "noOutputSelections": 12,
+  "orderChangedResult": false,
+  "writeEnabled": false,
+  "publicReleaseReady": false,
+  "transactionReplay": false,
+  "transactionAssociation": false,
+  "publicFinality": false,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "signingAuthorityRecovered": false,
+  "runs": [
+    {
+      "first": 0,
+      "points": 2,
+      "activeProviders": 0,
+      "missingOnlyOwnerProgram": true,
+      "onePathSupplied": 1,
+      "oneFileRestored": true,
+      "readsMatched": 8,
+      "refusedSelections": 6,
+      "requestWithoutName": true
+    },
+    {
+      "first": 1,
+      "points": 2,
+      "activeProviders": 0,
+      "missingOnlyOwnerProgram": true,
+      "onePathSupplied": 1,
+      "oneFileRestored": true,
+      "readsMatched": 8,
+      "refusedSelections": 6,
+      "requestWithoutName": true
+    }
+  ]
+}

@@ -132,6 +132,35 @@ function pack(rows){
 // History and storage files are kept apart. A private choice can only be
 // made later using the ordinary reader on history and proofs-POINT.
 export async function adopt(dest,pins,logs=[],paths=[],plan=false){
+  return joinPoint(dest,pins,logs,paths,plan,[]);
+}
+
+// A local caller with unsorted records can deliver one point in memory.
+// Apply exactly the same verifier, retention and reopen as the file CLI.
+// Return the verified witnesses to this local caller for reuse under a
+// matching program and storage root. The command never prints these data.
+export async function adoptRecords(dest,pins,logs,rows){
+  need(Array.isArray(rows)&&rows.length<=512,'proof rows');
+  let bytes=0;
+  const sealed=rows.map(row=>{
+    need(Buffer.isBuffer(row)&&row.length>0&&row.length<=192*KiB,'proof size');
+    bounded(bytes+=row.length,16*MiB);
+    return Buffer.from(row);
+  });
+  let groups;
+  const result=await joinPoint(dest,pins,logs,[],false,sealed,checked=>{groups=checked});
+  return {result,groups};
+}
+
+// Read-only. Never issue a combined request for two heights unless each
+// target already proves the same program and storage root locally.
+export async function planRecords(dest,pins){
+  let groups;
+  const result=await joinPoint(dest,pins,[],[],true,[],checked=>{groups=checked});
+  return {result,groups};
+}
+
+async function joinPoint(dest,pins,logs,paths,plan,supplied,save){
   const {point,end,tip,binding,roles}=pins,options={end,tip,binding,roles};
   need(Object.keys(pins).length===5&&Number.isSafeInteger(point)&&point>=5&&point<=end,'point');
   checkRequest(options);
@@ -162,7 +191,8 @@ export async function adopt(dest,pins,logs=[],paths=[],plan=false){
     bounded(total+=raw.length,16*MiB);
     return raw;
   });
-  const {groups,records,slots,added}=union(headers,pins,parts,inputs);
+  const {groups,records,slots,added}=union(headers,pins,parts,inputs.concat(supplied));
+  if(save)save(groups);
   const missing=inventoryRequests(headers,roles,records,pins,roster);
   if(missing.length)return {complete:false,missing};
   // Verify against ALL receipt-known names, then independently reconstruct

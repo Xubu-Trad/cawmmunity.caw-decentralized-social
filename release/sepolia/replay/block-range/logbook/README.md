@@ -1,5 +1,7 @@
 # Can an ordinary archive recover a funded username?
 
+**If the height labels are gone**, [match the proofs to their blocks and ask only for missing changes](WINDOW.md). Withhold the transferred name’s owner across three blocks and test two forced stops with the producer files inaccessible. The local receiver needed one replacement path.
+
 **Start with a damaged archive.** [Reassemble receipts held by two incomplete sources](FRAGMENTS.md) even when a single block is split between them. [Recover the storage paths](ADOPTION.md) and choose the username offline. Missing or contradictory input produces no new account statement. The example covers two controlled interruptions, a transfer and a later withdrawal. Separate custody and public finality remain open.
 
 **Recover across an outage.** [Resume missing ordinary storage proofs after the first responder stops](GATHER.md). Recheck both the account and its posts from complementary files in a new offline process. This is a local trial under one operator.
