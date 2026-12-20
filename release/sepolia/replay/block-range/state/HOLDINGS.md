@@ -39,7 +39,7 @@ Each line is a single unsigned [eth_getProof request](https://eips.ethereum.org/
 node "$s/plan.mjs" next "$point" "$end" "$tip" "$binding" roles.json answers1.ndjson -- blocks.ndjson <choice >round2.ndjson
 ~~~
 
-Only the authenticated stake, tree depth and index determine the next keys. If there is no stake there are no more queries. With two rounds, collect the second response file. Omit it below if there were no further queries.
+Only the authenticated stake, tree depth and index determine the next keys. If the proof shows zero stake there are no more queries. With two rounds, collect the second response file. Omit it below if there were no further queries.
 
 ~~~sh
 node "$s/account.mjs" proofs "$point" "$end" "$tip" "$binding" roles.json answers1.ndjson answers2.ndjson -- blocks.ndjson <choice >view.json
@@ -49,10 +49,35 @@ When only part of a response set survives, supply the nonempty surviving files t
 
 ~~~sh
 node "$s/plan.mjs" repair "$point" "$end" "$tip" "$binding" roles.json surviving.ndjson -- blocks.ndjson <choice >request-again.ndjson
+# Example after one replacement. Add all later files to both commands if more rounds are needed.
+node "$s/plan.mjs" repair "$point" "$end" "$tip" "$binding" roles.json surviving.ndjson replacement.ndjson -- blocks.ndjson <choice >remaining-after-repair.ndjson
+# Proceed with this read only after the planner succeeds and requests nothing.
 node "$s/account.mjs" proofs "$point" "$end" "$tip" "$binding" roles.json surviving.ndjson replacement.ndjson -- blocks.ndjson <choice >view.json
 ~~~
 
 If a complete validated trial storage table survived instead, use `account.mjs tables` followed by the same four anchors and the state and header files. The standalone [storage reader](README.md) still requires committed publications.
+
+### When the opening pool response is missing
+
+[WD-27’s independent run](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73#issuecomment-7843616902) covered the loss of a whole response, even after packing. The `next` command expects a complete first round. After a loss, keep using the repair planner until it asks for nothing. If the process exits unsuccessfully, stop. Empty output counts only on success. Never replace a trusted block or program binding to make an answer fit.
+
+| Choice after losing the pool response | First refill | After verifying positive stake | Before stake is known |
+| --- | --- | --- | --- |
+| `repair` | Six missing basic pool keys | Request depth and index, then the missing reward path | Wait for the proof before asking for metadata |
+| `repair-start` | Restore up to eight missing pool keys from the original `start` | Request just the remaining reward path if the other roles were complete | May request two extra keys, as `start` does |
+
+The second choice is optional and applies only to ordinary proof files. It restores the opening request pattern when the cost of another exchange matters. Once the evidence proves a zero stake, both choices skip the metadata. Neither requests a key already verified at the same block. Request counts and paths can reveal information. Exchange them privately.
+
+~~~sh
+# Same local settings, fixed point, role order, headers and private selection as above.
+node "$s/plan.mjs" repair-start "$point" "$end" "$tip" "$binding" roles.json surviving.ndjson -- blocks.ndjson <choice >restore.ndjson
+# Have a holder answer restore.ndjson at that block, then add the replies.
+node "$s/plan.mjs" repair "$point" "$end" "$tip" "$binding" roles.json surviving.ndjson restored.ndjson -- blocks.ndjson <choice >remaining.ndjson
+~~~
+
+If the second output contains requests, collect their replies and repeat `repair` with **all** of the retained files. Use a new output file each time. Only a final successful `account.mjs proofs` read establishes holdings. Never use `trial-repair` to work around a rejected ordinary response. The local trial path has its own tagged record format.
+
+The [regression](opening.test.mjs) uses public, invented inputs. It covers both names at points 11 and 12, an unstaked case, packed and unpacked answers, one complete role withheld, partial records, a stale anchor and damaged duplicate replies. Run `node --test --test-concurrency=1 release/sepolia/replay/block-range/state/opening.test.mjs` from the root. The final balances agree with the full response. All views remain `INCOMPLETE_HISTORY`. Externally held funded history still needs an independent operator.
 
 ## What was actually recovered
 

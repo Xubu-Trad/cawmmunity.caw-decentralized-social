@@ -62,13 +62,21 @@ function route(access,token,needMetadata){
   const keys=nodes.flatMap(n=>[n.parent,n.remainder,n.left]).concat([leaf]);
   return [[],[],keys,[]];
 }
-export function repair(headers,roles,responses,pins,{localTrial=false}={}){
+export function repair(headers,roles,responses,pins,{localTrial=false,restoreStart=false}={}){
   verifyRoles(roles,pins.binding);
   const token=tokenFor(pins.name);
-  // A repair starts with authenticated principal data only. Do not request
-  // reward slots for a proven zero, even if a fast start included them.
+  // Default recovery waits for proof of stake before requesting metadata.
+  // The explicit repair-start option may restore the two original keys in
+  // the same round as a lost stake. Never infer zero from a missing proof.
+  const initial=baseKeys(roles,token,true);
+  function opening(access,missing){
+    const stake=mapping(token,2n);
+    const absent=missing([[],[],[stake],[]])[2].length!==0;
+    if(!absent && access[2](stake)===0n)return initial;
+    return baseKeys(roles,token,false);
+  }
   let metadata=false;
-  const gap=gaps(headers,roles,responses,pins,localTrial,baseKeys(roles,token,true),
+  const gap=gaps(headers,roles,responses,pins,localTrial,restoreStart?opening:initial,
     (access,missing)=>route(access,token,meta=>{
       metadata=missing(meta)[2].length>0;
       return metadata;
@@ -118,7 +126,7 @@ export function inventoryRequests(headers,roles,responses,pins,records,{localTri
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   try{
     const [mode,p,n,tip,binding,manifest,...files]=process.argv.slice(2);
-    need(['start','compact','next','trial-next','repair','trial-repair'].includes(mode)&&[p,n].every(s=>/^[1-9][0-9]{0,3}$/.test(s))&&
+    need(['start','compact','next','trial-next','repair','trial-repair','repair-start'].includes(mode)&&[p,n].every(s=>/^[1-9][0-9]{0,3}$/.test(s))&&
       manifest&&files.length>0&&files.length<=64,'arguments');
     const bytes=input(manifest);
     need(bytes.length<=2048,'roles');
@@ -132,13 +140,25 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
       query=start(read(files),roles,pins,{compact:mode==='compact'});
     }else{
       need(i>0&&i<files.length-1&&files.lastIndexOf('--')===i,'argument split');
-      const plan=mode.endsWith('repair')?repair:next;
-      query=plan(read(files.slice(i+1)),roles,read(files.slice(0,i)),pins,{localTrial:mode.startsWith('trial-')});
+      const plan=mode==='next'||mode==='trial-next'?next:repair;
+      query=plan(read(files.slice(i+1)),roles,read(files.slice(0,i)),pins,{
+        localTrial:mode.startsWith('trial-'),restoreStart:mode==='repair-start'});
     }
     if(query.length)process.stdout.write(query.map(q=>JSON.stringify(q)+'\n').join(''));
     else console.error('No additional paths requested. Run account.mjs to verify the holdings.');
-  }catch{
-    console.error('INCOMPLETE. Check the external pins, role order, requested height and first replies.');
+  }catch(error){
+    // Only missing, otherwise verified evidence is repairable. Never echo
+    // a private selector, file path, proof, anchor or untrusted error text.
+    const mode=process.argv[2];
+    const route=mode==='next'?'repair':mode==='trial-next'?'trial-repair':null;
+    const missing=error.message==='missing holding path'||error.message==='unproven role';
+    if(route&&missing){
+      console.error('INCOMPLETE. Missing '+(error.message==='unproven role'?'account':'storage')+
+        ' proof. Run plan.mjs '+route+' again with the same block, pins and all retained replies. '+
+        'Keep adding answers until it requests nothing. Then verify with account.mjs.');
+    }else{
+      console.error('INCOMPLETE. Check the external pins, role order, requested height and first replies.');
+    }
     process.exitCode=1;
   }
 }

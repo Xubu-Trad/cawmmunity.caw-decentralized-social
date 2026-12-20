@@ -150,7 +150,9 @@ export function verifiedPaths(headers,roles,raws,pins,trial=false) {
 // cannot be planned until all four roles and the first round are proved.
 export function gaps(headers,roles,raws,pins,trial,initial,follow) {
   const {missing,from,access,completeRoles}=inspectParts(headers,roles,raws,pins,trial);
-  const base=missing(initial);
+  // A fast repair can choose which opening keys still matter after the
+  // entire input has passed inspection. Always subtract verified slots.
+  const base=missing(typeof initial==='function'?initial(access,missing):initial);
   if(base.some(group=>group.length))return {headers:from.headers,keys:base,second:false};
   need(completeRoles,'unproven role');
   return {headers:from.headers,keys:missing(follow(access,missing)),second:true};

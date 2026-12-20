@@ -13,6 +13,8 @@ The first option stays the default. The second can save data when there is no ac
 
 After collecting responses, [pack and recheck repeated account proofs](COMBINE.md) for another reader. This can reduce the size of the handoff without changing the request strategy.
 
+If a whole opening response goes missing, use [the repair sequence](HOLDINGS.md#when-the-opening-pool-response-is-missing). `next` needs authenticated depth and index for a positive stake. The usual `repair` may take several rounds. `repair-start` can recover the missing opening metadata in the same exchange as the stake. Both use the same verifier.
+
 ## Using the smaller first request
 
 Follow the [holdings instructions](HOLDINGS.md) to obtain the trusted end, program binding, role list and header responses. Work only on a local trial, using a private directory. These commands produce request files offline. An archive operator supplies the corresponding answers.
