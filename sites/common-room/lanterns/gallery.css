@@ -1,0 +1,164 @@
+/* Night Gallery. Keep images, tone and motion independently selectable. */
+:is([data-theme=herring],[data-preset=herring]){--neon:#ff8376;--shine:#ffe2bb;--gold:#eabb86;--night:#0b1012;--seal-angle:-132deg}
+:is([data-theme=arcade],[data-preset=arcade]){--neon:#ff83c9;--shine:#ffe0fa;--gold:#95edff;--night:#090820;--seal-angle:179deg}
+:is([data-theme=rail],[data-preset=rail]){--neon:#ffb574;--shine:#ffe0ae;--gold:#f4bb82;--night:#120f11;--seal-angle:-108deg}
+:is([data-theme=orbit],[data-preset=orbit]){--neon:#ffd08c;--shine:#fff1d7;--gold:#a4d7f8;--night:#07121d;--seal-angle:-90deg}
+:is([data-theme=tide],[data-preset=tide]){--neon:#d8e7ed;--shine:#f5f7ff;--gold:#c2cbd3;--night:#090c0e;--seal-filter:grayscale(.9) brightness(1.22)}
+:is([data-theme=dream],[data-preset=dream]){--subject:78%;--studio:79%}
+:is([data-theme=hunter],[data-preset=hunter]){--subject:81%;--studio:86%}
+:is([data-theme=gilgamesh],[data-preset=gilgamesh]){--subject:81%;--studio:78%}
+:is([data-theme=king],[data-preset=king]){--subject:81%;--studio:75%}
+:is([data-theme=enkidu],[data-preset=enkidu]){--subject:79%;--studio:72%}
+:is([data-theme=cipher],[data-preset=cipher]){--subject:83%;--studio:83%}
+:is([data-theme=punk],[data-preset=punk]){--subject:81%;--studio:71%}
+:is([data-theme=herring],[data-preset=herring]){--subject:65%;--studio:77%}
+:is([data-theme=arcade],[data-preset=arcade]){--subject:86%;--studio:82%}
+:is([data-theme=rail],[data-preset=rail]){--subject:86%;--studio:80%}
+:is([data-theme=orbit],[data-preset=orbit]){--subject:83%;--studio:78%}
+:is([data-theme=tide],[data-preset=tide]){--subject:78%;--studio:80%}
+
+html body[data-entrance] dialog.theme-picker .r-library:not([hidden]){
+  grid-template-columns:repeat(10,minmax(0,1fr));gap:.6rem;
+}
+html body[data-entrance] dialog.theme-picker .r-library button[data-preset]{
+  grid-column:span 2;min-width:0;min-height:8.6rem;line-height:1.25;overflow-wrap:anywhere;
+  padding:4.1rem .55rem .7rem;color:#fff;background:#09101b;text-align:start;
+  border:1px solid color-mix(in srgb,var(--neon) 44%,#15212c);
+}
+html body[data-entrance] dialog.theme-picker .r-library button[data-preset]::before{
+  background:linear-gradient(0deg,#04070dfc 2%,#050910b0 38%,transparent 74%);
+}
+html body[data-entrance] dialog.theme-picker .r-library button[data-canvas]{
+  grid-column:span 2;min-height:44px;text-shadow:none;
+  background:var(--surface);color:var(--swatch-label,#fff);font-weight:650
+}
+@media(min-width:781px){
+  html body[data-entrance] dialog.theme-picker .r-library:not([hidden]){grid-template-columns:repeat(20,minmax(0,1fr))}
+  html body[data-entrance] dialog.theme-picker .r-library button[data-preset]{grid-column:span 4}
+  html body[data-entrance] dialog.theme-picker .r-library button[data-canvas]{grid-column:span 5}
+}
+@media(min-width:541px) and (max-width:780px){
+  html body[data-entrance] dialog.theme-picker .r-library button:is([data-preset=orbit],[data-preset=tide]){grid-column:span 3}
+}
+html body[data-entrance] dialog.theme-picker .r-library button[data-preset][aria-pressed=true]{
+  box-shadow:0 0 0 1px var(--neon),0 0 1rem color-mix(in srgb,var(--neon) 24%,transparent)
+}
+html body[data-entrance] dialog.theme-picker .visions button[data-preset] img{
+  object-position:var(--subject,78%) 48%;
+}
+html body[data-entrance=codes] dialog.theme-picker .visions button[data-preset] img{
+  object-position:var(--studio,78%) 48%;
+}
+html body[data-entrance] dialog.theme-picker .r-library button[data-preset]:is(:focus-visible,:hover){
+  border-color:var(--neon);text-shadow:0 0 8px black
+}
+@media(max-width:780px){
+  html body[data-entrance] dialog.theme-picker .r-library:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr))}
+  html body[data-entrance] dialog.theme-picker .r-library button[data-canvas]{grid-column:span 2}
+}
+@media(max-width:540px){
+  html body[data-entrance] dialog.theme-picker .r-library:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr))}
+  html body[data-entrance] dialog.theme-picker .r-library button[data-preset=herring]{grid-column:span 4;min-height:7.6rem}
+  html body[data-entrance] dialog.theme-picker .r-library button[data-preset]{min-height:7.2rem}
+}
+html:not([data-reading],[data-custom-banner]):is([data-theme=dream],[data-theme=hunter],[data-theme=cipher],[data-theme=gilgamesh],[data-theme=enkidu],[data-theme=king],[data-theme=punk],[data-theme=herring],[data-theme=arcade],[data-theme=rail],[data-theme=orbit],[data-theme=tide]) body[data-entrance] #main:not(.reading) :is(.hero,.mast) .scene img[data-scene-art]:not([data-personal]){
+  object-position:var(--spot,var(--subject)) 50%;object-fit:cover;filter:none;
+}
+html body[data-entrance=codes] #main .mast .scene{--spot:var(--studio)}
+html body #main .reader-art .reader-cell.folio,body dialog.reader-plate .reader-art .reader-cell.folio{
+  inset:0;position:absolute;width:100%;max-width:none;height:100%;object-fit:cover;
+  background-size:cover;object-position:var(--position,65%) center;
+  background-position:var(--position,65%) center;transform-origin:center;filter:none;
+}
+html body #main .reader-banner .reader-art:is([data-plate^="boards-"],[data-plate^="journal-"]){
+  --position:var(--subject,78%)
+}
+html body #main .reader-banner .reader-art:is([data-plate^="plate-"],[data-plate^="leaf-"]){--position:58%}
+html body #main [data-topic]>.reader-art{--position:57%}
+html body #main .reader-banner>.reader-art:has(>.folio){
+  mask-image:linear-gradient(90deg,#0006 0%,#000a 27%,#000 67%);
+}
+html body #main .reader-banner>.reader-art:has(>.folio)::after{
+  background:linear-gradient(0deg,#03070ead,transparent 34%),linear-gradient(97deg,#03050be8 4%,#03070e94 32%,transparent 65%)
+}
+html[dir=rtl] body #main .reader-banner>.reader-art:has(>.folio){
+  mask-image:linear-gradient(-90deg,#0008 0%,#000 45%)
+}
+html[dir=rtl] body #main .reader-banner>.reader-art:has(>.folio)::after{
+  background:linear-gradient(0deg,#03070ead,transparent 52%),linear-gradient(-97deg,#03050bdd 4%,#03070e88 32%,transparent 65%)
+}
+html:not([data-reading],[data-theme=blank]) body #main .reader-banner:has(.folio){
+  min-height:clamp(11.25rem,21vw,18.5rem);overflow:hidden;isolation:isolate
+}
+html:not([data-reading],[data-theme=blank]) body #main .reader-banner h1{max-width:80%;text-shadow:0 2px 9px #010208}
+html body #main .reader-banner .illuminate{
+  display:grid;place-items:center;position:absolute;inset:auto .75rem .75rem auto;
+  z-index:4;inline-size:44px;block-size:44px;padding:0;border-radius:50%;
+  border:1px solid var(--neon);background:#050910bd;color:var(--shine);cursor:zoom-in;
+}
+html body #main .reader-banner .illuminate::before{
+  position:static;content:'↗';background:none;transform:none;mask:none;
+  width:auto;height:auto;color:inherit;font:1.4rem/1 system-ui;
+}
+html[dir=rtl] body #main .reader-banner .illuminate{left:.75rem;right:auto}
+html[data-reading] body #main .reader-banner .illuminate,html[data-theme=blank] body #main .reader-banner .illuminate{display:none}
+html body dialog.reader-plate>.reader-art:has(>img.folio){aspect-ratio:auto;container-type:normal;min-height:0}
+html body dialog.reader-plate .reader-art>img.reader-cell.folio{
+  width:100%;height:auto;position:static;inset:auto;max-height:78dvh;object-fit:contain;object-position:center;scale:1
+}
+html body dialog.reader-plate{border:1px solid var(--neon);border-radius:.55rem;background:var(--night);overflow:auto;max-height:92dvh}
+html body dialog.reader-plate>div{overflow-wrap:anywhere;text-wrap:balance}
+html body dialog.reader-plate button{min-height:44px;min-width:44px}
+html:has(.reader-plate[open]){overflow:hidden}
+html[data-motion-paused] :is(.reader-banner,.reader-plate) .reader-blackout{display:none}
+html[data-theme=gilgamesh] #main .reader-blackout .reader-cell.folio,
+html[data-theme=gilgamesh] .reader-plate .reader-blackout .reader-cell.folio{
+  mask-image:radial-gradient(ellipse 4% 7% at 72% 12%,#000 25%,transparent 100%),
+    radial-gradient(ellipse 9% 20% at 73% 22%,#0009 20%,transparent 90%);filter:brightness(1.35)
+}
+@media(max-width:620px) {
+  html:not([data-reading],[data-theme=blank]) body #main .reader-banner:has(.folio){
+    min-height:clamp(11.5rem,50vw,14.5rem);padding-block-end:1.35rem
+  }
+  html body #main .reader-banner>.reader-art:has(>.folio){mask-image:none}
+  html body #main .reader-banner>.reader-art:has(>.folio)::after{
+    background:linear-gradient(0deg,#01050bec 2%,#03081180 51%,transparent 86%),linear-gradient(93deg,#05081199,transparent 65%)
+  }
+  html body #main .reader-banner .kicker{text-shadow:0 1px 6px black}
+  html body #main .reader-banner .illuminate{inset-block-end:.45rem;inset-inline-end:.45rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes night-approach{from{scale:1.022;filter:brightness(.65)}to{scale:1;filter:brightness(1)}}
+  @keyframes field-lantern{from{background-position:130% 0}to{background-position:-30% 0}}
+  html:not([data-reading],[data-motion-paused]) body #main :is(.reader-chapter h2,.reader-banner,[data-topic])>.reader-art>.folio,
+  html:not([data-motion-paused]) .reader-plate .reader-art>img.folio{
+    animation:night-approach .85s ease-out both;transition:translate .35s ease-out
+  }
+  html:not([data-reading],[data-motion-paused]) body #main :is(.reader-chapter h2,.passage){isolation:isolate;overflow:hidden}
+  html:not([data-reading],[data-motion-paused]) body #main :is(.reader-chapter h2,.passage)::after{
+    background-image:linear-gradient(0deg,#02050bdd 0%,transparent 75%),
+      linear-gradient(114deg,transparent 43%,color-mix(in srgb,var(--neon) 17%,transparent) 50%,transparent 57%);
+    background-size:100% 100%,280% 100%;animation:field-lantern 4.2s ease-in-out 1 both;
+    pointer-events:none
+  }
+  html:not([data-reading],[data-motion-paused]) body #main :is(.reader-chapter h2:has(:focus-visible),.reader-chapter h2:hover,[data-topic]:hover,.passage:is(:hover,:focus-visible)) .folio,
+  html:not([data-reading],[data-motion-paused]) body #main .passage:is(:hover,:focus-visible)>img{
+    translate:0 -1%;filter:brightness(1.14)
+  }
+  html:not([data-reading],[data-motion-paused]) body #main .passage>img{transition:filter .32s,translate .32s}
+  html:not([data-reading],[data-motion-paused]) body .theme-picker .visions [data-preset]:is(:hover,:focus-visible)>img{filter:brightness(1.12);scale:1.04}
+}
+
+html body #main .reader-banner .reader-art[data-plate=boards-xubu]{--position:76%}
+html body #main .reader-banner .reader-art[data-plate=boards-shiba]{--position:81%}
+html body #main .reader-banner .reader-art[data-plate=boards-eileen]{--position:76%}
+html [data-face=xubu] .reader-blackout .reader-cell.folio{
+  mask-image:radial-gradient(ellipse 5.7% 6.8% at 68.05% 77%,black 52%,transparent 100%),
+    radial-gradient(ellipse 5.7% 6.8% at 84.48% 77%,black 52%,transparent 100%)
+}
+html [data-face=shiba] .reader-blackout .reader-cell.folio{
+  mask-image:radial-gradient(ellipse 2.1% 7.2% at 76.3% 30.3%,black 40%,transparent),
+    radial-gradient(ellipse 1% 4.4% at 82% 34%,black 36%,transparent),
+    radial-gradient(ellipse .6% 3% at 61.2% 21.5%,black 24%,transparent)
+}
+html body .reader-art[data-face] .reader-blackout .reader-cell.folio{background-position:var(--position,65%) 50%;background-size:cover}
