@@ -1,0 +1,1280 @@
+{
+  "format": "community-caw-rules-comparison-v1",
+  "checkedAt": "2026-12-20T13:57:08Z",
+  "purpose": "Source comparison and local simulation vectors. All fourteen decisions remain OPEN. No deployment, authorization or community acceptance implied.",
+  "scopeLabels": {
+    "EXCLUDED": "No destination or mechanism proposed.",
+    "COMPATIBLE_FOR_SIMULATION": "The named subset is consistent enough for a local trial. This does not select a permanent rule.",
+    "OPEN": "Material differences or evidence gaps remain. Any example is provisional."
+  },
+  "repos": {
+    "community": {
+      "name": "Xubu-Trad/cawmmunity.caw-decentralized-social",
+      "branch": "review/archive-handoff",
+      "commit": "9ac12a1f56c9993752e3aa370a28a97a23533778",
+      "committedAt": "2026-12-20T04:48:39Z"
+    },
+    "gilgamesh": {
+      "name": "GilgameshCaw/Caw",
+      "branch": "master",
+      "commit": "97cd13f3a1423f702d411472fdd2b2a2e7bfbd59",
+      "committedAt": "2026-09-21T02:18:28Z"
+    }
+  },
+  "pinnedSources": {
+    "manifesto": {
+      "repo": "cawdevelopment/manifesto",
+      "commit": "37399aeb55974d4b09d404014865b5ef8918e9de",
+      "path": "README.md",
+      "blob": "3ab7482965c5c1c74f22dc3789bf4a4741034bb7"
+    },
+    "r2": {
+      "repo": "Xubu-Trad/caw-lab",
+      "commit": "8f9da9c32b3aa4ff9f3fb095d9995fd38a8f54a6",
+      "path": "layers/R2-020_hex_transposition/EVIDENCE/reading_rotation.txt",
+      "blob": "ef50f922f3e370c8340039fb6ce5031f72233cd3"
+    }
+  },
+  "files": {
+    "Rules": {
+      "repo": "community",
+      "path": "release/sepolia/review/rules-v1.md",
+      "gitBlob": "0b28c5150669a0a13a399546b00d2a2ea907c63c",
+      "bytes": 8858,
+      "lines": 43
+    },
+    "M": {
+      "repo": "community",
+      "path": "sources/primary/manifesto-pinned.md",
+      "gitBlob": "3ab7482965c5c1c74f22dc3789bf4a4741034bb7",
+      "bytes": 10602,
+      "lines": 156
+    },
+    "R": {
+      "repo": "community",
+      "path": "sources/primary/r2-message.txt",
+      "gitBlob": "ef50f922f3e370c8340039fb6ce5031f72233cd3",
+      "bytes": 1442,
+      "lines": 15
+    },
+    "Conflicts": {
+      "repo": "community",
+      "path": "sources/SPEC_CONFLICTS.md",
+      "gitBlob": "1f0c9587b7a859ca7eb63d924b062a3551ebe1e0",
+      "bytes": 17064,
+      "lines": 211
+    },
+    "Terms": {
+      "repo": "community",
+      "path": "integration/local-console/UsernameTerms.sol",
+      "gitBlob": "71c8b9121aa0cbeada5b341be9dc9a5a82801540",
+      "bytes": 783,
+      "lines": 19
+    },
+    "Registry": {
+      "repo": "community",
+      "path": "integration/local-console/registration/UsernameRegistration.sol",
+      "gitBlob": "40f035d46218d67f50498c1015bfae58b0c11458",
+      "bytes": 1854,
+      "lines": 41
+    },
+    "Epoch": {
+      "repo": "community",
+      "path": "integration/local-console/registration/CawUsernameRegistration.sol",
+      "gitBlob": "ed08a94eb7adeb41442a46ec15613e28bdab6916",
+      "bytes": 1113,
+      "lines": 27
+    },
+    "Text": {
+      "repo": "community",
+      "path": "integration/local-console/registration/StakedNamePosts.sol",
+      "gitBlob": "5ea19958eb33643507862728bf44cb352492be9b",
+      "bytes": 4763,
+      "lines": 138
+    },
+    "Token": {
+      "repo": "community",
+      "path": "integration/local-console/registration/sepolia/TestCaw.sol",
+      "gitBlob": "c3eaca9019109cf346cbce3d7dc69a22013a75b3",
+      "bytes": 1031,
+      "lines": 29
+    },
+    "SocialBuild": {
+      "repo": "community",
+      "path": "integration/local-console/registration/sepolia/social-build.mjs",
+      "gitBlob": "71df06d66f350588f563025e6147799b210e3db4",
+      "bytes": 6208,
+      "lines": 112
+    },
+    "Funded": {
+      "repo": "community",
+      "path": "integration/local-console/registration/lifecycle/FundedNames.sol",
+      "gitBlob": "318a624b60700b61dd769ee0507e70dc46c33bc5",
+      "bytes": 13095,
+      "lines": 285
+    },
+    "Wallet": {
+      "repo": "community",
+      "path": "integration/local-console/registration/lifecycle/FundedWallet.sol",
+      "gitBlob": "9a215707998de00f75315c8ddd8e7955fc7185e1",
+      "bytes": 3326,
+      "lines": 66
+    },
+    "Compile": {
+      "repo": "community",
+      "path": "integration/local-console/registration/lifecycle/compile.mjs",
+      "gitBlob": "af6ba1181015732432aa9514339e0a865da243e0",
+      "bytes": 2552,
+      "lines": 51
+    },
+    "PublicTrial": {
+      "repo": "community",
+      "path": "release/sepolia/review/acceptance.md",
+      "gitBlob": "e309a5b239d059bd883ac9382f365dcd37814b7d",
+      "bytes": 8231,
+      "lines": 58
+    },
+    "Window": {
+      "repo": "community",
+      "path": "integration/local-console/registration/quantum/CawPostQuantumCustody.sol",
+      "gitBlob": "2ab2bdfa2763c7b71e6bb6ece07e786bfdfaf0be",
+      "bytes": 2837,
+      "lines": 59
+    },
+    "Resume": {
+      "repo": "community",
+      "path": "release/sepolia/replay/block-range/state/REFILL.md",
+      "gitBlob": "75f0fecee2182f8c1a15d271e1eec2d0db667af2",
+      "bytes": 7099,
+      "lines": 66
+    },
+    "Reopen": {
+      "repo": "community",
+      "path": "release/sepolia/replay/block-range/state/REOPEN.md",
+      "gitBlob": "9f1685a93c29af499f24b1d3e092b9958d24e784",
+      "bytes": 6003,
+      "lines": 71
+    },
+    "Holdings": {
+      "repo": "community",
+      "path": "release/sepolia/replay/block-range/state/HOLDINGS.md",
+      "gitBlob": "f5d3e3a73c297160e55cb8aef592cb548552f425",
+      "bytes": 11407,
+      "lines": 98
+    },
+    "PublicBlock": {
+      "repo": "community",
+      "path": "release/sepolia/replay/block-range/logbook/public/README.md",
+      "gitBlob": "eb30c633c21dec61e20de85e3ebb7eabec5d651b",
+      "bytes": 4208,
+      "lines": 35
+    },
+    "Actions": {
+      "repo": "gilgamesh",
+      "path": "solidity/contracts/CawActions.sol",
+      "gitBlob": "d85f0a3b8d374899c6e293bada5548a2b9e4e6fe",
+      "bytes": 93414,
+      "lines": 2010
+    },
+    "Profile": {
+      "repo": "gilgamesh",
+      "path": "solidity/contracts/CawProfile.sol",
+      "gitBlob": "25126d46e7f513aab860f30ee30a6784b85504c7",
+      "bytes": 59578,
+      "lines": 1098
+    },
+    "Minter": {
+      "repo": "gilgamesh",
+      "path": "solidity/contracts/CawProfileMinter.sol",
+      "gitBlob": "3d9ccc8881390034bb2e705d0fff9e8e5a9f2e43",
+      "bytes": 46753,
+      "lines": 897
+    },
+    "Ledger": {
+      "repo": "gilgamesh",
+      "path": "solidity/contracts/CawProfileLedger.sol",
+      "gitBlob": "db2e6df457ebb8b0873f244c5378dca2df2dded7",
+      "bytes": 61345,
+      "lines": 1167
+    },
+    "Archive": {
+      "repo": "gilgamesh",
+      "path": "solidity/contracts/CawActionsArchive.sol",
+      "gitBlob": "ecbe32bd07c68587460a4936c7e65afda9843b80",
+      "bytes": 39678,
+      "lines": 827
+    },
+    "Network": {
+      "repo": "gilgamesh",
+      "path": "solidity/contracts/CawNetworkManager.sol",
+      "gitBlob": "84b5e63d72c9c6e2ea84cc3f93897f09e6e50d7b",
+      "bytes": 36558,
+      "lines": 768
+    },
+    "Pathway": {
+      "repo": "gilgamesh",
+      "path": "solidity/contracts/PathwayExpander.sol",
+      "gitBlob": "676576768d837ae3906d9ded8f187f2bdd6ebbe4",
+      "bytes": 16366,
+      "lines": 337
+    },
+    "Messages": {
+      "repo": "gilgamesh",
+      "path": "client/src/services/DmService/index.ts",
+      "gitBlob": "4c7012325de4328b0d594946190c24beccea82a0",
+      "bytes": 19442,
+      "lines": 557
+    },
+    "Watcher": {
+      "repo": "gilgamesh",
+      "path": "client/src/services/NftTransferWatcher/index.ts",
+      "gitBlob": "c89ebe47967573e7ec90cb887ccfa7a931b3c186",
+      "bytes": 24559,
+      "lines": 513
+    },
+    "ClientDM": {
+      "repo": "gilgamesh",
+      "path": "client/src/services/FrontEnd/src/services/DmCryptoService.ts",
+      "gitBlob": "2c750f6a33ca4884a63132c80a5052aca3becd72",
+      "bytes": 22583,
+      "lines": 596
+    },
+    "Images": {
+      "repo": "gilgamesh",
+      "path": "client/src/api/routes/upload.ts",
+      "gitBlob": "26d7cc2b0cc27cc23b1bfd14a3547c975665b846",
+      "bytes": 20078,
+      "lines": 443
+    },
+    "Feed": {
+      "repo": "gilgamesh",
+      "path": "client/src/services/ActionProcessor/actionHandlers.ts",
+      "gitBlob": "e3add75b0175bd0d650aad21e32e3fc1f333598f",
+      "bytes": 78038,
+      "lines": 1898
+    }
+  },
+  "sharedEvidence": [
+    "Rules:3-13",
+    "Rules:34-43",
+    "Conflicts:9-207",
+    "Token:6-28",
+    "SocialBuild:28-50",
+    "Compile:29-47",
+    "PublicTrial:18-46",
+    "PublicBlock:3-7"
+  ],
+  "rows": [
+    {
+      "id": "01",
+      "subject": "Registration destination",
+      "conflicts": [
+        "C-001"
+      ],
+      "decision": "OPEN",
+      "scope": "EXCLUDED",
+      "comparison": "Both sources send the registration price to the same nonzero destination. Community also checks both balance deltas. The manifesto specifies zero.",
+      "simulation": "Leave the destination unset. A local price estimate carries no assertion of destruction, supply change or irrecoverability.",
+      "remaining": "C-001 remains outside this comparison’s proposed changes.",
+      "sources": {
+        "question": "Rules:19",
+        "manifesto": [
+          "M:36"
+        ],
+        "r2": [
+          "R:5-7",
+          "R:11-13"
+        ],
+        "community": [
+          "Registry:9-12",
+          "Registry:29-39"
+        ],
+        "gilgamesh": [
+          "Minter:382-394"
+        ]
+      }
+    },
+    {
+      "id": "02",
+      "subject": "Name prices",
+      "conflicts": [
+        "C-003"
+      ],
+      "decision": "OPEN",
+      "scope": "COMPATIBLE_FOR_SIMULATION",
+      "comparison": "All eight tiers agree. A one-character name costs 1 trillion. The eighth and all longer valid names cost 1 million.",
+      "simulation": "Quote the exact appendix tiers in trial units and show the length before charging.",
+      "remaining": "A flat 8+ tier qualifies the shorter-costs-more rule. Permanence of the schedule needs agreement.",
+      "sources": {
+        "question": "Rules:20",
+        "manifesto": [
+          "M:37",
+          "M:106",
+          "M:112-113",
+          "M:126-135"
+        ],
+        "r2": [
+          "R:5-7",
+          "R:11-13"
+        ],
+        "community": [
+          "Terms:8-17"
+        ],
+        "gilgamesh": [
+          "Minter:860-895"
+        ]
+      }
+    },
+    {
+      "id": "03",
+      "subject": "Name syntax and identity",
+      "conflicts": [
+        "C-013"
+      ],
+      "decision": "OPEN",
+      "scope": "COMPATIBLE_FOR_SIMULATION",
+      "comparison": "Both require unique, nonempty lowercase ASCII letters or digits. Community hashes the original bytes for the ID. Gilgamesh takes the next numeric ID and caps the input at 255 bytes.",
+      "simulation": "Validate the original bytes and reject duplicates. Test the 255/256 boundary separately. Keep Community’s identifier.",
+      "remaining": "A display or resource cap needs a visible label. The protocol maximum, expiry and reuse rules are unsettled.",
+      "sources": {
+        "question": "Rules:21",
+        "manifesto": [
+          "M:38",
+          "M:43-47"
+        ],
+        "r2": [
+          "R:5-7",
+          "R:11-13"
+        ],
+        "community": [
+          "Terms:8-14",
+          "Registry:24-39"
+        ],
+        "gilgamesh": [
+          "Minter:382-409"
+        ]
+      }
+    },
+    {
+      "id": "04",
+      "subject": "Publish",
+      "conflicts": [
+        "C-007"
+      ],
+      "decision": "OPEN",
+      "scope": "COMPATIBLE_FOR_SIMULATION",
+      "comparison": "Both use 5,000 as the baseline, with the entire amount for redistribution. Gilgamesh can lower it by ratio and can refund the pool part to the spender.",
+      "simulation": "Quote 5,000 to other eligible stakers. Reject an empty eligible pool under the Community trial rule.",
+      "remaining": "A permanent price, payer exclusion and startup behavior require review under 08. No price feed or refund imported.",
+      "sources": {
+        "question": "Rules:22",
+        "manifesto": [
+          "M:51-52",
+          "M:106",
+          "M:117",
+          "M:138"
+        ],
+        "r2": [
+          "R:5-7",
+          "R:11-13"
+        ],
+        "community": [
+          "Funded:165-173",
+          "Funded:201-202"
+        ],
+        "gilgamesh": [
+          "Actions:1260-1279",
+          "Actions:1302-1312",
+          "Ledger:388-408"
+        ]
+      }
+    },
+    {
+      "id": "05",
+      "subject": "Like",
+      "conflicts": [
+        "C-002"
+      ],
+      "decision": "OPEN",
+      "scope": "OPEN",
+      "comparison": "Gilgamesh allows an on-chain self-like. At baseline both implementations split 2,000 into 1,600 to the receiving name and 400 for distribution. The prose supports full payment to the original poster.",
+      "simulation": "Show the 80/20 trial beside the 2,000 direct alternative. Reject the payer’s own targets and repeated likes by name.",
+      "remaining": "The recipient, allocation and the treatment of ownership changes need agreement.",
+      "sources": {
+        "question": "Rules:23",
+        "manifesto": [
+          "M:54-55",
+          "M:118",
+          "M:139"
+        ],
+        "r2": [
+          "R:5-7",
+          "R:11-13"
+        ],
+        "community": [
+          "Funded:182-201"
+        ],
+        "gilgamesh": [
+          "Actions:1313-1324"
+        ]
+      }
+    },
+    {
+      "id": "06",
+      "subject": "reCAW",
+      "conflicts": [
+        "C-002"
+      ],
+      "decision": "OPEN",
+      "scope": "OPEN",
+      "comparison": "Both use 2,000 direct and 2,000 for distribution at baseline. Gilgamesh allows self-reCAW. The prose directs payment to the original poster while the summary and appendix share proceeds.",
+      "simulation": "Keep the original writer visible. Model the 50/50 trial against the current author name and compare a 4,000 direct alternative. Reject same-owner and repeated reCAWs.",
+      "remaining": "Decide whether future payment follows the author’s name or the historical writer and resolve the split.",
+      "sources": {
+        "question": "Rules:24",
+        "manifesto": [
+          "M:57-58",
+          "M:119",
+          "M:140"
+        ],
+        "r2": [
+          "R:5-7",
+          "R:11-13"
+        ],
+        "community": [
+          "Funded:170-173",
+          "Funded:182-201"
+        ],
+        "gilgamesh": [
+          "Actions:1325-1330",
+          "Feed:462-487"
+        ]
+      }
+    },
+    {
+      "id": "07",
+      "subject": "Follow",
+      "conflicts": [
+        "C-003",
+        "C-007"
+      ],
+      "decision": "OPEN",
+      "scope": "COMPATIBLE_FOR_SIMULATION",
+      "comparison": "Both baselines yield 24,000 direct and 6,000 to the pool. Gilgamesh rejects identical sender and receiver IDs, processes unfollow and deduplicates relationships in its index.",
+      "simulation": "Use the 30,000 trial price. Community forbids same-owner targets and repeats by name pair, including after transfer.",
+      "remaining": "An index check cannot settle duplicate charges on chain. Re-follow pricing and permanence remain open.",
+      "sources": {
+        "question": "Rules:25",
+        "manifesto": [
+          "M:106",
+          "M:126",
+          "M:137"
+        ],
+        "r2": [
+          "R:5-7",
+          "R:11-13"
+        ],
+        "community": [
+          "Funded:176-181",
+          "Funded:195-201"
+        ],
+        "gilgamesh": [
+          "Actions:1331-1336",
+          "Actions:1350-1359",
+          "Feed:734-769"
+        ]
+      }
+    },
+    {
+      "id": "08",
+      "subject": "Stake and distribution",
+      "conflicts": [
+        "C-007"
+      ],
+      "decision": "OPEN",
+      "scope": "OPEN",
+      "comparison": "Gilgamesh uses scaled balance shares, deducts the spending token’s balance from the denominator and refunds the pool portion if other holdings are too small. Community separates credit and stake and excludes every name the payer owns.",
+      "simulation": "Use execution-time stake, reject zero eligible weight, floor the left branch, give the rest to the right, carry remainders while weights stay stable. Check alternate wallets separately.",
+      "remaining": "Address ownership cannot prove controller identity. Weight timing, dust, rounding and early liquidity still require review.",
+      "sources": {
+        "question": "Rules:26",
+        "manifesto": [
+          "M:40-47",
+          "M:51-52"
+        ],
+        "r2": [
+          "R:5-7",
+          "R:11-13"
+        ],
+        "community": [
+          "Funded:71-90",
+          "Funded:204-252",
+          "Funded:254-284"
+        ],
+        "gilgamesh": [
+          "Ledger:348-352",
+          "Ledger:388-408",
+          "Ledger:511-514"
+        ]
+      }
+    },
+    {
+      "id": "09",
+      "subject": "Text length",
+      "conflicts": [
+        "C-004"
+      ],
+      "decision": "OPEN",
+      "scope": "OPEN",
+      "comparison": "The 420 bound applies to compressed text bytes in Gilgamesh. Community validates 1 to 420 Unicode scalars in well-formed UTF-8, at most 1,680 bytes. The appendix retains a placeholder.",
+      "simulation": "Count only the original body. Keep translations and shortened display links separate. Test emoji sequences and combining marks.",
+      "remaining": "The unit, normalization and URL weighting are open. A compressed-byte bound cannot stand in for a character count.",
+      "sources": {
+        "question": "Rules:27",
+        "manifesto": [
+          "M:32",
+          "M:138",
+          "M:145-150"
+        ],
+        "r2": [
+          "R:5-7",
+          "R:11-13"
+        ],
+        "community": [
+          "Text:84-137",
+          "Compile:7-12",
+          "Compile:29-42"
+        ],
+        "gilgamesh": [
+          "Actions:87-95",
+          "Actions:1297-1301"
+        ]
+      }
+    },
+    {
+      "id": "10",
+      "subject": "Ownership and earnings",
+      "conflicts": [
+        "C-005"
+      ],
+      "decision": "OPEN",
+      "scope": "COMPATIBLE_FOR_SIMULATION",
+      "comparison": "Gilgamesh ignores stale owner stamps and invalidates prior wallet and token sessions on a change. Its cross-chain updates can arrive after transfer. Community advances the name epoch at ownership change.",
+      "simulation": "Reject stale access even after a transfer back. Transfer credit, principal, earnings history and social links with the name. Keep personal wallets and original writer attribution separate.",
+      "remaining": "Do not assume synchronous cross-chain rights. Recipient consent, inherited rights and transfer disclosures need review.",
+      "sources": {
+        "question": "Rules:28",
+        "manifesto": [
+          "M:40-47"
+        ],
+        "r2": [
+          "R:5-7",
+          "R:11-13"
+        ],
+        "community": [
+          "Funded:14-21",
+          "Epoch:17-26",
+          "Funded:71-77",
+          "Funded:94-109",
+          "Funded:131-162",
+          "Funded:165-201",
+          "Wallet:53-59"
+        ],
+        "gilgamesh": [
+          "Profile:770-808",
+          "Ledger:516-522",
+          "Ledger:681-701"
+        ]
+      }
+    },
+    {
+      "id": "11",
+      "subject": "DM inheritance",
+      "conflicts": [
+        "C-005"
+      ],
+      "decision": "OPEN",
+      "scope": "OPEN",
+      "comparison": "Gilgamesh derives a message key from a wallet signature, stores ciphertext and attempts session pruning and socket disconnect on transfer. This provides no proof that a different wallet can recover prior history. The Community funded exercise excludes DMs.",
+      "simulation": "Keep any private preview non-transmitting. Check reply membership and scope. Test an independent new owner and a former owner before enabling history access.",
+      "remaining": "Consent, free delivery, key handoff, offline restoration and access revocation remain pending. Previously retained copies cannot be recalled.",
+      "sources": {
+        "question": "Rules:29",
+        "manifesto": [
+          "M:40-41",
+          "M:65-66"
+        ],
+        "r2": [
+          "R:5-7",
+          "R:11-13"
+        ],
+        "community": [
+          "Rules:29",
+          "PublicTrial:58"
+        ],
+        "gilgamesh": [
+          "ClientDM:73-125",
+          "ClientDM:296-319",
+          "Messages:184-207",
+          "Watcher:418-428"
+        ]
+      }
+    },
+    {
+      "id": "12",
+      "subject": "Durability and media",
+      "conflicts": [
+        "C-006",
+        "C-014"
+      ],
+      "decision": "OPEN",
+      "scope": "OPEN",
+      "comparison": "Gilgamesh commits packed data hashes, keeps the body in transaction calldata and handles images separately. Community emits the post body. Holdings-only recovery can succeed while history is missing.",
+      "simulation": "Keep original references and verify independent commitments before reuse. Require consent for remote previews. Reject incomplete history explicitly. Bound, decode and re-encode raster uploads.",
+      "remaining": "A content hash cannot ensure availability. Independent custody, an authenticated checkpoint and recovery without original services remain open. Check media availability separately.",
+      "sources": {
+        "question": "Rules:30",
+        "manifesto": [
+          "M:43-44",
+          "M:68-73",
+          "M:144-150"
+        ],
+        "r2": [
+          "R:5-7",
+          "R:11-13"
+        ],
+        "community": [
+          "Funded:165-174",
+          "Holdings:1-11",
+          "Resume:9-15",
+          "Reopen:20-35",
+          "PublicBlock:3-7"
+        ],
+        "gilgamesh": [
+          "Archive:271-310",
+          "Archive:333-371",
+          "Images:50-105",
+          "Images:190-210"
+        ]
+      }
+    },
+    {
+      "id": "13",
+      "subject": "Relays and authority to spend",
+      "conflicts": [
+        "C-008",
+        "C-009",
+        "C-016"
+      ],
+      "decision": "OPEN",
+      "scope": "OPEN",
+      "comparison": "Gilgamesh offers batched actions, bounded token sessions with withdrawal disabled and possible validator tips. Community binds a single operation to deployment, chain, wallet, dependencies, nonce and an inclusive window of at most one day.",
+      "simulation": "Show all trial costs up front. Test authorization windows locally. Leave wallet access, signing, tips and automatic delegation disabled.",
+      "remaining": "Gas sponsorship, replacement, self-submission, explicit authorization, key loss and migration remain open. No chain-wide protection claim.",
+      "sources": {
+        "question": "Rules:31",
+        "manifesto": [
+          "M:60-65",
+          "M:83-84"
+        ],
+        "r2": [
+          "R:5-7",
+          "R:11-13"
+        ],
+        "community": [
+          "Wallet:9-51",
+          "Window:36-52"
+        ],
+        "gilgamesh": [
+          "Actions:318-352",
+          "Actions:1689-1718",
+          "Ledger:810-854"
+        ]
+      }
+    },
+    {
+      "id": "14",
+      "subject": "Independence, filtering and release",
+      "conflicts": [
+        "C-010",
+        "C-011",
+        "C-012",
+        "C-015"
+      ],
+      "decision": "OPEN",
+      "scope": "OPEN",
+      "comparison": "Gilgamesh has one-shot deployer wiring and network-owner controls including a capped, increasing gas override after locks. The optional pathway owner can add previously unset peers. These source capabilities do not establish a deployed configuration.",
+      "simulation": "Keep display filters local and disclosed. Require an independent replacement client, archive and submission path. Do not import privileged roles, bridges, proxies or multisigs.",
+      "remaining": "A community release requires independent evidence, contributions, explicit agreement and full dependency review. Public host replacement remains unproven.",
+      "sources": {
+        "question": "Rules:32",
+        "manifesto": [
+          "M:22-28",
+          "M:75-93",
+          "M:154-156"
+        ],
+        "r2": [
+          "R:5-7",
+          "R:11-13"
+        ],
+        "community": [
+          "PublicTrial:3-11",
+          "PublicTrial:48-58",
+          "Rules:36-43"
+        ],
+        "gilgamesh": [
+          "Network:174-200",
+          "Network:675-705",
+          "Pathway:138-165",
+          "Pathway:207-214"
+        ]
+      }
+    }
+  ],
+  "vectors": {
+    "units": {
+      "symbol": "tCAW",
+      "decimals": 18,
+      "encoding": "Whole token decimal strings unless marked as raw units.",
+      "grant": "2000000000000",
+      "maxTrialClaims": 10000,
+      "burnDestination": null,
+      "realFunds": false,
+      "signing": false
+    },
+    "tiers": [
+      "1000000000000",
+      "240000000000",
+      "60000000000",
+      "6000000000",
+      "200000000",
+      "20000000",
+      "10000000",
+      "1000000"
+    ],
+    "quotes": [
+      {
+        "name": "a",
+        "fee": "1000000000000"
+      },
+      {
+        "name": "aa",
+        "fee": "240000000000"
+      },
+      {
+        "name": "aaa",
+        "fee": "60000000000"
+      },
+      {
+        "name": "aaaa",
+        "fee": "6000000000"
+      },
+      {
+        "name": "aaaaa",
+        "fee": "200000000"
+      },
+      {
+        "name": "aaaaaa",
+        "fee": "20000000"
+      },
+      {
+        "name": "aaaaaaa",
+        "fee": "10000000"
+      },
+      {
+        "name": "aaaaaaaa",
+        "fee": "1000000"
+      },
+      {
+        "name": "nightjar9",
+        "fee": "1000000"
+      },
+      {
+        "name": "0",
+        "fee": "1000000000000"
+      },
+      {
+        "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fee": "1000000",
+        "gilgameshAcceptsSyntax": true
+      },
+      {
+        "name": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "fee": "1000000",
+        "gilgameshAcceptsSyntax": false
+      },
+      {
+        "name": "",
+        "fee": null
+      },
+      {
+        "name": "A",
+        "fee": null
+      },
+      {
+        "name": " a",
+        "fee": null
+      },
+      {
+        "name": "a\n",
+        "fee": null
+      },
+      {
+        "name": "a-b",
+        "fee": null
+      },
+      {
+        "name": "ａ",
+        "fee": null
+      },
+      {
+        "name": "京",
+        "fee": null
+      },
+      {
+        "name": "é",
+        "fee": null
+      },
+      {
+        "name": "a‍b",
+        "fee": null
+      }
+    ],
+    "actions": {
+      "publish": {
+        "total": "5000",
+        "direct": "0",
+        "pool": "5000"
+      },
+      "like": {
+        "total": "2000",
+        "direct": "1600",
+        "pool": "400"
+      },
+      "recaw": {
+        "total": "4000",
+        "direct": "2000",
+        "pool": "2000"
+      },
+      "follow": {
+        "total": "30000",
+        "direct": "24000",
+        "pool": "6000"
+      }
+    },
+    "alternatives": {
+      "likeFullDirect": {
+        "total": "2000",
+        "direct": "2000",
+        "pool": "0"
+      },
+      "recawFullDirect": {
+        "total": "4000",
+        "direct": "4000",
+        "pool": "0"
+      }
+    },
+    "text": [
+      {
+        "unit": "",
+        "repetitions": 1,
+        "scalars": 0,
+        "bytes": 0,
+        "accept": false
+      },
+      {
+        "unit": "é",
+        "repetitions": 1,
+        "scalars": 1,
+        "bytes": 2,
+        "accept": true
+      },
+      {
+        "unit": "é",
+        "repetitions": 1,
+        "scalars": 2,
+        "bytes": 3,
+        "accept": true
+      },
+      {
+        "unit": "👩‍💻",
+        "repetitions": 1,
+        "scalars": 3,
+        "bytes": 11,
+        "accept": true
+      },
+      {
+        "unit": "👩‍💻",
+        "repetitions": 140,
+        "scalars": 420,
+        "bytes": 1540,
+        "accept": true
+      },
+      {
+        "unit": "👩‍💻",
+        "repetitions": 141,
+        "scalars": 423,
+        "bytes": 1551,
+        "accept": false
+      },
+      {
+        "unit": "鳥",
+        "repetitions": 420,
+        "scalars": 420,
+        "bytes": 1260,
+        "accept": true
+      },
+      {
+        "unit": "鳥",
+        "repetitions": 421,
+        "scalars": 421,
+        "bytes": 1263,
+        "accept": false
+      },
+      {
+        "unit": "🐦",
+        "repetitions": 420,
+        "scalars": 420,
+        "bytes": 1680,
+        "accept": true
+      },
+      {
+        "unit": "🐦",
+        "repetitions": 421,
+        "scalars": 421,
+        "bytes": 1684,
+        "accept": false
+      },
+      {
+        "unit": "a",
+        "repetitions": 420,
+        "scalars": 420,
+        "bytes": 420,
+        "accept": true
+      },
+      {
+        "unit": "a",
+        "repetitions": 421,
+        "scalars": 421,
+        "bytes": 421,
+        "accept": false
+      }
+    ],
+    "invalidUtf8Hex": [
+      "80",
+      "c080",
+      "eda080",
+      "f4908080",
+      "e282"
+    ],
+    "windows": [
+      {
+        "start": 100,
+        "end": 100,
+        "now": 100,
+        "accept": true
+      },
+      {
+        "start": 100,
+        "end": 86500,
+        "now": 99,
+        "accept": false
+      },
+      {
+        "start": 100,
+        "end": 86500,
+        "now": 100,
+        "accept": true
+      },
+      {
+        "start": 100,
+        "end": 86500,
+        "now": 86500,
+        "accept": true
+      },
+      {
+        "start": 100,
+        "end": 86500,
+        "now": 86501,
+        "accept": false
+      },
+      {
+        "start": 100,
+        "end": 86501,
+        "now": 200,
+        "accept": false
+      },
+      {
+        "start": 100,
+        "end": 99,
+        "now": 100,
+        "accept": false
+      }
+    ],
+    "branchRoundingRaw": {
+      "weights": [
+        "1",
+        "2"
+      ],
+      "amounts": [
+        "1",
+        "1",
+        "1"
+      ],
+      "shares": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "carry": [
+        "1",
+        "2",
+        "0"
+      ],
+      "newWeights": [
+        "1",
+        "1"
+      ],
+      "onChange": {
+        "fromCarry": "2",
+        "reset": "0",
+        "nextAmount": "1",
+        "shares": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    "eligibility": [
+      {
+        "payer": "A",
+        "names": [
+          [
+            "A",
+            "100"
+          ],
+          [
+            "A",
+            "500"
+          ],
+          [
+            "B",
+            "1"
+          ],
+          [
+            "C",
+            "3"
+          ]
+        ],
+        "pool": "5000",
+        "shares": [
+          "0",
+          "0",
+          "1250",
+          "3750"
+        ]
+      },
+      {
+        "payer": "A",
+        "names": [
+          [
+            "A",
+            "100"
+          ],
+          [
+            "A",
+            "500"
+          ],
+          [
+            "B",
+            "0"
+          ]
+        ],
+        "pool": "5000",
+        "error": "NO_ELIGIBLE_STAKE"
+      }
+    ],
+    "journey": {
+      "reference": "PublicTrial:18-46",
+      "assumptions": "Isolated three-name model with equal stakes, integral pro rata shares, one fresh trial grant per wallet and no outside activity. Registration cost is recorded as a quote expense only. No destination is modeled.",
+      "accounts": {
+        "A": "nightjar",
+        "B": "rookhand",
+        "C": "veilwing"
+      },
+      "depositPerName": "80000",
+      "stakePerName": "100",
+      "states": [
+        {
+          "action": "fund",
+          "inputs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "expected": {
+            "nameCredits": [
+              "79900",
+              "79900",
+              "79900"
+            ],
+            "totalStake": "300",
+            "vault": "240000"
+          }
+        },
+        {
+          "action": "publish",
+          "inputs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "expected": {
+            "nameCredits": [
+              "79900",
+              "79900",
+              "79900"
+            ],
+            "totalStake": "300",
+            "vault": "240000"
+          }
+        },
+        {
+          "action": "follow",
+          "inputs": [
+            "A",
+            "B"
+          ],
+          "expected": {
+            "nameCredits": [
+              "49900",
+              "106900",
+              "82900"
+            ],
+            "totalStake": "300",
+            "vault": "240000"
+          }
+        },
+        {
+          "action": "like",
+          "inputs": [
+            "A",
+            "B"
+          ],
+          "expected": {
+            "nameCredits": [
+              "47900",
+              "108700",
+              "83100"
+            ],
+            "totalStake": "300",
+            "vault": "240000"
+          }
+        },
+        {
+          "action": "recaw",
+          "inputs": [
+            "A",
+            "B"
+          ],
+          "expected": {
+            "nameCredits": [
+              "43900",
+              "111700",
+              "84100"
+            ],
+            "totalStake": "300",
+            "vault": "240000"
+          }
+        },
+        {
+          "action": "transfer",
+          "inputs": [
+            "B",
+            "C"
+          ],
+          "expected": {
+            "nameCredits": [
+              "43900",
+              "111700",
+              "84100"
+            ],
+            "totalStake": "300",
+            "vault": "240000"
+          }
+        },
+        {
+          "action": "publish",
+          "inputs": [
+            "A"
+          ],
+          "expected": {
+            "nameCredits": [
+              "38900",
+              "114200",
+              "86600"
+            ],
+            "totalStake": "300",
+            "vault": "240000"
+          }
+        },
+        {
+          "action": "unstake",
+          "inputs": [
+            "B"
+          ],
+          "expected": {
+            "nameCredits": [
+              "38900",
+              "114300",
+              "86600"
+            ],
+            "totalStake": "200",
+            "vault": "240000"
+          }
+        },
+        {
+          "action": "withdraw",
+          "inputs": [
+            "B"
+          ],
+          "expected": {
+            "nameCredits": [
+              "38900",
+              "0",
+              "86600"
+            ],
+            "totalStake": "200",
+            "vault": "125700"
+          }
+        }
+      ],
+      "expected": {
+        "nameB": {
+          "writer": "B",
+          "currentOwner": "C",
+          "writerEpoch": 1,
+          "currentEpoch": 2,
+          "directEarned": "27600",
+          "stakingEarned": "11700"
+        },
+        "withdrawalWallet": "C",
+        "withdrawalAmount": "114300",
+        "walletBalanceAfter": {
+          "A": "1999998920000",
+          "B": "1999998920000",
+          "C": "1999999034300"
+        }
+      }
+    }
+  }
+}
