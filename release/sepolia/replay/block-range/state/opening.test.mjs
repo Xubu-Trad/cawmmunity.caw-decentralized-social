@@ -131,3 +131,42 @@ test('fresh process tells a recoverable gap from invalid proofs, even after a va
     }
   }
 });
+
+test('both kinds of six-key partial pool reply need one pair, then the reward path',()=>{
+  let runs=0;
+  for(const {headers,roles,pins,frame} of list.slice(1)){
+    const all=start(headers,roles,pins);
+    const a=answer(frame,pins,all);
+    const keys=all[2].params[1];
+    const path=next(headers,roles,[a.raw],pins);
+    const expected=fromProofs(headers,roles,[a.raw,answer(frame,pins,path).raw],pins);
+    for(const omit of [[6,7],[4,7]])for(const pack of [false,true])for(const restoreStart of [false,true]){
+      const rows=structuredClone(a.responses);
+      const absent=omit.map(i=>keys[i]);
+      rows[2].storageProof=rows[2].storageProof.filter(p=>!absent.includes(p.key));
+      assert.equal(rows[2].storageProof.length,6);
+      const files=[encode(rows)];
+      if(pack)files[0]=combine(headers,roles,files,pins).bytes;
+      assert.throws(()=>fromProofs(headers,roles,files,pins),/missing holding path/);
+      const ask=repair(headers,roles,files,pins,{restoreStart});
+      assert.equal(ask.length,1);
+      assert.deepEqual(ask[0].params,[roles[2][0],absent,all[2].params[2]]);
+      const response=answer(frame,pins,ask);
+      // Either value may arrive alone. Only the other one is needed.
+      for(let i=0;i<2;i++){
+        const partial=structuredClone(response.responses);
+        const [missing]=partial[0].storageProof.splice(i,1);
+        const again=repair(headers,roles,[...files,encode(partial)],pins,{restoreStart});
+        assert.deepEqual(again.map(q=>q.params[1]),[[missing.key]]);
+      }
+      files.push(response.raw);
+      const rest=repair(headers,roles,files,pins,{restoreStart});
+      assert.deepEqual(rest.map(q=>q.params),path.map(q=>q.params));
+      files.push(answer(frame,pins,rest).raw);
+      assert.deepEqual(repair(headers,roles,files,pins,{restoreStart}),[]);
+      assert.deepEqual(fromProofs(headers,roles,files,pins),expected);
+      runs++;
+    }
+  }
+  assert.equal(runs,32);
+});

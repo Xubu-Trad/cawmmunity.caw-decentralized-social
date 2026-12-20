@@ -72,11 +72,17 @@ export function repair(headers,roles,responses,pins,{localTrial=false,restoreSta
   function opening(access,missing){
     const stake=mapping(token,2n);
     const absent=missing([[],[],[stake],[]])[2].length!==0;
-    if(!absent && access[2](stake)===0n)return initial;
+    if(absent)return restoreStart?baseKeys(roles,token,false):initial;
+    if(!access[2](stake))return initial;
+    // The legacy eight-key order puts index at position five and depth
+    // at eight. A six-key prefix actually lacks total stake and depth.
+    // When stake is proved positive, request both holes in this round.
+    // A complete compact reply keeps its normal metadata round and IDs.
+    if(!restoreStart&&!missing(initial)[2].length)return initial;
     return baseKeys(roles,token,false);
   }
   let metadata=false;
-  const gap=gaps(headers,roles,responses,pins,localTrial,restoreStart?opening:initial,
+  const gap=gaps(headers,roles,responses,pins,localTrial,opening,
     (access,missing)=>route(access,token,meta=>{
       metadata=missing(meta)[2].length>0;
       return metadata;

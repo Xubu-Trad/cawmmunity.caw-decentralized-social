@@ -17,7 +17,7 @@ test('the published byte ledger reproduces from the five invented examples',()=>
   assert.equal(w.positiveExamples,4);
   assert.equal(w.zeroExamples,1);
   assert.equal(w.verified,120);
-  assert.equal(w.prematureReadsRejected,196);
+  assert.equal(w.prematureReadsRejected,188);
   assert.equal(w.comparisons,30);
   assert.equal(w.equalPackedPairs,28);
 });
@@ -34,7 +34,9 @@ test('fresh requests and missing pool replies have opposite tradeoffs',()=>{
   check(fresh.zero,0,-138,-753,-753);
   check(poolLost.positive,-1,-214,-802,0);
   check(poolLost.zero,0,138,753,753);
-  check(onlyStake.positive,-1,-214,-802,0);
+  check(onlyStake.positive,0,0,0,0);
+  assert.deepEqual(onlyStake.positive.ordinary.rounds,[2,2]);
+  assert.deepEqual(onlyStake.positive.ordinary.totalBytes,[14744,16461]);
   check(onlyStake.zero,0,0,0,0);
   assert.deepEqual(fresh.zero.ordinary.totalBytes,[9972,9972]);
   assert.deepEqual(fresh.zero.alternative.totalBytes,[9081,9081]);

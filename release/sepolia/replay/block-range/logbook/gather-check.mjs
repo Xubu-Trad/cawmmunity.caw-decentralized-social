@@ -18,9 +18,22 @@ import {split} from '../state/pieces.mjs';
 import {fromTables} from '../state/account.mjs';
 
 const receiver=fileURLToPath(new URL('./gather.mjs',import.meta.url));
-assert.equal(process.argv.length,3);
 const binary=resolve(process.argv[2]);
-const [files,pins]=example();
+const extended=process.argv.length===5&&process.argv[3]==='--extended';
+assert(process.argv.length===3||extended);
+const sample=name=>readFileSync(join(resolve(process.argv[4]),name));
+function continuation(){
+  const {tip,binding,end,scope}=JSON.parse(sample('pins.json'));
+  // Independent reference for the invented generator only.
+  assert.equal(scope,'INVENTED_RECEIPT_EXAMPLE');
+  assert.equal(end,14);
+  assert.equal(tip,'0xb8fca15de7f593ab8a5fc4df28121f90184770409202e62939544541583ab79b');
+  assert.equal(binding,'c8e87a9c601b9a3aab6e56a7a85ee2e0985c56a3b4f61b0a9210b86898ff3aee');
+  const roles=JSON.parse(sample('before.json'))[3].map(r=>r.slice(0,2));
+  return [['blocks','receipts','proofs'].map(k=>sample(k+'.ndjson')),
+    {end,tip,binding,roles,points:[11,12,13,14]}];
+}
+const [files,pins]=extended?continuation():example();
 const {end,tip,roles,binding}=pins;
 const {blocks,batches,proofs}=unpack(files,end);
 const encode=data=>Buffer.from(JSON.stringify(data)+'\n');
@@ -137,7 +150,8 @@ async function interrupt(point,folder,endpoint){
 }
 
 async function exercise(point,control,previous){
-  const frame=readFileSync(new URL('./example/'+(point===11?'before':'after')+'.json',import.meta.url));
+  const file=['before','after','published','withdrawn'][point-11]+'.json';
+  const frame=extended?sample(file):readFileSync(new URL('./example/'+file,import.meta.url));
   const left=place('left-'+point),right=place('right-'+point);
   const seed=[left],copies=[right,left];
   await server(capture(frame,point,[0,1]),endpoint=>interrupt(point,left,endpoint));
@@ -160,13 +174,35 @@ async function exercise(point,control,previous){
   const offlineReport=await result(reader(point,'--check',copies.toReversed()));
   assert.equal(offlineReport.stats.fetched,0);
   assert.deepEqual(offlineReport.audit,resumed.audit);
+  let failedReads=0;
+  if(extended){
+    for(const name of ['mist','fern']){
+      for(const dir of copies){
+        await refuse(reader(point,'--read',[dir],[],name));
+        failedReads++;
+      }
+      for(const log of logs){
+        await refuse(reader(point,'--read',copies,[],name,[log]));
+        failedReads++;
+      }
+      await refuse(reader(point,'--read',[right],[],name,[logs[0]]));
+      failedReads++;
+    }
+    await refuse(reader(point,'--read',copies,[],'unregistered'));
+    failedReads++;
+    assert.equal(failedReads,11);
+  }
   const next=[];
   const {headers,state}=split(frame);
   for(const [i,name] of ['mist','fern'].entries()){
-    const prior=previous.length?[place('position-'+i)]:[];
+    const prior=previous.length?[place('position-'+(point-1)+'-'+i)]:[];
     const result1=await result(reader(point,'--read',copies,prior,name));
     const inverse=await result(reader(point,'--read',copies.toReversed(),prior,name,logs.toReversed()));
     assert.deepEqual(result1,inverse);
+    if(extended){
+      assert.deepEqual(result1,await result(reader(point,'--read',copies,prior,name,logs.toReversed())));
+      assert.deepEqual(result1,await result(reader(point,'--read',copies.toReversed(),prior,name)));
+    }
     const {account,person,audit,choiceSent}=result1;
     assert.equal(choiceSent,false);
     assert.equal(account.position.state,previous.length?'ADVANCED':'FIRST_VIEW');
@@ -182,10 +218,10 @@ async function exercise(point,control,previous){
     assert.equal(person.holderAtView,view.account.owner);
     assert.equal(audit.retainedZeroRecords,0);
     assert.equal(audit.registeredAtPoint,2);
-    if(!previous.length)keep(place('position-'+i),account.position.cursor);
+    keep(place('position-'+point+'-'+i),account.position.cursor);
     next.push(result1);
   }
-  if(previous.length){
+  if(point===12){
     const [then]=previous,[now]=next;
     assert.notEqual(now.person.holderAtView,then.person.holderAtView);
     for(const k of ['credit','stake','pending','rewards','earnedDirect'])
@@ -195,12 +231,53 @@ async function exercise(point,control,previous){
     assert.equal(post.holderAtView,now.person.holderAtView);
     assert.equal(now.account.ownership.at(-1).kind,'handoff');
   }
+  if(extended)compare(point,next,previous);
   const {audit,stats}=resumed;
   return {next,report:{point,registered:audit.registeredAtPoint,slots:audit.checkedSlots,
     receiptsChecked:audit.receiptsThroughPoint,posts:audit.postsThroughPoint,firstProcessInterrupted:true,
     savedBeforeStop:stats.disk,requestedOnRestart:stats.fetched,rounds:stats.rounds,
     refusedAlone:4,namesReadAfterAllStops:next.length,matchedBothOrders:true,
+    ...(extended?{failedPrivateSelections:failedReads,orderPairsPerName:4,matchedHandCalculated:true}:{}),
     accountAndHistoryMatched:true,untouchedFirstCopy:true}};
+}
+// Amounts in whole trial units. These expectations never read the table
+// or the history under test. Credit already includes outstanding rewards.
+function compare(point,next,previous){
+  const at=point-11;
+  const units=n=>String(BigInt(n)*10n**18n);
+  const [a,b]=next.map(r=>r.person);
+  for(const {account} of next){
+    assert.equal(account.walletTokens,units([12000,12000,9500,17000][at]));
+    assert.equal(account.proof.walletNonceFromStorage,['1','1','3','4'][at]);
+    assert.equal(account.proof.walletNonceCompared,false);
+    assert.equal(account.pool.escrow,units([100000,100000,102500,95000][at]));
+  }
+  assert.equal(a.credit,units([51900,51900,49400,41900][at]));
+  assert.equal(a.pending,units(at<2?5400:0));
+  assert.equal(a.rewards,units(5400));assert.equal(a.stake,units(100));
+  assert.equal(a.earnedDirect,units(1600));
+  assert.equal(b.credit,units(at<2?47800:52800));
+  assert.equal(b.pending,units(at<2?0:5000));
+  assert.equal(b.rewards,units(at<2?5000:10000));assert.equal(b.stake,units(200));
+  const mine=a.posts.filter(p=>p.token===a.token);
+  assert.equal(mine.length,at<2?1:2);
+  const first=mine.at(-1);
+  assert.equal(first.Body,'A light in the valley. 灯');
+  assert.equal(first.Epoch,'1');assert.equal(first.Block,8);
+  assert.equal(first.holderAtView,a.holderAtView);
+  if(at===0)assert.equal(first.Writer,a.holderAtView);
+  else{
+    assert.equal(a.holderAtView,roles[3][0]);assert.equal(a.epochAtView,'2');
+    assert.notEqual(first.Writer,a.holderAtView);
+    const old=previous[0].person.posts.find(p=>p.ID===first.ID);
+    for(const key of ['Block','Writer','Epoch','Body','Sequence','blockHash'])assert.equal(first[key],old[key]);
+    assert.equal(b.holderAtView,previous[1].person.holderAtView);
+  }
+  if(at>=2){
+    assert.equal(mine[0].Writer,a.holderAtView);assert.equal(mine[0].Epoch,'2');
+    assert.equal(mine[0].Block,13);assert.equal(mine[0].Body,'The lantern has changed hands. 引き継ぐ灯');
+    assert.notEqual(mine[0].ID,first.ID);
+  }
 }
 try{
   keep(roleFile,roles);
@@ -208,8 +285,16 @@ try{
   const control=recover(files,pins);
   const a=await exercise(11,control,[]);
   const b=await exercise(12,control,a.next);
-  console.log(JSON.stringify({scope:'INVENTED_LOCAL_TWO_HEIGHT_RESTART',
+  const observations=[a.report,b.report];
+  if(extended){
+    const c=await exercise(13,control,b.next);
+    const d=await exercise(14,control,c.next);
+    observations.push(c.report,d.report);
+  }
+  console.log(JSON.stringify({scope:extended?'INVENTED_LOCAL_FOUR_HEIGHT_RESTART':'INVENTED_LOCAL_TWO_HEIGHT_RESTART',
+    ...(extended?{nonzeroWalletTransition:true,postAfterHandoff:true,storageCounterOnly:true,
+      walletCounterMatchedToTransactions:false,withdrawalAfterPost:true}:{}),
     oneOperator:true,checkpointAuthenticatedIndependently:false,liveAccountUsed:false,
     handoffPreserved:true,originalWriterPreserved:true,selectionAfterDisconnect:true,
-    completePublicHistory:false,publicReleaseReady:false,original,observations:[a.report,b.report],...flags},null,2));
+    completePublicHistory:false,publicReleaseReady:false,original,observations,...flags},null,2));
 }finally{offline.remove()}

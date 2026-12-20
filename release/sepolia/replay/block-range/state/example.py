@@ -58,11 +58,11 @@ def test_world(roles, epoch):
     return world(roles, token, registry, pool, [[hx(a), "1", body]])
 
 
-def world(roles, token, registry, pool, entries):
+def world(roles, token, registry, pool, entries, *, wallet_cells=None):
     db = Trie(secured=True, default=None)
     branch = [b""] * 17
     accounts, nodes = [], []
-    for addr, code, cells in zip(roles, ROLES, [token, registry, pool, {}], strict=True):
+    for addr, code, cells in zip(roles, ROLES, [token, registry, pool, wallet_cells or {}], strict=True):
         store = Trie(secured=True, default=None)
         for key, value in cells.items():
             trie_set(store, key, rlp.encode(Uint(value)))

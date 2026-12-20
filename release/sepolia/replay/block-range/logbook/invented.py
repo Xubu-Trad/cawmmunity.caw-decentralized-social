@@ -1,6 +1,6 @@
 """Invented event and trie exercise. No user material, keys, signed bytes or RPC.
 
-Only the last two world tries model the expected holdings. No actual
+Only world tries from height 11 model the expected holdings. No actual
 transactions, execution, deployment or claim of a valid independent chain.
 """
 import json
@@ -31,18 +31,22 @@ tag = lambda s: k(s.encode())
 padded = lambda x: bytes(12) + x
 
 
-def post_id(index, token, text):
-    return k(word(11155111) + padded(pool) + word(index) + token + word(1) + k(text.encode()))
+def post_id(index, token, text, epoch=1):
+    return k(word(11155111) + padded(pool) + word(index) + token + word(epoch) + k(text.encode()))
 
 
 ids = [post_id(i, token, body) for i, (token, body) in enumerate(zip([a, b], bodies), 1)]
 
 
-def make_state(epoch):
+later_body = "The lantern has changed hands. 引き継ぐ灯"
+later_id = post_id(3, a, later_body, 2)
+
+
+def make_state(epoch, height=None):
     # Computed by hand, independently of the receiver. Both names publish.
     # The second owner likes the first post, paying 1,600 directly plus
     # 400 to the eligible stake. Only the first name changes hands.
-    holder = old if epoch == 1 else new
+    holder = old if epoch == 1 else (wallet if height else new)
     names = {mapping(a, 2): num(holder), mapping(a, 8): epoch,
              mapping(b, 2): num(other), mapping(b, 8): 1}
     slot = lambda level, pos: k(word(pos) + mapping(word(level), 9))
@@ -58,19 +62,39 @@ def make_state(epoch):
         account.update({word(at): num(token), word(at+1): num(author), word(at+2): 1})
     tokens = {mapping(padded(pool), 0): 100000*unit, word(2): issued,
               mapping(padded(asset), 0): issued - 100000*unit}
-    return demo["world"](roles, tokens, names, account,
-                         [[hx(a), "1", bodies[0]], [hx(b), "1", bodies[1]]])
+    posts = [[hx(a), "1", bodies[0]], [hx(b), "1", bodies[1]]]
+    cells = {}
+    if height is not None:
+        # Hand-computed snapshots independent of both readers. The wallet
+        # role receives unrelated tokens at 5. It takes the name at 12.
+        # Its storage counter is proved only, never inferred from receipts.
+        need(height in (11, 12, 13, 14), "view")
+        change = {11: 0, 12: 0, 13: 2500, 14: -5000}[height]
+        tokens.update({mapping(padded(wallet), 0): (12000-change)*unit,
+                       mapping(padded(pool), 0): (100000+change)*unit,
+                       mapping(padded(asset), 0): issued - 112000*unit})
+        cells[word(0)] = {11: 1, 12: 1, 13: 3, 14: 4}[height]
+        if height >= 13:
+            # Deposit 2,500. Publishing settles 5,400 and costs 5,000.
+            # The opposite leaf waits for its 5,000. At 14 withdraw 7,500.
+            account.update({mapping(a, 1): (46900+change)*unit, mapping(a, 4): 5400*unit,
+                            word(5): (99700+change)*unit, word(11): 3,
+                            slot(0, 0): 100*unit, slot(0, 1): (5000*unit << 128) | (200*unit)})
+            at = num(mapping(later_id, 12))
+            account.update({word(at): num(a), word(at+1): num(wallet), word(at+2): 2})
+            posts.append([hx(a), "2", later_body])
+    return demo["world"](roles, tokens, names, account, posts, wallet_cells=cells)
 
 
-def events():
+def events(extended=False):
     move = tag("Transfer(address,address,uint256)")
     def coins(x, y, amount):
         return asset, [move, padded(x), padded(y)], word(amount)
     def handle(x, y, token):
         return registry, [move, padded(x), padded(y), token], b""
-    def action(token, kind, amount, target=bytes(32)):
+    def action(token, kind, amount, target=bytes(32), epoch=1):
         return (pool, [tag("Applied(uint256,uint256,uint8,uint256,bytes32,uint256)"), token],
-                word(1) + word(kind) + word(amount*unit) + target + word(int(kind > 4)))
+                word(epoch) + word(kind) + word(amount*unit) + target + word(int(kind > 4)))
     def rewards(amount, eligible):
         return pool, [tag("PoolReward(uint256,uint256)")], word(amount*unit) + word(eligible*unit)
     def publish(i, token, owner):
@@ -78,7 +102,7 @@ def events():
         return (pool, [tag("Publish(bytes32,uint256,address,uint256,string)"), ids[i], token, padded(owner)],
                 word(1) + word(64) + word(len(body)) + body + bytes(-len(body) % 32))
     # One list per block and one list per success. None means a revert.
-    return [
+    blocks = [
         [[coins(zero, asset, issued)]], [[]], [[]], [[]],
         [[coins(asset, old, 50000*unit)], [coins(asset, other, 50000*unit)],
          [handle(zero, old, a)], [handle(zero, other, b)]],
@@ -89,8 +113,20 @@ def events():
          [publish(1, b, other), rewards(5000, 100), action(b, 4, 5000)]],
         [[(pool, [tag("Paid(uint256,uint256,bool)"), a], word(1600*unit) + word(0)),
           rewards(400, 100), action(b, 5, 2000, ids[0])]],
-        [None], [], [[handle(old, new, a)]],
+        [None], [], [[handle(old, wallet if extended else new, a)]],
     ]
+    if extended:
+        blocks[4].append([coins(asset, wallet, 12000*unit)])
+        text = later_body.encode()
+        publication = (pool, [tag("Publish(bytes32,uint256,address,uint256,string)"),
+                              later_id, a, padded(wallet)],
+                       word(2) + word(64) + word(len(text)) + text + bytes(-len(text) % 32))
+        blocks.extend([
+            [[coins(wallet, pool, 2500*unit), action(a, 0, 2500, epoch=2)],
+             [publication, rewards(5000, 200), action(a, 4, 5000, epoch=2)]],
+            [[coins(pool, wallet, 7500*unit), action(a, 1, 7500, epoch=2)]],
+        ])
+    return blocks
 
 
 def bloom_of(logs):
@@ -149,12 +185,12 @@ def paths(frame):
                    accountProof=[hx(top), hx(leaf)], storageProof=[])
 
 
-def build():
+def build(extended=False):
     previous, blocks, receipts, frames = prefix, [], [], []
-    for n, batches in enumerate(events(), 1):
+    for n, batches in enumerate(events(extended), 1):
         state = k(b"unmodeled" + word(n))
         if n >= 11:
-            state, frame = make_state(n - 10)
+            state, frame = make_state(min(n - 10, 2), n if extended else None)
             frames.append(frame)
         previous, header, obj, batch = block_at(n, previous, state, batches)
         for f in frames:
@@ -163,17 +199,19 @@ def build():
         receipts.append(batch)
     def encode(o):
         return json.dumps(o, separators=(",", ":"), ensure_ascii=False).encode()
-    pins = dict(scope="INVENTED_RECEIPT_EXAMPLE", tip=hx(previous), end=12,
+    pins = dict(scope="INVENTED_RECEIPT_EXAMPLE", tip=hx(previous), end=len(blocks),
                 binding=demo["digest"](encode([frames[1][0], [r[:2] for r in frames[1][3]]])))
     lines = lambda rows: b"\n".join(map(encode, rows))
-    return {"before.json": encode(frames[0]), "after.json": encode(frames[1]), "pins.json": encode(pins),
-            "blocks.ndjson": lines(blocks), "receipts.ndjson": lines(receipts),
-            "proofs.ndjson": lines(paths(frames[1]))}
+    labels = ["before", "after", "published", "withdrawn"]
+    return {**{labels[i] + ".json": encode(f) for i, f in enumerate(frames)},
+            "pins.json": encode(pins), "blocks.ndjson": lines(blocks),
+            "receipts.ndjson": lines(receipts), "proofs.ndjson": lines(paths(frames[-1]))}
 
 
 if __name__ == "__main__":
+    need(len(sys.argv) == 2 or (len(sys.argv) == 3 and sys.argv[2] == "--extended"), "arguments")
     out = Path(sys.argv[1])
     os.mkdir(out, mode=0o700)
-    for filename, raw in build().items():
+    for filename, raw in build(len(sys.argv) == 3).items():
         with (out / filename).open("xb") as f:
             f.write(raw + b"\n")
