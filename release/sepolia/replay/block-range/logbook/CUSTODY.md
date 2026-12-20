@@ -56,3 +56,61 @@ node custody.mjs read-transfer "${pins[@]}" "$PRIOR" "$CHALLENGE" "$RESPONSE" "$
 Return the commit, OS and runtime, trial label, custody and pin provenance, acquisition and outage times, isolation method, aggregate counts, transfer and writer checks, negative cases, and earliest mismatch if any. State whether the observer was independent. Do not post raw data, credentials, private locations, names, addresses, individual amounts, or post text. Even a digest can link histories. Share a challenge transcript only by agreement for these test fixtures.
 
 For a reviewer already holding **both** original trials, `node custody-check.mjs FIRST_DIR SECOND_DIR CHALLENGE` reproduces the local fault test on Linux with unprivileged user and network namespaces. Each private input directory outside the checkout has `blocks.ndjson`, `receipts.ndjson`, `proofs.ndjson` and the ordered `roles` array. This harness explicitly prepares its own controls. It always reports one operator. The held result is not a credential. Someone who saved equivalent derived rows, or copied another participant's answer, could also respond. Only separate human evidence can establish custody and outage conditions.
+
+## A planned outage with two participants
+
+[ahdmesh checked the original prerequisites](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73#issuecomment-7896536569) on 20 December 2026. He could not establish prior custody of either original 170-block history or the independently authenticated terminal and program pins. Both original commands are **NOT RUN** on his side. His earlier synthetic and execution results keep their earlier scope. An archive acquired now can only support a **new** exercise. It cannot fill the historical gap.
+
+[`custody-round.mjs`](custody-round.mjs) reads two existing formats directly. One operator can use ordinary block, receipt and proof records while the other uses a private [retain.mjs](retain.mjs) store on an entirely different computer. It never dials a service, asks the other operator for a name, or falls back to a builder's archive. Each step reconstructs the history. The two operators exchange different values. Echoing the other party's response back to it fails.
+
+### Before the outage
+
+1. Agree on a future outage, software commit, two operators and separate storage. Each operator chooses their own reader and independently acquires their own complete records and expected pins. Document the provenance of the data, reference values and any shared upstream. If your source is a later copy, say so. No need for signing, login or credentials.
+2. Use one supported local trial profile. It still requires the outside tip, ordered four-program binding and previous eleven-view comparison. Do not obtain all three from the offered archive. **If either participant lacks the records or comparison, stop and report NOT RUN** for that trial. The public example below is useful for trying the commands immediately.
+3. One person generates a new public exercise identifier using `node -p "require('node:crypto').randomBytes(32).toString('hex')"`. Share it privately as `ROUND`. It is a correlation label, never a key. Use distinct roles `a` and `b` for this round. From the logbook directory, prepare one of the two source arrays on each computer.
+
+```bash
+set -eu
+umask 077
+pins=(trial "$TIP" "$BINDING" "$CONTROL")
+# Choose one local input format per operator.
+# archive=(held "$ROLES_JSON" "$RETAINED_DIRECTORY")
+# archive=(records "$BLOCKS" "$RECEIPTS" "$PROOFS")
+run_round() {
+  local op="$1"
+  shift
+  node custody-round.mjs "$op" "$SIDE" "$ROUND" "${pins[@]}" "$@" -- "${archive[@]}"
+}
+run_round offer
+# A and B are the two offer values in a, b order on both machines.
+run_round confirm "$A" "$B"
+```
+
+Compare the two seals. If they match, retain the common seal and both offers separately from the records. Have each participant independently record the date, ordered offers, seal, storage operator and the planned outage boundary before any service stops. Prefer a third witness or independently timestamped records. Do not publish the raw messages, even as links to a private directory.
+
+### After the outage
+
+Disconnect the original builder services and deny access to their paths on both restore machines. Each operator reopens a fresh offline process. A reviewer now chooses a second fresh public random value `CHALLENGE`, separately from the exercise identifier. Exchange only the two response values privately. Re-enter the shell variables, arrays and helper above from the saved instructions if using a new shell.
+
+```bash
+run_round answer "$A" "$B" "$SEAL" "$CHALLENGE"
+# PEER is the other participant's response for this challenge.
+run_round check "$A" "$B" "$SEAL" "$CHALLENGE" "$PEER"
+# Use a new, private file. Never share this output.
+(set -C; run_round restore "$A" "$B" "$SEAL" "$CHALLENGE" "$PEER" > transfer.private.json)
+```
+
+Repeat on a working copy after withholding a receipt, changing the challenge, reversing the roles or using your own response. Each should refuse with exit 2 and empty stdout. Restore the original record from your own holdings and retest. Check that the earlier writer, stake and positive earnings survive the ownership change. Report aggregate results, blockers and any shared dependencies. A comparison can be simulated by a single operator with all the data. Neither a role label, matching response nor a local clock proves separate operation, chronology or actual absence of the builder.
+
+### Public control and local evidence
+
+To practice now, replace both arrays with the following. The 12-block invented history has no connection to the older custody question. Each participant should still use their own checkout and record the inputs independently. The two test sides can be exercised unattended with `node --test custody-round.test.mjs`.
+
+```bash
+pins=(example "$(node -p "require('./example/pins.json').tip")" "$(node -p "require('./example/pins.json').binding")" example)
+archive=(records example/blocks.ndjson example/receipts.ndjson example/proofs.ndjson)
+```
+
+For a Linux lab that already has both private trial stores, `node custody-round-check.mjs "$RECORDS_PARENT" "$RETAINED_PARENT"` runs the single-operator [fault exercise](custody-round-check.mjs). Each root contains `first` and `second` directories, each with a private `roles` array. Each record directory has the three NDJSON files. Each retained directory has a complete `partial` store from the interruption trial. The two input roots must be separate and outside the code checkout.
+
+[Our local results](custody-round.local.json) covered 24 fresh subprocesses across two histories. A retained on-disk store reopened against differently packaged NDJSON, with network access isolated and the other side's path denied. The private recovered histories matched. Both histories rejected reflection, a different exercise, reversed offers and replay against a different challenge. The test reports one operator, no external identity proof and no public finality. Actual participation by an outside operator remains open.
