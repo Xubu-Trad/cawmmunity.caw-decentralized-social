@@ -1,0 +1,70 @@
+{
+  "schema": "caw/sepolia/offline-reader-preparation/1",
+  "packageSha256": "f2008f3e44751403811910d3fd36261bcb1462c26bbc891bd52812476be2c1cc",
+  "stage": "PREPARATION",
+  "statementSha256": null,
+  "nextStage": "REVIEWED_CANDIDATE",
+  "outstanding": [
+    "publicDecisions",
+    "reproducibleBuild",
+    "contractsAndAuthority",
+    "accountingAndTransfer",
+    "browserAndRelay",
+    "deploymentPlan",
+    "reviewDisposition"
+  ],
+  "walletEnabled": false,
+  "signingEnabled": false,
+  "deploymentEnabled": false,
+  "broadcastEnabled": false,
+  "sourceFiles": 133,
+  "candidateSha256": "472f18669f4c052814a513af0279d350a67bae09c80ead4f0eb24ec1b35e00ad",
+  "candidateInputs": 148,
+  "fundedInputs": 121,
+  "blockers": [
+    "CANDIDATE_REVIEW_PENDING",
+    "PUBLIC_CLIENT_AND_CHECKPOINT_PENDING",
+    "INDEPENDENT_REPLAY_PENDING",
+    "PUBLIC_DECISIONS_PENDING",
+    "PUBLIC_DEPLOYMENT_MISSING"
+  ],
+  "node": "v24.20.0",
+  "localRebuild": {
+    "contracts": "41a8810c265b92460c09498d1968f6ae54ab891d9711354cf6b1487568939699",
+    "browser": "8862b5b790c5eda36b56b9eb830796569f44bf796ae628aa1ae3369f7b1d6c2f"
+  },
+  "verified": {
+    "network": 11155111,
+    "scope": "HISTORICAL_ONLY",
+    "checkpoint": "d55bbb5e9f03d4678c27318aad4bbc77001e79cbcda36d007d327bd6c0f19fc7",
+    "slot": 11833600,
+    "block": 12373674,
+    "blockHash": "0x2686d4621bcd4810dd53840f6cc31867837f2ffc94ca1d31cb0fef34a88a0912",
+    "stateRoot": "0x870ce576e058177b5e364c6d16c3d135cb487e03cf4158d1bc37a24bdaa2dc91",
+    "receiptRoot": "0xa9885b2504769e913186369acb8ed76a0f16627d1104ed8d2d03f8831780f7ea",
+    "receipts": 152,
+    "historicalAccountHeights": [
+      12342872,
+      12373674
+    ]
+  },
+  "kit": {
+    "scope": "HISTORICAL_INPUTS_ONLY",
+    "browserSha256": "e48f984c46277843261008747bc6c1e8dca25893c5c51093291e87033d30674f",
+    "dataSha256": "90a3f8075013d2c56eaad4c4103b6173a2c1a6a780979aadfbddb57813bde10d",
+    "transactions": 152,
+    "finalityChecked": false,
+    "independentTrust": false,
+    "signingEnabled": false,
+    "deploymentEnabled": false
+  },
+  "browserTestRequired": true,
+  "independentReview": "PENDING",
+  "initialTrustEstablished": false,
+  "executionReplayed": false,
+  "independentCustody": false,
+  "currentBalanceProven": false,
+  "fundedUsernameRecovered": false,
+  "publicTransactions": false,
+  "spendingApprovedWei": "0"
+}

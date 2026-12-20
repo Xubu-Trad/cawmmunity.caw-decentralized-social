@@ -8,6 +8,8 @@ This read-only companion to [the archive operator](../operator/README.md) checks
 
 [Compare two archives at the same block heights](PROJECTED.md). The [offline receiver](HANDOVER.md) checks the same history, receipts and public account proofs from partial copies after a restart.
 
+[Rebuild the candidate and check block 12,373,674 in offline browsers](RECEIVER.md) from the same authenticated history. The real clock rejects the old observation.
+
 If an execution source fails, see [how to change it without replacing prior checkpoints](REPLACEMENT.md).
 
 Read [how to reopen and advance a signed point](ADVANCE.md) for the newer two-generation example. It checks the parent execution commitments and ancestry again with Go, including the case where a service is behind the committee. These checks also apply to this earlier packet.

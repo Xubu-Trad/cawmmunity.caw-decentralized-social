@@ -59,6 +59,10 @@ On 20 December 2026 we traced both commands and their descendants with `strace -
 
 Report the revision, local tool versions, root provenance, whether you collected the data yourself, chain height, receipt count, agreement or first refusal. Keep the raw ZIP, addresses, service details, logs and credentials private. Independent reproduction requires another operator.
 
+## Check the browser path
+
+[The integrated receiver](RECEIVER.md) repeats the second pass in process after checking the preparation build. The browser matrix includes the real revert and expiry boundary.
+
 ## Prepare the same exercise
 
 Follow [the two-source rotation test](ROTATIONS.md) and [the account comparison](PROJECTED.md). Use the primary history path and secondary account records for both heights. For the reference transport the block came from the retained PublicNode copy and the receipts from the retained Tenderly copy. The sender supplies directories, never executable paths or URLs.

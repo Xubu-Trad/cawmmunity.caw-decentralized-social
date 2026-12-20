@@ -1,0 +1,49 @@
+{
+  "runUTC": "2026-12-20",
+  "sourceBaseline": "0fea5a4de435508a91324a99af9d9e97ff9797ef",
+  "scope": "OFFLINE_PREPARATION_ONLY",
+  "network": 11155111,
+  "versions": [
+    "v24.20.0",
+    "v24.13.0"
+  ],
+  "sameContractAndBrowserInventories": true,
+  "expectedVerifierRevision": "088fee22dcacfc788fbf79bcc1b62daf4f26a5cf",
+  "preparation": {
+    "packageSha256": "f2008f3e44751403811910d3fd36261bcb1462c26bbc891bd52812476be2c1cc",
+    "contractPackageSha256": "41a8810c265b92460c09498d1968f6ae54ab891d9711354cf6b1487568939699",
+    "browserInventorySha256": "8862b5b790c5eda36b56b9eb830796569f44bf796ae628aa1ae3369f7b1d6c2f",
+    "candidateSiteManifestSha256": "22390cc24760673a5b89c6c139c2768caed5d1ec060369af33f308948c5a93d9",
+    "contractsRebuilt": 4,
+    "preparationOutputs": 151,
+    "browserSources": 56,
+    "browserOutputs": 7,
+    "manifestUnchanged": true,
+    "publicWebsiteRelease": false
+  },
+  "tests": {
+    "passingPerRuntime": 20,
+    "skippedPerRuntime": 0,
+    "selection": [
+      "release/sepolia/check.test.mjs",
+      "release/sepolia/review/package.test.mjs",
+      "release/sepolia/review/contracts.test.mjs",
+      "release/sepolia/browser/recorded-transaction.test.mjs"
+    ],
+    "historicalBlock": 12332195,
+    "additionalReceiverGroupsPassed": 5,
+    "additionalReceiverGroupsSkipped": 0,
+    "browserReadSource": "reference-pilot/browser-checks.json"
+  },
+  "initialFailures": [
+    "The first browser test passed milliseconds as seconds. It was refused. The harness now sets UTC dates and checks milliseconds explicitly.",
+    "Offline HTTP navigation was refused by Firefox and WebKit. WebKit also declined the in-memory blob import. The final trial uses the same fixed inline modules in five fresh, offline browser contexts.",
+    "The first receiver-control invocation lacked the pinned negative-test fixture. Its Git object and size were checked before retry."
+  ],
+  "independentReview": "PENDING",
+  "independentCustody": false,
+  "publicTestnetReady": false,
+  "signingEnabled": false,
+  "publicTransactions": false,
+  "deploymentEnabled": false
+}

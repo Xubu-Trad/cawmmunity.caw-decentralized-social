@@ -1,0 +1,174 @@
+{
+  "scope": "HISTORICAL_RECEIPT_ONLY",
+  "block": 12373674,
+  "hash": "0x2686d4621bcd4810dd53840f6cc31867837f2ffc94ca1d31cb0fef34a88a0912",
+  "observedAt": 1797737700,
+  "expires": 1797740400,
+  "bootstrapSlot": 11833568,
+  "root": "0xa4cb583923cb4b874ae620fe14220784a29efe0549e10048b964293deb7cb9ee",
+  "offlineBrowser": true,
+  "networkFallback": false,
+  "transactionsPerFullCheck": 152,
+  "initialTrustEstablished": false,
+  "executionReplayed": false,
+  "signingEnabled": false,
+  "deploymentEnabled": false,
+  "publicTransactions": false,
+  "runs": {
+    "desktop": {
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "viewport": [
+        1440,
+        900
+      ],
+      "mobileEmulation": false,
+      "atObservation": [
+        0,
+        6,
+        38,
+        55
+      ],
+      "oneSecondBeforeExpiry": 55,
+      "refused": [
+        "current clock",
+        "reverted",
+        "wrong root",
+        "wrong block",
+        "unknown transaction",
+        "other receipt",
+        "missing receipt",
+        "raw substitution",
+        "receipt placement",
+        "bad parent",
+        "at expiry",
+        "past expiry"
+      ],
+      "unexpectedRequests": 0
+    },
+    "phone": {
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "viewport": [
+        412,
+        915
+      ],
+      "mobileEmulation": true,
+      "atObservation": [
+        0,
+        6,
+        38,
+        55
+      ],
+      "oneSecondBeforeExpiry": 55,
+      "refused": [
+        "current clock",
+        "reverted",
+        "wrong root",
+        "wrong block",
+        "unknown transaction",
+        "other receipt",
+        "missing receipt",
+        "raw substitution",
+        "receipt placement",
+        "bad parent",
+        "at expiry",
+        "past expiry"
+      ],
+      "unexpectedRequests": 0
+    },
+    "webkit": {
+      "engine": "webkit",
+      "version": "26.0",
+      "viewport": [
+        390,
+        844
+      ],
+      "mobileEmulation": true,
+      "atObservation": [
+        0,
+        6,
+        38,
+        55
+      ],
+      "oneSecondBeforeExpiry": 55,
+      "refused": [
+        "current clock",
+        "reverted",
+        "wrong root",
+        "wrong block",
+        "unknown transaction",
+        "other receipt",
+        "missing receipt",
+        "raw substitution",
+        "receipt placement",
+        "bad parent",
+        "at expiry",
+        "past expiry"
+      ],
+      "unexpectedRequests": 0
+    },
+    "tablet": {
+      "engine": "webkit",
+      "version": "26.0",
+      "viewport": [
+        1024,
+        768
+      ],
+      "mobileEmulation": true,
+      "atObservation": [
+        0,
+        6,
+        38,
+        55
+      ],
+      "oneSecondBeforeExpiry": 55,
+      "refused": [
+        "current clock",
+        "reverted",
+        "wrong root",
+        "wrong block",
+        "unknown transaction",
+        "other receipt",
+        "missing receipt",
+        "raw substitution",
+        "receipt placement",
+        "bad parent",
+        "at expiry",
+        "past expiry"
+      ],
+      "unexpectedRequests": 0
+    },
+    "firefox": {
+      "engine": "firefox",
+      "version": "146.0.1",
+      "viewport": [
+        1366,
+        768
+      ],
+      "mobileEmulation": false,
+      "atObservation": [
+        0,
+        6,
+        38,
+        55
+      ],
+      "oneSecondBeforeExpiry": 55,
+      "refused": [
+        "current clock",
+        "reverted",
+        "wrong root",
+        "wrong block",
+        "unknown transaction",
+        "other receipt",
+        "missing receipt",
+        "raw substitution",
+        "receipt placement",
+        "bad parent",
+        "at expiry",
+        "past expiry"
+      ],
+      "unexpectedRequests": 0
+    }
+  }
+}
