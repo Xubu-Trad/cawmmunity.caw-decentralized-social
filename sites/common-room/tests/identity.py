@@ -1,5 +1,5 @@
 """Rerun the two existing isolation suites on the new exact Workers.
-Select only a visitor language before exercising the old identity cases.
+Select a visitor language and use a populated Board for the guest check.
 New-visitor tests (including explicit entry) use no injected preference.
 """
 from runroom import *
@@ -13,6 +13,17 @@ with tempfile.TemporaryDirectory() as temp:
         entry='        '+name+'.route('
         assert body.count(entry)==1
         body=body.replace(entry,'        '+name+""".add_init_script("localStorage.setItem('caw.language.v1','en')")\n"""+entry)
+        if n=='isolation':
+            # The first Board used to be an alias for the combined Journal.
+            # It now has no fixture. Keep the original nonempty guest check on
+            # the independent Workshop fixture, and assert isolation as well.
+            line="    check('Public boards remain available',pc.locator('.note').count()>0)"
+            assert body.count(line)==1
+            body=body.replace(line,"""    check('New first Board does not show the whole Journal',pc.locator('.note').count()==0)
+    pc.goto(origin+'/#boards/workshop')
+    guest(pc)
+    pc.locator('article.note').first.wait_for(state='attached')
+"""+line)
         if n=='other-browser':
             body=body.replace("bundle/'release.json'","bundle/'build.json'").replace("meta['stamp']","meta['after']").replace("str(base/'preview.mjs')",repr(str(launcher)))
         f=folder/(n+'.py')

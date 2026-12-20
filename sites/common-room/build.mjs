@@ -99,7 +99,7 @@ for(const site of ['codes','tech']){
   }
   assert.equal(compile(out,apex),old[site],'baseline drift on '+apex);
   function edit(n,fn){
-    const server=n==='flock-api.mjs';
+    const server=n==='flock-api.mjs'||n==='build-worker.mjs';
     assert(/^[a-zA-Z0-9_.-]+$/.test(n)&&!n.includes('..'));
     const p=join(server?out:pubs,n);
     const s=fn(readFileSync(p,'utf8'));
@@ -109,6 +109,7 @@ for(const site of ['codes','tech']){
     if(n==='flock-api.mjs'&&site==='codes')continue;
     edit(n,s=>edits.reduce((str,[a,b])=>sub(str,a,b),s));
   }
+  edit('build-worker.mjs',()=>data('worker.mjs'));
   const spot='  window.cawLanguage = startLanguage(messages);';
   edit('i18n.js',s=>sub(s,spot,catalog+spot));
   for(const file of ['index.html',site==='codes'?'tech.html':'codes.html'])edit(file,page);
@@ -121,6 +122,7 @@ for(const site of ['codes','tech']){
   for(const n of touched.filter(f=>f.endsWith('.js')||f.endsWith('.mjs')))
     execFileSync(process.execPath,['--check',n],{cwd:out});
   const digest=compile(out,apex);
+  assert(lstatSync(join(out,'dist/server/index.js')).size<32*1024*1024,'32 MiB host object limit');
   report.builds[site]={previous:old[site],worker:digest,
     files:Object.fromEntries(touched.sort().map(f=>[f,sha(join(out,f))]))};
   console.log(apex,after,digest,touched.length);
