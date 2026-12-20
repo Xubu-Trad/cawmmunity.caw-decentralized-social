@@ -73,6 +73,10 @@
     [
       "const help=board && board!=='general' && topics.some(([_,slug])=>slug===board)",
       "const help=board==='commons'?'<p class=\"about-topic\" data-msg=\"about.feed\"></p>':\n        board && board!=='general' && topics.some(([_,slug])=>slug===board)"
+    ],
+    [
+      "    checkRaster(new Uint8Array(await file.arrayBuffer()),file.type);\n    const image = await createImageBitmap(file).catch(()=>null);",
+      "    try { checkRaster(new Uint8Array(await file.arrayBuffer()),file.type); }\n    catch { throw Error('Invalid media.'); }\n    const image = await createImageBitmap(file).catch(()=>null);"
     ]
   ],
   "i-journal.js": [
