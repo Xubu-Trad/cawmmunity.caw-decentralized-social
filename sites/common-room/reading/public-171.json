@@ -832,5 +832,25 @@
     "The original delayed-request fixture left an unresolved browser test-driver task at shutdown. Replaced the fixture with a delayed loopback server and reran the test.",
     "The WebKit practice run blocked all HTTP(S) after loading the public page. The engine offline switch also prevented local file input in a control page.",
     "Language models varied by browser and pair. Preliminary labels and the original text remain available."
-  ]
+  ],
+  "publicRebuild": "4945beff2c1834859e620259d764b9c6258e9a4f",
+  "checkedPublicFiles": 278,
+  "identicalWorkers": 2,
+  "networkCallsDuringRebuild": 0,
+  "independentPractice": {
+    "scope": "INVENTED_PRACTICE_ONLY",
+    "browserSHA256": "75c7177080806f3c82858f39d0b684853062760e248d9298d4ecc78908e7f03e",
+    "acceptedViews": 135,
+    "rejectedViews": 99,
+    "malformedCLI": 9,
+    "referenceActions": 19,
+    "matchedVaultWholeUnits": 125700,
+    "maximumNames": 64,
+    "maximumActions": 360,
+    "fullLengthRuns": 21,
+    "usesNetwork": false,
+    "realFunds": false,
+    "verifiedOwnership": false,
+    "publicRelease": false
+  }
 }

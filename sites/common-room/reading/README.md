@@ -29,7 +29,7 @@ The two project records show successful publication and public access. Both doma
 
 ## Repeat from a clean checkout
 
-Use the pinned Linux and Node setup from [the earlier build](../inputs/README.md) with LF line endings. This example used Node 24.20.0. No hosted login, database or network service is needed to create the files. The script regenerates both earlier workers first. It writes placeholders for private hosting configuration, checks both final digests and exercises the static routes. A traced run recorded no network calls. Do not deploy a placeholder manifest.
+Use the Linux and Node setup from [the earlier build](../inputs/README.md) with LF line endings. This example used Node 24.20.0. No hosted login, database or network service is needed to create the files. The script regenerates both earlier workers first. It writes placeholders for private hosting configuration, checks both final digests and exercises the static routes. A second build checked [278 public file identifiers](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/4945beff2c1834859e620259d764b9c6258e9a4f) before reproducing the exact file manifest and both worker digests. Tracing the build and its descendants recorded no network calls. The 67 unit tests and [practice export comparison](../offline/README.md) also passed from those files. The commands below explicitly point the board test at the rebuilt pair. Do not deploy a placeholder manifest.
 
 ```bash
 set -euo pipefail
@@ -40,12 +40,14 @@ l=sites/clear-light/preview.mjs
 node "$r/reading/reproduce.mjs" "$w/run"
 pair="$w/run/pair"
 cmp "$pair/build.json" "$r/reading/build-171.json"
-node --test "$r"/*.test.mjs "$r/reading/detect.test.mjs"
+CAW_PAIR="$pair" node --test --test-concurrency=1 "$r"/*.test.mjs "$r/reading/detect.test.mjs"
 ```
 
 Only the following browser tests need Python Playwright and its browsers. Run them one at a time to reduce memory pressure. A prior version with a tab still open can pass a link to either of the two newer sites. The first pairing check covers 30 transitions between versions 16.3 and 17.1. The second covers 36 transitions between versions 17 and 17.1.
 
 ```bash
+python3 -I -B "$r/offline/compare.py" > "$w/independent.json"
+cmp "$w/independent.json" "$r/offline/comparison.json"
 for check in identity layout studio locales public_text attachments wallet_flow; do
   python3 -B "$r/tests/$check.py" "$l" "$pair" "$w/$check"
 done
