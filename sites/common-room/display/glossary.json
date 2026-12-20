@@ -1,0 +1,574 @@
+[
+  {
+    "channel": "chrome",
+    "version": "159.0.8154.108",
+    "source": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20",
+    "model": "unavailable",
+    "offlinePageRequests": 0,
+    "languages": 29,
+    "translated": 30799,
+    "retained": 57,
+    "reversed": 30799,
+    "fallback": [
+      {
+        "originalVisible": true,
+        "sourceChoice": true,
+        "automaticReason": false,
+        "noClaim": true,
+        "manualReason": true,
+        "manualOriginal": true
+      },
+      {
+        "originalVisible": true,
+        "sourceChoice": true,
+        "automaticReason": true,
+        "noClaim": true,
+        "manualReason": true,
+        "manualOriginal": true
+      }
+    ],
+    "directions": 812,
+    "all": {
+      "total": 30856,
+      "exact": 30592,
+      "unchanged": 56,
+      "sharedGreeting": 28,
+      "sharedThanks": 180
+    },
+    "toEnglish": {
+      "total": 1064,
+      "exact": 1043,
+      "unchanged": 0,
+      "sharedGreeting": 1,
+      "sharedThanks": 20
+    },
+    "fromEnglish": {
+      "total": 1064,
+      "exact": 1064,
+      "unchanged": 0,
+      "sharedGreeting": 0,
+      "sharedThanks": 0
+    },
+    "perTarget": [
+      {
+        "to": "en",
+        "total": 1064,
+        "exact": 1043,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "fa",
+        "total": 1064,
+        "exact": 1039,
+        "unchanged": 4,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "es",
+        "total": 1064,
+        "exact": 1062,
+        "unchanged": 1,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "ja",
+        "total": 1064,
+        "exact": 1043,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "ar",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "zh-Hans",
+        "total": 1064,
+        "exact": 1054,
+        "unchanged": 9,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "zh-Hant",
+        "total": 1064,
+        "exact": 1054,
+        "unchanged": 9,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "ko",
+        "total": 1064,
+        "exact": 1043,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "ru",
+        "total": 1064,
+        "exact": 1062,
+        "unchanged": 1,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "tr",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "pt",
+        "total": 1064,
+        "exact": 1041,
+        "unchanged": 2,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "fr",
+        "total": 1064,
+        "exact": 1064,
+        "unchanged": 0,
+        "sharedGreeting": 0,
+        "sharedThanks": 0
+      },
+      {
+        "to": "de",
+        "total": 1064,
+        "exact": 1062,
+        "unchanged": 1,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "it",
+        "total": 1064,
+        "exact": 1062,
+        "unchanged": 1,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "hi",
+        "total": 1064,
+        "exact": 1043,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "ur",
+        "total": 1064,
+        "exact": 1059,
+        "unchanged": 4,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "bn",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "id",
+        "total": 1064,
+        "exact": 1032,
+        "unchanged": 11,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "vi",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "th",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "fil",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "uk",
+        "total": 1064,
+        "exact": 1062,
+        "unchanged": 1,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "nl",
+        "total": 1064,
+        "exact": 1062,
+        "unchanged": 1,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "pl",
+        "total": 1064,
+        "exact": 1043,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "el",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "he",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "ro",
+        "total": 1064,
+        "exact": 1043,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "ms",
+        "total": 1064,
+        "exact": 1052,
+        "unchanged": 11,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "sw",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      }
+    ],
+    "unexpected": []
+  },
+  {
+    "channel": "msedge",
+    "version": "159.0.4402.72",
+    "source": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20",
+    "model": "unavailable",
+    "offlinePageRequests": 0,
+    "languages": 29,
+    "translated": 30799,
+    "retained": 57,
+    "reversed": 30799,
+    "fallback": [
+      {
+        "originalVisible": true,
+        "sourceChoice": true,
+        "automaticReason": false,
+        "noClaim": true,
+        "manualReason": true,
+        "manualOriginal": true
+      },
+      {
+        "originalVisible": true,
+        "sourceChoice": true,
+        "automaticReason": true,
+        "noClaim": true,
+        "manualReason": true,
+        "manualOriginal": true
+      }
+    ],
+    "directions": 812,
+    "all": {
+      "total": 30856,
+      "exact": 30592,
+      "unchanged": 56,
+      "sharedGreeting": 28,
+      "sharedThanks": 180
+    },
+    "toEnglish": {
+      "total": 1064,
+      "exact": 1043,
+      "unchanged": 0,
+      "sharedGreeting": 1,
+      "sharedThanks": 20
+    },
+    "fromEnglish": {
+      "total": 1064,
+      "exact": 1064,
+      "unchanged": 0,
+      "sharedGreeting": 0,
+      "sharedThanks": 0
+    },
+    "perTarget": [
+      {
+        "to": "en",
+        "total": 1064,
+        "exact": 1043,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "fa",
+        "total": 1064,
+        "exact": 1039,
+        "unchanged": 4,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "es",
+        "total": 1064,
+        "exact": 1062,
+        "unchanged": 1,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "ja",
+        "total": 1064,
+        "exact": 1043,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "ar",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "zh-Hans",
+        "total": 1064,
+        "exact": 1054,
+        "unchanged": 9,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "zh-Hant",
+        "total": 1064,
+        "exact": 1054,
+        "unchanged": 9,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "ko",
+        "total": 1064,
+        "exact": 1043,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "ru",
+        "total": 1064,
+        "exact": 1062,
+        "unchanged": 1,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "tr",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "pt",
+        "total": 1064,
+        "exact": 1041,
+        "unchanged": 2,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "fr",
+        "total": 1064,
+        "exact": 1064,
+        "unchanged": 0,
+        "sharedGreeting": 0,
+        "sharedThanks": 0
+      },
+      {
+        "to": "de",
+        "total": 1064,
+        "exact": 1062,
+        "unchanged": 1,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "it",
+        "total": 1064,
+        "exact": 1062,
+        "unchanged": 1,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "hi",
+        "total": 1064,
+        "exact": 1043,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "ur",
+        "total": 1064,
+        "exact": 1059,
+        "unchanged": 4,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "bn",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "id",
+        "total": 1064,
+        "exact": 1032,
+        "unchanged": 11,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "vi",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "th",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "fil",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "uk",
+        "total": 1064,
+        "exact": 1062,
+        "unchanged": 1,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "nl",
+        "total": 1064,
+        "exact": 1062,
+        "unchanged": 1,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "pl",
+        "total": 1064,
+        "exact": 1043,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "el",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "he",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "ro",
+        "total": 1064,
+        "exact": 1043,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 20
+      },
+      {
+        "to": "ms",
+        "total": 1064,
+        "exact": 1052,
+        "unchanged": 11,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      },
+      {
+        "to": "sw",
+        "total": 1064,
+        "exact": 1063,
+        "unchanged": 0,
+        "sharedGreeting": 1,
+        "sharedThanks": 0
+      }
+    ],
+    "unexpected": []
+  }
+]

@@ -44,9 +44,34 @@ In [six browser checks](browser-policy.json), each homepage had the additional s
 * All 48 positions passed in installed Windows Chrome and Edge. A separate, faster test recorded 160 measurements across 32 window changes. All four frame edges were three pixels from the display in every sample. In one Chrome guide measurement taken at 0 ms, Explore still occupied the previous position. It was correct at the first animation callback, the second callback, 350 ms and 800 ms. There were no placement misses at those four points across either site. These samples cannot establish that a device never paints a transient state.
 * All 72 turns with animation withheld and 44 pinch and placement checks passed. We also checked 478 layout conditions across 28 profiles, 390 theme and import conditions and 36 transitions between new and previous versions. Remaining limitations include physical devices, assistive technology, a real software keyboard and review by native speakers.
 * Three fresh browsers passed 135 practice checks on the public Journal. They exercised simulated registration, deposits, social costs, earnings, staking, handoff, withdrawal and recovery after export, with page network access blocked during practice. The first attempt used a loose copy of the test with its adjacent Python reader missing. It stopped when checking the export. The same test and reader verified against GitHub passed from the complete source tree. No real payment, wallet connection or signing is enabled.
-* Built-in public text translation remains preliminary. English to Japanese was downloadable in Chrome. English to Persian was unavailable in both installed browsers, and Edge reported no model for the five tested pairs. The additional [real Japanese example](../reading/model171.json) used the same reader on 17.1. The current tests of availability did not download another model. The original remains available.
+* Built-in public text translation remains preliminary. English to Japanese was downloadable in Chrome. English to Persian was unavailable in both installed browsers, and Edge reported no model for the five tested pairs. The additional [real Japanese example](../reading/model171.json) used the same reader on 17.1. See the [follow-up with real downloads](#which-public-posts-translated-offline). The original remains available.
 
 The websites still depend on a hosting service and on a provider for website accounts. Public discussion is public, including Whispers. Practice exports are private local simulations. Treat them as editable records with no ownership or payment authority. A working website cannot establish independent custody of a funded archive or prove public finality.
+
+### Which public posts translated offline?
+
+We checked [five English language pairs](models.json) with the published 17.2 Journal reader using installed Chrome 159. The test opened a new temporary profile for each target, chose the language on arrival and asked Chrome to prepare an available language pack. It then cleared the source selection, switched the page offline and presented a fictional post about a bird above a bridge and a nested reply about a camera. Neither example was in the local phrase list. We did not sign in, open a visitor's conversation, upload either example or change the site.
+
+| Reader language | Observed result |
+| --- | --- |
+| Japanese, Spanish, French, Simplified Chinese | Each rendered the post and the reply with automatic source selection. All eight originals could be restored, then switched back. No page request was made during those offline readings. |
+| Persian | Chrome reported the pack unavailable. No arbitrary translation was credited. |
+| Other language pairs | Not exercised with a real model in this test. |
+
+This checks language labels, script or a small vocabulary sample and reversibility. It does not grade fluency or verify a download on someone else's device. The installed browser may make its own network requests for language data during setup. The zero counts refer to the test page after going offline.
+
+In a [separate offline test](glossary.json), both Chrome 159 and Edge 159 displayed all 38 short phrases for every directed pair of the 29 catalogs. Each browser exercised 812 directions and 30,856 readings. Of those, 30,592 matched their exact target entry, 56 were unchanged spellings, 28 had the same source word for two greetings and 180 had it for two forms of thanks. The reader uses the first matching phrase in those cases. Across the same cases, 30,799 readings offered a reversible change and 57 left the original visible. No other substitution or page request occurred. These numbers measure consistency against the shipped dictionary. They cannot establish translation quality.
+
+Both browsers kept two arbitrary English originals visible when asked to read in Persian without a model. One message showed an automatic explanation. The other needed a source choice first. An early test expected both messages to show a reason immediately and another checked the display before its queued update. The current check records both states, requires a reason after explicitly choosing English and counts neither example as translated.
+
+To repeat, install Node Playwright and use your own installed Chrome and Edge. The [language model check](model172.mjs) takes one or more target languages. It may download a language pack in each temporary profile. The [phrase check](glossary.mjs) does not request a pack. Preserve any unavailable or incomplete results.
+
+```bash
+w=$(mktemp -d)
+d=sites/common-room/display
+node "$d/glossary.mjs" "$w/phrases" "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20" chrome msedge
+node "$d/model172.mjs" "$w/models" --prepare-in-temporary-profiles ja es fr zh-Hans fa
+```
 
 ## Repeat from a clean checkout
 
