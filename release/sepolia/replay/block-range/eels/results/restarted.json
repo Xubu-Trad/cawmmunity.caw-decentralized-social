@@ -1,0 +1,46 @@
+{
+  "scope": "LOCAL_READ_ONLY_RESTART",
+  "isolated": true,
+  "operatorCount": 1,
+  "independentCustody": false,
+  "tipAuthenticationEstablished": false,
+  "publicFinality": false,
+  "networkRequired": false,
+  "signingEnabled": false,
+  "writeEnabled": false,
+  "publicReleaseReady": false,
+  "results": [
+    {
+      "fixture": "first",
+      "completePlanBefore": true,
+      "forcedTimeout": true,
+      "partialOutputBytes": 0,
+      "interruptedBlockUnknown": true,
+      "changedFiles": 0,
+      "planMatchedOnRestart": true,
+      "startedFromBeginning": true,
+      "successfulReceiptCount": 27,
+      "revertedReceiptCount": 2,
+      "matchedSlots": 17,
+      "noNameInRequest": true,
+      "noSelectionReturned": true,
+      "matchedEarlierPrivateRun": true
+    },
+    {
+      "fixture": "second",
+      "completePlanBefore": true,
+      "forcedTimeout": true,
+      "partialOutputBytes": 0,
+      "interruptedBlockUnknown": true,
+      "changedFiles": 0,
+      "planMatchedOnRestart": true,
+      "startedFromBeginning": true,
+      "successfulReceiptCount": 27,
+      "revertedReceiptCount": 2,
+      "matchedSlots": 17,
+      "noNameInRequest": true,
+      "noSelectionReturned": true,
+      "matchedEarlierPrivateRun": true
+    }
+  ]
+}

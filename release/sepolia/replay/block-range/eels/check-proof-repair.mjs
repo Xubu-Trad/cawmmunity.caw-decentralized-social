@@ -6,7 +6,7 @@ import {spawnSync} from 'node:child_process';
 import {existsSync,mkdirSync,mkdtempDisposableSync,readFileSync,statSync,unlinkSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import {openFragments} from '../../fragments/store.mjs';
 import {file} from '../logbook/private-files.mjs';
 import {encode,put} from '../logbook/adopt-fixture.mjs';
@@ -19,7 +19,7 @@ import {mapping,data} from '../state/trie.mjs';
 
 const here=p=>fileURLToPath(new URL(p,import.meta.url));
 const receiver=here('proof-repair.mjs');
-function trial(name,source,packetPath,state){
+export function trial(name,source,packetPath,state){
   const roles=JSON.parse(file(join(source,name,'roles')));
   const tip=JSON.parse(readFileSync(here('results/'+name+'.json'))).terminalHash;
   const pins={end:170,tip,binding:bindingOf(roles)};
@@ -41,7 +41,7 @@ function trial(name,source,packetPath,state){
 
 // At height 97 separate only the account proofs from a held capture.
 // At 170 use the original ordinary account responses directly.
-function programs(t,n){
+export function programs(t,n){
   if(n===170)return t.paths;
   const [,,nodes]=JSON.parse(t.table(n));
   const source=openFragments([{nodes,code:[]}]);
@@ -176,7 +176,7 @@ function exercise(t,other,point,isolated){
   }finally{task.remove()}
 }
 
-try{
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)try{
   const args=process.argv.slice(2);
   const isolated=args[0]==='--isolated';
   if(isolated)args.shift();

@@ -390,7 +390,7 @@ class Journal:
                     canonicalRoots=normal, contractRoots=local)
 
 
-def replay(raw, tip_nodes, lock_raw, height, tip, earlier, query=None, *, observe=None):
+def replay(raw, tip_nodes, lock_raw, height, tip, earlier, query=None, *, observe=None, project_block=None):
     need(not sys.flags.optimize and digest(lock_raw) == LOCK, "build lock")
     lock = json.loads(lock_raw)
     need(earlier == sorted(set(earlier)) and len(earlier) <= 16 and
@@ -412,6 +412,10 @@ def replay(raw, tip_nodes, lock_raw, height, tip, earlier, query=None, *, observ
         for n, (block, identifier) in enumerate(blocks, 1):
             execution = execute(block, state, past)
             book.observe(block, execution)
+            if project_block is not None:
+                # Trusted in-memory projection only. A caller must withhold
+                # its results until the final account checks below succeed.
+                project_block(block, identifier, execution)
             past.append(identifier)
             if n in earlier or n == height:
                 view = book.snapshot(n, identifier, state, tracker)

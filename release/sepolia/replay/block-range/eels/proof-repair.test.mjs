@@ -9,7 +9,7 @@ import {encode,sample,put} from '../logbook/adopt-fixture.mjs';
 import {verify,requests} from '../logbook/inventory.mjs';
 import {recover} from '../logbook/recover.mjs';
 import {mapping,data} from '../state/trie.mjs';
-import {requested,select,run,exitKind} from './proof-repair.mjs';
+import {requested,select,run,exitKind,workerValue} from './proof-repair.mjs';
 
 // The public checkout ships 11 and 12. Use the documented extended
 // generator to include the later deposit, post and withdrawal.
@@ -129,4 +129,18 @@ test('a timeout, signal, missing runner or partial response cannot satisfy a ref
     {error:{code:'ENOENT'}},{status:1},{status:3},{stdout:Buffer.from('{}')},{stderr:Buffer.alloc(0)}]){
     assert.equal(exitKind({...refusal,...override}),3);
   }
+});
+
+test('a clean exit with a truncated or wrong worker response remains an interruption',()=>{
+  const parsed=(s,mode='--plan',extra={})=>workerValue({status:0,stdout:Buffer.from(s),...extra},mode);
+  assert.deepEqual(parsed('[]'),[]);
+  assert.deepEqual(parsed(JSON.stringify([{block:5,hash:options.tip}])),[{block:5,hash:options.tip}]);
+  for(const bad of ['','{}','false','[{}]','[{"block":2}','[{"block":1,"hash":2}]']){
+    assert.throws(()=>parsed(bad));
+  }
+  assert.throws(()=>parsed('[]','--project'));
+  assert.throws(()=>parsed('["caw/local-storage/1",[],[],[],[]]','--rebuild'));
+  assert.throws(()=>parsed([255]));
+  assert.throws(()=>parsed('[]','--plan',{stderr:Buffer.from('runtime failed')}));
+  assert.throws(()=>parsed('[]','--plan',{signal:'SIGTERM'}));
 });

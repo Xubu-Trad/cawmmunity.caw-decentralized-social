@@ -92,6 +92,22 @@ function writeOnce(folder,dest,raw){
 
 class Unfinished extends Error {}
 
+export function workerValue(result,mode){
+  if(exitKind(result)===3)throw new Unfinished();
+  need(result.status===0,'replay refused');
+  if(result.stderr?.length||!result.stdout?.length)throw new Unfinished();
+  let value;
+  try{value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(result.stdout))}
+  catch{throw new Unfinished()}
+  const valid=mode==='--plan'?Array.isArray(value)&&value.every(x=>
+    x&&typeof x==='object'&&Object.keys(x).length===2&&Number.isSafeInteger(x.block)&&
+    x.block>0&&x.block<=4096&&typeof x.hash==='string'&&/^0x[0-9a-f]{64}$/.test(x.hash)):
+    mode==='--rebuild'?tuple(value,4)&&value[0]==='caw/local-rebuild/1':
+    mode==='--project'&&tuple(value,5)&&value[0]==='caw/local-storage/1';
+  if(!valid)throw new Unfinished();
+  return value;
+}
+
 // Exit 2 means an explicit refusal. No timeout, signal or broken tool may
 // be accepted as a negative test of a specific evidence condition.
 export function exitKind(result){
@@ -100,11 +116,11 @@ export function exitKind(result){
   return result.status===2&&!result.stdout?.length&&/^INCOMPLETE\./.test(result.stderr)?2:3;
 }
 
-export function run(args){
+function prepare(args,rebuild){
   const isolated=args[0]==='--isolated';
   const [mode,dir,p,n,tip,binding,...extra]=args.slice(isolated?1:0);
   const plan=mode==='--plan',trial=mode==='--trial-answer';
-  need(!extra.length&&(plan||trial||mode==='--answer')&&[p,n].every(a=>/^[1-9][0-9]{0,3}$/.test(a))&&
+  need(!extra.length&&(rebuild?mode==='--rebuild':plan||trial||mode==='--answer')&&[p,n].every(a=>/^[1-9][0-9]{0,3}$/.test(a))&&
     /^0x[0-9a-f]{64}$/.test(tip)&&/^[0-9a-f]{64}$/.test(binding),'arguments');
   const point=Number(p),end=Number(n);
   need(point>=5&&point<=end&&end<=4096,'range');
@@ -119,7 +135,9 @@ export function run(args){
   }
   const path=join(job,'queries.ndjson'),dest=join(job,'answer.ndjson');
   let query;
-  if(!plan){
+  if(rebuild){
+    need(readdirSync(job).every(n=>n==='incoming'),'read-only job');
+  }else if(!plan){
     owned(path,false);
     need(!lstatSync(dest,{throwIfNoEntry:false}),'choose a fresh destination');
     query=file(path);
@@ -128,12 +146,25 @@ export function run(args){
   let exe,prefix;
   try{[exe,prefix]=worker(incoming,isolated,'replay_slots.py')}
   catch{throw new Unfinished()}
-  const result=spawnSync(exe,[...prefix,plan?'--plan':'--project',lock,p,n,tip,binding,...parts.sort()],
+  const op=plan?'--plan':rebuild?'--rebuild':'--project';
+  const result=spawnSync(exe,[...prefix,op,lock,p,n,tip,binding,...parts.sort()],
     {cwd:incoming,env:{},timeout:180000,maxBuffer:8*MiB});
-  if(exitKind(result)===3)throw new Unfinished();
-  need(result.status===0,'replay refused');
+  const value=workerValue(result,op);
+  return {isolated,plan,trial,job,dest,query,result,missing:plan?value:null,pins:{point,end,tip,binding}};
+}
+
+// Only the offline reader calls this internal mode. Its private frame
+// must be consumed locally rather than relayed as an account statement.
+export function replayPrefix(args){
+  const {isolated,result,pins}=prepare(args,true);
+  return {isolated,bytes:result.stdout,pins};
+}
+
+export function run(args){
+  const {isolated,plan,trial,job,dest,query,result,pins,missing}=prepare(args,false);
+  const {point,end,tip,binding}=pins;
   if(plan)return {scope:'LOCAL_TRIAL_MISSING_BODIES_ONLY',executionChecked:false,
-    missing:JSON.parse(result.stdout)};
+    missing};
   const {raw,total,retainedZero}=select(result.stdout,{point,end,tip,binding},query,{trial});
   writeOnce(job,dest,raw);
   return {scope:'LOCAL_TRIAL_PROOF_REPAIR',isolated,point,end,format:trial?'TRIAL_PATHS':'ETH_GET_PROOF',
@@ -142,13 +173,15 @@ export function run(args){
     fullWorldState:false,signingEnabled:false,writeEnabled:false};
 }
 
+export function stopped(e){
+  const interrupted=e instanceof Unfinished||e instanceof RangeError||
+    (typeof e?.code==='string'&&/^(?:E[A-Z]+|ERR_CHILD_PROCESS)/.test(e.code));
+  console.error(interrupted?'INCOMPLETE. Replay interrupted or runtime unavailable. No refusal established.':
+    'INCOMPLETE. Check the private job, program and history pins, requests and a fresh destination.');
+  process.exitCode=interrupted?3:2;
+}
+
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   try{console.log(JSON.stringify(run(process.argv.slice(2))))}
-  catch(e){
-    const stopped=e instanceof Unfinished||e instanceof RangeError||
-      (typeof e?.code==='string'&&/^(?:E[A-Z]+|ERR_CHILD_PROCESS)/.test(e.code));
-    console.error(stopped?'INCOMPLETE. Replay interrupted or runtime unavailable. No refusal established.':
-      'INCOMPLETE. Check the private job, program and history pins, requests and a fresh destination.');
-    process.exitCode=stopped?3:2;
-  }
+  catch(e){stopped(e)}
 }

@@ -47,10 +47,40 @@ def account_paths(raw, root, binding):
     return targets, sorted(nodes)
 
 
-def project(headers, last, end, found, lock, binding, accounts):
+def comparison(view):
+    """Bind the executed accounts to the separate receipt reconstruction.
+
+    The receiver checks the same ordered list. Keep account names, complete
+    views and storage tables off the command's public output.
+    """
+    rows = []
+    for account in sorted(view["names"].values(), key=lambda a: a["tokenId"]):
+        fields = [account[k] for k in ("tokenId", "owner", "Epoch", "Credit", "Stake",
+                                      "Direct", "Rewards", "Pending")]
+        posts = [[post[k] for k in ("ID", "Block", "Sequence", "Writer", "Epoch", "Body")]
+                 for post in account["posts"] or []]
+        rows.append(fields + [posts])
+    moves = [[t[k] for k in ("Block", "ID", "From", "To")] for t in view["ownership"]]
+    values = [view[k] for k in ("height", "head", "transactions", "reverted", "gas",
+                                "totalCredit", "totalStaked", "escrow", "walletTokens")]
+    return lib["digest"](json.dumps(["caw/local-view/1", values, moves, rows],
+                                    ensure_ascii=False, separators=(",", ":")).encode())
+
+
+def project(headers, last, end, found, lock, binding, accounts, *, rebuild=False):
     targets, nodes = account_paths(accounts, headers[last][0].state_root, binding)
     raw = gap["prefix_bytes"](headers, last, found)
-    tables = []
+    tables, blocks = [], []
+    size = 0
+
+    def record(block, identifier, execution):
+        nonlocal size
+        h = gap["projection"]["header"](block, identifier)
+        h["transactions"] = []
+        batch = gap["projection"]["receipt_rows"](block, identifier, execution)
+        size += len(encode(h)) + len(encode(batch)) + 4
+        need(size <= 8*MiB, "records budget")
+        blocks.append([h, batch])
 
     def capture(n, head, view, state, addresses, trace):
         need(n == last and set(addresses) == targets, "role set")
@@ -64,19 +94,25 @@ def project(headers, last, end, found, lock, binding, accounts):
 
     # replay() confirms all four templates and storage roots AFTER capture.
     # No response escapes if the final confirmation fails.
-    engine["replay"](raw, b"".join(nodes), lock, last, hx(headers[last][1]), [], observe=capture)
+    evidence = engine["replay"](raw, b"".join(nodes), lock, last, hx(headers[last][1]), [],
+                                observe=capture, project_block=record if rebuild else None)
     roles = [r[:2] for r in tables]
     need(len(roles) == 4 and lib["digest"](encode([SCHEMA, roles])) == binding, "program binding")
     suffix = [[hx(field) for field in rlp.decode(rlp.encode(headers[i][0]))]
               for i in range(last, end+1)]
-    result = encode([SCHEMA, suffix, [hx(x) for x in nodes], tables, []])
+    frame = [SCHEMA, suffix, [hx(x) for x in nodes], tables, []]
+    if rebuild:
+        need(len(blocks) == last, "prefix coverage")
+        result = encode(["caw/local-rebuild/1", frame, blocks, comparison(evidence["views"][-1])])
+    else:
+        result = encode(frame)
     need(len(result) <= 8*MiB, "pipe size")
     return result
 
 
 def run(args):
     mode, lock_file, p, n, tip, binding, *parts = args
-    need(not sys.flags.optimize and mode in ("--plan", "--project")
+    need(not sys.flags.optimize and mode in ("--plan", "--project", "--rebuild")
          and all(re.fullmatch("[1-9][0-9]{0,3}", k) for k in (p, n))
          and re.fullmatch("[0-9a-f]{64}", binding), "arguments")
     last, end = int(p), int(n)
@@ -89,7 +125,8 @@ def run(args):
     if mode == "--plan":
         return encode([dict(block=i, hash=hx(headers[i][1])) for i in sorted(pending)])
     need(not pending, "missing transaction groups")
-    return project(headers, last, end, found, lock, binding, local("accounts.ndjson", MiB))
+    return project(headers, last, end, found, lock, binding, local("accounts.ndjson", MiB),
+                   rebuild=mode == "--rebuild")
 
 
 if __name__ == "__main__":

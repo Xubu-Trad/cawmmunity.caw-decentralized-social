@@ -1,5 +1,7 @@
 # Rebuild a missing owner proof from earlier transactions
 
+**Missing the receipts too?** [Rebuild the name, accounting and public activity from ordinary headers, transaction groups and four program account proofs](REBUILD.md).
+
 [Selective reader](proof-repair.mjs) · [Python replay](replay_slots.py) · [Restricted Linux run](offline-job.mjs) · [Public reader tests](proof-repair.test.mjs) · [Public replay tests](test_replay_slots.py) · [Local comparison](check-proof-repair.mjs)
 
 A name changes hands. The receipts show the new holder. A previous proof of ownership still exists. The archive that could answer the current storage query has disappeared. Is the old proof, the receipt or the website enough to show a verified balance?
@@ -134,7 +136,7 @@ At all four points the repaired name belonged to the transfer recipient and the 
 
 The ordinary and restricted reports match apart from the isolation label. The ordinary trace recorded 84 local Unix sockets and 84 failed connection attempts. The isolated trace recorded 344 Unix and 176 routing sockets, with 168 failed connection attempts. Neither recorded any Internet socket or successful connection. We observed `socket` and `connect` in these processes and their descendants. This observation covers only the listed operations.
 
-At this revision, the Linux checkout passed 189 JavaScript tests and 50 Python tests with Node 24.20.0, Python 3.12.16 and the pinned execution sources. The narrower projection check passed nine tests on the supplied example and eleven in the alternate history. Both command-line modes located the expected gap and returned no proof for the foreign account batch.
+At [fd9e927](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/fd9e92728ac8200a655a2733f36c6cf083b3c74c), the Linux checkout passed 189 JavaScript tests and 50 Python tests with Node 24.20.0, Python 3.12.16 and the pinned execution sources. The narrower projection check passed nine tests on the supplied example and eleven in the alternate history. Both command-line modes located the expected gap and returned no proof for the foreign account batch.
 
 **What remains open.** This only checks the four trial programs, the known registration events and the selected positions. It does not prove a full world state or exclude every unknown storage key. No wallet nonce, signing control, private messages, missing external images or website identities were recovered. One operator held both histories and the comparison data. There is no independent authentication of the starting point, external custody, public finality or release decision here.
 
