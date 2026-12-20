@@ -8,7 +8,10 @@ import tempfile
 with tempfile.TemporaryDirectory() as temp:
     folder=Path(temp)
     for n in ['isolation','other-browser']:
-        body=(launcher.parent/(n+'.py')).read_text()
+        script=launcher.parent/(n+'.py')
+        if n=='isolation' and not script.exists():
+            script=launcher.parent.parent/'outer-frame'/'isolation.py'
+        body=script.read_text()
         name='context' if n=='isolation' else 'ctx'
         entry='        '+name+'.route('
         assert body.count(entry)==1

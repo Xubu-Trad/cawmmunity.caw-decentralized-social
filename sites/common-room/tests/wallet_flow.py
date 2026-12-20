@@ -1,10 +1,37 @@
 """Three independent browser runs of local simulation. No chain or injected wallets."""
 from runroom import *
 out=outdir(sys.argv[3])
+public=sys.argv[1]=='--public-simulation'
+def enter(ctx,p,base,ext=''):
+    if not public:
+        initial(p,base,ext=ext)
+        return
+    manifest=json.loads((Path(sys.argv[2])/'build.json').read_text())
+    assert base=='https://cawmmunity.tech/'
+    ctx.route('**/api/**',lambda r:r.abort())
+    ctx.route('**/*chatgpt*',lambda r:r.abort())
+    initial(p,base,ext=ext)
+    assert p.locator('meta[name="caw-version"]').get_attribute('content')==manifest['after']
+    # No network during any local action or transfer, even if the page
+    # were to regress. The fresh context must first load public assets.
+    if engine=='webkit':
+        # Block every external request, preserving WebKit's local File
+        # transport. Check the same actions and original bytes as before.
+        ctx.route('https://**/*',lambda r:r.abort())
+        ctx.route('http://**/*',lambda r:r.abort())
+        assert p.evaluate('!window.ethereum')
+    else:
+        ctx.set_offline(True)
+        assert p.evaluate('!navigator.onLine && !window.ethereum')
+    assert p.evaluate("window.CAWPractice.start().length===7")
+    assert p.locator('#trial').count()==1
+    assert p.evaluate("typeof window.CAWPractice.replay==='function'")
+    assert p.url.startswith(base)
 report=[]
 def run(base,b,engine,w,h):
     errors=[];requests=[]
     info={'engine':engine,'version':b.version,'screen':[w,h],'checks':[],'ok':False};report.append(info)
+    info['source']=('public page, block all HTTP(S)' if engine=='webkit' else 'public page, browser offline') if public else 'loopback'
     def check(cond,name):
         assert cond,name
         info['checks'].append(name)
@@ -32,7 +59,7 @@ def run(base,b,engine,w,h):
         click('restore')
         p.set_input_files('#coin-file',{'name':'state.json','mimeType':'application/json','buffer':data})
     try:
-        initial(p,base)
+        enter(ctx,p,base)
         p.click('#seal summary');p.click('#seal a[href="#wallet"]')
         p.locator('#trial[open]').wait_for()
         check('Simulation only' in p.inner_text('#trial-note'),'Visible simulation boundary')
@@ -82,7 +109,7 @@ def run(base,b,engine,w,h):
         assert not errors,errors
         ctx.close()
         errors=[];ctx,p=fresh(b,engine,w,h,base,errors,allow_downloads=True)
-        initial(p,base,ext='#wallet')
+        enter(ctx,p,base,ext='#wallet')
         p.locator('#trial[open]').wait_for()
         check(len(json.loads(export())[1])==7,'Separate profile has only the seven fictional seed events')
         restore(raw);click('confirm')
@@ -104,7 +131,8 @@ def run(base,b,engine,w,h):
     finally:
         print(engine,len(info['checks']),info['ok'],flush=True)
         ctx.close();write(out,'wallet',report)
-with sync_playwright() as pw,start(sys.argv[1],sys.argv[2],'tech') as base:
+context=contextlib.nullcontext('https://cawmmunity.tech/') if public else start(sys.argv[1],sys.argv[2],'tech')
+with sync_playwright() as pw, context as base:
     for engine,w,h in [('chromium',1440,900),('webkit',390,844),('firefox',820,1180)]:
         if sys.argv[4:] and engine not in sys.argv[4:]:continue
         with browser(pw,engine) as b:run(base,b,engine,w,h)

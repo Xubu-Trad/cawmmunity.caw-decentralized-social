@@ -111,15 +111,27 @@ def audit(b,engine,label,w,h,phone):
         if label=='desktop':
             names=['public/'+n for n in ['i18n.js','room.js','room.css','wallet.js','practice.js','i-tools.js','i-social.js','i-journal.js','i-veil.js','reading.js','i-intro.js']]
             names.extend(f for f in files if f.startswith('public/'+site+'-') and f.endswith('.webp'))
-            seen=p.evaluate("""async paths=>{
-               let r={};for (const name of paths){
-                 const res=await fetch('/'+name.slice(7),{credentials:'omit',cache:'no-store'});
-                 if(!res.ok){r[name]='HTTP '+res.status;continue;}
-                 const digest=await crypto.subtle.digest('SHA-256',await res.arrayBuffer());
-                 r[name]=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
-               }
-               return r;
-            }""",names)
+            # Check static resources over ordinary anonymous HTTPS GET.
+            # Avoid treating a multi-megabyte script as a formatted document,
+            # or depending on what a given page's connect-src permits.
+            import hashlib,re,http.client,time
+            seen={}
+            for name in names:
+                assert re.fullmatch('public/[a-z0-9.-]+[.](js|css|webp)',name)
+                for attempt in range(3):
+                    c=http.client.HTTPSConnection('cawmmunity.'+site,timeout=50)
+                    try:
+                        c.request('GET','/'+name[7:],headers={'Cache-Control':'no-cache','Accept-Encoding':'identity'})
+                        res=c.getresponse()
+                        assert res.status==200 and res.getheader('Content-Encoding','identity')=='identity',(name,res.status)
+                        body=res.read(10*1024*1024)
+                        assert len(body)<10*1024*1024
+                        seen[name]=hashlib.sha256(body).hexdigest()
+                        break
+                    except (OSError,http.client.HTTPException):
+                        if attempt>=2:raise
+                        time.sleep(1)
+                    finally:c.close()
             row['sha256']=seen
             wrong=[n for n in names if seen[n]!=files[n]]
             confirm(not wrong,'Direct asset matches '+str(len(names))+' '+str(wrong))

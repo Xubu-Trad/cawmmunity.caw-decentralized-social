@@ -104,7 +104,7 @@ def run(b,engine,w,h,base):
         step(not p.evaluate("localOnly.some(r=>r[0]==='create'&&r[2]==='it')"),'No automatic language pack download')
         r=p.locator('.r-translator').first
         r.locator('summary').click()
-        r.locator('[data-msg="r.download"]').click()
+        r.locator('button[data-msg="r.download"]').click()
         p.locator('.r-output').first.wait_for()
         step(p.locator('.r-output').first.get_attribute('lang')=='it','Explicit local pack gesture')
         p.evaluate("window.testPack='unavailable'");change('tr')
