@@ -1,0 +1,157 @@
+{
+  "source": "5c097ca8fe1f0904e0e502756c5bf51c17d9b8b9",
+  "amendment": "dd48513e9eb94056460fbd09f43b0f1e07538a9d",
+  "scope": "Offline historical transitions only. No production changes or physical devices.",
+  "runs": [
+    {
+      "transitionSHA256": "31961d14644bd2d9c5994a34d860747dc00666c6b9f5e8489cfd84a32691992a",
+      "browser": "chromium",
+      "version": "145.0.7632.6",
+      "savedTheme": "dream",
+      "widths": [
+        390,
+        1440
+      ],
+      "languages": [
+        "en",
+        "ja",
+        "fa",
+        "es"
+      ],
+      "targets": [
+        "journal",
+        "boards",
+        "account-proof"
+      ],
+      "routes": 24,
+      "oldSenderVisibleByLayoutOnly": 8,
+      "oldSenderReached": 0,
+      "reloadedSenderReached": 24
+    },
+    {
+      "transitionSHA256": "31961d14644bd2d9c5994a34d860747dc00666c6b9f5e8489cfd84a32691992a",
+      "browser": "webkit",
+      "version": "26.0",
+      "savedTheme": "dream",
+      "widths": [
+        390,
+        1440
+      ],
+      "languages": [
+        "en",
+        "ja",
+        "fa",
+        "es"
+      ],
+      "targets": [
+        "journal",
+        "boards",
+        "account-proof"
+      ],
+      "routes": 24,
+      "oldSenderVisibleByLayoutOnly": 8,
+      "oldSenderReached": 0,
+      "reloadedSenderReached": 24
+    },
+    {
+      "transitionSHA256": "ac4023760ef08d8297ff29a8436412f723d9b4a726261734fd6508a58482cbe5",
+      "browser": "webkit",
+      "version": "26.0",
+      "savedTheme": "dream",
+      "widths": [
+        390,
+        1440
+      ],
+      "languages": [
+        "en",
+        "ja",
+        "fa",
+        "es"
+      ],
+      "targets": [
+        "journal",
+        "boards",
+        "account-proof"
+      ],
+      "routes": 24,
+      "oldSenderVisibleByLayoutOnly": 8,
+      "oldSenderReached": 0,
+      "reloadedSenderReached": 24
+    },
+    {
+      "transitionSHA256": "31961d14644bd2d9c5994a34d860747dc00666c6b9f5e8489cfd84a32691992a",
+      "browser": "firefox",
+      "version": "146.0.1",
+      "savedTheme": "dream",
+      "widths": [
+        390,
+        1440
+      ],
+      "languages": [
+        "en",
+        "ja",
+        "fa",
+        "es"
+      ],
+      "targets": [
+        "journal",
+        "boards",
+        "account-proof"
+      ],
+      "routes": 24,
+      "oldSenderVisibleByLayoutOnly": 8,
+      "oldSenderReached": 0,
+      "reloadedSenderReached": 24
+    },
+    {
+      "transitionSHA256": "ac4023760ef08d8297ff29a8436412f723d9b4a726261734fd6508a58482cbe5",
+      "browser": "firefox",
+      "version": "146.0.1",
+      "savedTheme": "dream",
+      "widths": [
+        390,
+        1440
+      ],
+      "languages": [
+        "en",
+        "ja",
+        "fa",
+        "es"
+      ],
+      "targets": [
+        "journal",
+        "boards",
+        "account-proof"
+      ],
+      "routes": 24,
+      "oldSenderVisibleByLayoutOnly": 8,
+      "oldSenderReached": 0,
+      "reloadedSenderReached": 24
+    },
+    {
+      "transitionSHA256": "ac4023760ef08d8297ff29a8436412f723d9b4a726261734fd6508a58482cbe5",
+      "browser": "chromium",
+      "version": "145.0.7632.6",
+      "savedTheme": "dream",
+      "widths": [
+        390,
+        1440
+      ],
+      "languages": [
+        "en",
+        "ja",
+        "fa",
+        "es"
+      ],
+      "targets": [
+        "journal",
+        "boards",
+        "account-proof"
+      ],
+      "routes": 24,
+      "oldSenderVisibleByLayoutOnly": 8,
+      "oldSenderReached": 0,
+      "reloadedSenderReached": 24
+    }
+  ]
+}

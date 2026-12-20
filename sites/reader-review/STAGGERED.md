@@ -1,5 +1,28 @@
 # Releasing the guide and the community site at different times
 
+## Which releases this covers
+
+[PR #93](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/93) reviews the historical transition at [5c097ca8](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/5c097ca8fe1f0904e0e502756c5bf51c17d9b8b9). The original PR branch stops there. [The open-tab correction](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/dd48513e9eb94056460fbd09f43b0f1e07538a9d) and these extended tests belong to the later `review/vale-navigation` line. A review of the original commit alone does not cover the correction. Keep this directory for reproducing a return to the **legacy single-language reader**. The hold below describes that old package.
+
+On 18 December the two public sites received [Reading 16.1](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/49e7332144fea980f93c2a1ed4c06ce95894c1fc/sites/clear-light), which accepts both link formats. Its previous hosted pair is [Reading 16](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/269598db3915c4a3ae12e79e2d8f4f32befe12cc/sites/clear-light) (guide 35 and Journal 32). Neither release calls for rolling a live receiver back to the single-language code. Existing drafts need protection before switching documents. Preserve the draft first, then reload each affected *sending* tab and follow a fresh link. The preferred policy is to retain receivers that understand both formats.
+
+### December 20 follow-up to [ahdmesh’s R-02 findings](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/93#issuecomment-7805857468)
+
+We repeated the two historical transitions with `?theme=dream`. The exercise used saved local responses. For each pair we tested three destinations, four languages (English, Japanese, Spanish and Persian), two widths (390 and 1440 pixels) and Chromium, WebKit and Firefox. Of the **144** routes, **0** exposed the intended heading from the stale tab. All **144** did from the reloaded sender with the compatible handler. The browser's layout test counted 48 of the stale destinations as visible. All 48 were outside the visible screen. The regression also rejects headings behind an overlay, with zero opacity, with transparent text or offscreen. These checks do not cover every CSS effect. [Counts and input digests](resident-theme.json).
+
+Run the following for each transition directory after generating its pages as described below. Supply a distinct, unused output path per run. Leave off `--saved-theme` for the no-query control.
+
+~~~sh
+python3 -B "$a/resident_tabs.py" "$work/proof/pages" "$work/dream.json" \
+  --saved-theme dream --languages en ja fa es --widths 390 1440 \
+  --engines chromium webkit firefox
+~~~
+
+No hosted rollback, physical Safari check or authenticated draft recovery took place. Keep the independent Chromium results distinct from this local repeat.
+
+## Historical package
+
+
 **HOLD** · No authorization, migration, wallet action or public release. This directory adds an optional build and review tools to [the reading candidate](../reading/README.md). [Release 6](../reading/README.md) keeps the two link formats from [#93](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/93) and the contrast treatment from [#95](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/95). It retains the Ledger expiry correction, explains which actions are available before testnet and keeps keyboard focus on the next selection after a language change. Use this order for a staggered publication. The earlier instructions for checking one site by itself do not cover the links between versions.
 
 People who choose فارسی and follow the guide's Journal link expect to land in the Journal. A paired site sends `#~fa/journal` so the new reader can choose Persian and then open `#journal`. A site still running the previous version does not understand that format. Journal and Boards remain hidden. The account proof section exists on the guide but the marked link fails to address it.
