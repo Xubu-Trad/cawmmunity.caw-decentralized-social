@@ -1,0 +1,29 @@
+{
+  "schema": "caw/sepolia/alternate-history/1",
+  "scope": "HISTORICAL_ONLY",
+  "method": "OFFLINE_SEPARATELY_PINNED",
+  "fingerprint": "e0e5b489e0d5556b4b63972573e438c0698b91c76a133e278d01be7f45009085",
+  "originalLink": "da2656d7356b9476b3a08e513db945682d065ea800600838299ab2d8550f924f",
+  "preservedOriginalBytes": true,
+  "differentSourceBytes": true,
+  "oldLinkAbsent": true,
+  "unchangedOutsidePins": true,
+  "gap": "cae8da63f9988d22222efb901f387e9de2a129b19da3f59404b5291cb482387a",
+  "route": [
+    12373644,
+    12365453,
+    12357262,
+    12353431
+  ],
+  "pair": "d55bbb5e9f03d4678c27318aad4bbc77001e79cbcda36d007d327bd6c0f19fc7",
+  "checkedSlot": 11833600,
+  "checkedHeight": 12373674,
+  "completeChecks": 7,
+  "readersAgree": true,
+  "initialTrustEstablished": false,
+  "providerIndependenceProved": false,
+  "offlineProofOfTLS": false,
+  "signingEnabled": false,
+  "publicTransactions": false,
+  "fundedDeployment": false
+}

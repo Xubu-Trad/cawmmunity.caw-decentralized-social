@@ -2,6 +2,8 @@
 
 This read-only companion to [the archive operator](../operator/README.md) checks whether a new finalized execution parent descends from a root an operator chose independently. The normal archive reader still requires its own chain, checkpoint and target checks. There is no wallet, signing, contract, private messaging or testnet activation in this tool.
 
+[Recover after a multi-day interruption and verify every receipt](GAP.md) follows seven observations, including an independent repair of a missing execution link.
+
 If an execution source fails, see [how to change it without replacing prior checkpoints](REPLACEMENT.md).
 
 Read [how to reopen and advance a signed point](ADVANCE.md) for the newer two-generation example. It checks the parent execution commitments and ancestry again with Go, including the case where a service is behind the committee. These checks also apply to this earlier packet.

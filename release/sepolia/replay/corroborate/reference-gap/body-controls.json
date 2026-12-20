@@ -1,0 +1,33 @@
+{
+  "scope": "PUBLIC_DATA_FIXED_HEADER_CONTROL",
+  "height": 12373674,
+  "pairings": 4,
+  "transactions": 152,
+  "successful": 151,
+  "reverted": 1,
+  "logs": 526,
+  "changedRecordChecks": [
+    "wrong checkpoint hash",
+    "wrong checkpoint height",
+    "wrong state root",
+    "partial JSON",
+    "duplicate key",
+    "missing receipt",
+    "missing transaction",
+    "receipt order",
+    "wrong receipt block",
+    "receipt status",
+    "different transaction at same index",
+    "matching but false source labels",
+    "wrong original sender",
+    "receipt reader disagreement"
+  ],
+  "changedRecordRefusals": 14,
+  "missingBuildDigestRefused": true,
+  "otherBuildDigestRefused": true,
+  "noExecutionWithWrongBuild": true,
+  "verifiesFinality": false,
+  "executionReplayed": false,
+  "fundedAccountVerified": false,
+  "signingEnabled": false
+}
