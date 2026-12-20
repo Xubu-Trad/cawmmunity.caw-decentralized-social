@@ -35,3 +35,17 @@ In [six live samples](delivery.json), zero raw homepage bodies matched their rel
 The loader targets the same origin's `/cdn-cgi/challenge-platform/scripts/jsd/main.js`. The response markers and behavior agree with [Cloudflare JavaScript Detections](https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/). In [six browser checks](policy.json) the existing script restriction was enforced and the challenge resource did not load. This does not attest the provider account or the code behind that URL. Keep the script policy intact. Recheck any new addition before relying on a hosted page.
 
 The release preserves access, authentication, data bindings and all practice-only limits. No signing, spending or blockchain change. Restore the prior hosted versions if needed, Journal first and then guide. Removing the header alone does not immediately cancel an already cached policy. To retire HSTS early, serve max-age=0 over valid HTTPS on each affected host.
+
+## DNSSEC verification
+
+The registry and recursive resolvers can temporarily disagree during activation. [The read-only DNS check](check-dns.py) verifies the public chain directly without needing the owner's login or any private keys.
+
+Use an isolated Python environment with dnspython and its DNSSEC support, BIND dig and delv, a working system clock and current trust anchors. The test environment used Python 3.12, dnspython 2.8.0, cryptography 45.0.7 and BIND 9.18.39. Direct DNS queries to the registry servers and Namecheap must be permitted on the network. Use a new output file.
+
+```bash
+python3 -I -B sites/common-room/transport/check-dns.py dns-public.json
+```
+
+The check takes each parent's key set from a root-validated delv result. It verifies the signed DS records from three parent authorities against that key set, then compares those records with the registry's RDAP fingerprints. For both Namecheap servers it checks the zone key set against the registered digest, verifies its signatures, then verifies the signed apex A and www CNAME records. A matching RDAP fingerprint alone cannot pass. This checks the www alias in the CAW zone. HTTPS for its ultimate target is tested separately.
+
+Exit 0 requires completed chains for both domains. Exit 2 means an authority has yet to return the expected DS. An error, changed provider or invalid signature gives a nonzero result. Treat all nonzero results as incomplete. For an independent view of cached answers, use `delv @1.1.1.1 cawmmunity.tech A` and `delv @8.8.8.8 cawmmunity.codes A`, then swap resolvers and repeat. Look for fully validated answers. Neither the check nor the evidence changes the DNS settings.
