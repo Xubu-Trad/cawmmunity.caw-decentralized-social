@@ -1,0 +1,98 @@
+{
+  "schema": "caw/sepolia/historical-pilot-states/1",
+  "network": 11155111,
+  "scope": "HISTORICAL_ONLY",
+  "checkpoint": "d55bbb5e9f03d4678c27318aad4bbc77001e79cbcda36d007d327bd6c0f19fc7",
+  "slot": 11833600,
+  "inventory": "944d70645e284ada28df22cd7feae829d9888707ebcb403d866ebaa9f36bd00a",
+  "receipts": 152,
+  "receiptRoot": "0xa9885b2504769e913186369acb8ed76a0f16627d1104ed8d2d03f8831780f7ea",
+  "snapshots": [
+    {
+      "height": 12342872,
+      "route": [
+        12373674,
+        12365483,
+        12357292,
+        12349101,
+        12342872
+      ],
+      "hash": "0x3e2d1e84e99e238d525540c96af0e319ab5c6a4662c5ad7a0da9aa8ec70fb146",
+      "stateRoot": "0xc900f05d4f0d51d1ce09f40b3fadb8e9b4052f5c848d0c29c56acd5fd48f88b0",
+      "accountProofs": 4,
+      "testAccountWei": "2500000000000000000",
+      "nonce": "0",
+      "accountCode": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+      "projected": [
+        {
+          "role": "TestCaw",
+          "exists": false,
+          "codeHash": null
+        },
+        {
+          "role": "CawUsernameRegistration",
+          "exists": false,
+          "codeHash": null
+        },
+        {
+          "role": "FundedNames",
+          "exists": false,
+          "codeHash": null
+        }
+      ],
+      "addressesDigest": "84d8e16b19e24fb09a51a8a18fc477df2c16144c64638150f52ddf8178cfcf63",
+      "combinations": 1,
+      "fingerprints": [
+        "fa1916a89dd8db9742f0aa8e50bf05da2fc9001379a3effc1181dcea05ab1058",
+        "1be077d7b7b74601f20b4fade46f0974a63eee615eb1cb43e29675950ccabb49"
+      ]
+    },
+    {
+      "height": 12373674,
+      "route": [
+        12373674
+      ],
+      "hash": "0x2686d4621bcd4810dd53840f6cc31867837f2ffc94ca1d31cb0fef34a88a0912",
+      "stateRoot": "0x870ce576e058177b5e364c6d16c3d135cb487e03cf4158d1bc37a24bdaa2dc91",
+      "accountProofs": 4,
+      "testAccountWei": "2500000000000000000",
+      "nonce": "0",
+      "accountCode": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+      "projected": [
+        {
+          "role": "TestCaw",
+          "exists": false,
+          "codeHash": null
+        },
+        {
+          "role": "CawUsernameRegistration",
+          "exists": false,
+          "codeHash": null
+        },
+        {
+          "role": "FundedNames",
+          "exists": false,
+          "codeHash": null
+        }
+      ],
+      "addressesDigest": "84d8e16b19e24fb09a51a8a18fc477df2c16144c64638150f52ddf8178cfcf63",
+      "combinations": 1,
+      "fingerprints": [
+        "38caca02bfe69ce1ec3cbfff8b1b99427817eff420a33a6e552d7ee6364dc25f",
+        "708d004b8e6218cd144e44316e64dccf4272dbbb5b4d0b8e62d759372d7013f4"
+      ]
+    }
+  ],
+  "sameNonce": true,
+  "sameTestBalance": true,
+  "samePredictions": true,
+  "independentCustody": false,
+  "initialTrustEstablished": false,
+  "executionReplayed": false,
+  "currentBalanceProven": false,
+  "fundedUsernameRecovered": false,
+  "deploymentApproved": false,
+  "publicTransactions": false,
+  "signingEnabled": false,
+  "spendingApprovedWei": "0"
+}

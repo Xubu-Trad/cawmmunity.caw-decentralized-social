@@ -414,6 +414,71 @@ func checkBoundary(in boundarySample) boundaryResult {
 	return boundaryResult{in.Before.Slot, in.Before.root(), next.Slot, next.root()}
 }
 
+// Re-derive the path by height from the verified parent. Neither a list
+// of expected block hashes nor the projected addresses come from a provider.
+type pilotCheck struct {
+	Parent   common.Hash
+	Slot     uint64
+	Height   uint64
+	Headers  []json.RawMessage
+	History  []historyProof
+	Accounts []struct {
+		Address      common.Address
+		AccountProof []hexutil.Bytes
+		StorageProof []proofItem
+	}
+}
+type pilotResult struct {
+	Route                []uint64
+	BlockHash, StateRoot common.Hash
+	Timestamp, Nonce     uint64
+	Targets              []common.Address
+}
+
+// The Go account reader in pilot/account.go also verifies absence for
+// each target. This path independently derives which targets to check.
+func checkPilot(in pilotCheck) pilotResult {
+	var out pilotResult
+	need(in.Slot == 11833600 && (in.Height == 12342872 || in.Height == 12373674))
+	need(len(in.History) <= 4 && len(in.Headers) == len(in.History)+1 && len(in.Accounts) == 4)
+	n, expected, before := uint64(12373674), in.Parent, sepoliaGenesis+12*in.Slot
+	for i, raw := range in.Headers {
+		h := executionHeader(raw, expected)
+		need(h.Number.Uint64() == n && h.Time < before && (i > 0 || h.Time+12 == before))
+		out.Route = append(out.Route, n)
+		if n == in.Height {
+			need(i == len(in.History))
+			out.BlockHash, out.StateRoot, out.Timestamp = expected, h.Root, h.Time
+			break
+		}
+		need(i < len(in.History) && n > in.Height)
+		next := n - interval
+		if next < in.Height {
+			next = in.Height
+		}
+		expected, _ = in.History[i].values(h.Root, next, false)
+		need(expected != (common.Hash{}))
+		n, before = next, h.Time
+	}
+	need(n == in.Height && out.StateRoot != (common.Hash{}))
+	owner := common.HexToAddress("0x96a410ea1f13b954a8657ae9fe32c4eb8d6a7cd0")
+	need(in.Accounts[0].Address == owner)
+	var state types.StateAccount
+	need(rlp.DecodeBytes(leaf(out.StateRoot, owner[:], in.Accounts[0].AccountProof), &state) == nil)
+	need(state.Nonce <= 4294967292)
+	out.Nonce = state.Nonce
+	for i, record := range in.Accounts {
+		need(len(record.StorageProof) == 0 && len(record.AccountProof) > 0)
+		if i == 0 {
+			continue
+		}
+		to := crypto.CreateAddress(owner, state.Nonce+uint64(i-1))
+		need(record.Address == to)
+		out.Targets = append(out.Targets, to)
+	}
+	return out
+}
+
 func main() {
 	defer func() {
 		if recover() != nil {
@@ -425,6 +490,12 @@ func main() {
 	b, err := io.ReadAll(io.LimitReader(os.Stdin, limit+1))
 	need(err == nil && len(b) <= limit)
 	dec := json.NewDecoder(bytes.NewReader(b))
+	if len(os.Args) == 2 && os.Args[1] == "--pilot" {
+		var in pilotCheck
+		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)
+		need(json.NewEncoder(os.Stdout).Encode(checkPilot(in)) == nil)
+		return
+	}
 	if len(os.Args) == 2 && os.Args[1] == "--boundary" {
 		var sample boundarySample
 		need(dec.Decode(&sample) == nil && dec.Decode(new(any)) == io.EOF)

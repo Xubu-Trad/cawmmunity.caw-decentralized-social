@@ -1,0 +1,53 @@
+{
+  "dateUTC": "2026-12-20",
+  "scope": "HISTORICAL_ONLY",
+  "network": "Sepolia",
+  "dataOnly": true,
+  "transportSha256": "2da2d8247426399e891386596f3fd2422e2815335a2135bea6631b70cacd8744",
+  "bytes": 23467160,
+  "jsonFiles": 89,
+  "otherFiles": [
+    "SHA256SUMS"
+  ],
+  "sourceAndReceiverZipsIdentical": true,
+  "freshWorkDirectory": true,
+  "separateVerificationProcess": true,
+  "checks": {
+    "recheckedObservations": 7,
+    "committeePeriodsFromPublicNode": 251,
+    "committeePeriodsFromSupplement": 87,
+    "verifiedReceipts": 152,
+    "sourceCombinationsPerHeight": 4,
+    "retainedCombinationsPerHeight": 1,
+    "accountHeights": [
+      12342872,
+      12373674
+    ],
+    "sameBlockReceiptAndAccountResults": true,
+    "excludedFromComparison": [
+      "snapshots[].combinations",
+      "snapshots[].fingerprints"
+    ]
+  },
+  "networkCheck": {
+    "method": "strace -f -qq -e trace=connect on the two receiver commands and descendants",
+    "rebuildConnectCalls": 0,
+    "verifyConnectCalls": 0,
+    "includesAcquisition": false
+  },
+  "testResults": {
+    "nodeTestsPassed": 41,
+    "pythonTransportTestsPassed": 7,
+    "changedInputsRefused": 20,
+    "priorHistoricalControlsRefused": 25
+  },
+  "executionReplayed": false,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "independentReproduction": false,
+  "fundedUsernameRecovered": false,
+  "publicTransactions": false,
+  "deploymentApproved": false,
+  "signingEnabled": false,
+  "spendingApprovedWei": "0"
+}

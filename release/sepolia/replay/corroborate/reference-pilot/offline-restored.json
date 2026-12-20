@@ -1,0 +1,10 @@
+{
+  "phase": "HISTORICAL_LINK_RECOVERED",
+  "slot": 11833600,
+  "height": 12373674,
+  "inventory": "944d70645e284ada28df22cd7feae829d9888707ebcb403d866ebaa9f36bd00a",
+  "rechecked": 7,
+  "accountVerificationRequired": true,
+  "initialTrustEstablished": false,
+  "signingEnabled": false
+}

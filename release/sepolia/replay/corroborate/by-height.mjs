@@ -37,7 +37,7 @@ function request(start,height){
 
 // Pass only a verifier-derived start. Sender, contract and trial answers
 // never go to the header service. The account reader asks for no slots.
-async function walk(start,height,headerAt,historyAt,proofAt){
+export async function walk(start,height,headerAt,historyAt,proofAt){
   const meta=request(start,height);
   let number=start.execution,expected=start.parentHash,time=1655733600+12*start.checkpoint;
   const route=[];

@@ -1,0 +1,35 @@
+{
+  "scope": "PUBLIC_DATA_FIXED_HEADER_CONTROL",
+  "heights": [
+    12342872,
+    12373674
+  ],
+  "acceptedValid": 2,
+  "refusals": 20,
+  "checks": [
+    "later state in an earlier proof",
+    "missing hop",
+    "wrong intermediate header",
+    "unused account",
+    "removed name contract proof",
+    "wrong status",
+    "different height",
+    "other signed observation",
+    "false balance",
+    "absent payer",
+    "swapped projections",
+    "unrelated slot request",
+    "unknown history root",
+    "different independent nonce",
+    "Geth path from another block",
+    "Geth projection order",
+    "Geth missing history word",
+    "Geth proof for different state",
+    "identical input folders",
+    "wrong piece type"
+  ],
+  "verifiesFinality": false,
+  "publicTransactions": false,
+  "signingEnabled": false,
+  "deploymentApproved": false
+}

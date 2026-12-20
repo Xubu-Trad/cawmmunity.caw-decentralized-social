@@ -1,0 +1,48 @@
+{
+  "schema": "caw/sepolia/paired-archive-candidates/1",
+  "checkpointSlot": 11833600,
+  "checkpoint": "d55bbb5e9f03d4678c27318aad4bbc77001e79cbcda36d007d327bd6c0f19fc7",
+  "records": [
+    {
+      "file": "panda-12342872.json",
+      "sha256": "c441e92811063b3877cd5e0ef4ccaa315f3855636db25580259ce4165f59adad",
+      "bytes": 83719,
+      "history": 4,
+      "accounts": 4
+    },
+    {
+      "file": "thirdweb-12342872.json",
+      "sha256": "439ba6e4c1485e1432f26ad0bb624ac8a2e5eede89b41b0e17674729d636832c",
+      "bytes": 83719,
+      "history": 4,
+      "accounts": 4
+    },
+    {
+      "file": "panda-12373674.json",
+      "sha256": "abe12a615c0d801656ea79d1483d2611e572c83d8248c6e8f5aea61486bbc901",
+      "bytes": 31362,
+      "history": 0,
+      "accounts": 4
+    },
+    {
+      "file": "thirdweb-12373674.json",
+      "sha256": "c0ee51fd1b86929492bfae580f685bc988a2a88301c9299fc11e533bdc721ce3",
+      "bytes": 31362,
+      "history": 0,
+      "accounts": 4
+    }
+  ],
+  "counts": {
+    "retained": 2,
+    "fetched": 24,
+    "complete": 1
+  },
+  "crossChecksRequired": true,
+  "fundedUsernameRecovered": false,
+  "independentCustody": false,
+  "initialTrustEstablished": false,
+  "publicTransactions": false,
+  "currentBalanceProven": false,
+  "signingEnabled": false,
+  "spendingApprovedWei": "0"
+}
