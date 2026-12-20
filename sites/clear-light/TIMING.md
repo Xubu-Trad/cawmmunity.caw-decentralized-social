@@ -8,11 +8,17 @@ A missing, malformed, duplicate, mismatched, expired or already consumed return 
 
 After arrival also count [time elapsed in this document](https://developer.mozilla.org/en-US/docs/Web/API/Performance/now) from the already established age. Expire at the first deadline. A marker from the preceding public edition still has to pass its original wall-clock check on arrival.
 
-The invitation still requires a visible top-level page, an open prompt, a trusted user action and an unchanged sign-out marker. The current tab removes the marker before showing the prompt. A confirmed tab still needs a verified hosting identity and the current account check. The server, database, illustrations, styling and public guest behavior are unchanged. The guide carries the same client for compatibility.
+The invitation still requires a visible top-level page, an open prompt, a trusted user action and an unchanged sign-out marker. The current tab removes the marker before showing the prompt. A confirmed tab still needs a verified hosting identity and the current account check. The server, database, illustrations and public guest behavior are unchanged. Added styles affect only the new retry notice. The guide carries the same client for compatibility.
+
+## If both clocks move backwards
+
+A WebKit trial reached the correct marker and sign-out state, with the two readings 2,300 and 2,301 ms earlier than the original tap. The site stayed public. If both clocks make the original deadline unverifiable, preserving that refusal is important. A visitor now sees a localized choice to stay a guest or start over. A return that times out while the invitation is open has the same options. No wait or action can turn the old request into an authenticated read. The new trip needs another sign-in tap, a fresh return and an explicit confirmation. Copied URLs, a stale sign-out marker or a malformed return cannot trigger account access.
+
+The [retry test](retry.py) changes only disposable page clocks. It checks real keyboard cancellation, tapping the public option, signing out in another tab, scripted clicks and a second intentional sign-in with exactly one entry read. The default run exercises 29 draft message variants in Chromium and repeats key scenarios on WebKit and Firefox. It measures control spacing, tab focus, direction and fit, including 320 px Plain Light and right-to-left Plain Dark.
 
 ## Local comparison
 
-Use [the original local inputs](README.md#local-reproduction), fresh output directories, Node 24 and Python Playwright with Chromium, WebKit and Firefox. Never supply hosting credentials or a production database. The release builder reads all 306 pinned asset digests. It allows only each site's shared client script and two version labels to change.
+Use [the original local inputs](README.md#local-reproduction), fresh output directories, Node 24 and Python Playwright with Chromium, WebKit and Firefox. Never supply hosting credentials or a production database. The release builder reads all 306 pinned asset digests. It allows only each site's shared client script, the scoped retry stylesheet addition and two version labels to change.
 
 ~~~sh
 s=sites/clear-light
@@ -22,6 +28,7 @@ node "$s/build.mjs" arrival candidate preview --timing
 PAIR=candidate node --test "$s/isolation.test.mjs" "$s/time.test.mjs"
 python3 "$s/timing.py" arrival before-clock
 python3 "$s/timing.py" candidate after-clock
+python3 "$s/retry.py" candidate retry-report.json
 python3 "$s/accounts.py" candidate after-accounts
 python3 "$s/other-browser.py" candidate phone-first
 python3 "$s/arrival.py" candidate arrival-report.json
@@ -32,6 +39,15 @@ The [deadline checks](time.test.mjs) pin the full client digest, check the two w
 The [comparison](timing.py) changes only the clocks in disposable local pages. It uses the actual invitation and a fictional host. On the baseline it requires an ordinary success and two reproduced refusals with the clock correction before and after arrival. On the candidate all three succeed with exactly one entry request. The final millisecond remains valid. A prompt at the deadline on either clock, an invalid document clock, a link copied into another tab, a logout, a scripted click or a reload must send zero entry requests. The [account checks](account-browser.py) and [phone-first comparison](other-browser.py) run separately without clock overrides. The latter starts the other browser only after phone confirmation and opens the same address against the same server.
 
 This evidence is scoped to browser engines and test identities. A physical device check with unrelated, consenting accounts remains open. Do not share credentials or personal data. The safe rollback target for this client change is [Reading 16.1](ARRIVAL-HOSTED.md) on each project with the existing database and bindings.
+
+## Pin the pair
+
+When the exact source revision is available, repeat the build in a fresh output directory with that 40-character revision in place of the preview label. Check the asset sets, the appended CSS, the shared client digest, the two Worker digests, each database migration, the Journal handler, the existing bindings and the unchanged build tooling. The preview and the pinned pair must differ only in the two stamp locations on each site.
+
+~~~sh
+node "$s/build.mjs" arrival pinned "$REVISION" --timing
+python3 "$s/verify-pair.py" arrival candidate pinned pair-check.json
+~~~
 
 ## After publication
 

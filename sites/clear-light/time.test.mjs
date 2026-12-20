@@ -11,7 +11,7 @@ const dir=process.env.PAIR;
 assert(dir);
 const body=readFileSync(join(dir,'cawmmunity.tech/public/i-social.js'),'utf8');
 assert.equal(createHash('sha256').update(body).digest('hex'),
-  '2f33595b7116c85c6cdbc506d8ee4f0b6a3854a6e661c5a1b27397ec0ee1cd42');
+  '0b890ad7a88107221f7ac2404d3a4ec9ecd244f949e903c93336b110a962d50e');
 assert.equal(body,readFileSync(join(dir,'cawmmunity.codes/public/i-social.js'),'utf8'));
 const ttl=300000, origin=1797300000000;
 const id='3b4c32ec-183a-43d4-9bed-e14b09578695';

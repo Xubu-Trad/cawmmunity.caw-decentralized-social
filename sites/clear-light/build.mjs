@@ -37,7 +37,7 @@ const release={edition,stamp,revision,base:parent.inventory,parentRevision:paren
   mode:'paired',publicTransactions:false,live:false,translations:'draft',sites:[],changed:[]};
 const entries=read(join(base,update?'preview':'','SHA256SUMS'),parent.inventory).toString().trimEnd().split('\n');
 assert.equal(entries.length,306);
-const shade=timing?'':readFileSync(new URL(arrival?'arrival.css':'light.css',import.meta.url),'utf8').replaceAll('\r\n','\n');
+const shade=readFileSync(new URL(timing?'retry.css':arrival?'arrival.css':'light.css',import.meta.url),'utf8').replaceAll('\r\n','\n');
 mkdirSync(root);mkdirSync(preview);
 for(const site of parent.sites){
   const {domain,database,builder}=site;
@@ -66,7 +66,7 @@ for(const site of parent.sites){
     assert(/^[\w][\w.-]*$/.test(name));
     const before=read(join(old,'public',name),digest);
     let data=before;
-    if (!timing && name==='reading.css') data=Buffer.from(before+'\n'+shade);
+    if (name==='reading.css') data=Buffer.from(before+'\n'+shade);
     if (!arrival && name==='i-social.js') data=Buffer.from((timing?patchTiming:patchClient)(before.toString()));
     if (name.endsWith('.html')) data=Buffer.from(before.toString().replaceAll(parent.stamp,stamp));
     if(!data.equals(before)){
@@ -104,7 +104,7 @@ for(const site of parent.sites){
 }
 if(update){
   const changed=release.sites.flatMap(({domain,database})=>
-    ['index.html',database?'codes.html':'tech.html',timing?'i-social.js':'reading.css'].map(f=>domain+'/'+f));
+    ['index.html',database?'codes.html':'tech.html','reading.css',...(timing?['i-social.js']:[])].map(f=>domain+'/'+f));
   assert.deepEqual(release.changed.slice().sort(),changed.sort());
 }
 assert.equal(new Set(release.sites.map(site=>site.inventory)).size,2);

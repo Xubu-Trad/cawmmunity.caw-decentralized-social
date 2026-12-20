@@ -17,7 +17,7 @@ const arrived=meta.edition==='Reading 16.1 · In Clear Light';
 if(arrived)assert.equal(meta.base,'ddb58640165c471f27ea8a77fa8727f1632a64ab29fe89cc381e19745d9801b3');
 assert((timing||arrived||meta.edition==='Reading 16 · In Clear Light')&&/^[0-9a-f]{40}$/.test(meta.revision));
 const tech=domain.endsWith('tech');
-const allowed=arrived||timing?['public/index.html',timing?'public/i-social.js':'public/reading.css',tech?'public/codes.html':'public/tech.html'].sort():['public/index.html','public/i-social.js','public/reading.css',tech?'public/codes.html':'public/tech.html',...(tech?['flock-api.mjs']:[])].sort();
+const allowed=arrived||timing?['public/index.html','public/reading.css',...(timing?['public/i-social.js']:[]),tech?'public/codes.html':'public/tech.html'].sort():['public/index.html','public/i-social.js','public/reading.css',tech?'public/codes.html':'public/tech.html',...(tech?['flock-api.mjs']:[])].sort();
 const changed=meta.changed.filter(p=>p.startsWith(domain+'/')).map(p=>p.slice(domain.length+1)).map(p=>p==='flock-api.mjs'?p:'public/'+p).sort();
 assert.deepEqual(changed,allowed);
 const digest=b=>createHash('sha256').update(b).digest('hex');

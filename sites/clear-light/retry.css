@@ -1,0 +1,37 @@
+/* This sheet applies only to a failed sign-in attempt. No account has
+   been opened. Leave the public choice first, including in RTL layouts. */
+dialog[data-sign-in-retry] {
+  position:fixed; inset:0; margin:auto; box-sizing:border-box;
+  width:min(31rem,calc(100% - 2.5rem)); max-inline-size:calc(100% - 2.5rem);
+  max-height:calc(100vh - 2rem);
+  max-height:calc(100dvh - 2rem - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  overflow:auto; overscroll-behavior:contain; overflow-wrap:anywhere;
+  padding:clamp(1.25rem,4.5vw,1.875rem);
+  font:400 1rem/1.6 var(--lf-sans,system-ui,sans-serif); text-align:start;
+  background:linear-gradient(120deg,#0b211adc,#070b10e8),#060c0d;
+  border:1px solid #39ff77; border-radius:12px; color:#f3f6ef;
+  box-shadow:0 0 28px #39ff771f,0 24px 80px #000a;
+}
+dialog[data-sign-in-retry]::backdrop {background:#020608d9;backdrop-filter:blur(4px)}
+dialog[data-sign-in-retry] p {
+  font:inherit; color:inherit; margin:0 0 1.25rem; padding-block-end:1rem;
+  border-block-end:1px solid #39ff774d; text-wrap:pretty;
+}
+dialog[data-sign-in-retry] :is(button,a) {
+  box-sizing:border-box; display:flex; align-items:center; justify-content:center;
+  inline-size:100%; min-block-size:48px; padding:.72rem .88rem;
+  font:600 .98rem/1.45 var(--lf-sans,system-ui,sans-serif);
+  text-align:center; text-decoration:none; text-transform:none; letter-spacing:normal;
+  white-space:normal; overflow-wrap:anywhere;
+  border:1px solid #39ff7780; border-radius:6px; background:#091816;
+  color:#f3f6ef; cursor:pointer;
+}
+dialog[data-sign-in-retry] a {background:#39ff77;color:#04140d;margin-block-start:.9rem;border-color:#39ff77}
+dialog[data-sign-in-retry] :is(button,a):hover {border-color:currentColor}
+dialog[data-sign-in-retry] :is(button,a):focus-visible {outline:2px solid #effff2;outline-offset:3px}
+html:has(dialog[data-sign-in-retry][open]) {overflow:hidden}
+html[data-reading=light] dialog[data-sign-in-retry] {background:#fffcf5;color:#162721;border-color:#18683e}
+html[data-reading=light] dialog[data-sign-in-retry] p {border-color:#18683e55}
+html[data-reading=light] dialog[data-sign-in-retry] a {background:#145236;color:#fff;border-color:#145236}
+html[data-reading=light] dialog[data-sign-in-retry] button {background:#f3f8f2;color:#183629;border-color:#58886a}
+html[data-reading=light] dialog[data-sign-in-retry] :is(button,a):focus-visible {outline-color:#145236}
