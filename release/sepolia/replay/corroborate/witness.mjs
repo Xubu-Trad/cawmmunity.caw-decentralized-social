@@ -145,15 +145,16 @@ async function observe(p,dir,attestation) {
 // An independent implementation rechecks the same signed tip, starting at
 // the checkpoint compiled into the pinned Go client. There is no Go program,
 // path to execute, URL, shell command or public key supplied by the packet.
-function corroborate(dir,record,javascript,checkBinding) {
+async function corroborate(dir,record,javascript,checkBinding) {
   const locked=snapshot(fileURLToPath(new URL('../checkpoint-cases/periods.sha256',import.meta.url)),8192);
   assert.equal(sha(locked),'9fa0cae359f3f066b277e2db4e0d7fb14799049a9458a4272eb1eb7745f9be05','history manifest');
   const manifest=new Map(locked.toString().trim().split('\n').map(row=>row.split('  ').reverse()));
-  const checked=name=>{
+  const rotations=dir.startsWith('rotations-v1:')?(await import('./stitch.mjs')).reopen(dir):null;
+  const checked=rotations?.checked??(name=>{
     const data=snapshot(join(dir,name));
     assert.equal(sha(data),manifest.get(name),'history file '+name);
     return data;
-  };
+  });
   const base=decode(checked('base.json'));
   const history=[base.data],segments=[];
   const first=period(Number(base.data.header.beacon.slot));
@@ -190,6 +191,7 @@ function corroborate(dir,record,javascript,checkBinding) {
   assert.equal(result.Rotations,history.length-2,'rotations');
   checkBinding(result);
   return {start:result.Start,root:result.Source,periods:result.Rotations,
+    ...(rotations?{alternateHistory:rotations.manifest,committees:rotations.committees}:{}),
     minParticipants:result.MinParticipants,segments:segments.length,historyInput:sha(input)};
 }
 
@@ -257,7 +259,7 @@ export async function verify(dir,policyPath,history,fingerprintFromOutside,curre
     trace.push(...link.route);
     carry={file:tail,proof:link};
   }
-  const geth=corroborate(history,r,signed,result=>binding(p,r,sub,live,x,signed,result,carry));
+  const geth=await corroborate(history,r,signed,result=>binding(p,r,sub,live,x,signed,result,carry));
   const age=now()-slotTime(x.checkpoint);
   if(current)assert(age>=0 && age<=3600,'stale observation');
   return {scope:current?'RECENT_RELATIVE_TO_CALLER_ROOT':'HISTORICAL_ONLY',

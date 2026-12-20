@@ -4,6 +4,8 @@ This read-only companion to [the archive operator](../operator/README.md) checks
 
 [Recover after a multi-day interruption and verify every receipt](GAP.md) follows seven observations, including an independent repair of a missing execution link.
 
+[Rebuild committee history from separate stores](ROTATIONS.md) when a successful response contains holes. A historical reproduction combined 251 updates from one source with 87 missing periods from a second.
+
 If an execution source fails, see [how to change it without replacing prior checkpoints](REPLACEMENT.md).
 
 Read [how to reopen and advance a signed point](ADVANCE.md) for the newer two-generation example. It checks the parent execution commitments and ancestry again with Go, including the case where a service is behind the committee. These checks also apply to this earlier packet.

@@ -141,6 +141,8 @@ export async function settled(argv){
   return {schema:'caw/sepolia/receipt-continuity/1',network:11155111,scope:result.scope,
     checkpointSlot:result.latest.slot,checkpointFingerprint:result.latest.checkpoint,
     windowFingerprint:result.latest.proofSha256,operatorVerifier:digest,receipt,
+    ...(result.rotationInventory?{rotationInventory:result.rotationInventory,
+      checkedCommittees:result.checkedCommittees}:{}),
     receiptsCheckedByTwoImplementations:true,transactionAssociationCheckedByGeth:true,
     executionReplayed:false,fundedAccountVerified:false,independentCustody:false,
     initialTrustEstablished:false,signingEnabled:false,publicTransactions:false};

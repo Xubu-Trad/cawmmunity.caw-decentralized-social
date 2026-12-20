@@ -138,7 +138,9 @@ export async function bridge(argv){
         execution:item.execution,route:item.priorRoute,committeeChanges:item.rotations.length,
         participants:item.participants,gethRotations:item.geth.periods,
         executionSources:1,priorWindowReused:false},
-      latest:paired,paired:true,headersAndStorageRechecked:true,...quiet};
+      latest:paired,paired:true,headersAndStorageRechecked:true,
+      ...(item.geth.alternateHistory?{rotationInventory:item.geth.alternateHistory,
+        checkedCommittees:item.geth.committees}:{}),...quiet};
   }finally{
     try{unlinkSync(file)}catch(e){if(e.code!=='ENOENT')throw e}
     rmdirSync(privateDir);

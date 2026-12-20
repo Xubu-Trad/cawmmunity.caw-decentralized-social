@@ -1,0 +1,208 @@
+{
+  "schema": "caw/sepolia/locked-supplement/1",
+  "source": "https://lodestar-sepolia.chainsafe.io/eth/v1/beacon/light_client/",
+  "requested": [
+    {
+      "file": "1132.json",
+      "at": 1797739241
+    },
+    {
+      "file": "1142.json",
+      "at": 1797739247
+    },
+    {
+      "file": "1162.json",
+      "at": 1797739252
+    },
+    {
+      "file": "1172.json",
+      "at": 1797739258
+    },
+    {
+      "file": "1372.json",
+      "at": 1797739264
+    },
+    {
+      "file": "1382.json",
+      "at": 1797739270
+    },
+    {
+      "file": "1392.json",
+      "at": 1797739277
+    },
+    {
+      "file": "1402.json",
+      "at": 1797739283
+    },
+    {
+      "file": "1412.json",
+      "at": 1797739286
+    },
+    {
+      "file": "1422.json",
+      "at": 1797739292
+    },
+    {
+      "file": "1432.json",
+      "at": 1797739298
+    }
+  ],
+  "batches": [
+    {
+      "file": "1132.json",
+      "hash": "75f1e89ad3f6c3cf74f19adc10f0bb9652c0dd44154c54db728d422499703bdb",
+      "missing": [
+        1141
+      ]
+    },
+    {
+      "file": "1142.json",
+      "hash": "68749eb405db4ac354c56258bd726752ce1ff612cce20ff62ccbe345c73c0938",
+      "missing": [
+        1142,
+        1144,
+        1148
+      ]
+    },
+    {
+      "file": "1162.json",
+      "hash": "72d7a4c07d02fb8229af9de3233a15b986c6990f2fa208ad5a9ae14ff7a0bb93",
+      "missing": [
+        1164,
+        1165,
+        1166,
+        1167,
+        1168,
+        1169,
+        1170,
+        1171
+      ]
+    },
+    {
+      "file": "1172.json",
+      "hash": "dfbba349c1c3092a49c7ef1ec2726c7fdc78439db7f5f0d28f4e3c45c282984c",
+      "missing": [
+        1172,
+        1173,
+        1174,
+        1175,
+        1176,
+        1177,
+        1178
+      ]
+    },
+    {
+      "file": "1372.json",
+      "hash": "b4ec99993c7771a25ea3f4a364a3558dcf3fcbbd56be05b2ce7bee8d164ea4fa",
+      "missing": [
+        1372,
+        1373,
+        1374,
+        1375,
+        1376,
+        1377,
+        1378,
+        1379,
+        1380,
+        1381
+      ]
+    },
+    {
+      "file": "1382.json",
+      "hash": "16968b25fa732cd04bc3f41618e29cf82e686044af1bab1de176ca8850321f77",
+      "missing": [
+        1382,
+        1383,
+        1384,
+        1385,
+        1386,
+        1387,
+        1388,
+        1389,
+        1390,
+        1391
+      ]
+    },
+    {
+      "file": "1392.json",
+      "hash": "82e20bff18720506b9f2565c1374fd19b82feb2281caee8c30e2ff53ddaaaf00",
+      "missing": [
+        1392,
+        1393,
+        1394,
+        1395,
+        1396,
+        1397,
+        1398,
+        1399,
+        1400,
+        1401
+      ]
+    },
+    {
+      "file": "1402.json",
+      "hash": "045c45c85afe3752c2ba015a295396ad9efd73d76917339dd3cfba78a28655a8",
+      "missing": [
+        1402,
+        1403,
+        1404,
+        1405,
+        1406,
+        1407,
+        1408,
+        1409,
+        1410,
+        1411
+      ]
+    },
+    {
+      "file": "1412.json",
+      "hash": "dc05e37d1195c377634c4db350d9ec0887783818f7de90d2caefc8edfa25e7bc",
+      "missing": [
+        1412,
+        1413,
+        1414,
+        1415,
+        1416,
+        1417,
+        1418,
+        1419,
+        1420,
+        1421
+      ]
+    },
+    {
+      "file": "1422.json",
+      "hash": "ec830919fed3e31963a15e7fd4bd48eb4dc1715bc91f1db7b230207ebca73be7",
+      "missing": [
+        1422,
+        1423,
+        1424,
+        1425,
+        1426,
+        1427,
+        1428,
+        1429,
+        1430,
+        1431
+      ]
+    },
+    {
+      "file": "1432.json",
+      "hash": "5684f8fd0d33144230d9e1d19cc43385cda6644110d4d72ffc7fe5accc7b860c",
+      "missing": [
+        1432,
+        1433,
+        1434,
+        1435,
+        1436,
+        1437,
+        1438,
+        1439
+      ]
+    }
+  ],
+  "covers": 87,
+  "accepted": false,
+  "finalityChecked": false
+}

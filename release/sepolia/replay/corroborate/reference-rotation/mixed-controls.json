@@ -1,0 +1,16 @@
+{
+  "schema": "caw/sepolia/mixed-committee-controls/1",
+  "originalAccepted": true,
+  "checkpoint": 11809088,
+  "rotations": 339,
+  "changedOutsidePinRefused": true,
+  "missingFileRefused": true,
+  "missingPeriodRefused": true,
+  "wrongCommitteeRefused": true,
+  "changedBytesRefused": true,
+  "wrongSignatureWithUpdatedPinRefusedByGeth": true,
+  "originalManifest": "944d70645e284ada28df22cd7feae829d9888707ebcb403d866ebaa9f36bd00a",
+  "independentCustody": false,
+  "initialTrustEstablished": false,
+  "signingEnabled": false
+}

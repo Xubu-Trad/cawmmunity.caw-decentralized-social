@@ -1,0 +1,41 @@
+{
+  "schema": "caw/sepolia/receipt-continuity/1",
+  "network": 11155111,
+  "scope": "HISTORICAL_ONLY",
+  "checkpointSlot": 11833600,
+  "checkpointFingerprint": "d55bbb5e9f03d4678c27318aad4bbc77001e79cbcda36d007d327bd6c0f19fc7",
+  "windowFingerprint": "6f279260971665ee902c4995be87d988afb7aa8109280c15a54727395e365678",
+  "operatorVerifier": "4b02a7f0ea3d5ea733e3142dce7c5060207618858472cdf945f364bde7821aa6",
+  "receipt": {
+    "block": 12373674,
+    "hash": "0x2686d4621bcd4810dd53840f6cc31867837f2ffc94ca1d31cb0fef34a88a0912",
+    "stateRoot": "0x870ce576e058177b5e364c6d16c3d135cb487e03cf4158d1bc37a24bdaa2dc91",
+    "transactionRoot": "0x13f3399324ec8baae49a6368d505568a7ebcf0b5395c1fc4d73d3423611b66c0",
+    "receiptRoot": "0xa9885b2504769e913186369acb8ed76a0f16627d1104ed8d2d03f8831780f7ea",
+    "transactionCount": 152,
+    "successful": 151,
+    "reverted": 1,
+    "logs": 526,
+    "blockGasUsed": 71997163,
+    "receiptCumulativeGas": 78693584,
+    "combinations": 4,
+    "bodyDigests": [
+      "00e1b3027f620c1240b84c77adf5ac92e84745342f507a5ceeeafd46f99f91d4",
+      "dec31a84068d2318e64b85bc198a2a244fb8ff742bf4010a5a93ab423b17af4f"
+    ],
+    "receiptDigests": [
+      "471cf3c43515fc6453617432e38a18415c31e9bef3cbf947b73ef749522c42de",
+      "a92dc6a6fe4fbd9076ae9967ad80dec8c92005e30a4fa11851c700c4108fff55"
+    ]
+  },
+  "rotationInventory": "944d70645e284ada28df22cd7feae829d9888707ebcb403d866ebaa9f36bd00a",
+  "checkedCommittees": "45022b2371832d61944dffe47ed92d717b455a38ef0bcfbcc30cda721bee2627",
+  "receiptsCheckedByTwoImplementations": true,
+  "transactionAssociationCheckedByGeth": true,
+  "executionReplayed": false,
+  "fundedAccountVerified": false,
+  "independentCustody": false,
+  "initialTrustEstablished": false,
+  "signingEnabled": false,
+  "publicTransactions": false
+}

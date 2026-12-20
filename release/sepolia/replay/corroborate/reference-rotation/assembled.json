@@ -1,0 +1,398 @@
+{
+  "schema": "caw/sepolia/rotation-inventory/1",
+  "committees": "45022b2371832d61944dffe47ed92d717b455a38ef0bcfbcc30cda721bee2627",
+  "manifest": "944d70645e284ada28df22cd7feae829d9888707ebcb403d866ebaa9f36bd00a",
+  "secondaryUpdates": 251,
+  "lockedUpdates": 87,
+  "supplementalBatches": 11,
+  "inputs": [
+    {
+      "file": "base.json",
+      "secondary": "a251a305a7c54b67669f3bc9a134d7f65958610a9d9b6fe6625642fe5cfcc601",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "a251a305a7c54b67669f3bc9a134d7f65958610a9d9b6fe6625642fe5cfcc601"
+    },
+    {
+      "file": "1102.json",
+      "secondary": "c62399fd27489be1c96f4893a8ae94c1ded98ca56fd0712ca3ccaf67d4b3bb25",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "c62399fd27489be1c96f4893a8ae94c1ded98ca56fd0712ca3ccaf67d4b3bb25"
+    },
+    {
+      "file": "1112.json",
+      "secondary": "64574c9c0aee2bbe56ee4fe8c84f22406365b3ed8f81a45a299c1bd41bfd6697",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "64574c9c0aee2bbe56ee4fe8c84f22406365b3ed8f81a45a299c1bd41bfd6697"
+    },
+    {
+      "file": "1122.json",
+      "secondary": "e6b99fcf1a9dccc416505504d693a9d64af464f561ce86a84b5a32c007e75bad",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "e6b99fcf1a9dccc416505504d693a9d64af464f561ce86a84b5a32c007e75bad"
+    },
+    {
+      "file": "1132.json",
+      "secondary": "b00dc5e86ba2873b78b2a05afb8093db0ac4ce347924795ef94b37c964ec1dc6",
+      "supplement": "75f1e89ad3f6c3cf74f19adc10f0bb9652c0dd44154c54db728d422499703bdb",
+      "substituted": [
+        1141
+      ],
+      "differentOnOverlap": [],
+      "output": "9a463bc5552ae8c052f234391769688ffc4bb6fc0d8fa1551e8c6bdcb5118003"
+    },
+    {
+      "file": "1142.json",
+      "secondary": "251f763773ea3d5ded3cf22545ac253070a9e31ec476fefc080f3f5995f226f3",
+      "supplement": "68749eb405db4ac354c56258bd726752ce1ff612cce20ff62ccbe345c73c0938",
+      "substituted": [
+        1142,
+        1144,
+        1148
+      ],
+      "differentOnOverlap": [
+        1143,
+        1145,
+        1147,
+        1149
+      ],
+      "output": "4a3c11a6d2c8fc8a02a07853f04eb63807a9a2f7a276af4bd9ba7836093656d3"
+    },
+    {
+      "file": "1152.json",
+      "secondary": "edf8eced5197c04097117b46b7a26927369d44325e288e86139c8bd0ced515b8",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "edf8eced5197c04097117b46b7a26927369d44325e288e86139c8bd0ced515b8"
+    },
+    {
+      "file": "1162.json",
+      "secondary": "465aed0ac66b73adcfe36724b4d1b8e55726365b210cf99bc17206b13abf02fa",
+      "supplement": "72d7a4c07d02fb8229af9de3233a15b986c6990f2fa208ad5a9ae14ff7a0bb93",
+      "substituted": [
+        1164,
+        1165,
+        1166,
+        1167,
+        1168,
+        1169,
+        1170,
+        1171
+      ],
+      "differentOnOverlap": [],
+      "output": "dab8492e162a53954d5947ee6d6cc762572e9bb01b266d41168134f6acdf01d0"
+    },
+    {
+      "file": "1172.json",
+      "secondary": "eec2873c78691b5185930d1182f9cb365c9b8e22d22969e2147ece7b9cdb57c7",
+      "supplement": "dfbba349c1c3092a49c7ef1ec2726c7fdc78439db7f5f0d28f4e3c45c282984c",
+      "substituted": [
+        1172,
+        1173,
+        1174,
+        1175,
+        1176,
+        1177,
+        1178
+      ],
+      "differentOnOverlap": [
+        1179
+      ],
+      "output": "44b5b121e199efdf272424823aef43317a869b2e0ff4dd054021e2d41055c76c"
+    },
+    {
+      "file": "1182.json",
+      "secondary": "9492658bc85566adb95466147953403a554cfe4101e0e897b64a0014de4d2ecc",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "9492658bc85566adb95466147953403a554cfe4101e0e897b64a0014de4d2ecc"
+    },
+    {
+      "file": "1192.json",
+      "secondary": "048fbd5ed284aba0173049c9a6e87e724d676bfeec750119350ec23cadacff6c",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "048fbd5ed284aba0173049c9a6e87e724d676bfeec750119350ec23cadacff6c"
+    },
+    {
+      "file": "1202.json",
+      "secondary": "848f8b54c9684aab3157dd691bfe2cbd2e882ba671e5ef82a4dda4e654712527",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "848f8b54c9684aab3157dd691bfe2cbd2e882ba671e5ef82a4dda4e654712527"
+    },
+    {
+      "file": "1212.json",
+      "secondary": "99d3d55c992e0744287ddede9a73682244a1d090fe5dec86287930d311d4e784",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "99d3d55c992e0744287ddede9a73682244a1d090fe5dec86287930d311d4e784"
+    },
+    {
+      "file": "1222.json",
+      "secondary": "39bdd37d5e05685fbfd5bface7817a0c2054f88c1ff29f3238913a09e65762cd",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "39bdd37d5e05685fbfd5bface7817a0c2054f88c1ff29f3238913a09e65762cd"
+    },
+    {
+      "file": "1232.json",
+      "secondary": "2c319db00b36d94ae2bbd8d88a62548a09c49af76c797086f215bcecc28d0689",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "2c319db00b36d94ae2bbd8d88a62548a09c49af76c797086f215bcecc28d0689"
+    },
+    {
+      "file": "1242.json",
+      "secondary": "5d2deb411b8157fcf46ebacd067c046b1fd0c878f36644f9db87b222d9c75687",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "5d2deb411b8157fcf46ebacd067c046b1fd0c878f36644f9db87b222d9c75687"
+    },
+    {
+      "file": "1252.json",
+      "secondary": "c0b3605a9fc109ba9038d3fe2153c0fc6828d3814e81459bd5fe1e65ce31fa39",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "c0b3605a9fc109ba9038d3fe2153c0fc6828d3814e81459bd5fe1e65ce31fa39"
+    },
+    {
+      "file": "1262.json",
+      "secondary": "3045e9bf6cc5bc5565febd3d8c237cf7104960f88829a9e5f5cac914af3e3a0e",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "3045e9bf6cc5bc5565febd3d8c237cf7104960f88829a9e5f5cac914af3e3a0e"
+    },
+    {
+      "file": "1272.json",
+      "secondary": "1be549c908a3d3f9cb3f8f3187358770ca32147f46cdd4ce5b06ae6b4beb85aa",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "1be549c908a3d3f9cb3f8f3187358770ca32147f46cdd4ce5b06ae6b4beb85aa"
+    },
+    {
+      "file": "1282.json",
+      "secondary": "4ccd47c7246752c1fa185d810ce037f16d71141a22c73915ce60ca4bbdccdd82",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "4ccd47c7246752c1fa185d810ce037f16d71141a22c73915ce60ca4bbdccdd82"
+    },
+    {
+      "file": "1292.json",
+      "secondary": "a76995ddd7cc4059cfcab6b2773823f8ccab95c0c52d2651368f0b129348b989",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "a76995ddd7cc4059cfcab6b2773823f8ccab95c0c52d2651368f0b129348b989"
+    },
+    {
+      "file": "1302.json",
+      "secondary": "e7ccab7ad093b45c624897824b23b7ca16d86d1b6f4e2ad6cf3f2cb46143a444",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "e7ccab7ad093b45c624897824b23b7ca16d86d1b6f4e2ad6cf3f2cb46143a444"
+    },
+    {
+      "file": "1312.json",
+      "secondary": "9bce5ce9e879cf6cd8c73a9355280a8bd6a65ff1f496cfba47a9b0d393d94d2f",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "9bce5ce9e879cf6cd8c73a9355280a8bd6a65ff1f496cfba47a9b0d393d94d2f"
+    },
+    {
+      "file": "1322.json",
+      "secondary": "441f842ff94d3315440511e979a09c189e6a5b84dba1a040954e408024ae7cd7",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "441f842ff94d3315440511e979a09c189e6a5b84dba1a040954e408024ae7cd7"
+    },
+    {
+      "file": "1332.json",
+      "secondary": "7ceb0a024a0d2444f3e37d1f030c32c90897c120b441e44d0fde9865465fef4e",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "7ceb0a024a0d2444f3e37d1f030c32c90897c120b441e44d0fde9865465fef4e"
+    },
+    {
+      "file": "1342.json",
+      "secondary": "869217c189e51f2f12a682fe2edf4484cb46a6fd682242bcdc64a9d25ebc2df2",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "869217c189e51f2f12a682fe2edf4484cb46a6fd682242bcdc64a9d25ebc2df2"
+    },
+    {
+      "file": "1352.json",
+      "secondary": "cb22b35db49ae04c1c537859e6e3ef4429e0b775dd6a5466dcd50108b0df0212",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "cb22b35db49ae04c1c537859e6e3ef4429e0b775dd6a5466dcd50108b0df0212"
+    },
+    {
+      "file": "1362.json",
+      "secondary": "40859affefdc6a82321968c715116fc4a89251ee68b9b506ce9e0cb57bc140c3",
+      "supplement": null,
+      "substituted": [],
+      "differentOnOverlap": [],
+      "output": "40859affefdc6a82321968c715116fc4a89251ee68b9b506ce9e0cb57bc140c3"
+    },
+    {
+      "file": "1372.json",
+      "secondary": null,
+      "supplement": "b4ec99993c7771a25ea3f4a364a3558dcf3fcbbd56be05b2ce7bee8d164ea4fa",
+      "substituted": [
+        1372,
+        1373,
+        1374,
+        1375,
+        1376,
+        1377,
+        1378,
+        1379,
+        1380,
+        1381
+      ],
+      "differentOnOverlap": [],
+      "output": "589cc0b994f020ec7ce4394d7d528e7d45f32a7006560e50040362e26df28f99"
+    },
+    {
+      "file": "1382.json",
+      "secondary": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "supplement": "16968b25fa732cd04bc3f41618e29cf82e686044af1bab1de176ca8850321f77",
+      "substituted": [
+        1382,
+        1383,
+        1384,
+        1385,
+        1386,
+        1387,
+        1388,
+        1389,
+        1390,
+        1391
+      ],
+      "differentOnOverlap": [],
+      "output": "bd5af43b30e4bbdc595a4f6a0cb6f21b1d6393a7d00a34ca40e8415ca744b248"
+    },
+    {
+      "file": "1392.json",
+      "secondary": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "supplement": "82e20bff18720506b9f2565c1374fd19b82feb2281caee8c30e2ff53ddaaaf00",
+      "substituted": [
+        1392,
+        1393,
+        1394,
+        1395,
+        1396,
+        1397,
+        1398,
+        1399,
+        1400,
+        1401
+      ],
+      "differentOnOverlap": [],
+      "output": "f6caa434ff866f7dceba38a83e5d9fa1a00ff6c73163f2baaa3dd2bafaa81eff"
+    },
+    {
+      "file": "1402.json",
+      "secondary": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "supplement": "045c45c85afe3752c2ba015a295396ad9efd73d76917339dd3cfba78a28655a8",
+      "substituted": [
+        1402,
+        1403,
+        1404,
+        1405,
+        1406,
+        1407,
+        1408,
+        1409,
+        1410,
+        1411
+      ],
+      "differentOnOverlap": [],
+      "output": "20f1daa05f546c060c6d7710e1274ad30af730b5bdb773e2a7def3c486b3cd35"
+    },
+    {
+      "file": "1412.json",
+      "secondary": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "supplement": "dc05e37d1195c377634c4db350d9ec0887783818f7de90d2caefc8edfa25e7bc",
+      "substituted": [
+        1412,
+        1413,
+        1414,
+        1415,
+        1416,
+        1417,
+        1418,
+        1419,
+        1420,
+        1421
+      ],
+      "differentOnOverlap": [],
+      "output": "fa436983659a5e3ecaea2c7b5843afdb2d5ec5b5b742c7d6505f1e8c82497719"
+    },
+    {
+      "file": "1422.json",
+      "secondary": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "supplement": "ec830919fed3e31963a15e7fd4bd48eb4dc1715bc91f1db7b230207ebca73be7",
+      "substituted": [
+        1422,
+        1423,
+        1424,
+        1425,
+        1426,
+        1427,
+        1428,
+        1429,
+        1430,
+        1431
+      ],
+      "differentOnOverlap": [],
+      "output": "e029e18d90f6822186e45f7fdd2d3b28b453f32a67cef327f7957e0b201a41bd"
+    },
+    {
+      "file": "1432.json",
+      "secondary": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "supplement": "5684f8fd0d33144230d9e1d19cc43385cda6644110d4d72ffc7fe5accc7b860c",
+      "substituted": [
+        1432,
+        1433,
+        1434,
+        1435,
+        1436,
+        1437,
+        1438,
+        1439
+      ],
+      "differentOnOverlap": [],
+      "output": "cefbd63e8c4887cee59228b717845fff60246209bd8b207b88f0c7b1f9d79fba"
+    }
+  ],
+  "accepted": false,
+  "signaturesChecked": false,
+  "initialTrustEstablished": false
+}
