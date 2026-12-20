@@ -1,5 +1,7 @@
 # Can an ordinary archive recover a funded username?
 
+**If both copies are missing the same transfer receipt**, [reconstruct just that receipt from transaction bodies](../eels/GAPS.md). The local example executes through block 20 and verifies the later header links through block 170. It needs the correct earlier transaction bodies, surviving headers and an independently authenticated ending hash.
+
 **If the height labels are gone**, [match the proofs to their blocks and ask only for missing changes](WINDOW.md). Withhold the transferred name’s owner across three blocks and test two forced stops with the producer files inaccessible. The local receiver needed one replacement path.
 
 **Start with a damaged archive.** [Reassemble receipts held by two incomplete sources](FRAGMENTS.md) even when a single block is split between them. [Recover the storage paths](ADOPTION.md) and choose the username offline. Missing or contradictory input produces no new account statement. The example covers two controlled interruptions, a transfer and a later withdrawal. Separate custody and public finality remain open.

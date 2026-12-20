@@ -6,6 +6,8 @@ Two readers have copies of different receipts from the same block. The first los
 
 The new reader accepts individual receipts out of order. It needs no transaction hash list, per-source RPC layout or successful connection to either provider. It separates **untrusted pieces** from **verified history**. An incomplete collection never yields a partial account or a balance of zero. Its output history is an input to the existing state and activity readers.
 
+When **neither holder has the missing transfer receipt**, [replay the required earlier transactions](../eels/GAPS.md). Once all headers and terminal paths are checked and only receipt positions remain, `--headers` exports the verified header chain with no transaction labels to the repair reader. Use the same arguments as `--plan` and redirect the result to a separate private file. A plan on its own cannot supply the missing receipt.
+
 ## Short run on invented records
 
 Use Node 24.20 on Linux, a private native filesystem and the checked-in inputs. From the root of this checkout, without a running application or an RPC endpoint, run the following commands.

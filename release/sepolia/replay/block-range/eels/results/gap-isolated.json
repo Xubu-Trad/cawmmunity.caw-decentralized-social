@@ -1,0 +1,77 @@
+{
+  "scope": "LOCAL_MISSING_RECEIPT_FROM_PREFIX",
+  "isolated": true,
+  "operatorCount": 1,
+  "independentCustody": false,
+  "authenticatedTipProvenance": false,
+  "fullBodyReplayThisRun": false,
+  "fullWorldState": false,
+  "publicFinality": false,
+  "signingPowerRecovered": false,
+  "writeEnabled": false,
+  "publicReleaseReady": false,
+  "runs": [
+    {
+      "trial": "first",
+      "blocks": 170,
+      "receipts": 29,
+      "reverted": 2,
+      "prefixBlocks": 20,
+      "laterBodiesSupplied": 0,
+      "receivedRawTransactions": 20,
+      "suppliedReceiptsToReplay": 0,
+      "requestedOnlyMissingBody": true,
+      "missingBodyRefused": true,
+      "wrongHistoryRefused": true,
+      "wrongSuffixRefused": true,
+      "conflictingLastResponseRefused": true,
+      "repairedReceipts": 1,
+      "exactReceiptMatched": true,
+      "handoff": {
+        "fromHeight": 19,
+        "toHeight": 20,
+        "holderChanged": true,
+        "epochAdvanced": true,
+        "positiveComponentsPreserved": true,
+        "priorWriterAndPostHeightPreserved": true
+      },
+      "completeViewMatches": 11,
+      "storagePoints": [
+        97,
+        170
+      ],
+      "originalViewDigestMatched": true
+    },
+    {
+      "trial": "second",
+      "blocks": 170,
+      "receipts": 29,
+      "reverted": 2,
+      "prefixBlocks": 20,
+      "laterBodiesSupplied": 0,
+      "receivedRawTransactions": 20,
+      "suppliedReceiptsToReplay": 0,
+      "requestedOnlyMissingBody": true,
+      "missingBodyRefused": true,
+      "wrongHistoryRefused": true,
+      "wrongSuffixRefused": true,
+      "conflictingLastResponseRefused": true,
+      "repairedReceipts": 1,
+      "exactReceiptMatched": true,
+      "handoff": {
+        "fromHeight": 19,
+        "toHeight": 20,
+        "holderChanged": true,
+        "epochAdvanced": true,
+        "positiveComponentsPreserved": true,
+        "priorWriterAndPostHeightPreserved": true
+      },
+      "completeViewMatches": 11,
+      "storagePoints": [
+        97,
+        170
+      ],
+      "originalViewDigestMatched": true
+    }
+  ]
+}

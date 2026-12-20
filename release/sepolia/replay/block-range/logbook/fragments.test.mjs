@@ -160,3 +160,32 @@ cases('command releases neither a partial account nor a diagnostic containing pr
   assert.equal(cmd('--join',inputs[1]).status,0);
   assert.equal(cmd('--plan').stdout,'');
 });
+
+cases('prefix repair receives only the anchored headers after other evidence is present',async({dest,run,source,dir})=>{
+  const path=fileURLToPath(new URL('./fragments.mjs',import.meta.url));
+  const args=[dest,String(pins.end),pins.tip,pins.binding,source([pins.roles])];
+  const read=()=>spawnSync(process.execPath,[path,'--headers',...args],{env:{},timeout:30000,encoding:'utf8'});
+  const denied=()=>{
+    const child=read();
+    assert.equal(child.status,2);assert.equal(child.stdout,'');assert.match(child.stderr,/^INCOMPLETE/);
+  };
+  denied();assert(!existsSync(dest));
+  const missing=receipts[5];
+  const partial=[...headers.slice(1),...receipts.filter(v=>v!==missing),...paths.slice(1)];
+  assert(!(await run([source(partial)])).complete);
+  denied();
+  await run([source([headers[0]])]);
+  denied();
+  await run([source([paths[0]])]);
+  const offered=read();
+  assert.equal(offered.status,0);
+  const provided=offered.stdout.trim().split('\n').map(r=>JSON.parse(r));
+  assert.deepEqual(provided.map(v=>v.hash),headers.map(v=>v.hash));
+  for(const row of provided){
+    assert.deepEqual(row.transactions,[]);
+    assert(['accountProof','logs','serviceHint','transactionHash'].every(k=>!Object.hasOwn(row,k)));
+  }
+  assert(!existsSync(dir('out/history')));
+  assert((await run([source([missing])])).complete);
+  denied();
+});

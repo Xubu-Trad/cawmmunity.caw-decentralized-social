@@ -206,10 +206,10 @@ function lookup(seen,batches,{roles,end}){
   };
 }
 
-export async function assemble(dest,pins,paths=[],plan=false){
+export async function assemble(dest,pins,paths=[],plan=false,headersOnly=false){
   checkRequest(pins);
   need(Object.keys(pins).length===4&&typeof dest==='string'&&dest&&
-    typeof plan==='boolean'&&Array.isArray(paths)&&paths.length<=64&&(!plan||!paths.length),'scope');
+    typeof plan==='boolean'&&typeof headersOnly==='boolean'&&(!headersOnly||plan)&&Array.isArray(paths)&&paths.length<=64&&(!plan||!paths.length),'scope');
   const output=resolve(dest);
   need(realpathSync(resolve(output,'..'))===resolve(output,'..'),'trusted parent');
   const unique=new Set();
@@ -223,6 +223,14 @@ export async function assemble(dest,pins,paths=[],plan=false){
   const candidate=storeLocation(join(root,'candidates'),scope,!plan);
   const {seen,added}=index(candidate,paths,pins);
   const {missing,batches}=examine(seen,pins);
+  if(headersOnly){
+    // Only after all headers link to the externally supplied tip and every
+    // terminal program path checked. Do not send candidate logs, post data
+    // or transaction labels into the replay process.
+    need(missing.length>0&&missing.every(m=>Number.isSafeInteger(m.block)),'requires a receipt gap only');
+    const headers=Array.from({length:pins.end},(_,i)=>seen.get('h:'+(i+1)));
+    return {headers};
+  }
   const source=lookup(seen,batches,pins);
   // Do all possible checks before installing anything. Duplicate labels
   // cannot force a preference. Contradictions require a separate clean set.
@@ -242,13 +250,20 @@ export async function assemble(dest,pins,paths=[],plan=false){
 
 export async function main(argv){
   const [mode,dest,n,tip,binding,rolesFile,...files]=argv;
-  const plan=mode==='--plan';
+  const headersOnly=mode==='--headers';
+  const plan=mode==='--plan'||headersOnly;
   need(rolesFile&&/^[1-9][0-9]{0,3}$/.test(n)&&
     (plan?!process.stdout.isTTY&&!files.length:mode==='--join'),'arguments');
   const bytes=input(rolesFile);
   need(bytes.length<=2048,'roles');
   const pins={end:Number(n),tip,binding,roles:parseBoundedJson(parse(bytes),2048)};
-  const result=await assemble(dest,pins,files,plan);
+  const result=await assemble(dest,pins,files,plan,headersOnly);
+  if(headersOnly){
+    const bytes=Buffer.concat(result.headers.map(line));
+    need(bytes.length<=8*MiB,'header output');
+    process.stdout.write(bytes);
+    return;
+  }
   if(plan){
     if(result.missing.length)process.stdout.write(Buffer.concat(result.missing.map(line)));
     else console.error('Inputs covered. Run --join to install the checked history.');

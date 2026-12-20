@@ -56,7 +56,7 @@ export function permit(cwd,args){
     assert(['/fragments.mjs','/window.mjs'].some(n=>args[0].endsWith(n)));
     return args;
   }
-  assert(args[0]==='--eval'||['--read','--plan'].includes(args[1]));
+  assert(args[0]==='--eval'||['--read','--plan','--headers'].includes(args[1]));
   return ['--permission',...code,'--allow-fs-read='+cwd,...args];
 }
 
