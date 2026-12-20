@@ -1,0 +1,1403 @@
+{
+  "version": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20",
+  "source": "c8680c268fe2c6562e7b6a8a308215d4130dc882",
+  "previousSource": "ce7a67707d4c0a55e417238a2f527c9374ec278c",
+  "domain": {
+    "codes": {
+      "url": "https://cawmmunity.codes/",
+      "version": 40,
+      "audience": "public",
+      "serviceRevision": "6077b5fbdbd58a3856e8c2dd328859281e15c1f0",
+      "serviceStatus": "succeeded",
+      "updatedUTC": "2026-12-20T18:19:08.985111+00:00",
+      "rollback": 39,
+      "previousWorker": "d871c77a58c55a314b981207a892e9106e1d64e367d7c963a0b6327dd3fe5244",
+      "worker": "740e976a26c96c3cf1f0f6a3c913b9430e9f0cabe68c8d505b8744edaec0ba4d",
+      "bytes": 33149262,
+      "localStatic": {
+        "bytes": 33149262,
+        "assets": 173,
+        "correct": 173,
+        "head": 173,
+        "redirects": 2,
+        "refused": 2,
+        "reference": null,
+        "unchanged": 0,
+        "stamped": 0
+      },
+      "publicAssetDigests": {
+        "public/i18n.js": "7932d40675ef9aeab6043870524852e3a40c21648c8cc42cf2f9a1c410138917",
+        "public/room.js": "e1a517b1d2fa22d1816c65a7f1eda86376c1c48616e37993520d2adec390135d",
+        "public/room.css": "a40c0a2d6f6a6611f288b338449b734cb1f0474879e6ae9890ca25bbba5376cc",
+        "public/wallet.js": "2230fb2d4ebde94e43d216f74f97d1269260bcf5e774c5adb5d48a66ea779c19",
+        "public/practice.js": "75c7177080806f3c82858f39d0b684853062760e248d9298d4ecc78908e7f03e",
+        "public/i-tools.js": "647225f96ca085b77fabf3929767d026db39d7f2e0af1196e413ea759711e439",
+        "public/i-social.js": "772476711bc0c28d616fbc20b0c2a92fa36e95c271c91297a9e21cf67e58a049",
+        "public/i-journal.js": "44517ba029c16eda5a67f91423836f1cd750a4eab7026765f51bf5ad70d1efdc",
+        "public/i-veil.js": "96ae9ee218891f837855aa13c351a8aead8a1a23b21fb74a46a6eee12dda1d88",
+        "public/reading.js": "66ccbc7b4a36ecf371f01ca68736122250932bb526100b9f7c994a78a94a1249",
+        "public/i-intro.js": "5b497bd5ed5c15a68efa70efea813a0c80dfaf1b4e987eeca184d9c1280aa826",
+        "public/codes-dream.webp": "73e3932e68907c0538b575292678162ffe051efabd3a3c3fdabd8583485bbda6",
+        "public/codes-eileen.webp": "e25a4f8376a57be545e3689a82b17230c71d4ab674bf3de4486667517487b838",
+        "public/codes-enkidu.webp": "efb870461fedcf533d23a3a7ac1779b2ed5fccb94f16e707edb713beab6a8d62",
+        "public/codes-gilgamesh.webp": "8fab04d19cce2317f5aa80b0d3f387375e7f4f1f4eef63121513c42d879c37a3",
+        "public/codes-hunter.webp": "0088ecc94a05225c905b930790469466c59a6051bb8e62ea507871cd5ab1ea19",
+        "public/codes-king.webp": "94bc3a1ce6ab721aafa6d66fd8230df2750968ee544997bce08cd26312a1c733"
+      },
+      "anonymousHTML": {
+        "code": 200,
+        "stamp": true,
+        "cache": "no-store",
+        "type": "text/html; charset=utf-8",
+        "bytes": 18995
+      },
+      "screens": [
+        {
+          "profile": "desktop",
+          "engine": "firefox",
+          "version": "146.0.1",
+          "utc": "2026-12-20T18:20:12.191947+00:00",
+          "checks": 14,
+          "dims": [
+            1440,
+            900
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              1437,
+              897
+            ],
+            "king": [
+              3,
+              3,
+              1437,
+              897
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 0
+        },
+        {
+          "profile": "phone",
+          "engine": "webkit",
+          "version": "26.0",
+          "utc": "2026-12-20T18:20:50.104708+00:00",
+          "checks": 13,
+          "dims": [
+            390,
+            844
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              387,
+              840.98
+            ],
+            "king": [
+              3,
+              3,
+              387,
+              840.98
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 0
+        },
+        {
+          "profile": "tablet",
+          "engine": "webkit",
+          "version": "26.0",
+          "utc": "2026-12-20T18:21:29.206646+00:00",
+          "checks": 13,
+          "dims": [
+            820,
+            1180
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              817,
+              1177
+            ],
+            "king": [
+              3,
+              3,
+              817,
+              1177
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 0
+        },
+        {
+          "profile": "android",
+          "engine": "chromium",
+          "version": "145.0.7632.6",
+          "utc": "2026-12-20T18:21:43.559961+00:00",
+          "checks": 13,
+          "dims": [
+            412,
+            915
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              409,
+              912
+            ],
+            "king": [
+              3,
+              3,
+              409,
+              912
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 0
+        },
+        {
+          "profile": "laptop",
+          "engine": "chromium",
+          "version": "145.0.7632.6",
+          "utc": "2026-12-20T18:21:55.713987+00:00",
+          "checks": 13,
+          "dims": [
+            1366,
+            768
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              1363,
+              765
+            ],
+            "king": [
+              3,
+              3,
+              1363,
+              765
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 0
+        }
+      ]
+    },
+    "tech": {
+      "url": "https://cawmmunity.tech/",
+      "version": 37,
+      "audience": "public",
+      "serviceRevision": "73485b4020268f73a3b241958965db1e852f6e91",
+      "serviceStatus": "succeeded",
+      "updatedUTC": "2026-12-20T18:22:16.486156+00:00",
+      "rollback": 36,
+      "previousWorker": "97a64efb6e05e1f0258d807f845bbb3f134d6f2897e14dd522a35619cb5fc482",
+      "worker": "495165e3529592e320f071bfb5155c1ef787f66cbf9f79782f9bc5543b958f55",
+      "bytes": 33091448,
+      "localStatic": {
+        "bytes": 33091448,
+        "assets": 173,
+        "correct": 173,
+        "head": 173,
+        "redirects": 2,
+        "refused": 2,
+        "reference": null,
+        "unchanged": 0,
+        "stamped": 0
+      },
+      "publicAssetDigests": {
+        "public/i18n.js": "7932d40675ef9aeab6043870524852e3a40c21648c8cc42cf2f9a1c410138917",
+        "public/room.js": "e1a517b1d2fa22d1816c65a7f1eda86376c1c48616e37993520d2adec390135d",
+        "public/room.css": "a40c0a2d6f6a6611f288b338449b734cb1f0474879e6ae9890ca25bbba5376cc",
+        "public/wallet.js": "2230fb2d4ebde94e43d216f74f97d1269260bcf5e774c5adb5d48a66ea779c19",
+        "public/practice.js": "75c7177080806f3c82858f39d0b684853062760e248d9298d4ecc78908e7f03e",
+        "public/i-tools.js": "647225f96ca085b77fabf3929767d026db39d7f2e0af1196e413ea759711e439",
+        "public/i-social.js": "772476711bc0c28d616fbc20b0c2a92fa36e95c271c91297a9e21cf67e58a049",
+        "public/i-journal.js": "44517ba029c16eda5a67f91423836f1cd750a4eab7026765f51bf5ad70d1efdc",
+        "public/i-veil.js": "96ae9ee218891f837855aa13c351a8aead8a1a23b21fb74a46a6eee12dda1d88",
+        "public/reading.js": "66ccbc7b4a36ecf371f01ca68736122250932bb526100b9f7c994a78a94a1249",
+        "public/i-intro.js": "5b497bd5ed5c15a68efa70efea813a0c80dfaf1b4e987eeca184d9c1280aa826",
+        "public/tech-dream.webp": "7c0cf83cb056c8138c21500e44a32b5aec87584f157202955dd00b97ed88a81f",
+        "public/tech-eileen.webp": "35dc5ba84be3938d6ad08ce801c8f8234e8d54f7f6aed383ccb37b7ba884f747",
+        "public/tech-enkidu.webp": "b3735871745e3570a669ef5027b968a09d557d31f1a75cd1432c12bb79762b27",
+        "public/tech-gilgamesh.webp": "34a81a5b9fe1f31e43d364250da07cd35d08f0f595d731f58db84fbe405ab666",
+        "public/tech-hunter.webp": "d78f8a39b61f3d25ce88414095d6d483e397f83e563c272b35ac34148e1817eb",
+        "public/tech-king.webp": "da558d04e2a09fb46b6162d0d66af72369690cefb49d4d1781147dc178e1ffaa"
+      },
+      "anonymousHTML": {
+        "code": 200,
+        "stamp": true,
+        "cache": "no-store",
+        "type": "text/html; charset=utf-8",
+        "bytes": 20165
+      },
+      "screens": [
+        {
+          "profile": "desktop",
+          "engine": "firefox",
+          "version": "146.0.1",
+          "utc": "2026-12-20T18:23:33.435498+00:00",
+          "checks": 22,
+          "dims": [
+            1440,
+            900
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              1437,
+              897
+            ],
+            "king": [
+              3,
+              3,
+              1437,
+              897
+            ],
+            "boards": [
+              3,
+              3,
+              1437,
+              897
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 2
+        },
+        {
+          "profile": "phone",
+          "engine": "webkit",
+          "version": "26.0",
+          "utc": "2026-12-20T18:24:04.645755+00:00",
+          "checks": 21,
+          "dims": [
+            390,
+            844
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              387,
+              840.98
+            ],
+            "king": [
+              3,
+              3,
+              387,
+              840.98
+            ],
+            "boards": [
+              3,
+              3,
+              387,
+              840.98
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 2
+        },
+        {
+          "profile": "tablet",
+          "engine": "webkit",
+          "version": "26.0",
+          "utc": "2026-12-20T18:24:40.226942+00:00",
+          "checks": 21,
+          "dims": [
+            820,
+            1180
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              817,
+              1177
+            ],
+            "king": [
+              3,
+              3,
+              817,
+              1177
+            ],
+            "boards": [
+              3,
+              3,
+              817,
+              1177
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 2
+        },
+        {
+          "profile": "android",
+          "engine": "chromium",
+          "version": "145.0.7632.6",
+          "utc": "2026-12-20T18:24:53.487693+00:00",
+          "checks": 21,
+          "dims": [
+            412,
+            915
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              409,
+              912
+            ],
+            "king": [
+              3,
+              3,
+              409,
+              912
+            ],
+            "boards": [
+              3,
+              3,
+              409,
+              912
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 2
+        },
+        {
+          "profile": "laptop",
+          "engine": "chromium",
+          "version": "145.0.7632.6",
+          "utc": "2026-12-20T18:25:08.450711+00:00",
+          "checks": 21,
+          "dims": [
+            1366,
+            768
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              1363,
+              765
+            ],
+            "king": [
+              3,
+              3,
+              1363,
+              765
+            ],
+            "boards": [
+              3,
+              3,
+              1363,
+              765
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 2
+        }
+      ]
+    }
+  },
+  "public": {
+    "signedOutChecks": 172,
+    "windows": [
+      {
+        "browser": "chrome",
+        "version": "159.0.8154.108",
+        "initial": "codes",
+        "theme": "xubu",
+        "language": "ja",
+        "frameSizes": [
+          [
+            1536,
+            864
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            1536,
+            864
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "chrome",
+        "version": "159.0.8154.108",
+        "initial": "codes",
+        "theme": "vale",
+        "language": "fa",
+        "frameSizes": [
+          [
+            390,
+            844
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "chrome",
+        "version": "159.0.8154.108",
+        "initial": "tech",
+        "theme": "xubu",
+        "language": "ja",
+        "frameSizes": [
+          [
+            1536,
+            864
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            1536,
+            864
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "chrome",
+        "version": "159.0.8154.108",
+        "initial": "tech",
+        "theme": "vale",
+        "language": "fa",
+        "frameSizes": [
+          [
+            390,
+            844
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "msedge",
+        "version": "159.0.4402.72",
+        "initial": "codes",
+        "theme": "xubu",
+        "language": "ja",
+        "frameSizes": [
+          [
+            1536,
+            864
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            1536,
+            864
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "msedge",
+        "version": "159.0.4402.72",
+        "initial": "codes",
+        "theme": "vale",
+        "language": "fa",
+        "frameSizes": [
+          [
+            390,
+            844
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "msedge",
+        "version": "159.0.4402.72",
+        "initial": "tech",
+        "theme": "xubu",
+        "language": "ja",
+        "frameSizes": [
+          [
+            1536,
+            864
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            1536,
+            864
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "msedge",
+        "version": "159.0.4402.72",
+        "initial": "tech",
+        "theme": "vale",
+        "language": "fa",
+        "frameSizes": [
+          [
+            390,
+            844
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "passed": true
+      }
+    ],
+    "observations": [
+      {
+        "browser": "msedge",
+        "site": "codes",
+        "tags": [
+          "immediate",
+          "f1",
+          "f2",
+          "after350",
+          "after800"
+        ],
+        "samples": 40,
+        "within": 40,
+        "exceptions": []
+      },
+      {
+        "browser": "msedge",
+        "site": "tech",
+        "tags": [
+          "immediate",
+          "f1",
+          "f2",
+          "after350",
+          "after800"
+        ],
+        "samples": 40,
+        "within": 40,
+        "exceptions": []
+      },
+      {
+        "browser": "chrome",
+        "site": "codes",
+        "tags": [
+          "immediate",
+          "f1",
+          "f2",
+          "after350",
+          "after800"
+        ],
+        "samples": 40,
+        "within": 39,
+        "exceptions": [
+          {
+            "width": 1180,
+            "height": 820,
+            "tag": "immediate",
+            "ms": 0,
+            "ok": false,
+            "size": [
+              1180,
+              820
+            ],
+            "edges": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "overflow": 0,
+            "sealToRight": 390,
+            "sealToBottom": 137.66999999999996,
+            "language": "ja",
+            "theme": "xubu",
+            "position": "fixed"
+          }
+        ]
+      },
+      {
+        "browser": "chrome",
+        "site": "tech",
+        "tags": [
+          "immediate",
+          "f1",
+          "f2",
+          "after350",
+          "after800"
+        ],
+        "samples": 40,
+        "within": 40,
+        "exceptions": []
+      }
+    ],
+    "translationAvailability": [
+      {
+        "channel": "chrome",
+        "version": "159.0.8154.108",
+        "source": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20",
+        "detector": "unavailable",
+        "samples": {
+          "ja": "downloadable",
+          "fa": "unavailable",
+          "es": "downloadable",
+          "fr": "downloadable",
+          "zh-Hans": "downloadable"
+        },
+        "exact": true,
+        "original": true,
+        "withEmoji": true,
+        "total": 38,
+        "chosenWithoutDownload": "en"
+      },
+      {
+        "channel": "msedge",
+        "version": "159.0.4402.72",
+        "source": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20",
+        "detector": "unavailable",
+        "samples": {
+          "ja": "unavailable",
+          "fa": "unavailable",
+          "es": "unavailable",
+          "fr": "unavailable",
+          "zh-Hans": "unavailable"
+        },
+        "exact": true,
+        "original": true,
+        "withEmoji": true,
+        "total": 38,
+        "chosenWithoutDownload": "en"
+      }
+    ],
+    "practiceAfterLoad": [
+      {
+        "engine": "chromium",
+        "version": "145.0.7632.6",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "mode": "public page, browser offline",
+        "checks": 45
+      },
+      {
+        "engine": "webkit",
+        "version": "26.0",
+        "dimensions": [
+          390,
+          844
+        ],
+        "mode": "public page, block all HTTP(S)",
+        "checks": 45
+      },
+      {
+        "engine": "firefox",
+        "version": "146.0.1",
+        "dimensions": [
+          820,
+          1180
+        ],
+        "mode": "public page, browser offline",
+        "checks": 45
+      }
+    ]
+  },
+  "loopback": {
+    "unit": 67,
+    "control": [
+      {
+        "site": "codes",
+        "browser": "chromium",
+        "version": "145.0.7632.6",
+        "mobile": false,
+        "turns": 6,
+        "frames": 2,
+        "seals": 3,
+        "released": 2
+      },
+      {
+        "site": "codes",
+        "browser": "chromium",
+        "version": "145.0.7632.6",
+        "mobile": true,
+        "turns": 6,
+        "frames": 2,
+        "seals": 2,
+        "released": 2
+      },
+      {
+        "site": "tech",
+        "browser": "chromium",
+        "version": "145.0.7632.6",
+        "mobile": false,
+        "turns": 6,
+        "frames": 2,
+        "seals": 2,
+        "released": 2
+      },
+      {
+        "site": "tech",
+        "browser": "chromium",
+        "version": "145.0.7632.6",
+        "mobile": true,
+        "turns": 6,
+        "frames": 2,
+        "seals": 2,
+        "released": 2
+      }
+    ],
+    "updated": [
+      {
+        "site": "codes",
+        "browser": "chromium",
+        "version": "145.0.7632.6",
+        "mobile": false,
+        "turns": 6,
+        "frames": 6,
+        "seals": 6,
+        "released": 1
+      },
+      {
+        "site": "codes",
+        "browser": "chromium",
+        "version": "145.0.7632.6",
+        "mobile": true,
+        "turns": 6,
+        "frames": 6,
+        "seals": 6,
+        "released": 1
+      },
+      {
+        "site": "codes",
+        "browser": "webkit",
+        "version": "26.0",
+        "mobile": false,
+        "turns": 6,
+        "frames": 6,
+        "seals": 6,
+        "released": 1
+      },
+      {
+        "site": "codes",
+        "browser": "webkit",
+        "version": "26.0",
+        "mobile": true,
+        "turns": 6,
+        "frames": 6,
+        "seals": 6,
+        "released": 1
+      },
+      {
+        "site": "codes",
+        "browser": "firefox",
+        "version": "146.0.1",
+        "mobile": false,
+        "turns": 6,
+        "frames": 6,
+        "seals": 6,
+        "released": 1
+      },
+      {
+        "site": "codes",
+        "browser": "firefox",
+        "version": "146.0.1",
+        "mobile": true,
+        "turns": 6,
+        "frames": 6,
+        "seals": 6,
+        "released": 1
+      },
+      {
+        "site": "tech",
+        "browser": "chromium",
+        "version": "145.0.7632.6",
+        "mobile": false,
+        "turns": 6,
+        "frames": 6,
+        "seals": 6,
+        "released": 1
+      },
+      {
+        "site": "tech",
+        "browser": "chromium",
+        "version": "145.0.7632.6",
+        "mobile": true,
+        "turns": 6,
+        "frames": 6,
+        "seals": 6,
+        "released": 1
+      },
+      {
+        "site": "tech",
+        "browser": "webkit",
+        "version": "26.0",
+        "mobile": false,
+        "turns": 6,
+        "frames": 6,
+        "seals": 6,
+        "released": 1
+      },
+      {
+        "site": "tech",
+        "browser": "webkit",
+        "version": "26.0",
+        "mobile": true,
+        "turns": 6,
+        "frames": 6,
+        "seals": 6,
+        "released": 1
+      },
+      {
+        "site": "tech",
+        "browser": "firefox",
+        "version": "146.0.1",
+        "mobile": false,
+        "turns": 6,
+        "frames": 6,
+        "seals": 6,
+        "released": 1
+      },
+      {
+        "site": "tech",
+        "browser": "firefox",
+        "version": "146.0.1",
+        "mobile": true,
+        "turns": 6,
+        "frames": 6,
+        "seals": 6,
+        "released": 1
+      }
+    ],
+    "zoom": [
+      {
+        "site": "codes",
+        "browser": "chromium",
+        "version": "145.0.7632.6",
+        "language": "en",
+        "dims": [
+          390,
+          844
+        ],
+        "count": 11,
+        "passed": true
+      },
+      {
+        "site": "codes",
+        "browser": "chromium",
+        "version": "145.0.7632.6",
+        "language": "fa",
+        "dims": [
+          820,
+          1180
+        ],
+        "count": 11,
+        "passed": true
+      },
+      {
+        "site": "tech",
+        "browser": "chromium",
+        "version": "145.0.7632.6",
+        "language": "en",
+        "dims": [
+          390,
+          844
+        ],
+        "count": 11,
+        "passed": true
+      },
+      {
+        "site": "tech",
+        "browser": "chromium",
+        "version": "145.0.7632.6",
+        "language": "fa",
+        "dims": [
+          820,
+          1180
+        ],
+        "count": 11,
+        "passed": true
+      }
+    ],
+    "layouts": 28,
+    "checks": 478,
+    "layoutFails": 0,
+    "pairChecks": 36,
+    "blankControl": [
+      {
+        "webkit": "26.0",
+        "chromeStep": false,
+        "target": [
+          1180,
+          820
+        ],
+        "inner": [
+          1180,
+          820
+        ],
+        "visual": [
+          820,
+          1180
+        ],
+        "layout": [
+          820,
+          1180
+        ],
+        "fixed": [
+          820,
+          1180
+        ]
+      },
+      {
+        "webkit": "26.0",
+        "chromeStep": false,
+        "target": [
+          820,
+          1180
+        ],
+        "inner": [
+          820,
+          1180
+        ],
+        "visual": [
+          1180,
+          820
+        ],
+        "layout": [
+          1180,
+          820
+        ],
+        "fixed": [
+          1180,
+          820
+        ]
+      },
+      {
+        "webkit": "26.0",
+        "chromeStep": false,
+        "target": [
+          844,
+          390
+        ],
+        "inner": [
+          844,
+          390
+        ],
+        "visual": [
+          844,
+          390
+        ],
+        "layout": [
+          820,
+          1180
+        ],
+        "fixed": [
+          844,
+          390
+        ]
+      },
+      {
+        "webkit": "26.0",
+        "chromeStep": false,
+        "target": [
+          390,
+          844
+        ],
+        "inner": [
+          390,
+          844
+        ],
+        "visual": [
+          390,
+          844
+        ],
+        "layout": [
+          844,
+          390
+        ],
+        "fixed": [
+          390,
+          844
+        ]
+      },
+      {
+        "webkit": "26.0",
+        "chromeStep": false,
+        "target": [
+          1366,
+          768
+        ],
+        "inner": [
+          1366,
+          768
+        ],
+        "visual": [
+          1366,
+          768
+        ],
+        "layout": [
+          390,
+          844
+        ],
+        "fixed": [
+          1366,
+          768
+        ]
+      },
+      {
+        "webkit": "26.0",
+        "chromeStep": false,
+        "target": [
+          820,
+          1180
+        ],
+        "inner": [
+          820,
+          1180
+        ],
+        "visual": [
+          1366,
+          768
+        ],
+        "layout": [
+          1366,
+          768
+        ],
+        "fixed": [
+          1366,
+          768
+        ]
+      },
+      {
+        "webkit": "26.0",
+        "chromeStep": true,
+        "target": [
+          1180,
+          820
+        ],
+        "inner": [
+          1180,
+          820
+        ],
+        "visual": [
+          1180,
+          821
+        ],
+        "layout": [
+          1180,
+          821
+        ],
+        "fixed": [
+          1180,
+          821
+        ]
+      },
+      {
+        "webkit": "26.0",
+        "chromeStep": true,
+        "target": [
+          820,
+          1180
+        ],
+        "inner": [
+          820,
+          1180
+        ],
+        "visual": [
+          820,
+          1181
+        ],
+        "layout": [
+          820,
+          1181
+        ],
+        "fixed": [
+          820,
+          1181
+        ]
+      },
+      {
+        "webkit": "26.0",
+        "chromeStep": true,
+        "target": [
+          844,
+          390
+        ],
+        "inner": [
+          844,
+          390
+        ],
+        "visual": [
+          844,
+          390
+        ],
+        "layout": [
+          844,
+          391
+        ],
+        "fixed": [
+          844,
+          390
+        ]
+      },
+      {
+        "webkit": "26.0",
+        "chromeStep": true,
+        "target": [
+          390,
+          844
+        ],
+        "inner": [
+          390,
+          844
+        ],
+        "visual": [
+          390,
+          844
+        ],
+        "layout": [
+          390,
+          845
+        ],
+        "fixed": [
+          390,
+          844
+        ]
+      },
+      {
+        "webkit": "26.0",
+        "chromeStep": true,
+        "target": [
+          1366,
+          768
+        ],
+        "inner": [
+          1366,
+          768
+        ],
+        "visual": [
+          1366,
+          769
+        ],
+        "layout": [
+          1366,
+          769
+        ],
+        "fixed": [
+          1366,
+          769
+        ]
+      },
+      {
+        "webkit": "26.0",
+        "chromeStep": true,
+        "target": [
+          820,
+          1180
+        ],
+        "inner": [
+          820,
+          1180
+        ],
+        "visual": [
+          820,
+          1180
+        ],
+        "layout": [
+          820,
+          1181
+        ],
+        "fixed": [
+          820,
+          1180
+        ]
+      }
+    ],
+    "locales": [
+      "en",
+      "fa",
+      "es",
+      "ja",
+      "ar",
+      "zh-Hans",
+      "zh-Hant",
+      "ko",
+      "ru",
+      "tr",
+      "pt",
+      "fr",
+      "de",
+      "it",
+      "hi",
+      "ur",
+      "bn",
+      "id",
+      "vi",
+      "th",
+      "fil",
+      "uk",
+      "nl",
+      "pl",
+      "el",
+      "he",
+      "ro",
+      "ms",
+      "sw"
+    ],
+    "localeConfigurations": 174,
+    "localeAssertions": 2088,
+    "accountIsolation": 90,
+    "separateBrowserAccounts": 26,
+    "delayedRefresh": 24,
+    "attachments": 42,
+    "studio": 390,
+    "publicPostsAndTranslationAdapter": 153
+  },
+  "publicRebuild": {
+    "blobs": 283,
+    "websiteWorkersChecked": 2,
+    "match": true,
+    "socketCalls": 0,
+    "connectCalls": 0,
+    "localSocketpairs": 87
+  },
+  "observations": [
+    "See https-172.json for the two failed whole-page hashes and 14 additional matching script and style responses. Preserve the negative result. Compare markup-172.json and browser-policy.json.",
+    "WebKit touch emulation reported stale dimensions in the initial single-resize check, also on a minimal page. The delayed application test adds a second 1px height change on WebKit touch only.",
+    "One of 160 early measurement samples in installed browsers showed the previous Explore position at 0 ms. No frame edge moved. The seal matched by the first animation callback.",
+    "An initial wallet check stopped because a copied test did not have the adjacent Python reader. Repeated on verified source including that reader.",
+    "No physical handsets, physical iPads, native Safari or unrelated provider accounts. No new language model installation. Website service and sign-in remain hosted. No testnet activation, key handling, genuine funds or transaction submission."
+  ]
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "site": "codes",
+    "browser": "chromium",
+    "version": "145.0.7632.6",
+    "width": 1440,
+    "scripts": 1,
+    "violations": [
+      {
+        "script": true,
+        "inline": true,
+        "enforced": true
+      },
+      {
+        "script": true,
+        "inline": true,
+        "enforced": true
+      }
+    ],
+    "downloaded": false,
+    "errors": 0
+  },
+  {
+    "site": "tech",
+    "browser": "chromium",
+    "version": "145.0.7632.6",
+    "width": 1440,
+    "scripts": 1,
+    "violations": [
+      {
+        "script": true,
+        "inline": true,
+        "enforced": true
+      },
+      {
+        "script": true,
+        "inline": true,
+        "enforced": true
+      }
+    ],
+    "downloaded": false,
+    "errors": 0
+  },
+  {
+    "site": "codes",
+    "browser": "webkit",
+    "version": "26.0",
+    "width": 390,
+    "scripts": 1,
+    "violations": [
+      {
+        "script": true,
+        "inline": true,
+        "enforced": true
+      },
+      {
+        "script": true,
+        "inline": true,
+        "enforced": true
+      }
+    ],
+    "downloaded": false,
+    "errors": 0
+  },
+  {
+    "site": "tech",
+    "browser": "webkit",
+    "version": "26.0",
+    "width": 390,
+    "scripts": 1,
+    "violations": [
+      {
+        "script": true,
+        "inline": true,
+        "enforced": true
+      },
+      {
+        "script": true,
+        "inline": true,
+        "enforced": true
+      }
+    ],
+    "downloaded": false,
+    "errors": 0
+  },
+  {
+    "site": "codes",
+    "browser": "firefox",
+    "version": "146.0.1",
+    "width": 820,
+    "scripts": 1,
+    "violations": [
+      {
+        "script": true,
+        "inline": true,
+        "enforced": true
+      },
+      {
+        "script": true,
+        "inline": true,
+        "enforced": true
+      }
+    ],
+    "downloaded": false,
+    "errors": 0
+  },
+  {
+    "site": "tech",
+    "browser": "firefox",
+    "version": "146.0.1",
+    "width": 820,
+    "scripts": 1,
+    "violations": [
+      {
+        "script": true,
+        "inline": true,
+        "enforced": true
+      },
+      {
+        "script": true,
+        "inline": true,
+        "enforced": true
+      }
+    ],
+    "downloaded": false,
+    "errors": 0
+  }
+]

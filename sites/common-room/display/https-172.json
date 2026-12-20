@@ -1,0 +1,182 @@
+{
+  "reading": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20",
+  "observed": {
+    "cawmmunity.codes": {
+      "files": {
+        "/": {
+          "status": 200,
+          "sha256": "68217e676528903be706cc413c6b4fa601b0d59c18ba111ab83aab36a63ec3f9",
+          "match": false,
+          "mime": "text/html",
+          "noStore": true,
+          "noSniff": true,
+          "label": true,
+          "frameDenied": true,
+          "scriptPolicy": true
+        },
+        "/reading.js": {
+          "status": 200,
+          "sha256": "66ccbc7b4a36ecf371f01ca68736122250932bb526100b9f7c994a78a94a1249",
+          "match": true,
+          "mime": "text/javascript",
+          "noStore": true,
+          "noSniff": true
+        },
+        "/reading.css": {
+          "status": 200,
+          "sha256": "7cfae8815520479e247f3dc5f9c86f574d5039f14cfcecae46de332ff62719e5",
+          "match": true,
+          "mime": "text/css",
+          "noStore": true,
+          "noSniff": true
+        },
+        "/room.js": {
+          "status": 200,
+          "sha256": "e1a517b1d2fa22d1816c65a7f1eda86376c1c48616e37993520d2adec390135d",
+          "match": true,
+          "mime": "text/javascript",
+          "noStore": true,
+          "noSniff": true
+        },
+        "/room.css": {
+          "status": 200,
+          "sha256": "a40c0a2d6f6a6611f288b338449b734cb1f0474879e6ae9890ca25bbba5376cc",
+          "match": true,
+          "mime": "text/css",
+          "noStore": true,
+          "noSniff": true
+        },
+        "/i18n.js": {
+          "status": 200,
+          "sha256": "7932d40675ef9aeab6043870524852e3a40c21648c8cc42cf2f9a1c410138917",
+          "match": true,
+          "mime": "text/javascript",
+          "noStore": true,
+          "noSniff": true
+        },
+        "/practice.js": {
+          "status": 200,
+          "sha256": "75c7177080806f3c82858f39d0b684853062760e248d9298d4ecc78908e7f03e",
+          "match": true,
+          "mime": "text/javascript",
+          "noStore": true,
+          "noSniff": true
+        },
+        "/wallet.js": {
+          "status": 200,
+          "sha256": "2230fb2d4ebde94e43d216f74f97d1269260bcf5e774c5adb5d48a66ea779c19",
+          "match": true,
+          "mime": "text/javascript",
+          "noStore": true,
+          "noSniff": true
+        }
+      },
+      "links": {
+        "cawmmunity.codes/tech.html": {
+          "status": 308,
+          "expected": "https://cawmmunity.tech/?theme=xubu",
+          "match": true
+        },
+        "www.cawmmunity.codes/": {
+          "status": 308,
+          "expected": "https://cawmmunity.codes/?theme=xubu",
+          "match": true
+        }
+      }
+    },
+    "cawmmunity.tech": {
+      "files": {
+        "/": {
+          "status": 200,
+          "sha256": "2dfe57f1645186a09af3b90b6c615490ed4d7f1147cc4b21f7c3131b8b859889",
+          "match": false,
+          "mime": "text/html",
+          "noStore": true,
+          "noSniff": true,
+          "label": true,
+          "frameDenied": true,
+          "scriptPolicy": true
+        },
+        "/reading.js": {
+          "status": 200,
+          "sha256": "66ccbc7b4a36ecf371f01ca68736122250932bb526100b9f7c994a78a94a1249",
+          "match": true,
+          "mime": "text/javascript",
+          "noStore": true,
+          "noSniff": true
+        },
+        "/reading.css": {
+          "status": 200,
+          "sha256": "7cfae8815520479e247f3dc5f9c86f574d5039f14cfcecae46de332ff62719e5",
+          "match": true,
+          "mime": "text/css",
+          "noStore": true,
+          "noSniff": true
+        },
+        "/room.js": {
+          "status": 200,
+          "sha256": "e1a517b1d2fa22d1816c65a7f1eda86376c1c48616e37993520d2adec390135d",
+          "match": true,
+          "mime": "text/javascript",
+          "noStore": true,
+          "noSniff": true
+        },
+        "/room.css": {
+          "status": 200,
+          "sha256": "a40c0a2d6f6a6611f288b338449b734cb1f0474879e6ae9890ca25bbba5376cc",
+          "match": true,
+          "mime": "text/css",
+          "noStore": true,
+          "noSniff": true
+        },
+        "/i18n.js": {
+          "status": 200,
+          "sha256": "7932d40675ef9aeab6043870524852e3a40c21648c8cc42cf2f9a1c410138917",
+          "match": true,
+          "mime": "text/javascript",
+          "noStore": true,
+          "noSniff": true
+        },
+        "/practice.js": {
+          "status": 200,
+          "sha256": "75c7177080806f3c82858f39d0b684853062760e248d9298d4ecc78908e7f03e",
+          "match": true,
+          "mime": "text/javascript",
+          "noStore": true,
+          "noSniff": true
+        },
+        "/wallet.js": {
+          "status": 200,
+          "sha256": "2230fb2d4ebde94e43d216f74f97d1269260bcf5e774c5adb5d48a66ea779c19",
+          "match": true,
+          "mime": "text/javascript",
+          "noStore": true,
+          "noSniff": true
+        }
+      },
+      "links": {
+        "cawmmunity.tech/codes.html": {
+          "status": 308,
+          "expected": "https://cawmmunity.codes/?theme=xubu",
+          "match": true
+        },
+        "www.cawmmunity.tech/": {
+          "status": 308,
+          "expected": "https://cawmmunity.tech/?theme=xubu",
+          "match": true
+        }
+      }
+    }
+  },
+  "failed": [
+    [
+      "cawmmunity.codes",
+      "/"
+    ],
+    [
+      "cawmmunity.tech",
+      "/"
+    ]
+  ],
+  "utc": "2026-12-20T18:24:40.645003+00:00"
+}
