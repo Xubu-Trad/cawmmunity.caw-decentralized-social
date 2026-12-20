@@ -1,0 +1,30 @@
+/* A compact disclosure below the Journal's language controls. */
+html body #language-sheet details.language-tools {
+  background:linear-gradient(105deg,color-mix(in srgb,currentColor 5%,transparent),transparent);
+  border:1px solid color-mix(in srgb,currentColor 25%,transparent);
+  border-radius:5px; padding:0 .86rem; margin:.65rem 0 1.1rem;
+  color:inherit; width:100%; max-width:100%; min-width:0; box-sizing:border-box;
+}
+html body #language-sheet .language-tools>summary {
+  display:list-item; font:inherit; font-size:.95rem; line-height:1.45;
+  list-style-position:inside; padding:.68rem 0; min-height:44px; cursor:pointer;
+}
+html body #language-sheet .language-tools>label {
+  display:grid; gap:.54rem; min-width:0; grid-template-columns:minmax(0,1fr);
+  font:inherit; font-size:.89rem; line-height:1.5; padding:0 0 .8rem;
+}
+html body #language-sheet .language-tools :is(button,select) {
+  display:block; box-sizing:border-box; min-width:0; max-width:100%; min-height:46px;
+  padding:.55em .65em; border-radius:4px; color:inherit; font:inherit; font-size:1rem;
+  background:color-mix(in srgb,currentColor 4%,transparent);
+  border:1px solid color-mix(in srgb,currentColor 35%,transparent); cursor:pointer;
+  clip-path:none; letter-spacing:normal; text-transform:none; width:100%;
+}
+html body #language-sheet .language-tools button {margin-bottom:.8rem;white-space:normal}
+html body #language-sheet .language-tools option {color:CanvasText;background:Canvas}
+html body #language-sheet .language-tools :is(button,summary,select):focus-visible {
+  outline:2px solid currentColor;outline-offset:3px;
+}
+html body #language-sheet .language-tools .pack-status {display:block;font-size:.9rem;padding-bottom:.78rem}
+html body #language-sheet .language-tools [hidden] {display:none!important}
+html body #language-sheet .language-tools :is(button,summary):hover {text-decoration:underline}

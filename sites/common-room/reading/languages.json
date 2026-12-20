@@ -1,0 +1,234 @@
+{
+  "en": [
+    "Automatic",
+    "When the source language is unclear",
+    "Translate on this device",
+    "Now available",
+    "Not available in this browser",
+    "Preparing…"
+  ],
+  "ja": [
+    "自動",
+    "元の言語を判別できないとき",
+    "この端末で翻訳する",
+    "利用できます",
+    "このブラウザでは利用できません",
+    "準備中…"
+  ],
+  "es": [
+    "Automático",
+    "Si no se reconoce el idioma original",
+    "Traducir en este dispositivo",
+    "Disponible",
+    "No disponible en este navegador",
+    "Preparando…"
+  ],
+  "fa": [
+    "خودکار",
+    "اگر زبان اصلی تشخیص داده نشد",
+    "ترجمه در این دستگاه",
+    "آماده است",
+    "در این مرورگر در دسترس نیست",
+    "در حال آماده‌سازی…"
+  ],
+  "ar": [
+    "تلقائي",
+    "عند تعذّر تحديد اللغة الأصلية",
+    "الترجمة على هذا الجهاز",
+    "متاح الآن",
+    "غير متاح في هذا المتصفح",
+    "جارٍ التحضير…"
+  ],
+  "zh-Hans": [
+    "自动",
+    "无法识别原文语言时",
+    "在此设备上翻译",
+    "可以使用",
+    "当前浏览器不支持",
+    "正在准备…"
+  ],
+  "zh-Hant": [
+    "自動",
+    "無法辨識原文語言時",
+    "在這部裝置翻譯",
+    "可以使用",
+    "這個瀏覽器不支援",
+    "準備中…"
+  ],
+  "ko": [
+    "자동",
+    "원문의 언어를 알 수 없을 때",
+    "이 기기에서 번역",
+    "사용 가능",
+    "이 브라우저에서 지원하지 않음",
+    "준비 중…"
+  ],
+  "ru": [
+    "Автоматически",
+    "Если язык оригинала не распознан",
+    "Перевод на этом устройстве",
+    "Готово",
+    "Недоступно в этом браузере",
+    "Подготовка…"
+  ],
+  "tr": [
+    "Otomatik",
+    "Kaynak dil algılanamadığında",
+    "Bu cihazda çevir",
+    "Kullanıma hazır",
+    "Bu tarayıcıda kullanılamıyor",
+    "Hazırlanıyor…"
+  ],
+  "pt": [
+    "Automático",
+    "Se o idioma original for incerto",
+    "Traduzir neste dispositivo",
+    "Disponível",
+    "Indisponível neste navegador",
+    "Preparando…"
+  ],
+  "fr": [
+    "Automatique",
+    "Si la langue d’origine est inconnue",
+    "Traduire sur cet appareil",
+    "Disponible",
+    "Indisponible dans ce navigateur",
+    "Préparation…"
+  ],
+  "de": [
+    "Automatisch",
+    "Wenn die Ausgangssprache unklar ist",
+    "Auf diesem Gerät übersetzen",
+    "Verfügbar",
+    "In diesem Browser nicht verfügbar",
+    "Vorbereitung…"
+  ],
+  "it": [
+    "Automatico",
+    "Se la lingua originale non è chiara",
+    "Traduci su questo dispositivo",
+    "Disponibile",
+    "Non disponibile in questo browser",
+    "Preparazione…"
+  ],
+  "hi": [
+    "स्वचालित",
+    "जब मूल भाषा पहचान में न आए",
+    "इस डिवाइस पर अनुवाद करें",
+    "उपलब्ध है",
+    "इस ब्राउज़र में उपलब्ध नहीं है",
+    "तैयारी हो रही है…"
+  ],
+  "ur": [
+    "خودکار",
+    "جب اصل زبان معلوم نہ ہو",
+    "اس آلے پر ترجمہ کریں",
+    "دستیاب ہے",
+    "اس براؤزر میں دستیاب نہیں",
+    "تیاری جاری ہے…"
+  ],
+  "bn": [
+    "স্বয়ংক্রিয়",
+    "মূল ভাষা চেনা না গেলে",
+    "এই ডিভাইসে অনুবাদ করুন",
+    "ব্যবহার করা যাবে",
+    "এই ব্রাউজারে পাওয়া যায় না",
+    "প্রস্তুত হচ্ছে…"
+  ],
+  "id": [
+    "Otomatis",
+    "Jika bahasa sumber tidak dikenali",
+    "Terjemahkan di perangkat ini",
+    "Tersedia",
+    "Tidak tersedia di peramban ini",
+    "Menyiapkan…"
+  ],
+  "vi": [
+    "Tự động",
+    "Khi không nhận diện được ngôn ngữ gốc",
+    "Dịch trên thiết bị này",
+    "Đã sẵn sàng",
+    "Trình duyệt này không hỗ trợ",
+    "Đang chuẩn bị…"
+  ],
+  "th": [
+    "อัตโนมัติ",
+    "เมื่อไม่ทราบภาษาต้นฉบับ",
+    "แปลบนอุปกรณ์นี้",
+    "พร้อมใช้งาน",
+    "เบราว์เซอร์นี้ไม่รองรับ",
+    "กำลังเตรียม…"
+  ],
+  "fil": [
+    "Awtomatiko",
+    "Kapag di-matukoy ang orihinal na wika",
+    "Isalin sa device na ito",
+    "Puwede nang gamitin",
+    "Hindi magagamit sa browser na ito",
+    "Inihahanda…"
+  ],
+  "uk": [
+    "Автоматично",
+    "Якщо мову оригіналу не визначено",
+    "Перекласти на цьому пристрої",
+    "Доступно",
+    "Недоступно в цьому браузері",
+    "Підготовка…"
+  ],
+  "nl": [
+    "Automatisch",
+    "Als de brontaal onduidelijk is",
+    "Vertalen op dit apparaat",
+    "Beschikbaar",
+    "Niet beschikbaar in deze browser",
+    "Voorbereiden…"
+  ],
+  "pl": [
+    "Automatycznie",
+    "Gdy nie rozpoznano języka źródłowego",
+    "Tłumacz na tym urządzeniu",
+    "Gotowe",
+    "Niedostępne w tej przeglądarce",
+    "Przygotowywanie…"
+  ],
+  "el": [
+    "Αυτόματα",
+    "Όταν η αρχική γλώσσα είναι άγνωστη",
+    "Μετάφραση σε αυτή τη συσκευή",
+    "Διαθέσιμο",
+    "Δεν υποστηρίζεται σε αυτό το πρόγραμμα περιήγησης",
+    "Προετοιμασία…"
+  ],
+  "he": [
+    "אוטומטי",
+    "כששפת המקור אינה מזוהה",
+    "תרגום במכשיר הזה",
+    "זמין",
+    "לא זמין בדפדפן הזה",
+    "בהכנה…"
+  ],
+  "ro": [
+    "Automat",
+    "Când limba sursă nu este clară",
+    "Tradu pe acest dispozitiv",
+    "Disponibil",
+    "Indisponibil în acest browser",
+    "Se pregătește…"
+  ],
+  "ms": [
+    "Automatik",
+    "Apabila bahasa asal tidak dapat dikenal pasti",
+    "Terjemah pada peranti ini",
+    "Tersedia",
+    "Tidak tersedia dalam pelayar ini",
+    "Sedang disediakan…"
+  ],
+  "sw": [
+    "Otomatiki",
+    "Iwapo lugha ya asili haijulikani",
+    "Tafsiri kwenye kifaa hiki",
+    "Inapatikana",
+    "Haipatikani kwenye kivinjari hiki",
+    "Inaandaliwa…"
+  ]
+}
