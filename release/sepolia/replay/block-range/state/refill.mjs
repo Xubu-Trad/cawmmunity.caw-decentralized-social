@@ -24,7 +24,7 @@ export class Gap extends Error{
   constructor(part){super('missing '+part);this.part=part}
 }
 
-function archive(endpoint){
+export function archive(endpoint){
   need(typeof endpoint==='string'&&/^http:\/\/127\.0\.0\.1:[1-9][0-9]{0,4}$/.test(endpoint)&&
     new URL(endpoint).origin===endpoint,'local archive only');
   let profile;

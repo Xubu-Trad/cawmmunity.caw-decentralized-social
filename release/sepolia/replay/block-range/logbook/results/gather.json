@@ -1,0 +1,58 @@
+{
+  "scope": "INVENTED_LOCAL_TWO_HEIGHT_RESTART",
+  "oneOperator": true,
+  "checkpointAuthenticatedIndependently": false,
+  "liveAccountUsed": false,
+  "handoffPreserved": true,
+  "originalWriterPreserved": true,
+  "selectionAfterDisconnect": true,
+  "completePublicHistory": false,
+  "publicReleaseReady": false,
+  "original": {
+    "receipts": 17,
+    "shards": [
+      13,
+      14
+    ]
+  },
+  "observations": [
+    {
+      "point": 11,
+      "registered": 2,
+      "slots": 24,
+      "receiptsChecked": 16,
+      "posts": 2,
+      "firstProcessInterrupted": true,
+      "savedBeforeStop": 2,
+      "requestedOnRestart": 3,
+      "rounds": 2,
+      "refusedAlone": 4,
+      "namesReadAfterAllStops": 2,
+      "matchedBothOrders": true,
+      "accountAndHistoryMatched": true,
+      "untouchedFirstCopy": true
+    },
+    {
+      "point": 12,
+      "registered": 2,
+      "slots": 24,
+      "receiptsChecked": 17,
+      "posts": 2,
+      "firstProcessInterrupted": true,
+      "savedBeforeStop": 2,
+      "requestedOnRestart": 3,
+      "rounds": 2,
+      "refusedAlone": 4,
+      "namesReadAfterAllStops": 2,
+      "matchedBothOrders": true,
+      "accountAndHistoryMatched": true,
+      "untouchedFirstCopy": true
+    }
+  ],
+  "transactionReplay": false,
+  "transactionAssociation": false,
+  "publicFinality": false,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "signingAuthorityRecovered": false
+}

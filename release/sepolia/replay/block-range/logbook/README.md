@@ -1,5 +1,7 @@
 # Can an ordinary archive recover a funded username?
 
+**Recover across an outage.** [Resume missing ordinary storage proofs after the first responder stops](GATHER.md). Recheck both the account and its posts from complementary files in a new offline process. This is a local trial under one operator.
+
 **Collect first, choose offline.** [Request one set of storage paths for every name found in the verified receipts](INVENTORY.md). Check each account, disconnect, then choose either name without contacting the archive again. This small-trial option does not need a builder-supplied role file. It still requires the independently authenticated end and program commitment.
 
 **Check a specific block.** [Compare the receipt history with the name’s funded account](RECONCILIATION.md) using only its selected storage proofs. On a restart, count new activity from the last checked block. Rebuild the count when the branch changes.
