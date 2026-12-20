@@ -96,8 +96,26 @@ def journey(engine,pw,origin):
         p.goto(address)
         public()
         login()
+        p.evaluate("""(selectors)=>{
+      // Observe the real departure after the reader's own handlers. Only
+      // flags cross the navigation, never input values or account details.
+      sessionStorage.removeItem('departure-check');
+      addEventListener('pagehide',e=>{
+        const flags={trusted:e.isTrusted,retentionAttempt:e.persisted,
+          controls:Boolean(document.querySelector(selectors)),
+          draft:[...document.querySelectorAll('textarea,input')].some(x=>x.value==='Unsaved in the first visit')};
+        sessionStorage.setItem('departure-check',JSON.stringify(flags));
+      },{once:true});
+    }""",controls)
         p.goto(home)
         p.wait_for_url(home)
+        leaving=record['leaving']=p.evaluate("""()=>{
+      const value=sessionStorage.getItem('departure-check');
+      sessionStorage.removeItem('departure-check');
+      return value===null?null:JSON.parse(value);
+    }""")
+        save()
+        assert leaving and leaving['trusted'] and not leaving['controls'] and not leaving['draft']
         before=record['privateReads']
         assert any(c['name']=='loopback_only' and c['httpOnly'] for c in ctx.cookies(origin))
         back()

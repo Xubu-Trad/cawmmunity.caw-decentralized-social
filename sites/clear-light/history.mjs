@@ -96,8 +96,26 @@ try{
     const {page:p,row}=reader;
     await p.bringToFront();
     await p.locator('#bio').fill('Draft held only in the other window');
+    await p.evaluate((selectors)=>{
+      // Observe the real departure after the reader's own handlers. Only
+      // flags cross the navigation, never input values or account details.
+      sessionStorage.removeItem('departure-check');
+      addEventListener('pagehide',e=>{
+        const flags={trusted:e.isTrusted,retentionAttempt:e.persisted,
+          controls:Boolean(document.querySelector(selectors)),
+          draft:[...document.querySelectorAll('textarea,input')].some(x=>x.value==='Draft held only in the other window')};
+        sessionStorage.setItem('departure-check',JSON.stringify(flags));
+      },{once:true});
+    },protectedControls+', [data-local-continue], [data-sign-in-retry]');
     await p.goto(host+'/?theme=vale');
     await p.waitForURL(host+'/?theme=vale');
+    row.leaving=await p.evaluate(()=>{
+      const value=sessionStorage.getItem('departure-check');
+      sessionStorage.removeItem('departure-check');
+      return value===null?null:JSON.parse(value);
+    });
+    check(row.channel+' clears account fields before the browser leaves',
+      row.leaving?.trusted===true && !row.leaving.controls && !row.leaving.draft);
     const entries=row.entry,personal=row.member;
     await p.goBack({waitUntil:'commit'});
     await p.waitForURL(profile,{waitUntil:'commit'});
