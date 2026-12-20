@@ -1,0 +1,384 @@
+{
+  "flock-api.mjs": [
+    [
+      "      if ((board && !boards.has(board)) ||",
+      "      if (['board','profile','post','before','threads','following'].some(key=>q.getAll(key).length>1) ||\n          (q.has('board') && !boards.has(board)) || (q.has('post')&&!positive(parent)) ||"
+    ],
+    [
+      "(SELECT count(*) FROM notes WHERE parent=n.id AND removed=0)",
+      "(SELECT count(*) FROM notes WHERE parent=n.id AND board=n.board AND removed=0)"
+    ],
+    [
+      "      if (parent) { clauses.push('n.parent=?'); args.push(parent); }",
+      "      // Pin the parent and every page of replies to the same topic. A\n      // mismatched deep link cannot return another topic's opening post.\n      const focus = parent ? await first(fields + 'n.id=?' + (board?' AND n.board=?':''),\n        viewer, parent, ...(board?[board]:[])) : null;\n      if (parent) {\n        if (!focus || !boards.has(focus.board))return fail('That conversation is unavailable.',409);\n        clauses.push('n.parent=?','n.board=?');args.push(parent,focus.board);\n      }"
+    ],
+    [
+      "      if (board) { clauses.push('n.board=?'); args.push(board); }",
+      "      if (board&&!parent) { clauses.push('n.board=?'); args.push(board); }"
+    ],
+    [
+      "r.parent=n.id AND r.removed=0",
+      "r.parent=n.id AND r.board=n.board AND r.removed=0"
+    ],
+    [
+      "      const focus = parent ? await first(fields + 'n.id=?', viewer, parent) : null;\n",
+      ""
+    ],
+    [
+      "const boards = new Set(('general feed following",
+      "const boards = new Set(('general feed commons following"
+    ]
+  ],
+  "i-social.js": [
+    [
+      "    const label = id => id==='general' ? 'nav.general' :\n      id!=='feed' && topics.some(row=>row[1]===id) ? 'board.'+id : 'nav.journal';",
+      "    const label = id => id==='general' ? 'nav.general' :\n      topics.some(row=>row[1]===id) ? 'board.'+id : 'nav.journal';"
+    ],
+    [
+      "p.board==='feed'?'#journal':p.board==='general'",
+      "p.board==='general'"
+    ],
+    [
+      "      if (older) result.posts = state.posts.concat(result.posts);",
+      "      // Fail closed on a stale mirror or a response for another category.\n      const selected=board||result.focus?.board;\n      if (!Array.isArray(result.posts) || (selected && result.posts.some(p=>p.board!==selected)) ||\n          (board&&result.focus&&result.focus.board!==board) ||\n          (view==='post'&&(!result.focus||result.focus.id!==Number(detail)||\n           result.posts.some(p=>p.parent!==result.focus.id))) ||\n          (older&&result.focus?.board!==state.focus?.board)) throw Error('Unknown selection.');\n      if (older) result.posts = state.posts.concat(result.posts);"
+    ],
+    [
+      "    const image = await createImageBitmap(file);",
+      "    checkRaster(new Uint8Array(await file.arrayBuffer()),file.type);\n    const image = await createImageBitmap(file);\n    if(!boundedPhoto(image)){image.close();throw Error('Invalid media.');}"
+    ],
+    [
+      "    const image = await createImageBitmap(file).catch(()=>null);",
+      "    checkRaster(new Uint8Array(await file.arrayBuffer()),file.type);\n    const image = await createImageBitmap(file).catch(()=>null);\n    if(image&&!boundedPhoto(image)){image.close();throw Error('Invalid media.');}"
+    ],
+    [
+      "  async function thumbnail(file) {",
+      "  function boundedPhoto({width,height}){\n    return width>0&&height>0&&width<=16384&&height<=16384&&width*height<=32000000;\n  }\n  async function thumbnail(file) {"
+    ],
+    [
+      "          const whole=source.textContent;",
+      "          const whole=source.textContent;\n          window.cawPublicReading?.register(source,whole);"
+    ],
+    [
+      "    if (view==='general' && !board) board='general';",
+      "    // Historical 'feed' posts belong to the combined Journal. Never infer\n    // a topic for them. /caw/ retains its old link but has its own records.\n    if (view==='general' && !board) board='general';\n    if (board==='feed') board='commons';"
+    ],
+    [
+      "    const label = id => id==='general' ? 'nav.general' :",
+      "    const label = id => id==='general' ? 'nav.general' :\n      id==='feed'?'nav.journal':id==='commons'?'board.feed':"
+    ],
+    [
+      "const room=p.board==='general'?'#journal/general':'#boards/'+p.board;",
+      "const room=p.board==='general'?'#journal/general':p.board==='feed'?'#journal':\n        p.board==='commons'?'#boards/feed':'#boards/'+p.board;"
+    ],
+    [
+      "const help=board && board!=='general' && topics.some(([_,slug])=>slug===board)",
+      "const help=board==='commons'?'<p class=\"about-topic\" data-msg=\"about.feed\"></p>':\n        board && board!=='general' && topics.some(([_,slug])=>slug===board)"
+    ]
+  ],
+  "i-journal.js": [
+    [
+      "${id === 'feed' ? '#journal' : '#boards/' + id}",
+      "#boards/${id}"
+    ],
+    [
+      "    const board = Object.values(chapters).flat().find(row => row[1] === part);",
+      "    const board = id==='boards' && Object.values(chapters).flat().find(row => path==='boards/'+row[1]);"
+    ],
+    [
+      "      ['jr', 'feed', '#journal'],",
+      "      ['caw', 'feed', '#journal'],"
+    ],
+    [
+      "      ['fl', 'following', '#journal/following'],",
+      "      ['frens', 'following', '#journal/following'],"
+    ],
+    [
+      "      ['by', 'conversation', '#journal/thread'],",
+      "      ['night', 'conversation', '#journal/thread'],"
+    ],
+    [
+      "      ['wd', 'compose', '#journal/receiver-limit'],",
+      "      ['lit', 'compose', '#journal/receiver-limit'],"
+    ],
+    [
+      "      ['wk', 'workshop', 'architecture'],",
+      "      ['dev', 'workshop', 'architecture'],"
+    ],
+    [
+      "      ['pm', 'review', '#explore'],",
+      "      ['fees', 'review', '#explore'],"
+    ],
+    [
+      "      ['cr', 'crossing', '#boards/handoff-review'],",
+      "      ['nft', 'crossing', '#boards/handoff-review'],"
+    ],
+    [
+      "      ['ar', 'archive', '#journal/receiver'],",
+      "      ['arc', 'archive', '#journal/receiver'],"
+    ],
+    [
+      "      ['wt', 'watch', '#receipts']",
+      "      ['proof', 'watch', '#receipts']"
+    ],
+    [
+      "      ['dm', 'messages', '#boards/before-transfer'],",
+      "      ['w', 'messages', '#boards/before-transfer'],"
+    ],
+    [
+      "      ['bt', 'before-transfer', '#boards/handoff-review'],",
+      "      ['anon', 'before-transfer', '#boards/handoff-review'],"
+    ],
+    [
+      "      ['fo', 'former-owner', '#boards/pending-recovery'],",
+      "      ['op', 'former-owner', '#boards/pending-recovery'],"
+    ],
+    [
+      "      ['no', 'pending-recovery', '#boards/inherited'],",
+      "      ['back', 'pending-recovery', '#boards/inherited'],"
+    ],
+    [
+      "      ['sh', 'shared-history', '#boards/inherited'],",
+      "      ['history', 'shared-history', '#boards/inherited'],"
+    ],
+    [
+      "      ['rc', 'inherited', '#boards/saved'],",
+      "      ['find', 'inherited', '#boards/saved'],"
+    ],
+    [
+      "      ['at', 'saved', '#boards/third-owner']",
+      "      ['late', 'saved', '#boards/third-owner']"
+    ],
+    [
+      "      ['tr', 'handoff-review', '#boards/handoff-history'],",
+      "      ['m', 'handoff-review', '#boards/handoff-history'],"
+    ],
+    [
+      "      ['dr', 'handoff-receipt', '#boards/attested'],",
+      "      ['r2', 'handoff-receipt', '#boards/attested'],"
+    ],
+    [
+      "      ['in', 'handoff-history', '#boards/confirmed'],",
+      "      ['tab', 'handoff-history', '#boards/confirmed'],"
+    ],
+    [
+      "      ['sr', 'confirmed', '#boards/attested'],",
+      "      ['sig', 'confirmed', '#boards/attested'],"
+    ],
+    [
+      "      ['cs', 'attested', '#boards/confirmed'],",
+      "      ['src', 'attested', '#boards/confirmed'],"
+    ],
+    [
+      "      ['ef', 'archive-recovery', '#boards/inherited'],",
+      "      ['keys', 'archive-recovery', '#boards/inherited'],"
+    ],
+    [
+      "      ['iii', 'third-owner', '#boards/before-transfer']",
+      "      ['next', 'third-owner', '#boards/before-transfer']"
+    ],
+    [
+      "      ['ck', 'flock', '#journal'],",
+      "      ['art', 'flock', '#journal'],"
+    ],
+    [
+      "      ['sk', 'flight', '#journal'],",
+      "      ['gif', 'flight', '#journal'],"
+    ],
+    [
+      "      ['co', 'palette', 'theme'],",
+      "      ['ink', 'palette', 'theme'],"
+    ],
+    [
+      "      ['ct', 'custom', 'theme']",
+      "      ['css', 'custom', 'theme']"
+    ]
+  ],
+  "i-tools.js": [
+    [
+      "    ['vale', 'The Moonlit Vale'], ['king', 'The Old King'], ['dream', 'A Hunter’s Dream'], ['hunter', 'A Hunter’s Dream II'], ['xubu', 'Xubu Trad'], ['eileen', 'teh crow'],\n    ['ryoshi','Ryoshi'],\n    ['punk', 'Neon Cryptopunk'],\n    ['cipher', 'White Hat'], ['gilgamesh', 'Gilgamesh'], ['enkidu', 'Enkidu'], ['shiba', 'Shiba Inu']",
+      "    ['vale','The Moonlit Vale'],['xubu','Xubu Trad'],['eileen','teh crow'],['ryoshi','Ryoshi'],\n    ['cipher','White Hat'],['shiba','Shiba Inu'],['king','The Old King'],['gilgamesh','Gilgamesh'],\n    ['enkidu','Enkidu'],['dream','A Hunter’s Dream'],['hunter','A Hunter’s Dream II'],['punk','Cyberpunk']"
+    ],
+    [
+      "    <div class=\"cover-options\" hidden>",
+      "    <div class=\"cover-options\" hidden>\n    <label><span data-msg=\"r.banner\"></span><select id=\"design-fit\">\n      <option value=\"contain\" data-msg=\"r.fit\"></option><option value=\"cover\" data-msg=\"r.cover\"></option>\n    </select></label>\n    <label><span aria-hidden=\"true\">↕</span> <span data-msg=\"r.banner\"></span><input id=\"design-vertical\" type=\"range\" min=\"0\" max=\"100\"></label>\n    <button type=\"button\" id=\"design-center\" data-msg=\"r.resetPosition\"></button>"
+    ],
+    [
+      "  initPanel();\n  function renderSample(){",
+      "  const canvases=new Map([['scarlet','#a21a30'],['cobalt','#153a9a'],['sun','#efbc25'],['jade','#007b48'],\n    ['ice','#0d8694'],['berry','#90245a'],['royal','#562694'],['ember','#be5021'],\n    ['snow','#eee9db'],['graphite','#34363b'],['azure','#2679d3'],['lime','#9bc43b']]);\n  for(const [id,color] of canvases)papers.set(id,color);\n  const dots=(parent,list,select)=>{\n    const tray=document.createElement('div');\n    tray.className='r-chips';tray.dir='ltr';\n    for(const color of list){\n      const b=document.createElement('button');\n      b.type='button';b.style.setProperty('--chip',color);b.value=color;\n      b.title=color.toUpperCase();b.setAttribute('aria-label',b.title);\n      b.onclick=()=>{dirty=true;select(color);renderSample()};\n      tray.append(b);\n    }\n    parent.after(tray);\n    return tray;\n  };\n  const shades=['#090a0d','#282c36','#fffaf1','#eb2030','#ff7040','#ffcb00','#90e735','#39ff77','#00c9ad',\n    '#11bef3','#2263e8','#6047ee','#ad5bfd','#ff54bb','#a71652','#864621'];\n  for(const [key,val] of canvases)field('paper').add(new Option(val.toUpperCase(),key));\n  const pick=document.createElement('button');\n  pick.type='button';pick.className='r-add-art';\n  bind(pick,'r.banner');pick.onclick=()=>field('file').click();\n  field('art').closest('label').after(pick);\n  const solid=dots(field('art').closest('label'),[...canvases.values()],color=>{\n    const key=[...canvases].find(([,val])=>val===color)[0];\n    const name=field('name').value;\n    const base=original('blank');\n    if(editing||name!==chosenArt)base.name=name;\n    base.tint=palette('#000000',0,key,'#ffe6af').ink;\n    applyToEditor({...base,paper:key});\n  });\n  const panelDots=dots(field('panel').closest('label'),shades,color=>colorControls(color));\n  const tintDots=dots(field('tint').closest('label'),shades,color=>field('tint').value=color);\n  const fitOf=d=>d?.fit==='cover'?'cover':'contain';\n  const yOf=d=>Number.isInteger(d?.vertical)&&d.vertical>=0&&d.vertical<=100?d.vertical:50;\n  field('center').onclick=()=>{\n    field('focus').value=field('vertical').value=50;\n    field('fit').value='contain';\n    dirty=true;renderSample();\n  };\n  const more=document.createElement('button');\n  more.type='button';more.className='r-more-themes';more.setAttribute('aria-expanded','false');\n  bind(more,'r.library');\n  const library=document.createElement('div');\n  library.className='visions r-library';library.hidden=true;library.id='r-library';\n  library.setAttribute('role','group');library.setAttribute('aria-label',t('r.library'));\n  // All twelve originals are immediately selectable. The catalog switches\n  // scale by keeping additional choices separate from these first tiles.\n  for(const [key,color] of canvases){\n    const card=document.createElement('button');\n    card.type='button';card.style.setProperty('--surface',color);\n    card.dataset.canvas=key;card.textContent=color.toUpperCase();\n    card.setAttribute('aria-label',t('r.blank')+' '+card.textContent);\n    card.onclick=()=>{\n      studio.open=true;editing=null;\n      solid.querySelector('button[value=\"'+color+'\"]').click();\n      studio.scrollIntoView({block:'start'});field('name').focus({preventScroll:true});\n    };\n    library.append(card);\n  }\n  more.setAttribute('aria-controls',library.id);\n  more.onclick=()=>{library.hidden=!library.hidden;more.setAttribute('aria-expanded',String(!library.hidden));\n    if(!library.hidden)more.scrollIntoView({block:'nearest'})};\n  choices.after(more,library);\n  initPanel();\n  function renderSample(){\n    const selected=field('art').value==='blank'&&!cover?papers.get(field('paper').value):'';\n    for(const [tray,value] of [[solid,selected],[panelDots,field('panel').value],[tintDots,field('tint').value]])\n      for(const chip of tray.children)chip.setAttribute('aria-pressed',String(chip.value===value));\n    for (const key of ['vertical','focus']) field(key).closest('label').hidden=field('fit').value!=='cover';"
+    ],
+    [
+      "        (d.motion!==undefined && !motions.includes(d.motion)))",
+      "        (d.fit!==undefined&&!['contain','cover'].includes(d.fit))||\n        (d.vertical!==undefined&&(!Number.isInteger(d.vertical)||d.vertical<0||d.vertical>100))||\n        (d.motion!==undefined && !motions.includes(d.motion)))"
+    ],
+    [
+      "if(cover)Object.assign(next,{cover,motion:field('motion').value,focus:field('focus').valueAsNumber});",
+      "if(cover)Object.assign(next,{cover,motion:field('motion').value,fit:field('fit').value,vertical:field('vertical').valueAsNumber,focus:field('focus').valueAsNumber});"
+    ],
+    [
+      "    field('focus').value=focusOf(d);",
+      "    field('focus').value=focusOf(d);\n    field('vertical').value=yOf(d);\n    field('fit').value=fitOf(d);"
+    ],
+    [
+      "    img.style.objectPosition=cover ? field('focus').value+'% center' : '77% 35%';",
+      "    img.style.objectFit=cover?field('fit').value:'cover';\n    img.style.objectPosition=!cover?'77% 35%':field('fit').value==='contain'?'50% 50%':\n      field('focus').value+'% '+field('vertical').value+'%';"
+    ],
+    [
+      "for (const id of ['art','tint','paper','name','focus','motion'])",
+      "for (const id of ['art','tint','paper','name','focus','motion','fit','vertical'])"
+    ],
+    [
+      "const payload={format:'caw-banner/v1',cover,motion:field('motion').value,",
+      "const payload={format:'caw-banner/v2',cover,motion:field('motion').value,fit:field('fit').value,vertical:field('vertical').valueAsNumber,"
+    ],
+    [
+      "    if (d?.format!=='caw-banner/v1' || Object.keys(d).length!==6 ||",
+      "    const v2=d?.format==='caw-banner/v2';\n    if ((!v2 && d?.format!=='caw-banner/v1') || Object.keys(d).length!==(v2?8:6) ||\n        (v2&&(d.fit!==fitOf(d)||d.vertical!==yOf(d))) ||"
+    ],
+    [
+      "          cover=encoded;",
+      "          field('vertical').value=yOf(settings);\n          field('fit').value=fitOf(settings);\n          if(!settings)field('focus').value=50;\n          cover=encoded;"
+    ],
+    [
+      "      motion:field('motion').value,cover,focus:field('focus').valueAsNumber,",
+      "      motion:field('motion').value,cover,focus:field('focus').valueAsNumber,\n      fit:field('fit').value,vertical:field('vertical').valueAsNumber,"
+    ],
+    [
+      "    art.style.objectPosition=current?.cover ? focusOf(current)+'% center' : '';",
+      "    art.style.objectFit=current?.cover?fitOf(current):'';\n    art.style.objectPosition=!current?.cover?'':fitOf(current)==='contain'?'50% 50%':\n      focusOf(current)+'% '+yOf(current)+'%';\n    const stage=art.closest('.scene');\n    if(current?.cover)root.dataset.imageFit=fitOf(current);else delete root.dataset.imageFit;\n    if(current?.paper)stage.style.setProperty('--canvas-paper',papers.get(current.paper));\n    else stage.style.removeProperty('--canvas-paper');"
+    ],
+    [
+      "allPresets.set('king',t('gate.king'));",
+      "allPresets.set('king',t('gate.king'));\n      library.setAttribute('aria-label',t('r.library'));\n      for(const b of library.children)b.setAttribute('aria-label',t('r.blank')+' '+b.textContent);"
+    ],
+    [
+      "    const next=original(field('art').value);",
+      "    if(field('art').value.startsWith('paper-')){\n        const value=field('art').value.slice(6);\n        solid.querySelector('button[value=\"'+papers.get(value)+'\"]').click();\n        return;\n      }\n      const next=original(field('art').value);"
+    ],
+    [
+      "    if (!dirty) {\n      editing=current;",
+      "    for(const [name,hex] of canvases)\n      field('art').add(new Option(t('r.blank')+' · '+hex.toUpperCase(),'paper-'+name));\n    if (!dirty) {\n      editing=current;"
+    ],
+    [
+      "  } else if (type==='image/jpeg' && v.getUint16(0)===0xffd8) {",
+      "  } else if(type==='image/gif'&&['GIF87a','GIF89a'].includes(String.fromCharCode(...bytes.slice(0,6)))) {\n    // Only the first frame becomes local JPEG pixels. Bound every frame\n    // as well as the canvas and skip comment/application blocks as data.\n    width=v.getUint16(6,true);height=v.getUint16(8,true);\n    const step=i=>bytes[i]&128 ? 6<<(bytes[i]&7) : 0;\n    let i=13+step(10),frames=0,count=0;\n    const blocks=()=>{while(i<bytes.length&&bytes[i]){if(++count>50000)throw Error();i+=bytes[i]+1;}\n      if(i>=bytes.length)throw Error();i++;};\n    while(i<bytes.length&&bytes[i]!==59){\n      if(bytes[i]===33){i+=2;blocks();continue;}\n      if(bytes[i]!==44||++frames>120||frames*width*height>48000000||\n         v.getUint16(i+1,true)+v.getUint16(i+5,true)>width||\n         v.getUint16(i+3,true)+v.getUint16(i+7,true)>height)throw Error();\n      i+=11+step(i+9);blocks();\n    }\n    if(!frames||i!==bytes.length-1||bytes[i]!==59)throw Error();\n  } else if (type==='image/jpeg' && v.getUint16(0)===0xffd8) {\n    if(v.getUint16(bytes.length-2)!==0xffd9)throw Error('Incomplete photo');"
+    ],
+    [
+      "    height=v.getUint32(20);",
+      "    height=v.getUint32(20);\n    let i=8, count=0, data=false, complete=false;\n    while(i+12<=bytes.length&&++count<8192){\n      const size=v.getUint32(i),tag=v.getUint32(i+4);\n      if(i+size+12>bytes.length||tag===0x6163544c||(i>8&&tag===0x49484452))throw Error('Unsupported PNG');\n      if(tag===0x49444154)data=true;\n      i+=size+12;\n      if(tag===0x49454e44){complete=data&&!size&&i===bytes.length;break;}\n    }\n    if(!complete)throw Error('Incomplete PNG');"
+    ],
+    [
+      "    const kind=v.getUint32(12);",
+      "    if(v.getUint32(4,true)!==bytes.length-8)throw Error('Incomplete WebP');\n    const kind=v.getUint32(12);"
+    ],
+    [
+      "    img.src=cover || imageFor(field('art').value);",
+      "    if(!allPresets.has(field('art').value))return;\n    img.src=cover || imageFor(field('art').value);"
+    ],
+    [
+      "accept=\"image/jpeg,image/png,image/webp,.json\"",
+      "accept=\"image/jpeg,image/png,image/webp,image/gif,.json\""
+    ],
+    [
+      "    <small id=\"banner-hint\" data-msg=\"theme.file\"></small>",
+      "    <small id=\"banner-hint\"><span data-msg=\"theme.file\"></span> · GIF (1)</small>"
+    ],
+    [
+      "        ctx.imageSmoothingQuality='high';\n        ctx.drawImage",
+      "        ctx.imageSmoothingQuality='high';\n        ctx.fillStyle=papers.get(field('paper').value)||'#000';\n        ctx.fillRect(0,0,canvas.width,canvas.height);\n        ctx.drawImage"
+    ],
+    [
+      "    for(let pass=0;pass<5;pass++){",
+      "    for(let pass=0;pass<9;pass++){"
+    ],
+    [
+      "  function renderGlass() {\n    const active=current?.panel && root.dataset.lantern==='custom' && !root.hasAttribute('data-reading');",
+      "  const pigments=Object.freeze({\n    garnet:'#a21a30',fire:'#ff5235',honey:'#efbc25',fern:'#00703f',\n    ice:'#047085',ocean:'#153a9a',iris:'#562694',berry:'#982052',\n    chalk:'#eee9db',smoke:'#282c36',pitch:'#09090d'\n  });\n  Object.defineProperty(window,'cawPigments',{value:pigments});\n  function renderGlass() {\n    const preset=pigments[root.dataset.lantern];\n    const own=current?.panel && root.dataset.lantern==='custom';\n    const active=(own||preset) && !root.hasAttribute('data-reading');"
+    ],
+    [
+      "    const v=palette(current.panel,current.opacity,current.paper,current.tint);",
+      "    const v=own?palette(current.panel,current.opacity,current.paper,current.tint):\n      palette(preset,97,'black',current?.tint||'#fbf4e7');"
+    ],
+    [
+      "if (['theme','green'].includes(e.detail))choosePanel(e.detail);",
+      "if (['theme','green'].includes(e.detail)||Object.hasOwn(pigments,e.detail))choosePanel(e.detail);"
+    ],
+    [
+      "if(box)box.value=root.dataset.lantern==='theme'?'theme':'green';",
+      "if(box)box.value=root.dataset.lantern==='custom'?'green':root.dataset.lantern;"
+    ],
+    [
+      "const preset=pigments[root.dataset.lantern];",
+      "const preset=Object.hasOwn(pigments,root.dataset.lantern)?pigments[root.dataset.lantern]:null;"
+    ],
+    [
+      "  const canvases=new Map([['scarlet','#a21a30'],['cobalt','#153a9a'],['sun','#efbc25'],['jade','#007b48'],\n    ['ice','#0d8694'],['berry','#90245a'],['royal','#562694'],['ember','#be5021'],\n    ['snow','#eee9db'],['graphite','#34363b'],['azure','#2679d3'],['lime','#9bc43b']]);\n  for(const [id,color] of canvases)papers.set(id,color);\n",
+      ""
+    ],
+    [
+      "  const motions=['stars'",
+      "  const canvases=new Map([['scarlet','#a21a30'],['cobalt','#153a9a'],['sun','#efbc25'],['jade','#007b48'],\n    ['ice','#0d8694'],['berry','#90245a'],['royal','#562694'],['ember','#be5021'],\n    ['snow','#eee9db'],['graphite','#34363b'],['azure','#2679d3'],['lime','#9bc43b']]);\n  for(const [id,color] of canvases)papers.set(id,color);\n  const motions=['stars'"
+    ],
+    [
+      "root.style.setProperty('--night',papers.get(current.paper));",
+      "// The selected color fills the canvas. Keep the page behind small text\n      // dark enough even when someone chooses white or yellow paper.\n      root.style.setProperty('--night',canvases.has(current.paper)?\n        mix(papers.get(current.paper),'#05080c',.13):papers.get(current.paper));"
+    ],
+    [
+      "      link.href = 'https://cawmmunity.' + match[1] + '/' + link.hash;",
+      "      // Keep one static practice hint. A 16.3 receiver still finds its calculator.\n      const hint=match[1]==='tech' && link.search==='?practice=1' && link.hash==='#explore'?'?practice=1':'';\n      link.href = 'https://cawmmunity.' + match[1] + '/' + hint + link.hash;"
+    ]
+  ],
+  "i-veil.js": [
+    [
+      "      select.add(window.cawLanguage.bind(new Option('',value),'theme.'+keyName));",
+      "      if(value.startsWith('face-'))select.add(new Option(options.find(v=>v[0]===value)[1],value));\n      else select.add(window.cawLanguage.bind(new Option('',value),'theme.'+keyName));"
+    ],
+    [
+      "['type','Typewriter']]);",
+      "['type','Typewriter'],\n    ['face-clear','Atkinson Hyperlegible'],['face-serif','Source Serif 4'],['face-folio','Literata'],\n    ['face-wire','IBM Plex Mono'],['face-space','Space Grotesk'],['face-lora','Lora'],\n    ['face-quill','Crimson Pro'],['face-plex','IBM Plex Sans'],['face-crest','Cinzel']]);"
+    ],
+    [
+      "    const pref = 'caw.lantern.appearance.1';",
+      "    const shades=window.cawPigments || {};\n    for(const [id,color] of Object.entries(shades)){\n      const choice=new Option('● '+color.toUpperCase(),id);\n      choice.style.backgroundColor=color;\n      choice.style.color=['honey','chalk','fire'].includes(id)?'#101013':'#fffdfa';\n      select.add(choice);\n    }\n    const pref = 'caw.lantern.appearance.1';"
+    ],
+    [
+      "if (style==='theme' || style==='custom') select.value=style;",
+      "if (style==='theme' || style==='custom'||Object.hasOwn(shades,style)) select.value=style;"
+    ]
+  ],
+  "i-intro.js": [
+    [
+      "  if (!optedOut && !document.hidden && !location.hash && !reduced.matches && !document.documentElement.dataset.reading) play();",
+      "  const enter=()=>{\n    if (!optedOut && !document.hidden && !location.hash && !reduced.matches && !document.documentElement.dataset.reading) play();\n  };\n  if(document.getElementById('first-language'))document.addEventListener('caw:entered',enter,{once:true});else enter();"
+    ]
+  ],
+  "reading.js": [
+    [
+      "// Optional, local translations for public notes. No remote endpoint, API key,\n// model download, account data, observer on a message thread, or disk cache.\n(()=>{\n  const ui=window.cawLanguage;\n  const original=new Map();\n  const mark=(tag,id)=>ui.bind(document.createElement(tag),'globe.'+id);\n  function control(label,selected){\n    const wrap=document.createElement('label');\n    const menu=document.createElement('select');\n    for(const [id,name,alias,dir] of names){\n      const opt=document.createElement('option');\n      opt.value=id;opt.dir=dir;opt.lang=id;opt.textContent=name;\n      menu.append(opt);\n    }\n    menu.value=selected;\n    wrap.append(mark('span',label),menu);\n    return wrap;\n  }\n  function reset(note){\n    const state=original.get(note);\n    if(!state)return;\n    state.operation?.abort();\n    state.engine?.destroy?.();state.engine=null;\n    state.view.remove();state.notice.remove();\n    state.source.hidden=false;\n    state.link.disabled=false;\n    ui.bind(state.link,'globe.translate');\n    original.delete(note);\n  }\n  async function translate(note,button,source,from,to){\n    if(original.has(note)){reset(note);return;}\n    const view=document.createElement('p');\n    const notice=mark('small','busy');notice.setAttribute('role','status');\n    view.dir='auto';view.translate=false;view.lang=to;\n    const state={source,link:button,view,notice,operation:new AbortController()};\n    original.set(note,state);\n    button.disabled=true;source.after(notice,view);\n    try{\n      const api=globalThis.Translator;\n      const opts={sourceLanguage:from,targetLanguage:to};\n      if(!api||from===to||await api.availability(opts)!=='available')throw Error();\n      if(original.get(note)!==state)return;\n      const signal=state.operation.signal;\n      const engine=await api.create({...opts,signal});\n      if(original.get(note)!==state){engine.destroy?.();return;}\n      state.engine=engine;\n      const result=await engine.translate(source.textContent,{signal});\n      if(!note.isConnected||original.get(note)!==state)return;\n      if(typeof result!=='string'||!result.trim())throw Error();\n      view.textContent=result;source.hidden=true;\n      ui.bind(notice,'globe.translated');\n      ui.bind(button,'globe.original');\n    }catch{\n      if(original.get(note)===state){\n        ui.bind(notice,'globe.local');notice.dataset.unavailable='';view.remove();source.hidden=false;\n        original.delete(note);\n      }\n    }finally{\n      state.engine?.destroy?.();state.engine=null;\n      if(!original.has(note)||original.get(note)===state)button.disabled=false;\n    }\n  }\n  function add(note){\n    const source=note.querySelector(':scope > p[translate=\"no\"][dir=\"auto\"]');\n    if(!source||!source.textContent||note.querySelector('.public-translation'))return;\n    const box=document.createElement('details');box.className='public-translation';\n    const more=mark('summary','translate');\n    const from=control('from',ui.language==='en'?'ja':'en');\n    const to=control('to',ui.language);\n    const button=mark('button','translate');button.type='button';\n    box.append(more,mark('small','private'),from,to,button);\n    button.addEventListener('click',()=>{for(const prev of note.querySelectorAll('[data-unavailable]'))prev.remove();\n      translate(note,button,source,from.lastChild.value,to.lastChild.value);});\n    box.addEventListener('change',()=>reset(note));\n    box.addEventListener('toggle',()=>{if(!box.open)reset(note);});\n    source.after(box);\n  }\n  const selector='article.note[data-note]';\n  function discover(){\n    for(const note of original.keys())if(!note.isConnected)reset(note);\n    for(const root of document.querySelectorAll('.reader,.commons,#journal')){\n      for(const note of root.querySelectorAll(selector))add(note);\n    }\n  }\n  let queued=false;\n  new MutationObserver(changes=>{\n    if(!queued&&changes.some(c=>[...c.addedNodes,...c.removedNodes].some(n=>n.nodeType===1 &&\n        (n.matches(selector)||n.querySelector(selector))))){\n      queued=true;queueMicrotask(()=>{queued=false;discover();});\n    }\n  }).observe(document.body,{childList:true,subtree:true});\n  discover();\n  document.addEventListener('caw:language',()=>{\n    for(const note of original.keys())reset(note);\n    for(const box of document.querySelectorAll('.public-translation,[data-unavailable]'))box.remove();\n    discover();\n  });\n  window.addEventListener('pagehide',()=>{for(const note of original.keys())reset(note);});\n})();\n\n",
+      "// The local public-note reader is installed by room.js.\n"
+    ],
+    [
+      "  const key='caw.border.v1', styles=['orb','laurel','arch','none'];",
+      "  const variations={\"cypher\":\"Neon Cypherpunk\",\"signal\":\"Signal\",\"chrome\":\"Chrome\",\"sumi\":\"Sumi\",\"meridian\":\"Meridian\",\"etched\":\"Etch\",\"glass\":\"Glass\",\"carbon\":\"Carbon\",\"iris\":\"Iris\",\"lattice\":\"Lattice\",\"dawn\":\"Dawn\",\"pitch\":\"Pitch\"};\n  const key='caw.border.v1', styles=['orb','laurel','arch',...Object.keys(variations),'none'];"
+    ],
+    [
+      "    const b=ui.bind(document.createElement('button'),'seal.'+style);",
+      "    const b=Object.hasOwn(variations,style)?document.createElement('button'):ui.bind(document.createElement('button'),'seal.'+style);\n    if(Object.hasOwn(variations,style))b.textContent=variations[style];"
+    ],
+    [
+      "  const picker=document.querySelector('.theme-picker');\n  if (picker) picker.querySelector('#preset-heading')?.before(box);",
+      "  const picker=document.querySelector('.theme-picker');\n  if (picker){\n    const fold=document.createElement('details');\n    fold.className='r-frame';\n    const title=ui.bind(document.createElement('summary'),'seal.frame');\n    fold.append(title,box);\n    picker.querySelector('#preset-heading')?.before(fold);\n  }"
+    ],
+    [
+      "?'CAWMMUNITY.tech':'CAWMMUNITY.codes';",
+      "?'cawmmunity.tech':'CAWMMUNITY.codes';"
+    ],
+    [
+      "function displayAmount(n,lang,groups=true){",
+      "Object.defineProperty(window,'cawAmounts',{value:Object.freeze({parseAmount,displayAmount})});\nfunction displayAmount(n,lang,groups=true){"
+    ],
+    [
+      "    root.style.setProperty('--seal-room',px(w+side+19));",
+      "    root.style.setProperty('--seal-room',px(w+side+19));\n    if(root.hasAttribute('data-reading'))root.style.setProperty('--seal-depth',px(h));"
+    ]
+  ]
+}

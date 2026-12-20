@@ -1,0 +1,377 @@
+/* The Common Room · Reading 17 · final layer in each copy of both sites. */
+@font-face{font-family:"Atkinson Hyperlegible";src:url("font-atkinson-hyperlegible.woff2") format("woff2");font-display:swap}
+html[data-veil-type=face-clear]{--veil-font:"Atkinson Hyperlegible",system-ui,sans-serif}
+@font-face{font-family:"Source Serif 4";src:url("font-source-serif-4.woff2") format("woff2");font-display:swap}
+html[data-veil-type=face-serif]{--veil-font:"Source Serif 4",Georgia,serif}
+@font-face{font-family:"Literata";src:url("font-literata.woff2") format("woff2");font-display:swap}
+html[data-veil-type=face-folio]{--veil-font:"Literata",Georgia,serif}
+@font-face{font-family:"IBM Plex Mono";src:url("font-ibm-plex-mono.woff2") format("woff2");font-display:swap}
+html[data-veil-type=face-wire]{--veil-font:"IBM Plex Mono",monospace}
+@font-face{font-family:"Space Grotesk";src:url("font-space-grotesk.woff2") format("woff2");font-display:swap}
+html[data-veil-type=face-space]{--veil-font:"Space Grotesk",system-ui,sans-serif}
+@font-face{font-family:"Lora";src:url("font-lora.woff2") format("woff2");font-display:swap}
+html[data-veil-type=face-lora]{--veil-font:"Lora",Georgia,serif}
+@font-face{font-family:"Crimson Pro";src:url("font-crimson-pro.woff2") format("woff2");font-display:swap}
+html[data-veil-type=face-quill]{--veil-font:"Crimson Pro",Georgia,serif}
+@font-face{font-family:"IBM Plex Sans";src:url("font-ibm-plex-sans.woff2") format("woff2");font-display:swap}
+html[data-veil-type=face-plex]{--veil-font:"IBM Plex Sans",system-ui,sans-serif}
+html[data-veil-type=face-crest]{--veil-font:"Cinzel",Georgia,serif}
+
+html[data-veil-type^=face-] body[data-entrance] :is(#main,dialog)
+  :is(p:not(.kicker,.eyebrow),.note-copy,li,textarea,.r-output,.coin-text,blockquote,.ink-preview){
+  font-family:var(--veil-font,system-ui)!important;
+}
+html body[data-entrance=tech] #gate.wrap a.brand,
+html body[data-entrance=tech] #gate.wrap a.brand span{
+  font-family:"Lora",Georgia,serif;font-variant:normal;text-transform:none;letter-spacing:.018em;font-weight:500;
+}
+html body[data-entrance=tech] #gate.wrap a.brand span{font-style:italic}
+html body[data-entrance] #main :is(.welcome,.welcome>div,.letterpress,select,.actions) {min-width:0;max-width:100%}
+html body[data-entrance] #main :is(#reading-mode,#quick-mode){width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+html body[data-entrance] :is(#main,#gate) :is(a,button,summary){overflow-wrap:anywhere}
+body:has(dialog.room-sheet[open]){overflow:hidden;overscroll-behavior:none}
+html body dialog.room-sheet{
+  --c:var(--shine,#b2ffcf);--paper:var(--night,#091318);--letter:var(--snow,#faf7ed);
+  --hair:color-mix(in srgb,var(--c) 27%,var(--paper));
+  --wash:color-mix(in srgb,var(--paper) 94%,var(--c));
+  --muted:color-mix(in srgb,var(--letter) 77%,var(--paper));
+  --r-strong:color-mix(in srgb,var(--c) 80%,white);--r-high:#0d1414;
+  position:fixed;inset:0;margin:auto;width:min(62rem,calc(100vw - 2rem));
+  max-height:calc(100vh - 2rem);max-height:calc(100dvh - max(2rem,env(safe-area-inset-top) * 2,env(safe-area-inset-bottom) * 2));
+  max-width:calc(100% - 1.4rem);height:max-content;overflow:auto;overscroll-behavior:contain;
+  background:var(--paper);color:var(--letter);box-shadow:0 28px 84px #000b,0 0 30px #0a432733;
+  border:1px solid var(--hair);border-radius:14px;clip-path:none;padding:0;
+  font:400 1rem/1.5 "IBM Plex Sans",system-ui,sans-serif;text-align:start;overflow-wrap:anywhere;
+}
+html[data-reading] body dialog.room-sheet{--c:var(--language-edge);--letter:var(--language-ink);--paper:var(--language-bg)}
+html[data-reading=light] body dialog.room-sheet{--r-strong:#153b41;--r-high:#fffcf6}
+html body dialog.room-sheet *{box-sizing:border-box;min-width:0;max-width:100%}
+html body dialog.room-sheet::backdrop{background:rgb(2 5 9/.69);backdrop-filter:blur(9px) saturate(.75)}
+html body dialog.room-sheet :is(h2,h3,h4,small,p,span,button,bdi,input,textarea,label,select){
+  white-space:normal;letter-spacing:normal;text-transform:none;font:inherit;color:inherit;margin:0;text-shadow:none;
+}
+html body dialog.room-sheet :is(h2,h3,h4){font-weight:600;line-height:1.24;text-wrap:balance}
+html body dialog.room-sheet h2{font:500 clamp(1.44rem,4vw,2.05rem)/1.22 "Lora",Georgia,serif}
+html body dialog.room-sheet h3{font-size:1.19rem}
+html body dialog.room-sheet h4{color:var(--c);font-size:1rem}
+html body dialog.room-sheet :is(button,select,input,textarea,summary){
+  width:auto;display:block;clip-path:none;box-shadow:none;background:var(--wash);
+  color:var(--letter);border:1px solid var(--hair);padding:.6rem .95rem;border-radius:7px;
+  text-align:center;min-height:44px;cursor:pointer;
+}
+html body dialog.room-sheet :is(select,input:not([type=checkbox]),textarea){
+  display:block;width:100%;font-size:1rem;text-align:start;line-height:1.55;margin-top:.3rem;
+}
+html body dialog.room-sheet :is(textarea,input:not([type=checkbox])){cursor:text;resize:vertical}
+html body dialog.room-sheet [hidden],body .public-reader [hidden],html body .note p.note-copy[hidden],
+html body :is(.r-library,.letterpress)[hidden]{display:none!important}
+html body dialog.room-sheet :is(button,summary):hover:not(:disabled){border-color:var(--c);color:var(--c)}
+html body dialog.room-sheet :is(button.coin-primary,button[aria-pressed=true]):enabled{
+  background:var(--r-strong);color:var(--r-high);font-weight:650;
+}
+html body dialog.room-sheet :is(button.coin-primary,button[aria-pressed=true]):enabled:hover{box-shadow:inset 0 0 0 2px var(--paper)}
+html body dialog.room-sheet button:disabled{opacity:.78;cursor:default}
+html body :is(.room-sheet,.r-library,.r-chips,.letterpress,.public-reader) :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+html body dialog#first-language{
+  width:min(27rem,calc(100% - 2.2rem));padding:clamp(1.2rem,4vw,2.1rem);text-align:center;
+  border-color:color-mix(in srgb,var(--c) 50%,var(--paper));
+  background:radial-gradient(ellipse 110% 79% at 50% -15%,color-mix(in srgb,var(--c) 13%,transparent),transparent),var(--paper);
+}
+html body dialog#first-language::backdrop{backdrop-filter:blur(4px);background:#01050985}
+#first-language .lang-crest{display:flex;justify-content:center;align-items:center;gap:1.1rem;
+  color:var(--c);font:400 .9rem/1.35 Cinzel,serif;letter-spacing:.25em;margin:0 0 .9rem}
+.lang-crest::before,.lang-crest::after{content:'';display:block;background:var(--hair);height:1px;width:17%}
+html body #first-language #prefer-title{margin-bottom:1rem;font-size:clamp(1.48rem,3.8vw,1.85rem)}
+html body #first-language #preferred{border-color:var(--c);padding-block:.78rem;text-align:center}
+html body #first-language :is(small,.r-draft){display:block;color:var(--muted);font-size:.88rem;margin:.28rem 0}
+html body #first-language .coin-primary{margin:1.1rem 0 .7rem;width:100%}
+html body dialog.room-sheet p:is(.coin-help,.coin-advice),html body #trial .coin-safe{
+  font-size:.94rem;color:var(--muted);line-height:1.48;
+}
+html body :is(#first-language,#language-sheet) label.room-check{display:flex;gap:.8rem;align-items:center;
+  font:400 .99rem/1.4 system-ui,sans-serif;min-height:48px;margin:.84rem 0 0;cursor:pointer;text-align:start}
+html body :is(#first-language,#language-sheet) label.room-check input{
+  cursor:pointer;min-height:0;appearance:auto;width:1.3rem;height:1.3rem;min-width:1.3rem;accent-color:var(--language-edge);margin:0;
+}
+#language-sheet .room-check{padding-bottom:.8rem}
+html body .note .public-reader{margin-block:.3rem .6rem;max-width:100%;padding:0;color:inherit;line-height:1.52}
+html body .note .public-reader p.r-output{
+  font-size:1.05rem;line-height:1.58;white-space:pre-wrap;overflow-wrap:anywhere;color:inherit;
+  margin:.65rem 0;padding-inline-start:.82rem;border-inline-start:2px solid currentColor;
+}
+html body .note .public-reader :is(small,summary){font-size:.87rem;color:inherit;opacity:.88;cursor:pointer}
+html body .note .public-reader details{border:0;margin:0;padding:0;background:none}
+html body .note .public-reader summary{display:list-item;padding:.4rem 0;min-height:40px}
+html body .note .public-reader :is(button,select){display:inline-block;background:none;clip-path:none;min-height:40px;
+  color:inherit;border:1px solid currentColor;border-radius:5px;padding:.35rem .68rem;margin:.3rem .4rem;font:inherit;font-size:.93rem}
+html body .note .public-reader select option {color:CanvasText;background:Canvas}
+html body .note .public-reader button:hover{text-decoration:underline}
+html body .note:has(.r-output:not([hidden])) .ink-more{display:none}
+/* The Common Room · Reading 17 */
+
+/* The practice surface is a self-contained dialog, independent of the Journal. */
+html body #trial .coin-cap{
+  display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-rows:auto auto;align-items:center;
+  position:sticky;z-index:3;top:0;gap:.15rem 1rem;padding:1rem 1.65rem .9rem;
+  border-bottom:1px solid var(--hair);background:var(--paper);
+}
+html body #trial .coin-cap .r-close{grid-column:2;grid-row:1/3;width:46px;padding:0;font-size:1.6rem}
+html body #trial .coin-cap .coin-safe{color:var(--c)}
+#trial .coin-body{padding:1.25rem clamp(.95rem,3vw,1.65rem) 1.8rem;display:grid;gap:1.18rem}
+html body #trial .coin-alert:empty{display:none}
+html body #trial .coin-alert{padding:.8rem 1.5rem;background:var(--wash);color:var(--c);border-block-end:1px solid var(--hair)}
+#trial .coin-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+#trial .coin-stack{display:grid;gap:1rem}
+#trial :is(.coin-hero,.coin-account,.coin-form,.coin-receipt,.coin-social,.coin-note){
+  margin:0;border-radius:.8rem;border:1px solid var(--hair);
+  display:grid;align-items:start;background:color-mix(in srgb,var(--wash) 54%,var(--paper));padding:1.1rem;gap:.9rem;
+}
+#trial .coin-form{width:min(37rem,100%);margin-inline:auto}
+#trial .coin-hero{background:radial-gradient(ellipse at 113% -5%,color-mix(in srgb,var(--c) 23%,transparent),transparent 65%),
+  var(--wash);border-color:color-mix(in srgb,var(--c) 65%,var(--paper));gap:.67rem}
+html body #trial .coin-kicker{font-size:.85rem;color:var(--muted)}
+html body #trial .coin-amount{color:var(--c);font-size:clamp(1.16rem,2.25vw,1.58rem);line-height:1.35;font-weight:600;
+  font-variant-numeric:tabular-nums;direction:ltr}
+#trial .coin-pick{display:flex;gap:.55rem;margin-bottom:.5rem}
+#trial .coin-pick button{flex:1}
+#trial .coin-row{display:grid;gap:.4rem;grid-template-columns:1fr minmax(34%,max-content);padding:.39rem 0;
+  border-bottom:1px solid var(--hair);align-items:baseline;font-size:.94rem}
+#trial .coin-row span{color:var(--muted)}
+html body #trial .coin-row bdi{font-variant-numeric:tabular-nums;text-align:end;max-width:14rem;font-weight:600}
+#trial .coin-row:last-child{border:none}
+#trial .coin-actions{display:flex;flex-wrap:wrap;gap:.62rem}
+#trial .coin-actions button{flex:1 1 auto}
+#trial .coin-stream{max-height:32rem;max-height:max(22rem,56dvh);overflow:auto;margin:0}
+#trial .coin-stream h3{margin-bottom:.7rem}
+#trial .coin-stream .coin-note{margin-bottom:.64rem;gap:.51rem}
+html body #trial bdi.coin-text{display:block;font-size:1.1rem;white-space:pre-wrap;overflow-wrap:anywhere;border-inline-start:2px solid var(--c);
+  padding-inline-start:.75rem;line-height:1.6;margin:.42rem 0}
+html body #trial .coin-pos{float:inline-end;color:var(--muted);font-weight:400}
+#trial :is(.coin-log,.coin-about){margin:0;padding:0;border:none}
+html body #trial summary{display:list-item;text-align:start}
+#trial .coin-log .coin-receipt,#trial .coin-about .coin-help{margin-block-start:.8rem}
+html body #trial #coin-file{padding:.64rem .5rem}
+body #main .r-wallet-link{display:inline-block;padding:.8rem 1rem;color:var(--shine);font:inherit;
+  background:var(--night);margin-block:.65rem;border:1px solid currentColor;border-radius:.42rem}
+body #main .r-wallet-link:hover {text-decoration:underline}
+@media(max-width:48rem){
+  #trial .coin-grid{grid-template-columns:minmax(0,1fr)}
+  html body #trial .coin-cap{padding:1rem .94rem;gap:.3rem .6rem}
+  #trial :is(.coin-hero,.coin-account,.coin-form,.coin-receipt,.coin-social,.coin-note){padding:.85rem}
+  #trial .coin-stream{max-height:none}
+  html body #trial .coin-row bdi{max-width:10.8rem}
+}
+@media(max-height:36rem),(max-width:23rem){
+  html body #trial .coin-cap{position:relative}
+  #trial .coin-row{grid-template-columns:minmax(0,1fr);gap:.08rem}
+  html body #trial .coin-row bdi{text-align:start;max-width:100%}
+  #trial .coin-body{padding-inline:.68rem}
+}
+
+/* Choose a starting plate or print a fresh canvas. */
+html body dialog.theme-picker .r-frame{margin:.9rem 0;border:0;border-block:1px solid var(--seam)}
+html body dialog.theme-picker .r-frame summary{
+  padding:.65rem .4rem;min-height:45px;font:inherit;color:var(--shine);cursor:pointer;
+}
+html body dialog.theme-picker .r-frame .borders{border:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr));gap:.5rem;padding:.35rem}
+html body dialog.theme-picker .r-frame .borders legend{display:none}
+html body dialog.theme-picker .r-frame button{
+  border:1px solid var(--seam);clip-path:none;border-radius:6px;
+  font:500 .94rem/1.4 system-ui,sans-serif;min-width:0;overflow-wrap:anywhere;min-height:48px;
+}
+html body dialog.theme-picker .r-frame button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-4px}
+body dialog.theme-picker .r-frame button[value=cypher]{box-shadow:inset 2px 0 #42ffe9,inset -2px 0 #f271fb}
+body dialog.theme-picker .r-frame button[value=signal]{border-style:dashed}
+html body dialog.theme-picker .r-chips{display:flex;gap:.28rem;flex-wrap:wrap;align-items:center;margin:.35rem 0;grid-column:1/-1}
+html body dialog.theme-picker .r-chips button{
+  position:relative;clip-path:none;background:none;border:1px solid transparent;width:44px;height:44px;padding:0;border-radius:50%;min-height:44px;min-width:44px;margin:0;
+}
+html body dialog.theme-picker .r-chips button::after{
+  content:'';position:absolute;inset:5px;border:1px solid #9998;border-radius:inherit;background:var(--chip);
+}
+html body dialog.theme-picker .r-chips button[aria-pressed=true]{border:2px solid var(--shine)}
+html body dialog.theme-picker .r-chips button:hover{background:#abc4}
+html body dialog.theme-picker :is(.r-add-art,.r-more-themes){
+  display:block;margin:.6rem 0;padding:.7rem 1rem;min-height:46px;color:var(--shine);
+  font:inherit;border:1px solid var(--seam);border-radius:6px;clip-path:none;background:none;text-align:center;
+}
+html body dialog.theme-picker .r-more-themes{width:100%;margin:1rem 0}
+html body dialog.theme-picker .r-more-themes::after{content:" ＋"}
+html body dialog.theme-picker .r-more-themes[aria-expanded=true]::after{content:" −"}
+html body dialog.theme-picker .r-library:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8rem,100%),1fr));gap:.7rem}
+html body dialog.theme-picker .r-library button[data-canvas]{
+  min-width:0;display:grid;gap:.5rem;justify-items:center;
+  margin:0;border:1px solid var(--seam);background:var(--night);font:500 .9rem/1.45 "IBM Plex Mono",monospace;
+  color:var(--snow);padding:.5rem;border-radius:.42rem;clip-path:none;cursor:pointer;
+}
+html body dialog.theme-picker .r-library button[data-canvas]::before{
+  content:'';display:block;width:100%;height:3.4rem;border:1px solid #bbb4;border-radius:.3rem;background:var(--surface);
+}
+html body dialog.theme-picker :is(.r-library button,.r-add-art,.r-more-themes):hover{border-color:var(--shine)}
+body dialog.theme-picker :is(.cover-options,.cover-sample img,label)[hidden]{display:none!important}
+html[data-theme=blank]:not([data-custom-banner],[data-reading]) body #main :is(.hero,.mast) .scene,
+html[data-image-fit] body #main :is(.hero,.mast) .scene{background:var(--canvas-paper,var(--night))}
+html:not([data-reading])[data-image-fit=contain] body #main :is(.hero,.mast) .scene img[data-personal]{
+  object-fit:contain;object-position:center;max-width:none;mask-image:none;
+}
+html:not([data-reading])[data-image-fit] body #main :is(.hero,.mast) .scene::before{
+  background:linear-gradient(90deg,#04090df0,rgba(3,8,16,.79) 28%,#09111c12 67%,transparent),
+    linear-gradient(0deg,#04090da6,transparent 23%,transparent 80%,#04090d54);
+}
+html:not([data-reading])[data-theme=hunter] body #main :is(.hero,.mast) .scene img[data-scene-art]:not([data-personal]){object-position:94% 35%}
+html:not([data-reading])[data-theme=dream] body #main .mast .scene img[data-scene-art]:not([data-personal]){object-position:84% 31%}
+/* The viewport owns the frame. Keep the inner rule in the gutter. Frame
+   styles don't set an absolute image height or follow the document's scroll. */
+html[data-frame] body #folio-frame{--rim:3px;box-shadow:none}
+html[data-frame] body #folio-frame::before{inset:2px}
+html[data-frame] body #folio-frame .plate:nth-child(n){width:min(clamp(34px,5.7vmin,74px),11%);opacity:.84}
+html[data-frame]:not([data-frame=none],[data-reading]) body #main :is(.hero,.mast) .scene{
+  left:max(7px,env(safe-area-inset-left,0px) + 5px);right:max(7px,env(safe-area-inset-right,0px) + 5px);
+  width:auto;
+}
+html[data-frame]:not([data-frame=none],[data-reading]) #main .reader-banner{margin-inline:max(0px,7px - (100vw - 100%) * .5)}
+html[data-frame]:not([data-frame=orb],[data-frame=laurel],[data-frame=arch]) #folio-frame .plate{display:none}
+html[data-frame=cypher] body #folio-frame{
+  border:1px solid transparent;
+  border-image:linear-gradient(135deg,#29ffec,#7380ff 31%,#ff50b3 68%,#45e7ff) 1;
+  box-shadow:inset 0 0 4px #27fdf587,0 0 4px #e631ffe0;
+}
+html[data-frame=cypher] body #folio-frame::before{
+  inset:2px;border:0;
+  background:linear-gradient(90deg,#78ffe6,transparent) left top/22% 2px,
+    linear-gradient(#78ffe6,transparent) left top/2px 17%,
+    linear-gradient(270deg,#ef68ff,transparent) right bottom/22% 2px,
+    linear-gradient(to top,#ef68ff,transparent) right bottom/2px 17%;
+  background-repeat:no-repeat;
+}
+html[data-frame=signal] body #folio-frame{border:1px dashed var(--shine)}
+html[data-frame=signal] body #folio-frame::before{border:1px solid var(--seam)}
+html[data-frame=chrome] body #folio-frame{border:3px solid;border-image:linear-gradient(127deg,#f2fbff,#374453 20%,#cad5e8 37%,#34404a 70%,#fcfaee) 1}
+html[data-frame=sumi] body #folio-frame{border:2px solid #ad5747;border-radius:9px}
+html[data-frame=sumi] body #folio-frame::before{border-color:#e1be8780;border-radius:6px}
+html[data-frame=meridian] body #folio-frame{border:1px solid var(--shine)}
+html[data-frame=meridian] body #folio-frame::before{
+  inset:1px;border:0;background:repeating-linear-gradient(90deg,var(--shine) 0 1px,transparent 1px 16px);
+  mask-image:linear-gradient(#000 0 2px,transparent 2px calc(100% - 2px),#000 calc(100% - 2px));
+}
+html[data-frame=etched] body #folio-frame{border:3px double #c3ae80}
+html[data-frame=glass] body #folio-frame{border-radius:12px;border-color:#eee9;box-shadow:inset 0 0 4px #fff3}
+html[data-frame=glass] body #folio-frame::before{border:1px solid #eee3;border-radius:10px}
+html[data-frame=carbon] body #folio-frame{border:2px solid #667483;border-radius:1px}
+html[data-frame=iris] body #folio-frame{border:2px solid #bb9ce3;border-radius:11px}
+html[data-frame=iris] body #folio-frame::before{border:1px dotted #efcdffcc;border-radius:8px}
+html[data-frame=lattice] body #folio-frame{border:3px solid transparent;border-image:repeating-linear-gradient(45deg,var(--brass) 0 4px,#503921 4px 6px) 1}
+html[data-frame=dawn] body #folio-frame{border:2px solid;border-image:linear-gradient(#e9b58c,#ea8188,#8f6e91) 1}
+html[data-frame=pitch] body #folio-frame{border:3px solid #030404;outline:1px solid #9996}
+html:is([data-frame=etched],[data-frame=chrome],[data-frame=carbon],[data-frame=lattice],[data-frame=pitch]) body #folio-frame::before{display:none}
+
+/* Letterpress. Two contrast choices for each of five reading editions. */
+html[data-reading][data-paper] {
+ --quiet-serif:"Literata","Yu Mincho",Georgia,serif;--quiet-type:"IBM Plex Sans","Yu Gothic",system-ui,sans-serif;
+ --folio-ink:var(--snow);--cut:8px;--script:var(--quiet-serif);--metal:var(--shine);
+}
+html[data-reading=light][data-paper]{
+ --edge:#b7bbb5;--ink-wash:#ebeae2;--night:#fbfaf5;--snow:#1b2323;--shine:#145840;--seam:#c6cbc4;
+ --quiet-deep:#f1f1e9;--quiet-card:#fffefb;--quiet-ink:#183f33;
+}
+html[data-reading=dark][data-paper]{
+ --edge:#404948;--ink-wash:#1c2826;--night:#0d1214;--snow:#eeeae2;--shine:#a9efc4;--seam:#354240;
+ --quiet-deep:#121c1c;--quiet-card:#141d1e;--quiet-ink:#ceefdb;
+}
+html[data-reading][data-paper=gothic]{--script:"Cinzel",Georgia,serif;--cut:2px}
+html[data-reading=dark][data-paper=gothic]{--shine:#e3c489;--seam:#635542;--quiet-card:#19191c;--night:#0d0d10;--ink-wash:#2c231d}
+html[data-reading=light][data-paper=gothic]{--shine:#71461e;--seam:#cfc4ae;--ink-wash:#efe9de}
+html[data-reading][data-paper=tablet]{--script:"Crimson Pro","Lora",Georgia,serif;--cut:0}
+html[data-reading=dark][data-paper=tablet]{--night:#191512;--quiet-card:#211c18;--seam:#584e42;--shine:#f6c093;--ink-wash:#32261c}
+html[data-reading=light][data-paper=tablet]{--night:#f3ebdc;--snow:#332819;--quiet-card:#fffaf0;--seam:#c7b69f;--shine:#7f3917;--ink-wash:#e9ddcb}
+html[data-reading][data-paper=wire]{--script:"Space Grotesk",system-ui,sans-serif;--cut:1.7rem}
+html[data-reading=dark][data-paper=wire]{--night:#070a0c;--snow:#f0f4f6;--quiet-card:#101619;--shine:#71c6ff;--seam:#2c3b44;--ink-wash:#142636}
+html[data-reading=light][data-paper=wire]{--night:#fff;--quiet-card:#f6f9fc;--shine:#0064a3;--seam:#c2d4e2;--ink-wash:#ebf6ff}
+html[data-reading][data-paper=mono]{--script:"IBM Plex Mono",monospace;--quiet-type:var(--script);--cut:0}
+html[data-reading=dark][data-paper=mono]{--night:#070d0a;--shine:#61f399;--seam:#25573d;--ink-wash:#0b2116}
+html[data-reading][data-paper] body[data-entrance]{color:var(--snow);background:var(--night)}
+html[data-reading][data-paper] body[data-entrance] #main :is(.hero,.mast){
+  border:0;padding-block-start:clamp(1.7rem,5.5vw,5.1rem);
+  padding-block-end:max(5.25rem,calc(var(--seal-depth,44px) + 64px));border-bottom:1px solid var(--seam);background:none;color:var(--snow)
+}
+html[data-reading][data-paper] body[data-entrance] #main :is(.hero h1#title,.mast h1,.reader-banner h1,h2){
+  font-family:var(--script);font-weight:500;color:var(--snow);text-wrap:balance;text-shadow:none;
+}
+html[data-reading][data-paper] body[data-entrance] #main .hero h1#title span{
+ color:var(--shine);font:600 .44em/1.68 var(--script);letter-spacing:.24em;display:block;margin-bottom:.12em;
+}
+html[data-reading][data-paper=gothic] body #main .hero h1#title{letter-spacing:-.045em}
+html[data-reading][data-paper=tablet] body #main :is(.hero,.mast){border-block-end:4px double var(--seam)}
+html[data-reading][data-paper=tablet] body #main :is(.hero h1#title,.mast h1){font-size:clamp(2.52rem,6.1vw,4.9rem)}
+html[data-reading][data-paper=mono] body #main :is(.hero h1#title,.mast h1){letter-spacing:-.055em}
+html[data-reading][data-paper=wire] body #main :is(.hero h1#title,.mast h1,.reader-banner h1){font-weight:650;letter-spacing:-.045em}
+html[data-reading][data-paper] body #main :is(.hero,.mast) .actions .primary{border-radius:var(--cut);background:var(--shine);color:var(--night)}
+html[data-reading][data-paper] body #main :is(.hero,.mast) .actions .primary:hover{box-shadow:0 0 0 3px var(--night),0 0 0 4px var(--shine)}
+html[data-reading][data-paper] body #main .letterpress{
+  display:flex;flex-wrap:wrap;gap:.38rem;align-items:center;padding-top:1.16rem;margin-block-start:1.2rem;
+  border-block-start:1px solid var(--seam);width:fit-content;max-width:100%;justify-content:flex-start;
+}
+html[data-reading][data-paper] body #main .letterpress span{
+  flex:1 0 100%;color:var(--shine);font:500 .83rem/1.4 var(--quiet-type);letter-spacing:.06em;
+}
+html[data-reading][data-paper] body #main .letterpress button{
+  color:var(--snow);padding:.5rem .8rem;min-height:44px;min-width:44px;cursor:pointer;margin:0;
+  background:transparent;border:1px solid var(--seam);border-radius:var(--cut);clip-path:none;
+  font:400 .98rem/1.28 var(--quiet-type);
+}
+html[data-reading][data-paper] body #main .letterpress button[aria-pressed=true]{
+  background:var(--ink-wash);border-color:var(--shine);color:var(--shine);
+}
+html[data-reading][data-paper] body #main .letterpress button:hover{border-color:var(--shine);text-decoration:underline}
+html[data-reading][data-paper] #main .reader :is(.reader-chapter,.reader-aside,.reader-topic,.note,.guest){background:var(--quiet-card);border-color:var(--seam);border-radius:var(--cut)}
+html[data-reading][data-paper] #main .reader :is(.note p,.note .by,textarea,button,.reader-aside){font-family:var(--quiet-type)}
+html[data-reading][data-paper=wire] #main .reader .note{border-inline:none;border-block-start:0;border-radius:0;background:none}
+html[data-reading][data-paper=tablet] #main .reader .note{border-inline-start:3px double var(--shine);border-radius:0}
+html[data-reading][data-paper=folio] #main .reader .note p{font-family:var(--quiet-serif);line-height:1.76}
+html[data-reading][data-paper] #main .reader .note:focus-within{outline:1px solid var(--shine);outline-offset:2px}
+@media(max-width:47rem){
+  html:not([data-reading])[data-image-fit] body #main :is(.hero,.mast) .scene::before{
+    background:linear-gradient(0deg,var(--night),transparent 19%,transparent 76%,#03080970);
+  }
+  html[data-reading][data-paper] body #main .letterpress button{font-size:.93rem;padding-inline:.67rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  html body dialog.room-sheet[open]{animation:room-open .25s ease-out both}
+  @keyframes room-open{from{opacity:0;transform:perspective(70rem) translateZ(-3.3rem) translateY(8px)}to{opacity:1;transform:none}}
+}
+@media(forced-colors:active){
+  html body #folio-frame{display:none}
+  html body [aria-pressed=true]{outline:2px solid Highlight}
+  html body dialog.theme-picker .r-chips button::after{forced-color-adjust:none}
+}
+
+html:not([data-reading]) body #trial .coin-hero{position:relative;isolation:isolate;overflow:hidden}
+html:not([data-reading]) body #trial .coin-hero::before{
+  content:"";position:absolute;bottom:-2.2rem;inset-inline-end:-2rem;
+  width:11rem;aspect-ratio:1;mask:var(--caw-seal) no-repeat center/contain;
+  background-color:var(--c);opacity:.062;pointer-events:none;z-index:-1;
+}
+html:not([data-reading]) body #trial .coin-cap{border-bottom-color:var(--lf-accent,#39ff77)}
+html:not([data-reading]) #trial .coin-receipt{border-color:var(--lf-accent,#39ff77)}
+html:not([data-reading]) #trial .coin-pick [aria-pressed=true]{box-shadow:0 0 0 1px var(--lf-accent,#39ff77)}
+#trial .coin-cap h2{outline:none}
+html body #trial .coin-row{grid-template-columns:minmax(0,1fr) fit-content(60%);overflow-wrap:anywhere}
+html body #trial .coin-caption{min-width:0}
+
+html[data-theme=blank]:not([data-custom-banner]) body #main :is(.hero,.mast) .scene img[data-scene-art]{display:none}
+html[data-theme=blank]:not([data-custom-banner]) body #gate::before{background-image:none}
+html body[data-entrance] #main :is(.hero,.mast) .scene img[data-personal]{max-height:100%}
+html body .theme-picker .cover-sample #design-preview[hidden]{display:none}
+html:not([data-reading])[data-theme=blank] body #main :is(.hero,.mast) .scene::before{
+  background:linear-gradient(90deg,#04090def,rgba(3,8,16,.82) 30%,#09111c0d 70%,transparent),
+    linear-gradient(0deg,var(--night),transparent 24%);
+}
+@media(max-width:47rem){
+  html:not([data-reading])[data-theme=blank] body #main :is(.hero,.mast) .scene::before{
+    background:linear-gradient(0deg,var(--night),transparent 23%,transparent 83%,#03080955);
+  }
+}
+
+html body #main .letterpress button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+html body .public-reader .r-reason,#language-sheet .r-limits{display:block;font-size:.9rem;line-height:1.47;max-width:50ch;margin:.32em 0}
+html body .public-reader p.r-output{white-space:pre-wrap;unicode-bidi:plaintext}
