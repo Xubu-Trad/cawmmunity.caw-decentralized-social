@@ -1,0 +1,16 @@
+{
+  "scope": "INVENTED_PRACTICE_ONLY",
+  "browserSHA256": "75c7177080806f3c82858f39d0b684853062760e248d9298d4ecc78908e7f03e",
+  "acceptedViews": 135,
+  "rejectedViews": 99,
+  "malformedCLI": 9,
+  "referenceActions": 19,
+  "matchedVaultWholeUnits": 125700,
+  "maximumNames": 64,
+  "maximumActions": 360,
+  "fullLengthRuns": 21,
+  "usesNetwork": false,
+  "realFunds": false,
+  "verifiedOwnership": false,
+  "publicRelease": false
+}
