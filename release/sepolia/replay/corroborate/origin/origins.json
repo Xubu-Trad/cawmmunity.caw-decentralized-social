@@ -1,0 +1,15 @@
+{
+  "schema": "caw/sepolia/origins/1",
+  "network": 11155111,
+  "peers": [
+    {
+      "origin": "https://sepolia.drpc.org",
+      "spki": "3b17dcf31f20a418afd8b6a7754ff557be0fb8787c3cc88e472045bfdc0ec40d"
+    },
+    {
+      "origin": "https://sepolia.rpc.thirdweb.com",
+      "spki": "55df04a178a4a6b4298ce57cc128dedcd76ea484a4528e4b656e2cb9b1c70b3b"
+    }
+  ],
+  "proof": 1
+}

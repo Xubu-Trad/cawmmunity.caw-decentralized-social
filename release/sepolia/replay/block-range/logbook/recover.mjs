@@ -96,10 +96,22 @@ export function programs(proofs,stateRoot,binding){
   return programPairs(proofs,stateRoot,binding).map(p=>p[0]);
 }
 
-export function recover(buffers,{end,tip,binding,points,includeActivity=false,includePrograms=false}){
+export function recover(buffers,options){
+  return replay(buffers,options,false);
+}
+
+// Additional path limited to these two small rehearsals. Ordinary recover()
+// keeps its sixteen-height cap. Reject oversized profiles before retaining views.
+export function allTrialViews(buffers,{end,tip,binding}){
+  need(end===12||end===170,'two rehearsal formats only');
+  const points=Array.from({length:end-4},(_,i)=>i+5);
+  return replay(buffers,{end,tip,binding,points,includeActivity:true},true);
+}
+
+function replay(buffers,{end,tip,binding,points,includeActivity=false,includePrograms=false},full){
   data(tip,32);
   const {blocks,batches,proofs}=unpack(buffers,end);
-  need(Array.isArray(points)&&points.length>0&&points.length<=16&&
+  need(Array.isArray(points)&&points.length>0&&(full||points.length<=16)&&
     points.every((v,i)=>Number.isSafeInteger(v)&&v>=5&&v<=end&&(!i||points[i-1]<v)),'points');
   let wanted=tip,gas=0n,count=0;
   const headers=Array(end),claims=Array(end);
@@ -125,6 +137,8 @@ export function recover(buffers,{end,tip,binding,points,includeActivity=false,in
     for(const [index,row] of rows.entries()){
       need(row.type!=='0x3','blob receipt');
       const social=book.apply(n,row);
+      if(full)need(count<29&&book.names.size<=2&&book.sequence<=3&&book.owners.length<=3&&
+        book.balances.size<=16&&book.actions<=14,'outside custody profile');
       if(includeActivity&&social)
         events.push({height:n,blockHash:claims[i],receiptIndex:index,...social});
       count++;

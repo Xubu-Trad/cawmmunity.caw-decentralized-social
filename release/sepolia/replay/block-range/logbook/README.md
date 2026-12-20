@@ -1,5 +1,7 @@
 # Can an ordinary archive recover a funded username?
 
+[Compare a held account across an outage](CUSTODY.md). Each retained trial now reconstructs 166 post-setup heights from ordinary responses. The offline reader refused a missing transfer and one from the other history. One operator held both histories. Independent custody remains open.
+
 **If both copies are missing the same transfer receipt**, [reconstruct just that receipt from transaction bodies](../eels/GAPS.md). The local example executes through block 20 and verifies the later header links through block 170. It needs the correct earlier transaction bodies, surviving headers and an independently authenticated ending hash.
 
 **If the height labels are gone**, [match the proofs to their blocks and ask only for missing changes](WINDOW.md). Withhold the transferred name’s owner across three blocks and test two forced stops with the producer files inaccessible. The local receiver needed one replacement path.

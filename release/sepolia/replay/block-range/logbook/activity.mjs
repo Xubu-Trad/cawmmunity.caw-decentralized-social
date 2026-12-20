@@ -62,8 +62,8 @@ export function timeline(files,{end,tip,binding},height=end){
   const summary={scope:'LOCAL_RECEIPT_ACTIVITY',height,end,names:v.records.size,counts,
     failedThroughPoint:v.reverted,actionsCreditingDifferentHolderThanWriter:differentRecipient,
     directMatched:true,submissionEnabled:false,privateMessaging:false,...flags};
-  function byName(name){
-    const token=nameKey(name),a=v.records.get(token);
+  function byToken(token){
+    const a=v.records.get(token);
     need(a,'unknown name at height');
     const received=events.filter(e=>e.recipient===token),sent=events.filter(e=>e.actor===token);
     const refs=new Set([...sent,...received].map(e=>e.post).filter(Boolean));
@@ -102,7 +102,8 @@ export function timeline(files,{end,tip,binding},height=end){
     if(program!==binding||p?.blockHash!==block)return {available:false};
     return {available:true,post:{...p}};
   }
-  return {summary,byName:name=>structuredClone(byName(name)),
+  return {summary,byName:name=>structuredClone(byToken(nameKey(name))),
+    byToken:token=>structuredClone(byToken(token)),
     find:q=>structuredClone(find(q)),bookmark,resolveBookmark};
 }
 
