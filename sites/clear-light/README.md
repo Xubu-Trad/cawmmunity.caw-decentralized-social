@@ -2,7 +2,7 @@
 
 A website change for both public readers. No wallet connections, signing, protocol changes, database replacements or new login providers.
 
-[Public versions, guest checks, measured readability and remaining limits](HOSTED.md)
+[Reading 16.1 on both sites](ARRIVAL-HOSTED.md) · [Reading 16 and the account boundary](HOSTED.md)
 
 ## What changed
 

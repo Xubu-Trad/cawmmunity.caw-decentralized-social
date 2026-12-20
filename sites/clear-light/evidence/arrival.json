@@ -1,0 +1,460 @@
+{
+  "source": "49e7332144fea980f93c2a1ed4c06ce95894c1fc",
+  "stamp": "Reading 16.1 · In Clear Light · 49e7332144 · 2026-12-18",
+  "inventorySHA256": "ab11eaa92d446f7fbc8d7082f9833c2bb1e645d224f39b1e845049ed83a71592",
+  "base": "269598db3915c4a3ae12e79e2d8f4f32befe12cc",
+  "published": [
+    {
+      "url": "https://cawmmunity.codes/",
+      "hostingVersion": 36,
+      "rollback": 35,
+      "publishedAt": "2026-12-18T14:45:58.662633+00:00",
+      "hostSource": "77387366c775694ddc3dad8467d89006ac18cb20",
+      "workerSHA256": "6170a0be131be2f5ef25fca3be2b1510cef76e4dfeaeccd08a0c8c1925131765",
+      "status": "succeeded",
+      "audience": "public",
+      "certificates": [
+        {
+          "host": "cawmmunity.codes",
+          "status": "active"
+        },
+        {
+          "host": "www.cawmmunity.codes",
+          "status": "active"
+        }
+      ],
+      "verified": {
+        "domain": "cawmmunity.codes",
+        "time": "2026-12-20T00:10:53.924Z",
+        "stamp": "Reading 16.1 · In Clear Light · 49e7332144 · 2026-12-18",
+        "https": true,
+        "matched": [
+          {
+            "url": "https://cawmmunity.codes/",
+            "sourceSHA256": "0dbd7d347cd740284ea69e254499d98faf0506cf136cffe9382ee45e72c42c49",
+            "bytes": 18802,
+            "byteIdentical": false,
+            "addedChallengeBytes": 1114
+          },
+          {
+            "url": "https://cawmmunity.codes/i-social.js",
+            "sourceSHA256": "8fd49eccebeeb1f3924240c1a43c8df10c5a49cc0f3155ee0ccb6db0d5d308d0",
+            "bytes": 74476,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.codes/reading.css",
+            "sourceSHA256": "e6aac7d637aab5d010cc0b60d0f55be9f461cdb5592858757d8686f6b6fbe799",
+            "bytes": 187349,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          }
+        ],
+        "www": true,
+        "other": {
+          "from": "https://cawmmunity.codes/tech.html",
+          "to": "https://cawmmunity.tech/",
+          "status": 308
+        },
+        "wwwStatus": 308
+      }
+    },
+    {
+      "url": "https://cawmmunity.tech/",
+      "hostingVersion": 33,
+      "rollback": 32,
+      "publishedAt": "2026-12-18T14:47:50.297947+00:00",
+      "hostSource": "9dcbfe0cb6e8a42ac801e57acf7a74a61174164e",
+      "workerSHA256": "26b16efd2ccd4e35df1fc410e35c831675d26aeb005b1b3416706a09a4e80819",
+      "status": "succeeded",
+      "audience": "public",
+      "certificates": [
+        {
+          "host": "cawmmunity.tech",
+          "status": "active"
+        },
+        {
+          "host": "www.cawmmunity.tech",
+          "status": "active"
+        }
+      ],
+      "verified": {
+        "domain": "cawmmunity.tech",
+        "time": "2026-12-20T00:10:56.596Z",
+        "stamp": "Reading 16.1 · In Clear Light · 49e7332144 · 2026-12-18",
+        "https": true,
+        "matched": [
+          {
+            "url": "https://cawmmunity.tech/",
+            "sourceSHA256": "9502b0741b41419dad9c4a8e2bd0826be627375dc46aa6ff294c764be7c34121",
+            "bytes": 19822,
+            "byteIdentical": false,
+            "addedChallengeBytes": 1114
+          },
+          {
+            "url": "https://cawmmunity.tech/i-social.js",
+            "sourceSHA256": "8fd49eccebeeb1f3924240c1a43c8df10c5a49cc0f3155ee0ccb6db0d5d308d0",
+            "bytes": 74476,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.tech/reading.css",
+            "sourceSHA256": "e6aac7d637aab5d010cc0b60d0f55be9f461cdb5592858757d8686f6b6fbe799",
+            "bytes": 187349,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          }
+        ],
+        "www": true,
+        "other": {
+          "from": "https://cawmmunity.tech/codes.html",
+          "to": "https://cawmmunity.codes/",
+          "status": 308
+        },
+        "wwwStatus": 308
+      }
+    }
+  ],
+  "recheckedUTC": "2026-12-20",
+  "public": {
+    "visits": [
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "chromium",
+        "version": "159.0.8154.108",
+        "width": 1440,
+        "height": 900,
+        "frameMeasurements": 11,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "chromium",
+        "version": "159.0.8154.108",
+        "width": 1440,
+        "height": 900,
+        "frameMeasurements": 5,
+        "guestReads": 0,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "chromium",
+        "version": "159.0.4402.55",
+        "width": 1280,
+        "height": 900,
+        "frameMeasurements": 11,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "chromium",
+        "version": "159.0.4402.55",
+        "width": 1280,
+        "height": 900,
+        "frameMeasurements": 5,
+        "guestReads": 0,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "chromium",
+        "version": "159.0.8154.108",
+        "width": 390,
+        "height": 844,
+        "frameMeasurements": 11,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "chromium",
+        "version": "159.0.8154.108",
+        "width": 390,
+        "height": 844,
+        "frameMeasurements": 5,
+        "guestReads": 0,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "chromium",
+        "version": "159.0.8154.108",
+        "width": 820,
+        "height": 1180,
+        "frameMeasurements": 11,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "chromium",
+        "version": "159.0.8154.108",
+        "width": 820,
+        "height": 1180,
+        "frameMeasurements": 5,
+        "guestReads": 0,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "chromium",
+        "version": "159.0.8154.108",
+        "width": 412,
+        "height": 915,
+        "frameMeasurements": 11,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "chromium",
+        "version": "159.0.8154.108",
+        "width": 412,
+        "height": 915,
+        "frameMeasurements": 5,
+        "guestReads": 0,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "webkit",
+        "version": "26.0",
+        "width": 390,
+        "height": 844,
+        "frameMeasurements": 9,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "webkit",
+        "version": "26.0",
+        "width": 390,
+        "height": 844,
+        "frameMeasurements": 3,
+        "guestReads": 0,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "webkit",
+        "version": "26.0",
+        "width": 820,
+        "height": 1180,
+        "frameMeasurements": 9,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "webkit",
+        "version": "26.0",
+        "width": 820,
+        "height": 1180,
+        "frameMeasurements": 3,
+        "guestReads": 0,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "webkit",
+        "version": "26.0",
+        "width": 1180,
+        "height": 820,
+        "frameMeasurements": 9,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "webkit",
+        "version": "26.0",
+        "width": 1180,
+        "height": 820,
+        "frameMeasurements": 3,
+        "guestReads": 0,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "firefox",
+        "version": "146.0.1",
+        "width": 1440,
+        "height": 900,
+        "frameMeasurements": 9,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "firefox",
+        "version": "146.0.1",
+        "width": 1440,
+        "height": 900,
+        "frameMeasurements": 3,
+        "guestReads": 0,
+        "passed": true
+      }
+    ],
+    "regular": [
+      {
+        "browser": "chrome",
+        "pages": [
+          "direct",
+          "reload",
+          "www"
+        ],
+        "allGuest": true
+      },
+      {
+        "browser": "msedge",
+        "pages": [
+          "direct",
+          "reload",
+          "www"
+        ],
+        "allGuest": true
+      }
+    ],
+    "navigation": [
+      {
+        "browser": "chrome",
+        "width": 390,
+        "destination": "journal",
+        "language": "ja",
+        "guestJournal": true,
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "chrome",
+        "width": 390,
+        "destination": "boards",
+        "language": "ja",
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "chrome",
+        "width": 390,
+        "destination": "account-proof",
+        "language": "ja",
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "chrome",
+        "width": 1440,
+        "destination": "journal",
+        "language": "fa",
+        "guestJournal": true,
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "chrome",
+        "width": 1440,
+        "destination": "boards",
+        "language": "fa",
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "chrome",
+        "width": 1440,
+        "destination": "account-proof",
+        "language": "fa",
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "msedge",
+        "width": 390,
+        "destination": "journal",
+        "language": "ja",
+        "guestJournal": true,
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "msedge",
+        "width": 390,
+        "destination": "boards",
+        "language": "ja",
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "msedge",
+        "width": 390,
+        "destination": "account-proof",
+        "language": "ja",
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "msedge",
+        "width": 1440,
+        "destination": "journal",
+        "language": "fa",
+        "guestJournal": true,
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "msedge",
+        "width": 1440,
+        "destination": "boards",
+        "language": "fa",
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "msedge",
+        "width": 1440,
+        "destination": "account-proof",
+        "language": "fa",
+        "headingVisible": true,
+        "back": true
+      }
+    ],
+    "totalGuestReads": 33,
+    "totalFrameMeasurements": 128
+  },
+  "delayedLocal": {
+    "cases": 36,
+    "engines": [
+      "chromium",
+      "webkit",
+      "firefox"
+    ],
+    "presets": [
+      "dream",
+      "vale",
+      "king",
+      "ryoshi",
+      "hunter",
+      "xubu",
+      "punk",
+      "cipher",
+      "eileen",
+      "gilgamesh",
+      "enkidu",
+      "shiba"
+    ],
+    "lang": [
+      "ja",
+      "en",
+      "es",
+      "fa"
+    ],
+    "allStartedAtTop": true
+  },
+  "scope": "Public guest visits in fresh browsers. Mobile dimensions are simulated. Local delayed tests use invented posts. No hosted identity, cross-device, or physical Safari assertion.",
+  "publicProtocol": false
+}
