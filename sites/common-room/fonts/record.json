@@ -1,0 +1,74 @@
+{
+  "atkinson-hyperlegible": {
+    "version": "5.3.1",
+    "integrity": "sha512-esxZKkqE3WrZbMCaOnuFD4wJQZAfB53M2q9KRgAKrE1lQl6ZOyLwfK7sl6Jw/ZWwRnCOF65SY4NksVCAhRXA9Q==",
+    "source": "https://registry.npmjs.org/@fontsource/atkinson-hyperlegible/-/atkinson-hyperlegible-5.3.1.tgz",
+    "digests": {
+      "font-atkinson-hyperlegible.woff2": "d64ba838ef5472bba248620ec4fd8b5aa7cf0db2908e0bb230600caf279ba7bc",
+      "font-atkinson-hyperlegible.txt": "e137caeef2ff7c04fbf87078ad09cf3dcba8a3a58a4aa4e2f399d42c50bc4b18"
+    }
+  },
+  "source-serif-4": {
+    "version": "5.3.2",
+    "integrity": "sha512-HA1ODuOAOy/gNDqPIqzFA9R6d0zmqtpHVBnhZzDBfvWVodYSy57CD0V5hHdduZ+67YV6w10tZqJ2ngrUAwuWKQ==",
+    "source": "https://registry.npmjs.org/@fontsource/source-serif-4/-/source-serif-4-5.3.2.tgz",
+    "digests": {
+      "font-source-serif-4.woff2": "02194deb92d3975dd30e11a3824a1f1db32b48c93654e60560cb81ce8e7b5f95",
+      "font-source-serif-4.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+    }
+  },
+  "literata": {
+    "version": "5.3.1",
+    "integrity": "sha512-qcxAcxa/JMLbPHHGTV759HD3peVXKTB4pnfxnegSz1BbJwFs448zv8ek46nb5xHE349Ms1W0/L2ZmB8dz4OFag==",
+    "source": "https://registry.npmjs.org/@fontsource/literata/-/literata-5.3.1.tgz",
+    "digests": {
+      "font-literata.woff2": "a60c193b55766b68b922e2327e15c2d8c145532f283a27c3411b9c47a8583d18",
+      "font-literata.txt": "9895ebc015226accf416b758ac1ca02a2fb4f83a89d316791ef697c3dc0852aa"
+    }
+  },
+  "ibm-plex-mono": {
+    "version": "5.3.2",
+    "integrity": "sha512-FTiS2Eikv25AeMo5qslJhEAV4VWzREQE37VzgXCd3ekccNCGaegEhJdj+rPTvAIxNbshImF1GzOcLFQR9d6T/w==",
+    "source": "https://registry.npmjs.org/@fontsource/ibm-plex-mono/-/ibm-plex-mono-5.3.2.tgz",
+    "digests": {
+      "font-ibm-plex-mono.woff2": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f",
+      "font-ibm-plex-mono.txt": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f"
+    }
+  },
+  "space-grotesk": {
+    "version": "5.3.1",
+    "integrity": "sha512-z5zh+8Ik923J2wJy51NxiDVcGEV5PAkYCXKJ4PMle6m6A6p4nIYKdTcN+MWxxRvsQG25/8Cg3FzY7gn0V9Xsnw==",
+    "source": "https://registry.npmjs.org/@fontsource/space-grotesk/-/space-grotesk-5.3.1.tgz",
+    "digests": {
+      "font-space-grotesk.woff2": "65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673",
+      "font-space-grotesk.txt": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943"
+    }
+  },
+  "lora": {
+    "version": "5.3.1",
+    "integrity": "sha512-0hXt42iaD/kCVHxBi5Txxc09vHsaAvOAaaFkVNmEYRcrccfdbYyJjBts2A6HjTuD+2MkThQM3O7UVAoIBR3nXg==",
+    "source": "https://registry.npmjs.org/@fontsource/lora/-/lora-5.3.1.tgz",
+    "digests": {
+      "font-lora.woff2": "ac079950fd9885261c0f73d9e87233f31b5427333ce0eb20e26c119458493c40",
+      "font-lora.txt": "948aed765160f7b974105606c21994715a171f89fca48e57bf1e0a23aca0bef1"
+    }
+  },
+  "crimson-pro": {
+    "version": "5.3.1",
+    "integrity": "sha512-8BWpPLZ05un+zPJFj1x85TBY/3jfdZMOtjNCqItpIjOhQ11i4dT+pzvNm7G7eVA3TqtAxEbsQKxiIWPiqmgvmg==",
+    "source": "https://registry.npmjs.org/@fontsource/crimson-pro/-/crimson-pro-5.3.1.tgz",
+    "digests": {
+      "font-crimson-pro.woff2": "d2a3a146387d91b8d476d508849dd1d93a3cbde85d1e0d303e3d5c970726a703",
+      "font-crimson-pro.txt": "a36998c273ee904e6303921fce9da2fe49c96b42cfb0bc1b70de9c3b58546a41"
+    }
+  },
+  "ibm-plex-sans": {
+    "version": "5.3.1",
+    "integrity": "sha512-hoPG0UApEs3Ih291ylTaf0nRsX8XJOC6xixDJrjyycEUtsNaEG7u4d2YSljBtxfeMtyBJYITGZXq2ssa1J4nQA==",
+    "source": "https://registry.npmjs.org/@fontsource/ibm-plex-sans/-/ibm-plex-sans-5.3.1.tgz",
+    "digests": {
+      "font-ibm-plex-sans.woff2": "3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e",
+      "font-ibm-plex-sans.txt": "d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd"
+    }
+  }
+}
