@@ -1,5 +1,7 @@
 # Can an ordinary archive recover a funded username?
 
+**Start with a damaged archive.** [Reassemble receipts held by two incomplete sources](FRAGMENTS.md) even when a single block is split between them. [Recover the storage paths](ADOPTION.md) and choose the username offline. Missing or contradictory input produces no new account statement. The example covers two controlled interruptions, a transfer and a later withdrawal. Separate custody and public finality remain open.
+
 **Recover across an outage.** [Resume missing ordinary storage proofs after the first responder stops](GATHER.md). Recheck both the account and its posts from complementary files in a new offline process. This is a local trial under one operator.
 
 **Collect first, choose offline.** [Request one set of storage paths for every name found in the verified receipts](INVENTORY.md). Check each account, disconnect, then choose either name without contacting the archive again. This small-trial option does not need a builder-supplied role file. It still requires the independently authenticated end and program commitment.

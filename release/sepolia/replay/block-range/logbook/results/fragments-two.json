@@ -1,0 +1,54 @@
+{
+  "scope": "INVENTED_SPLIT_RECEIPTS_AND_PROOFS",
+  "end": 12,
+  "points": [
+    11,
+    12
+  ],
+  "oneOperator": true,
+  "partialSources": 2,
+  "heldAfterDelivery": 0,
+  "receiptServiceRequired": false,
+  "processInterruptions": 2,
+  "privateReads": 8,
+  "refusedReads": 8,
+  "orderChangedResult": false,
+  "writeEnabled": false,
+  "publicReleaseReady": false,
+  "transactionReplay": false,
+  "transactionAssociation": false,
+  "publicFinality": false,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "signingAuthorityRecovered": false,
+  "trials": [
+    {
+      "first": 0,
+      "receipts": 17,
+      "splitAt": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "incompleteReads": 4,
+      "matchedReads": 4,
+      "knownPositionsRequested": 0,
+      "installedFromSavedPieces": true
+    },
+    {
+      "first": 1,
+      "receipts": 17,
+      "splitAt": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "incompleteReads": 4,
+      "matchedReads": 4,
+      "knownPositionsRequested": 0,
+      "installedFromSavedPieces": true
+    }
+  ]
+}

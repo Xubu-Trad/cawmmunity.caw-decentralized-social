@@ -20,7 +20,7 @@ export function file(path){
 // replace a prior entry. An interrupted install can leave an ignored
 // staging file but can never expose a half-written canonical record.
 export function install(dir,key,bytes){
-  need(typeof key==='string'&&/^(?:\.scope|(?:account|receipts|header)-[0-9]{1,4}\.json|storage-[0-9a-f]{64}\.json)$/.test(key),'record name');
+  need(typeof key==='string'&&/^(?:\.scope|(?:account|receipts|header)-[0-9]{1,4}\.json|storage-[0-9a-f]{64}\.json|fragment-[0-9a-f]{64}\.ndjson)$/.test(key),'record name');
   need(bytes.length<=8388608,'record size');
   const dest=join(dir,key);
   if(lstatSync(dest,{throwIfNoEntry:false})){
