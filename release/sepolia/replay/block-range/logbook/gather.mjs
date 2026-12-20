@@ -26,7 +26,7 @@ const decode=(bytes,max)=>{
   need(bytes.length<=max,'input limit');
   return parseBoundedJson(new TextDecoder('utf8',{fatal:true}).decode(bytes),max);
 };
-const marker=({point,end,tip,binding})=>Buffer.from(createHash('sha256')
+export const inventoryMarker=({point,end,tip,binding})=>Buffer.from(createHash('sha256')
   .update(JSON.stringify(['receipt-inventory-v1',point,end,tip,binding])).digest('hex')+'\n');
 
 // This is a local integrity check. The caller must supply independently
@@ -82,7 +82,7 @@ export async function gather(pins,logs,copies,{sources=[],write=false}={}){
   const records=history.views.get(point).records;
   const headers=headerFrames(history,point),root=history.headers[point-1][3];
   const programs=new Map(history.pairs);
-  const scope=marker(pins);
+  const scope=inventoryMarker(pins);
   const dirs=copies.map((path,i)=>storeLocation(path,scope,write&&i===0));
   const parts=[],seen=new Set();
   const stats={disk:0,fetched:0,rounds:0,historySources:report.metrics,proofSources:archives.map(a=>a.metrics)};

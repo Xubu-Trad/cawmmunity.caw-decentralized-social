@@ -6,6 +6,8 @@ This is a read-only tool for the funded local experiments. The public Journal, p
 
 [Continue after the transfer](CONTINUATION.md) to check a new post, wallet deposits, withdrawals, and interrupted private reads at four heights.
 
+[Recover from existing proof files](ADOPTION.md) when two holders have different parts of the same inventory and the original service is offline.
+
 ## What the interruption tests do
 
 The [runnable exercise](gather-check.mjs) uses the invented 12-block chain. Separate receipt sources return disjoint records. After those sources stop, the test starts a local Go fixture built with Geth. It interrupts its own collector with SIGKILL after two storage proofs have reached disk, then stops that fixture. A second instance has only the remaining two role tables. It handles three further proof requests, including the second round for pending earnings. The first directory must remain byte-for-byte unchanged.
