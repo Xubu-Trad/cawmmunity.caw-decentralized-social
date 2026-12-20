@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" data-meta="home.lead" content="Discover CAW, read the Journal and join a conversation. You don’t need a wallet here.">
+  <link rel="canonical" href="https://cawmmunity.tech/">
+  <title>Community.CAW · A Hunter’s Dream</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="journal.css">
+  <link rel="stylesheet" href="intro.css">
+  <link rel="stylesheet" href="scenes.css">
+  <link rel="stylesheet" href="town.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="veil.css">
+  <link rel="stylesheet" href="access.css">
+  <script src="i18n.js" defer></script>
+  <script src="i-tools.js" defer></script>
+  <script src="i-veil.js" defer></script>
+  <script src="i-scenes.js" defer></script>
+  <script src="i-social.js" defer></script>
+  <script src="i-intro.js" defer></script>
+  <script src="i-journal.js" defer></script>
+  <script src="i-motion.js" defer></script>
+  <link rel="stylesheet" href="edition.css">
+  <script src="edition.js" defer></script>
+  <link rel="stylesheet" href="reading.css">
+  <script src="reading.js" defer></script>
+  <meta name="caw-version" content="Reading 16.3 · In Clear Light · 7bb0e68d98 · 2026-12-20">
+</head>
+<body id="top" data-entrance="tech">
+  <a data-msg="nav.skip" href="#main" class="skip">Skip to content</a>
+  <header id="gate" class="wrap" data-dismiss="Close">
+    <a class="brand" href="#top" translate="no">CAWMMUNITY<span>.tech</span></a>
+    <div class="preferences"><div class="language" role="group" data-access="nav.lang" aria-label="Language" translate="no">
+    <button type="button" disabled data-language="en" lang="en" aria-pressed="true">English</button>
+    <button type="button" disabled data-language="ja" lang="ja" aria-pressed="false">日本語</button>
+  </div><button data-msg="nav.theme" hidden id="theme-toggle" aria-haspopup="dialog">Theme</button><button id="plain-toggle" hidden type="button" data-sigil="reading" data-msg="seal.plain">Plain</button></div>
+    <details id="seal">
+      <summary data-access="seal.open" aria-label="Open navigation"><span class="crystal" aria-hidden="true"><svg viewBox="-595 -595 1190 1190" fill="currentColor"><circle r="552" fill="none" stroke="currentColor" stroke-width="21"/><path id="threefold" d="M-360 -304L-141 -284Q-80 -280 -40 -329L-69 -442Q0 -452 69 -442L40 -329Q80 -280 141 -284L360 -304L242 -141L152 -132Q94 -126 43 -164L0 -62L-43 -164Q-94 -126 -152 -132L-242 -141Z"/><use href="#threefold" transform="rotate(120)"/><use href="#threefold" transform="rotate(240)"/></svg></span><span class="seal-caption" data-msg="seal.menu">Explore</span></summary>
+      <nav class="destinations" data-access="nav.main" aria-label="Main navigation">
+        <a data-msg="nav.journal" href="#journal" data-sigil="journal" data-place="journal">Journal</a>
+        <a data-msg="gate.boards" href="#boards" data-sigil="boards" data-place="boards">Boards</a>
+        <a data-msg="gate.fees" href="#explore" data-sigil="fees" data-place="explore">Fees</a>
+        <a data-msg="gate.status" href="#status" data-sigil="status" data-place="status">Status</a>
+        <a data-msg="gate.privacy" href="#privacy" data-sigil="privacy" data-place="privacy">Privacy</a>
+        <a data-msg="nav.guide" href="index.html" data-sigil="guide" data-cross class="switch">Developer guide</a>
+      </nav>
+    </details>
+  </header>
+  
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+    <div>
+      <div class="edition-row">
+      <span data-msg="gate.phase" data-sigil="lock">Pre-testnet · CAW payments off</span>
+      <a data-msg="gate.changes" href="#changes" data-sigil="changes">What changed</a>
+    </div>
+      <h1 id="title" lang="en" translate="no"><span>CAW</span> A Hunter’s Dream</h1>
+      <p data-msg="home.lead">Discover CAW, read the Journal and join a conversation. You don’t need a wallet here.</p>
+      <div class="actions"><a data-msg="home.enter" href="#journal" class="primary">Read the Journal</a><a data-msg="home.ask" href="#journal/general">Questions &amp; ideas</a></div>
+      <div class="hero-meta"><span data-msg="home.guest">Read without signing in. Sign in to post publicly.</span> <button data-msg="nav.intro" id="replay-intro" type="button" hidden>Replay opening</button></div>
+    </div><figure class="scene">
+    <img data-scene-art src="tech-vale.webp" fetchpriority="high" alt="A moonlit path through white flowers leads to a workshop with glowing windows.">
+    <figcaption translate="no" lang="en">The Moonlit Vale</figcaption>
+  </figure>
+  </section>
+  <div class="wrap early" id="shortcuts" hidden></div>
+  <details class="availability" data-surface="journal"><summary><span class="seal-icon" aria-hidden="true"><i></i></span><span class="availability-lead"><b data-msg="globe.phase">Pre-testnet preview</b><span data-msg="globe.off">Public CAW transactions are off.</span></span><span class="availability-open"><span data-msg="globe.explore">What can I do here?</span></span></summary><div class="availability-body"><div class="access-columns"><div class="access-note"><strong data-msg="globe.available">Available now</strong><p data-msg="globe.hosted">Read the public Journal and Boards. Sign in to post or reply for free.</p><a href="#journal"><span data-msg="home.enter">Read the Journal</span></a></div><div class="access-note"><strong data-msg="globe.example">Example only</strong><p data-msg="globe.examples">Try different fees. The calculator moves no tokens.</p><a href="#explore"><span data-msg="nav.fees">Fee examples</span></a></div><div class="access-note"><strong data-msg="globe.readOnly">Read only</strong><p data-msg="globe.proofOnly">The Ledger checks a Sepolia ETH proof on this device. It cannot sign or send a transaction.</p><a href="ledger.html" data-cross><span data-msg="edition.ledger">Hunter’s Ledger</span></a></div></div><div class="access-locked"><strong data-msg="globe.locked">Locked</strong><p data-msg="globe.reason">The public testnet is on hold. These actions need a separate release after independent review.</p><ul><li data-msg="globe.walletOps">Connect a wallet or claim test CAW</li><li data-msg="globe.namesOps">Register or transfer a username NFT with funds</li><li data-msg="globe.fundOps">Deposit, withdraw, stake or unstake</li><li data-msg="globe.socialOps">Pay for posts, likes, reCAWs or follows on-chain</li><li data-msg="globe.relayOps">Sponsor gas, sign or broadcast a transaction</li></ul></div></div></details>
+  <section class="welcome" id="welcome">
+    <div><div data-msg="nav.first" class="eyebrow">First steps</div><h2 data-msg="home.welcome">Where to begin</h2><p data-msg="home.first">The Journal shows everyone’s public posts. Boards collect them by topic. Try General discussion for a first question or a hello.</p><a data-msg="nav.general" href="#journal/general">General discussion</a></div><div>
+    <label data-msg="home.look" for="reading-mode">Reading view</label>
+    <select id="reading-mode"><option data-msg="home.art" value="art">Illustrated</option><option data-msg="home.light" value="light">Plain light</option><option data-msg="home.dark" value="dark">Plain dark</option></select>
+    <p data-msg="home.mode">Plain views hide the art and skip the opening. Preferences stay in this browser when storage is available.</p> <a data-msg="nav.privacy" href="#privacy">Privacy &amp; leaving</a>
+  </div>
+  </section>
+  <section id="project" class="access-pair">
+    <div><h2 data-msg="home.what">What is CAW?</h2><p data-msg="home.goal">CAW is a proposal for a social network where you can keep your username and history when you change apps. This website hosts the Journal separately. It does not register NFT usernames or move tokens.</p><a data-msg="nav.source" href="https://github.com/cawdevelopment/manifesto/blob/main/README.md">Read the manifesto (English)</a></div><div id="status" class="access-card"><p class="gate-context"><span data-msg="gate.version">Website update</span> <bdi dir="ltr" translate="no">Reading 16.3 · In Clear Light · 7bb0e68d98 · 2026-12-20</bdi></p>
+    <div data-msg="home.status" class="eyebrow">Sepolia testnet · Preparation on hold</div> <p data-msg="home.statusDetail">Public testing hasn’t started. All 14 decisions are still open. None of the 12 public checks has run. You don’t need a wallet, deposit or payment here.</p>
+  </div>
+  </section>
+  <details class="access-detail">
+    <summary data-msg="home.more">How the proposed network would work</summary>
+    <section id="explore" class="access-pair">
+    <div><h2 data-msg="edition.where">Where does the CAW go?</h2><p data-msg="fees.example">Example only. Posting on this site is free. These are proposed fees in test CAW for a separate network.</p><p data-msg="fees.rule">This example uses the appendix split. The main text proposes paying the full like and reCAW fees to the original author. The split has not been decided.</p><a data-msg="decision.link" href="decisions.html#q05">Explore the 14 open questions</a></div>
+    <fieldset class="receipt fees" aria-describedby="fee-hint">
+      <legend data-msg="fees.actions" class="sr-only">Social actions</legend>
+        <p data-msg="gate.practice" class="practice">Example only · Posting here is free</p>
+      <div class="between"><strong data-msg="fees.actions">Social actions</strong><span data-msg="fees.test" class="tag">Test CAW</span></div>
+      <p data-msg="fees.hint" id="fee-hint">Choose each action once. Registration and network gas are separate.</p>
+      <div class="choices">
+      <label><input type="checkbox" name="post" checked> <span data-msg="fees.post">Post</span> <b translate="no">5,000</b></label>
+      <label><input type="checkbox" name="like" checked> <span data-msg="feed.like">Like</span> <b translate="no">2,000</b></label>
+      <label><input type="checkbox" name="recaw"> <span data-msg="fees.recaw">reCAW</span> <b translate="no">4,000</b></label>
+      <label><input type="checkbox" name="follow"> <span data-msg="feed.follow">Follow</span> <b translate="no">30,000</b></label>
+      </div>
+      <output aria-live="polite">
+        <span class="between"><span data-msg="fees.creators">Authors and followed accounts</span> <b id="direct" translate="no"></b></span>
+        <span class="between"><span data-msg="fees.stakers">Other stakers</span> <b id="pool" translate="no"></b></span>
+        <span class="between"><span data-msg="fees.total">Total in test CAW</span> <b id="total" translate="no"></b></span>
+      </output>
+    </fieldset>
+  </section>
+    <section id="receipts" class="access-pair">
+      <div><h2 data-msg="fees.name">Who owns a name?</h2><p data-msg="fees.owner">The current owner controls the username NFT. A transfer does not make them the original author of past posts. A name on this website does not prove NFT ownership.</p><details class="transfer-questions"><summary data-msg="globe.account">Before you transfer a name</summary><dl><dt data-msg="globe.who">Who will receive it?</dt><dd data-msg="globe.whoText">Check the full recipient address. The person controlling that address will control the name.</dd>
+<dt data-msg="globe.what">What goes with it?</dt><dd data-msg="globe.whatText">The username NFT carries control of available credit, stake and unpaid rewards. Don’t add lifetime earnings again. The funded trial excludes private messages.</dd>
+<dt data-msg="globe.keep">What stays yours?</dt><dd data-msg="globe.keepText">Your separate wallet assets stay with you. The original author remains on the record.</dd>
+<dt data-msg="globe.vary">Can the amount change?</dt><dd data-msg="globe.varyText">Yes. A reward or withdrawal can change the amount before execution. The trial signature covers control of the account, without fixing its value.</dd>
+<dt data-msg="globe.undo">Can you undo it?</dt><dd data-msg="globe.undoText">Once final, you cannot reverse the transfer yourself. Getting the name back requires a new transfer by its new owner.</dd></dl><a data-msg="globe.proofs" href="decisions.html#q10">Technical details and evidence</a></details><a data-msg="guide.money" href="index.html#account-proof" data-cross>Before you sign</a></div>
+      <div><h2 data-msg="fees.receipt">Why compare two records?</h2><p data-msg="fees.chain">An older record may come from a chain that was later replaced. Check the finalized chain before relying on any balance.</p><a data-msg="fees.original" href="reference.html#receipts">See the comparison (English)</a></div>
+    </section>
+  </details>
+  <section id="privacy" class="access-pair">
+    <div><div data-msg="nav.privacy" class="eyebrow">Privacy &amp; leaving</div> <h2 data-msg="privacy.heading">Before you sign in</h2>
+      <p data-msg="globe.privacy">You can read without signing in. Choose a nickname to take part.</p><p data-msg="privacy.public">Anyone can read, copy or share your profile, photos, posts and replies. Every board is public, including Whispers. Do not post secrets or recovery codes.</p><details><summary data-msg="globe.details">How we handle sign-in information</summary><p data-msg="privacy.signin">When you sign in, ChatGPT may share your name and email with this service for authentication. The Journal doesn’t add them to your public profile. It recognizes you by a hash of your sign-in ID. We haven’t verified everything the host or ChatGPT keeps.</p><p data-msg="privacy.identity">A nickname doesn’t guarantee anonymity. Only your original ChatGPT sign-in opens this profile. A website handle gives no rights over a username NFT or funds.</p></details> <a data-msg="privacy.browse" href="#journal">Continue reading without signing in</a></div>
+    <div><h2 data-msg="privacy.exit">Save a copy or leave</h2> <p data-msg="globe.leave">Download a copy before deleting your profile. Deletion is permanent. Other people’s copies can remain.</p><details><summary data-msg="globe.exit">What deletion removes and what can remain</summary><p data-msg="privacy.export">In My profile, download your data before deleting. The JSON file includes your profile, posts, replies, images, captions, reactions and follows. Keep the file private. Automatic import is unavailable.</p> <p data-msg="privacy.delete">Signing out keeps your data. Deleting this website profile removes its sign-in link, bio, picture, posts, images, reactions and follows from the active Journal. The name becomes available again. A marker can remain so other people’s replies stay visible.</p>
+      <p data-msg="privacy.limits">Deletion cannot erase other people’s copies or blockchain records. The retention period for host logs and backups is unverified. Active records stay until removed.</p> <p data-msg="privacy.disconnect">Sign out separately. This site cannot delete your ChatGPT account or revoke its permissions. Check ChatGPT account settings for connection controls. Clear site data in your browser to remove local preferences.</p></details> <a data-msg="privacy.profile" href="#journal/profile">Open My profile</a></div>
+  </section>
+  <section id="contribute" class="access-pair">
+    <div><p data-msg="nav.preview">Translations are drafts. Please tell us if anything is unclear.</p><a data-msg="nav.report" href="#journal/general">Send feedback in General discussion</a></div>
+    <div><a data-msg="home.technical" href="reference.html">Original technical reference &amp; tools (English)</a></div>
+  </section>
+    <a class="passage" href="index.html">
+      <img alt="" src="codes-vale.webp">
+      <span data-msg="nav.guide" class="eyebrow">Developer guide</span>
+      <span data-msg="home.explore">Explore the proposal</span> <span aria-hidden="true">→</span>
+    </a>
+  </main>
+  <section class="wrap" id="changes" aria-labelledby="change-heading">
+    <h2 data-msg="gate.news" id="change-heading">Updates to this site</h2>
+    <div class="stamp" translate="no"><bdi dir="ltr">Reading 16.3 · In Clear Light · 7bb0e68d98 · 2026-12-20</bdi></div>
+    <p data-msg="gate.newsTech">Jump to the free Journal, Boards, fee example or release status from any topic. All hosted boards, including Whispers, are public. Your website profile is separate from an NFT.</p>
+    
+    <p data-msg="gate.how">In the public review, include the page, version, device, language and what went wrong. Leave out personal details, addresses and private files.</p>
+    <div class="field-links">
+      <a data-msg="gate.gallery" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/75c13a2a298929e7d0fa0d54e4270da1c501af7d/sites/reader-review/gallery/README.md">Preview gallery</a>
+      <a data-msg="gate.help" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/75c13a2a298929e7d0fa0d54e4270da1c501af7d/sites/reading/TRANSLATING.md">Help with translation</a>
+      <a data-msg="gate.report" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/97">Report a problem</a>
+      <a data-msg="gate.back" href="#top">Back to top</a>
+    </div>
+  </section>
+  <footer class="wrap">
+    <a data-msg="nav.first" href="#welcome">First steps</a> <a data-msg="nav.privacy" href="#privacy">Privacy &amp; leaving</a> <a data-msg="guide.repo" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social">Source code (English)</a> <a data-msg="guide.top" href="#top">Back to top</a>
+  </footer>
+  <dialog id="caw-intro" data-access="theme.opening" aria-label="CAW opening sequence">
+    <canvas aria-hidden="true"></canvas>
+    <div class="language" role="group" data-access="nav.lang" aria-label="Language" translate="no">
+    <button type="button" disabled data-language="en" lang="en" aria-pressed="true">English</button>
+    <button type="button" disabled data-language="ja" lang="ja" aria-pressed="false">日本語</button>
+  </div>
+    <button id="intro-audio" type="button" aria-pressed="false">Sound on</button>
+    <button type="button" id="plain-intro" data-msg="home.dark">Plain dark</button>
+    <button data-msg="theme.skip" id="skip-intro" type="button" autofocus>Skip opening</button>
+  </dialog>
+</body>
+</html>

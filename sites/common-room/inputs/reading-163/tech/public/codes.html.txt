@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; worker-src 'self'; connect-src https://lodestar-sepolia.chainsafe.io https://ethereum-sepolia-rpc.publicnode.com https://rpc.sepolia.ethpandaops.io https://sepolia.gateway.tenderly.co; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://cawmmunity.codes/">
+  <meta name="description" data-meta="guide.lead" content="Try the app on your own device, check a transaction or compare the rules still being discussed.">
+  <title>Community.CAW · Developer guide</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="town.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="veil.css">
+  <link rel="stylesheet" href="access.css">
+  <script src="i18n.js" defer></script>
+  <script src="i-tools.js" defer></script>
+  <script src="i-veil.js" defer></script>
+  <script src="i-social.js" defer></script>
+  <script src="i-motion.js" defer></script>
+  <link rel="stylesheet" href="edition.css">
+  <script src="edition.js" defer></script>
+  <link rel="stylesheet" href="reading.css">
+  <script src="reading.js" defer></script>
+  <meta name="caw-version" content="Reading 16.3 · In Clear Light · 7bb0e68d98 · 2026-12-20">
+</head>
+<body id="top" data-entrance="codes" class="docs">
+  <a data-msg="nav.skip" href="#main" class="skip">Skip to content</a>
+  <header id="gate" class="wrap" data-dismiss="Close">
+    <a class="brand" href="#top" translate="no">CAWMMUNITY<span>.codes</span></a>
+    <div class="preferences"><div class="language" role="group" data-access="nav.lang" aria-label="Language" translate="no">
+    <button type="button" disabled data-language="en" lang="en" aria-pressed="true">English</button>
+    <button type="button" disabled data-language="ja" lang="ja" aria-pressed="false">日本語</button>
+  </div><button data-msg="nav.theme" hidden id="theme-toggle" aria-haspopup="dialog">Theme</button><button id="plain-toggle" hidden type="button" data-sigil="reading" data-msg="seal.plain">Plain</button></div>
+    <details id="seal">
+      <summary data-access="seal.open" aria-label="Open navigation"><span class="crystal" aria-hidden="true"><svg viewBox="-595 -595 1190 1190" fill="currentColor"><circle r="552" fill="none" stroke="currentColor" stroke-width="21"/><path id="threefold" d="M-360 -304L-141 -284Q-80 -280 -40 -329L-69 -442Q0 -452 69 -442L40 -329Q80 -280 141 -284L360 -304L242 -141L152 -132Q94 -126 43 -164L0 -62L-43 -164Q-94 -126 -152 -132L-242 -141Z"/><use href="#threefold" transform="rotate(120)"/><use href="#threefold" transform="rotate(240)"/></svg></span><span class="seal-caption" data-msg="seal.menu">Explore</span></summary>
+      <nav class="destinations" data-access="nav.main" aria-label="Main navigation">
+        <a data-msg="gate.project" href="index.html#top" data-sigil="project" data-cross class="switch">Project</a>
+        <a data-msg="nav.journal" href="index.html#journal" data-sigil="journal" data-cross>Journal</a>
+        <a data-msg="gate.boards" href="index.html#boards" data-sigil="boards" data-cross>Boards</a>
+        <a data-msg="gate.release" href="#release" data-sigil="release" data-place="release">Sepolia</a>
+        <a data-msg="gate.glossary" href="#words" data-sigil="glossary" data-place="words">Glossary</a>
+        <a data-msg="gate.proof" href="#account-proof" data-sigil="proof" data-place="account-proof">Proofs</a>
+        <a data-msg="gate.source" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/research/deployment-bound-sepolia" data-sigil="source">GitHub</a>
+      </nav>
+    </details>
+  </header>
+  
+  <main id="main" class="wrap">
+    <div class="mast">
+    <div class="edition-row">
+      <span data-msg="gate.phase" data-sigil="lock">Pre-testnet · CAW payments off</span>
+      <a data-msg="gate.changes" href="#changes" data-sigil="changes">What changed</a>
+    </div><h1 data-msg="nav.guide">Developer guide</h1><p data-msg="guide.lead">Try the app on your own device, check a transaction or compare the rules still being discussed.</p>
+    <div class="actions"><a data-msg="guide.start" href="#quickstart" class="primary">Start locally</a><a data-msg="guide.receipt" href="#verify">Check a receipt</a><a data-msg="guide.keys" href="#words">Words you’ll see</a></div>
+    <figure class="scene">
+    <img data-scene-art src="codes-vale.webp" fetchpriority="high" alt="A lantern-lined stairway climbs to a cathedral beneath a green moon.">
+    <figcaption translate="no" lang="en">The Moonlit Vale</figcaption>
+  </figure>
+  </div>
+  <div class="wrap early" id="shortcuts" hidden></div>
+  <details class="availability" data-surface="guide"><summary><span class="seal-icon" aria-hidden="true"><i></i></span><span class="availability-lead"><b data-msg="globe.phase">Pre-testnet preview</b><span data-msg="globe.off">Public CAW transactions are off.</span></span><span class="availability-open"><span data-msg="globe.explore">What can I do here?</span></span></summary><div class="availability-body"><div class="access-columns"><div class="access-note"><strong data-msg="globe.available">Available now</strong><p data-msg="globe.guideNow">Compare the proposed rules and check the evidence. You can read without a wallet.</p><a href="decisions.html#q01" data-cross><span data-msg="decision.link">Explore the 14 open questions</span></a></div><div class="access-note"><strong data-msg="globe.example">Example only</strong><p data-msg="globe.examples">Try different fees. The calculator moves no tokens.</p><a href="tech.html#explore" data-cross><span data-msg="nav.fees">Fee examples</span></a></div><div class="access-note"><strong data-msg="globe.readOnly">Read only</strong><p data-msg="globe.proofOnly">The Ledger checks a Sepolia ETH proof on this device. It cannot sign or send a transaction.</p><a href="ledger.html" data-cross><span data-msg="edition.ledger">Hunter’s Ledger</span></a></div></div><div class="access-locked"><strong data-msg="globe.locked">Locked</strong><p data-msg="globe.reason">The public testnet is on hold. These actions need a separate release after independent review.</p><ul><li data-msg="globe.walletOps">Connect a wallet or claim test CAW</li><li data-msg="globe.namesOps">Register or transfer a username NFT with funds</li><li data-msg="globe.fundOps">Deposit, withdraw, stake or unstake</li><li data-msg="globe.socialOps">Pay for posts, likes, reCAWs or follows on-chain</li><li data-msg="globe.relayOps">Sponsor gas, sign or broadcast a transaction</li></ul></div></div></details>
+  <section class="welcome" id="quickstart">
+    <div><h2 data-msg="guide.plan">How to take part</h2><p data-msg="guide.read">The public Journal is for conversation. You can read without signing in. Testing contracts requires a separate local setup. Use disposable test accounts only.</p><a data-msg="nav.general" href="index.html#journal/general" data-cross>General discussion</a></div><div>
+    <label data-msg="home.look" for="reading-mode">Reading view</label>
+    <select id="reading-mode"><option data-msg="home.art" value="art">Illustrated</option><option data-msg="home.light" value="light">Plain light</option><option data-msg="home.dark" value="dark">Plain dark</option></select>
+    <p data-msg="home.mode">Plain views hide the art and skip the opening. Preferences stay in this browser when storage is available.</p> <a data-msg="nav.privacy" href="index.html#privacy" data-cross>Privacy &amp; leaving</a>
+  </div>
+  </section>
+  <section class="access-pair" id="architecture">
+    <div><h2 data-msg="guide.start">Start locally</h2><p data-msg="guide.run">The local social app uses Linux, Node.js 24.20.0 and Anvil on chain 1337. Follow the pinned setup and dependency versions before starting it. Do not send real funds.</p><a data-msg="guide.commands" href="technical.html#architecture">Setup and commands (English)</a></div>
+    <div id="release"><p class="gate-context"><span data-msg="gate.version">Website update</span> <bdi dir="ltr" translate="no">Reading 16.3 · In Clear Light · 7bb0e68d98 · 2026-12-20</bdi></p><div id="status" class="access-card">
+    <div data-msg="home.status" class="eyebrow">Sepolia testnet · Preparation on hold</div> <p data-msg="home.statusDetail">Public testing hasn’t started. All 14 decisions are still open. None of the 12 public checks has run. You don’t need a wallet, deposit or payment here.</p>
+  </div></div>
+  </section>
+  <section id="evidence" class="access-pair">
+    <div id="account-proof"><h2 data-msg="guide.money">Before you sign</h2><p data-msg="guide.preflight">Check the network, contract address, operation, recipient, amount, fees and deadline against your original request. If any check is missing or the details differ, stop. A relay can pay gas while a CAW fee still applies.</p><p data-msg="guide.transfer">Transferring a username NFT can also transfer available credit, stake and unpaid rewards. Rewards may change after your last check. Lifetime totals are historical figures. Never add them to the amount being transferred.</p><details class="transfer-questions"><summary data-msg="globe.account">Before you transfer a name</summary><dl><dt data-msg="globe.who">Who will receive it?</dt><dd data-msg="globe.whoText">Check the full recipient address. The person controlling that address will control the name.</dd>
+<dt data-msg="globe.what">What goes with it?</dt><dd data-msg="globe.whatText">The username NFT carries control of available credit, stake and unpaid rewards. Don’t add lifetime earnings again. The funded trial excludes private messages.</dd>
+<dt data-msg="globe.keep">What stays yours?</dt><dd data-msg="globe.keepText">Your separate wallet assets stay with you. The original author remains on the record.</dd>
+<dt data-msg="globe.vary">Can the amount change?</dt><dd data-msg="globe.varyText">Yes. A reward or withdrawal can change the amount before execution. The trial signature covers control of the account, without fixing its value.</dd>
+<dt data-msg="globe.undo">Can you undo it?</dt><dd data-msg="globe.undoText">Once final, you cannot reverse the transfer yourself. Getting the name back requires a new transfer by its new owner.</dd></dl><a data-msg="globe.proofs" href="decisions.html#q10">Technical details and evidence</a></details><a data-msg="nav.fees" href="index.html#explore" data-cross>Fee examples</a></div>
+    <div id="verify"><h2 data-msg="guide.verification">What has been verified?</h2><p data-msg="guide.limit">A receipt shows the result of a particular transaction. To check balances you also need the account state before and after it. A matching archive alone cannot prove you started from a trusted checkpoint.</p><p data-msg="guide.sample">Two historical Sepolia blocks are available for comparison. They contain no verified public CAW deployment. If a response is missing, check the original transaction before sending anything again.</p>
+      <a data-msg="guide.source" href="technical.html#evidence">How to reproduce the checks (English)</a></div>
+  </section>
+  <section id="sources" class="access-pair">
+    <div><h2 data-msg="guide.rules">Questions still under discussion</h2><p data-msg="guide.rulesBody">All 14 choices are still open. For example, where should registration fees go? Who should receive the fees for likes and reCAWs? Compare the proposal and trial, then share your view.</p><a data-msg="decision.link" href="decisions.html#q01">Explore the 14 open questions</a></div>
+    <div id="review"><h2 data-msg="guide.review">Share a finding</h2><p data-msg="guide.reviewBody">Include the version, steps, expected result and actual result. Leave out private keys, recovery codes, private messages and identifying details.</p><a data-msg="nav.general" href="index.html#journal/general" data-cross>General discussion</a></div>
+  </section>
+  <details id="words" class="access-detail"><summary data-msg="guide.keys">Words you’ll see</summary>
+    <dl class="access-dictionary"><div translate="no"><dt lang="en">CAW</dt><dd lang="ja">CAW（構想上のトークン）</dd></div>
+<div translate="no"><dt lang="en">reCAW</dt><dd lang="ja">リポスト（reCAW）</dd></div>
+<div translate="no"><dt lang="en">Username NFT</dt><dd lang="ja">ユーザー名NFT</dd></div>
+<div translate="no"><dt lang="en">Wallet</dt><dd lang="ja">ウォレット</dd></div>
+<div translate="no"><dt lang="en">Account owner</dt><dd lang="ja">アカウントの所有者</dd></div>
+<div translate="no"><dt lang="en">Current owner</dt><dd lang="ja">現在の所有者</dd></div>
+<div translate="no"><dt lang="en">Original author</dt><dd lang="ja">元の投稿者</dd></div>
+<div translate="no"><dt lang="en">Staking</dt><dd lang="ja">ステーキング（トークンを預けること）</dd></div>
+<div translate="no"><dt lang="en">Gas</dt><dd lang="ja">ガス（処理に必要な計算量）</dd></div>
+<div translate="no"><dt lang="en">Gasless</dt><dd lang="ja">ガス代の直接負担なし（他の手数料は別）</dd></div>
+<div translate="no"><dt lang="en">Transaction</dt><dd lang="ja">取引</dd></div>
+<div translate="no"><dt lang="en">Finality</dt><dd lang="ja">ファイナリティ（取引の確定）</dd></div>
+<div translate="no"><dt lang="en">Verification</dt><dd lang="ja">検証</dd></div>
+<div translate="no"><dt lang="en">Registration</dt><dd lang="ja">登録</dd></div>
+<div translate="no"><dt lang="en">Transfer of a username</dt><dd lang="ja">ユーザー名の譲渡</dd></div>
+<div translate="no"><dt lang="en">Withdrawal</dt><dd lang="ja">出金</dd></div>
+<div translate="no"><dt lang="en">Encrypted direct messages</dt><dd lang="ja">暗号化されたダイレクトメッセージ</dd></div>
+<div translate="no"><dt lang="en">Public boards</dt><dd lang="ja">公開掲示板</dd></div>
+<div translate="no"><dt lang="en">Hosted Journal</dt><dd lang="ja">サイトの公開投稿サービス</dd></div>
+<div translate="no"><dt lang="en">Blockchain</dt><dd lang="ja">ブロックチェーン</dd></div>
+<div translate="no"><dt lang="en">Testnet</dt><dd lang="ja">テストネット</dd></div>
+<div translate="no"><dt lang="en">Deployer</dt><dd lang="ja">コントラクトを公開した人</dd></div>
+<div translate="no"><dt lang="en">Renunciation</dt><dd lang="ja">管理権限の放棄</dd></div>
+<div translate="no"><dt lang="en">Decentralization</dt><dd lang="ja">分散化</dd></div>
+<div translate="no"><dt lang="en">Anonymity</dt><dd lang="ja">匿名性</dd></div>
+<div translate="no"><dt lang="en">Pseudonymity</dt><dd lang="ja">仮名性（仮名で活動すること）</dd></div></dl>
+  </details>
+  <section id="rehearsal" class="access-pair">
+    <div><h2 data-msg="guide.tools">Original tools and evidence</h2> <p data-msg="guide.host">Advanced tools are in English. An online check can reveal your IP address and the requested block to an external service. The guide itself requests no wallet access.</p> <a data-msg="home.technical" href="technical.html">Original technical reference &amp; tools (English)</a></div>
+    <div><p data-msg="nav.preview">Translations are drafts. Please tell us if anything is unclear.</p> <a data-msg="nav.report" href="index.html#journal/general" data-cross>Send feedback in General discussion</a></div>
+  </section>
+    <a class="passage" href="index.html#journal">
+      <img alt="" src="tech-vale.webp">
+      <span data-msg="nav.journal" class="eyebrow">Journal</span>
+      <span data-msg="guide.home">Visit the community</span> <span aria-hidden="true">→</span>
+    </a>
+  </main>
+  <section class="wrap" id="changes" aria-labelledby="change-heading">
+    <h2 data-msg="gate.news" id="change-heading">Updates to this site</h2>
+    <div class="stamp" translate="no"><bdi dir="ltr">Reading 16.3 · In Clear Light · 7bb0e68d98 · 2026-12-20</bdi></div>
+    <p data-msg="gate.newsGuide">Open the glossary or find the read-only proof tools from the top of the guide. You can read without signing in. The fee calculator uses examples only.</p>
+    
+    <p data-msg="gate.how">In the public review, include the page, version, device, language and what went wrong. Leave out personal details, addresses and private files.</p>
+    <div class="field-links">
+      <a data-msg="gate.gallery" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/75c13a2a298929e7d0fa0d54e4270da1c501af7d/sites/reader-review/gallery/README.md">Preview gallery</a>
+      <a data-msg="gate.help" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/75c13a2a298929e7d0fa0d54e4270da1c501af7d/sites/reading/TRANSLATING.md">Help with translation</a>
+      <a data-msg="gate.report" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/97">Report a problem</a>
+      <a data-msg="gate.back" href="#top">Back to top</a>
+    </div>
+  </section>
+  <footer class="wrap">
+    <a data-msg="nav.first" href="index.html#welcome" data-cross>First steps</a> <a data-msg="nav.privacy" href="index.html#privacy" data-cross>Privacy &amp; leaving</a> <a data-msg="guide.repo" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social">Source code (English)</a> <a data-msg="guide.top" href="#top">Back to top</a>
+  </footer>
+  
+</body>
+</html>

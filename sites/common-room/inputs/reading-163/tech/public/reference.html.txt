@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Explore CAW, A Hunter’s Dream. Read the public Journal, browse the Boards and join the conversation without a wallet.">
+  <link rel="canonical" href="https://cawmmunity.tech/">
+  <title>community.CAW · A Hunter’s Dream</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="journal.css">
+  <link rel="stylesheet" href="intro.css">
+  <link rel="stylesheet" href="scenes.css">
+  <link rel="stylesheet" href="town.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="veil.css">
+  <link rel="stylesheet" href="lantern.css">
+  <script src="tools.js" defer></script>
+  <script src="veil.js" defer></script>
+  <script src="lantern.js" defer></script>
+  <script src="scenes.js" defer></script>
+  <script src="social.js" defer></script>
+  <script src="intro.js" defer></script>
+  <script src="journal.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="brand" href="#top">cawmmunity<span>.tech</span></a>
+    <nav aria-label="Main">
+      <a href="#journal">Journal</a>
+      <a href="#boards">Boards</a>
+      <a href="#explore">Fees</a>
+      <a href="#status">Status</a>
+      <a class="switch" href="codes.html">Developer guide</a>
+    </nav>
+    <button hidden id="theme-toggle" aria-haspopup="dialog">Theme</button>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <div class="kicker">The Journal <span>✦</span> Public alpha</div>
+        <h1 id="title"><span>CAW</span> A Hunter’s Dream</h1>
+        <p>Read without signing in. Ask a first question, share an idea or just say hello. No wallet or coding experience needed.</p>
+        <div class="actions">
+          <a class="primary" href="#journal">Enter the Journal</a>
+          <a href="#boards">Explore the Boards</a>
+        </div>
+        <div class="hero-meta">
+          <a href="https://github.com/cawdevelopment/manifesto/blob/main/README.md">Read the manifesto</a>
+          <button id="replay-intro" type="button" hidden>Replay intro</button>
+        </div>
+      </div>
+      <figure class="scene">
+        <img data-scene-art src="tech-vale.webp" fetchpriority="high" alt="A moonlit path through white flowers leads to the warm windows of a hilltop workshop.">
+        <figcaption>The Moonlit Vale</figcaption>
+      </figure>
+    </section>
+
+    <section class="welcome" id="welcome">
+      <div><div class="eyebrow">New here?</div>
+        <h2>Pull up a chair</h2>
+        <p>Try “What does keeping my name mean?” or “I’d like to help translate a page.” The Journal collects everyone's public posts. Boards group them by subject.</p>
+        <a href="#journal/general">General discussion, questions &amp; feedback →</a>
+      </div>
+      <div><label for="reading-mode">Reading view</label>
+        <select id="reading-mode"><option value="art">Illustrated</option><option value="light">Plain light</option><option value="dark">Plain dark</option></select>
+        <p>Plain views hide decorative art and skip the intro on your next visit. This choice stays in this browser.</p>
+        <a href="#privacy">Privacy &amp; leaving the Journal</a>
+      </div>
+    </section>
+    <section class="welcome" id="privacy" tabindex="-1">
+      <div><div class="eyebrow">Community.CAW · Hosted Journal</div>
+        <h2>Before you sign in</h2>
+        <p>Anyone can read, copy and share your profile, pictures, posts and replies. Even Whispers is public here. You can <a href="#journal">keep reading signed out</a>.</p>
+        <p>We use ChatGPT to let people post without a wallet. The sign-in screen may ask to share your name and email. The Journal database stores a hash of your provider ID to recognize you, alongside your website profile, posts, reactions and follows. It does not save your sign-in name or email as account fields.</p>
+        <p>This host and provider still handle sign-in. Another provider cannot open your profile today. Website names are separate from NFT usernames.</p>
+      </div>
+      <div><h3>Take a copy or leave</h3>
+        <p>In <a href="#journal/profile">My profile</a>, download your data as JSON before deleting. The file includes your profile, posts, replies, images, captions, reactions and who you follow. There is no automatic import yet.</p>
+        <p>Signing out keeps your data. We keep active records until removed. Deleting your website profile clears its sign-in link, bio, portrait, posts, reactions and follow connections. Your name becomes available again. Anonymous markers keep other people's replies in place.</p>
+        <p>Deletion cannot recall copies. We have no verified retention period for host backups or logs. Sign out separately. This site cannot revoke ChatGPT permissions or delete your ChatGPT account. Check the provider’s account settings for available connection controls. Clear site data in your browser to remove local preferences.</p>
+      </div>
+    </section>
+
+    <section class="split" id="explore" aria-labelledby="explore-title">
+      <div>
+        <div class="eyebrow">01 &nbsp; / &nbsp; Fee calculator</div>
+        <h2 id="explore-title">Where does the CAW go?</h2>
+        <p>Posting here is free. This calculator shows the proposed protocol fees for a future network.</p>
+        <p>Choose a few actions to see how much goes to creators, the accounts you follow and other stakers. This example uses the manifesto’s proposed appendix rates.</p>
+          <p><a href="questions.html#q05">Compare fee splits and open questions →</a></p>
+        <p>For likes and reCAWs, the main text proposes paying the author directly. The community still needs to decide how to split those fees.</p>
+        <a class="more" href="codes.html#sources">Compare the proposals</a>
+      </div>
+      <fieldset class="receipt fees">
+        <legend class="sr-only">Estimate social fees in test CAW</legend>
+        <div class="between"><strong>Social actions</strong><span class="tag">Test CAW</span></div>
+        <p id="fee-hint">Each action counts once. Registration and network gas are separate.</p>
+        <div class="choices">
+          <label><input type="checkbox" name="post" checked> Post <b>5,000</b></label>
+          <label><input type="checkbox" name="like" checked> Like <b>2,000</b></label>
+          <label><input type="checkbox" name="recaw"> reCAW <b>4,000</b></label>
+          <label><input type="checkbox" name="follow"> Follow <b>30,000</b></label>
+        </div>
+        <output aria-live="polite">
+          <span class="between">Authors and accounts <b id="direct"></b></span>
+          <span class="between">Other stakers <b id="pool"></b></span>
+          <span class="between">Total test CAW <b id="total"></b></span>
+        </output>
+        <noscript>For one post and one like, authors receive 1,600 and stakers receive 5,400 test CAW. Enable JavaScript to choose other actions.</noscript>
+      </fieldset>
+    </section>
+    <section class="split" id="receipts" aria-labelledby="receipt-title">
+      <div>
+        <div class="eyebrow">02 &nbsp; / &nbsp; Receipt comparison</div>
+        <h2 id="receipt-title">Follow a post</h2>
+        <p>One signed post turned up in two versions of a local test chain. Switch between the receipts to see who earned the fee.</p>
+        <a class="more" href="codes.html#quickstart">Run the local simulation</a>
+      </div>
+      <fieldset class="receipt histories">
+        <legend class="sr-only">Compare two saved receipts for the same post</legend>
+        <div class="between">
+          <strong>@hunter01</strong>
+          <span class="tag">Test chain · Block 35</span>
+        </div>
+        <blockquote>“post before branch replacement”</blockquote>
+        <input class="sr-only" type="radio" name="history" id="original" checked>
+        <label for="original">Original receipt</label>
+        <input class="sr-only" type="radio" name="history" id="replay">
+        <label for="replay">Replay receipt</label>
+        <div class="payout" aria-live="polite">
+          <div class="original">
+            <div class="bar"></div>
+            <div class="between"><span>Staker A <b>5,000 CAW</b></span><span>Staker B <b>0 CAW</b></span></div>
+            <p>Two withdrawals went through before the post. One staker earned the full fee.</p>
+          </div>
+          <div class="replay">
+            <div class="bar"></div>
+            <div class="between"><span>Staker A <b>2,000 CAW</b></span><span>Staker B <b>3,000 CAW</b></span></div>
+            <p>The withdrawals failed in this history. Both stakers shared the same 5,000 CAW fee.</p>
+          </div>
+        </div>
+        <a href="codes.html#evidence">Check the saved evidence</a>
+      </fieldset>
+    </section>
+
+    <section class="split" id="project" aria-labelledby="project-title">
+      <div>
+        <div class="eyebrow">03 &nbsp; / &nbsp; The project</div>
+        <h2 id="project-title">Who owns a name?</h2>
+      </div>
+      <div class="prose">
+        <p>The CAW manifesto proposes a social network where a transferable token represents your username. Its holder controls the account. Different sites can display the same public history and choose how to moderate it.</p>
+        <p>community.CAW is an independent attempt to build that system. The recovered <a href="https://github.com/Xubu-Trad/caw-lab/blob/canon/layers/R2-020_hex_transposition/MESSAGE.md">R2 message</a> calls for open development, community review and release by agreement. Our aim is for others to keep the network running even if the original builders leave.</p>
+      </div>
+    </section>
+
+    <section class="split" id="status" aria-labelledby="status-title">
+      <div>
+        <div class="eyebrow">04 &nbsp; / &nbsp; Project status</div>
+        <h2 id="status-title">Road to Sepolia</h2>
+        <p>The public testnet is still in preparation. Mainnet release and community acceptance remain open.</p>
+        <a class="more" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/research/deployment-bound-sepolia/release/sepolia/README.md">Review the Sepolia plan</a>
+      </div>
+      <div>
+        <details open>
+          <summary>What can I try today?</summary>
+          <p>Read the <a href="#journal">public Journal</a> or browse <a href="#boards">the Boards</a>. Sign in with ChatGPT to choose a website name, post pictures and reply. No wallet or CAW is required. A website name does not reserve an NFT username.</p>
+          <p>For a walkthrough, open the <a href="#journal/samples">fictional sample feed</a>. Developers can <a href="codes.html#architecture">run the local app</a> to try NFT transfers and staking with test tokens.</p>
+        </details>
+        <details>
+          <summary>When can I try the public testnet?</summary>
+          <p>There’s no launch date yet. The planned address is <strong>testnet.cawmmunity.tech</strong>. Before public testing, the contracts and test token need review, deployment and independent checks.</p>
+        </details>
+        <details>
+          <summary>Could another operator run it?</summary>
+          <p>A second local node replayed 134 signed transactions and matched all 132 blocks. Both ran under one operator. <a href="codes.html#rehearsal">Review the local evidence</a> and see what independent operators still need to check.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="split" id="contribute" aria-labelledby="contribute-title">
+      <div>
+        <div class="eyebrow">05 &nbsp; / &nbsp; Contribute</div>
+        <h2 id="contribute-title">Join the review</h2>
+      </div>
+      <div>
+        <p>Test a receipt, improve a setup step or compare a proposed rule with the manifesto. Include the version you used, what you expected and what actually happened.</p>
+        <div class="actions">
+          <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues">Find an issue</a>
+          <a href="codes.html#review">Review guide</a>
+        </div>
+      </div>
+    </section>
+    <a class="passage" href="codes.html#rehearsal">
+      <img src="codes-vale.webp" alt="">
+      <span class="eyebrow">Developer guide</span>
+      Trace a post across two nodes <span aria-hidden="true">→</span>
+    </a>
+  </main>
+  <footer class="wrap">
+    <span>cawmmunity.tech</span>
+    <a href="#project">Project</a>
+    <a href="#contribute">Contribute</a>
+    <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/research/deployment-bound-sepolia">Source on GitHub</a>
+    <a href="#top">Back to top</a>
+  </footer>
+  <dialog id="caw-intro" aria-label="CAW opening sequence">
+    <canvas aria-hidden="true"></canvas>
+    <button id="intro-audio" type="button" aria-pressed="false">Sound on</button>
+    <button id="skip-intro" type="button" autofocus>Skip intro</button>
+  </dialog>
+</body>
+</html>

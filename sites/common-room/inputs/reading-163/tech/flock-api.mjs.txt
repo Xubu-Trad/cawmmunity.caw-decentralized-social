@@ -1,0 +1,587 @@
+// Shared by the browser, Worker and offline tests. Readers never fetch arbitrary
+// URLs. Local attachments have one public byte representation, no filenames,
+// EXIF, ID3 or page-provided MIME dispatch. Limits are exact, inclusive bytes.
+function journalMedia() {
+  const budget=896*1024;
+  const types=Object.freeze({jpg:'image/jpeg',gif:'image/gif',wav:'audio/wav',mp4:'video/mp4'});
+  const check=ok=>{ if(!ok)throw Error('Invalid media.'); };
+  const str=(a,i,n)=>String.fromCharCode(...a.subarray(i,i+n));
+  function base64(bytes) {
+    let text='';
+    for(let i=0;i<bytes.length;i+=8192)text+=str(bytes,i,8192);
+    return btoa(text);
+  }
+  function bytes(data){
+    check(typeof data==='string' && data.length && data.length<=4*Math.ceil(budget/3) && data.length%4===0);
+    const decoded=atob(data);
+    check(decoded.length<=budget && btoa(decoded)===data);
+    const a=new Uint8Array(decoded.length);
+    for(let i=0;i<decoded.length;i++)a[i]=decoded.charCodeAt(i);
+    return a;
+  }
+  // A raw CIDv1 names one exact attachment. No upload to an IPFS node is
+  // implied. Anyone can retain and compare the same bytes independently.
+  async function cid(a) {
+    check(a instanceof Uint8Array && a.length>0 && a.length<=budget);
+    const sum=new Uint8Array(await crypto.subtle.digest('SHA-256',a));
+    const alphabet='abcdefghijklmnopqrstuvwxyz234567';
+    let id='b',word=0,bits=0;
+    for(const byte of [1,0x55,0x12,32,...sum]) {
+      word=(word<<8)|byte;
+      bits+=8;
+      while(bits>=5){bits-=5;id+=alphabet[(word>>>bits)&31];}
+    }
+    if(bits)id+=alphabet[(word<<(5-bits))&31];
+    return id;
+  }
+  function gif(src){
+    const u=i=>src[i]|src[i+1]<<8;
+    const width=u(6),height=u(8),area=width*height;
+    check(['GIF87a','GIF89a'].includes(str(src,0,6)) && width && height && width<=1024 && height<=1024);
+    const table=i=>src[i]&128?3<<(1+(src[i]&7)):0;
+    let i=13+table(10),frames=0,ticks=0,written=0,blocks=0,gce=false;
+    const dst=new Uint8Array(src.length);
+    const take=until=>{
+      check(until<=src.length && until>=i);
+      dst.set(src.subarray(i,until),written);written+=until-i;i=until;
+    };
+    const header=i;
+    i=0;take(header);
+    function chunks(){
+      let j=i;
+      while(j<src.length && src[j]){
+        check(++blocks<=20000);
+        j+=1+src[j];
+      }
+      check(j<src.length);
+      return j+1;
+    }
+    let loop=false;
+    while(i<src.length&&src[i]!==0x3b){
+      check(++blocks<=20000);
+      if(src[i]===33){
+        const label=src[i+1];
+        if(label===0xf9){
+          check(!gce && i+8<src.length && src[i+2]===4 && src[i+7]===0 && !(src[i+3]&0xe2) && ((src[i+3]>>2)&7)<=3);
+          const delay=Math.max(5,u(i+4));
+          ticks+=delay;
+          const at=written;
+          take(i+8);
+          dst[at+4]=delay&255;dst[at+5]=delay>>8;
+          gce=true;
+        }else if(label===0xff && !loop && !frames && src[i+2]===11 &&
+          str(src,i+3,11)==='NETSCAPE2.0' && src[i+14]===3 && src[i+15]===1 && src[i+18]===0){
+          loop=true;
+          take(i+19);
+        }else{
+          // Comments and extension metadata are never republished.
+          check(label===0xfe || label===0xff);
+          i+=2;i=chunks();
+        }
+        continue;
+      }
+      check(src[i]===44 && i+11<src.length && !(src[i+9]&24) && ++frames<=140 && area*frames<=20000000);
+      const w=u(i+5),h=u(i+7);
+      check(w && h && u(i+1)+w<=width && u(i+3)+h<=height && (table(10)||table(i+9)));
+      const size=i+10+table(i+9);
+      check(size+2<src.length && src[size]>=2 && src[size]<=8 && src[size+1]>0);
+      if(!gce)ticks+=10;
+      gce=false;
+      take(size+1);
+      take(chunks());
+    }
+    check(frames>0 && !gce && i===src.length-1 && src[i]===0x3b && ticks<=3000);
+    take(i+1);
+    return {data:dst.slice(0,written),width,height,frames,ms:frames>1?ticks*10:0};
+  }
+  // Browser resampling produces mono 16-bit PCM, 22.05 kHz. Exactly two
+  // chunks, no metadata, secondary streams, URLs or executable containers.
+  function wav(a){
+    const v=new DataView(a.buffer,a.byteOffset,a.length),u=i=>v.getUint32(i,true),h=i=>v.getUint16(i,true);
+    check(a.length>=46 && a.length%2===0 && str(a,0,4)==='RIFF' && u(4)===a.length-8 &&
+      str(a,8,8)==='WAVEfmt ' && u(16)===16 && h(20)===1 && h(22)===1 && u(24)===22050 &&
+      u(28)===44100 && h(32)===2 && h(34)===16 && str(a,36,4)==='data' && u(40)===a.length-44 && u(40)<=20*44100);
+    return {data:a,ms:Math.ceil(1000*u(40)/44100)};
+  }
+  function voice(samples) {
+    check(samples instanceof Float32Array && samples.length>0 && samples.length<=20*22050);
+    const a=new Uint8Array(44+samples.length*2),v=new DataView(a.buffer);
+    const write=(i,name)=>{for(const c of name)a[i++]=c.charCodeAt(0);};
+    const d=(i,n)=>v.setUint32(i,n,true),h=(i,n)=>v.setUint16(i,n,true);
+    write(0,'RIFF');d(4,a.length-8);write(8,'WAVEfmt ');d(16,16);h(20,1);h(22,1);
+    d(24,22050);d(28,44100);h(32,2);h(34,16);write(36,'data');d(40,2*samples.length);
+    samples.forEach((s,i)=>v.setInt16(44+i*2,Math.round(Math.max(-1,Math.min(1,s))*32767),true));
+    return a;
+  }
+  // A conservative progressive MP4 subset. No playlists, encrypted,
+  // fragmented, virtual, subtitle, URL-based or multiple-angle tracks.
+  // Validate byte ranges before release. Browser decoders still decide
+  // codec support. This is a container check, not a bitstream decoder.
+  function mp4(a) {
+    const v=new DataView(a.buffer,a.byteOffset,a.length),u=i=>v.getUint32(i),h=i=>v.getUint16(i);
+    let count=0;
+    const tag=i=>str(a,i,4);
+    const clean=(start,end)=>{check(start<=end&&end<=a.length);a.fill(0,start,end);};
+    function list(i,end,allowed){
+      const found=new Map();
+      while(i<end){
+        check(++count<=256 && i+8<=end);
+        const size=u(i),name=tag(i+4);
+        check(size>=8 && i+size<=end);
+        if(['free','skip','udta','meta'].includes(name)){
+          // Replace metadata with padding. Chunk offsets stay intact.
+          a.set([102,114,101,101],i+4); clean(i+8,i+size);
+        }else{
+          check(allowed.includes(name) && (!found.has(name)||name==='trak'));
+          const box={p:i+8,end:i+size,len:size-8};
+          if(name==='trak')found.set(name,[...(found.get(name)||[]),box]);
+          else found.set(name,box);
+        }
+        i+=size;
+      }
+      check(i===end);
+      return found;
+    }
+    const get=(map,key,min=0)=>{
+      const b=map.get(key);check(b&&b.len>=min);return b;
+    };
+    const children=(map,key,names)=>{const b=get(map,key,8);return list(b.p,b.end,names);};
+    const head=(map,key,min)=>{
+      const {p}=get(map,key,min);
+      check(a[p]===0);
+      clean(p+4,p+12);
+      return p;
+    };
+    function duration(p) {
+      const scale=u(p+12),n=u(p+16);
+      check(scale>0 && n>0 && n<=scale*31);
+      return Math.ceil(n*1000/scale);
+    }
+    const top=list(0,a.length,['ftyp','moov','mdat']);
+    const type=get(top,'ftyp',8),body=get(top,'mdat',1);
+    check(type.p===8 && type.len<=64 && type.len%4===0 && ['isom','mp42','mp41','avc1','iso2','iso5','iso6','M4V '].includes(tag(8)));
+    const movie=children(top,'moov',['mvhd','trak']);
+    const ms=duration(head(movie,'mvhd',100)),tracks=movie.get('trak');
+    check(ms<=30000 && tracks && tracks.length<=2);
+    let width=0,height=0,sound=false;
+    const ranges=[];
+    for(const entry of tracks){
+      const track=list(entry.p,entry.end,['tkhd','edts','mdia']);
+      head(track,'tkhd',84);
+      if(track.has('edts')){
+        const edits=children(track,'edts',['elst']);
+        const b=get(edits,'elst',8);
+        check(a[b.p]===0 && u(b.p+4)<=3 && b.len===8+12*u(b.p+4));
+      }
+      const media=children(track,'mdia',['mdhd','hdlr','minf']);
+      const clock=head(media,'mdhd',24);
+      duration(clock);
+      const handler=get(media,'hdlr',24),name=tag(handler.p+8),video=name==='vide';
+      clean(handler.p+24,handler.end);
+      check(video?!width:name==='soun'&&!sound);
+      const info=children(media,'minf',[video?'vmhd':'smhd','dinf','stbl']);
+      get(info,video?'vmhd':'smhd',8);
+      const refs=children(info,'dinf',['dref']);
+      const ref=get(refs,'dref',20);
+      check(ref.len===20 && u(ref.p)===0 && u(ref.p+4)===1 && u(ref.p+8)===12 &&
+        tag(ref.p+12)==='url ' && u(ref.p+16)===1);
+      const table=children(info,'stbl',['stsd','stts','ctts','stsc','stsz','stco','co64','stss','sdtp','sgpd','sbgp']);
+      const sample=get(table,'stsd',16);
+      check(u(sample.p)===0 && u(sample.p+4)===1);
+      const spec=list(sample.p+8,sample.end,[video?'avc1':'mp4a']);
+      const decoder=get(spec,video?'avc1':'mp4a',video?78:28);
+      const {p,end}=decoder;
+      check(h(p+6)===1);
+      if(video){
+        width=h(p+24);height=h(p+26);
+        check(width && height && width<=1920 && height<=1920 && width*height<=2073600);
+        clean(p+42,p+74);
+        const codec=list(p+78,end,['avcC','pasp','colr','btrt','clap','fiel']);
+        const avc=get(codec,'avcC',7);
+        check(a[avc.p]===1 && avc.len<=4096);
+      }else{
+        check(h(p+8)===0 && [1,2].includes(h(p+16)) && h(p+24)<=48000);
+        const codec=list(p+28,end,['esds','btrt','chan']);
+        const stream=get(codec,'esds',8);
+        check(stream.len<=256);sound=true;
+      }
+      const sizes=get(table,'stsz',12),constant=u(sizes.p+4),n=u(sizes.p+8);
+      check(n>0 && n<=4096 && sizes.len===12+(constant?0:4*n));
+      const array=(name,each)=>{
+        const b=get(table,name,8),length=u(b.p+4);
+        check(length>0 && length<=4096 && b.len===8+length*each);
+        return Array.from({length},(_,i)=>b.p+8+i*each);
+      };
+      let samples=0,elapsed=0;
+      for(const time of array('stts',8)){
+        check(u(time)>0 && u(time+4)>0 && u(time)<=n);
+        samples+=u(time);elapsed+=u(time)*u(time+4);
+      }
+      check(samples===n && elapsed<=u(clock+12)*31);
+      const large=table.has('co64');
+      check(large!==table.has('stco'));
+      const slots=array(large?'co64':'stco',large?8:4);
+      const pattern=array('stsc',12);
+      check(u(pattern[0])===1);
+      for(let i=0;i<pattern.length;i++){
+        const e=pattern[i];
+        check(u(e)<=slots.length && u(e+4)>0 && u(e+8)===1 && (!i||u(e)>u(pattern[i-1])));
+      }
+      let index=0,step=0;
+      for(let k=0;k<slots.length;k++){
+        if(step+1<pattern.length && u(pattern[step+1])===k+1)step++;
+        const m=u(pattern[step]+4);
+        check(m<=n-index && (!large||!u(slots[k])));
+        const from=u(slots[k]+(large?4:0));
+        let stop=from;
+        for(let j=0;j<m;j++){
+          const len=constant||u(sizes.p+12+4*index);
+          index++;
+          check(len>0);
+          stop+=len;
+        }
+        check(from>=body.p && stop<=body.end);
+        ranges.push([from,stop]);
+      }
+      check(index===n);
+    }
+    check(width>0);
+    ranges.sort((x,y)=>x[0]-y[0]);
+    let last=body.p;
+    for(const [from,stop] of ranges){clean(last,from);last=stop;}
+    clean(last,body.end);
+    return {data:a,width,height,ms,sound};
+  }
+  function normalize(kind,a) {
+    check(a instanceof Uint8Array && a.length>0 && a.length<=budget);
+    if(kind==='gif')return gif(a);
+    if(kind==='wav')return wav(a);
+    if(kind==='mp4')return mp4(a.slice());
+    check(false);
+  }
+  async function prepare(kind,a) {
+    const {data,...info}=normalize(kind,a);
+    const label={version:1,kind,bytes:data.length,cid:await cid(data),...info};
+    return {data:base64(data),label};
+  }
+  return Object.freeze({types,budget,base64,bytes,cid,normalize,prepare,voice});
+}
+
+const clips=journalMedia();
+
+// The composer produces single-scan JPEGs. Validate their envelope, dimensions,
+// tables and scan boundaries. Drop metadata, including any EXIF or comments.
+function journalPhoto(data) {
+  if (typeof data !== 'string' || data.length > 305836 || data.length % 4 ||
+      !/^\/9j\/[a-zA-Z0-9+/]+={0,2}$/.test(data)) return null;
+  const src = atob(data);
+  if (src.length > 224 * 1024 || !src.endsWith('\xff\xd9')) return null;
+  const byte = i => src.charCodeAt(i);
+  const word = i => byte(i)*256 + byte(i+1);
+  let image = src.slice(0,2), frame = false, quant = false, huffman = false;
+  let i=2, segments=0;
+  while (i+4 < src.length && ++segments <= 64) {
+    const marker=byte(i+1), length=word(i+2), next=i+2+length;
+    if (byte(i)!==255 || length<2 || next>src.length-2) return null;
+    if (marker===0xc0) {
+      if (frame || length!==17 || byte(i+4)!==8 || byte(i+9)!==3 ||
+          !word(i+5) || word(i+5)>1800 || !word(i+7) || word(i+7)>1800) return null;
+      frame = true;
+    } else if (marker===0xdb) quant = true;
+    else if (marker===0xc4) huffman = true;
+    else if (marker===0xda) {
+      if (!frame || !quant || !huffman || length!==12 || byte(i+4)!==3 || next>=src.length-2) return null;
+      for (let j=next; j<src.length-2; j++) {
+        if (byte(j)!==255) continue;
+        const code=byte(++j);
+        if (code!==0 && (code<0xd0 || code>0xd7)) return null;
+      }
+      return btoa(image+src.slice(i));
+    } else if (marker===0xfe || (marker>=0xe0 && marker<=0xef)) {
+      i=next;
+      continue;
+    } else if (marker!==0xdd) return null;
+    image+=src.slice(i,next);
+    i=next;
+  }
+  return null;
+}
+
+// Public website only. Dispatch supplies the authenticated site visitor id.
+// A web profile is independent of a wallet, an NFT and the protocol's accounting.
+export async function flockAPI(request, db) {
+  const url = new URL(request.url);
+  const headers = {
+    'Cache-Control':'private, no-store, max-age=0', 'CDN-Cache-Control':'no-store',
+    'Vary':'Cookie, X-CAW-View, X-CAW-Request, X-CAW-Page, X-CAW-Context', 'Cross-Origin-Resource-Policy':'same-origin',
+    'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'
+  };
+  const reply = (body, status = 200) => Response.json(body, {status, headers});
+  const fail = (error, status = 400) => reply({error}, status);
+  if (!db) return fail('The shared Journal is unavailable on this mirror.', 503);
+  const sql = (text, ...args) => db.prepare(text).bind(...args);
+  const first = (...args) => sql(...args).first();
+  const run = (...args) => sql(...args).run();
+  const positive = n => Number.isSafeInteger(n) && n > 0;
+  const boards = new Set(('general feed following threads conversation compose profile workshop review crossing archive watch messages before-transfer former-owner pending-recovery shared-history inherited saved handoff-review handoff-receipt handoff-history confirmed attested archive-recovery third-owner flock flight palette custom').split(' '));
+  try {
+    const photo = url.pathname.match(/^\/api\/photo\/([1-9]\d*)\/([0-3])$/);
+    if (photo && request.method==='GET' && positive(Number(photo[1]))) {
+      const index='$['+photo[2]+']';
+      const result = await first("SELECT json_extract(photos,?) AS data,photo_labels FROM notes WHERE id=? AND removed=0",
+        index,Number(photo[1]));
+      if (!result?.data) return fail('Image unavailable.',404);
+      const meta=JSON.parse(result.photo_labels)[Number(photo[2])];
+      const data=clips.bytes(result.data);
+      const picture=typeof meta==='string'||meta?.kind==='jpg';
+      if (!picture && (!meta || !['gif','wav','mp4'].includes(meta.kind)))return fail('Media unavailable.',404);
+      if (typeof meta!=='string' && (meta?.version!==1 || meta.bytes!==data.length || meta.cid!==await clips.cid(data)))
+        return fail('Media unavailable.',404);
+      // Existing photos remain ordinary images. A clip is a download until a
+      // reader deliberately checks its CID and recreates the typed blob.
+      return new Response(data, {headers:{...headers,
+        'Content-Type':picture?'image/jpeg':'application/octet-stream',
+        'Content-Disposition':picture?'inline':'attachment',
+        'Content-Length':String(data.length),
+        'Content-Security-Policy':"default-src 'none'; sandbox"}});
+    }
+    if (url.pathname.startsWith('/api/portrait/')) {
+      const id = Number(url.pathname.split('/')[3]);
+      if (request.method !== 'GET' || !positive(id)) return fail('Unknown portrait.', 404);
+      const profile = await first('SELECT portrait FROM hunters WHERE id=?', id);
+      if (!profile?.portrait) return fail('No portrait.',404);
+      const bytes = Uint8Array.from(atob(profile.portrait), c => c.charCodeAt(0));
+      return new Response(bytes, {headers:{...headers,'Content-Type':'image/jpeg','Content-Security-Policy':"default-src 'none'; sandbox"}});
+    }
+    if (url.pathname !== '/api/flock') return fail('Page not found.',404);
+    // A default read never requests or returns a personalized feed. On the
+    // explicit browser path only Dispatch authenticates. The public number
+    // below is an additional mismatch check, never a credential or lookup.
+    const intent = request.headers.get('X-CAW-View') || 'public';
+    const visit = request.headers.get('X-CAW-Request');
+    const fresh = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(visit);
+    if (fresh) headers['X-CAW-Request'] = visit;
+    if (intent !== 'public' && request.headers.get('X-CAW-Page') !== '16') {
+      headers['X-CAW-Reset']='1';
+      return fail('Refresh your profile first.',409);
+    }
+    if (intent !== 'public' || request.method !== 'GET') {
+      if (intent === 'public' || !fresh || !/^(enter|0|[1-9]\d{0,15})$/.test(intent) ||
+          (intent === 'enter' && request.method !== 'GET') ||
+          (request.headers.has('Sec-Fetch-Site') && request.headers.get('Sec-Fetch-Site') !== 'same-origin'))
+        return fail('Refresh your profile first.', 409);
+    }
+    const user = intent === 'public' ? null : request.headers.get('oai-authenticated-user-id')?.trim();
+    if (intent !== 'public' && !user) return fail('Sign in first.',401);
+    const principal = user && Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
+      new TextEncoder().encode('CAW.web.v1/' + user))), n=>n.toString(16).padStart(2,'0')).join('');
+    // Before a person has a profile, viewer=0 is shared by *all* newcomers.
+    // Detect a provider change even then, before reading a form or querying DB.
+    // This randomized comparison is ephemeral. It is NOT a login or permission.
+    // No stable fingerprint, user id or email goes to the page.
+    if (principal) {
+      const prior=request.headers.get('X-CAW-Context');
+      const opening=intent==='enter';
+      const salt=opening ? crypto.randomUUID() : prior?.slice(0,36);
+      const reject=()=>{
+        headers['X-CAW-Reset']='1';
+        return fail('Refresh your profile first.',409);
+      };
+      if (opening ? prior!==null :
+          !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\.[a-f0-9]{64}$/.test(prior)) return reject();
+      const bytes=new TextEncoder().encode('CAW.Journal.view.1/'+url.origin+'/'+salt+'/'+principal);
+      const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),
+        v=>v.toString(16).padStart(2,'0')).join('');
+      const context=salt+'.'+digest;
+      if(opening)headers['X-CAW-Context']=context;
+      else if (prior!==context) return reject();
+    }
+    const me = principal && await first("SELECT id,name,about,revision,portrait<>'' AS picture FROM hunters WHERE principal=?",principal);
+    const viewer = me?.id || 0;
+    if (intent !== 'public' && intent !== 'enter' && intent !== String(viewer)) {
+      headers['X-CAW-Reset']='1';
+      return fail('Refresh your profile first.',409);
+    }
+    if (request.method === 'GET' && url.searchParams.has('presence'))
+      return reply({signedIn:!!user,viewer});
+    if (request.method === 'GET') {
+      const q = url.searchParams, board = q.get('board'), profile = q.get('profile');
+      const parent = Number(q.get('post') || 0), cursor = Number(q.get('before') || 0);
+      if ((board && !boards.has(board)) || (profile && !/^[a-z0-9]{2,24}$/.test(profile)) ||
+          (cursor !== 0 && !positive(cursor)) || (parent !== 0 && !positive(parent))) return fail('Unknown selection.');
+      const author = profile ? await first("SELECT h.id,name,about,revision,portrait<>'' AS picture," +
+        '(SELECT count(*) FROM flock WHERE author=h.id) AS followers,'+
+        '(SELECT count(*) FROM flock WHERE follower=h.id) AS following,'+
+        'EXISTS(SELECT 1 FROM flock WHERE follower=? AND author=h.id) AS followed FROM hunters h WHERE name=?',viewer,profile) : null;
+      const fields = "SELECT n.id,n.body,n.board,n.parent,n.stamp,n.removed,n.photo_labels,h.name,h.id AS author,h.portrait<>'' AS picture,h.revision,"+
+        '(SELECT count(*) FROM notes WHERE parent=n.id AND removed=0) AS replies,'+
+        "(SELECT count(*) FROM marks WHERE note=n.id AND action='like') AS likes,"+
+        "(SELECT count(*) FROM marks WHERE note=n.id AND action='recaw') AS shares,"+
+        "EXISTS(SELECT 1 FROM marks WHERE note=n.id AND hunter=?1 AND action='like') AS liked,"+
+        "EXISTS(SELECT 1 FROM marks WHERE note=n.id AND hunter=?1 AND action='recaw') AS shared,"+
+        'EXISTS(SELECT 1 FROM flock WHERE follower=?1 AND author=h.id) AS followed '+
+        'FROM notes n JOIN hunters h ON h.id=n.author WHERE ';
+      const clauses=['n.removed=0'], args=[viewer];
+      if (parent) { clauses.push('n.parent=?'); args.push(parent); }
+      if (cursor) { clauses.push('n.id<?'); args.push(cursor); }
+      if (board) { clauses.push('n.board=?'); args.push(board); }
+      if (profile) {
+        clauses.push("(h.name=? OR EXISTS(SELECT 1 FROM marks WHERE hunter=? AND action='recaw' AND note=n.id))");
+        args.push(profile,author?.id || 0);
+      }
+      if (q.has('following')) clauses.push('(h.id IN (SELECT author FROM flock WHERE follower=?1) OR EXISTS '+
+        "(SELECT 1 FROM marks m JOIN flock f ON f.author=m.hunter WHERE f.follower=?1 AND m.action='recaw' AND m.note=n.id))");
+      if (q.has('threads')) clauses.push('EXISTS(SELECT 1 FROM notes r WHERE r.parent=n.id AND r.removed=0)');
+      const result = await sql(fields + clauses.join(' AND ') + ' ORDER BY n.id DESC LIMIT 26', ...args).all();
+      const focus = parent ? await first(fields + 'n.id=?', viewer, parent) : null;
+      const more = result.results.length > 25;
+      const entry = ({photo_labels,...post}) => {
+        const labels=JSON.parse(photo_labels);
+        // An already-open Reading 13 tab requests every caption as an inline
+        // JPEG. Offer only its JPEG prefix. Filtering out a middle clip would
+        // silently renumber the remaining URLs. Preserve the body unchanged.
+        if (!fresh || !request.headers.has('X-CAW-View')) {
+          const photos=[];
+          for (const item of labels) {
+            if (typeof item==='string') photos.push(item);
+            else if (item?.kind==='jpg') photos.push(item.alt);
+            else break;
+          }
+          return {...post,photos};
+        }
+        // Keep old string captions without inventing a digest. A current
+        // reader gets all original indices, never clip bytes on a feed read.
+        return {...post,photos:labels.map(m=>typeof m==='string'?m:m.alt),
+          media:labels.map(m=>typeof m==='string'?null:m)};
+      };
+      return reply({signedIn:Boolean(user),me:me || null,author,focus:focus ? entry(focus) : null,posts:result.results.slice(0,25).map(entry),more});
+    }
+    if (request.method !== 'POST') return fail('Use GET or POST.',405);
+    if (request.headers.get('origin') !== url.origin || request.headers.get('content-type') !== 'application/json')
+      return fail('Please use the website to post.',403);
+    if (!principal) return fail('Sign in first.',401);
+    // Four encoded attachments plus text and descriptions. Count streamed bytes
+    // as well as the declared length, including when the length is unavailable.
+    const limit = 1250000;
+    if (Number(request.headers.get('content-length')) > limit) return fail('File is too large.',413);
+    const reader=request.body?.getReader(), decoder=new TextDecoder();
+    if (!reader) return fail('Missing submission.');
+    let size=0, raw='';
+    for (;;) {
+      const {value,done}=await reader.read();
+      if (done) break;
+      size+=value.byteLength;
+      if (size>limit) {
+        await reader.cancel();
+        return fail('File is too large.',413);
+      }
+      raw+=decoder.decode(value,{stream:true});
+    }
+    raw+=decoder.decode();
+    let data;
+    try { data = JSON.parse(raw); } catch { return fail('Invalid submission.'); }
+    if (!data || typeof data !== 'object') return fail('Invalid submission.');
+    const {action,id} = data;
+    if (size>72000 && (action!=='publish' || !data.photos?.length)) return fail('File is too large.',413);
+    if (action === 'profile') {
+      const {name,about,portrait} = data;
+      if (typeof name !== 'string' || !/^[a-z0-9]{2,24}$/.test(name) ||
+          typeof about !== 'string' || [...about].length > 160) return fail('Use 2–24 lowercase letters or digits and up to 160 characters for your bio.');
+      if (portrait !== null && (typeof portrait !== 'string' || portrait.length > 65536 ||
+          (portrait && (!/^\/9j\/[a-zA-Z0-9+/]{12,}={0,2}$/.test(portrait) || portrait.length%4 !== 0 ||
+           !atob(portrait).endsWith('\xff\xd9'))))) return fail('Use a smaller JPEG portrait.');
+      if (me && me.name !== name) return fail('The profile name stays with this sign-in.');
+      const result = me ? await run('UPDATE hunters SET about=?,portrait=coalesce(?,portrait),revision=revision+1 WHERE id=? AND principal=?',about.trim(),portrait,viewer,principal)
+        : await run('INSERT OR IGNORE INTO hunters(principal,name,about,portrait) VALUES(?,?,?,?)',principal,name,about.trim(),portrait || '');
+      if (!result.meta.changes) return fail('That name is already in use. Choose another.',409);
+      const saved = me || await first('SELECT id FROM hunters WHERE principal=?',principal);
+      if (!saved) return fail('Profile unavailable.',409);
+      return reply({ok:true,viewer:saved.id});
+    }
+    if (!me) return fail('Create your profile first.',409);
+    if (action === 'export') {
+      if (id!==viewer || !Number.isSafeInteger(data.after) || data.after<0)
+        return fail('Refresh your profile first.',409);
+      // One post at a time keeps even four-photo rows within worker limits.
+      const note=await first('SELECT id,body,board,parent,stamp,photos,photo_labels FROM notes WHERE author=? AND id>? AND removed=0 ORDER BY id LIMIT 1',viewer,data.after);
+      if (note) {
+        note.photos=JSON.parse(note.photos);
+        note.photo_labels=JSON.parse(note.photo_labels);
+      }
+      const result={note};
+      if (!data.after) {
+        result.profile=await first('SELECT name,about,portrait FROM hunters WHERE id=? AND principal=?',viewer,principal);
+        if (!result.profile) return fail('Profile unavailable.',409);
+        result.following=(await sql('SELECT name FROM hunters JOIN flock ON hunters.id=flock.author WHERE follower=? ORDER BY name',viewer).all()).results.map(row=>row.name);
+        result.reactions=(await sql('SELECT note,action FROM marks JOIN notes ON notes.id=marks.note WHERE hunter=? AND removed=0 ORDER BY note,action',viewer).all()).results;
+      }
+      return reply(result);
+    }
+    if (action === 'erase') {
+      if (id!==viewer || data.confirm!==me.name) return fail('Type your current website name to confirm.',409);
+      // D1 batch commits all changes together. Never reuse the numeric author
+      // id, so old thread references cannot become a new member's history.
+      const marker='removed-'+crypto.randomUUID();
+      const [changed]=await db.batch([
+        sql("UPDATE hunters SET principal=?,name=?,about='',portrait='',revision=revision+1 WHERE id=? AND principal=?",marker,marker,viewer,principal),
+        sql('DELETE FROM marks WHERE hunter=? OR note IN (SELECT id FROM notes WHERE author=?)',viewer,viewer),
+        sql('DELETE FROM flock WHERE follower=? OR author=?',viewer,viewer),
+        sql("UPDATE notes SET removed=1,body='',photos='[]',photo_labels='[]',request='removed-'||id,stamp=0,board='',parent=NULL WHERE author=?",viewer)
+      ]);
+      return changed.meta.changes ? reply({ok:true}) : fail('Profile unavailable.',409);
+    }
+    if (action === 'publish') {
+      const {body,parent,board,ticket,photos=[]} = data;
+      if (!Array.isArray(photos) || photos.length>4) return fail('Media budget exceeded.');
+      if (typeof body !== 'string' || (!body.trim() && !photos.length) || [...body].length>420 || /[\u0000\ud800-\udfff]/u.test(body) ||
+          !boards.has(board) || typeof ticket !== 'string' || !/^[a-f0-9-]{36}$/.test(ticket)) return fail('Add an image or write up to 420 characters in a valid board.');
+      const images=[], labels=[];
+      let total=0;
+      for (const photo of photos) {
+        if (typeof photo?.alt!=='string' || [...photo.alt].length>240 || /[\u0000\ud800-\udfff]/u.test(photo.alt))
+          return fail('Use up to 240 characters per image description.');
+        try {
+          // Never take a claimed digest, MIME type, caption markup, duration,
+          // dimensions or storage cost from the browser as authority.
+          const alt=photo.alt.trim();
+          if (photo.kind===undefined || photo.kind==='jpg') {
+            const encoded=journalPhoto(photo.data);
+            if (!encoded) return fail('Use a photo prepared by the website. Choose another image and try again.');
+            const bytes=clips.bytes(encoded);
+            images.push(encoded);
+            labels.push({version:1,kind:'jpg',alt,bytes:bytes.length,cid:await clips.cid(bytes)});
+          } else {
+            const canonical=await clips.prepare(photo.kind,clips.bytes(photo.data));
+            images.push(canonical.data);
+            labels.push({...canonical.label,alt});
+          }
+          total+=labels.at(-1).bytes;
+          if(total>clips.budget)return fail('Media budget exceeded.',413);
+        } catch { return fail('Invalid media.'); }
+      }
+      if (parent !== null && (!positive(parent) || !await first('SELECT id FROM notes WHERE id=? AND board=? AND removed=0',parent,board))) return fail('That conversation is unavailable.',409);
+      const now=Date.now();
+      const result=await run('INSERT OR IGNORE INTO notes(author,body,board,parent,stamp,request,photos,photo_labels) SELECT ?,?,?,?,?,?,?,? '+
+        'WHERE EXISTS(SELECT 1 FROM hunters WHERE id=? AND principal=?) AND (SELECT count(*) FROM notes WHERE author=? AND stamp>?) < 12',viewer,body.trim(),board,parent,now,ticket,
+        JSON.stringify(images),JSON.stringify(labels),viewer,principal,viewer,now-60000);
+      if (!result.meta.changes && !await first('SELECT id FROM notes WHERE author=? AND request=?',viewer,ticket)) return fail('Wait a minute before posting again.',429);
+      return reply({ok:true});
+    }
+    if (!positive(id)) return fail('Unknown entry.');
+    if (action === 'remove') {
+      const result = await run("UPDATE notes SET body='',photos='[]',photo_labels='[]',removed=1 WHERE id=? AND author=? AND removed=0",id,viewer);
+      return result.meta.changes ? reply({ok:true}) : fail('Post unavailable.',404);
+    }
+    if (typeof data.on !== 'boolean') return fail('Missing choice.');
+    if (action === 'follow' && id !== viewer) {
+      if (data.on) await run('INSERT OR IGNORE INTO flock SELECT ?,id FROM hunters WHERE id=? AND name NOT LIKE \'removed-%\' AND EXISTS(SELECT 1 FROM hunters WHERE id=? AND principal=?)',viewer,id,viewer,principal);
+      else await run('DELETE FROM flock WHERE follower=? AND author=?',viewer,id);
+    } else if (action === 'like' || action === 'recaw') {
+      if (data.on) await run('INSERT OR IGNORE INTO marks SELECT ?,id,? FROM notes WHERE id=? AND removed=0 AND EXISTS(SELECT 1 FROM hunters WHERE id=? AND principal=?)',viewer,action,id,viewer,principal);
+      else await run('DELETE FROM marks WHERE hunter=? AND note=? AND action=?',viewer,id,action);
+    } else return fail('Unknown action.');
+    return reply({ok:true});
+  } catch {
+    return fail('The Journal could not complete this request. Please refresh and try again.',503);
+  }
+}

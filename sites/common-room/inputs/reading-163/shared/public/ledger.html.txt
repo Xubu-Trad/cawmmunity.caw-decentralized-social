@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Counting House · CAW</title>
+<link href="./ledger.css" rel="stylesheet">
+<script src="./ledger.js" defer></script>
+</head>
+<body>
+<header><a id="backToSite" href="./index.html">Back to the site</a><div class="mast"><span class="word">CAW</span><span>A Hunter’s Dream</span></div><span id="badge">Sepolia · Read only</span></header>
+<main>
+<div class="landscape">
+  <div class="overline">The Moonlit Vale &nbsp; / &nbsp; 01</div>
+  <h1>The Counting House</h1>
+  <p id="scope"></p><noscript>Check a Sepolia ETH balance using a local proof file. No wallet connection, signing or payment.</noscript>
+</div>
+<details class="availability" data-surface="ledger"><summary><span class="seal-icon" aria-hidden="true"><i></i></span><span class="availability-lead"><b data-msg="globe.phase">Pre-testnet preview</b><span data-msg="globe.off">Public CAW transactions are off.</span></span><span class="availability-open"><span data-msg="globe.ledgerTitle">Username account preview</span></span></summary><div class="availability-body"><div class="access-explainer"><h2 data-msg="globe.accountView">What would travel with a name?</h2><p data-msg="globe.accountWhy">No funded account is connected. A dash means unavailable, not zero. The file check below covers Sepolia ETH only.</p><div class="access-columns"><div class="access-note"><strong data-msg="globe.walletOwn">Personal wallet</strong><dl><dt data-msg="globe.walletAsset">Test CAW held directly</dt><dd><span aria-hidden="true">—</span><span class="visually-absent"><span data-msg="globe.unavailable">Unavailable</span></span></dd><dt data-msg="globe.walletGas">Sepolia ETH for gas</dt><dd><span aria-hidden="true">—</span><span class="visually-absent"><span data-msg="globe.unavailable">Unavailable</span></span></dd></dl></div><div class="access-note"><strong data-msg="globe.nameOwn">Username account</strong><dl><dt data-msg="globe.currentName">Username and current owner</dt><dd><span aria-hidden="true">—</span><span class="visually-absent"><span data-msg="globe.unavailable">Unavailable</span></span></dd><dt data-msg="globe.creditLine">Available credit</dt><dd><span aria-hidden="true">—</span><span class="visually-absent"><span data-msg="globe.unavailable">Unavailable</span></span></dd><dt data-msg="globe.stakeLine">Staked principal</dt><dd><span aria-hidden="true">—</span><span class="visually-absent"><span data-msg="globe.unavailable">Unavailable</span></span></dd><dt data-msg="globe.rewardsLine">Unsettled rewards</dt><dd><span aria-hidden="true">—</span><span class="visually-absent"><span data-msg="globe.unavailable">Unavailable</span></span></dd></dl></div><div class="access-note"><strong data-msg="globe.earnedLine">Past earnings</strong><dl><dt data-msg="globe.earningsDirect">Direct earnings to date</dt><dd><span aria-hidden="true">—</span><span class="visually-absent"><span data-msg="globe.unavailable">Unavailable</span></span></dd><dt data-msg="globe.earningsStake">Staking earnings to date</dt><dd><span aria-hidden="true">—</span><span class="visually-absent"><span data-msg="globe.unavailable">Unavailable</span></span></dd></dl></div></div><p data-msg="globe.explains">In the local trial, the name carries its account. Funds in a personal wallet stay there. Staked funds must be unstaked before withdrawal. Never add past earnings to the balance.</p></div><div class="access-locked"><strong data-msg="globe.locked">Locked</strong><p data-msg="globe.reason">The public testnet is on hold. These actions need a separate release after independent review.</p><ul><li data-msg="globe.walletOps">Connect a wallet or claim test CAW</li><li data-msg="globe.namesOps">Register or transfer a username NFT with funds</li><li data-msg="globe.fundOps">Deposit, withdraw, stake or unstake</li><li data-msg="globe.socialOps">Pay for posts, likes, reCAWs or follows on-chain</li><li data-msg="globe.relayOps">Sponsor gas, sign or broadcast a transaction</li></ul></div></div></details>
+<div class="grid" hidden>
+<section id="accountPanel">
+  <div class="overline">Ethereum &nbsp; / &nbsp; 11155111</div>
+  <h2></h2><span hidden id="disconnect"></span><p id="accountHint"></p>
+</section>
+<section id="proofPanel">
+  <div class="overline">Proof of balance</div>
+  <h2>Check a block</h2>
+  <p>Enter a recent Sepolia execution block hash from a finality check you trust. This verifies an account against that block’s state root.</p>
+  <label>Trusted block hash<input id="trusted" placeholder="0x…" autocomplete="off" spellcheck="false"></label>
+  <button id="checkProof" disabled>Verify balance</button>
+  <p id="proof" role="status"></p>
+</section>
+</div>
+<footer>Test assets only <span>◆</span> No mainnet access</footer>
+</main></body></html>

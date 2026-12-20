@@ -1,0 +1,171 @@
+/* The illustration remains in its own unmodified layer. Nothing sits above controls. */
+body {
+  --veil-ink:var(--neon,var(--light,#cbe0ff));
+  --veil-text:var(--shine,color-mix(in srgb,var(--veil-ink) 46%,white));
+  --veil-edge:color-mix(in srgb,var(--veil-ink) 27%,transparent);
+  --veil-light:color-mix(in srgb,var(--veil-ink) 7%,transparent);
+  isolation:isolate;
+}
+.veil-haze {
+  position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:radial-gradient(ellipse at 9% 85%,var(--veil-light),transparent 36%);
+}
+.veil-haze::before,.veil-haze::after {
+  content:"";position:absolute;inset:-8%;
+  background:radial-gradient(ellipse 24% 46% at 88% 28%,var(--veil-light),transparent),
+    radial-gradient(ellipse 44% 15% at 20% 75%,var(--veil-light),transparent);
+}
+.veil-haze::after {
+  background:radial-gradient(circle,var(--veil-ink) .7px,transparent 1.5px) 0 0/103px 91px,
+    radial-gradient(circle,var(--veil-text) .8px,transparent 1.2px) 0 0/167px 147px;
+  mask-image:linear-gradient(90deg,#000,transparent 24%,transparent 82%,#000);
+  opacity:.33;
+}
+html:is([data-reading],[data-veil=off]) .veil-haze,
+html[data-veil=subtle] .veil-haze::after,body[data-caw-surface=wallet] .veil-haze::after {display:none}
+.veil-controls {
+  display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-block:1rem;
+  padding-block:.75rem;border-block:1px solid var(--veil-edge);
+}
+.veil-controls label {flex:1 1 9rem;min-width:0;display:grid;gap:.25rem;font: .9rem/1.45 system-ui;color:inherit;margin:0}
+.veil-controls select {max-width:100%;width:100%;background:var(--night,#0a1411);color:inherit;
+  border:1px solid var(--veil-edge);min-height:44px;padding:.4rem .6rem;font:1rem/1.5 system-ui}
+.veil-controls small {flex:1 0 100%;color:inherit;font-size:.88rem}
+.veil-controls small:empty {display:none}
+html[data-veil-type=book] {--veil-font:Georgia,"Times New Roman",serif}
+html[data-veil-type=sans] {--veil-font:"Trebuchet MS",system-ui,sans-serif}
+html[data-veil-type=type] {--veil-font:ui-monospace,Consolas,monospace}
+html:not([data-veil-type=original],[data-reading]) body :is(.reader,.manual,.veil-reader,[data-caw-surface=wallet] main) :is(p,dd,li,blockquote) {
+  font-family:var(--veil-font); line-height:1.66; overflow-wrap:anywhere
+}
+html:not([data-reading]) .reader :is(.reader-entry,.note) {
+  border:1px solid var(--veil-edge);border-radius:3px 14px 3px 3px;
+  margin-block:0 1.1rem;padding:clamp(.9rem,2.3vw,1.55rem);
+  background:linear-gradient(120deg,var(--veil-light),transparent 70%),color-mix(in srgb,var(--night) 95%,white 5%);
+  box-shadow:inset 0 1px var(--veil-light),0 8px 28px #0003;
+}
+html:not([data-reading]) .reader .reader-thread .reader-entry + .reader-entry {
+  border-inline-start:2px solid var(--veil-ink);
+  background:linear-gradient(90deg,var(--veil-light),transparent);
+}
+.reader :is(.reader-entry,.note):focus-within {outline:1px solid var(--veil-ink);outline-offset:3px}
+.reader .note-actions {padding-top:.7rem;border-top:1px solid var(--veil-edge)}
+.reader :is(.reader-byline,.by) a {font-weight:600;color:var(--veil-text);text-underline-offset:.34em}
+.reader :is(.reader-byline,.by) {min-width:0;gap:.4rem .75rem}
+.reader button.veil-open,.veil-reader button {
+  color:var(--veil-text);border:1px solid var(--veil-edge);border-radius:2px;
+  margin-left:auto;padding:.55rem .75rem;min-height:44px;cursor:pointer;
+  background:var(--veil-light);font: .9rem/1.3 system-ui;
+}
+.veil-reader button:hover,.reader button.veil-open:hover {border-color:var(--veil-text)}
+html:not([data-reading]) .manual :is(pre,details[open]),body[data-caw-surface=wallet] section:focus-within {
+  border-color:var(--veil-edge);box-shadow:inset 2px 0 var(--veil-edge),0 8px 22px #0002
+}
+html:not([data-reading]) .manual section:target>h2 {color:var(--veil-text)}
+.veil-reader {
+  max-width:min(92vw,40rem);padding:clamp(1.2rem,5vw,2.6rem);color:var(--snow);
+  background:linear-gradient(135deg,var(--veil-light),transparent 50%),var(--night);
+  border-color:var(--veil-ink);box-shadow:0 0 42px var(--veil-light),0 30px 110px #000c;
+}
+.veil-reader h2 {margin:.9rem 0;color:var(--veil-text);overflow-wrap:anywhere;font:1.45rem var(--mono)}
+.veil-reader p {font:clamp(1.16rem,3vw,1.5rem)/1.62 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.veil-reader .veil-status {font:.95rem/1.55 system-ui;color:var(--fog);margin-top:1.75rem;border-top:1px solid var(--veil-edge);padding-top:1rem}
+.veil-bar {display:flex;align-items:center;gap:.75rem;justify-content:space-between}
+.veil-bar small {font:.8rem/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+html[data-reading] .veil-reader * {color:var(--snow)}
+@media(prefers-reduced-motion:no-preference){
+  html:is([data-veil=full],[data-veil=subtle]):not([data-reading]):not(:has(dialog[open])) .veil-haze::before {
+    animation:veil-fog 21s ease-in-out infinite alternate
+  }
+  html[data-veil=full]:not([data-reading]):not(:has(dialog[open])) .veil-haze::after {
+    animation:veil-drift 33s linear infinite alternate
+  }
+  html:not([data-veil=off],[data-reading]) :is(.veil-reader,.theme-picker,.photo-viewer)[open] {
+    animation:veil-arrive .24s cubic-bezier(.18,.77,.22,1)
+  }
+  html[data-veil=full]:not([data-reading]) .reader :is(.reader-entry,.note) {
+    transition:box-shadow .22s,border-color .22s,transform .22s
+  }
+  @media(hover:hover){
+    html[data-veil=full]:not([data-reading]) .reader :is(.reader-entry,.note):hover {
+      transform:translateY(-2px);border-color:var(--veil-ink);
+      box-shadow:0 9px 31px var(--veil-light)
+    }
+  }
+}
+@media(max-width:720px){.veil-haze::after {display:none}}
+@media(prefers-reduced-motion:reduce){.veil-haze{display:none}}
+@keyframes veil-fog {from{transform:translate(-5%,2%);opacity:.36}to{transform:translate(5%,-4%);opacity:.94}}
+@keyframes veil-drift {from{transform:translate(0,5%)}to{transform:translate(-2%,-5%)}}
+@keyframes veil-arrive {from{transform:perspective(860px) translateZ(-38px) rotateX(2deg)}to{transform:none}}
+
+/* The reader stays in the native top layer. Glow lives outside the text. */
+html:has(.folio[open]) {overflow:hidden;scrollbar-gutter:stable}
+dialog.folio[open] {
+  --paper:color-mix(in srgb,var(--night) 96%,var(--veil-ink));
+  --rim:color-mix(in srgb,var(--veil-ink) 65%,var(--snow));
+  --gutter:clamp(1rem,4vw,2.1rem);
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  width:min(calc(100% - 2.2rem),42rem);max-height:min(89dvh,55rem);
+  color:var(--snow);padding:0;
+  border:1px solid var(--rim);border-radius:2px 22px;
+  background:linear-gradient(145deg,var(--veil-light),transparent 36%),var(--paper);
+  box-shadow:0 0 0 4px var(--night),0 0 0 5px var(--veil-edge),0 25px 95px #000c,
+    0 0 45px var(--veil-edge),inset 0 0 32px var(--veil-light);
+  overscroll-behavior:contain;
+}
+.folio::backdrop {background:rgb(0 3 9 / .72);backdrop-filter:blur(6px)}
+.folio .veil-bar,.folio-controls {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.75rem var(--gutter);gap:.4rem;flex-wrap:wrap;
+  background:linear-gradient(105deg,var(--veil-light),transparent)
+}
+.folio .veil-bar {border-bottom:1px solid var(--veil-edge);position:relative}
+.folio .veil-bar::after {
+  content:"";position:absolute;width:.6rem;height:.6rem;bottom:0;left:var(--gutter);
+  transform:translate(50% ,50%) rotate(45deg);background:var(--paper);
+  border:1px solid var(--rim);box-shadow:0 0 12px var(--veil-edge)
+}
+.folio .veil-bar small {color:var(--rim);font:600 .86rem/1.4 Cinzel,Georgia,serif;letter-spacing:.085em}
+.folio-page {min-height:0;padding:1.5rem var(--gutter);overflow:auto;overscroll-behavior:contain}
+.folio-page h2 {margin:0;font:600 clamp(1.18rem,2vw,1.55rem)/1.4 var(--mono);color:var(--veil-text)}
+.folio-detail,.folio-context {color:var(--fog);font:.9rem/1.45 system-ui;overflow-wrap:anywhere}
+.folio-page p[dir] {margin:1rem 0 0;font-size:clamp(1.19rem,2.4vw,1.55rem);line-height:1.6}
+.folio-page p.veil-status {margin:.65rem 0 0;padding:0 0 .9rem;border-top:0;border-bottom:1px solid var(--veil-edge);font:.85rem/1.42 system-ui;color:var(--fog)}
+.folio-controls {border-top:1px solid var(--veil-edge)}
+.folio-controls button {margin-left:0;min-width:5rem;padding-inline:.55rem}
+.folio-controls button:disabled {opacity:.65;cursor:default}
+.folio-count {font:.9rem/1.5 var(--mono);color:var(--veil-text)}
+.folio :focus-visible {outline:2px solid var(--rim);outline-offset:-3px}
+.folio button:focus-visible {outline-offset:2px}
+@media (max-width:380px),(max-height:450px) {
+  .folio .veil-bar,.folio-controls {padding-block:.35rem}
+  .folio .veil-bar small {font-size:.72rem;letter-spacing:.04em}
+  .folio-controls button {min-width:0;padding-inline:.5rem}
+  .folio-page {padding-block:1rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  html[data-veil=full]:not([data-reading],[data-motion-paused]) dialog.folio[open] {
+    animation:folio-rise .28s cubic-bezier(.15,.8,.32,1)
+  }
+  html[data-veil=full]:not([data-reading],[data-motion-paused]) dialog.folio[open]::backdrop {
+    animation:folio-dim .2s ease-out
+  }
+}
+@keyframes folio-rise {
+  from {transform:perspective(920px) translate3d(0,12px,-76px) rotateX(4deg);border-color:var(--veil-edge)}
+  to {transform:none;border-color:var(--rim)}
+}
+@keyframes folio-dim {from {opacity:.35}}
+html[data-reading] .folio[open] {background:var(--night);box-shadow:none;border-color:currentColor}
+html[data-reading] .folio .veil-bar::after {display:none}
+@media (forced-colors:active) {
+  dialog.folio[open],.folio button {box-shadow:none;border:1px solid CanvasText}
+  .folio :focus-visible {outline:2px solid Highlight}
+  .folio .veil-bar::after {display:none}
+  .folio-controls button:disabled {color:GrayText;opacity:1}
+}
+@media(max-height:260px) {
+  dialog.folio[open] {display:block}
+  .folio .veil-bar {position:sticky;top:0;background:var(--paper)}
+}

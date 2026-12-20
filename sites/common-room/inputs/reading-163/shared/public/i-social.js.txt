@@ -1,0 +1,1668 @@
+'use strict';
+
+// The web Journal has no token, wallet or relay permissions.
+(() => {
+  if (!(typeof window.cawLanguage?.message==='function' && typeof window.cawLanguage?.bind==='function')) {
+  // A failed return cannot be resumed by reloading the same address.
+  try {
+    sessionStorage.removeItem('caw.journal.return.2');
+    sessionStorage.removeItem('caw.journal.choice.1');
+  } catch {}
+  const clean=new URL(location.href);
+  if(clean.searchParams.has('journal-entry')){
+    clean.searchParams.delete('journal-entry');
+    try { history.replaceState(null,'',clean.href); } catch {}
+  }
+return;}
+// Shared by the browser, Worker and offline tests. Readers never fetch arbitrary
+// URLs. Local attachments have one public byte representation, no filenames,
+// EXIF, ID3 or page-provided MIME dispatch. Limits are exact, inclusive bytes.
+function journalMedia() {
+  const budget=896*1024;
+  const types=Object.freeze({jpg:'image/jpeg',gif:'image/gif',wav:'audio/wav',mp4:'video/mp4'});
+  const check=ok=>{ if(!ok)throw Error('Invalid media.'); };
+  const str=(a,i,n)=>String.fromCharCode(...a.subarray(i,i+n));
+  function base64(bytes) {
+    let text='';
+    for(let i=0;i<bytes.length;i+=8192)text+=str(bytes,i,8192);
+    return btoa(text);
+  }
+  function bytes(data){
+    check(typeof data==='string' && data.length && data.length<=4*Math.ceil(budget/3) && data.length%4===0);
+    const decoded=atob(data);
+    check(decoded.length<=budget && btoa(decoded)===data);
+    const a=new Uint8Array(decoded.length);
+    for(let i=0;i<decoded.length;i++)a[i]=decoded.charCodeAt(i);
+    return a;
+  }
+  // A raw CIDv1 names one exact attachment. No upload to an IPFS node is
+  // implied. Anyone can retain and compare the same bytes independently.
+  async function cid(a) {
+    check(a instanceof Uint8Array && a.length>0 && a.length<=budget);
+    const sum=new Uint8Array(await crypto.subtle.digest('SHA-256',a));
+    const alphabet='abcdefghijklmnopqrstuvwxyz234567';
+    let id='b',word=0,bits=0;
+    for(const byte of [1,0x55,0x12,32,...sum]) {
+      word=(word<<8)|byte;
+      bits+=8;
+      while(bits>=5){bits-=5;id+=alphabet[(word>>>bits)&31];}
+    }
+    if(bits)id+=alphabet[(word<<(5-bits))&31];
+    return id;
+  }
+  function gif(src){
+    const u=i=>src[i]|src[i+1]<<8;
+    const width=u(6),height=u(8),area=width*height;
+    check(['GIF87a','GIF89a'].includes(str(src,0,6)) && width && height && width<=1024 && height<=1024);
+    const table=i=>src[i]&128?3<<(1+(src[i]&7)):0;
+    let i=13+table(10),frames=0,ticks=0,written=0,blocks=0,gce=false;
+    const dst=new Uint8Array(src.length);
+    const take=until=>{
+      check(until<=src.length && until>=i);
+      dst.set(src.subarray(i,until),written);written+=until-i;i=until;
+    };
+    const header=i;
+    i=0;take(header);
+    function chunks(){
+      let j=i;
+      while(j<src.length && src[j]){
+        check(++blocks<=20000);
+        j+=1+src[j];
+      }
+      check(j<src.length);
+      return j+1;
+    }
+    let loop=false;
+    while(i<src.length&&src[i]!==0x3b){
+      check(++blocks<=20000);
+      if(src[i]===33){
+        const label=src[i+1];
+        if(label===0xf9){
+          check(!gce && i+8<src.length && src[i+2]===4 && src[i+7]===0 && !(src[i+3]&0xe2) && ((src[i+3]>>2)&7)<=3);
+          const delay=Math.max(5,u(i+4));
+          ticks+=delay;
+          const at=written;
+          take(i+8);
+          dst[at+4]=delay&255;dst[at+5]=delay>>8;
+          gce=true;
+        }else if(label===0xff && !loop && !frames && src[i+2]===11 &&
+          str(src,i+3,11)==='NETSCAPE2.0' && src[i+14]===3 && src[i+15]===1 && src[i+18]===0){
+          loop=true;
+          take(i+19);
+        }else{
+          // Comments and extension metadata are never republished.
+          check(label===0xfe || label===0xff);
+          i+=2;i=chunks();
+        }
+        continue;
+      }
+      check(src[i]===44 && i+11<src.length && !(src[i+9]&24) && ++frames<=140 && area*frames<=20000000);
+      const w=u(i+5),h=u(i+7);
+      check(w && h && u(i+1)+w<=width && u(i+3)+h<=height && (table(10)||table(i+9)));
+      const size=i+10+table(i+9);
+      check(size+2<src.length && src[size]>=2 && src[size]<=8 && src[size+1]>0);
+      if(!gce)ticks+=10;
+      gce=false;
+      take(size+1);
+      take(chunks());
+    }
+    check(frames>0 && !gce && i===src.length-1 && src[i]===0x3b && ticks<=3000);
+    take(i+1);
+    return {data:dst.slice(0,written),width,height,frames,ms:frames>1?ticks*10:0};
+  }
+  // Browser resampling produces mono 16-bit PCM, 22.05 kHz. Exactly two
+  // chunks, no metadata, secondary streams, URLs or executable containers.
+  function wav(a){
+    const v=new DataView(a.buffer,a.byteOffset,a.length),u=i=>v.getUint32(i,true),h=i=>v.getUint16(i,true);
+    check(a.length>=46 && a.length%2===0 && str(a,0,4)==='RIFF' && u(4)===a.length-8 &&
+      str(a,8,8)==='WAVEfmt ' && u(16)===16 && h(20)===1 && h(22)===1 && u(24)===22050 &&
+      u(28)===44100 && h(32)===2 && h(34)===16 && str(a,36,4)==='data' && u(40)===a.length-44 && u(40)<=20*44100);
+    return {data:a,ms:Math.ceil(1000*u(40)/44100)};
+  }
+  function voice(samples) {
+    check(samples instanceof Float32Array && samples.length>0 && samples.length<=20*22050);
+    const a=new Uint8Array(44+samples.length*2),v=new DataView(a.buffer);
+    const write=(i,name)=>{for(const c of name)a[i++]=c.charCodeAt(0);};
+    const d=(i,n)=>v.setUint32(i,n,true),h=(i,n)=>v.setUint16(i,n,true);
+    write(0,'RIFF');d(4,a.length-8);write(8,'WAVEfmt ');d(16,16);h(20,1);h(22,1);
+    d(24,22050);d(28,44100);h(32,2);h(34,16);write(36,'data');d(40,2*samples.length);
+    samples.forEach((s,i)=>v.setInt16(44+i*2,Math.round(Math.max(-1,Math.min(1,s))*32767),true));
+    return a;
+  }
+  // A conservative progressive MP4 subset. No playlists, encrypted,
+  // fragmented, virtual, subtitle, URL-based or multiple-angle tracks.
+  // Validate byte ranges before release. Browser decoders still decide
+  // codec support. This is a container check, not a bitstream decoder.
+  function mp4(a) {
+    const v=new DataView(a.buffer,a.byteOffset,a.length),u=i=>v.getUint32(i),h=i=>v.getUint16(i);
+    let count=0;
+    const tag=i=>str(a,i,4);
+    const clean=(start,end)=>{check(start<=end&&end<=a.length);a.fill(0,start,end);};
+    function list(i,end,allowed){
+      const found=new Map();
+      while(i<end){
+        check(++count<=256 && i+8<=end);
+        const size=u(i),name=tag(i+4);
+        check(size>=8 && i+size<=end);
+        if(['free','skip','udta','meta'].includes(name)){
+          // Replace metadata with padding. Chunk offsets stay intact.
+          a.set([102,114,101,101],i+4); clean(i+8,i+size);
+        }else{
+          check(allowed.includes(name) && (!found.has(name)||name==='trak'));
+          const box={p:i+8,end:i+size,len:size-8};
+          if(name==='trak')found.set(name,[...(found.get(name)||[]),box]);
+          else found.set(name,box);
+        }
+        i+=size;
+      }
+      check(i===end);
+      return found;
+    }
+    const get=(map,key,min=0)=>{
+      const b=map.get(key);check(b&&b.len>=min);return b;
+    };
+    const children=(map,key,names)=>{const b=get(map,key,8);return list(b.p,b.end,names);};
+    const head=(map,key,min)=>{
+      const {p}=get(map,key,min);
+      check(a[p]===0);
+      clean(p+4,p+12);
+      return p;
+    };
+    function duration(p) {
+      const scale=u(p+12),n=u(p+16);
+      check(scale>0 && n>0 && n<=scale*31);
+      return Math.ceil(n*1000/scale);
+    }
+    const top=list(0,a.length,['ftyp','moov','mdat']);
+    const type=get(top,'ftyp',8),body=get(top,'mdat',1);
+    check(type.p===8 && type.len<=64 && type.len%4===0 && ['isom','mp42','mp41','avc1','iso2','iso5','iso6','M4V '].includes(tag(8)));
+    const movie=children(top,'moov',['mvhd','trak']);
+    const ms=duration(head(movie,'mvhd',100)),tracks=movie.get('trak');
+    check(ms<=30000 && tracks && tracks.length<=2);
+    let width=0,height=0,sound=false;
+    const ranges=[];
+    for(const entry of tracks){
+      const track=list(entry.p,entry.end,['tkhd','edts','mdia']);
+      head(track,'tkhd',84);
+      if(track.has('edts')){
+        const edits=children(track,'edts',['elst']);
+        const b=get(edits,'elst',8);
+        check(a[b.p]===0 && u(b.p+4)<=3 && b.len===8+12*u(b.p+4));
+      }
+      const media=children(track,'mdia',['mdhd','hdlr','minf']);
+      const clock=head(media,'mdhd',24);
+      duration(clock);
+      const handler=get(media,'hdlr',24),name=tag(handler.p+8),video=name==='vide';
+      clean(handler.p+24,handler.end);
+      check(video?!width:name==='soun'&&!sound);
+      const info=children(media,'minf',[video?'vmhd':'smhd','dinf','stbl']);
+      get(info,video?'vmhd':'smhd',8);
+      const refs=children(info,'dinf',['dref']);
+      const ref=get(refs,'dref',20);
+      check(ref.len===20 && u(ref.p)===0 && u(ref.p+4)===1 && u(ref.p+8)===12 &&
+        tag(ref.p+12)==='url ' && u(ref.p+16)===1);
+      const table=children(info,'stbl',['stsd','stts','ctts','stsc','stsz','stco','co64','stss','sdtp','sgpd','sbgp']);
+      const sample=get(table,'stsd',16);
+      check(u(sample.p)===0 && u(sample.p+4)===1);
+      const spec=list(sample.p+8,sample.end,[video?'avc1':'mp4a']);
+      const decoder=get(spec,video?'avc1':'mp4a',video?78:28);
+      const {p,end}=decoder;
+      check(h(p+6)===1);
+      if(video){
+        width=h(p+24);height=h(p+26);
+        check(width && height && width<=1920 && height<=1920 && width*height<=2073600);
+        clean(p+42,p+74);
+        const codec=list(p+78,end,['avcC','pasp','colr','btrt','clap','fiel']);
+        const avc=get(codec,'avcC',7);
+        check(a[avc.p]===1 && avc.len<=4096);
+      }else{
+        check(h(p+8)===0 && [1,2].includes(h(p+16)) && h(p+24)<=48000);
+        const codec=list(p+28,end,['esds','btrt','chan']);
+        const stream=get(codec,'esds',8);
+        check(stream.len<=256);sound=true;
+      }
+      const sizes=get(table,'stsz',12),constant=u(sizes.p+4),n=u(sizes.p+8);
+      check(n>0 && n<=4096 && sizes.len===12+(constant?0:4*n));
+      const array=(name,each)=>{
+        const b=get(table,name,8),length=u(b.p+4);
+        check(length>0 && length<=4096 && b.len===8+length*each);
+        return Array.from({length},(_,i)=>b.p+8+i*each);
+      };
+      let samples=0,elapsed=0;
+      for(const time of array('stts',8)){
+        check(u(time)>0 && u(time+4)>0 && u(time)<=n);
+        samples+=u(time);elapsed+=u(time)*u(time+4);
+      }
+      check(samples===n && elapsed<=u(clock+12)*31);
+      const large=table.has('co64');
+      check(large!==table.has('stco'));
+      const slots=array(large?'co64':'stco',large?8:4);
+      const pattern=array('stsc',12);
+      check(u(pattern[0])===1);
+      for(let i=0;i<pattern.length;i++){
+        const e=pattern[i];
+        check(u(e)<=slots.length && u(e+4)>0 && u(e+8)===1 && (!i||u(e)>u(pattern[i-1])));
+      }
+      let index=0,step=0;
+      for(let k=0;k<slots.length;k++){
+        if(step+1<pattern.length && u(pattern[step+1])===k+1)step++;
+        const m=u(pattern[step]+4);
+        check(m<=n-index && (!large||!u(slots[k])));
+        const from=u(slots[k]+(large?4:0));
+        let stop=from;
+        for(let j=0;j<m;j++){
+          const len=constant||u(sizes.p+12+4*index);
+          index++;
+          check(len>0);
+          stop+=len;
+        }
+        check(from>=body.p && stop<=body.end);
+        ranges.push([from,stop]);
+      }
+      check(index===n);
+    }
+    check(width>0);
+    ranges.sort((x,y)=>x[0]-y[0]);
+    let last=body.p;
+    for(const [from,stop] of ranges){clean(last,from);last=stop;}
+    clean(last,body.end);
+    return {data:a,width,height,ms,sound};
+  }
+  function normalize(kind,a) {
+    check(a instanceof Uint8Array && a.length>0 && a.length<=budget);
+    if(kind==='gif')return gif(a);
+    if(kind==='wav')return wav(a);
+    if(kind==='mp4')return mp4(a.slice());
+    check(false);
+  }
+  async function prepare(kind,a) {
+    const {data,...info}=normalize(kind,a);
+    const label={version:1,kind,bytes:data.length,cid:await cid(data),...info};
+    return {data:base64(data),label};
+  }
+  return Object.freeze({types,budget,base64,bytes,cid,normalize,prepare,voice});
+}
+
+function journalPhoto(data) {
+  if (typeof data !== 'string' || data.length > 305836 || data.length % 4 ||
+      !/^\/9j\/[a-zA-Z0-9+/]+={0,2}$/.test(data)) return null;
+  const src = atob(data);
+  if (src.length > 224 * 1024 || !src.endsWith('\xff\xd9')) return null;
+  const byte = i => src.charCodeAt(i);
+  const word = i => byte(i)*256 + byte(i+1);
+  let image = src.slice(0,2), frame = false, quant = false, huffman = false;
+  let i=2, segments=0;
+  while (i+4 < src.length && ++segments <= 64) {
+    const marker=byte(i+1), length=word(i+2), next=i+2+length;
+    if (byte(i)!==255 || length<2 || next>src.length-2) return null;
+    if (marker===0xc0) {
+      if (frame || length!==17 || byte(i+4)!==8 || byte(i+9)!==3 ||
+          !word(i+5) || word(i+5)>1800 || !word(i+7) || word(i+7)>1800) return null;
+      frame = true;
+    } else if (marker===0xdb) quant = true;
+    else if (marker===0xc4) huffman = true;
+    else if (marker===0xda) {
+      if (!frame || !quant || !huffman || length!==12 || byte(i+4)!==3 || next>=src.length-2) return null;
+      for (let j=next; j<src.length-2; j++) {
+        if (byte(j)!==255) continue;
+        const code=byte(++j);
+        if (code!==0 && (code<0xd0 || code>0xd7)) return null;
+      }
+      return btoa(image+src.slice(i));
+    } else if (marker===0xfe || (marker>=0xe0 && marker<=0xef)) {
+      i=next;
+      continue;
+    } else if (marker!==0xdd) return null;
+    image+=src.slice(i,next);
+    i=next;
+  }
+  return null;
+}
+
+
+// A small renderer for public notes and their previews. No interpreted HTML,
+// downloaded page metadata, tracking pixels, third-party scripts or iframes.
+function journalDesk({say,bind,clips,preparePhoto,photoBytes}){
+  const element=(name,classes,word)=>{
+    const node=document.createElement(name);
+    if(classes)node.className=classes;
+    if(word)bind(node,word);
+    return node;
+  };
+  const button=(key,cls)=>{
+    const b=element('button',cls,key);
+    b.type='button';
+    return b;
+  };
+  function size(n){return Math.ceil(n/1024)+' KiB';}
+  const ids=/^bafkrei[a-z2-7]{51}[aeimquy4]$/;
+  const audio=/^(audio\/(?:mpeg|mp3|ogg|wav|wave|x-wav|mp4|aac|x-m4a|webm|flac))$/;
+  async function sound(file){
+    // Decode a short file only after its owner selects it. No live audio
+    // context, auto playback, file name, album art, ID3 or microphone access.
+    if(file.size>5242880)throw Error('Audio limit.');
+    const decoder=new OfflineAudioContext(1,1,22050);
+    const decoded=await decoder.decodeAudioData(await file.arrayBuffer());
+    if(!decoded.length || decoded.length>441000 || decoded.sampleRate!==22050 || decoded.numberOfChannels>2)
+      throw Error('Audio limit.');
+    const samples=decoded.getChannelData(0);
+    if(decoded.numberOfChannels===2){
+      const right=decoded.getChannelData(1);
+      for(let i=0;i<samples.length;i++)samples[i]=(samples[i]+right[i])*.5;
+    }
+    return clips.voice(samples);
+  }
+  async function attachment(file) {
+    let kind,data;
+    if(audio.test(file.type)) {
+      kind='wav';
+      try{data=await sound(file);}catch{throw Error('Audio limit.');}
+    }else if(['video/mp4','image/gif'].includes(file.type)){
+      if(file.size>clips.budget)throw Error('Media budget exceeded.');
+      kind=file.type==='image/gif'?'gif':'mp4';
+      data=new Uint8Array(await file.arrayBuffer());
+    }else{
+      const photo=await preparePhoto(file);
+      const image=photoBytes(photo.data);
+      if(!image)throw Error('Invalid media.');
+      const raw=clips.bytes(image);
+      return {data:image,alt:'',kind:'jpg',label:{version:1,kind:'jpg',bytes:raw.length,cid:await clips.cid(raw)}};
+    }
+    const media=await clips.prepare(kind,data);
+    return {...media,kind,alt:''};
+  }
+  // URLs live only as long as their actual player or draft is on the page.
+  // Images use the original gallery and no object URLs. All clip data is
+  // checked against an exact CID before assigning it to a browser decoder.
+  const playing=new Map();
+  let observer;
+  function drop(card) {
+    const state=playing.get(card);
+    if(!state)return;
+    playing.delete(card);
+    state.stop.abort();
+    if(state.url)URL.revokeObjectURL(state.url);
+    const player=card.querySelector('audio,video');
+    if(player){player.pause();player.removeAttribute('src');player.load();}
+    state.close();
+    if(!playing.size){observer?.disconnect();observer=null;}
+  }
+  function stopAll(){for(const card of playing.keys())drop(card);}
+  document.addEventListener('caw:forget',stopAll);
+  window.addEventListener('pagehide',stopAll);
+  window.addEventListener('hashchange',stopAll);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll();});
+  document.addEventListener('caw:desk-close',stopAll);
+  async function read(response){
+    if(!response.ok || !response.body || Number(response.headers.get('content-length'))>clips.budget)
+      throw Error('Media unavailable.');
+    const reader=response.body.getReader(),a=new Uint8Array(clips.budget);
+    let n=0;
+    try {
+      for (;;) {
+        const {value,done}=await reader.read();
+        if(done)return a.slice(0,n);
+        if(n+value.length>clips.budget || !value.length)throw Error('Media budget exceeded.');
+        a.set(value,n);n+=value.length;
+      }
+    }finally{reader.cancel().catch(()=>{});}
+  }
+  function player(meta,source){
+    const card=element('div','folio-media');
+    const kind=meta?.kind,id=meta?.cid;
+    if(!ids.test(id)||!['jpg','wav','gif','mp4'].includes(kind))return bind(card,'watch.unavailable');
+    card.dataset.kind=kind;
+    const headline=element('div','media-name');
+    const title=element('bdi');
+    title.textContent=({jpg:'JPEG',wav:'♪ WAV',gif:'GIF',mp4:'MP4'})[kind];
+    const info=element('bdi');
+    info.dir='ltr';
+    info.textContent=[meta.ms?Math.ceil(meta.ms/1000)+' s':'',meta.bytes?size(meta.bytes):''].filter(Boolean).join(' · ');
+    headline.append(title,info);
+    const remote=!source;
+    const toggle=button(remote?'watch.ipfs':'watch.openMedia','media-load');
+    const local=button('watch.archive','media-file');
+    const input=element('input');
+    input.type='file';input.hidden=true;
+    input.accept=clips.types[kind];
+    const details=element('details','media-proof');
+    const summary=element('summary');
+    summary.textContent='CID · SHA-256';
+    const ref=element('code');ref.textContent='ipfs://'+id+'#'+kind;ref.dir='ltr';
+    const download=element('a','media-save','watch.download');
+    download.download=id+'.'+kind;
+    download.hidden=true;
+    const hint=remote?element('small','media-privacy','watch.request'):null;
+    details.append(summary,ref,element('small','','watch.raw'),download);
+    const content=element('div','media-content'),notice=element('span','media-alert');
+    notice.setAttribute('role','status');
+    const close=button('read.close','media-stop');
+    close.hidden=true;
+    const tools=element('div','media-tools');
+    tools.append(toggle,close);
+    if(remote)tools.append(local,input);
+    card.append(headline);
+    if(meta.alt){const caption=element('span','media-caption');caption.dir='auto';caption.translate=false;caption.textContent=meta.alt;card.append(caption);}
+    if(remote)card.append(hint);
+    card.append(tools,content,notice,details);
+    const reset=()=>{
+      toggle.disabled=local.disabled=toggle.hidden=local.hidden=false;
+      close.hidden=download.hidden=true;
+      download.removeAttribute('href');
+      content.replaceChildren();input.value='';
+      card.removeAttribute('data-loaded');
+    };
+    async function show(file){
+      drop(card);
+      const stop=new AbortController(),state={stop,close:reset};
+      playing.set(card,state);
+      if(!observer){
+        observer=new MutationObserver(()=>{
+          for(const el of playing.keys())if(!el.isConnected)drop(el);
+        });
+        observer.observe(document.body,{childList:true,subtree:true});
+      }
+      const timeout=setTimeout(()=>stop.abort(),16000);
+      toggle.disabled=local.disabled=true;
+      close.hidden=false;
+      notice.textContent='…';delete notice.dataset.msg;
+      try{
+        let bytes;
+        if(file){
+          if(file.size>clips.budget)throw Error('Media budget exceeded.');
+          bytes=new Uint8Array(await file.arrayBuffer());
+        }else if(remote){
+          // The only permitted remote read. The exact canonical CID goes
+          // in the path. No author URL, account, query, cookies or redirects.
+          bytes=await read(await fetch('https://ipfs.io/ipfs/'+id+'?format=raw',{
+            credentials:'omit',mode:'cors',cache:'no-store',redirect:'error',
+            referrerPolicy:'no-referrer',signal:stop.signal,headers:{Accept:'application/vnd.ipld.raw'}}));
+        }else if(source.data)bytes=clips.bytes(source.data);
+        else {
+          bytes=await read(await fetch('/api/photo/'+source.post+'/'+source.index,{
+            credentials:'omit',mode:'same-origin',cache:'no-store',redirect:'error',
+            referrerPolicy:'no-referrer',signal:stop.signal}));
+        }
+        if((meta.bytes && meta.bytes!==bytes.length) || await clips.cid(bytes)!==id)
+          throw Error('Media unavailable.');
+        if(kind==='jpg'){
+          const b64=clips.base64(bytes);
+          if(photoBytes(b64)!==b64)throw Error('Invalid media.');
+        }else{
+          const clean=clips.normalize(kind,bytes).data;
+          if(clean.length!==bytes.length||clean.some((b,i)=>b!==bytes[i]))throw Error('Invalid media.');
+        }
+        if(playing.get(card)!==state || !card.isConnected || stop.signal.aborted)throw Error('Media unavailable.');
+        const url=state.url=URL.createObjectURL(new Blob([bytes],{type:clips.types[kind]}));
+        const media=element(kind==='wav'?'audio':kind==='mp4'?'video':'img');
+        if(media.tagName==='IMG')media.alt=meta.alt||kind;
+        else {
+          media.controls=true;media.preload='metadata';media.playsInline=true;
+          if(meta.alt)media.setAttribute('aria-label',meta.alt);
+        }
+        media.onerror=()=>{if(playing.get(card)===state) bind(notice,'watch.unavailable');};
+        media.src=url;
+        content.append(media);
+        if(!info.textContent)info.textContent=size(bytes.length);
+        card.dataset.loaded='';
+        download.href=url;download.hidden=false;
+        toggle.hidden=local.hidden=true;
+        notice.textContent='';
+        if(media.tagName!=='IMG'){media.tabIndex=0;media.focus({preventScroll:true});}
+        else close.focus({preventScroll:true});
+      }catch{
+        if(playing.get(card)===state){drop(card);bind(notice,'watch.unavailable');}
+      }finally{clearTimeout(timeout);}
+    }
+    toggle.onclick=()=>show();
+    close.onclick=()=>{drop(card);notice.textContent='';delete notice.dataset.msg;toggle.focus({preventScroll:true});};
+    local.onclick=()=>input.click();
+    input.onchange=()=>{if(input.files[0])show(input.files[0]);};
+    return card;
+  }
+  function safeLink(token) {
+    if(token.length>420||/[\u0000-\u0020<>\x7f\\\u200b-\u200f\u202a-\u202e\u2066-\u2069]/u.test(token))return null;
+    try{
+      const u=new URL(token);
+      if(u.protocol!=='https:' || u.username || u.password || u.port ||
+         !/^(?:[a-z0-9][a-z0-9-]*\.)+[a-z]{2,63}$/.test(u.hostname))return null;
+      return u;
+    }catch{return null;}
+  }
+  function outbound(a,url){
+    a.href=url.href;a.referrerPolicy='no-referrer';
+    a.rel='noopener noreferrer nofollow ugc';a.target='_blank';a.dir='ltr';
+  }
+  function rich(target,value,preview=false) {
+    const text=String(value),sections=text.split('\n'),links=new Map(),blocks=new Map();
+    target.replaceChildren();
+    // The source stays plain text and is counted before styles are applied.
+    // This is a bounded, non-recursive grammar, never a markdown HTML pass.
+    const token=/https:\/\/[^\s<>"'\\]+|ipfs:\/\/[^\s<>"'\\]+|#journal\/post\/[1-9][0-9]{0,14}\b|\*\*[^*\n]{1,420}\*\*|_[^_\n]{1,420}_|\x60[^\x60\n]{1,420}\x60|@[a-z0-9]{2,24}(?![a-z0-9_])|#[\p{L}\p{M}\p{N}_]{1,64}/gu;
+    for(const [i,line] of sections.entries()){
+      if(i)target.append('\n');
+      const quote=line.startsWith('> '),first=i===0&&!quote&&line.length>0&&line.length<=82&&sections.length>1&&sections.slice(1).join('').trim();
+      const lineBody=first?element('strong','ink-title'):quote?element('span','folio-quote'):target;
+      if(lineBody!==target)target.append(lineBody);
+      let pos=quote?2:0;
+      for(const match of line.matchAll(token)){
+        const t=match[0],start=match.index;
+        if(start<pos)continue;
+        const before=line[start-1];
+        if(['@','#','_'].includes(t[0])&&before&&/[\p{L}\p{N}_.@]/u.test(before))continue;
+        let tag,rest='';
+        if(t.startsWith('https://')){
+          const plain=t.replace(/[.,!?;:)\]。，！、？）」』]+$/u,''),url=safeLink(plain);
+          if(!url)continue;
+          rest=t.slice(plain.length);
+          if(links.size<2)links.set(url.href,url);
+          tag=element(preview?'bdi':'a','folio-url');
+          if(!preview)outbound(tag,url);
+          tag.textContent=url.href;
+        }else if(t.startsWith('ipfs://')){
+          const match=/^ipfs:\/\/([a-z2-7]+)#(wav|mp4|jpg|gif)$/.exec(t);
+          if(!match || !ids.test(match[1]))continue;
+          if(blocks.size<2)blocks.set(match[1],match[2]);
+          tag=element('code','folio-cid');tag.textContent=t;tag.dir='ltr';
+        }else if(t.startsWith('#journal/post/')){
+          tag=element(preview?'span':'a','folio-mention');
+          tag.textContent=t;if(!preview)tag.href=t;
+        }else if(t[0]==='@'){
+          tag=element(preview?'bdi':'a','folio-mention');
+          if(!preview)tag.href='#journal/u/'+t.slice(1);
+          tag.textContent=t;tag.dir='ltr';
+        }else if(t[0]==='#'){
+          tag=element(preview?'span':'button','folio-tag');tag.textContent=t;
+          if(!preview){
+            tag.type='button';
+            tag.onclick=()=>{
+              const container=tag.closest('.commons');
+              const field=container?.querySelector('.leaf-query');
+              if(!field)return;
+              tag.closest('dialog')?.querySelector('.lf-close')?.click();
+              field.value=t;
+              field.dispatchEvent(new Event('input',{bubbles:true}));
+              field.focus({preventScroll:true});
+              field.scrollIntoView({block:'center'});
+            };
+          }
+        }else{
+          const b=t.startsWith('**'),mark=b?2:1;
+          tag=element(b?'strong':t[0]==='_'?'em':'code');
+          tag.textContent=t.slice(mark,-mark);
+        }
+        lineBody.append(line.slice(pos,start),tag,rest);
+        pos=start+t.length;
+      }
+      lineBody.append(line.slice(pos));
+    }
+    // Show what would be opened without asking any third party to describe it.
+    // Live external media is offered only for a canonical raw block, on request.
+    const inline=element('div','folio-links');
+    for(const url of links.values()){
+      const link=element(preview?'div':'a','folio-link');
+      if(!preview)outbound(link,url);
+      const title=element('bdi');title.textContent=url.hostname+' ↗';
+      const path=element('bdi');path.textContent=url.pathname;path.dir='ltr';
+      link.append(title,path);
+      inline.append(link);
+    }
+    if(!preview)for(const [cid,kind] of blocks)inline.append(player({cid,kind}));
+    if(inline.childElementCount)target.after(inline);
+  }
+  function toolbar(input){
+    const bar=element('div','folio-markup');
+    const more=button(null,'folio-mark folio-emoji');
+    more.dataset.access='watch.emoji';
+    more.setAttribute('aria-label',say('watch.emoji'));
+    more.title=say('watch.emoji');
+    more.textContent='☽';
+    const tray=element('div','folio-markup folio-tray');
+    tray.id=input.id+'-signs';
+    more.setAttribute('aria-controls',tray.id);
+    const toggle=open=>{
+      more.setAttribute('aria-expanded',String(open));
+      tray.hidden=!open;
+    };
+    toggle(false);
+    more.onclick=()=>toggle(tray.hidden);
+    const add=(label,key,left,right='',where=bar)=>{
+      const b=button(null,'folio-mark');
+      b.textContent=label;
+      if(key){b.dataset.access=key;b.setAttribute('aria-label',say(key));b.title=say(key);}
+      b.onpointerdown=e=>{if(e.pointerType==='mouse')e.preventDefault();};
+      b.onclick=()=>{
+        const start=input.selectionStart,end=input.selectionEnd,part=input.value.slice(start,end);
+        const prefix=left==='> '&&start&&input.value[start-1]!=='\n'?'\n'+left:left;
+        if(right||left==='> '){
+          const formatted=left==='> '?part.split('\n').join('\n> '):part;
+          input.setRangeText(prefix+formatted+right,start,end,'end');
+          input.setSelectionRange(start+prefix.length,start+prefix.length+formatted.length);
+        }else input.setRangeText(left,start,end,'end');
+        toggle(false);
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+        input.focus({preventScroll:true});
+      };
+      where.append(b);
+    };
+    add('B','watch.bold','**','**');add('I','watch.italic','_','_');add('❝','watch.quote','> ');
+    add('@','watch.mention','@');add('#','watch.tag','#');
+    bar.append(more);
+    for(const sign of ['🌙','✦','🪶','🏮','🖤','🕯️','🦉','🍂','🌊','🎵','🌸','⭐'])
+      add(sign,null,sign,'',tray);
+    input.before(bar,tray);
+  }
+  function trayPhotos(post){
+    const row=element('div','folio-files');
+    post.media?.forEach((meta,index)=>{
+      if(!meta || meta.version!==1 || !ids.test(meta.cid))return;
+      if(meta.kind!=='jpg'){
+        row.append(player({...meta,alt:post.photos[index]},{post:post.id,index}));
+      }else{
+        const file=element('details','media-proof');
+        const head=element('summary'),ref=element('code');
+        head.textContent='JPEG '+(index+1)+' · '+size(meta.bytes)+' · CID';
+        ref.textContent='ipfs://'+meta.cid+'#jpg';ref.dir='ltr';
+        const save=element('a','media-save','watch.download');
+        save.href='/api/photo/'+post.id+'/'+index;
+        save.download=meta.cid+'.jpg';
+        file.append(head,ref,element('small','','watch.raw'),save);row.append(file);
+      }
+    });
+    return row.childElementCount?row:null;
+  }
+  function cite(input,article) {
+    if(!input || !article)return;
+    const who=article.querySelector('.by a bdi')?.textContent, id=article.dataset.note;
+    const text=article.querySelector('.note-copy')?.textContent?.replace(/\s+/gu,' ').trim();
+    const snippet=[...(text||'')];
+    const quote='> '+who+' · #journal/post/'+id+(snippet.length?'\n> '+snippet.slice(0,110).join('')+(snippet.length>110?'…':''):'')+'\n';
+    input.setRangeText((input.value?'\n':'')+quote,input.value.length,input.value.length,'end');
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    input.focus({preventScroll:true});
+  }
+  // Public drafts are ephemeral and render inert text and link descriptions.
+  // The separate message sketch does not use these handlers.
+  document.addEventListener('caw:format-preview',e=>{
+    const target=e.target,field=e.detail;
+    if(!target.matches('.lf-preview .lf-body')||!field?.matches?.('#ink,#lf-draft'))return;
+    target.nextElementSibling?.classList.contains('folio-links')&&target.nextElementSibling.remove();
+    rich(target,field.value,true);
+  });
+  document.addEventListener('caw:draft-tools',e=>{
+    if(e.target.matches('#lf-draft')&&!e.target.parentElement.querySelector('.folio-markup'))toolbar(e.target);
+  });
+  return {attachment,rich,toolbar,player,trayPhotos,cite,size,stopAll};
+}
+
+  const {message: say, label: L, bind, count} = window.cawLanguage;
+  const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;')
+    .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+  // Compiled from the same normalization functions as the Worker.
+  const clips=journalMedia();
+  const deskTools=journalDesk({say,bind,clips,preparePhoto,photoBytes:journalPhoto});
+  const drafts = new Map();
+  const readHere = new Set(); // tab memory only, no public browsing history on disk
+  const reading=document.getElementById('reading-mode');
+  if (reading) {
+    function apply(value) {
+      reading.value=['light','dark'].includes(value) ? value : 'art';
+      if (reading.value==='art') delete document.documentElement.dataset.reading;
+      else document.documentElement.dataset.reading=reading.value;
+    }
+    try { apply(localStorage.getItem('caw.reading')); } catch {}
+    reading.onchange=()=>{
+      apply(reading.value);
+      try { localStorage.setItem('caw.reading',reading.value); } catch {}
+    };
+  }
+  async function downloadProfile(id) {
+    const parts=[];
+    let after=0;
+    for (;;) {
+      const {note,...info}=await api('',{action:'export',id,after});
+      if (!after) parts.push(JSON.stringify({format:'caw-journal-v1',...info},null,2).slice(0,-1),',"posts":[\n');
+      if (!note) break;
+      if (!Number.isSafeInteger(note.id) || note.id<=after) throw Error('Incomplete export. Try again.');
+      parts.push(after?',\n':'',JSON.stringify(note,null,2));
+      after=note.id;
+    }
+    parts.push('\n]}');
+    const a=document.createElement('a');
+    a.download='caw-journal.json';
+    a.href=URL.createObjectURL(new Blob(parts,{type:'application/json'}));
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  }
+  function issue(text) {
+    if(text==='Invalid media.' || text==='Media budget exceeded.' || text==='Audio limit.')return 'watch.invalidMedia';
+    return window.cawErrors.get(text) || 'error.unknown';
+  }
+  function attr(kind, key, args) {
+    return 'data-' + kind + '="' + key + '" data-values="' + escape(JSON.stringify(args)) + '"';
+  }
+  // Dispatch is the sole identity authority. A browser selection is never
+  // a credential. Keep the active view only in this document's closure.
+  const intentKey='caw.journal.return.2', endKey='caw.journal.forget.1';
+  const html=document.documentElement;
+  // Discarded on leaving this document or changing account. No persistent cookie.
+  let accountContext=null;
+  let scope='public', generation=0, checkId=0, paused=false;
+  let pending=new AbortController(), localEnd='', channel;
+  let confirmation, redrawing=false;
+  const maxReturnAge=5*60*1000;
+  const cache = (key, value, store='sessionStorage') => {
+    try {
+      const area=window[store];
+      if (value===undefined) return area.getItem(key);
+      if (value===null) area.removeItem(key);
+      else area.setItem(key,value);
+      return true;
+    } catch { return null; }
+  };
+  const lastEnd = () => cache(endKey,undefined,'localStorage') || '';
+  function writeChoice(view) {
+    scope=view;
+    localEnd=lastEnd();
+    if (view==='public') { accountContext=null; cache(intentKey,null); }
+  }
+
+  // Only a one-use, non-identifying navigation marker crosses the top-level
+  // host redirect. Neither a restored choice nor a copied return link can
+  // enable a personal read. Remove the marker before loading any account.
+  function arrival() {
+    cache('caw.journal.choice.1',null);
+    const url=new URL(location.href);
+    const ids=url.searchParams.getAll('journal-entry');
+    if (ids.length) {
+      url.searchParams.delete('journal-entry');
+      history.replaceState(history.state,'',url.pathname+url.search+url.hash);
+    }
+    const raw=cache(intentKey);
+    if (!cache(intentKey,null) || !raw || ids.length!==1) return null;
+    let choice;
+    try { choice=JSON.parse(raw); } catch { return null; }
+    const accepted=performance.now();
+    const now=choice?.window===1?readTime(false):Date.now();
+    if (!choice || !/^[a-f0-9-]{36}$/.test(ids[0]) || choice.marker!==ids[0] ||
+        (choice.window!==undefined && choice.window!==1) ||
+        !Number.isSafeInteger(choice.at) || choice.at<0 || !Number.isSafeInteger(now) ||
+        !Number.isFinite(accepted) || accepted<0 || choice.end!==lastEnd() ||
+        performance.getEntriesByType('navigation')[0]?.type==='back_forward') return null;
+    const age=now-choice.at;
+    if (age<0 || age>=maxReturnAge) {
+      retryTime=choice.window===1;
+      return null;
+    }
+    return {at:choice.at,end:choice.end,age,accepted};
+  }
+  // Clock corrections can move either reading between documents. Take
+  // the earlier timestamp at departure and the later one at the return.
+  // This interval covers both clock estimates. Never average them or
+  // restart the lifetime on this page. Reject disagreement of a full window.
+  function readTime(departure) {
+    const wall=Date.now(), browser=Math.floor(performance.timeOrigin+performance.now());
+    if (!Number.isSafeInteger(wall) || wall<0 || !Number.isSafeInteger(browser) ||
+        browser<0 || Math.abs(browser-wall)>=maxReturnAge) return NaN;
+    return departure?Math.min(wall,browser):Math.max(wall,browser);
+  }
+  localEnd=lastEnd();
+  let retryTime=false;
+  const next=arrival();
+  // After an accepted return, measure elapsed time in this document. A
+  // wall-clock correction must never restart the five-minute window. Keep
+  // counting time spent away and expire on either clock, including sleep.
+  function timeLeft() {
+    if (!next || next.end!==lastEnd()) return 0;
+    const elapsed=performance.now()-next.accepted, now=readTime(false);
+    if (!Number.isFinite(elapsed) || elapsed<0 || !Number.isSafeInteger(now)) return 0;
+    if (now<next.at) return 0;
+    return Math.max(0,maxReturnAge-Math.max(now-next.at,next.age+elapsed));
+  }
+  function dismiss() {
+    if (!confirmation) return;
+    const dialog=confirmation;
+    confirmation=null;
+    if(dialog.open) dialog.close();
+    dialog.remove();
+  }
+  // A time check can fail even after a deliberate return, for example
+  // when both clocks move backwards. Never reuse that invitation. Offer
+  // another trip through the host, still in public mode. Draft translations
+  // follow the page's selected language and its existing review status.
+  function restartHere() {
+    if (confirmation || document.hidden || window.self!==window.top ||
+        scope!=='public' || localEnd!==lastEnd() || !document.querySelector('.commons')) return;
+    const text={
+      "en": "Sign-in timed out or the clock changed. You’re still browsing as a guest. Try signing in again.",
+      "ja": "ログインの有効時間が切れたか、時計の時刻が変わりました。現在はゲストとして閲覧中です。もう一度ログインしてください。",
+      "es": "Se agotó el tiempo para iniciar sesión o cambió la hora. Sigues navegando como visitante. Vuelve a iniciar sesión.",
+      "fa": "مهلت ورود تمام شده یا ساعت تغییر کرده است. هنوز به‌عنوان مهمان در حال مرور هستید. دوباره وارد شوید.",
+      "ar": "انتهت مهلة تسجيل الدخول أو تغيّر الوقت. ما زلت تتصفح كضيف. حاول تسجيل الدخول من جديد.",
+      "zh-Hans": "登录超时或时钟发生了变化。你仍在以访客身份浏览。请重新登录。",
+      "zh-Hant": "登入逾時或時鐘發生了變化。你仍在以訪客身分瀏覽。請重新登入。",
+      "ko": "로그인 시간이 초과되었거나 시계가 변경되었습니다. 현재 게스트로 보고 있습니다. 다시 로그인해 주세요.",
+      "ru": "Время входа истекло или изменились показания часов. Вы по-прежнему просматриваете сайт как гость. Войдите ещё раз.",
+      "tr": "Giriş süresi doldu veya saat değişti. Hâlâ ziyaretçi olarak geziniyorsunuz. Tekrar giriş yapın.",
+      "pt": "O tempo para entrar acabou ou o relógio mudou. Você continua navegando como visitante. Tente entrar novamente.",
+      "fr": "Le délai de connexion a expiré ou l’heure a changé. Vous naviguez toujours en mode invité. Essayez de vous reconnecter.",
+      "de": "Die Anmeldezeit ist abgelaufen oder die Uhrzeit hat sich geändert. Du bist weiterhin als Gast hier. Bitte melde dich erneut an.",
+      "it": "Il tempo per accedere è scaduto o l’ora è cambiata. Stai ancora navigando come ospite. Prova ad accedere di nuovo.",
+      "hi": "साइन इन का समय समाप्त हो गया है या घड़ी का समय बदल गया है। आप अभी भी अतिथि के रूप में देख रहे हैं। फिर से साइन इन करें।",
+      "ur": "سائن ان کا وقت ختم ہو گیا ہے یا گھڑی کا وقت بدل گیا ہے۔ آپ اب بھی بطور مہمان دیکھ رہے ہیں۔ دوبارہ سائن ان کریں۔",
+      "bn": "সাইন ইন করার সময় শেষ হয়েছে বা ঘড়ির সময় বদলেছে। আপনি এখনও অতিথি হিসেবে দেখছেন। আবার সাইন ইন করুন।",
+      "id": "Waktu masuk habis atau jam berubah. Anda masih menjelajah sebagai tamu. Silakan masuk lagi.",
+      "vi": "Đã hết thời gian đăng nhập hoặc đồng hồ đã thay đổi. Bạn vẫn đang xem với tư cách khách. Hãy đăng nhập lại.",
+      "th": "หมดเวลาเข้าสู่ระบบหรือเวลาบนนาฬิกาเปลี่ยนไป คุณยังดูเว็บในฐานะผู้เยี่ยมชมอยู่ โปรดลองเข้าสู่ระบบอีกครั้ง",
+      "fil": "Lumipas na ang oras para mag-sign in o nagbago ang oras sa orasan. Bisita ka pa rin. Subukang mag-sign in muli.",
+      "uk": "Час для входу вичерпано або час на годиннику змінився. Ви досі переглядаєте сайт як гість. Увійдіть ще раз.",
+      "nl": "De aanmeldtijd is verstreken of de klok is veranderd. Je bekijkt de site nog als gast. Meld je opnieuw aan.",
+      "pl": "Upłynął czas na zalogowanie lub zmieniła się godzina. Nadal przeglądasz stronę jako gość. Zaloguj się ponownie.",
+      "el": "Ο χρόνος σύνδεσης έληξε ή άλλαξε η ώρα. Εξακολουθείτε να βλέπετε τη σελίδα ως επισκέπτης. Δοκιμάστε να συνδεθείτε ξανά.",
+      "he": "זמן ההתחברות עבר או שהשעה השתנתה. הגלישה עדיין במצב אורח. אפשר לנסות להתחבר שוב.",
+      "ro": "Timpul pentru conectare a expirat sau ora s-a schimbat. Navighezi în continuare ca vizitator. Încearcă să te conectezi din nou.",
+      "ms": "Masa untuk log masuk telah tamat atau jam telah berubah. Anda masih melayari sebagai tetamu. Sila log masuk semula.",
+      "sw": "Muda wa kuingia umeisha au saa imebadilika. Bado unavinjari kama mgeni. Jaribu kuingia tena."
+    };
+    const dialog=document.createElement('dialog');
+    confirmation=dialog;
+    dialog.className='session-retry';
+    dialog.dataset.signInRetry='';
+    dialog.setAttribute('aria-labelledby','retry-this-tab');
+    const copy=document.createElement('p');
+    copy.id='retry-this-tab';
+    copy.textContent=Object.hasOwn(text,html.lang)?text[html.lang]:text.en;
+    const cancel=bind(document.createElement('button'),'tab.guest');
+    cancel.type='button';
+    cancel.autofocus=true;
+    cancel.onclick=dismiss;
+    const retry=bind(document.createElement('a'),'feed.signIn');
+    retry.href='/signin-with-chatgpt?return_to=%2F';
+    retry.target='_top';
+    // The regular capture listener must have started a fresh local choice.
+    // A scripted tap, stale link or unavailable storage cannot navigate.
+    retry.addEventListener('click',event=>{
+      if (!event.isTrusted || !dialog.open || confirmation!==dialog ||
+          document.hidden || scope!=='public' || localEnd!==lastEnd() ||
+          !cache(intentKey) || event.ctrlKey || event.shiftKey ||
+          event.metaKey || event.altKey || event.button!==0) event.preventDefault();
+    });
+    dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
+    dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+    dialog.append(copy,cancel,retry);
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+  function askHere() {
+    if (!document.querySelector('.commons') || window.top!==window.self) return;
+    if (retryTime || timeLeft()<=0) return restartHere();
+    const dialog=document.createElement('dialog');
+    confirmation=dialog;
+    dialog.dataset.localChoice='';
+    dialog.setAttribute('aria-labelledby','this-tab-title');
+    dialog.setAttribute('aria-describedby','this-tab-copy');
+    const title=bind(document.createElement('h2'),'tab.title');
+    title.id='this-tab-title';
+    const copy=bind(document.createElement('p'),'tab.notice');
+    copy.id='this-tab-copy';
+    const actions=document.createElement('div');
+    const cancel=bind(document.createElement('button'),'tab.guest');
+    cancel.type='button';
+    cancel.autofocus=true;
+    cancel.onclick=dismiss;
+    const yes=bind(document.createElement('button'),'tab.continue');
+    yes.type='button';
+    yes.dataset.localContinue='';
+    yes.onclick=e=>{
+      if (!e.isTrusted || !dialog.open || document.hidden || scope!=='public' ||
+          lastEnd()!==next.end) {
+        dismiss();
+        return;
+      }
+      if (timeLeft()<=0) {
+        dismiss();
+        return restartHere();
+      }
+      dismiss();
+      // Cancel any slow public read before requesting an authenticated one.
+      leave({redraw:false});
+      writeChoice('enter');
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    };
+    dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
+    dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+    actions.append(cancel,yes);
+    dialog.append(title,copy,actions);
+    document.body.append(dialog);
+    dialog.showModal();
+    setTimeout(()=>{
+      if (confirmation===dialog) {dismiss();restartHere();}
+    },
+        Math.max(1,Math.ceil(timeLeft())));
+  }
+  if (next || retryTime) {
+    if (document.readyState==='complete') requestAnimationFrame(askHere);
+    else window.addEventListener('load',askHere,{once:true});
+    window.addEventListener('hashchange',dismiss);
+  }
+  let prompt;
+  function mask(on) {
+    if (prompt?.open) prompt.close();
+    prompt?.remove();
+    paused=on;
+    html.toggleAttribute('data-caw-check',on);
+    for (const el of document.querySelectorAll('.commons')) el.inert=on;
+  }
+  function leave({announce=false,redraw=true}={}) {
+    dismiss();
+    generation++;
+    checkId++;
+    pending.abort();
+    pending=new AbortController();
+    if (announce) {
+      const change=crypto.randomUUID();
+      cache(endKey,change,'localStorage');
+      channel?.postMessage(change);
+    }
+    writeChoice('public');
+    readHere.clear();
+    document.dispatchEvent(new Event('caw:forget'));
+    drafts.clear();
+    for (const form of document.querySelectorAll('.commons')) form.replaceChildren();
+    mask(false);
+    if (redraw && document.querySelector('.commons')) {
+      // Replace all delegated listeners as well as their captured state.
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    }
+  }
+  const changeKey='caw.journal.recheck';
+  function changed() {
+    if (scope==='0') leave();
+    else if (scope!=='public' && scope!=='enter') {
+      suspend();
+      if (!document.hidden) resume();
+    }
+  }
+  try {
+    channel=new BroadcastChannel(endKey);
+    channel.onmessage=event=>{
+      if (event.data===changeKey) changed();
+      else if (event.data!==localEnd) leave();
+    };
+  } catch {}
+  window.addEventListener('storage',event=>{
+    if (event.key===changeKey) changed();
+    if ((event.key===endKey || event.key===null) && lastEnd()!==localEnd) leave();
+  });
+  function destination(marker) {
+    const target=new URL(location.href);
+    target.searchParams.set('journal-entry',marker);
+    return encodeURIComponent(target.pathname+target.search+target.hash);
+  }
+  document.addEventListener('click',event=>{
+    const a=event.target.closest('a');
+    if (!a || a.origin!==location.origin || event.defaultPrevented) return;
+    if (a.pathname==='/signout-with-chatgpt') {
+      leave({announce:true,redraw:false});
+      // Do not queue another feed request during the host redirect. If it
+      // stalls or is cancelled, offer a manual return in the public scope.
+      for (const slot of document.querySelectorAll('.commons')) {
+        const back=document.createElement('button');
+        back.type='button';
+        back.className='guest-return';
+        back.textContent=say('feed.refresh');
+        back.addEventListener('click',()=>location.reload());
+        slot.append(back);
+      }
+    } else if (a.pathname==='/signin-with-chatgpt' && event.isTrusted &&
+        !event.ctrlKey && !event.shiftKey && !event.metaKey && !event.altKey) {
+      const marker=crypto.randomUUID();
+      a.setAttribute('href','/signin-with-chatgpt?return_to='+destination(marker));
+      const at=readTime(true);
+      if (!Number.isSafeInteger(at) ||
+          !cache(intentKey,JSON.stringify({at,window:1,marker,end:lastEnd()}))) {
+        event.preventDefault();
+        window.alert(say('feed.offline'));
+      }
+    }
+  },true);
+  async function api(params,data,checking=false) {
+    const version=generation;
+    const view=scope;
+    if (view!=='public' && lastEnd()!==localEnd) {
+      leave();
+      throw Error('Sign in first.');
+    }
+    if (data && (paused || view==='public'||view==='enter')) throw Error('Sign in first.');
+    const tag=crypto.randomUUID();
+    const headers={'X-CAW-View':view,'X-CAW-Request':tag};
+    // Protocol version for retiring stale clients. Never used for identity.
+    if (view!=='public') {
+      headers['X-CAW-Page']='16';
+      if (view!=='enter') {
+        if(!accountContext) {leave();throw Error('Sign in first.');}
+        headers['X-CAW-Context']=accountContext;
+      }
+    }
+    if (data) headers['Content-Type']='application/json';
+    const timeout=new AbortController();
+    const timer=setTimeout(()=>timeout.abort(),checking?9000:30000);
+    const revoked=pending.signal;
+    const cancel=()=>timeout.abort();
+    revoked.addEventListener('abort',cancel,{once:true});
+    try {
+      const res=await fetch('/api/flock?'+params,{
+        method:data?'POST':'GET',body:data?JSON.stringify(data):undefined,headers,
+        credentials:view==='public'?'omit':'same-origin',mode:'same-origin',
+        cache:'no-store',redirect:'error',referrer:location.origin+'/',referrerPolicy:'strict-origin',signal:timeout.signal
+      });
+      const result=await res.json();
+      if (version!==generation || revoked.aborted) throw Error('Sign in first.');
+      if (res.status===401 || res.headers.get('X-CAW-Reset') ||
+          res.headers.get('X-CAW-Request')!==tag || lastEnd()!==localEnd) {
+        if (scope!=='public') leave();
+        throw Error('Sign in first.');
+      }
+      if (!res.ok) throw Error(result.error || 'The shared Journal is unavailable.');
+      if (!data) {
+        const actor=checking?result.viewer:(result.me?.id??0);
+        if (!Number.isSafeInteger(actor) || actor<0 || (view==='public'?
+            (result.signedIn!==false || actor!==0 || result.me!=null):
+            (result.signedIn!==true || (view!=='enter' && String(actor)!==view)))) {
+          if (scope!=='public') leave();
+          throw Error('Refresh your profile first.');
+        }
+        if (view==='enter') {
+          // One entry can have only one winner, including during rapid navigation.
+          if(scope!=='enter')throw Error('Refresh your profile first.');
+          const received=res.headers.get('X-CAW-Context');
+          if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\.[a-f0-9]{64}$/.test(received)) {
+            leave();
+            throw Error('Sign in first.');
+          }
+          accountContext=received;
+          writeChoice(String(actor));
+          if (!cache(changeKey,crypto.randomUUID(),'localStorage')) channel?.postMessage(changeKey);
+        }
+      } else if (data.action==='profile' && result.ok) {
+        if (!Number.isSafeInteger(result.viewer) || result.viewer<1 ||
+            (view!=='0' && String(result.viewer)!==view)) {
+          leave();
+          throw Error('Refresh your profile first.');
+        }
+        writeChoice(String(result.viewer));
+      }
+      return result;
+    } finally {
+      clearTimeout(timer);
+      revoked.removeEventListener('abort',cancel);
+    }
+  }
+  function suspend() {
+    checkId++;
+    if (scope!=='public') mask(true);
+  }
+  async function resume() {
+    if (document.hidden) return;
+    if (lastEnd()!==localEnd) return leave();
+    if (scope==='public'||scope==='enter') return mask(false);
+    const id=++checkId;
+    mask(true);
+    try {
+      await api('presence=1',undefined,true);
+      if (id===checkId && !document.hidden) mask(false);
+    } catch {
+      if (id!==checkId) return;
+      // A dropped connection must never redisplay the last user, nor throw
+      // their unsent draft away before we can check the hosted identity.
+      prompt=document.createElement('dialog');
+      prompt.oncancel=e=>{e.preventDefault();resume();};
+      prompt.className='session-retry';
+      prompt.setAttribute('role','alert');
+      const retry=document.createElement('button');
+      retry.textContent=say('feed.refresh');
+      retry.onclick=resume;
+      const end=document.createElement('a');
+      end.href='/signout-with-chatgpt?return_to=%2F';
+      end.target='_top';
+      end.textContent=say('feed.signOut');
+      prompt.append(say('feed.offline'),retry,end);
+      document.body.append(prompt);
+      prompt.showModal();
+    }
+  }
+  window.addEventListener('pagehide',()=>{
+    dismiss();
+    if(scope==='public') return;
+    // The back/forward cache can keep JS objects and form contents alive.
+    // Tear down all member UI before the document can be reused.
+    leave({redraw:false});
+    redrawing=true;
+  });
+  window.addEventListener('online',()=>{ if (paused) resume(); });
+  window.addEventListener('pageshow',e=>{
+    if (redrawing || e.persisted) {
+      redrawing=false;
+      dismiss();
+      leave();
+    }
+  });
+  document.addEventListener('visibilitychange',()=>document.hidden?suspend():resume());
+  window.addEventListener('focus',()=>{ if (!document.hidden && !paused && scope!=='public' && scope!=='enter') resume(); });
+  setInterval(async()=>{
+    if (document.hidden || paused || scope==='public'||scope==='enter' || !document.querySelector('.commons')) return;
+    try { await api('presence=1',undefined,true); }
+    catch { if (scope!=='public') resume(); }
+  },60000);
+
+  // Decode locally and re-encode a square thumbnail. No EXIF metadata or original file is sent.
+  async function thumbnail(file) {
+    if (!file || !['image/png','image/jpeg','image/webp'].includes(file.type) || file.size > 5*1024*1024)
+      throw Error('Choose a PNG, JPG or WebP up to 5 MB.');
+    const image = await createImageBitmap(file);
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 192;
+    const g = canvas.getContext('2d');
+    const side = Math.min(image.width,image.height);
+    g.drawImage(image,(image.width-side)/2,(image.height-side)/2,side,side,0,0,192,192);
+    image.close();
+    return canvas.toDataURL('image/jpeg',.81).split(',')[1];
+  }
+
+  // Preserve the full composition. Re-encoding in the browser keeps the source
+  // file, filename and camera metadata out of the shared Journal.
+  async function preparePhoto(file) {
+    if (!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size>10*1024*1024)
+      throw Error('Choose a JPG, PNG or WebP up to 10 MB.');
+    const image = await createImageBitmap(file).catch(()=>null);
+    if (!image) throw Error('Could not read this image. Try another JPG, PNG or WebP.');
+    try {
+      const canvas = document.createElement('canvas');
+      const g = canvas.getContext('2d',{alpha:false});
+      const longest = Math.max(image.width,image.height);
+      for (let edge=Math.min(1800,longest); edge>0; edge=Math.floor(edge*.78)) {
+        canvas.width = Math.max(1,Math.round(image.width*edge/longest));
+        canvas.height = Math.max(1,Math.round(image.height*edge/longest));
+        g.imageSmoothingQuality = 'high';
+        g.fillStyle = '#101219';
+        g.fillRect(0,0,canvas.width,canvas.height);
+        g.drawImage(image,0,0,canvas.width,canvas.height);
+        for (const quality of [.92,.84,.76]) {
+          const blob = await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
+          if (!blob || blob.type!=='image/jpeg') throw Error('This browser could not prepare the image.');
+          if (blob.size>224*1024) continue;
+          const url = await new Promise((resolve,reject)=>{
+            const reader = new FileReader();
+            reader.onload = ()=>resolve(reader.result);
+            reader.onerror = ()=>reject(Error('The image could not be opened.'));
+            reader.readAsDataURL(blob);
+          });
+          return {data:url.split(',')[1],alt:''};
+        }
+      }
+      throw Error('Choose a smaller image.');
+    } finally { image.close(); }
+  }
+  function gallery(post) {
+    if (!post.photos?.length) return '';
+    const images=post.photos.map((alt,index)=>({alt,index,kind:post.media?.[index]?.kind})).filter(item=>!item.kind||item.kind==='jpg');
+    if(!images.length)return '';
+    return '<div class="note-photos" data-photos="'+images.length+'">'+images.map(({alt,index:slot},i)=>{
+      const index=i+1;
+      const info=attr('access','photo.open',{index,total:images.length,alt:alt?' · '+alt:''});
+      const description=alt?'alt="'+escape(alt)+'"':attr('description','photo.item',{index,name:post.name});
+      return `<button type="button" data-act="enlarge" ${info}><img loading="lazy" decoding="async"
+        src="/api/photo/${post.id}/${slot}" translate="no" ${description}></button>`;
+    }).join('')+'</div>';
+  }
+  function enlarge(button) {
+    const images = [...button.parentElement.querySelectorAll('img')];
+    let index = images.indexOf(button.querySelector('img'));
+    const viewer = document.createElement('dialog');
+    viewer.className = 'photo-viewer';
+    viewer.dataset.access='photo.viewer';
+    viewer.innerHTML = `<div><span aria-live="polite"></span><button type="button" autofocus data-msg="read.close"></button></div>
+      <img alt=""><p dir="auto" translate="no"></p><div><button type="button" data-msg="read.previous"></button>
+      <button type="button" data-msg="read.next"></button></div>`;
+    const [close,back,next] = viewer.querySelectorAll('button');
+    const photo = viewer.querySelector('img');
+    function show(offset) {
+      index=(index+offset+images.length)%images.length;
+      const active=images[index];
+      photo.src=active.src;
+      photo.alt=active.alt;
+      bind(viewer.querySelector('span'),'photo.position',{index:index+1,total:images.length});
+      viewer.querySelector('p').textContent=active.alt;
+    }
+    close.onclick=()=>viewer.close();
+    viewer.onclose=()=>viewer.remove();
+    if (images.length===1) viewer.lastElementChild.hidden=true;
+    back.onclick=()=>show(-1);
+    next.onclick=()=>show(1);
+    viewer.onkeydown=event=>{
+      if (event.key==='ArrowLeft') show(-1);
+      if (event.key==='ArrowRight') show(1);
+    };
+    button.closest('.commons').append(viewer);
+    show(0);
+    viewer.showModal();
+  }
+  const avatar = p => p?.picture
+    ? '<img class="portrait" alt="" src="/api/portrait/' + (p.author || p.id) + '?v=' + p.revision + '">'
+    : '<span class="portrait" aria-hidden="true">' + escape(p?.name[0] || '✧') + '</span>';
+  function openJournal(root, path, board, topics) {
+    const [,view,detail] = path.split('/');
+    if (view==='general' && !board) board='general';
+    const edit = !board && view === 'profile';
+    const params = new URLSearchParams();
+    if (board) params.set('board',board);
+    else if (view === 'u') params.set('profile',detail);
+    else if (view === 'post') params.set('post',detail);
+    else if (view === 'following' || view === 'threads') params.set(view,'1');
+
+    const activeGeneration=generation;
+    const current=()=>generation===activeGeneration && root.isConnected;
+    const ticket = () => crypto.randomUUID();
+    let state, busy = false, preparing = false, portrait = null, imageTask = 0;
+    const draftKey = () => state.me.id+'/'+path;
+    function draft() {
+      const key = draftKey();
+      if (!drafts.has(key)) drafts.set(key,{body:'',photos:[],ticket:ticket()});
+      return drafts.get(key);
+    }
+    const returnTo = destination();
+    const signIn = `<a class="primary" target="_top" href="/signin-with-chatgpt?return_to=${returnTo}" data-msg="feed.signIn"></a>`;
+    const buttons = [['journal','feed.today'],['journal/general','nav.general'],['journal/following','feed.following'],
+      ['journal/threads','feed.threads'],['journal/profile','feed.profile'],['journal/samples','feed.samples']];
+    const tabs = () => '<nav class="reader-tabs" data-access="nav.journal">' + buttons.filter(([id])=>state?.signedIn || !['journal/profile','journal/following'].includes(id)).map(([id,key]) =>
+      `<a href="#${id}" ${path===id?'aria-current="page"':''} data-msg="${key}"></a>`).join('')+'</nav>';
+    const label = id => id==='general' ? 'nav.general' :
+      id!=='feed' && topics.some(row=>row[1]===id) ? 'board.'+id : 'nav.journal';
+    function action(kind,id,text,pressed) {
+      return '<button type="button" data-act="'+kind+'" data-key="'+id+'" '+
+        (pressed == null ? '' : 'aria-pressed="'+!!pressed+'"')+'>'+text+'</button>';
+    }
+    function follow(person,id) {
+      return !state.me || state.me.id===id ? '' : action('follow',id,L(person.followed?'feed.followed':'feed.follow'),person.followed);
+    }
+    const mediaByID=new Map();
+    function note(p) {
+      if (p.media?.some(Boolean))mediaByID.set(String(p.id),p);
+      if (p.removed) return '<p data-msg="feed.removed"></p>';
+      const link = '#journal/post/'+p.id, user = '#journal/u/'+p.name;
+      const room=p.board==='feed'?'#journal':p.board==='general'?'#journal/general':'#boards/'+p.board;
+      return `<article class="note" data-new data-note="${p.id}" data-answers="${p.replies}" ${p.parent?'data-parent="'+p.parent+'"':''}>
+        <div class="by"><a href="${user}" translate="no">${avatar(p)} <bdi>@${escape(p.name)}</bdi></a>
+          <time data-when="${Number(p.stamp)}" datetime="${new Date(p.stamp).toISOString()}"></time>
+          <button type="button" class="ink-seen" data-access="watch.mark" title="${escape(say('watch.mark'))}">
+          <span class="ink-fresh" data-msg="watch.new"></span><span class="ink-known" data-msg="watch.seen"></span></button>
+          ${follow(p,p.author)}</div>
+        <div class="note-source">${p.parent ? '<a href="#journal/post/'+p.parent+'">'+L('feed.older')+' <bdi>#'+p.parent+'</bdi></a>' : ''}
+          <a href="${room}" data-msg="${label(p.board)}"></a><a class="folio-number" href="${link}" dir="ltr">#${p.id}</a></div>
+        ${p.body ? '<p class="note-copy" dir="auto" translate="no">'+escape(p.body)+'</p>' : ''}
+        ${gallery(p)}
+        <div class="note-actions">
+          <a href="${link}" class="reply-link">${L('feed.reply')} <bdi>${count(p.replies)}</bdi></a>
+          ${state.me ? action('like',p.id,'♡ '+L('feed.like')+' · '+count(p.likes),p.liked)+action('recaw',p.id,'↻ '+L('feed.share')+' · '+count(p.shares),p.shared)
+            : '<span class="ink-numbers"><span>'+L('feed.like')+' '+count(p.likes)+'</span><span>'+L('feed.share')+' '+count(p.shares)+'</span></span>'}
+          ${state.me?.id===p.author ? action('remove',p.id,L('feed.remove')) : ''}
+        </div>
+      </article>`;
+    }
+    function profileEditor() {
+      const p = state.me;
+      if (!state.signedIn) return guest();
+      return `<section class="profile-editor">
+        <h2>${p ? '@'+escape(p.name) : L('profile.choose')}</h2>
+        <p class="reader-note" data-msg="profile.notice"></p>
+        <div class="portrait-row"><div id="portrait-preview">${avatar(p)}</div>
+          <label>${L('profile.picture')}<input type="file" id="portrait-file" accept="image/jpeg,image/png,image/webp"></label>
+          <button type="button" data-act="clear" data-msg="profile.clear"></button></div>
+        <label>${L('profile.name')}<input id="pen-name" translate="no" data-hint="profile.hint" maxlength="24" autocomplete="off" autocapitalize="none" value="${escape(p?.name || '')}" ${p?'readonly':''}></label>
+        <label>${L('profile.bio')}<textarea id="bio" autocomplete="off" translate="no" maxlength="160" rows="2">${escape(p?.about||'')}</textarea></label>
+        <div class="note-actions"><button class="primary" data-act="profile">${L(p?'profile.save':'profile.create')}</button>
+        ${p?'<a href="#journal/u/'+p.name+'" data-msg="profile.view"></a>':''}
+        <a target="_top" href="/signout-with-chatgpt?return_to=%2F" data-msg="feed.signOut"></a></div>
+        <p><a href="#privacy" data-msg="feed.data"></a></p>
+        ${p ? `<button data-act="export" data-msg="profile.export"></button>
+          <details class="exit"><summary data-msg="profile.delete"></summary>
+          <p data-msg="profile.loss"></p>
+          <label>${L('profile.type',{name:p.name})}<input id="confirm-name" translate="no" autocomplete="off" autocapitalize="none"></label>
+          <button data-act="erase" data-msg="profile.erase"></button></details>` : ''}</section>`;
+    }
+    function guest() {
+      const disclosure = state.signedIn ? L('feed.new') :
+        `${L('feed.intro')} ${L('feed.provider')} <a href="#privacy" data-msg="feed.data"></a>`;
+      return `<div class="guest"><p>${disclosure}</p>${state.signedIn?'<a href="#journal/profile" class="primary" data-msg="profile.create"></a> <a target="_top" href="/signout-with-chatgpt?return_to=%2F" data-msg="feed.signOut"></a>':signIn}</div>`;
+    }
+    function composer() {
+      const whispers = (state.focus?.board || board) === 'messages';
+      const notice = whispers ? '<p class="public-warning" id="public-warning" data-msg="post.warning"></p>' : '';
+      if (!state.me) return notice + guest();
+      if (view==='post' && !board && (!state.focus || state.focus.removed)) return '';
+      const value = draft().body;
+      const verb = state.focus ? 'post.reply' : 'post.publish';
+      return `${notice}<div class="writing-desk">
+        ${whispers ? '<p class="public-warning" id="desk-warning" data-msg="post.warning"></p>' : ''}
+        <label for="ink">${avatar(state.me)} @${escape(state.me.name)} <small>${state.focus?L('post.to',{name:state.focus.name}):L('post.write')+' · '+L(label(board||'feed'))}</small></label>
+        <textarea rows="3" id="ink" autocomplete="off" translate="no" aria-describedby="${whispers ? 'desk-warning ' : ''}photo-help" data-hint="post.prompt" dir="auto">${escape(value)}</textarea>
+        <div id="attached-photos"></div>
+        <input type="file" id="photo-files" hidden multiple accept="image/jpeg,image/png,image/webp,image/gif,audio/mpeg,audio/wav,audio/x-wav,audio/mp4,audio/aac,audio/ogg,audio/webm,audio/flac,video/mp4,.mp3,.wav,.m4a,.gif,.mp4">
+        <div class="note-actions"><button type="button" data-act="attach" aria-describedby="photo-help">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65">
+          <rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/>
+          <path d="m3 18 5-4 3 2 5-6 6 7"/></svg> <span data-msg="watch.attach"></span></button><span id="count">${[...value].length} / 420</span>
+        <button type="button" class="primary" data-act="publish" data-msg="${verb}"></button></div>
+        <small id="photo-help" data-msg="watch.media"></small>
+        <div class="folio-budget"><meter min="0" max="917504" value="0" aria-labelledby="photo-help"></meter><bdi dir="ltr"></bdi></div>
+        <details class="folio-format"><summary data-msg="watch.formats"></summary>
+          <div><p data-msg="watch.limits"></p><p data-msg="watch.embedding"></p><code dir="ltr">ipfs://…#gif · #mp4 · #wav · #jpg</code></div>
+        </details>
+        <small class="image-status" role="status"></small></div>`;
+    }
+    function syncComposer() {
+      if (!current()) return;
+      const send=root.querySelector('[data-act=publish]');
+      if (!send) return;
+      const {body,photos}=draft(), count=[...body].length;
+      root.querySelector('#count').textContent=count+' / 420';
+      send.disabled=busy || preparing || count>420 || (!body.trim() && !photos.length);
+      root.querySelector('[data-act=attach]').disabled=busy || preparing || photos.length>=4;
+    }
+    function previews() {
+      const tray=root.querySelector('#attached-photos');
+      if (!tray) return;
+      const {photos}=draft();
+      const used=photos.reduce((s,e)=>s+e.label.bytes,0);
+      tray.innerHTML=photos.map((photo,i)=>
+        `<div class="photo-draft">${photo.kind==='jpg'?'<img src="data:image/jpeg;base64,'+photo.data+'" '+attr('description','photo.preview',{index:i+1})+'>':'<div data-clip></div>'}
+          <label><span><span data-msg="watch.caption"></span> <bdi>${i+1}</bdi></span><input data-caption="${i}" translate="no" maxlength="240" value="${escape(photo.alt)}"
+           data-hint="photo.optional"></label><button type="button" data-act="detach" data-key="${i}"
+           aria-label="${escape(say('watch.detach')+' '+(i+1))}">×</button></div>`).join('');
+      photos.forEach((photo,i)=>{
+        const box=tray.children[i].querySelector('[data-clip]');
+        if(box)box.replaceChildren(deskTools.player(photo.label,photo));
+      });
+      const budget=root.querySelector('.folio-budget');
+      budget.querySelector('meter').value=used;
+      budget.querySelector('bdi').textContent=deskTools.size(used)+' / 896 KiB';
+      syncComposer();
+      root.querySelector('#ink')?.dispatchEvent(new Event('caw:media'));
+    }
+    async function addPhotos(event) {
+      const files = [...event.target.files];
+      event.target.value='';
+      if (!files.length || preparing || busy) return;
+      const item=draft();
+      const status=root.querySelector('.image-status');
+      if (files.length+item.photos.length>4) {
+        bind(status,'watch.invalidMedia');
+        return;
+      }
+      preparing=true;
+      syncComposer();
+      try {
+        const ready=[];
+        for (const file of files) {
+          bind(status,'watch.preparing');
+          ready.push(await deskTools.attachment(file));
+          if (!current()) return;
+        }
+        if ([...item.photos,...ready].reduce((s,x)=>s+x.label.bytes,0)>clips.budget)
+          throw Error('Media budget exceeded.');
+        item.photos.push(...ready);
+        item.ticket=ticket();
+        bind(status,'watch.ready');
+        previews();
+      } catch(error) { bind(status,issue(error.message)); }
+      finally { preparing=false; syncComposer(); }
+    }
+    function render() {
+      mediaByID.clear();
+      if (edit) {
+        const h=root.closest('.reader')?.querySelector('.reader-banner h1');
+        if (h) {h.replaceChildren(bind(document.createElement('span'),state.signedIn?'profile.title':'feed.signIn'));window.cawLanguage.title();}
+      }
+      const {me,posts,author,focus} = state;
+      const person = params.has('profile');
+      const card = !person ? '' : !author ? '<p data-msg="error.unavailable"></p>' :
+        `<div class="person"><div class="by">${avatar(author)}<h2 translate="no">@${escape(author.name)}</h2>
+        ${me?.id===author.id ? '<a href="#journal/profile" data-msg="profile.edit"></a>' : follow(author,author.id)}</div>
+        <p dir="auto" translate="no">${escape(author.about)}</p><small>${L('profile.summary',{followers:count(author.followers),following:count(author.following)})}</small></div>`;
+      const center = params.has('post') ? (focus ? note(focus) : '<p data-msg="error.post"></p>') : card;
+      const empty = params.has('following') ? 'feed.noFollowing' : params.has('threads') ? 'feed.noThreads' :
+        focus ? 'feed.noReplies' : person ? 'feed.noPosts' : 'feed.first';
+      const hasTarget=!params.has('post') || (focus && !focus.removed);
+      const canWrite=hasTarget && !person;
+      const actionBar=me?'<div class="session-member"><a href="#journal/u/'+me.name+'" translate="no">@'+escape(me.name)+'</a>'+
+        (board?'<a href="#journal/profile" data-msg="feed.profile"></a>':'')+
+        '<a target="_top" href="/signout-with-chatgpt?return_to=%2F" data-msg="feed.signOut"></a></div>':'';
+      const help=board && board!=='general' && topics.some(([_,slug])=>slug===board)
+        ? '<p class="about-topic" data-msg="about.'+board+'"></p>' : '';
+      const aside=`<details class="reader-aside about-journal">
+        <summary data-msg="${board?'feed.room':'feed.about'}"></summary>
+        <div class="about-body">${help}<p data-msg="feed.notice"></p>
+          ${me?'<a href="#journal/u/'+me.name+'" data-msg="feed.mine"></a>':''}
+          <a href="#boards" data-msg="feed.boardLink"></a>
+          <a href="#journal/thread" data-msg="feed.example"></a>
+          <a href="#privacy" data-msg="feed.data"></a>
+          <div class="about-messages"></div>
+        </div></details>`;
+      const list = `<div class="live-grid">${aside}<div class="reading-column">
+        ${board?'<a class="return-to-boards" href="#boards" data-msg="feed.boardLink"></a>':tabs()}
+        ${actionBar}
+        ${center}
+        <div class="live-heading">
+          <h2 data-msg="${focus?'feed.replies':board?'feed.inBoard':view==='following'?'feed.following':view==='threads'?'feed.threads':'feed.posts'}"></h2>
+          <button type="button" data-act="refresh" data-msg="feed.refresh"></button>
+          <div class="compose-slot"></div>
+        </div>
+        ${canWrite ? composer() : !me ? guest() : ''}
+        <div class="notes${focus?' conversation':''}">${posts.map(note).join('') || '<p class="reader-note" data-msg="'+empty+'"></p>'}</div>
+        ${state.more?'<button data-act="older" data-msg="feed.more"></button>':''}</div></div>`;
+      const about = root.querySelector('.about-journal');
+      const keepOpen=about ? about.open : matchMedia('(min-width: 960px)').matches;
+      root.innerHTML = '<p class="flock-message" role="status"></p>' + (edit?tabs()+profileEditor():list);
+      const description=root.querySelector('.about-journal');
+      if(description) description.open=keepOpen;
+      for (const row of root.querySelectorAll('.note[data-note]')) {
+        const marker=row.querySelector('.ink-seen');
+        const key=row.dataset.note+'/'+row.dataset.answers;
+        const seen=()=> {
+          if (!readHere.has(key)) {
+            if (readHere.size>=600) readHere.delete(readHere.values().next().value);
+            readHere.add(key);
+          }
+          row.removeAttribute('data-new');
+          marker.setAttribute('aria-label',say('watch.seen'));
+          marker.dataset.access='watch.seen';
+          marker.title=say('watch.seen');
+          marker.setAttribute('aria-disabled','true');
+        };
+        const source=row.querySelector('.note-copy');
+        if (source) {
+          const whole=source.textContent;
+          deskTools.rich(source,whole);
+          if ([...whole].length>=218 || whole.split('\n').length>=7) {
+            const more=bind(document.createElement('button'),'watch.show');
+            more.className='ink-more';
+            more.type='button';
+            more.setAttribute('aria-expanded','false');
+            source.classList.add('ink-fold');
+            more.onclick=()=>{
+              const folded=source.classList.toggle('ink-fold');
+              more.setAttribute('aria-expanded',String(!folded));
+              bind(more,folded?'watch.show':'watch.hide');
+              if (folded && row.getBoundingClientRect().top<0) row.scrollIntoView({block:'start'});
+              seen();
+            };
+            source.after(more);
+          }
+        }
+        const record=mediaByID.get(row.dataset.note);
+        if(record){
+          const files=deskTools.trayPhotos(record);
+          if(files)row.querySelector('.note-actions').before(files);
+        }
+        if(me&&canWrite){
+          const quote=bind(document.createElement('button'),'watch.quote');
+          quote.type='button';quote.dataset.act='quote';
+          row.querySelector('.note-actions .reply-link').after(quote);
+        }
+        if (readHere.has(key) || String(focus?.id)===row.dataset.note) seen();
+        marker.addEventListener('click',seen);
+        row.addEventListener('caw:seen',seen);
+        row.querySelector('.reply-link').addEventListener('click',seen);
+      }
+      const pen=root.querySelector('#ink');
+      if(pen)deskTools.toolbar(pen);
+      previews();
+      root.querySelector('#photo-files')?.addEventListener('change',addPhotos);
+      if (edit) root.querySelector('#portrait-file')?.addEventListener('change',async event=>{
+        const file = event.target.files[0];
+        if (!file) return;
+        const n = ++imageTask;
+        const save = root.querySelector('[data-act=profile]');
+        save.disabled = true;
+        try {
+          const thumb = await thumbnail(file);
+          if (n!==imageTask || !current()) return;
+          portrait = thumb;
+          const img = new Image();
+          img.src = 'data:image/jpeg;base64,'+portrait;
+          img.dataset.description='profile.preview';
+          img.className = 'portrait';
+          root.querySelector('#portrait-preview').replaceChildren(img);
+          message('profile.ready');
+        } catch { message('error.choose'); }
+        finally { save.disabled = false; }
+      });
+    }
+    function message(text) {
+      const target = root.querySelector('.flock-message');
+      if (target) bind(target,text);
+    }
+    async function load(older = false) {
+      const search = new URLSearchParams(params);
+      if (older) search.set('before',state.posts.at(-1).id);
+      const result = await api(search);
+      if (!current()) return;
+      if (older) result.posts = state.posts.concat(result.posts);
+      state = result;
+      const exchange={};
+      root.dispatchEvent(new CustomEvent('caw:before-list',{bubbles:true,detail:exchange}));
+      render();
+      exchange.after?.();
+    }
+    root.addEventListener('input',event=>{
+      if (!current() || paused) return;
+      if (event.target.id==='ink') draft().body=event.target.value;
+      else if (event.target.hasAttribute('data-caption')) draft().photos[event.target.dataset.caption].alt=event.target.value;
+      else return;
+      draft().ticket=ticket();
+      syncComposer();
+    });
+    root.addEventListener('click',async event=>{
+      const button = event.target.closest('button[data-act]');
+      if (!current() || paused || !button || busy || preparing) return;
+      const action = button.dataset.act;
+      if (action==='enlarge') return enlarge(button);
+      if (action==='quote'){
+        const article=button.closest('article.note');
+        button.closest('dialog')?.querySelector('.lf-close')?.click();
+        root.querySelector('.lf-expand-desk')?.click();
+        deskTools.cite(root.querySelector('#ink'),article);
+        return;
+      }
+      if (action==='attach') return root.querySelector('#photo-files').click();
+      if (action==='detach') {
+        const item=draft();
+        item.photos.splice(Number(button.dataset.key),1);
+        item.ticket=ticket();
+        const status = root.querySelector('.image-status');
+        delete status.dataset.msg;
+        status.textContent='';
+        previews();
+        root.querySelector('[data-act=attach]').focus();
+        return;
+      }
+      if (action === 'clear') {
+        imageTask++;
+        portrait='';
+        root.querySelector('#portrait-preview').innerHTML = avatar(null);
+        root.querySelector('#portrait-file').value = '';
+        return;
+      }
+      let data;
+      if (action==='erase') {
+        const typed=root.querySelector('#confirm-name').value;
+        if (typed!==state.me.name) return message('error.confirm');
+        if (!confirm(say('profile.confirm',{name:typed}))) return;
+        data={action,id:state.me.id,confirm:typed};
+      } else if (action==='export') {
+        busy=button.disabled=true;
+        try { message('profile.preparing'); await downloadProfile(state.me.id); message('profile.download'); }
+        catch(error) { message(issue(error.message)); }
+        finally { busy=button.disabled=false; }
+        return;
+      } else if (action === 'profile') {
+        data = {action,name:root.querySelector('#pen-name').value.trim().toLowerCase(),about:root.querySelector('#bio').value,portrait};
+      } else if (action === 'publish') {
+        const {body,photos,ticket}=draft();
+        if ((!body.trim() && !photos.length) || [...body].length>420) return message('error.message');
+        data = {action,body,photos:photos.map(({kind,data,alt})=>({kind,data,alt})),board:state.focus?.board || board || 'feed',parent:state.focus?.id || null,ticket};
+      } else if (action !== 'older' && action !== 'refresh') {
+        if (action === 'remove' && !confirm(say('feed.confirmRemove'))) return;
+        data = {action,id:Number(button.dataset.key),on:button.getAttribute('aria-pressed')!=='true'};
+      }
+      busy=true;
+      button.disabled=true;
+      syncComposer();
+      const fields=root.querySelectorAll('#ink,[data-caption]');
+      if (action==='publish') for (const field of fields) field.readOnly=true;
+      try {
+        if (data) await api(params,data);
+        if (!current()) return;
+        if (action==='erase') {
+          writeChoice('0');
+          drafts.clear();
+          portrait=null;
+          imageTask++;
+          await load();
+          message('profile.deleted');
+          return;
+        }
+        if (action==='publish' && drafts.get(draftKey())?.ticket===data.ticket) {
+          drafts.delete(draftKey());
+          root.querySelector('#ink').value='';
+          previews();
+        }
+        if (!current()) return;
+        if (action==='profile') { location.hash='journal/u/'+data.name; return; }
+        if (action==='publish' && (params.has('threads') || params.has('following'))) {
+          location.hash='journal';
+          return;
+        }
+        await load(action==='older');
+        if (action==='publish') message('post.sent');
+      } catch(error) { message(issue(error.message)); }
+      finally {
+        button.disabled=false;
+        busy=false;
+        for (const field of fields) field.readOnly=false;
+        syncComposer();
+      }
+    });
+    root.innerHTML=tabs()+'<p role="status" data-msg="feed.loading"></p>';
+    load().catch(()=>{
+      if (!current()) return;
+      if (scope==='enter') { leave(); return; }
+      root.innerHTML= tabs()+`<p class="reader-note" role="alert">${L('feed.offline')}
+        <a href="https://cawmmunity.tech/#journal" data-msg="feed.public"></a> ·
+        <a href="#journal/samples" data-msg="feed.example"></a></p>`;
+    });
+  }
+  window.openJournal = openJournal;
+})();

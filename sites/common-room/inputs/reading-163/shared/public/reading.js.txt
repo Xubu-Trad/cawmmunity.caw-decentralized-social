@@ -1,0 +1,1113 @@
+(()=>{
+"use strict";
+  if (!(typeof window.cawLanguage?.message==='function' && typeof window.cawLanguage?.bind==='function')) {
+  // A failed return cannot be resumed by reloading the same address.
+  try {
+    sessionStorage.removeItem('caw.journal.return.2');
+    sessionStorage.removeItem('caw.journal.choice.1');
+  } catch {}
+  const clean=new URL(location.href);
+  if(clean.searchParams.has('journal-entry')){
+    clean.searchParams.delete('journal-entry');
+    try { history.replaceState(null,'',clean.href); } catch {}
+  }
+
+  const words={"en":["This page didn’t finish loading. You’re still a guest.","Refresh",""],"ja":["ページの読み込みが完了しませんでした。引き続きゲストとして閲覧しています。","更新","確認中"],"es":["La página no terminó de cargarse. Sigues en modo de invitado.","Actualizar","Borrador"],"fa":["بارگذاری صفحه کامل نشد. هنوز مهمان هستید.","تازه‌سازی","پیش‌نویس"],"ar":["لم يكتمل تحميل الصفحة. ما زلت تتصفح كضيف.","تحديث","مسودة"],"zh-Hans":["页面未能加载完成。您仍是访客。","刷新","草稿"],"zh-Hant":["頁面未能載入完成。您仍是訪客。","重新整理","草稿"],"ko":["페이지를 다 불러오지 못했습니다. 아직 게스트 상태입니다.","새로고침","초안"],"ru":["Страница загрузилась не полностью. Вы по-прежнему гость.","Обновить","Черновик"],"tr":["Sayfa tam olarak yüklenemedi. Hâlâ misafir olarak geziniyorsunuz.","Yenile","Taslak"],"pt":["A página não terminou de carregar. Você continua como visitante.","Atualizar","Rascunho"],"fr":["Le chargement de la page a été interrompu. Vous êtes toujours en mode invité.","Actualiser","Provisoire"],"de":["Die Seite wurde nicht vollständig geladen. Du bist weiterhin als Gast hier.","Aktualisieren","Entwurf"],"it":["La pagina non è stata caricata del tutto. Sei ancora in modalità ospite.","Aggiorna","Bozza"],"hi":["पेज पूरी तरह लोड नहीं हुआ। आप अभी भी अतिथि हैं।","रीफ़्रेश करें","मसौदा"],"ur":["صفحہ مکمل طور پر لوڈ نہیں ہوا۔ آپ ابھی بھی مہمان ہیں۔","تازہ کریں","مسودہ"],"bn":["পাতাটি পুরোপুরি লোড হয়নি। আপনি এখনও অতিথি হিসেবে আছেন।","রিফ্রেশ করুন","খসড়া"],"id":["Halaman belum selesai dimuat. Anda masih berstatus tamu.","Muat ulang","Draf"],"vi":["Trang chưa tải xong. Bạn vẫn đang xem với tư cách khách.","Làm mới","Bản nháp"],"th":["โหลดหน้าเว็บไม่สมบูรณ์ คุณยังคงเป็นผู้เยี่ยมชม","รีเฟรช","ฉบับร่าง"],"fil":["Hindi natapos ang pag-load ng pahina. Bisita ka pa rin.","I-refresh","Burador"],"uk":["Сторінка завантажилася не повністю. Ви й далі в гостьовому режимі.","Оновити","Чернетка"],"nl":["De pagina is niet volledig geladen. Je bent nog steeds te gast.","Vernieuwen","Concept"],"pl":["Strona nie załadowała się w całości. Nadal korzystasz z niej jako gość.","Odśwież","Wersja robocza"],"el":["Η φόρτωση της σελίδας δεν ολοκληρώθηκε. Παραμένετε σε λειτουργία επισκέπτη.","Ανανέωση","Προσχέδιο"],"he":["טעינת הדף לא הושלמה. מצב אורח עדיין פעיל.","רענון","טיוטה"],"ro":["Pagina nu s-a încărcat complet. Navighezi în continuare ca vizitator.","Reîmprospătează","Ciornă"],"ms":["Halaman tidak dimuatkan sepenuhnya. Anda masih melayari sebagai tetamu.","Muat semula","Draf"],"sw":["Ukurasa haukupakuliwa kikamilifu. Bado wewe ni mgeni.","Onyesha upya","Rasimu"]};
+  const target=new URL(location.href);
+  target.searchParams.delete('journal-entry');
+  let saved;
+  try { saved=localStorage.getItem('caw.language.v1'); } catch {}
+  const carried=/^#~([a-zA-Z-]{2,12})\//.exec(target.hash)?.[1];
+  const code=[carried,saved,'en'].find(k=>typeof k==='string'&&Object.hasOwn(words,k));
+  const [text,action,marker]=words[code];
+  const html=document.documentElement;
+  html.lang=code;
+  html.dir=['ar','fa','ur','he'].includes(code)?'rtl':'ltr';
+  const root=document.createElement('main');
+  root.className='load-recovery';
+  const region=document.createElement('section');
+  const brand=document.createElement('span');
+  brand.textContent=document.body.dataset.entrance==='tech'?'CAWMMUNITY.tech':'CAWMMUNITY.codes';
+  brand.dir='ltr';
+  const title=document.createElement('h1');
+  title.textContent=text;
+  document.title=text;
+  const link=document.createElement('button');
+  link.textContent=action;
+  link.type='button';
+  link.addEventListener('click',()=>{
+    if(target.href===location.href)location.reload();
+    else location.replace(target.href);
+  });
+  region.append(brand);
+  if(marker){
+    const status=document.createElement('small');
+    status.textContent=marker;
+    region.append(status);
+  }
+  region.append(title,link);
+  root.append(region);
+  document.body.replaceChildren(root);
+  link.focus({preventScroll:true});
+  return;}
+const names=[["en","English","English","ltr"],["fa","فارسی","Persian · Farsi · فارسي","rtl"],["es","Español","Spanish · Castellano","ltr"],["ja","日本語","Japanese · にほんご","ltr"],["ar","العربية","Arabic","rtl"],["zh-Hans","简体中文","Chinese Simplified · 中文","ltr"],["zh-Hant","繁體中文","Chinese Traditional · 中文","ltr"],["ko","한국어","Korean","ltr"],["ru","Русский","Russian","ltr"],["tr","Türkçe","Turkish","ltr"],["pt","Português","Portuguese","ltr"],["fr","Français","French","ltr"],["de","Deutsch","German","ltr"],["it","Italiano","Italian","ltr"],["hi","हिन्दी","Hindi · हिंदी","ltr"],["ur","اردو","Urdu","rtl"],["bn","বাংলা","Bengali · Bangla","ltr"],["id","Bahasa Indonesia","Indonesian","ltr"],["vi","Tiếng Việt","Vietnamese","ltr"],["th","ไทย","Thai","ltr"],["fil","Filipino","Tagalog","ltr"],["uk","Українська","Ukrainian","ltr"],["nl","Nederlands","Dutch","ltr"],["pl","Polski","Polish","ltr"],["el","Ελληνικά","Greek","ltr"],["he","עברית","Hebrew","rtl"],["ro","Română","Romanian","ltr"],["ms","Bahasa Melayu","Malay","ltr"],["sw","Kiswahili","Swahili","ltr"]];
+// Optional, local translations for public notes. No remote endpoint, API key,
+// model download, account data, observer on a message thread, or disk cache.
+(()=>{
+  const ui=window.cawLanguage;
+  const original=new Map();
+  const mark=(tag,id)=>ui.bind(document.createElement(tag),'globe.'+id);
+  function control(label,selected){
+    const wrap=document.createElement('label');
+    const menu=document.createElement('select');
+    for(const [id,name,alias,dir] of names){
+      const opt=document.createElement('option');
+      opt.value=id;opt.dir=dir;opt.lang=id;opt.textContent=name;
+      menu.append(opt);
+    }
+    menu.value=selected;
+    wrap.append(mark('span',label),menu);
+    return wrap;
+  }
+  function reset(note){
+    const state=original.get(note);
+    if(!state)return;
+    state.operation?.abort();
+    state.engine?.destroy?.();state.engine=null;
+    state.view.remove();state.notice.remove();
+    state.source.hidden=false;
+    state.link.disabled=false;
+    ui.bind(state.link,'globe.translate');
+    original.delete(note);
+  }
+  async function translate(note,button,source,from,to){
+    if(original.has(note)){reset(note);return;}
+    const view=document.createElement('p');
+    const notice=mark('small','busy');notice.setAttribute('role','status');
+    view.dir='auto';view.translate=false;view.lang=to;
+    const state={source,link:button,view,notice,operation:new AbortController()};
+    original.set(note,state);
+    button.disabled=true;source.after(notice,view);
+    try{
+      const api=globalThis.Translator;
+      const opts={sourceLanguage:from,targetLanguage:to};
+      if(!api||from===to||await api.availability(opts)!=='available')throw Error();
+      if(original.get(note)!==state)return;
+      const signal=state.operation.signal;
+      const engine=await api.create({...opts,signal});
+      if(original.get(note)!==state){engine.destroy?.();return;}
+      state.engine=engine;
+      const result=await engine.translate(source.textContent,{signal});
+      if(!note.isConnected||original.get(note)!==state)return;
+      if(typeof result!=='string'||!result.trim())throw Error();
+      view.textContent=result;source.hidden=true;
+      ui.bind(notice,'globe.translated');
+      ui.bind(button,'globe.original');
+    }catch{
+      if(original.get(note)===state){
+        ui.bind(notice,'globe.local');notice.dataset.unavailable='';view.remove();source.hidden=false;
+        original.delete(note);
+      }
+    }finally{
+      state.engine?.destroy?.();state.engine=null;
+      if(!original.has(note)||original.get(note)===state)button.disabled=false;
+    }
+  }
+  function add(note){
+    const source=note.querySelector(':scope > p[translate="no"][dir="auto"]');
+    if(!source||!source.textContent||note.querySelector('.public-translation'))return;
+    const box=document.createElement('details');box.className='public-translation';
+    const more=mark('summary','translate');
+    const from=control('from',ui.language==='en'?'ja':'en');
+    const to=control('to',ui.language);
+    const button=mark('button','translate');button.type='button';
+    box.append(more,mark('small','private'),from,to,button);
+    button.addEventListener('click',()=>{for(const prev of note.querySelectorAll('[data-unavailable]'))prev.remove();
+      translate(note,button,source,from.lastChild.value,to.lastChild.value);});
+    box.addEventListener('change',()=>reset(note));
+    box.addEventListener('toggle',()=>{if(!box.open)reset(note);});
+    source.after(box);
+  }
+  const selector='article.note[data-note]';
+  function discover(){
+    for(const note of original.keys())if(!note.isConnected)reset(note);
+    for(const root of document.querySelectorAll('.reader,.commons,#journal')){
+      for(const note of root.querySelectorAll(selector))add(note);
+    }
+  }
+  let queued=false;
+  new MutationObserver(changes=>{
+    if(!queued&&changes.some(c=>[...c.addedNodes,...c.removedNodes].some(n=>n.nodeType===1 &&
+        (n.matches(selector)||n.querySelector(selector))))){
+      queued=true;queueMicrotask(()=>{queued=false;discover();});
+    }
+  }).observe(document.body,{childList:true,subtree:true});
+  discover();
+  document.addEventListener('caw:language',()=>{
+    for(const note of original.keys())reset(note);
+    for(const box of document.querySelectorAll('.public-translation,[data-unavailable]'))box.remove();
+    discover();
+  });
+  window.addEventListener('pagehide',()=>{for(const note of original.keys())reset(note);});
+})();
+
+// Pure display arithmetic. Accept only one unambiguous, ungrouped decimal.
+function parseAmount(raw,lang) {
+  if (typeof raw !== 'string'||raw.length>100)throw Error('Invalid amount');
+  const decimal=new Intl.NumberFormat(lang).formatToParts(1.1).find(p=>p.type==='decimal').value;
+  const localized=raw.trim().replace(/[۰-۹]/gu,d=>d.charCodeAt(0)-0x6f0)
+    .replace(/[٠-٩]/gu,d=>d.charCodeAt(0)-0x660);
+  if(decimal!=='.' && localized.includes('.'))throw Error('Use the local decimal mark');
+  const full=localized.replace(decimal,'.');
+  if(!/^[0-9]{1,78}(?:\.[0-9]{1,18})?$/.test(full))throw Error('Invalid precision');
+  const [units,rest='']=full.split('.');
+  const amount=BigInt(units+rest.padEnd(18,'0'));
+  if(amount>=(1n<<256n))throw Error('Amount out of range');
+  return amount;
+}
+function displayAmount(n,lang,groups=true){
+  if(typeof n!=='bigint'||n<0n||n>=(1n<<256n))throw Error('Expected unsigned quantity');
+  const format=new Intl.NumberFormat(lang,{useGrouping:groups});
+  const dec=format.formatToParts(1.1).find(p=>p.type==='decimal').value;
+  const digits=String(n).padStart(19,'0');
+  const part=digits.slice(-18).replace(/0+$/,'');
+  const fraction=[...part].map(d=>format.format(BigInt(d))).join('');
+  return format.format(BigInt(digits.slice(0,-18)))+(fraction?dec+fraction:'');
+}
+
+// The optional calculator never writes to a profile, storage or a transaction.
+(()=>{
+  const ui=window.cawLanguage;
+  const view=document.getElementById('quick-mode');
+  if(view?.labels?.length) {
+    view.labels[0].id='quick-mode-label';
+    view.setAttribute('aria-labelledby','quick-mode-label');
+    const bar=view.closest('#shortcuts');
+    if(bar){
+      bar.setAttribute('role','region');
+      bar.setAttribute('aria-labelledby','quick-mode-label');
+    }
+  }
+  const quick=()=> {
+    const small=window.matchMedia('(max-width:700px)').matches;
+    const guide=document.body.dataset.entrance==='codes';
+    const a=document.querySelector('header nav .switch');
+    if(a&&!guide)ui.bind(a,small?'globe.quickGuide':'nav.guide');
+    const buttons=document.querySelectorAll('#shortcuts .trail button');
+    if(buttons.length===2){
+      ui.bind(buttons[0],small?(guide?'globe.quickProof':'globe.quickIntro'):(guide?'edition.proof':'edition.first'));
+      ui.bind(buttons[1],small?'globe.quickLedger':'edition.ledger');
+    }
+  };
+  quick();
+  window.matchMedia('(max-width:700px)').addEventListener('change',quick);
+  const fees=document.querySelector('fieldset.fees');
+  if(!fees)return;
+  const box=document.createElement('section');box.className='try-amount';
+  const ask=ui.bind(document.createElement('label'),'globe.budget');
+  ask.htmlFor='example-amount';
+  const entry=document.createElement('input');entry.type='text';entry.id=ask.htmlFor;
+  entry.dir='ltr';entry.inputMode='decimal';entry.autocomplete='off';entry.maxLength=100;
+  const hint=ui.bind(document.createElement('small'),'globe.hint');
+  hint.id='amount-help';
+  entry.setAttribute('aria-describedby',hint.id);
+  const answer=document.createElement('div');
+  answer.id='example-result';answer.setAttribute('role','status');
+  box.append(ask,entry,hint,answer);
+  fees.append(box);
+  let language=ui.language,requiresEdit=false;
+  function compute(){
+    const locale=ui.language;
+    entry.placeholder=displayAmount(500005n*10n**17n,locale,false);
+    const format=new Intl.NumberFormat(locale);
+    let total=0n;
+    for(const input of fees.querySelectorAll('input[type=checkbox]')){
+      const [a,b]=fees.breakdown[input.name];
+      const cost=BigInt(a)+BigInt(b);
+      const label=input.closest('label').querySelector('b');
+      label.dir='ltr';label.textContent=format.format(cost);
+      if(input.checked)total+=cost;
+    }
+    answer.replaceChildren();
+    const old=language;language=locale;
+    if(!entry.value){entry.removeAttribute('aria-invalid');return;}
+    try{
+      if(entry.getAttribute('aria-invalid')==='true' && old!==locale)requiresEdit=true;
+      if(requiresEdit)throw Error();
+      const before=parseAmount(entry.value,old);
+      if(old!==locale)entry.value=displayAmount(before,locale,false);
+      entry.removeAttribute('aria-invalid');
+      const net=before-total*10n**18n;
+      const b=document.createElement('bdi');b.dir='ltr';b.translate=false;
+      b.dataset.units=String(net);
+      b.textContent=displayAmount(net<0n?-net:net,locale)+' tCAW';
+      answer.append(ui.bind(document.createElement('span'),net<0n?'globe.short':'globe.remaining'),b);
+    }catch{
+      entry.setAttribute('aria-invalid','true');
+      answer.append(ui.bind(document.createElement('span'),'globe.invalid'));
+    }
+  }
+  entry.addEventListener('input',e=>{requiresEdit=false;if(!e.isComposing)compute();});
+  entry.addEventListener('compositionend',compute);
+  fees.addEventListener('change',compute);
+  document.addEventListener('caw:language',compute);
+  compute();
+})();
+
+})();
+
+
+// The header never inspects a post, a form, a wallet or stored account data.
+;(() => {
+  function prepare(){
+    const gate=document.getElementById('gate');
+    if(!gate)return;
+    const nav=[...gate.querySelectorAll('nav [data-place]')];
+    const theme=gate.querySelector('#theme-toggle');
+    theme.dataset.sigil='theme';
+    const globe=gate.querySelector('.choose-language');
+    if(globe)globe.dataset.sigil='globe';
+    const buttons=document.querySelectorAll('#shortcuts .trail button');
+    if(buttons.length===2){
+      buttons[0].dataset.sigil=document.body.dataset.entrance==='codes'||document.body.classList.contains('docs')?'proof':'first';
+      buttons[1].dataset.sigil='ledger';
+    }
+    gate.dataset.ready='true';
+    const view=document.querySelector('.quick-choice');
+    if(view)view.dataset.sigil='reading';
+    const notes=document.getElementById('changes');
+    function reach(fragment,focus){
+      const id=fragment.split('/')[0];
+      for(const link of nav){
+        if(link.dataset.place===id)link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      }
+      if(!['release','verify','account-proof','explore','status','privacy','words','changes','language-notes'].includes(fragment))return;
+      const target=fragment==='explore'?
+        document.querySelector('#explore fieldset.fees') || document.getElementById(fragment):
+        document.getElementById(fragment);
+      const breakdown=target?.querySelector('details.fee-table');
+      if(breakdown)breakdown.open=true;
+      if(!target)return;
+      // Reveal nested sections even if this arrival comes from a bookmark,
+      // an already-current URL, a Board, or the browser's Back button.
+      for(let t=target;t;t=t.parentElement)if(t.tagName==='DETAILS')t.open=true;
+      requestAnimationFrame(()=>{
+        if(location.hash!=='#'+fragment)return;
+        const point=target.matches('details')?target.querySelector('summary'):target;
+        if(focus && point){
+          if(!point.matches('summary'))point.tabIndex=-1;
+          point.focus({preventScroll:true});
+        }
+        target.scrollIntoView({block:'start',behavior:'instant'});
+      });
+    }
+    function current(){reach(location.hash.slice(1),true)}
+    addEventListener('hashchange',current);
+    addEventListener('pageshow',e=>{if(e.persisted)current()});
+    // A second click on the same route does not deliver a hashchange.
+    document.addEventListener('click',e=>{
+      if(e.defaultPrevented||e.button||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+      const a=e.target.closest('a[href^="#"]');
+      if(a && a.hash && a.hash===location.hash)current();
+    });
+    current();
+    // Keep a visitor in their thread while reading release and language notes.
+    if(!notes || !window.HTMLDialogElement || typeof HTMLDialogElement.prototype.showModal!=='function')return;
+    const sheet=document.createElement('dialog');
+    sheet.className='field-dialog';
+    sheet.setAttribute('aria-labelledby','change-heading');
+    const button=document.createElement('button');
+    button.className='field-close';button.type='button';
+    button.textContent=gate.dataset.dismiss;
+    if(window.cawLanguage) window.cawLanguage.bind(button,'globe.close');
+    const slot=document.createElement('div');
+    sheet.append(button,slot);
+    document.body.append(sheet);
+    let returnTo;
+    const before=notes.nextSibling,parent=notes.parentElement;
+    function leave(){
+      if(sheet.open)sheet.close();
+      if(!returnTo)return;
+      parent.insertBefore(notes,before?.parentElement===parent?before:null);
+      const prior=returnTo;returnTo=null;
+      if(prior.isConnected)prior.focus({preventScroll:true});
+    }
+    button.onclick=leave;
+    sheet.addEventListener('close',()=>{if(!sheet.open)leave()});
+    sheet.addEventListener('cancel',e=>{e.preventDefault();leave()});
+    addEventListener('hashchange',()=>{if(sheet.open)leave()});
+    for(const a of document.querySelectorAll('.edition-row a[href="#changes"],#gate a[href="#language-notes"]')){
+      a.setAttribute('aria-haspopup','dialog');
+      a.addEventListener('click',e=>{
+        if(e.defaultPrevented||e.button||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+        e.preventDefault();
+        returnTo=a;
+        slot.append(notes);
+        sheet.showModal();sheet.scrollTop=0;
+        button.focus({preventScroll:true});
+      });
+    }
+  }
+  if(document.readyState==='loading'||document.readyState==='interactive')document.addEventListener('DOMContentLoaded',prepare,{once:true});
+  else prepare();
+})();
+
+// Enhance the native disclosure only after the existing reader has mounted.
+(() => {
+  'use strict';
+  const gate = document.getElementById('gate');
+  const seal = gate?.querySelector('#seal');
+  if (!seal) return;
+  const root = document.documentElement;
+  const ui = window.cawLanguage;
+  const trigger = seal.querySelector('summary');
+  const links = [...seal.querySelectorAll('nav a')];
+  function close(restore=false) {
+    if (!seal.open) return;
+    seal.open = false;
+    if (restore) trigger.focus({preventScroll:true});
+  }
+  function label() {
+    trigger.dataset.access = seal.open ? 'seal.close' : 'seal.open';
+    trigger.setAttribute('aria-label',ui.message(trigger.dataset.access));
+  }
+  seal.addEventListener('toggle',label);
+  seal.addEventListener('keydown',e=>{
+    if (e.key === 'Escape' && seal.open) {
+      e.preventDefault();
+      close(true);
+    } else if (['ArrowUp','ArrowDown','Home','End'].includes(e.key) && !e.altKey && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      seal.open = true;
+      const index=links.indexOf(e.target.closest('a'));
+      const i=e.key==='Home'?0:e.key==='End'?links.length-1:
+        e.key==='ArrowDown'?(index+1)%links.length:(index<=0?links.length:index)-1;
+      links[i].focus();
+    }
+  });
+  for(const type of ['focusin','pointerdown']){
+    document.addEventListener(type,e=>{ if(!seal.contains(e.target))close(); });
+  }
+  seal.addEventListener('click',e=>{if(e.target.closest('a'))close()});
+  addEventListener('hashchange',()=>close());
+  addEventListener('pagehide',()=>close());
+
+  const plain = gate.querySelector('#plain-toggle');
+  const view = document.querySelector('#reading-mode');
+  const shade=document.createElement('button');
+  shade.type='button';
+  shade.id='paper-mode';
+  shade.hidden=true;
+  plain?.before(shade);
+  function updateView() {
+    const mode=root.dataset.reading;
+    ui.bind(plain,mode?'seal.art':'seal.plain');
+    plain.title=ui.message(mode?'home.art':'home.dark');
+    shade.hidden=!mode;
+    const next=mode==='dark'?'home.light':'home.dark';
+    shade.title=ui.message(next);
+    shade.setAttribute('aria-label',shade.title);
+    shade.textContent=mode==='dark'?'☼':'◐';
+  }
+  shade.onclick=()=>{
+    if (!view) return;
+    view.value=root.dataset.reading==='light'?'dark':'light';
+    view.dispatchEvent(new Event('change',{bubbles:true}));
+    updateView();
+  };
+  if (view) {
+    plain.hidden=false;
+    plain.addEventListener('click',()=>{
+      view.value=root.hasAttribute('data-reading')?'art':'dark';
+      view.dispatchEvent(new Event('change',{bubbles:true}));
+      updateView();
+    });
+    new MutationObserver(updateView).observe(root,{attributes:true,attributeFilter:['data-reading']});
+    updateView();
+  }
+  document.addEventListener('caw:language',()=>{label();if(view)updateView()});
+
+  // The frame is a screen-edge ornament. The four corners reuse one small
+  // drawing. No raster mask, canvas loop or pointer capture is needed.
+  const frame = document.createElement('div');
+  frame.id='folio-frame';
+  frame.setAttribute('aria-hidden','true');
+  frame.innerHTML=`<svg class="plate" viewBox="0 0 148 148" fill="none">
+    <defs>
+      <linearGradient id="gilt" x2=".65" y2=".7">
+        <stop stop-color="#80512b"/><stop offset=".17" stop-color="#ffe9a9"/>
+        <stop offset=".36" stop-color="#ac8042"/><stop offset=".62" stop-color="#fff4c7"/>
+        <stop offset="1" stop-color="#918060"/>
+      </linearGradient>
+      <radialGradient id="quartz" cx=".33" cy=".24" r=".83">
+        <stop stop-color="#fff"/><stop offset=".13" stop-color="currentColor"/>
+        <stop offset=".64" stop-color="#101e20"/><stop offset=".82" stop-color="#273536"/>
+        <stop offset="1" stop-color="#ffefcc"/>
+      </radialGradient>
+      <g id="braid" stroke="url(#gilt)" stroke-width="1">
+        <path d="M1 39V1H142M12 33V9H79C87 9 89 16 84 19C80 22 75 18 77 14C80 10 83 14 82 16"/>
+        <path d="M6 57V6H60C76 6 78 22 67 23C56 24 57 7 71 12C84 17 89 6 98 6H129"/>
+        <path d="M18 34Q27 19 43 18C55 18 55 30 48 30C41 30 42 22 46 24M23 36Q36 33 36 23C36 14 27 10 22 14C16 19 20 27 26 24C31 22 27 17 25 19"/>
+        <path d="M33 10C48 25 57 4 70 8M96 7C105 16 112 3 119 7C110 8 104 21 96 7Z" fill="url(#gilt)"/>
+        <path d="M53 15Q48 8 40 11Q47 15 53 15ZM111 11l9-2 7 2-7 1Z" fill="url(#gilt)"/>
+        <circle cx="91" cy="11" r="1.4" fill="#ffe7ac"/><circle cx="133" cy="6" r="1.4" fill="#e8c386"/>
+      </g>
+      <g id="frond" stroke="url(#gilt)" stroke-width="1">
+        <path d="M2 72V2H145M9 8C31 29 59 16 84 13Q104 9 128 18"/>
+        <path fill="url(#gilt)" d="M11 9Q30 3 36 16Q26 17 11 9M29 20Q41 29 57 17Q47 15 29 20M44 16Q63 15 74 7Q61 5 44 16M66 18Q76 26 91 14Q76 14 66 18M88 11Q105 9 117 5Q101 3 88 11M112 15Q122 24 137 21Q125 16 112 15"/>
+      </g>
+      <g id="spire" stroke="currentColor">
+        <path d="M144 2H2V144M110 6H60L33 33L6 63V140M71 6Q27 12 26 24Q23 31 17 27T20 17Q24 15 25 21M35 11Q13 11 11 36"/>
+        <path d="M97 9L59 11L43 22Q67 13 97 9M40 26L32 37L21 40Z" fill="currentColor"/>
+        <circle cx="22" cy="23" r="15"/><circle cx="90" cy="6" r="2"/>
+      </g>
+      <g id="folio-engraving">
+        <g display="none" id="folio-knot"><use href="#braid"/><use href="#braid" transform="matrix(0 1 1 0 0 0)"/>
+          <circle cx="12" cy="12" r="8" fill="#070d0f" stroke="url(#gilt)"/><circle cx="12" cy="12" r="6" fill="url(#quartz)"/>
+          <path d="M21 21C40 33 35 44 49 49C44 35 33 40 21 21" stroke="url(#gilt)"/>
+        </g>
+        <g display="none" id="folio-leaf"><use href="#frond"/><use href="#frond" transform="matrix(0 1 1 0 0 0)"/></g>
+        <g display="none" id="folio-arch"><use href="#spire"/><use href="#spire" transform="matrix(0 1 1 0 0 0)"/></g>
+      </g>
+    </defs>
+    <use href="#folio-engraving"/>
+  </svg>`+'<svg class="plate" viewBox="0 0 148 148" fill="none"><use href="#folio-engraving"/></svg>'.repeat(3);
+  const key='caw.border.v1', styles=['orb','laurel','arch','none'];
+  const box=document.createElement('fieldset');
+  box.className='borders';
+  box.append(ui.bind(document.createElement('legend'),'seal.frame'));
+  function apply(style) {
+    root.dataset.frame=style;
+    for (const [slug,name] of [['orb','knot'],['laurel','leaf'],['arch','arch']]) {
+      frame.querySelector('#folio-'+name).setAttribute('display',style===slug?'inline':'none');
+    }
+    for(const b of box.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.value===style));
+  }
+  for (const style of styles) {
+    const b=ui.bind(document.createElement('button'),'seal.'+style);
+    b.type='button';b.value=style;
+    b.addEventListener('click',()=>{
+      apply(style);
+      try{localStorage.setItem(key,style)}catch{ /* Session-only choice. */ }
+    });
+    box.append(b);
+  }
+  const picker=document.querySelector('.theme-picker');
+  if (picker) picker.querySelector('#preset-heading')?.before(box);
+  let saved;
+  try{saved=localStorage.getItem(key)}catch{}
+  apply(styles.includes(saved)?saved:'orb');
+  // One screen-edge ornament outside the scrolling content. Page coordinates
+  // are never added here. The browser already positions fixed layers on scroll.
+  document.body.append(frame);
+  const glass=window.visualViewport;
+  let frameJob=0, delayed=0, last='';
+  function fitDisplay(){
+    frameJob=0;
+    const layout=document.documentElement;
+    const cw=layout.clientWidth || innerWidth;
+    const ch=layout.clientHeight || innerHeight;
+    // At normal zoom trust the layout for width during rotation. The visible
+    // height responds to Safari's collapsing chrome and the on-screen keyboard.
+    const zoomed=glass && Math.abs(glass.scale-1)>.012;
+    const width=zoomed ? Math.min(cw,glass.width) : cw;
+    const rotate=glass && !zoomed && Math.abs(cw-glass.width)>3;
+    const height=glass && !rotate ? Math.min(ch,glass.height) : ch;
+    const x=zoomed ? Math.max(0,glass.offsetLeft) : 0;
+    const y=glass && !rotate ? Math.max(0,glass.offsetTop) : 0;
+    const values=[x,y,width,height].map(v=>Math.round(v*100)/100);
+    if(width<1 || height<1 || values.join('/')===last)return;
+    last=values.join('/');
+    ['x','y','w','h'].forEach((axis,i)=>frame.style.setProperty('--display-'+axis,values[i]+'px'));
+  }
+  function fitSoon(){
+    if (!frameJob) frameJob=requestAnimationFrame(fitDisplay);
+  }
+  function fitAgain(){
+    fitSoon();
+    clearTimeout(delayed);
+    delayed=setTimeout(fitSoon,280);
+  }
+  fitDisplay();
+  window.addEventListener('pageshow',fitAgain);
+  window.addEventListener('resize',fitAgain,{passive:true});
+  window.addEventListener('orientationchange',fitAgain,{passive:true});
+  glass?.addEventListener('resize',fitAgain,{passive:true});
+  glass?.addEventListener('scroll',fitSoon,{passive:true});
+  if(window.ResizeObserver)new ResizeObserver(fitSoon).observe(document.documentElement);
+
+
+})();
+
+// Explore belongs to the illustration until a reader explicitly pins it.
+// All coordinates are local preferences. Never put them in links or requests.
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const gate = document.querySelector('#gate');
+  const seal = gate?.querySelector('#seal');
+  const main = document.querySelector('#main');
+  const ui = window.cawLanguage;
+  const texts = {"en":["Move","Reset position","Tap to place the seal, or use the arrow keys and press Enter."],"ja":["移動","位置をリセット","置きたい場所をタップするか、矢印キーで紋章を動かして Enter キーを押してください。"],"fa":["جابه‌جایی","بازنشانی جای نشان","روی جای دلخواه بزنید یا با کلیدهای جهت نشان را جابه‌جا کنید و Enter را بزنید."],"es":["Mover","Restablecer posición","Toca donde quieras colocar el sello o usa las flechas y pulsa Intro."],"ar":["نقل","إعادة الموضع","اضغط على موضع الختم أو حرّكه بمفاتيح الأسهم ثم اضغط على مفتاح الإدخال."],"zh-Hans":["移动","恢复原位","轻触要放置印章的位置，或用方向键移动后按回车键。"],"zh-Hant":["移動","回到原位","輕觸要放置印章的位置，或用方向鍵移動後按下 Enter。"],"ko":["이동","위치 재설정","인장을 놓을 곳을 누르거나 방향키로 옮긴 뒤 Enter 키를 누르세요."],"ru":["Переместить","Сбросить позицию","Коснитесь нужного места или переместите печать стрелками и нажмите Enter."],"tr":["Taşı","Konumu sıfırla","Mührü koymak istediğiniz yere dokunun veya ok tuşlarıyla taşıyıp Enter’a basın."],"pt":["Mover","Repor posição","Toque onde quer colocar o selo ou use as setas e pressione Enter."],"fr":["Déplacer","Position initiale","Touchez l’emplacement du sceau ou déplacez-le avec les flèches puis appuyez sur Entrée."],"de":["Verschieben","Position zurücksetzen","Tippe auf die gewünschte Stelle oder verschiebe das Siegel mit den Pfeiltasten und drücke Enter."],"it":["Sposta","Ripristina posizione","Tocca dove posizionare il sigillo o usa le frecce e premi Invio."],"hi":["खिसकाएँ","मूल स्थान पर रखें","मुहर रखने की जगह पर टैप करें या तीर कुंजियों से खिसकाकर Enter दबाएँ।"],"ur":["منتقل کریں","اصل جگہ پر رکھیں","مہر رکھنے کی جگہ پر ٹیپ کریں یا تیر والے بٹنوں سے منتقل کر کے Enter دبائیں۔"],"bn":["সরান","আগের অবস্থানে নিন","সিলটি যেখানে রাখতে চান সেখানে ট্যাপ করুন অথবা তীর চিহ্নের কী দিয়ে সরিয়ে Enter চাপুন।"],"id":["Pindah","Atur ulang posisi","Ketuk tempat untuk menaruh segel, atau gunakan tombol panah lalu tekan Enter."],"vi":["Di chuyển","Đặt lại vị trí","Chạm vào vị trí đặt ấn hoặc dùng các phím mũi tên rồi nhấn Enter."],"th":["ย้าย","คืนตำแหน่งเดิม","แตะตำแหน่งที่ต้องการวางตรา หรือเลื่อนด้วยปุ่มลูกศรแล้วกด Enter"],"fil":["Ilipat","Ibalik ang puwesto","I-tap ang paglalagyan ng selyo o gamitin ang mga arrow key at pindutin ang Enter."],"uk":["Перемістити","Скинути позицію","Торкніться потрібного місця або перемістіть печатку стрілками й натисніть Enter."],"nl":["Verplaatsen","Positie herstellen","Tik waar je het zegel wilt plaatsen of verplaats het met de pijltjestoetsen en druk op Enter."],"pl":["Przesuń","Przywróć pozycję","Dotknij miejsca na pieczęć lub przesuń ją strzałkami i naciśnij Enter."],"el":["Μετακίνηση","Επαναφορά θέσης","Αγγίξτε τη νέα θέση της σφραγίδας ή μετακινήστε τη με τα βέλη και πατήστε Enter."],"he":["הזזה","איפוס מיקום","אפשר להקיש על המיקום הרצוי לחותם או להזיז אותו במקשי החצים וללחוץ על Enter."],"ro":["Mută","Resetează poziția","Atinge locul dorit pentru sigiliu sau mută-l cu săgețile și apasă Enter."],"ms":["Alih","Tetapkan semula kedudukan","Ketik tempat untuk meletakkan mohor atau gunakan kekunci anak panah dan tekan Enter."],"sw":["Hamisha","Rudisha mahali pa awali","Gusa mahali pa kuweka muhuri au usogeze kwa vitufe vya vishale kisha ubonyeze Enter."]};
+  if (!seal || !main || !ui) return;
+  const handle = seal.querySelector('summary');
+  const menu = seal.querySelector('nav');
+  const tools = document.createElement('div');
+  tools.className = 'pin-tools';
+  function button(parent, name) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = name;
+    parent.append(b);
+    return b;
+  }
+  const move = button(tools,'pin-move');
+  const reset = button(tools,'pin-reset');
+  menu.append(tools);
+  const glass = document.createElement('dialog');
+  glass.id = 'place-seal';
+  glass.setAttribute('aria-labelledby','place-hint');
+  const help = document.createElement('div');
+  const hint = document.createElement('p');
+  hint.id = 'place-hint';
+  hint.tabIndex = -1;
+  help.append(hint);
+  const finish = button(help,'pin-finish');
+  const cancel = button(help,'pin-cancel');
+  glass.append(help);
+  document.body.append(glass);
+
+  const clamp = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
+  const px = n => Math.round(n)+'px';
+  const point = p => Array.isArray(p) && p.length === 2 &&
+    p.every(n => Number.isFinite(n) && n>=0 && n<=1);
+  const memory = new Map();
+  let current = '', pin = null, preview = null, grab = null, art, nextFrame = 0;
+  let ignoreClick = 0;
+  const pref = () => 'caw.explore.v1.'+(root.dataset.theme || 'vale');
+  function choose() {
+    if (current === pref()) return;
+    current = pref();
+    let stored = memory.get(current);
+    if (stored === undefined) {
+      try { stored=JSON.parse(localStorage.getItem(current)); } catch {}
+    }
+    pin = point(stored) ? stored : null;
+  }
+  function keep(p) {
+    pin = p;
+    memory.set(current,p);
+    try {
+      if (p) localStorage.setItem(current,JSON.stringify(p));
+      else localStorage.removeItem(current);
+    } catch { /* Reader has disabled persistence. */ }
+  }
+  function labels() {
+    const [m,r,h] = texts[root.lang] || texts.en;
+    move.textContent=finish.textContent=m;
+    reset.textContent=r;
+    hint.textContent=h;
+    cancel.textContent=ui.message('lf.cancel');
+    handle.title=ui.message('seal.menu')+' · '+m;
+  }
+  function box() {
+    const v = window.visualViewport;
+    // Some mobile engines retain portrait visualViewport metrics for the first
+    // frames of a rotation. Intersect both rectangles before fitting the menu.
+    const left=Math.max(0,v?.offsetLeft || 0), top=Math.max(0,v?.offsetTop || 0);
+    const right=left+Math.min(innerWidth,root.clientWidth,v?.width || innerWidth);
+    const bottom=top+Math.min(innerHeight,v?.height || innerHeight);
+    const style=getComputedStyle(seal);
+    // On WebKit the rectangle can already be relative to the visual
+    // viewport. CSS insets still use the layout viewport.
+    const rect=seal.getBoundingClientRect();
+    const dx=style.position==='fixed'?Math.round(rect.left-parseFloat(style.left))||0:0;
+    const dy=style.position==='fixed'?Math.round(rect.top-parseFloat(style.top))||0:0;
+    const pad=d=>parseFloat(style.getPropertyValue('--edge-'+d))||0;
+    return {dx,dy,left:left+dx+18+pad('left'), top:top+dy+21+pad('top'),
+      right:right+dx-18-pad('right'),bottom:bottom+dy-18-pad('bottom')};
+  }
+  function toPoint(x,y) {
+    const b=box(), w=handle.offsetWidth, h=handle.offsetHeight;
+    return [clamp((x-b.left)/Math.max(1,b.right-b.left-w),0,1),
+            clamp((y-b.top)/Math.max(1,b.bottom-b.top-h),0,1)];
+  }
+  function alignMenu() {
+    if (!seal.open || !seal.hasAttribute('data-place-mode')) return;
+    const b=box(), a=handle.getBoundingClientRect();
+    const spaceX=Math.max(a.left-b.left,b.right-a.right)-16;
+    const spaceY=Math.max(a.top-b.top,b.bottom-a.bottom)-16;
+    const side=spaceY<301 && spaceX>=204;
+    const width=Math.min(320,side?spaceX:b.right-b.left);
+    const height=side?b.bottom-b.top:Math.max(88,spaceY);
+    menu.style.setProperty('--list-w',px(width));
+    menu.style.setProperty('--list-h',px(height));
+    const size=menu.offsetHeight;
+    const x=side?(a.left-b.left>b.right-a.right?a.left-width-16:a.right+16):
+      clamp(a.left+(a.width-width)/2,b.left,b.right-width);
+    const y=side?clamp(a.top+(a.height-size)/2,b.top,b.bottom-size):
+      (a.top-b.top>b.bottom-a.bottom?a.top-size-16:a.bottom+16);
+    menu.style.setProperty('--list-x',px(x-a.left));
+    menu.style.setProperty('--list-y',px(clamp(y,b.top,b.bottom-size)-a.top));
+  }
+  function position() {
+    if (!art || !art.isConnected || !art.offsetHeight) {
+      delete seal.dataset.placeMode;
+      seal.removeAttribute('data-paper');
+      tools.hidden=true;
+      return;
+    }
+    choose();
+    tools.hidden=false;
+    const p=preview||pin;
+    seal.toggleAttribute('data-paper',root.hasAttribute('data-reading'));
+    seal.dataset.placeMode = p?'fixed':'art';
+    const b=box();
+    const w=handle.offsetWidth, h=handle.offsetHeight;
+    const scene=art.getBoundingClientRect(), origin=gate.getBoundingClientRect();
+    const side=clamp(scene.width*.037,24,62);
+    const gap=Math.max(clamp(scene.height*.055,24,48),18+(parseFloat(getComputedStyle(seal).getPropertyValue('--edge-bottom'))||0));
+    const x=p ? b.left-b.dx+p[0]*Math.max(0,b.right-b.left-w) :
+      Math.max(scene.left+18,Math.min(b.right,scene.right-side)-w)-origin.left;
+    const y=p ? b.top-b.dy+p[1]*Math.max(0,b.bottom-b.top-h) :
+      Math.max(scene.top+15,scene.bottom-gap-h)-origin.top;
+    seal.style.setProperty('--pin-x',px(x));
+    seal.style.setProperty('--pin-y',px(y));
+    root.style.setProperty('--seal-room',px(w+side+19));
+    reset.disabled = !pin;
+    alignMenu();
+  }
+  function schedule() {
+    if (!nextFrame) nextFrame=requestAnimationFrame(()=>{nextFrame=0;position()});
+  }
+  function stop(save,focus=true) {
+    if (save && point(preview)) keep(preview);
+    preview=null;
+    grab=null;
+    delete seal.dataset.moving;
+    if (glass.open) glass.close();
+    position();
+    if (focus) handle.focus({preventScroll:true});
+  }
+  function attach() {
+    const next = main.classList.contains('reading') ? null : main.querySelector(root.hasAttribute('data-reading') ? '.hero,.mast' : '.hero .scene,.mast .scene');
+    if (art!==next || pref()!==current || root.hasAttribute('data-reading')) {
+      if (grab||glass.open) stop(false,false);
+      if (art) resize?.unobserve(art);
+      art=next;
+      if (art) resize?.observe(art);
+    }
+    position();
+  }
+
+  // A tap remains a native disclosure. Claim the pointer only after real movement.
+  handle.addEventListener('pointerdown',e=>{
+    if (!seal.hasAttribute('data-place-mode') || !e.isPrimary || e.button!==0 || glass.open) return;
+    ignoreClick=0;
+    const a=handle.getBoundingClientRect();
+    grab={id:e.pointerId,x:e.clientX,y:e.clientY,dx:e.clientX-a.left,dy:e.clientY-a.top,
+      threshold:e.pointerType==='mouse'?5:10};
+  });
+  addEventListener('pointermove',e=>{
+    if (!grab || e.pointerId!==grab.id) return;
+    if (!preview) {
+      if (Math.hypot(e.clientX-grab.x,e.clientY-grab.y)<grab.threshold) return;
+      seal.open=false;
+      handle.setPointerCapture(e.pointerId);
+      seal.dataset.moving='';
+    }
+    preview=toPoint(e.clientX-grab.dx,e.clientY-grab.dy);
+    schedule();
+  },{passive:true});
+  addEventListener('pointerup',e=>{
+    if (!grab || e.pointerId!==grab.id) return;
+    if (!preview) {grab=null;return}
+    preview=toPoint(e.clientX-grab.dx,e.clientY-grab.dy);
+    ignoreClick=performance.now()+650;
+    stop(true);
+  });
+  function interrupt(e) {
+    if (grab && (e.pointerId===undefined || e.pointerId===grab.id)) stop(false,false);
+  }
+  addEventListener('pointercancel',interrupt);
+  addEventListener('blur',interrupt);
+  handle.addEventListener('lostpointercapture',interrupt);
+  handle.addEventListener('click',e=>{
+    if (e.detail && performance.now()<ignoreClick) {e.preventDefault();e.stopPropagation()}
+  },true);
+  handle.addEventListener('contextmenu',e=>{if(grab)e.preventDefault()});
+  move.addEventListener('click',()=>{
+    const a=handle.getBoundingClientRect();
+    seal.open=false;
+    preview=toPoint(a.left,a.top);
+    seal.dataset.moving='';
+    glass.toggleAttribute('data-low',a.top<innerHeight*.45);
+    glass.showModal();
+    hint.focus({preventScroll:true});
+    position();
+  });
+  reset.addEventListener('click',()=>{
+    seal.open=false;
+    keep(null);
+    stop(false);
+    if (handle.getBoundingClientRect().bottom<0 || handle.getBoundingClientRect().top>innerHeight)
+      handle.scrollIntoView({block:'center',behavior:'instant'});
+  });
+  glass.addEventListener('click',e=>{
+    if (e.target!==glass) return;
+    preview=toPoint(e.clientX-handle.offsetWidth/2,e.clientY-handle.offsetHeight/2);
+    stop(true);
+  });
+  glass.addEventListener('cancel',e=>{e.preventDefault();stop(false)});
+  cancel.addEventListener('click',()=>stop(false));
+  finish.addEventListener('click',()=>stop(true));
+  glass.addEventListener('keydown',e=>{
+    if (e.key==='Enter' && e.target===hint) {e.preventDefault();stop(true);return}
+    const dir={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];
+    if (!dir || e.metaKey || e.altKey || e.ctrlKey) return;
+    e.preventDefault();
+    const a=handle.getBoundingClientRect(), step=e.shiftKey?1:16;
+    preview=toPoint(a.left+dir[0]*step,a.top+dir[1]*step);
+    position();
+  });
+  const resize=typeof ResizeObserver==='function'?new ResizeObserver(schedule):null;
+  resize?.observe(root);
+  resize?.observe(gate);
+  resize?.observe(handle);
+  const changes=new MutationObserver(attach);
+  changes.observe(main,{attributes:true,attributeFilter:['class'],childList:true});
+  changes.observe(root,{attributes:true,attributeFilter:['data-theme','data-reading']});
+  addEventListener('resize',schedule);
+  addEventListener('orientationchange',schedule);
+  const orientation=matchMedia('(orientation:landscape)');
+  orientation.addEventListener?.('change',schedule);
+  window.visualViewport?.addEventListener('resize',schedule);
+  window.visualViewport?.addEventListener('scroll',schedule);
+  addEventListener('scroll',()=>{if(seal.open)schedule()},{passive:true});
+  seal.addEventListener('toggle',position);
+  addEventListener('pageshow',attach);
+  addEventListener('pagehide',()=>{if(grab||glass.open)stop(false,false)});
+  document.addEventListener('caw:language',()=>{labels();attach()});
+  addEventListener('hashchange',attach);
+  labels();
+  attach();
+})();
+
+// All results come from the current page. Never send a query, save a post
+// body, or turn the local list into account data. Only numeric links persist.
+(() => {
+  'use strict';
+  const main=document.querySelector('#main');
+  if(!main || !window.cawLanguage)return;
+  const words={"en":["Search loaded posts","Search the guide","Saved","Save link","Remove link","This browser saves only post links. Anyone using it can see them.","No matches","No saved links","Check browser storage or remove a link.","Archive recovery test","Save","Results"],"ja":["読み込み済みの投稿を検索","ガイドを検索","保存済み","リンクを保存","リンクを削除","このブラウザには投稿のリンクだけを保存します。このブラウザを使う人は誰でも閲覧できます。","一致する項目はありません","保存したリンクはありません","ブラウザのストレージを確認するか、リンクを削除してください。","アーカイブからの復元テスト","保存","検索結果"],"fa":["جست‌وجو در نوشته‌های بارگذاری‌شده","جست‌وجو در راهنما","ذخیره‌شده","ذخیرهٔ پیوند","حذف پیوند","فقط پیوند نوشته‌ها در این مرورگر ذخیره می‌شود. هر کسی که از این مرورگر استفاده کند می‌تواند آن‌ها را ببیند.","نتیجه‌ای پیدا نشد","پیوندی ذخیره نشده است","فضای ذخیره‌سازی مرورگر را بررسی کنید یا یک پیوند را حذف کنید.","آزمون بازیابی از بایگانی","ذخیره","نتایج"],"es":["Buscar en las publicaciones cargadas","Buscar en la guía","Guardados","Guardar enlace","Quitar enlace","Este navegador solo guarda enlaces a publicaciones. Cualquiera que lo use puede verlos.","Sin coincidencias","No hay enlaces guardados","Revisa el almacenamiento del navegador o quita un enlace.","Prueba de recuperación del archivo","Guardar","Resultados"],"ar":["البحث في المنشورات المحمّلة","البحث في الدليل","المحفوظات","حفظ الرابط","إزالة الرابط","يحفظ هذا المتصفح روابط المنشورات فقط. ويمكن لأي شخص يستخدمه رؤيتها.","لا توجد نتائج","لا توجد روابط محفوظة","تحقق من مساحة تخزين المتصفح أو أزل رابطًا.","اختبار الاستعادة من الأرشيف","حفظ","النتائج"],"zh-Hans":["搜索已加载的帖子","搜索指南","已收藏","收藏链接","移除链接","此浏览器仅保存帖子链接。使用此浏览器的任何人都能看到这些链接。","没有匹配项","尚未收藏链接","请检查浏览器存储空间或移除一个链接。","存档恢复测试","收藏","结果"],"zh-Hant":["搜尋已載入的貼文","搜尋指南","已收藏","收藏連結","移除連結","此瀏覽器只儲存貼文連結。使用此瀏覽器的任何人都可以看到這些連結。","沒有符合的項目","尚未收藏連結","請檢查瀏覽器儲存空間或移除一個連結。","封存資料復原測試","收藏","結果"],"ko":["불러온 게시물 검색","가이드 검색","저장됨","링크 저장","링크 삭제","이 브라우저에는 게시물 링크만 저장됩니다. 브라우저를 사용하는 누구나 볼 수 있습니다.","일치하는 결과 없음","저장한 링크 없음","브라우저 저장 공간을 확인하거나 링크를 삭제하세요.","아카이브 복구 테스트","저장","결과"],"ru":["Искать в загруженных записях","Искать в руководстве","Сохранённые","Сохранить ссылку","Убрать ссылку","В этом браузере хранятся только ссылки на записи. Их видят все, кто им пользуется.","Совпадений нет","Нет сохранённых ссылок","Проверьте хранилище браузера или удалите ссылку.","Проверка восстановления из архива","Сохранить","Результаты"],"tr":["Yüklenen gönderilerde ara","Kılavuzda ara","Kaydedilenler","Bağlantıyı kaydet","Bağlantıyı kaldır","Bu tarayıcıda yalnızca gönderi bağlantıları saklanır. Tarayıcıyı kullanan herkes bunları görebilir.","Eşleşme yok","Kayıtlı bağlantı yok","Tarayıcı depolama alanını kontrol edin veya bir bağlantıyı kaldırın.","Arşivden kurtarma testi","Kaydet","Sonuçlar"],"pt":["Pesquisar nas publicações carregadas","Pesquisar no guia","Guardados","Guardar ligação","Remover ligação","Só as ligações para as publicações ficam guardadas neste navegador. Quem o utilizar pode vê-las.","Sem resultados","Nenhuma ligação guardada","Verifique o espaço do navegador ou remova uma ligação.","Teste de recuperação do arquivo","Guardar","Resultados"],"fr":["Rechercher dans les publications chargées","Rechercher dans le guide","Favoris","Enregistrer le lien","Retirer le lien","Seuls les liens des publications sont enregistrés dans ce navigateur. Ils sont visibles par toute personne qui l’utilise.","Aucun résultat","Aucun lien enregistré","Vérifiez le stockage du navigateur ou retirez un lien.","Test de restauration depuis les archives","Enregistrer","Résultats"],"de":["Geladene Beiträge durchsuchen","Im Leitfaden suchen","Gespeichert","Link speichern","Link entfernen","Dieser Browser speichert nur Links zu Beiträgen. Alle, die ihn verwenden, können die Links sehen.","Keine Treffer","Keine gespeicherten Links","Speicher des Browsers prüfen oder einen Link entfernen.","Wiederherstellung aus dem Archiv testen","Speichern","Ergebnisse"],"it":["Cerca nei post caricati","Cerca nella guida","Salvati","Salva link","Rimuovi link","Questo browser salva solo i link ai post. Chiunque lo usi può vederli.","Nessun risultato","Nessun link salvato","Controlla lo spazio del browser o rimuovi un link.","Prova di recupero dall’archivio","Salva","Risultati"],"hi":["लोड की गई पोस्ट में खोजें","गाइड में खोजें","सहेजे गए","लिंक सहेजें","लिंक हटाएँ","इस ब्राउज़र में सिर्फ़ पोस्ट के लिंक सहेजे जाते हैं। इसे इस्तेमाल करने वाला कोई भी व्यक्ति उन्हें देख सकता है।","कोई नतीजा नहीं","कोई लिंक नहीं सहेजा गया","ब्राउज़र का स्टोरेज जाँचें या कोई लिंक हटाएँ।","संग्रह से रिकवरी का परीक्षण","सहेजें","नतीजे"],"ur":["لوڈ شدہ پوسٹس میں تلاش کریں","رہنما میں تلاش کریں","محفوظ کردہ","لنک محفوظ کریں","لنک ہٹائیں","اس براؤزر میں صرف پوسٹس کے لنکس محفوظ ہوتے ہیں۔ اسے استعمال کرنے والا ہر شخص یہ لنکس دیکھ سکتا ہے۔","کوئی نتیجہ نہیں","کوئی لنک محفوظ نہیں","براؤزر کا ذخیرہ دیکھیں یا کوئی لنک ہٹائیں۔","آرکائیو سے بحالی کی جانچ","محفوظ کریں","نتائج"],"bn":["লোড করা পোস্টে খুঁজুন","নির্দেশিকায় খুঁজুন","সংরক্ষিত","লিংক সংরক্ষণ করুন","লিংক সরান","এই ব্রাউজারে শুধু পোস্টের লিংক সংরক্ষিত হয়। ব্রাউজার ব্যবহারকারী সবাই এগুলি দেখতে পারেন।","কিছু পাওয়া যায়নি","কোনো লিংক সংরক্ষিত নেই","ব্রাউজারের স্টোরেজ দেখুন বা একটি লিংক সরান।","আর্কাইভ থেকে পুনরুদ্ধার পরীক্ষা","রাখুন","ফলাফল"],"id":["Cari di postingan yang dimuat","Cari di panduan","Tersimpan","Simpan tautan","Hapus tautan","Peramban ini hanya menyimpan tautan postingan. Siapa pun yang menggunakannya dapat melihat tautan tersebut.","Tidak ada hasil","Belum ada tautan tersimpan","Periksa penyimpanan peramban atau hapus satu tautan.","Uji pemulihan arsip","Simpan","Hasil"],"vi":["Tìm trong bài đã tải","Tìm trong hướng dẫn","Đã lưu","Lưu liên kết","Gỡ liên kết","Trình duyệt này chỉ lưu liên kết bài viết. Ai dùng trình duyệt này cũng có thể xem chúng.","Không có kết quả","Chưa lưu liên kết nào","Kiểm tra bộ nhớ trình duyệt hoặc gỡ một liên kết.","Thử khôi phục từ kho lưu trữ","Lưu","Kết quả"],"th":["ค้นหาโพสต์ที่โหลดแล้ว","ค้นหาในคู่มือ","ที่บันทึกไว้","บันทึกลิงก์","ลบลิงก์","เบราว์เซอร์นี้บันทึกเฉพาะลิงก์โพสต์ ทุกคนที่ใช้เบราว์เซอร์นี้จะเห็นลิงก์ได้","ไม่พบผลลัพธ์","ยังไม่มีลิงก์ที่บันทึกไว้","ตรวจสอบพื้นที่จัดเก็บของเบราว์เซอร์หรือลบลิงก์","ทดสอบการกู้คืนจากคลังข้อมูล","บันทึก","ผลลัพธ์"],"fil":["Hanapin sa mga na-load na post","Hanapin sa gabay","Naka-save","I-save ang link","Alisin ang link","Mga link lang ng post ang sine-save sa browser na ito. Makikita ito ng sinumang gumagamit nito.","Walang tugma","Walang naka-save na link","Tingnan ang storage ng browser o mag-alis ng link.","Pagsubok sa pagbawi mula sa archive","I-save","Mga resulta"],"uk":["Шукати в завантажених дописах","Шукати в посібнику","Збережені","Зберегти посилання","Вилучити посилання","Цей браузер зберігає лише посилання на дописи. Їх бачать усі, хто ним користується.","Збігів немає","Немає збережених посилань","Перевірте сховище браузера або вилучіть посилання.","Перевірка відновлення з архіву","Зберегти","Результати"],"nl":["Geladen berichten doorzoeken","Zoeken in de gids","Bewaard","Link bewaren","Link verwijderen","Deze browser bewaart alleen links naar berichten. Iedereen die deze browser gebruikt, kan de links zien.","Geen resultaten","Geen bewaarde links","Controleer de browseropslag of verwijder een link.","Herstel uit het archief testen","Bewaar","Resultaten"],"pl":["Przeszukaj wczytane wpisy","Szukaj w przewodniku","Zapisane","Zapisz link","Usuń link","Ta przeglądarka zapisuje tylko linki do wpisów. Widzi je każdy, kto z niej korzysta.","Brak wyników","Brak zapisanych linków","Sprawdź pamięć przeglądarki lub usuń link.","Test odzyskiwania z archiwum","Zapisz","Wyniki"],"el":["Αναζήτηση στις φορτωμένες αναρτήσεις","Αναζήτηση στον οδηγό","Αποθηκευμένα","Αποθήκευση συνδέσμου","Αφαίρεση συνδέσμου","Εδώ αποθηκεύονται μόνο σύνδεσμοι αναρτήσεων. Είναι ορατοί σε όλους όσοι χρησιμοποιούν αυτό το πρόγραμμα περιήγησης.","Δεν βρέθηκαν αποτελέσματα","Δεν υπάρχουν αποθηκευμένοι σύνδεσμοι","Ελέγξτε τον χώρο αποθήκευσης ή αφαιρέστε έναν σύνδεσμο.","Δοκιμή ανάκτησης από το αρχείο","Αποθήκευση","Αποτελέσματα"],"he":["חיפוש בפוסטים שנטענו","חיפוש במדריך","שמורים","שמירת קישור","הסרת קישור","בדפדפן הזה נשמרים רק קישורים לפוסטים. כל מי שמשתמש בו יכול לראות אותם.","אין תוצאות","אין קישורים שמורים","יש לבדוק את האחסון בדפדפן או להסיר קישור.","בדיקת שחזור מהארכיון","שמירה","תוצאות"],"ro":["Caută în postările încărcate","Caută în ghid","Salvate","Salvează linkul","Elimină linkul","Acest browser salvează numai linkurile postărilor. Le poate vedea oricine folosește browserul.","Niciun rezultat","Nu există linkuri salvate","Verifică stocarea browserului sau elimină un link.","Test de recuperare din arhivă","Salvează","Rezultate"],"ms":["Cari siaran yang dimuatkan","Cari dalam panduan","Disimpan","Simpan pautan","Buang pautan","Pelayar ini hanya menyimpan pautan siaran. Semua pengguna pelayar ini dapat melihatnya.","Tiada padanan","Tiada pautan disimpan","Semak storan pelayar atau buang pautan.","Ujian pemulihan arkib","Simpan","Hasil"],"sw":["Tafuta katika machapisho yaliyopakiwa","Tafuta katika mwongozo","Yaliyohifadhiwa","Hifadhi kiungo","Ondoa kiungo","Kivinjari hiki huhifadhi viungo vya machapisho pekee. Kila anayekitumia anaweza kuviona.","Hakuna matokeo","Hakuna viungo vilivyohifadhiwa","Angalia nafasi ya kivinjari au uondoe kiungo.","Jaribio la kurejesha kutoka kumbukumbu","Hifadhi","Matokeo"]};
+  const text=i=>(words[document.documentElement.lang]||words.en)[i];
+  const store='caw.reading.public-links.v1';
+  const valid=n=>Number.isSafeInteger(n)&&n>0;
+  const fold=t=>t.normalize('NFKC').toLowerCase().trim().replace(/\s+/gu,' ');
+  const node=(tag,cls,title)=>{
+    const e=document.createElement(tag);e.className=cls;
+    if(tag==='button')e.type='button';
+    if(title)e.textContent=title;
+    return e;
+  };
+  const icon=type=>{
+    const ns='http://www.w3.org/2000/svg';
+    const el=document.createElementNS(ns,'svg');
+    el.setAttribute('viewBox','0 0 24 24');
+    el.setAttribute('aria-hidden','true');
+    el.setAttribute('focusable','false');
+    const line=document.createElementNS(ns,'path');
+    line.setAttribute('d',type==='find'?'M16.8 16.8 22 22M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0Z':
+      type==='remove'?'M5 5 19 19M19 5 5 19':'M5 3H19V21L12 16L5 21Z');
+    el.append(line);
+    return el;
+  };
+  function saved(){
+    try{
+      const s=localStorage.getItem(store);
+      if(s===null)return [];
+      if(s.length>2500)return null;
+      const ids=JSON.parse(s);
+      if(Array.isArray(ids)&&ids.length<=100&&ids.every(valid)&&new Set(ids).size===ids.length)return ids;
+    }catch{}
+    return null;
+  }
+  function change(id,on){
+    let ids=saved();
+    if(!ids||!valid(id))return false;
+    ids=ids.filter(k=>k!==id);
+    if(on)ids.unshift(id);
+    if(ids.length>100)return false;
+    try{
+      if(ids.length)localStorage.setItem(store,JSON.stringify(ids));
+      else localStorage.removeItem(store);
+      return saved()?.includes(id)===on;
+    }catch{return false}
+  }
+  function reveal(el){
+    if(!el?.isConnected)return;
+    if(el.matches('details'))el.open=true;
+    const to=el.matches('details')?el.querySelector('summary'):el;
+    if(!to.hasAttribute('tabindex')&&!to.matches('summary'))to.tabIndex=-1;
+    to.focus({preventScroll:true});
+    to.scrollIntoView({block:'center',behavior:'instant'});
+    to.toggleAttribute('data-reader-hit',true);
+    setTimeout(()=>to.removeAttribute('data-reader-hit'),1800);
+  }
+  function item(el){
+    const name=el.querySelector('.by a[href^="#journal/u/"]')?.getAttribute('href').split('/').at(-1)||'';
+    const body=el.querySelector(':scope > p[dir=auto]')?.textContent||'';
+    const alt=Array.from(el.querySelectorAll('.note-photos img[alt]'),i=>i.alt).join(' ');
+    const what=[body,alt].filter(Boolean).join(' ').trim();
+    return {el,id:Number(el.dataset.note),name:'@'+name,title:what};
+  }
+  function topics(){
+    const els=main.querySelectorAll('#quickstart h2,#architecture h2,#evidence h2,#sources h2,#rehearsal h2,#words');
+    return Array.from(els,el=>({
+      el,title:el.querySelector('summary')?.textContent||el.textContent,
+      content:el.matches('details')?el.textContent:el.parentElement.textContent
+    }));
+  }
+  function mount(scope,guide=false){
+    if(!scope||scope.querySelector('.leaf-search'))return;
+    const head=guide?scope.querySelector('#quickstart'):scope.querySelector('.live-heading');
+    if(!head)return;
+    const box=node('section','leaf-search'+(guide?' leaf-index':''));
+    box.setAttribute('role','search');
+    const bar=node('div','leaf-bar'),entry=node('label','leaf-input');
+    const field=node('input','leaf-query');
+    field.type='search';field.autocomplete='off';field.maxLength=120;field.spellcheck=false;
+    field.setAttribute('autocapitalize','off');field.setAttribute('enterkeyhint','search');
+    field.setAttribute('dir','auto');
+    entry.append(icon('find'),field);
+    const tray=node('button','leaf-tray'),notice=node('p','leaf-note'),count=node('p','leaf-count');
+    const list=node('ul','leaf-list');
+    count.setAttribute('role','status');
+    notice.setAttribute('role','status');
+    const link=node('a','leaf-audit');
+    link.href='https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/1c72bd6c43b20b41db8c33223814076bd7c45b94/release/sepolia/replay/block-range/parts/README.md';
+    link.target='_blank';link.rel='noopener noreferrer';
+    bar.append(entry,guide?link:tray);
+    box.append(bar,notice,count,list);
+    head.after(box);
+    const rows=guide?[]:Array.from((scope.closest('.commons')||scope).querySelectorAll('article.note[data-note]'));
+    const controls=[];
+    let shelf=false,error=false;
+    const describe=(button,id,pressed)=>{
+      const label=text(pressed?4:3)+' · #'+id;
+      button.title=label;button.setAttribute('aria-label',label);
+      button.setAttribute('aria-pressed',String(pressed));
+      button.lastElementChild.textContent=text(pressed?2:10);
+    };
+    function update(){
+      const ids=guide?[]:saved();
+      const keep=ids||[];
+      const q=fold(field.value);
+      const title=text(guide?1:0);
+      field.placeholder=title;field.setAttribute('aria-label',title);box.setAttribute('aria-label',title);
+      if(guide)link.textContent=text(9)+' ↗';
+      else{
+        tray.setAttribute('aria-expanded',String(shelf));
+        const number=node('bdi','leaf-number',String(keep.length));
+        tray.replaceChildren(icon('save'),node('span','',text(2)),number);
+        for(const {id,button,feedback} of controls){
+          const on=keep.includes(id);
+          describe(button,id,on);
+          if(!feedback.hidden){
+            feedback.hidden=!error&&!on;
+            feedback.textContent=error?text(8):on?text(5):'';
+          }
+        }
+      }
+      const shown=guide?topics():rows.filter(row=>row.isConnected).map(item);
+      let found=[];
+      if(shelf){
+        const map=new Map(shown.map(record=>[record.id,record]));
+        found=keep.map(id=>map.get(id)||{id});
+      }else if(q){
+        found=shown.filter(x=>fold(guide?x.content:x.name+' '+x.title).includes(q));
+      }
+      notice.hidden=!(shelf||error);
+      notice.textContent=error||(shelf&&ids===null)?text(8):shelf?text(5):'';
+      count.hidden=!(q||shelf)||(shelf&&ids===null);
+      count.textContent=count.hidden?'':found.length?text(11)+' · '+found.length:text(shelf?7:6);
+      list.hidden=!found.length;
+      const fragment=document.createDocumentFragment();
+      for(const x of found){
+        const row=node('li','leaf-line');
+        const local=!!x.el;
+        const dest=node(local?'button':'a','leaf-hit');
+        if(local)dest.onclick=()=>reveal(x.el);
+        else dest.href='#journal/post/'+x.id;
+        if(!guide){
+          const handle=node('bdi','leaf-name',x.name||'#'+x.id);
+          handle.dir='ltr';handle.translate=false;dest.append(handle);
+        }
+        if(x.title){
+          const label=node('bdi','leaf-excerpt',Array.from(x.title).slice(0,100).join(''));
+          label.dir='auto';label.translate=false;dest.append(label);
+        }
+        row.append(dest);
+        if(shelf){
+          const close=node('button','leaf-remove');
+          close.setAttribute('aria-label',text(4)+' · #'+x.id);close.title=text(4);
+          close.append(icon('remove'));
+          close.onclick=()=>{
+            const i=Array.from(list.children).indexOf(row);
+            error=!change(x.id,false);
+            update();
+            (list.children[Math.min(i,list.children.length-1)]?.querySelector('.leaf-remove')||tray).focus();
+          };
+          row.append(close);
+        }
+        fragment.append(row);
+      }
+      list.replaceChildren(fragment);
+    }
+    for(const row of rows){
+      const id=Number(row.dataset.note);
+      const place=row.querySelector('.note-actions');
+      if(!valid(id)||!place||place.querySelector('.leaf-save'))continue;
+      const button=node('button','leaf-save');
+      const feedback=node('small','leaf-feedback');
+      feedback.hidden=true;feedback.setAttribute('role','status');
+      button.append(icon('save'),node('span','leaf-caption'));
+      controls.push({id,button,feedback});
+      button.onclick=()=>{
+        const on=button.getAttribute('aria-pressed')!=='true';
+        const ok=change(id,on);
+        feedback.hidden=ok&&!on;
+        feedback.textContent=ok?(on?text(5):''):text(8);
+        error=!ok;
+        update();
+      };
+      place.append(button,feedback);
+    }
+    field.addEventListener('input',()=>{shelf=error=false;update()});
+    field.addEventListener('keydown',e=>{
+      if(e.isComposing)return;
+      if(e.key==='Enter'&&!shelf){
+        e.preventDefault();list.querySelector('.leaf-hit')?.click();
+      }
+    });
+    tray.onclick=()=>{shelf=!shelf;field.value='';error=false;update()};
+    box.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&!e.isComposing&&(field.value||shelf)){
+        e.preventDefault();e.stopPropagation();field.value='';shelf=error=false;update();field.focus();
+      }
+    });
+    box.addEventListener('reader:refresh',()=>{error=false;update()});
+    update();
+  }
+  function attach(){
+    if(main.querySelector('.welcome#quickstart'))mount(main,true);
+    for(const scope of main.querySelectorAll('.live-grid'))mount(scope);
+  }
+  function refresh(){
+    for(const el of main.querySelectorAll('.leaf-search'))el.dispatchEvent(new Event('reader:refresh'));
+  }
+  attach();
+  document.addEventListener('caw:before-list',()=>queueMicrotask(attach));
+  document.addEventListener('caw:language',()=>queueMicrotask(refresh));
+  window.addEventListener('pageshow',refresh);
+  window.addEventListener('storage',e=>{if(e.key===store||e.key===null)refresh()});
+})();
+
+// Pictures under the original headings on the two paired homepages.
+// This file is appended by the builder to the self-hosted reading script.
+(()=>{
+  "use strict";
+  const art=[["welcome","crown-36.webp"],["project","crown-37.webp"],["explore","crown-38.webp"],["receipts","crown-39.webp"],["privacy","crown-40.webp"],["contribute","crown-41.webp"],["quickstart","crown-42.webp"],["architecture","crown-43.webp"],["evidence","crown-44.webp"],["sources","crown-45.webp"],["words","crown-46.webp"],["rehearsal","crown-47.webp"],["changes","crown-48.webp"]];
+  const root=document.documentElement;
+  const base=new URL('.',document.currentScript.src);
+  const entries=[];
+  let sheet=null, previous=null;
+  const msg=(key,args)=>window.cawLanguage.message(key,args);
+  function close(){
+    if(!sheet)return;
+    const dialog=sheet, opener=previous;
+    sheet=previous=null;
+    if(dialog.open)dialog.close();
+    dialog.remove();
+    if(opener?.isConnected && opener.getClientRects().length)opener.focus({preventScroll:true});
+  }
+  function show(item){
+    if(sheet||item.button.hidden)return;
+    const label=item.label();
+    const dialog=document.createElement('dialog');
+    const pane=document.createElement('figure');
+    const caption=document.createElement('figcaption');
+    const title=document.createElement('span');
+    const exit=document.createElement('button');
+    const picture=new Image();
+    sheet=dialog;
+    previous=item.button;
+    dialog.className='folio-view';
+    dialog.setAttribute('aria-label',msg('theme.illustration',{name:label}));
+    picture.width=1080;
+    picture.height=400;
+    picture.src=item.src;
+    picture.alt=msg('theme.illustration',{name:label});
+    title.textContent=label;
+    exit.type='button';
+    exit.autofocus=true;
+    exit.textContent=msg('read.close');
+    exit.addEventListener('click',close);
+    dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+    dialog.addEventListener('close',()=>{if(dialog===sheet)close()});
+    dialog.addEventListener('click',e=>{if(e.target===dialog)close()});
+    caption.append(title,exit);
+    pane.append(picture,caption);
+    dialog.append(pane);
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+  function refresh(){
+    const active=root.dataset.theme==='king' && !root.hasAttribute('data-reading');
+    if(!active)close();
+    for(const entry of entries){
+      entry.button.hidden=!active;
+      if(!active)continue;
+      entry.button.setAttribute('aria-label',msg('theme.zoom',{name:entry.label()}));
+      if(!entry.image.hasAttribute('src'))entry.image.src=entry.src;
+    }
+  }
+  function mount(){
+    if(!window.cawLanguage||!document.getElementById('gate'))return;
+    for(const [id,file] of art){
+      const host=document.getElementById(id);
+      if(!host)continue;
+      const note=host.querySelector('h2,summary,[data-msg="nav.preview"]');
+      if(!note||host.querySelector('.folio-print'))continue;
+      const label=()=>note.textContent.trim();
+      const image=new Image();
+      image.width=1080;
+      image.height=400;
+      image.alt='';
+      image.loading='lazy';
+      image.decoding='async';
+      image.fetchPriority='low';
+      const button=document.createElement('button');
+      button.hidden=true;
+      button.type='button';
+      button.dataset.plate=id;
+      button.className='folio-print';
+      button.setAttribute('aria-haspopup','dialog');
+      const entry={label,image,button,src:new URL(file,base).href};
+      button.append(image);
+      button.addEventListener('click',()=>show(entry));
+      if(id==='contribute')note.before(button);
+      else note.after(button);
+      entries.push(entry);
+    }
+    refresh();
+    new MutationObserver(refresh).observe(root,{attributes:true,attributeFilter:['data-theme','data-reading']});
+    document.addEventListener('caw:language',()=>{close();refresh()});
+    window.addEventListener('hashchange',close);
+    window.addEventListener('pagehide',close);
+  }
+  if(document.readyState==='loading'||document.readyState==='interactive')
+    document.addEventListener('DOMContentLoaded',mount,{once:true});
+  else mount();
+})();

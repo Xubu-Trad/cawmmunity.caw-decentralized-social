@@ -1,0 +1,1213 @@
+'use strict';
+
+// Keep each download self-contained. Only the two canonical sites navigate across domains.
+if (['cawmmunity.tech', 'cawmmunity.codes'].includes(location.hostname)) {
+  for (const link of document.links) {
+    const match = /^\/(codes|tech)\.html$/.exec(link.pathname);
+    if (link.origin === location.origin && match) {
+      link.href = 'https://cawmmunity.' + match[1] + '/' + link.hash;
+    }
+  }
+}
+
+// Check the declared raster size before decoding. No documents, links, scripts
+// or user-selected canvas instructions are ever rendered as part of a banner.
+function checkRaster(bytes, type) {
+  const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const prefix = v.getUint32(0);
+  let width, height;
+  if (type==='image/png' && prefix===0x89504e47 && v.getUint32(4)===0x0d0a1a0a &&
+      v.getUint32(8)===13 && v.getUint32(12)===0x49484452) {
+    width=v.getUint32(16);
+    height=v.getUint32(20);
+  } else if (type==='image/jpeg' && v.getUint16(0)===0xffd8) {
+    // JPEG permits metadata before its frame header.
+    let p=2;
+    while (p<bytes.length && bytes[p++]===255) {
+      while (bytes[p]===255) ++p;
+      const marker=bytes[p++], size=v.getUint16(p);
+      if (size<2 || p+size>bytes.length || marker===0xda) break;
+      if ([0xc0,0xc1,0xc2].includes(marker)) {
+        height=v.getUint16(p+3);
+        width=v.getUint16(p+5);
+        break;
+      }
+      p+=size;
+    }
+  } else if (type==='image/webp' && prefix===0x52494646 && v.getUint32(8)===0x57454250) {
+    const kind=v.getUint32(12);
+    if (kind===0x56503820 && v.getUint16(23)===0x9d01 && bytes[25]===42) {
+      width=v.getUint16(26,true)&16383;
+      height=v.getUint16(28,true)&16383;
+    } else if (kind===0x5650384c && bytes[20]===47) {
+      const bits=v.getUint32(21,true);
+      width=(bits&16383)+1;
+      height=((bits>>>14)&16383)+1;
+    } else if (kind===0x56503858 && !(bytes[20]&2)) {
+      width=(v.getUint32(24,true)&0xffffff)+1;
+      height=(v.getUint32(26,true)>>>8)+1;
+    }
+  }
+  if (!width || !height || width>16384 || height>16384 || width*height>32000000)
+    throw Error('Unsupported banner image');
+}
+
+// Ambient lights respond to taps and pointer movement. The preview and hero
+// share one renderer. It sleeps when hidden and consumes no uploaded code.
+function bannerLights(frame, target) {
+  const canvas=document.createElement('canvas');
+  canvas.className='custom-fx';
+  canvas.setAttribute('aria-hidden','true');
+  const ctx=canvas.getContext('2d');
+  if (!ctx) return ()=>{};
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const particles=Array.from({length:108},()=>({
+    x:Math.random(),y:Math.random(),depth:.25+Math.random()*.75,phase:Math.random()*6.28
+  }));
+  let motion='off', tint, visible=false, raf=0, last=0, time=0, width=0, height=0;
+  let x=.7, y=.46, targetX=x, targetY=y, lastInput=-10, pulse=-10;
+  function pointer(event) {
+    if (!raf) return;
+    const box=frame.getBoundingClientRect();
+    const px=(event.clientX-box.left)/box.width, py=(event.clientY-box.top)/box.height;
+    if (!(px>=0 && px<=1 && py>=0 && py<=1)) return;
+    targetX=px; targetY=py; lastInput=time;
+    if (event.type==='pointerdown') { x=px; y=py; pulse=time; }
+  }
+  target.addEventListener('pointermove',pointer,{passive:true});
+  target.addEventListener('pointerdown',pointer,{passive:true});
+  function refresh() {
+    const active=visible && !document.hidden && !reduced.matches &&
+      motion!=='off' && width>0 && height>0 &&
+      !document.documentElement.matches('[data-reading],[data-motion-paused]');
+    canvas.hidden=!active;
+    if (!active) { cancelAnimationFrame(raf); raf=last=0; }
+    else if (!raf) raf=requestAnimationFrame(draw);
+  }
+  function draw(ms) {
+    raf=requestAnimationFrame(draw);
+    if (ms-last<32) return;
+    const dt=Math.min(.064,(ms-last)/1000);
+    last=ms; time+=dt;
+    x+=(targetX-x)*dt*9;
+    y+=(targetY-y)*dt*9;
+    const cx=x*width, cy=y*height, t=time-pulse;
+    const focus=Math.max(0,1-(time-lastInput)/2.6);
+    const count=Math.min(particles.length,Math.ceil(width*height/6500)+20);
+    ctx.clearRect(0,0,width,height);
+    ctx.strokeStyle=ctx.fillStyle=tint;
+    for (let i=0;i<count;i++) {
+      const {x:u,y:v,depth:k,phase}=particles[i];
+      const dx=(x-.5)*k, dy=(y-.5)*k;
+      let px=u*width+dx*22, py=v*height+dy*16;
+      ctx.globalAlpha=.24+.54*k;
+      if (motion==='rain') {
+        const slant=.24-dx*.7;
+        py=((v+time*k*.68)%1)*(height+32)-16;
+        px=(px+(height-py)*slant+width)%width;
+        ctx.lineWidth=k;
+        ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px+slant*18*k,py-18*k); ctx.stroke();
+      } else {
+        if (motion==='embers') {
+          py=(1-(v+time*.08*k)%1)*(height+30)-15;
+          px+=Math.sin(time*k+phase)*13+dx*48;
+        } else {
+          px+=Math.cos(.22*time+phase)*8; py+=Math.sin(.26*time+phase)*9;
+          if (focus && (px-cx)**2+(py-cy)**2<145**2) {
+            ctx.globalAlpha=.53*k*focus;
+            ctx.lineWidth=.8;
+            ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(px,py); ctx.stroke();
+          }
+        }
+        const sparkle=.5+.5*Math.cos(time*2+phase);
+        ctx.globalAlpha=.25+.6*sparkle;
+        const size=.72+1.9*k*sparkle;
+        ctx.fillRect(px,py,size,size);
+        if (sparkle>.7) {
+          ctx.globalAlpha=.38*k;
+          ctx.fillRect(px-size,py+.5*size,3*size,.8);
+          ctx.fillRect(px+.5*size,py-size,.8,3*size);
+        }
+      }
+    }
+    if (t<1.2) {
+      ctx.lineWidth=1;
+      ctx.globalAlpha=.82*(1-t/1.2);
+      ctx.beginPath();
+      ctx.arc(cx,cy,5+90*Math.sqrt(t),0,Math.PI*2);
+      ctx.stroke();
+    }
+  }
+  const resize=new ResizeObserver(([entry])=>{
+    ({width,height}=entry.contentRect);
+    const scale=Math.min(devicePixelRatio,1.5,Math.sqrt(1400000/Math.max(1,width*height)));
+    canvas.width=Math.round(width*scale); canvas.height=Math.round(height*scale);
+    ctx.setTransform(scale,0,0,scale,0,0);
+    refresh();
+  });
+  const view=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh();});
+  reduced.addEventListener('change',refresh);
+  document.addEventListener('visibilitychange',refresh);
+  new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-reading','data-motion-paused']});
+  return (effect,color)=>{
+    motion=effect; tint=color;
+    if (motion!=='off' && !canvas.isConnected) {
+      frame.append(canvas);
+      resize.observe(frame);
+      view.observe(frame);
+    }
+    if (motion==='off' && canvas.isConnected) {
+      resize.disconnect(); view.disconnect(); canvas.remove(); visible=false;
+    }
+    refresh();
+  };
+}
+
+// A theme changes the illustrations and ink, never the release or calculator inputs.
+function gallery() {
+  const presets = new Map([
+    ['vale', 'The Moonlit Vale'], ['dream', 'A Hunter’s Dream'], ['hunter', 'A Hunter’s Dream II'], ['xubu', 'Xubu Trad'], ['eileen', 'teh crow'],
+    ['punk', 'Neon Cryptopunk'],
+    ['cipher', 'White Hat'], ['gilgamesh', 'Gilgamesh'], ['enkidu', 'Enkidu'], ['shiba', 'Shiba Inu']
+  ]);
+  const art = document.querySelector('[data-scene-art]');
+  const heroLights = bannerLights(art.closest('.scene'),art.closest('.hero,.mast'));
+  const base = art.src.slice(0, -'vale.webp'.length);
+  const companionArt = document.querySelector('.passage img');
+  const companionBase = companionArt.src.slice(0, -'vale.webp'.length);
+  const originalAlt = art.alt;
+  const toggle = document.querySelector('#theme-toggle');
+  const modal = document.createElement('dialog');
+  modal.setAttribute('aria-labelledby', 'gallery-title');
+  modal.className='theme-picker';
+  modal.innerHTML = '<div class="between"><h2 id="gallery-title">Choose a theme</h2>' +
+    '<button class="close" aria-label="Close themes">×</button></div>' +
+    '<h3 id="preset-heading">Presets</h3><div class="visions" role="group" aria-labelledby="preset-heading"></div>';
+  const choices = modal.querySelector('.visions');
+  const storageKey = 'caw.illustrations.v1';
+  const studioKey = 'caw.studio.v1';
+  const root = document.documentElement;
+  let designs = [], current = null;
+  const papers=new Map([['black','#000000'],['night','#070a10'],['violet','#120b1c'],['ink','#061511']]);
+  const motions=['stars','embers','rain','off'];
+  const isHex = value => typeof value==='string' && /^#[a-f0-9]{6}$/i.test(value);
+  const validCover = src => typeof src === 'string' && src.length < 450000 &&
+    /^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(src);
+  function jpegBytes(src) {
+    if (!validCover(src)) throw Error('Expected a JPEG');
+    const bytes=Uint8Array.from(atob(src.slice(23)),c=>c.charCodeAt(0));
+    checkRaster(bytes,'image/jpeg');
+    return bytes;
+  }
+  function validDesign(d) {
+    if (typeof d?.name!=='string' || !d.name.trim() || d.name.length>40 ||
+        !presets.has(d.art) || !isHex(d.tint) || !papers.has(d.paper) ||
+        (d.motion!==undefined && !motions.includes(d.motion))) return false;
+    if (d.cover!==undefined && d.cover!=='') {
+      try { jpegBytes(d.cover); } catch { return false; }
+    }
+    return true;
+  }
+  function accent(value) {
+    const rgb = value.slice(1).match(/../g).map(n=>parseInt(n,16));
+    if (rgb[0]*.21+rgb[1]*.72+rgb[2]*.07 >= 133) return value;
+    return '#' + rgb.map(c=>Math.round(125+c*.51).toString(16).padStart(2,'0')).join('');
+  }
+  let saved;
+  const found = new Set(presets.keys());
+  try {
+    const state = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(state?.found)) {
+      for (const id of state.found) if (presets.has(id)) found.add(id);
+    }
+    if (found.has(state?.active)) saved = state.active;
+  } catch { /* Storage is optional. */ }
+
+  const params = new URL(location.href).searchParams;
+  const requested = params.get('theme');
+
+  try {
+    const studio = JSON.parse(localStorage.getItem(studioKey));
+    designs = studio.designs.slice(0,8).filter(validDesign);
+    current = designs.find(d=>d.name===studio.current && d.art===(requested||saved)) || null;
+  } catch { /* Custom artwork choices remain usable for the session. */ }
+  function saveStudio() {
+    try { localStorage.setItem(studioKey,JSON.stringify({designs,current:current?.name})); return true; }
+    catch { return false; }
+  }
+  function choose(id, design=null) {
+    current = design;
+    saveStudio();
+    select(id,true);
+    if (/^https?:$/.test(location.protocol)) history.replaceState(history.state,'',themeURL(location.href,id));
+    modal.close();
+  }
+  function themeURL(href, id) {
+    const url = new URL(href);
+    url.searchParams.set('theme', id);
+    url.searchParams.delete('sigil');
+    return url.href;
+  }
+  function preview(button) {
+    const image = new Image();
+    image.alt = '';
+    image.src = base + button.dataset.preset + '.webp';
+    button.prepend(image);
+  }
+  for (const [id, name] of presets) {
+    const button = document.createElement('button');
+    button.dataset.preset = id;
+    button.textContent = name;
+    button.onclick=()=>choose(id);
+    choices.append(button);
+  }
+  document.body.append(modal);
+  const studio = document.createElement('details');
+  studio.className='customize';
+  studio.innerHTML='<summary>Create your own theme</summary><div class="studio">'+
+    '<div class="cover-sample"><img id="design-preview" alt=""><strong id="design-title"></strong></div>'+
+    '<label>Theme name<input id="design-name" maxlength="40" placeholder="Name this theme"></label>'+
+    '<label>Base preset<select id="design-art"></select></label>'+
+    '<label>Accent<input id="design-tint" type="color"></label>'+
+    '<label>Paper<select id="design-paper"><option value="black">Black</option><option value="night">Midnight</option><option value="violet">Black iris</option><option value="ink">Pine ink</option></select></label>'+
+    '<label class="cover-field">Add an image or interactive banner<input id="design-file" type="file" accept="image/jpeg,image/png,image/webp,.json" aria-describedby="banner-hint"></label>'+
+    '<small id="banner-hint">JPEG, PNG or WebP up to 10 MB, or a CAW banner file. Your image stays in this browser.</small>'+
+    '<div class="cover-options" hidden>'+
+    '<label>Motion<select id="design-motion"><option value="stars">Constellations</option><option value="embers">Rising embers</option><option value="rain">Silver rain</option><option value="off">Still</option></select></label>'+
+    '<label>Horizontal focus<input type="range" min="0" max="100" id="design-focus"></label>'+
+    '<small id="motion-note"></small>'+
+    '<button type="button" id="design-remove">Use preset art</button>'+
+    '<button type="button" id="design-export">Download banner file</button></div>'+
+    '<button type="button" id="design-save">Save &amp; apply</button>'+
+    '<button type="button" id="design-copy" hidden>Save a copy</button></div>'+
+    '<small role="status">Saved in this browser. Dark accents lighten for legibility.</small>';
+  const savedDesigns = document.createElement('div');
+  savedDesigns.className = 'designs';
+  savedDesigns.setAttribute('role','group');
+  savedDesigns.setAttribute('aria-label','Saved themes');
+  modal.querySelector('#preset-heading').before(studio,savedDesigns);
+  const field = key => studio.querySelector('#design-'+key);
+  const status=studio.querySelector('[role=status]');
+  const coverOptions=studio.querySelector('.cover-options');
+  const hint='Changes apply to this browser only. Dark accents lighten for legibility.';
+  const sample=field('preview').parentElement;
+  const previewLights=bannerLights(sample,sample);
+  const focusOf=d=>Number.isInteger(d?.focus) && d.focus>=0 && d.focus<=100 ? d.focus : 60;
+  let cover='', revision=0;
+  function renderSample(){
+    const img=field('preview');
+    img.src=cover || base+field('art').value+'.webp';
+    img.style.objectPosition=cover ? field('focus').value+'% center' : '77% 35%';
+    coverOptions.hidden=!cover;
+    const title=field('title');
+    title.textContent=field('name').value.trim()||'Your theme';
+    title.style.color=accent(field('tint').value);
+    title.parentElement.style.background=papers.get(field('paper').value);
+    const effect=field('motion').value;
+    previewLights(cover ? effect : 'off',title.style.color);
+    studio.querySelector('#motion-note').textContent=(effect==='off' ? '' :
+      root.matches('[data-reading],[data-motion-paused]') ? 'Motion is paused. ' :
+      matchMedia('(prefers-reduced-motion: reduce)').matches ? 'Motion is paused by your device setting. ' :
+      'Move or tap the preview to stir the light. ')+'The download includes your image and effects.';
+  }
+  for (const id of ['art','tint','paper','name','focus','motion']) field(id).oninput=renderSample;
+  function busy(flag){
+    field('save').disabled=field('copy').disabled=field('export').disabled=flag;
+  }
+  field('remove').onclick=()=>{
+    ++revision;
+    cover=''; field('file').value=''; busy(false); status.textContent=hint; renderSample();
+  };
+  // Portable banners are data, using the same four rendering choices as the
+  // editor. They contain no executable code, remote media, identity or settings
+  // for any other page. Export is an explicit download, never a network upload.
+  field('export').onclick=()=>{
+    if (!cover) return;
+    const payload={format:'caw-banner/v1',cover,motion:field('motion').value,
+      focus:field('focus').valueAsNumber,tint:field('tint').value,paper:field('paper').value};
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}));
+    link.download='my.caw-banner.json';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  };
+  async function readBanner(file) {
+    if (file.size>451000) throw Error('Banner file too large');
+    const d=JSON.parse(await file.text());
+    if (d?.format!=='caw-banner/v1' || Object.keys(d).length!==6 ||
+        !motions.includes(d.motion) || !isHex(d.tint) || !papers.has(d.paper) ||
+        d.focus!==focusOf(d)) throw Error('Unknown banner format');
+    const bytes=jpegBytes(d.cover);
+    return {settings:d,image:new Blob([bytes],{type:'image/jpeg'})};
+  }
+  field('file').onchange=async()=>{
+    const file=field('file').files[0];
+    if (!file) return;
+    const currentRequest=++revision;
+    const interactive=file.type==='application/json' || /\.json$/i.test(file.name);
+    busy(true);
+    status.textContent='Preparing your banner…';
+    let picture;
+    try {
+      if (file.size>10485760) throw Error();
+      const {settings,image}=interactive ? await readBanner(file) : {image:file};
+      if (!interactive) checkRaster(new Uint8Array(await image.arrayBuffer()),image.type);
+      if (currentRequest!==revision) return;
+      picture=await createImageBitmap(image);
+      if(currentRequest!==revision)return;
+      if(picture.width>16384 || picture.height>16384 || picture.width*picture.height>32000000)throw Error();
+      const canvas=document.createElement('canvas');
+      const zoom=Math.min(1,2160/picture.width,1200/picture.height);
+      const ctx=canvas.getContext('2d',{alpha:false});
+      for(let pass=0;pass<5;pass++){
+        canvas.width=Math.max(1,Math.round(picture.width*zoom*.85**pass));
+        canvas.height=Math.max(1,Math.round(picture.height*zoom*.85**pass));
+        ctx.imageSmoothingQuality='high';
+        ctx.drawImage(picture,0,0,canvas.width,canvas.height);
+        const encoded=canvas.toDataURL('image/jpeg',.9);
+        if(validCover(encoded)){
+          if (settings) {
+            for (const key of ['focus','tint','paper','motion']) field(key).value=settings[key];
+          }
+          cover=encoded;
+          renderSample();
+          status.textContent=interactive ? 'Banner loaded. Save to apply the preview.' : hint;
+          return;
+        }
+      }
+      throw Error();
+    }catch{
+      if(currentRequest===revision){
+        field('file').value='';
+        status.textContent=interactive ? 'Choose a CAW banner file downloaded from this editor.' :
+          'Choose a smaller JPEG, PNG or WebP up to 10 MB and 32 megapixels.';
+      }
+    }finally{
+      picture?.close();
+      if(currentRequest===revision)busy(false);
+    }
+  };
+  function prepareStudio() {
+    const id = root.dataset.theme;
+    field('name').value=current?.name||presets.get(id);
+    field('art').replaceChildren(...[...presets]
+      .map(([key,label])=>new Option(label,key,false,key===id)));
+    field('paper').value=current?.paper || (id==='vale'?'black':'night');
+    field('motion').value=current?.motion || 'stars';
+    field('tint').value=current?.tint || getComputedStyle(root).getPropertyValue('--neon').trim();
+    ++revision; busy(false); cover=current?.cover||'';
+    field('focus').value=focusOf(current); field('file').value='';
+    field('copy').hidden=!current; status.textContent=hint; renderSample();
+    savedDesigns.replaceChildren();
+    for(const d of designs) {
+      
+      const item = document.createElement('span');
+      const apply = document.createElement('button'), remove = document.createElement('button');
+      apply.textContent=d.name;
+      apply.style.color=accent(d.tint);
+      apply.onclick=()=>choose(d.art,d);
+      remove.textContent='×';
+      remove.setAttribute('aria-label','Delete theme '+d.name);
+      remove.onclick=()=>{
+        designs=designs.filter(v=>v!==d);
+        if (d===current) { current=null; select(id,true); }
+        saveStudio();
+        prepareStudio();
+      };
+      item.append(apply,remove);
+      savedDesigns.append(item);
+    }
+  }
+  field('save').onclick=()=>saveDesign(false);
+  field('copy').onclick=()=>saveDesign(true);
+  function saveDesign(copy){
+    const name=field('name').value.trim();
+    if (!name) return field('name').focus();
+    const other=designs.filter(d=>copy || d!==current);
+    if (other.some(d=>d.name===name)) {
+      studio.querySelector('[role=status]').textContent='Choose a different name. You already have a theme with that name.';
+      return;
+    }
+    if (other.length>=8) {
+      studio.querySelector('[role=status]').textContent='Remove a saved theme to make room for another.';
+      return;
+    }
+    const design={name,art:field('art').value,tint:field('tint').value,paper:field('paper').value,
+      motion:field('motion').value,cover,focus:field('focus').valueAsNumber};
+    const previous=designs, old=current;
+    designs=[design,...other];
+    current=design;
+    if (!saveStudio()) {
+      designs=previous;current=old;
+      status.textContent='Browser storage is full or disabled. Free space or use a smaller banner.';
+      return;
+    }
+    choose(design.art,design);
+  }
+  modal.addEventListener('close', () => {
+    ++revision;
+    previewLights('off');
+    field('file').value='';
+    field('preview').src=art.src;
+    cover='';
+  });
+  modal.querySelector('.close').onclick = () => modal.close();
+  modal.onclick = e => {
+    const box = modal.getBoundingClientRect();
+    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) {
+      if (e.target === modal) modal.close();
+    }
+  };
+  toggle.onclick = () => {
+    studio.open=false;
+    prepareStudio();
+    if (!choices.querySelector('img')) choices.querySelectorAll('[data-preset]').forEach(preview);
+    modal.showModal();
+    choices.querySelector('[aria-pressed="true"]').focus();
+  };
+  toggle.hidden = false;
+  const companions = Array.from(document.links).filter(a =>
+    (a.protocol === 'https:' && ['cawmmunity.tech','cawmmunity.codes'].includes(a.host) && a.host !== location.host) ||
+    (a.origin === location.origin && a.pathname !== location.pathname && /\/(tech|codes|index)\.html$/.test(a.pathname)));
+  function select(id, remember) {
+    document.documentElement.dataset.theme = id;
+    for (const key of ['--neon','--night','--shine','--gold']) root.style.removeProperty(key);
+    if (current && current.art===id) {
+      root.style.setProperty('--neon',accent(current.tint));
+      root.style.setProperty('--night',papers.get(current.paper));
+      root.style.setProperty('--shine','color-mix(in srgb,var(--neon) 63%,white)');
+      root.style.setProperty('--gold','#e6cd95');
+    }
+    const src = current?.cover || base + id + '.webp';
+    art.style.objectPosition=current?.cover ? focusOf(current)+'% center' : '';
+    art.toggleAttribute('data-personal',Boolean(current?.cover));
+    if (src !== art.src) art.src = src;
+    const other = companionBase + id + '.webp';
+    if (other !== companionArt.src) companionArt.src = other;
+    art.alt = id === 'vale' ? originalAlt : presets.get(id) +
+      (document.body.classList.contains('docs') ? ' studying a manuscript by candlelight.' : ' overlooking a moonlit city of spires.');
+    if (id === 'dream') art.alt = document.body.classList.contains('docs')
+      ? 'Two hunters consult a ledger beneath a green eclipse in a vaulted library.'
+      : 'A feathered hunter watches over a moonlit garden of white flowers.';
+    if (id === 'hunter') art.alt = document.body.classList.contains('docs')
+      ? 'A dark-haired hunter and a crow study a tablet in a moonlit observatory.'
+      : 'A dark-haired hunter in a high black collar looks up as pages blow past a ruined abbey.';
+    if (id === 'punk') art.alt = 'A pixel-art courier and a neon crow against a cathedral of cyan and magenta light.';
+    if(current?.cover) art.alt=current.name+' personal banner';
+    if(current?.cover) {
+      root.dataset.customBanner='true';
+      root.dataset.motion=current.motion || 'stars';
+      heroLights(root.dataset.motion,accent(current.tint));
+    } else {
+      delete root.dataset.customBanner;
+      delete root.dataset.motion;
+      heroLights('off');
+    }
+    const caption=art.closest('.scene').querySelector('figcaption');
+    caption.textContent=current?.name || presets.get(id);
+    toggle.setAttribute('aria-label', 'Choose a theme. Current theme is ' + caption.textContent);
+    document.querySelector('meta[name="theme-color"]').content=getComputedStyle(root).getPropertyValue('--night').trim();
+    for (const b of choices.children) b.setAttribute('aria-pressed', String(b.dataset.preset === id));
+    document.dispatchEvent(new CustomEvent('caw:theme'));
+    if (!remember) return;
+    for (const link of companions) link.href = themeURL(link.href, id);
+    found.add(id);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({active:id, found:[...found]}));
+    } catch { /* The URL and links carry the choice when storage is unavailable. */ }
+  }
+  const id = presets.has(requested) ? requested : saved;
+  select(id || 'vale', Boolean(id));
+  field('preview').src=art.src;
+}
+gallery();
+
+const fees = document.querySelector('.fees');
+if (fees) {
+  // Appendix proposal. Each pair holds the direct payment and other stakers' share.
+  const rates = {post: [0, 5000], like: [1600, 400], recaw: [2000, 2000], follow: [24000, 6000]};
+  const number = new Intl.NumberFormat('en-US');
+  function update() {
+    let direct = 0, pool = 0;
+    for (const input of fees.querySelectorAll('input:checked')) {
+      direct += rates[input.name][0];
+      pool += rates[input.name][1];
+    }
+    fees.querySelector('#direct').textContent = number.format(direct);
+    fees.querySelector('#pool').textContent = number.format(pool);
+    fees.querySelector('#total').textContent = number.format(pool + direct);
+  }
+  update();
+  fees.addEventListener('change', update);
+  window.addEventListener('pageshow', update);
+}
+
+const checker = document.querySelector('#checker');
+if (checker && window.crypto?.subtle) {
+  const input = checker.querySelector('input');
+  const result = checker.querySelector('output');
+  const expected = document.querySelector('#digest').textContent;
+  checker.hidden = false;
+  document.querySelector('#fallback').hidden = true;
+  input.addEventListener('change', async () => {
+    const file = input.files[0];
+    if (!file) {
+      result.textContent = 'Waiting for a file';
+    } else if (file.size > 1024 * 1024) {
+      result.textContent = 'File too large. Select the saved sample under 1 MiB.';
+    } else {
+      result.textContent = 'Comparing…';
+      try {
+        const hash = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+        const actual = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+        if (file !== input.files[0]) return;
+        result.textContent = actual === expected
+          ? 'Match. The SHA-256 agrees with the sample.'
+          : 'Different file. Its SHA-256 is ' + actual;
+      } catch {
+        if (file === input.files[0]) result.textContent = 'Could not read the file. Try the command below.';
+      }
+    }
+  });
+}
+
+for (const code of document.querySelectorAll('pre > code')) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = 'Copy';
+  button.setAttribute('aria-live', 'polite');
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = 'Copied';
+    } catch {
+      const selection = window.getSelection();
+      selection.selectAllChildren(code);
+      button.textContent = 'Selected for copying';
+    }
+    setTimeout(() => { button.textContent = 'Copy'; }, 2500);
+  });
+  code.parentElement.prepend(button);
+}
+
+;(()=>{
+'use strict';
+if(!document.getElementById('check-sepolia'))return;
+const {parseBoundedJson, BOUNDED_JSON_LIMITS} = (()=>{
+// JSON syntax and resource checks only. Callers still validate domain values.
+const BOUNDED_JSON_LIMITS = Object.freeze({
+  maxBytes: 1048576,
+  maxDepth: 32,
+  maxItems: 100000
+});
+
+function fail(kind) {
+  const error = new Error('JSON input rejected: ' + kind + '.');
+  error.code = 'BOUNDED_JSON_' + kind;
+  throw error;
+}
+
+function byteLimit(maxBytes) {
+  if (!Number.isSafeInteger(maxBytes) || maxBytes < 1 || maxBytes > BOUNDED_JSON_LIMITS.maxBytes) {
+    fail('LIMIT');
+  }
+  return maxBytes;
+}
+
+/** Reject ambiguity before native parsing constructs the resulting objects.
+ * Values retain JSON.parse semantics, including -0, exponents and escaped
+ * strings. Duplicate names compare decoded strings without normalization.
+ * Items count each value (containers included) and each object member name.
+ */
+function parseBoundedJson(text, maxBytes = BOUNDED_JSON_LIMITS.maxBytes) {
+  if (typeof text !== 'string') fail('TYPE');
+  byteLimit(maxBytes);
+  // UTF-16 length is a cheap lower bound on this UTF-8 byte count. Bound the
+  // encoder's input before allocating its at-most-three-byte-per-unit result.
+  if (text.length > maxBytes || new TextEncoder().encode(text).byteLength > maxBytes) fail('LIMIT');
+  let position = 0;
+  let items = 0;
+
+  function item() {
+    if (++items > BOUNDED_JSON_LIMITS.maxItems) fail('LIMIT');
+  }
+
+  function whitespace() {
+    while (position < text.length) {
+      const code = text.charCodeAt(position);
+      if (code !== 0x20 && code !== 0x09 && code !== 0x0a && code !== 0x0d) break;
+      position++;
+    }
+  }
+
+  function string() {
+    if (text.charCodeAt(position) !== 0x22) fail('SYNTAX');
+    const start = position++;
+    while (position < text.length) {
+      const code = text.charCodeAt(position);
+      if (code === 0x22) {
+        position++;
+        try { return JSON.parse(text.slice(start, position)); }
+        catch { fail('SYNTAX'); }
+      }
+      // Skip an escaped code unit when finding the closing quote. The native
+      // string-token parser checks escape spelling and control characters.
+      position += code === 0x5c ? 2 : 1;
+    }
+    fail('SYNTAX');
+  }
+
+  function digit() {
+    const code = text.charCodeAt(position);
+    return code >= 0x30 && code <= 0x39;
+  }
+
+  function number() {
+    if (text[position] === '-') position++;
+    if (text[position] === '0') position++;
+    else {
+      const first = text.charCodeAt(position);
+      if (!(first >= 0x31 && first <= 0x39)) fail('SYNTAX');
+      do { position++; } while (digit());
+    }
+    if (text[position] === '.') {
+      position++;
+      if (!digit()) fail('SYNTAX');
+      do { position++; } while (digit());
+    }
+    if (text[position] === 'e' || text[position] === 'E') {
+      position++;
+      if (text[position] === '+' || text[position] === '-') position++;
+      if (!digit()) fail('SYNTAX');
+      do { position++; } while (digit());
+    }
+  }
+
+  function value(depth) {
+    whitespace();
+    item();
+    const first = text[position];
+    if (first === '{' || first === '[') {
+      if (depth >= BOUNDED_JSON_LIMITS.maxDepth) fail('LIMIT');
+      position++;
+      whitespace();
+      if (first === '{') {
+        const names = new Set();
+        if (text[position] === '}') { position++; return; }
+        for (;;) {
+          item();
+          const name = string();
+          if (names.has(name)) fail('DUPLICATE_KEY');
+          names.add(name);
+          whitespace();
+          if (text[position++] !== ':') fail('SYNTAX');
+          value(depth + 1);
+          whitespace();
+          const next = text[position++];
+          if (next === '}') return;
+          if (next !== ',') fail('SYNTAX');
+          whitespace();
+        }
+      } else {
+        if (text[position] === ']') { position++; return; }
+        for (;;) {
+          value(depth + 1);
+          whitespace();
+          const next = text[position++];
+          if (next === ']') return;
+          if (next !== ',') fail('SYNTAX');
+        }
+      }
+    }
+    if (first === '"') { string(); return; }
+    if (first === '-' || digit()) { number(); return; }
+    for (const literal of ['true', 'false', 'null']) {
+      if (text.startsWith(literal, position)) { position += literal.length; return; }
+    }
+    fail('SYNTAX');
+  }
+
+  value(0);
+  whitespace();
+  if (position !== text.length) fail('SYNTAX');
+  try { return JSON.parse(text); }
+  catch { fail('SYNTAX'); }
+}
+
+/** Read a native response stream with bounded byte retention. This assumes the
+ * native Response/reader surface, not hostile Proxy or modified built-ins.
+ * Cancellation and lock release are attempted even when reading fails; cleanup
+ * never replaces the original read, size, UTF-8 or JSON error.
+ */
+async function readBoundedJson(response, maxBytes = BOUNDED_JSON_LIMITS.maxBytes) {
+  byteLimit(maxBytes);
+  if (!response || typeof response !== 'object' || response.ok !== true || !response.body) {
+    try { await response?.body?.cancel(); } catch { /* Preserve the response error. */ }
+    const error = new Error('JSON response is unavailable.');
+    error.code = 'BOUNDED_JSON_TYPE';
+    throw error;
+  }
+  const bytes = new Uint8Array(maxBytes);
+  const reader = response.body.getReader();
+  let length = 0;
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      if (!(value instanceof Uint8Array)) fail('TYPE');
+      if (value.byteLength > maxBytes - length) fail('LIMIT');
+      // Capture bytes before the next await without retaining per-chunk
+      // objects. Arbitrary chunk splits share this one bounded buffer.
+      bytes.set(value, length);
+      length += value.byteLength;
+    }
+  } finally {
+    try { await reader.cancel(); } catch { /* Preserve the primary result. */ }
+    try { reader.releaseLock(); } catch { /* Preserve the primary result. */ }
+  }
+  let text;
+  try {
+    // Retain a leading BOM as U+FEFF so JSON grammar rejects it explicitly.
+    text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes.subarray(0, length));
+  } catch { fail('SYNTAX'); }
+  return parseBoundedJson(text, maxBytes);
+}
+
+return {parseBoundedJson, BOUNDED_JSON_LIMITS};
+})();
+const {verifySepoliaHeader} = (()=>{
+// Browser and Node. No imports, provider, signing, clock reads or mutation.
+// Sepolia schedule and execution field order, checked 13 December 2026:
+// https://github.com/eth-clients/sepolia/blob/main/metadata/genesis.json
+// https://github.com/ethereum/go-ethereum/blob/master/core/types/block.go
+const CANCUN = 1706655072, PRAGUE = 1741159776, AMSTERDAM = 1791294816;
+const SEPOLIA_BEACON_GENESIS = 1655733600;
+const EMPTY_UNCLES = '0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347';
+const fields = [
+  ['parentHash',32], ['sha3Uncles',32], ['miner',20], ['stateRoot',32],
+  ['transactionsRoot',32], ['receiptsRoot',32], ['logsBloom',256], ['difficulty','u256'],
+  ['number','u64'], ['gasLimit','u64'], ['gasUsed','u64'], ['timestamp','u64'],
+  ['extraData','extra'], ['mixHash',32], ['nonce',8], ['baseFeePerGas','u256'],
+  ['withdrawalsRoot',32], ['blobGasUsed','u64'], ['excessBlobGas','u64'], ['parentBeaconBlockRoot',32],
+  ['requestsHash',32], ['blockAccessListHash',32], ['slotNumber','u64']
+];
+const keys = new Set(['hash', ...fields.map(([key])=>key),
+  'size','totalDifficulty','transactions','withdrawals','uncles']);
+const optionKeys = new Set(['number','hash','now','maxAgeSeconds','maxFutureSeconds']);
+
+function need(ok,code) {
+  if (ok) return;
+  const error = new Error('Sepolia header rejected. ' + code);
+  error.code = 'SEPOLIA_HEADER_' + code;
+  throw error;
+}
+
+// Only plain, own data fields. Never enumerate transactions or withdrawals,
+// which are outside the checked RLP. Decode bounded JSON before calling.
+function capture(input,allowed) {
+  need(input && typeof input==='object' && !Array.isArray(input) &&
+    [null,Object.prototype].includes(Object.getPrototypeOf(input)),'SCHEMA');
+  const record = Object.create(null);
+  for (const key of Reflect.ownKeys(input)) {
+    const desc = Object.getOwnPropertyDescriptor(input,key);
+    need(allowed.has(key) && desc.enumerable && Object.hasOwn(desc,'value'),'SCHEMA');
+    record[key] = desc.value;
+  }
+  return record;
+}
+
+function hex(n) {
+  const s = n.toString(16);
+  return s.length%2 ? '0'+s : s;
+}
+
+function bytes(value,kind) {
+  const extra = kind==='extra';
+  need(typeof value==='string' && value.length <= (extra ? 66 : 2+2*kind) &&
+    (extra || value.length===2+2*kind) && /^0x(?:[0-9a-f]{2})*$/.test(value),'DATA');
+  return value.slice(2);
+}
+
+function quantity(value,bits=64) {
+  need(typeof value==='string' && value.length<=2+bits/4 &&
+    /^0x(?:0|[1-9a-f][0-9a-f]*)$/.test(value),'QUANTITY');
+  return BigInt(value);
+}
+
+// Internal strings have no 0x prefix. Quantities use minimal big-endian bytes.
+function wrap(payload,list=false) {
+  const n = payload.length/2;
+  if (!list && n===1 && parseInt(payload,16)<128) return payload;
+  const base = list ? 192 : 128;
+  if (n<56) return hex(base+n)+payload;
+  const size = hex(n);
+  return hex(base+55+size.length/2)+size+payload;
+}
+
+/**
+ * Check a mined block from eth_getBlockByNumber against the Sepolia field layout.
+ * Pass now as Unix seconds. Optional number and hash pin an already selected block.
+ * The timestamp window uses the caller's clock. Chain identity, timeliness of the
+ * canonical head, body commitments, execution and consensus remain unverified.
+ */
+function verifySepoliaHeader(block,options) {
+  const b = capture(block,keys);
+  const {now, number:expected, hash, maxAgeSeconds=3600, maxFutureSeconds=30} = capture(options,optionKeys);
+  need([now,maxAgeSeconds,maxFutureSeconds].every(n=>Number.isSafeInteger(n) && n>=0),'CLOCK');
+  const timestamp = Number(quantity(b.timestamp));
+  const number = Number(quantity(b.number));
+  need(Number.isSafeInteger(number) && number>0,'NUMBER');
+  need(Number.isSafeInteger(timestamp) && timestamp>=CANCUN,'TIMESTAMP');
+  const slot = (timestamp-SEPOLIA_BEACON_GENESIS)/12;
+  need(Number.isSafeInteger(slot),'SLOT');
+  const ageSeconds = now-timestamp;
+  need(ageSeconds>=-maxFutureSeconds && ageSeconds<=maxAgeSeconds,'AGE');
+  if (expected!==undefined) {
+    const n = typeof expected==='string' ? Number(quantity(expected)) : expected;
+    need(number===n,'SELECTED_NUMBER');
+  }
+  bytes(b.hash,32);
+  if (hash!==undefined) {
+    bytes(hash,32);
+    need(hash===b.hash,'SELECTED_HASH');
+  }
+  const count = timestamp>=AMSTERDAM ? 23 : timestamp>=PRAGUE ? 21 : 20;
+  for (let i=0;i<fields.length;i++)
+    need(Object.hasOwn(b,fields[i][0])===(i<count),'LAYOUT');
+  const parts = fields.slice(0,count).map(([key,kind])=>{
+    if (kind!=='u64' && kind!=='u256') return wrap(bytes(b[key],kind));
+    const value = quantity(b[key],kind==='u64' ? 64 : 256);
+    return wrap(value===0n ? '' : hex(value));
+  });
+  if (count===23) need(BigInt(b.slotNumber)===BigInt(slot),'SLOT');
+  need(b.difficulty==='0x0' && b.nonce==='0x0000000000000000' && b.sha3Uncles===EMPTY_UNCLES,'MERGE');
+  const limit = BigInt(b.gasLimit);
+  need(limit>=5000n && limit<(1n<<63n) && BigInt(b.gasUsed)<=limit,'GAS');
+  const encoded = wrap(parts.join(''),true);
+  need(hashBytes(encoded)===b.hash,'HASH_MISMATCH');
+  return Object.freeze({
+    number, hash:b.hash, parentHash:b.parentHash, stateRoot:b.stateRoot,
+    transactionsRoot:b.transactionsRoot, receiptsRoot:b.receiptsRoot, timestamp, ageSeconds,
+    profile:count===23 ? 'amsterdam-23' : count===21 ? 'prague-21' : 'cancun-20',
+    rlp:'0x'+encoded, headerHashVerified:true, consensusVerified:false, finalityVerified:false,
+    executionVerified:false, bodyCommitmentsVerified:false
+  });
+}
+
+// Keccak-f permutation adapted from ../../../reference/keccak256.mjs.
+// Uint8Array replaces Node Buffer. This hashes only bounded header bytes.
+const MASK = (1n << 64n) - 1n;
+const ROTATION = [0, 1, 62, 28, 27, 36, 44, 6, 55, 20, 3, 10, 43, 25, 39,
+  41, 45, 15, 21, 8, 18, 2, 61, 56, 14];
+const ROUND = [
+  0x0000000000000001n, 0x0000000000008082n, 0x800000000000808an, 0x8000000080008000n,
+  0x000000000000808bn, 0x0000000080000001n, 0x8000000080008081n, 0x8000000000008009n,
+  0x000000000000008an, 0x0000000000000088n, 0x0000000080008009n, 0x000000008000000an,
+  0x000000008000808bn, 0x800000000000008bn, 0x8000000000008089n, 0x8000000000008003n,
+  0x8000000000008002n, 0x8000000000000080n, 0x000000000000800an, 0x800000008000000an,
+  0x8000000080008081n, 0x8000000000008080n, 0x0000000080000001n, 0x8000000080008008n
+];
+
+function rotate(word, count) {
+  const bits = BigInt(count);
+  return ((word << bits) | (word >> (64n - bits))) & MASK;
+}
+
+function permute(lanes) {
+  const columns = new Array(5), mixed = new Array(25);
+  for (const constant of ROUND) {
+    for (let x = 0; x < 5; x += 1) {
+      columns[x] = lanes[x] ^ lanes[x + 5] ^ lanes[x + 10] ^ lanes[x + 15] ^ lanes[x + 20];
+    }
+    for (let x = 0; x < 5; x += 1) {
+      const delta = columns[(x + 4) % 5] ^ rotate(columns[(x + 1) % 5], 1);
+      for (let y = 0; y < 5; y += 1) lanes[x + 5 * y] ^= delta;
+    }
+    for (let y = 0; y < 5; y += 1) {
+      for (let x = 0; x < 5; x += 1) {
+        mixed[y + 5 * ((2 * x + 3 * y) % 5)] = rotate(lanes[x + 5 * y], ROTATION[x + 5 * y]);
+      }
+    }
+    for (let y = 0; y < 5; y += 1) {
+      for (let x = 0; x < 5; x += 1) {
+        lanes[x + 5 * y] = mixed[x + 5 * y] ^ ((~mixed[(x + 1) % 5 + 5 * y]) & mixed[(x + 2) % 5 + 5 * y]);
+      }
+    }
+    lanes[0] ^= constant;
+  }
+}
+
+function hashBytes(raw) {
+  const input = Uint8Array.from(raw.match(/../g), pair => parseInt(pair,16));
+  const padded = new Uint8Array((Math.floor(input.length / 136) + 1) * 136);
+  padded.set(input);
+  padded[input.length] = 0x01;
+  padded[padded.length - 1] |= 0x80;
+  const lanes = new Array(25).fill(0n);
+  for (let block = 0; block < padded.length; block += 136) {
+    for (let byte = 0; byte < 136; byte += 1) {
+      lanes[Math.floor(byte / 8)] ^= BigInt(padded[block + byte]) << BigInt(8 * (byte % 8));
+    }
+    permute(lanes);
+  }
+  let out = '0x';
+  for (let i=0; i<32; i++) out += hex(Number((lanes[i >> 3] >> BigInt(8*(i%8))) & 255n));
+  return out;
+}
+
+return {verifySepoliaHeader};
+})();
+const {observeCheckpoint} = (()=>{
+
+
+
+// Restricted to public, read-only JSON-RPC calls. The caller never supplies a URL.
+const PROVIDERS = Object.freeze([
+  'https://ethereum-sepolia-rpc.publicnode.com',
+  'https://rpc.sepolia.ethpandaops.io'
+]);
+const alternate = Object.freeze([PROVIDERS[0],'https://sepolia.gateway.tenderly.co']);
+function providerPair(choice) {
+  if (choice==='panda') return PROVIDERS;
+  if (choice==='tenderly') return alternate;
+  throw new Error('Unknown provider pair');
+}
+const GENESIS = '0x25a5cc106eea7138acab33231d7160d69cb777ee0c2c553fcddf5138993e6dd9';
+const observationVersion = 'caw-sepolia-observation-1';
+const methods = new Set(['eth_chainId','eth_getBlockByNumber','eth_getTransactionReceipt',
+  'eth_getRawTransactionByHash','eth_getCode','eth_call']);
+const quantityOf = n => '0x' + n.toString(16);
+const unixTime = () => Math.floor(Date.now()/1000);
+
+async function readJson(reply) {
+  const max = BOUNDED_JSON_LIMITS.maxBytes;
+  const reader = reply.body?.getReader();
+  if (!reader) throw new Error('Empty RPC response');
+  const decoder = new TextDecoder('utf-8',{fatal:true});
+  let text = '', size = 0;
+  try {
+    if (!reply.ok || reply.redirected) throw new Error('RPC unavailable');
+    if (Number(reply.headers.get('content-length')) > max) throw new Error('RPC size');
+    for (;;) {
+      const {value,done} = await reader.read();
+      if (done) break;
+      if ((size += value.length) > max) throw new Error('RPC size');
+      text += decoder.decode(value,{stream:true});
+    }
+    return parseBoundedJson(text + decoder.decode());
+  } finally {
+    reader.cancel().catch(()=>{});
+  }
+}
+
+function readOnlyViews(request = globalThis.fetch, choice='panda') {
+  return providerPair(choice).map(url => {
+    let nextId = 0;
+    return async (method,params) => {
+      if (!methods.has(method) || !Array.isArray(params)) throw new Error('Unsupported read');
+      const id = ++nextId;
+      const controller = new AbortController();
+      const timer = setTimeout(()=>controller.abort(),12000);
+      let reason = 'Connection unavailable or blocked by the browser.';
+      try {
+        const reply = await request(url,{
+          method:'POST', headers:{'Content-Type':'application/json'},
+          credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',
+          signal:controller.signal,body:JSON.stringify({jsonrpc:'2.0',id,method,params})
+        });
+        reason = reply.ok ? 'Invalid, incomplete or oversized JSON.' :
+          'HTTP '+reply.status+(reply.status===429?' · rate limit. Wait or change the provider pair.':'.');
+        const obj = await readJson(reply);
+        reason = Number.isSafeInteger(obj?.error?.code) ? 'RPC error '+obj.error.code+'.' :
+          'Invalid JSON-RPC envelope or missing result.';
+        if (obj?.jsonrpc!=='2.0' || obj.id!==id || Object.keys(obj).length!==3 ||
+            !Object.hasOwn(obj,'result') || obj.result==null) throw new Error('RPC envelope');
+        return obj.result;
+      } catch {
+        // Never render remote errors, reflected request data or HTML.
+        throw new Error(new URL(url).hostname + ' could not supply a valid ' + method + ' response. '+
+          (controller.signal.aborted?'Request timed out.':reason));
+      } finally { clearTimeout(timer); }
+    };
+  });
+}
+
+// Keep only the header. The transaction and withdrawal lists are not verified here.
+function compact(block) {
+  const {size,totalDifficulty,transactions,withdrawals,uncles,...header} = block;
+  return header;
+}
+function pair(header,parent,now) {
+  const head = verifySepoliaHeader(header,{now});
+  const previous = verifySepoliaHeader(parent,{now,number:head.number-1,hash:head.parentHash,maxAgeSeconds:now});
+  if (previous.timestamp>=head.timestamp) throw new Error('Invalid parent time');
+  return head;
+}
+async function observeCheckpoint({choice='panda',views = readOnlyViews(globalThis.fetch,choice), clock = unixTime} = {}) {
+  const sources=providerPair(choice);
+  if (views.length!==2 || views[0]===views[1]) throw new Error('Two separate views required');
+  // Wait for each pair before advancing. A failed provider cannot leave the
+  // other one fetching more blocks after the UI has reported a failed run.
+  const both = async (method,params) => {
+    const replies = await Promise.allSettled(views.map(async rpc=>rpc(method,params)));
+    const failed = replies.find(r=>r.status==='rejected');
+    if (failed) throw failed.reason;
+    return replies.map(r=>r.value);
+  };
+  const readBlock = tag => both('eth_getBlockByNumber',[tag,false]);
+  if ((await both('eth_chainId',[])).some(id=>id!=='0xaa36a7')) throw new Error('Unexpected chain ID');
+  if ((await readBlock('0x0')).some(g=>g.number!=='0x0' || g.hash!==GENESIS)) throw new Error('Unexpected genesis');
+  const tagged = await readBlock('finalized');
+  const now = clock();
+  const [a,b] = tagged.map(block=>verifySepoliaHeader(block,{now}));
+  if (a.hash!==b.hash || a.number!==b.number) throw new Error('Finalized reports differ. Heights '+a.number+' and '+b.number+'. Retry later.');
+  const parents = await readBlock(quantityOf(a.number-1));
+  const rereads = await readBlock(quantityOf(a.number));
+  rereads.forEach((reread,i) => {
+    verifySepoliaHeader(reread,{now,number:a.number,hash:a.hash});
+    pair(reread,parents[i],now);
+  });
+  const observedAt = clock();
+  if (observedAt < now) throw new Error('Clock moved backwards');
+  pair(tagged[0],parents[0],observedAt);
+  return {
+    format:observationVersion,chainId:11155111,genesis:GENESIS,observedAt,
+    sources:[...sources],tag:'finalized',number:a.number,hash:a.hash,profile:a.profile,
+    header:compact(tagged[0]),parent:compact(parents[0]),
+    consensusVerified:false,finalityVerified:false,executionVerified:false,
+    deploymentEnabled:false
+  };
+}
+
+// A separately reviewed checkpoint must actually be in the checked pair.
+// An older height alone does not establish ancestry.
+function requireObservedCheckpoint(observation,target) {
+  if (!Number.isSafeInteger(target?.number) || ![observation.header,observation.parent]
+      .some(block=>Number(block.number)===target.number && block.hash===target.hash))
+    throw new Error('Reviewed checkpoint is outside the observed header pair or its hash differs');
+}
+
+// Recompute only the two hashes and their link, with age relative to the recorded time.
+// A file cannot establish who served it or when. No file is accepted as a release pin.
+function checkSavedObservation(data) {
+  const {header,parent,observedAt} = data;
+  const head = pair(header,parent,observedAt);
+  if (data.format!==observationVersion || data.chainId!==11155111 || data.genesis!==GENESIS ||
+      data.tag!=='finalized' || ![PROVIDERS,alternate].some(pair=>JSON.stringify(data.sources)===JSON.stringify(pair)) ||
+      data.number!==head.number || data.hash!==head.hash || data.profile!==head.profile ||
+      [data.consensusVerified,data.finalityVerified,data.executionVerified,data.deploymentEnabled]
+        .some(flag=>flag!==false)) throw new Error('Invalid observation metadata');
+  return {number:head.number,hash:head.hash,parentHash:head.parentHash,headerPairVerified:true,
+    sourceVerified:false,observationTimeVerified:false,finalityVerified:false,deploymentEnabled:false};
+}
+
+return {observeCheckpoint};
+})();
+// Bundled only on the developer site. No network request until an explicit click.
+const check = document.getElementById('check-sepolia');
+const status = document.getElementById('observation-status');
+const details = document.getElementById('observation-details');
+const save = document.getElementById('download-observation');
+const height = document.getElementById('observation-height');
+const time = document.getElementById('observation-time');
+const hash = document.getElementById('observation-hash');
+const comparison = document.getElementById('comparison-provider');
+let report = null;
+if (location.protocol==='https:') {
+  check.hidden = false;
+  status.textContent = 'No check run yet.';
+}
+function clearComparison(){
+  save.hidden = details.hidden = true;
+  height.textContent = time.textContent = hash.textContent = '';
+  report = null;
+  status.textContent='No check run yet.';
+}
+comparison.onchange=clearComparison;
+check.addEventListener('click',async () => {
+  if (check.disabled) return;
+  check.disabled = comparison.disabled = true;
+  clearComparison();
+  status.textContent = 'Checking Sepolia with both providers…';
+  try {
+    const observed = await observeCheckpoint({choice:comparison.value});
+    const date = new Date(observed.observedAt*1000).toISOString();
+    height.textContent = 'Block ' + observed.number.toLocaleString('en-US');
+    time.dateTime = date;
+    time.textContent = 'Checked ' + date.slice(0,19).replace('T',' ') + ' UTC';
+    hash.textContent = observed.hash;
+    report = observed;
+    save.hidden = details.hidden = false;
+    status.textContent = 'Both providers agree. Block and parent hashes checked.';
+  } catch (error) {
+    const hint = error.code?.startsWith('SEPOLIA_HEADER_')
+      ? 'A header failed the time, format or hash check. Check your clock and try again.'
+      : /^(Finalized reports differ|Unexpected chain ID|Unexpected genesis|[a-z.-]+ could not supply a valid eth_)/.test(error.message)
+        ? error.message : 'A response could not be verified. Check connectivity and try again.';
+    status.textContent = 'No match recorded. ' + hint;
+  } finally {
+    check.disabled = comparison.disabled = false;
+    check.textContent = 'Check again';
+  }
+});
+save.addEventListener('click',()=>{
+  if (!report) return;
+  const file = new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(file);
+  link.download = 'sepolia-' + report.number + '.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+});
+
+const field=id=>document.getElementById('proof-'+id);
+const root=field('root'), record=field('record'), name=field('name');
+const run=field('check'), message=field('status'), result=field('result');
+const provider=field('provider');
+let worker,timer;
+function clearProof(note='No state checked yet.'){
+  clearTimeout(timer);
+  worker?.terminate();
+  worker=null;
+  run.disabled=false;
+  result.replaceChildren();
+  message.textContent=note;
+}
+for(const el of [root,record,name,provider]) el.oninput=()=>clearProof();
+provider.onchange=()=>clearProof();
+field('reset').onclick=()=>{
+  root.value=name.value=record.value='';
+  clearProof();
+};
+window.addEventListener('pagehide',()=>clearProof());
+run.onclick=()=>{
+  clearProof();
+  const key=root.value.trim().toLowerCase(), user=name.value.trim(), file=record.files[0];
+  if(!/^0x[0-9a-f]{64}$/.test(key)) return clearProof('Enter a trusted 32-byte beacon block root.');
+  if(Boolean(user)!==Boolean(file) || file && (!/^[a-z0-9]{1,64}$/.test(user)||file.size>1048576))
+    return clearProof('Provide both a lowercase username and a reviewed JSON record up to 1 MiB, or clear both.');
+  if(location.protocol!=='https:' && location.hostname!=='127.0.0.1') return clearProof('Open this guide over HTTPS to verify.');
+  message.textContent='Checking Sepolia signatures and contract proofs…';
+  run.disabled=true;
+  try {
+    const task=worker=new Worker('proof-reader.js');
+    timer=setTimeout(()=>clearProof('Verification timed out. No state displayed.'),120000);
+    task.onerror=()=>{if(worker===task) clearProof('Could not run the proof reader. Reload the guide.');};
+    task.onmessage=({data})=>{
+      if(worker!==task) return;
+      if(data.waiting){
+        message.textContent='Provider busy. Retrying the same read in '+data.waiting+' seconds…';
+        return;
+      }
+      clearProof(data.error || 'Verified relative to the starting root and selected contracts.');
+      if(data.error) return;
+      const remaining=data.expires*1000-Date.now();
+      if(remaining<=0) return clearProof('Checkpoint expired. Verify again.');
+      result.textContent=data.lines.join('\n');
+      timer=setTimeout(()=>clearProof('Checkpoint expired. Verify again.'),remaining);
+    };
+    task.postMessage({root:key,name:user,file,provider:provider.value});
+  } catch { clearProof('Could not start verification.'); }
+};
+
+})();

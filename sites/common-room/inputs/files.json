@@ -1,0 +1,1868 @@
+[
+  {
+    "target": "codes/build-worker.mjs",
+    "source": "sites/common-room/inputs/reading-163/shared/build-worker.mjs.txt",
+    "size": 6150,
+    "sha256": "331635154407c4e80e6bb90cf6ccfad1d8ce051f59a0891c0e649d823e11c5a6"
+  },
+  {
+    "target": "codes/public/access.css",
+    "source": "sites/access/access.css",
+    "size": 8828,
+    "sha256": "69c7f9284976323799493591fe7cc6e4ad1ddaa35a22277e15fb92ae00a8f8fb"
+  },
+  {
+    "target": "codes/public/cinzel-license.txt",
+    "source": "sites/cinzel-license.txt",
+    "size": 4382,
+    "sha256": "f5a242cf68ad6ebd0603b3359a74c593ca080318a681035be5296ba2c6b04ae6"
+  },
+  {
+    "target": "codes/public/cinzel.woff2",
+    "source": "sites/cinzel.woff2",
+    "size": 15040,
+    "sha256": "2864b2c9db377e10db43d3ca1ab268c0e10cf3ee94b1a325d104b8e4a74dc7da"
+  },
+  {
+    "target": "codes/public/codes-cipher.webp",
+    "source": "sites/codes-cipher.webp",
+    "size": 75876,
+    "sha256": "4ca7697a555eb44c5625e19726f2c0cd372dd524106463caa204203a3802cbcc"
+  },
+  {
+    "target": "codes/public/codes-dream.webp",
+    "source": "integration/local-console/registration/web-art/scene-checkpoint.webp",
+    "size": 218410,
+    "sha256": "210c3d98e353083e36a8c1a163c91a888c7ccbed6096aeed020be5d6df3d894d"
+  },
+  {
+    "target": "codes/public/codes-eileen.webp",
+    "source": "sites/codes-eileen.webp",
+    "size": 80564,
+    "sha256": "7619cb1c0eb37506482432e92db3ccec6a7d4ccf9aac67cf5eaa991b45f0a3c4"
+  },
+  {
+    "target": "codes/public/codes-enkidu.webp",
+    "source": "sites/codes-enkidu.webp",
+    "size": 74592,
+    "sha256": "e24bcff7ba9cc2e7e6a227054df467177f5a51fac1417d89601a07d1c6ee8dfa"
+  },
+  {
+    "target": "codes/public/codes-gilgamesh.webp",
+    "source": "sites/codes-gilgamesh.webp",
+    "size": 81396,
+    "sha256": "0d9b5c2c6ea3982b3b7fbf56dd666e31190330f0fc8eb12866768318bd54e8a8"
+  },
+  {
+    "target": "codes/public/codes-hunter.webp",
+    "source": "sites/codes-hunter.webp",
+    "size": 141340,
+    "sha256": "cf31ecf1b144f3f8b37b47534f09768304e0c8fa09d1c4dd6ee5eddb369e2781"
+  },
+  {
+    "target": "codes/public/codes-king.webp",
+    "source": "sites/wayfinding/codes-king.webp",
+    "size": 383456,
+    "sha256": "7a3de4d2f32e03a2ae5b890251da0079bbe5825b3cc495ba98fea18444587de7"
+  },
+  {
+    "target": "codes/public/codes-punk.webp",
+    "source": "sites/codes-punk.webp",
+    "size": 150884,
+    "sha256": "71e0b2189efa22c5fcd7d70766f1f4eed516ae2e3ffcb1b09cce8bedbc6ce04c"
+  },
+  {
+    "target": "codes/public/codes-shiba.webp",
+    "source": "sites/codes-shiba.webp",
+    "size": 71024,
+    "sha256": "cee710e564b1357ba8d32a161ae35bc7950101bebc65ff7193999eb700016c15"
+  },
+  {
+    "target": "codes/public/codes-vale.webp",
+    "source": "integration/local-console/registration/web-art/vale11.webp",
+    "size": 119900,
+    "sha256": "9dd83fa73f94f246b1567d9e7dc8f4e8d5c7b33a8dd0b13b3d74c8bfd372c003"
+  },
+  {
+    "target": "codes/public/codes-xubu.webp",
+    "source": "sites/codes-xubu.webp",
+    "size": 566126,
+    "sha256": "5eb3284028cc48958dc8d0d22ea5036683c08ccce444d265e6bc9c0ec35da500"
+  },
+  {
+    "target": "codes/public/crow.svg",
+    "source": "sites/crow.svg",
+    "size": 4429,
+    "sha256": "66338c40262952ac17b8c3e2612db0cb3caf6b08d1604de56bbf7532d49e0d87"
+  },
+  {
+    "target": "codes/public/crown-01.webp",
+    "source": "sites/crystal-seal/paintings/crown-01.webp",
+    "size": 123068,
+    "sha256": "acb35d019093c46ebbace9c9b72a8a498a60b0b176ccc37751f28982343bde9d"
+  },
+  {
+    "target": "codes/public/crown-02.webp",
+    "source": "sites/crystal-seal/paintings/crown-02.webp",
+    "size": 112908,
+    "sha256": "fba27a1a472d7d09486be50a3415ebd64740c027b0cf7cc5acaef6ba380eca6a"
+  },
+  {
+    "target": "codes/public/crown-03.webp",
+    "source": "sites/crystal-seal/paintings/crown-03.webp",
+    "size": 133260,
+    "sha256": "b5f16539e2d875843991a6b91480f389944b78545de20cc64af33ad6a8f4963f"
+  },
+  {
+    "target": "codes/public/crown-04.webp",
+    "source": "sites/crystal-seal/paintings/crown-04.webp",
+    "size": 112800,
+    "sha256": "b5933a6361c2f743674ebcf13bb3a5c2bb7d4669059342c0a614f69af1ee2a2e"
+  },
+  {
+    "target": "codes/public/crown-05.webp",
+    "source": "sites/crystal-seal/paintings/crown-05.webp",
+    "size": 139820,
+    "sha256": "1eda06fda2d7a945fe527baf1df53271eb929bfc2c28edab367c5fee9c260007"
+  },
+  {
+    "target": "codes/public/crown-06.webp",
+    "source": "sites/crystal-seal/paintings/crown-06.webp",
+    "size": 99812,
+    "sha256": "2a064c49ac1e516a827435eba0a3fcc707d9b2b5bc882a5463d167ceb44a0647"
+  },
+  {
+    "target": "codes/public/crown-07.webp",
+    "source": "sites/crystal-seal/paintings/crown-07.webp",
+    "size": 93280,
+    "sha256": "565d32b3537cd482bede4bc3680aa923db21f6292027f7ecd33c4ebf389b66c1"
+  },
+  {
+    "target": "codes/public/crown-08.webp",
+    "source": "sites/crystal-seal/paintings/crown-08.webp",
+    "size": 73374,
+    "sha256": "2fffe3a3760d4c2e9e507582682a05f1dab126ee6da5edc9827e477e16e83016"
+  },
+  {
+    "target": "codes/public/crown-09.webp",
+    "source": "sites/crystal-seal/paintings/crown-09.webp",
+    "size": 113588,
+    "sha256": "090424b9eda8decf9d5edf8d1fc4704ad3fb7a4d57386e7ac8f1d17b50663c78"
+  },
+  {
+    "target": "codes/public/crown-10.webp",
+    "source": "sites/crystal-seal/paintings/crown-10.webp",
+    "size": 120844,
+    "sha256": "f04c93bab3477477767198c42fcc15f043edd0505017725ecad931c6fd688c83"
+  },
+  {
+    "target": "codes/public/crown-11.webp",
+    "source": "sites/crystal-seal/paintings/crown-11.webp",
+    "size": 122100,
+    "sha256": "1348d98d71833a893d283855385a52baf160fa9d59d53ddbafc613a2fe74116f"
+  },
+  {
+    "target": "codes/public/crown-12.webp",
+    "source": "sites/crystal-seal/paintings/crown-12.webp",
+    "size": 139008,
+    "sha256": "56816f854e4b9938a63474d19ae201a5dd7324fbe407fb394bcd5f9ade59f30a"
+  },
+  {
+    "target": "codes/public/crown-13.webp",
+    "source": "sites/crystal-seal/paintings/crown-13.webp",
+    "size": 85996,
+    "sha256": "f9763e1ad3e194ee0e1f16cf68d2c21ebcb831700a116dc3e5df8e4191597b2c"
+  },
+  {
+    "target": "codes/public/crown-14.webp",
+    "source": "sites/crystal-seal/paintings/crown-14.webp",
+    "size": 110200,
+    "sha256": "85f660a88480a5a9fb08767b27e2d8590f9f2b8446b91351378cdfecbfa3bf81"
+  },
+  {
+    "target": "codes/public/crown-15.webp",
+    "source": "sites/crystal-seal/paintings/crown-15.webp",
+    "size": 124062,
+    "sha256": "4e498de828ee0f07f98660909cf0c50e676b2e5d4790e0acacc4c5aa289e4b89"
+  },
+  {
+    "target": "codes/public/crown-16.webp",
+    "source": "sites/crystal-seal/paintings/crown-16.webp",
+    "size": 145164,
+    "sha256": "9f78503ab0e2711191028a0e410ce5ce90ade9cc2358828ec4c269c0ceaa10fa"
+  },
+  {
+    "target": "codes/public/crown-17.webp",
+    "source": "sites/crystal-seal/paintings/crown-17.webp",
+    "size": 125292,
+    "sha256": "16a495e1fd7181f57c45dbedd7db909ca91d28c62ae9a268ecf287c7c2033d7d"
+  },
+  {
+    "target": "codes/public/crown-18.webp",
+    "source": "sites/crystal-seal/paintings/crown-18.webp",
+    "size": 123256,
+    "sha256": "5234c333d4cf43d7442734e32b3d35eab23c6d8d999fb1b06965c4adae12b1b7"
+  },
+  {
+    "target": "codes/public/crown-19.webp",
+    "source": "sites/crystal-seal/paintings/crown-19.webp",
+    "size": 136674,
+    "sha256": "b282d00409c8c27d736f959ce55bcef0f28fa416a564924d3ea0668158fe7960"
+  },
+  {
+    "target": "codes/public/crown-20.webp",
+    "source": "sites/crystal-seal/paintings/crown-20.webp",
+    "size": 111076,
+    "sha256": "ce38352e61420e52b91f3e3e0914fb269802de84e33e07f8562f70600ad27ecc"
+  },
+  {
+    "target": "codes/public/crown-21.webp",
+    "source": "sites/crystal-seal/paintings/crown-21.webp",
+    "size": 140598,
+    "sha256": "5de2a5dbc1391248dd24378f0df08b5a3258bd24881ea33d442dc24ce74fb576"
+  },
+  {
+    "target": "codes/public/crown-22.webp",
+    "source": "sites/crystal-seal/paintings/crown-22.webp",
+    "size": 132882,
+    "sha256": "da779288ba422ccad5398dee0703489500eb7469c10f661f8afd64cc881a38a8"
+  },
+  {
+    "target": "codes/public/crown-23.webp",
+    "source": "sites/crystal-seal/paintings/crown-23.webp",
+    "size": 110464,
+    "sha256": "ba850b6e9fedd8b5f346e4ea79c93165f042fc7875cd1e1a214c52bae5e5c26f"
+  },
+  {
+    "target": "codes/public/crown-24.webp",
+    "source": "sites/crystal-seal/paintings/crown-24.webp",
+    "size": 121200,
+    "sha256": "ee84ead5c77e362619f691a512dd74dd9699f030217799bd50adb1458efed568"
+  },
+  {
+    "target": "codes/public/crown-25.webp",
+    "source": "sites/crystal-seal/paintings/crown-25.webp",
+    "size": 130850,
+    "sha256": "4529745ae6bbbbd28ad278092eaed55188916b38576c0f98731e852370354ad8"
+  },
+  {
+    "target": "codes/public/crown-26.webp",
+    "source": "sites/crystal-seal/paintings/crown-26.webp",
+    "size": 145716,
+    "sha256": "af4ce73b38432bc39269fa5c5e727ec187634734e13933e4b2cfc599c6e84192"
+  },
+  {
+    "target": "codes/public/crown-27.webp",
+    "source": "sites/crystal-seal/paintings/crown-27.webp",
+    "size": 101318,
+    "sha256": "9c9cd860695d5f3ad5733a212609bd596287bb617e6a5d4adf1a74c7c9041eb8"
+  },
+  {
+    "target": "codes/public/crown-28.webp",
+    "source": "sites/crystal-seal/paintings/crown-28.webp",
+    "size": 141684,
+    "sha256": "e655867d088cc61c1da9f07b944c19c35fb5ce927fc136c9a2597bb45dd7215e"
+  },
+  {
+    "target": "codes/public/crown-29.webp",
+    "source": "sites/crystal-seal/paintings/crown-29.webp",
+    "size": 135822,
+    "sha256": "4cbd9041fff224b01ede8ae376e391840e01eb595ff194cdc195ab23562165ee"
+  },
+  {
+    "target": "codes/public/crown-30.webp",
+    "source": "sites/crystal-seal/paintings/crown-30.webp",
+    "size": 142898,
+    "sha256": "4023773a8327c7abd9fa8c72315146b11b118140c68c209104a48f6edee7a65c"
+  },
+  {
+    "target": "codes/public/crown-31.webp",
+    "source": "sites/crystal-seal/paintings/crown-31.webp",
+    "size": 115946,
+    "sha256": "56b9b6e3ba6cf741e9865b6448c74d4cdf1a8af47b964910bf74a11e16e26d31"
+  },
+  {
+    "target": "codes/public/crown-32.webp",
+    "source": "sites/crystal-seal/paintings/crown-32.webp",
+    "size": 126616,
+    "sha256": "872f841d57677bf10f23cbeb9188cd5000e3c838538ddd74d8ae26abb0ff6754"
+  },
+  {
+    "target": "codes/public/crown-33.webp",
+    "source": "sites/crystal-seal/paintings/crown-33.webp",
+    "size": 130188,
+    "sha256": "86d596d3a4b3627c7793bbb28c1de4675b17cf41a06807284e904b81a7cb08ca"
+  },
+  {
+    "target": "codes/public/crown-34.webp",
+    "source": "sites/crystal-seal/paintings/crown-34.webp",
+    "size": 130800,
+    "sha256": "b132362a854f00ff7b61491fe9f02c9adf08688b5251c5f42c1b23bec3b5bc6a"
+  },
+  {
+    "target": "codes/public/crown-35.webp",
+    "source": "sites/crystal-seal/paintings/crown-35.webp",
+    "size": 139924,
+    "sha256": "805aecdcf3a058e58f941eea96b56be0d6d01b4e8b34cac6b0299c29eac42418"
+  },
+  {
+    "target": "codes/public/crown-36.webp",
+    "source": "sites/crystal-seal/paintings/crown-36.webp",
+    "size": 157816,
+    "sha256": "adb4e2e4c52fec7921d2868fe5b181d6681c0461332cc6c5506404e2d10641ec"
+  },
+  {
+    "target": "codes/public/crown-37.webp",
+    "source": "sites/crystal-seal/paintings/crown-37.webp",
+    "size": 116642,
+    "sha256": "1f4c2cf732723c2b98e4444e51417a48e7c07d02cfb50396fa8222df02cc85db"
+  },
+  {
+    "target": "codes/public/crown-38.webp",
+    "source": "sites/crystal-seal/paintings/crown-38.webp",
+    "size": 144412,
+    "sha256": "059a2d3062a1e0d79fab922594d0c2579294d1792c21125677f8e9d00953e10a"
+  },
+  {
+    "target": "codes/public/crown-39.webp",
+    "source": "sites/crystal-seal/paintings/crown-39.webp",
+    "size": 116744,
+    "sha256": "e29c048f5a8670f5fe50175b72d2cc84f1fe87b41bb2bb0b68f6d0aa5f56ae1d"
+  },
+  {
+    "target": "codes/public/crown-40.webp",
+    "source": "sites/crystal-seal/paintings/crown-40.webp",
+    "size": 100120,
+    "sha256": "d332030cdd38b54c659e338eff269857d3c2e2d14c79e232c64b231977daf11f"
+  },
+  {
+    "target": "codes/public/crown-41.webp",
+    "source": "sites/crystal-seal/paintings/crown-41.webp",
+    "size": 150170,
+    "sha256": "a795cb4ad321a53a7ae11962dd49dc2d3c46e0f96a0b4b060e8af3ca37acd660"
+  },
+  {
+    "target": "codes/public/crown-42.webp",
+    "source": "sites/crystal-seal/paintings/crown-42.webp",
+    "size": 146832,
+    "sha256": "e09645bdc5a2227d854f23f983f4875f79f277b0729e36f6e6f62c78f09b9e51"
+  },
+  {
+    "target": "codes/public/crown-43.webp",
+    "source": "sites/crystal-seal/paintings/crown-43.webp",
+    "size": 128952,
+    "sha256": "ff89d2ba4f891d0dae628d345f694f9fc009a8b11e85343b514738375e934c37"
+  },
+  {
+    "target": "codes/public/crown-44.webp",
+    "source": "sites/crystal-seal/paintings/crown-44.webp",
+    "size": 109438,
+    "sha256": "ae3ed00873fde4612ee2f8945e2bfe5edb6496a8cd6449203c66889a5af5a123"
+  },
+  {
+    "target": "codes/public/crown-45.webp",
+    "source": "sites/crystal-seal/paintings/crown-45.webp",
+    "size": 137722,
+    "sha256": "7ecaf4b8b8c8baf55a2b2ebfa8917785ef6cc6010630fbb2239f02854cf35136"
+  },
+  {
+    "target": "codes/public/crown-46.webp",
+    "source": "sites/crystal-seal/paintings/crown-46.webp",
+    "size": 128152,
+    "sha256": "9a67e6ef35579d26377bae09d3da26188fb41e74531125e56162527d7efcaa2d"
+  },
+  {
+    "target": "codes/public/crown-47.webp",
+    "source": "sites/crystal-seal/paintings/crown-47.webp",
+    "size": 144404,
+    "sha256": "cbbf911f12acf5969380858641252e78c75a6745be27f8d74842d3bb192359bc"
+  },
+  {
+    "target": "codes/public/crown-48.webp",
+    "source": "sites/crystal-seal/paintings/crown-48.webp",
+    "size": 130290,
+    "sha256": "c1bd598f54544064e3c15ae2a950a96574352acc8be02d11e9f2ab493e4d28f1"
+  },
+  {
+    "target": "codes/public/decisions.html",
+    "source": "sites/common-room/inputs/reading-163/codes/public/decisions.html.txt",
+    "size": 368857,
+    "sha256": "b0770faddaeacba5521c5d4c0875b635fbaabb148e4b0b0af1bc1d362f589853"
+  },
+  {
+    "target": "codes/public/edition.css",
+    "source": "sites/edition/edition.css",
+    "size": 8414,
+    "sha256": "9615a6f6e969333a1357df85044e4ac727e0217cefcc293ba28a265fdf690ab2"
+  },
+  {
+    "target": "codes/public/edition.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/edition.js.txt",
+    "size": 7244,
+    "sha256": "7864ea18c646696aee82fb5846b9699260a01c0247319f7ebe99c89121edb567"
+  },
+  {
+    "target": "codes/public/hooded-crow.mp3",
+    "source": "sites/hooded-crow.mp3",
+    "size": 72351,
+    "sha256": "d3542f2095e0940106bd04c59c306cdec65ac6fe6f16779f65a2429574385d74"
+  },
+  {
+    "target": "codes/public/i-intro.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i-intro.js.txt",
+    "size": 23543,
+    "sha256": "21c30b52815e1bedbbdc4bc6493bce662943edbb32d41e2dc64664856bf69cfa"
+  },
+  {
+    "target": "codes/public/i-journal.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i-journal.js.txt",
+    "size": 15973,
+    "sha256": "32e98f4f4a5aa64e69853fa1714e7201191a7d5a4033a60a678473abe2af6e29"
+  },
+  {
+    "target": "codes/public/i-lantern.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i-lantern.js.txt",
+    "size": 4534,
+    "sha256": "92c6f898625712368c21e99379159a91a40a95fb5c75f1a35a8cd7218d6d906f"
+  },
+  {
+    "target": "codes/public/i-motion.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i-motion.js.txt",
+    "size": 15681,
+    "sha256": "f31848a3af1103fbd4d83ba6b539713d05819d2b5ed653c4c05a583d14f86bba"
+  },
+  {
+    "target": "codes/public/i-scenes.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i-scenes.js.txt",
+    "size": 13334,
+    "sha256": "d4609272b2c14bdfa93d1c55245d067bdbb149bf2ed1941fb764c4c615dae346"
+  },
+  {
+    "target": "codes/public/i-social.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i-social.js.txt",
+    "size": 83430,
+    "sha256": "ecd156b1d9deac076584cdfbd1375c2c5ca9e7a72c71cc09ca211d0b8a31fca5"
+  },
+  {
+    "target": "codes/public/i-tools.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i-tools.js.txt",
+    "size": 39746,
+    "sha256": "018df153cd53b225b8cfc5eed89ac74bc424b909c6c2ef6470825a8d05ad7680"
+  },
+  {
+    "target": "codes/public/i-veil.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i-veil.js.txt",
+    "size": 28682,
+    "sha256": "ae50aceb91ff6237faafc77f82cf4773940a889d7f3fa7dd2749b2e6c21b5607"
+  },
+  {
+    "target": "codes/public/i18n.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i18n.js.txt",
+    "size": 1703363,
+    "sha256": "baa8d96ec88b3b5909ab428dd9de4b261a6ebf91363074826b7860fb930e0fe8"
+  },
+  {
+    "target": "codes/public/index.html",
+    "source": "sites/common-room/inputs/reading-163/codes/public/index.html.txt",
+    "size": 17688,
+    "sha256": "db05a51b7483d23438a6e17b82290940f041394d4764a51b6efa677f8dfe9edd"
+  },
+  {
+    "target": "codes/public/intro.css",
+    "source": "sites/intro.css",
+    "size": 2929,
+    "sha256": "b042a98a53c65760729341b3e3e68f1b7069228a9fb38c4c43d45ee5de9173b3"
+  },
+  {
+    "target": "codes/public/intro.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/intro.js.txt",
+    "size": 22362,
+    "sha256": "db693a2b318c17496d04822bc9f3cc7b807ab5f21e83df4557c088d49c2a5eaa"
+  },
+  {
+    "target": "codes/public/journal.css",
+    "source": "sites/journal.css",
+    "size": 8087,
+    "sha256": "a65f5f0986b9a6b519f6f9d538e83c45e1fd080171f0e582b52651c7c21131f6"
+  },
+  {
+    "target": "codes/public/journal.js",
+    "source": "sites/journal.js",
+    "size": 20151,
+    "sha256": "e439ecd9e5ab0e5b71d1a7d73480b3022d97146e1db9a65b45c6c82856216773"
+  },
+  {
+    "target": "codes/public/lantern.css",
+    "source": "sites/lantern/lantern.css",
+    "size": 5767,
+    "sha256": "c854e12451bf5a1dfa9b753753f90c48a9166c0b167c263c0f3bd003dc3d8410"
+  },
+  {
+    "target": "codes/public/ledger.css",
+    "source": "sites/common-room/inputs/reading-163/shared/public/ledger.css.txt",
+    "size": 27650,
+    "sha256": "1861da51a9925020be8b1d3ba44e26b6bdc7c946115dbe318d88a21724486985"
+  },
+  {
+    "target": "codes/public/ledger.html",
+    "source": "sites/common-room/inputs/reading-163/shared/public/ledger.html.txt",
+    "size": 5100,
+    "sha256": "b440a023b9604a9357f05eb8d57e061dc26ade5ed761499be89548dcb04c16ab"
+  },
+  {
+    "target": "codes/public/ledger.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/ledger.js.txt",
+    "size": 360639,
+    "sha256": "cf72c040a75d5b260884cbdd021deecefbd985e439de4c936d65f2f41f5d644f"
+  },
+  {
+    "target": "codes/public/ledger.svg",
+    "source": "sites/ledger.svg",
+    "size": 3467,
+    "sha256": "b69e15cfd9fe3b4fd3c898b5d04ad0a8299ffabee145d60b5ab375918746c118"
+  },
+  {
+    "target": "codes/public/mark.svg",
+    "source": "sites/mark.svg",
+    "size": 455,
+    "sha256": "28d42c79683aa9115c0365ef79baf04c4f04d07f32ea55a07497067d51fa2431"
+  },
+  {
+    "target": "codes/public/motion.css",
+    "source": "sites/motion.css",
+    "size": 4423,
+    "sha256": "0bef93c7f5ae555a0e673a6e044f46349fc597be8182ac7bfc946d79541c2362"
+  },
+  {
+    "target": "codes/public/motion.js",
+    "source": "sites/motion.js",
+    "size": 15503,
+    "sha256": "91ac001dd10b94d187129091f371ef28b33f4866a6af932cb7ce5c1e25677793"
+  },
+  {
+    "target": "codes/public/proof-reader.js",
+    "source": "sites/common-room/inputs/reading-163/codes/public/proof-reader.js.txt",
+    "size": 177166,
+    "sha256": "3351c093da4110a506ee4ad8bafadcb69516608e451f851165b32f2ebec0a912"
+  },
+  {
+    "target": "codes/public/questions.html",
+    "source": "sites/common-room/inputs/reading-163/shared/public/questions.html.txt",
+    "size": 269404,
+    "sha256": "96c4ac94f584d19012fec93c81a52001789379cc8f313a6c088b3580aac7b6ab"
+  },
+  {
+    "target": "codes/public/reading.css",
+    "source": "sites/common-room/inputs/reading-163/shared/public/reading.css.txt",
+    "size": 191776,
+    "sha256": "d7ab8751323751599c6a56bdb2bd7e6d00becb5a49809c40be59accd2ca36e64"
+  },
+  {
+    "target": "codes/public/reading.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/reading.js.txt",
+    "size": 72170,
+    "sha256": "ae288469f540905184c69225e0e8e8e2061688f73d96a7d01e8e9d373e6279b8"
+  },
+  {
+    "target": "codes/public/reference.html",
+    "source": "sites/common-room/inputs/reading-163/codes/public/reference.html.txt",
+    "size": 13360,
+    "sha256": "c29ef90ac5bcc62d7d142fb2338d78d766f267fbab2e8078365a517d9e5d3120"
+  },
+  {
+    "target": "codes/public/ryoshi-desk.webp",
+    "source": "sites/night-watch/art/ryoshi-desk.webp",
+    "size": 411236,
+    "sha256": "badc77bb85070a2b26cc49ad097065ee3997e465046dc404da8f59b73a59f639"
+  },
+  {
+    "target": "codes/public/ryoshi-lake.webp",
+    "source": "sites/night-watch/art/ryoshi-lake.webp",
+    "size": 426624,
+    "sha256": "4a35c8802edcc886c910890cad8c1f2070b5befa9730d4598197bfbb9786f1fa"
+  },
+  {
+    "target": "codes/public/ryoshi-shrine.webp",
+    "source": "sites/night-watch/art/ryoshi-shrine.webp",
+    "size": 428270,
+    "sha256": "aa76c38f534b900c6df79cb03eb6ac6c7ceeb5c372e8dac6c2b6877b8c53dc27"
+  },
+  {
+    "target": "codes/public/scene-cipher.webp",
+    "source": "integration/local-console/registration/web-art/theme-cipher0.webp",
+    "size": 389376,
+    "sha256": "92324af4d759c431f230ac988fc39a34e0666b6a37573b8fafe194306ef2c629"
+  },
+  {
+    "target": "codes/public/scene-cipher1.webp",
+    "source": "integration/local-console/registration/web-art/theme-cipher1.webp",
+    "size": 451626,
+    "sha256": "84e27d42319fb8d110a7cc6aaa8ca397ebbfb8a5bcf0963bd22cf61ae2d4ad6f"
+  },
+  {
+    "target": "codes/public/scene-dream.webp",
+    "source": "integration/local-console/registration/web-art/scene-following.webp",
+    "size": 201338,
+    "sha256": "4de2f20f1e55bed6fe13dd4f752eec5d69aebf64d6c5e166116eb29f7d89c5e3"
+  },
+  {
+    "target": "codes/public/scene-dream1.webp",
+    "source": "integration/local-console/registration/web-art/scene-threads.webp",
+    "size": 207320,
+    "sha256": "79450b40ff34f13b321947e4405c6e17bf6ed4fb1ca744951ff91474cf898844"
+  },
+  {
+    "target": "codes/public/scene-dream2.webp",
+    "source": "integration/local-console/registration/web-art/scene-thread.webp",
+    "size": 176126,
+    "sha256": "83fb0ae075365e848826f43e29f7c5787eef428a84318ce8a1739c79f2d72aa2"
+  },
+  {
+    "target": "codes/public/scene-dream3.webp",
+    "source": "integration/local-console/registration/web-art/scene-compose.webp",
+    "size": 218002,
+    "sha256": "734427ebfadad0128df74b34a51e37f8724da6844c13634e2af0dab7cc34e6c8"
+  },
+  {
+    "target": "codes/public/scene-dream4.webp",
+    "source": "integration/local-console/registration/web-art/scene-profile.webp",
+    "size": 219870,
+    "sha256": "2f2168e4ffb93fedd99b781a6f8312be0d0950de16fb1d694f6481e9936bc8c7"
+  },
+  {
+    "target": "codes/public/scene-dream5.webp",
+    "source": "integration/local-console/registration/web-art/scene-messages.webp",
+    "size": 139930,
+    "sha256": "74d43bca05f98283260d155422c4591afe215ff882df6b2f193f590cb670287f"
+  },
+  {
+    "target": "codes/public/scene-dream6.webp",
+    "source": "integration/local-console/registration/web-art/scene-wallet.webp",
+    "size": 215194,
+    "sha256": "045f81c90ad172dde0d4217a7a209b2084d4e34d5c6b5cc679e8fe6f367eb285"
+  },
+  {
+    "target": "codes/public/scene-dream7.webp",
+    "source": "integration/local-console/registration/web-art/scene-transfer.webp",
+    "size": 259246,
+    "sha256": "4e07f3525ff669b20fabffdc841388309fe0ca28220ce22de8fad069a4096b8c"
+  },
+  {
+    "target": "codes/public/scene-dream8.webp",
+    "source": "integration/local-console/registration/web-art/scene-checkpoint.webp",
+    "size": 218410,
+    "sha256": "210c3d98e353083e36a8c1a163c91a888c7ccbed6096aeed020be5d6df3d894d"
+  },
+  {
+    "target": "codes/public/scene-dream9.webp",
+    "source": "integration/local-console/registration/web-art/scene-watch.webp",
+    "size": 179096,
+    "sha256": "232108017615a618693a0b72974aacf5d1782dbf05d5c9e111d828b23f5208bc"
+  },
+  {
+    "target": "codes/public/scene-eileen.webp",
+    "source": "integration/local-console/registration/web-art/theme-eileen0.webp",
+    "size": 410692,
+    "sha256": "89638ec7f1bfadfe878ce6ee665b613256020cda8e317dbe16a870067f89da86"
+  },
+  {
+    "target": "codes/public/scene-eileen1.webp",
+    "source": "integration/local-console/registration/web-art/theme-eileen1.webp",
+    "size": 365654,
+    "sha256": "bfa04f1eab28673996f3ab4cbc09fa2ace2267037e7bacce2be9209a3de6f5ca"
+  },
+  {
+    "target": "codes/public/scene-enkidu.webp",
+    "source": "integration/local-console/registration/web-art/theme-enkidu0.webp",
+    "size": 381342,
+    "sha256": "da9dc435970d896373f6528e168e1995d28a0031031ab34adbd28bd85859ce8d"
+  },
+  {
+    "target": "codes/public/scene-enkidu1.webp",
+    "source": "integration/local-console/registration/web-art/theme-enkidu1.webp",
+    "size": 427190,
+    "sha256": "dc41f0209a4ae190a361cf08a471f7870d34633d27d299a7b8f7ca2d8f8bd79c"
+  },
+  {
+    "target": "codes/public/scene-gilgamesh.webp",
+    "source": "integration/local-console/registration/web-art/theme-gilgamesh0.webp",
+    "size": 370544,
+    "sha256": "682b4a1ad343fa2785c4ada1ef7b1252e13ce1889449615370d0a857c84e6efa"
+  },
+  {
+    "target": "codes/public/scene-gilgamesh1.webp",
+    "source": "integration/local-console/registration/web-art/theme-gilgamesh1.webp",
+    "size": 372626,
+    "sha256": "3ae9c4355884d2b404c5c099d724d2fb6665d2563b3ba223e6b9ed4dcacb7bba"
+  },
+  {
+    "target": "codes/public/scene-relic.webp",
+    "source": "integration/local-console/registration/web-art/relic0.webp",
+    "size": 314626,
+    "sha256": "2fba6992179e9f67344864315b22cb4108e7fd4444f90e734d5a053f9fbe35dd"
+  },
+  {
+    "target": "codes/public/scene-relic1.webp",
+    "source": "integration/local-console/registration/web-art/relic1.webp",
+    "size": 306612,
+    "sha256": "27be101bb1efba872cae9d2c289e7ac5428f6a582c3c17a8e21087d0daaaede6"
+  },
+  {
+    "target": "codes/public/scene-relic2.webp",
+    "source": "integration/local-console/registration/web-art/relic2.webp",
+    "size": 285170,
+    "sha256": "c52498111e245f2d6a30289ad3d10ec1f0f073b137403928329ec02e9a278f1a"
+  },
+  {
+    "target": "codes/public/scene-shiba.webp",
+    "source": "integration/local-console/registration/web-art/theme-shiba0.webp",
+    "size": 389454,
+    "sha256": "c4b7c429230a1deff2c02d1f3b4888a078a72487c96452c395212b7ad4e7e0aa"
+  },
+  {
+    "target": "codes/public/scene-shiba1.webp",
+    "source": "integration/local-console/registration/web-art/theme-shiba1.webp",
+    "size": 387514,
+    "sha256": "0888e05c073c0b21da920e041e579afc899a96f7595f9d0236ec3b63927fbbd1"
+  },
+  {
+    "target": "codes/public/scene-vale1.webp",
+    "source": "integration/local-console/registration/web-art/vale1.webp",
+    "size": 138426,
+    "sha256": "8f8c5a5a599abe65e362e3e80aea4da5874d4f25b7803428b5c7adfba48a5464"
+  },
+  {
+    "target": "codes/public/scene-vale10.webp",
+    "source": "integration/local-console/registration/web-art/vale10.webp",
+    "size": 101750,
+    "sha256": "f5e1a644c3d5b663266887752cad8a494921b0ecdc92e338922bb249dc9d7418"
+  },
+  {
+    "target": "codes/public/scene-vale2.webp",
+    "source": "integration/local-console/registration/web-art/vale2.webp",
+    "size": 105998,
+    "sha256": "1ccbd7fd5bb1f7b7798fbdb4c87138f1cd1e8edc5c74f68894940f93318bda8b"
+  },
+  {
+    "target": "codes/public/scene-vale3.webp",
+    "source": "integration/local-console/registration/web-art/vale3.webp",
+    "size": 146830,
+    "sha256": "2ae09f904908beba4f85fb918573dddd707941ac9088a68984a787507dd57f35"
+  },
+  {
+    "target": "codes/public/scene-vale4.webp",
+    "source": "integration/local-console/registration/web-art/vale4.webp",
+    "size": 172858,
+    "sha256": "d53b9c9c5e689d0c44f8a31c7b79a13e2b3113b3b691614d19f7f47ab22026b6"
+  },
+  {
+    "target": "codes/public/scene-vale5.webp",
+    "source": "integration/local-console/registration/web-art/vale5.webp",
+    "size": 158138,
+    "sha256": "f17f0592580d0802b586d7ae5f9ce1294dfb3f99f59976cd4f09b443d50c78fb"
+  },
+  {
+    "target": "codes/public/scene-vale6.webp",
+    "source": "integration/local-console/registration/web-art/vale6.webp",
+    "size": 116004,
+    "sha256": "ea32469c1c545c9072ac292aaf768342474ee72d480ef12ac15146ad47a96a28"
+  },
+  {
+    "target": "codes/public/scene-vale7.webp",
+    "source": "integration/local-console/registration/web-art/vale7.webp",
+    "size": 137500,
+    "sha256": "4cd2432a2093c1b290c65280094ab9b77fccb87ae7eab5be8272dea5dd747de5"
+  },
+  {
+    "target": "codes/public/scene-vale8.webp",
+    "source": "integration/local-console/registration/web-art/vale8.webp",
+    "size": 116464,
+    "sha256": "33a089afe33cebf9ba062f38a7248797fb566adea8660b56e61878755f8a3dd8"
+  },
+  {
+    "target": "codes/public/scene-vale9.webp",
+    "source": "integration/local-console/registration/web-art/vale9.webp",
+    "size": 137672,
+    "sha256": "c52a210fc1931978b492651932c257984f28b3f895d9b46faef7cdcf9aeffb0c"
+  },
+  {
+    "target": "codes/public/scene-xubu.webp",
+    "source": "integration/local-console/registration/web-art/theme-xubu0.webp",
+    "size": 286660,
+    "sha256": "d226b6919b39778350b55457125f181778bef84ae68edb801c0803ba4f745cc8"
+  },
+  {
+    "target": "codes/public/scene-xubu1.webp",
+    "source": "integration/local-console/registration/web-art/theme-xubu1.webp",
+    "size": 338584,
+    "sha256": "f141fd2dd7d3ed258399b67376a7e67572b9f7827b9743b015a7d768c3107188"
+  },
+  {
+    "target": "codes/public/scenes.css",
+    "source": "sites/scenes.css",
+    "size": 5920,
+    "sha256": "a70e8ca79931b2f2a6991c36ed1183a52b64d868cffc594274e111e45412f01c"
+  },
+  {
+    "target": "codes/public/scenes.js",
+    "source": "sites/scenes.js",
+    "size": 8741,
+    "sha256": "26f1f669b05984d3ba7d18e5b61a402085819cffeab32d404c4bed815af5b6c8"
+  },
+  {
+    "target": "codes/public/social.js",
+    "source": "sites/social.js",
+    "size": 23747,
+    "sha256": "17fbff392803c66345c7ebfcb4b572c968099ab8444f4577feafe9f6fd1d5d8e"
+  },
+  {
+    "target": "codes/public/style.css",
+    "source": "sites/common-room/inputs/reading-163/shared/public/style.css.txt",
+    "size": 23325,
+    "sha256": "b54f99dbe0f6c5d1cf9468f7470376cf38aff5d2d9f7756e4cc02be4a95f5b60"
+  },
+  {
+    "target": "codes/public/tech-cipher.webp",
+    "source": "sites/tech-cipher.webp",
+    "size": 74256,
+    "sha256": "b85af25bbdd652c29f865bc97237d18acf5819888cd7ec0a404a512c7c23e17c"
+  },
+  {
+    "target": "codes/public/tech-dream.webp",
+    "source": "integration/local-console/registration/web-art/dream.webp",
+    "size": 253248,
+    "sha256": "abf243b39f41d4a01cd5f523b176c8c02d4b6409c0815e422762ee234e500567"
+  },
+  {
+    "target": "codes/public/tech-eileen.webp",
+    "source": "sites/tech-eileen.webp",
+    "size": 76826,
+    "sha256": "9993a5fa25432bcf648c52885c0e7801174c752dcb74741bbfbf29e270a172bf"
+  },
+  {
+    "target": "codes/public/tech-enkidu.webp",
+    "source": "sites/tech-enkidu.webp",
+    "size": 80048,
+    "sha256": "35a8fcfa2eba8db2a06cc9277cc302308d021902b9f240aeb082fb7f27d4759e"
+  },
+  {
+    "target": "codes/public/tech-gilgamesh.webp",
+    "source": "sites/tech-gilgamesh.webp",
+    "size": 71016,
+    "sha256": "bb23487a9a551c097da1b51027fd843c4da84cf0694c05ab99ca3438aeb653b2"
+  },
+  {
+    "target": "codes/public/tech-hunter.webp",
+    "source": "sites/tech-hunter.webp",
+    "size": 127482,
+    "sha256": "6a99f20f91454db7c706416a8018e593e3e927710896adf7b7fc23e03b2d744c"
+  },
+  {
+    "target": "codes/public/tech-king.webp",
+    "source": "sites/wayfinding/tech-king.webp",
+    "size": 293982,
+    "sha256": "e66434c5e265a8c40cbd8c8a0cfa53cbba28396850a355bfbb3e50ca10748dfe"
+  },
+  {
+    "target": "codes/public/tech-punk.webp",
+    "source": "sites/tech-punk.webp",
+    "size": 118112,
+    "sha256": "400f04a3698849c22ea4209fd21500272c7a13042623e63c0cba9242d1295c6b"
+  },
+  {
+    "target": "codes/public/tech-shiba.webp",
+    "source": "sites/tech-shiba.webp",
+    "size": 75760,
+    "sha256": "9b2176df984ed4f46440ad102f86944799612b805ead3461d304603d113288a2"
+  },
+  {
+    "target": "codes/public/tech-vale.webp",
+    "source": "integration/local-console/registration/web-art/vale0.webp",
+    "size": 144538,
+    "sha256": "0baaee2fb8148cc4b71da0a8a9b6ca22b6ec7aee2e80c27654180ec365ececce"
+  },
+  {
+    "target": "codes/public/tech-xubu.webp",
+    "source": "sites/tech-xubu.webp",
+    "size": 594250,
+    "sha256": "d8dbeec5df6f1a47a508c43fe8b649fc8c5217e160f284c03d3daae7b1242cba"
+  },
+  {
+    "target": "codes/public/tech.html",
+    "source": "sites/common-room/inputs/reading-163/codes/public/tech.html.txt",
+    "size": 18635,
+    "sha256": "8dbf2e37b422efdd85640cc662c8ffd8d37ed3158cf6feb7484c6e7fbea1c2d9"
+  },
+  {
+    "target": "codes/public/technical.html",
+    "source": "sites/common-room/inputs/reading-163/codes/public/technical.html.txt",
+    "size": 20555,
+    "sha256": "40f0bd53e0ed8ffa89a828cb07ec9c26d14d4468042e7f998837b18755711e36"
+  },
+  {
+    "target": "codes/public/tools.js",
+    "source": "sites/common-room/inputs/reading-163/codes/public/tools.js.txt",
+    "size": 53920,
+    "sha256": "e7488a1e3479b157ae9e8f3f2986fe68f801d64ab2acc8010a36979b12539a47"
+  },
+  {
+    "target": "codes/public/town.css",
+    "source": "sites/common-room/inputs/reading-163/shared/public/town.css.txt",
+    "size": 10239,
+    "sha256": "155af6ad800b9f81fbdb80dc62743a3e6ce5a0551c9c5a9a01003db50eec7454"
+  },
+  {
+    "target": "codes/public/veil.css",
+    "source": "sites/common-room/inputs/reading-163/shared/public/veil.css.txt",
+    "size": 9847,
+    "sha256": "e18350c803a19b7b16a8e489e05906296958b5e65f6b81fcfa68de2856a6c5e3"
+  },
+  {
+    "target": "codes/public/veil.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/veil.js.txt",
+    "size": 10607,
+    "sha256": "eccc8a0aef00542502f1e89f8d9010bd7f1c87703576d81f9958a1ee784023f6"
+  },
+  {
+    "target": "tech/build-worker.mjs",
+    "source": "sites/common-room/inputs/reading-163/shared/build-worker.mjs.txt",
+    "size": 6150,
+    "sha256": "331635154407c4e80e6bb90cf6ccfad1d8ce051f59a0891c0e649d823e11c5a6"
+  },
+  {
+    "target": "tech/drizzle/0000_flock.sql",
+    "source": "sites/drizzle/0000_flock.sql",
+    "size": 1268,
+    "sha256": "fcf7f9898aa39d15987d0b7a5b01be2adb213c0b12f1706db0edd51aa36313dd"
+  },
+  {
+    "target": "tech/drizzle/0001_note_photos.sql",
+    "source": "sites/drizzle/0001_note_photos.sql",
+    "size": 315,
+    "sha256": "cf31439f76a722e3faf82c0ed74e2fe297791ce38b743c9632d743e568f9d4c5"
+  },
+  {
+    "target": "tech/flock-api.mjs",
+    "source": "sites/common-room/inputs/reading-163/tech/flock-api.mjs.txt",
+    "size": 32030,
+    "sha256": "88ea4a1d5caadb048e011c6357976bb3ec2bdf864e30d55c7f358f2c4bc4468b"
+  },
+  {
+    "target": "tech/public/access.css",
+    "source": "sites/access/access.css",
+    "size": 8828,
+    "sha256": "69c7f9284976323799493591fe7cc6e4ad1ddaa35a22277e15fb92ae00a8f8fb"
+  },
+  {
+    "target": "tech/public/cinzel-license.txt",
+    "source": "sites/cinzel-license.txt",
+    "size": 4382,
+    "sha256": "f5a242cf68ad6ebd0603b3359a74c593ca080318a681035be5296ba2c6b04ae6"
+  },
+  {
+    "target": "tech/public/cinzel.woff2",
+    "source": "sites/cinzel.woff2",
+    "size": 15040,
+    "sha256": "2864b2c9db377e10db43d3ca1ab268c0e10cf3ee94b1a325d104b8e4a74dc7da"
+  },
+  {
+    "target": "tech/public/codes-cipher.webp",
+    "source": "sites/codes-cipher.webp",
+    "size": 75876,
+    "sha256": "4ca7697a555eb44c5625e19726f2c0cd372dd524106463caa204203a3802cbcc"
+  },
+  {
+    "target": "tech/public/codes-dream.webp",
+    "source": "integration/local-console/registration/web-art/scene-checkpoint.webp",
+    "size": 218410,
+    "sha256": "210c3d98e353083e36a8c1a163c91a888c7ccbed6096aeed020be5d6df3d894d"
+  },
+  {
+    "target": "tech/public/codes-eileen.webp",
+    "source": "sites/codes-eileen.webp",
+    "size": 80564,
+    "sha256": "7619cb1c0eb37506482432e92db3ccec6a7d4ccf9aac67cf5eaa991b45f0a3c4"
+  },
+  {
+    "target": "tech/public/codes-enkidu.webp",
+    "source": "sites/codes-enkidu.webp",
+    "size": 74592,
+    "sha256": "e24bcff7ba9cc2e7e6a227054df467177f5a51fac1417d89601a07d1c6ee8dfa"
+  },
+  {
+    "target": "tech/public/codes-gilgamesh.webp",
+    "source": "sites/codes-gilgamesh.webp",
+    "size": 81396,
+    "sha256": "0d9b5c2c6ea3982b3b7fbf56dd666e31190330f0fc8eb12866768318bd54e8a8"
+  },
+  {
+    "target": "tech/public/codes-hunter.webp",
+    "source": "sites/codes-hunter.webp",
+    "size": 141340,
+    "sha256": "cf31ecf1b144f3f8b37b47534f09768304e0c8fa09d1c4dd6ee5eddb369e2781"
+  },
+  {
+    "target": "tech/public/codes-king.webp",
+    "source": "sites/wayfinding/codes-king.webp",
+    "size": 383456,
+    "sha256": "7a3de4d2f32e03a2ae5b890251da0079bbe5825b3cc495ba98fea18444587de7"
+  },
+  {
+    "target": "tech/public/codes-punk.webp",
+    "source": "sites/codes-punk.webp",
+    "size": 150884,
+    "sha256": "71e0b2189efa22c5fcd7d70766f1f4eed516ae2e3ffcb1b09cce8bedbc6ce04c"
+  },
+  {
+    "target": "tech/public/codes-shiba.webp",
+    "source": "sites/codes-shiba.webp",
+    "size": 71024,
+    "sha256": "cee710e564b1357ba8d32a161ae35bc7950101bebc65ff7193999eb700016c15"
+  },
+  {
+    "target": "tech/public/codes-vale.webp",
+    "source": "integration/local-console/registration/web-art/vale11.webp",
+    "size": 119900,
+    "sha256": "9dd83fa73f94f246b1567d9e7dc8f4e8d5c7b33a8dd0b13b3d74c8bfd372c003"
+  },
+  {
+    "target": "tech/public/codes-xubu.webp",
+    "source": "sites/codes-xubu.webp",
+    "size": 566126,
+    "sha256": "5eb3284028cc48958dc8d0d22ea5036683c08ccce444d265e6bc9c0ec35da500"
+  },
+  {
+    "target": "tech/public/codes.html",
+    "source": "sites/common-room/inputs/reading-163/tech/public/codes.html.txt",
+    "size": 17654,
+    "sha256": "fc247a2f67fb6f7f1705f41a1ae4fb0785938de132499ead01014a6d18892c96"
+  },
+  {
+    "target": "tech/public/crow.svg",
+    "source": "sites/crow.svg",
+    "size": 4429,
+    "sha256": "66338c40262952ac17b8c3e2612db0cb3caf6b08d1604de56bbf7532d49e0d87"
+  },
+  {
+    "target": "tech/public/crown-01.webp",
+    "source": "sites/crystal-seal/paintings/crown-01.webp",
+    "size": 123068,
+    "sha256": "acb35d019093c46ebbace9c9b72a8a498a60b0b176ccc37751f28982343bde9d"
+  },
+  {
+    "target": "tech/public/crown-02.webp",
+    "source": "sites/crystal-seal/paintings/crown-02.webp",
+    "size": 112908,
+    "sha256": "fba27a1a472d7d09486be50a3415ebd64740c027b0cf7cc5acaef6ba380eca6a"
+  },
+  {
+    "target": "tech/public/crown-03.webp",
+    "source": "sites/crystal-seal/paintings/crown-03.webp",
+    "size": 133260,
+    "sha256": "b5f16539e2d875843991a6b91480f389944b78545de20cc64af33ad6a8f4963f"
+  },
+  {
+    "target": "tech/public/crown-04.webp",
+    "source": "sites/crystal-seal/paintings/crown-04.webp",
+    "size": 112800,
+    "sha256": "b5933a6361c2f743674ebcf13bb3a5c2bb7d4669059342c0a614f69af1ee2a2e"
+  },
+  {
+    "target": "tech/public/crown-05.webp",
+    "source": "sites/crystal-seal/paintings/crown-05.webp",
+    "size": 139820,
+    "sha256": "1eda06fda2d7a945fe527baf1df53271eb929bfc2c28edab367c5fee9c260007"
+  },
+  {
+    "target": "tech/public/crown-06.webp",
+    "source": "sites/crystal-seal/paintings/crown-06.webp",
+    "size": 99812,
+    "sha256": "2a064c49ac1e516a827435eba0a3fcc707d9b2b5bc882a5463d167ceb44a0647"
+  },
+  {
+    "target": "tech/public/crown-07.webp",
+    "source": "sites/crystal-seal/paintings/crown-07.webp",
+    "size": 93280,
+    "sha256": "565d32b3537cd482bede4bc3680aa923db21f6292027f7ecd33c4ebf389b66c1"
+  },
+  {
+    "target": "tech/public/crown-08.webp",
+    "source": "sites/crystal-seal/paintings/crown-08.webp",
+    "size": 73374,
+    "sha256": "2fffe3a3760d4c2e9e507582682a05f1dab126ee6da5edc9827e477e16e83016"
+  },
+  {
+    "target": "tech/public/crown-09.webp",
+    "source": "sites/crystal-seal/paintings/crown-09.webp",
+    "size": 113588,
+    "sha256": "090424b9eda8decf9d5edf8d1fc4704ad3fb7a4d57386e7ac8f1d17b50663c78"
+  },
+  {
+    "target": "tech/public/crown-10.webp",
+    "source": "sites/crystal-seal/paintings/crown-10.webp",
+    "size": 120844,
+    "sha256": "f04c93bab3477477767198c42fcc15f043edd0505017725ecad931c6fd688c83"
+  },
+  {
+    "target": "tech/public/crown-11.webp",
+    "source": "sites/crystal-seal/paintings/crown-11.webp",
+    "size": 122100,
+    "sha256": "1348d98d71833a893d283855385a52baf160fa9d59d53ddbafc613a2fe74116f"
+  },
+  {
+    "target": "tech/public/crown-12.webp",
+    "source": "sites/crystal-seal/paintings/crown-12.webp",
+    "size": 139008,
+    "sha256": "56816f854e4b9938a63474d19ae201a5dd7324fbe407fb394bcd5f9ade59f30a"
+  },
+  {
+    "target": "tech/public/crown-13.webp",
+    "source": "sites/crystal-seal/paintings/crown-13.webp",
+    "size": 85996,
+    "sha256": "f9763e1ad3e194ee0e1f16cf68d2c21ebcb831700a116dc3e5df8e4191597b2c"
+  },
+  {
+    "target": "tech/public/crown-14.webp",
+    "source": "sites/crystal-seal/paintings/crown-14.webp",
+    "size": 110200,
+    "sha256": "85f660a88480a5a9fb08767b27e2d8590f9f2b8446b91351378cdfecbfa3bf81"
+  },
+  {
+    "target": "tech/public/crown-15.webp",
+    "source": "sites/crystal-seal/paintings/crown-15.webp",
+    "size": 124062,
+    "sha256": "4e498de828ee0f07f98660909cf0c50e676b2e5d4790e0acacc4c5aa289e4b89"
+  },
+  {
+    "target": "tech/public/crown-16.webp",
+    "source": "sites/crystal-seal/paintings/crown-16.webp",
+    "size": 145164,
+    "sha256": "9f78503ab0e2711191028a0e410ce5ce90ade9cc2358828ec4c269c0ceaa10fa"
+  },
+  {
+    "target": "tech/public/crown-17.webp",
+    "source": "sites/crystal-seal/paintings/crown-17.webp",
+    "size": 125292,
+    "sha256": "16a495e1fd7181f57c45dbedd7db909ca91d28c62ae9a268ecf287c7c2033d7d"
+  },
+  {
+    "target": "tech/public/crown-18.webp",
+    "source": "sites/crystal-seal/paintings/crown-18.webp",
+    "size": 123256,
+    "sha256": "5234c333d4cf43d7442734e32b3d35eab23c6d8d999fb1b06965c4adae12b1b7"
+  },
+  {
+    "target": "tech/public/crown-19.webp",
+    "source": "sites/crystal-seal/paintings/crown-19.webp",
+    "size": 136674,
+    "sha256": "b282d00409c8c27d736f959ce55bcef0f28fa416a564924d3ea0668158fe7960"
+  },
+  {
+    "target": "tech/public/crown-20.webp",
+    "source": "sites/crystal-seal/paintings/crown-20.webp",
+    "size": 111076,
+    "sha256": "ce38352e61420e52b91f3e3e0914fb269802de84e33e07f8562f70600ad27ecc"
+  },
+  {
+    "target": "tech/public/crown-21.webp",
+    "source": "sites/crystal-seal/paintings/crown-21.webp",
+    "size": 140598,
+    "sha256": "5de2a5dbc1391248dd24378f0df08b5a3258bd24881ea33d442dc24ce74fb576"
+  },
+  {
+    "target": "tech/public/crown-22.webp",
+    "source": "sites/crystal-seal/paintings/crown-22.webp",
+    "size": 132882,
+    "sha256": "da779288ba422ccad5398dee0703489500eb7469c10f661f8afd64cc881a38a8"
+  },
+  {
+    "target": "tech/public/crown-23.webp",
+    "source": "sites/crystal-seal/paintings/crown-23.webp",
+    "size": 110464,
+    "sha256": "ba850b6e9fedd8b5f346e4ea79c93165f042fc7875cd1e1a214c52bae5e5c26f"
+  },
+  {
+    "target": "tech/public/crown-24.webp",
+    "source": "sites/crystal-seal/paintings/crown-24.webp",
+    "size": 121200,
+    "sha256": "ee84ead5c77e362619f691a512dd74dd9699f030217799bd50adb1458efed568"
+  },
+  {
+    "target": "tech/public/crown-25.webp",
+    "source": "sites/crystal-seal/paintings/crown-25.webp",
+    "size": 130850,
+    "sha256": "4529745ae6bbbbd28ad278092eaed55188916b38576c0f98731e852370354ad8"
+  },
+  {
+    "target": "tech/public/crown-26.webp",
+    "source": "sites/crystal-seal/paintings/crown-26.webp",
+    "size": 145716,
+    "sha256": "af4ce73b38432bc39269fa5c5e727ec187634734e13933e4b2cfc599c6e84192"
+  },
+  {
+    "target": "tech/public/crown-27.webp",
+    "source": "sites/crystal-seal/paintings/crown-27.webp",
+    "size": 101318,
+    "sha256": "9c9cd860695d5f3ad5733a212609bd596287bb617e6a5d4adf1a74c7c9041eb8"
+  },
+  {
+    "target": "tech/public/crown-28.webp",
+    "source": "sites/crystal-seal/paintings/crown-28.webp",
+    "size": 141684,
+    "sha256": "e655867d088cc61c1da9f07b944c19c35fb5ce927fc136c9a2597bb45dd7215e"
+  },
+  {
+    "target": "tech/public/crown-29.webp",
+    "source": "sites/crystal-seal/paintings/crown-29.webp",
+    "size": 135822,
+    "sha256": "4cbd9041fff224b01ede8ae376e391840e01eb595ff194cdc195ab23562165ee"
+  },
+  {
+    "target": "tech/public/crown-30.webp",
+    "source": "sites/crystal-seal/paintings/crown-30.webp",
+    "size": 142898,
+    "sha256": "4023773a8327c7abd9fa8c72315146b11b118140c68c209104a48f6edee7a65c"
+  },
+  {
+    "target": "tech/public/crown-31.webp",
+    "source": "sites/crystal-seal/paintings/crown-31.webp",
+    "size": 115946,
+    "sha256": "56b9b6e3ba6cf741e9865b6448c74d4cdf1a8af47b964910bf74a11e16e26d31"
+  },
+  {
+    "target": "tech/public/crown-32.webp",
+    "source": "sites/crystal-seal/paintings/crown-32.webp",
+    "size": 126616,
+    "sha256": "872f841d57677bf10f23cbeb9188cd5000e3c838538ddd74d8ae26abb0ff6754"
+  },
+  {
+    "target": "tech/public/crown-33.webp",
+    "source": "sites/crystal-seal/paintings/crown-33.webp",
+    "size": 130188,
+    "sha256": "86d596d3a4b3627c7793bbb28c1de4675b17cf41a06807284e904b81a7cb08ca"
+  },
+  {
+    "target": "tech/public/crown-34.webp",
+    "source": "sites/crystal-seal/paintings/crown-34.webp",
+    "size": 130800,
+    "sha256": "b132362a854f00ff7b61491fe9f02c9adf08688b5251c5f42c1b23bec3b5bc6a"
+  },
+  {
+    "target": "tech/public/crown-35.webp",
+    "source": "sites/crystal-seal/paintings/crown-35.webp",
+    "size": 139924,
+    "sha256": "805aecdcf3a058e58f941eea96b56be0d6d01b4e8b34cac6b0299c29eac42418"
+  },
+  {
+    "target": "tech/public/crown-36.webp",
+    "source": "sites/crystal-seal/paintings/crown-36.webp",
+    "size": 157816,
+    "sha256": "adb4e2e4c52fec7921d2868fe5b181d6681c0461332cc6c5506404e2d10641ec"
+  },
+  {
+    "target": "tech/public/crown-37.webp",
+    "source": "sites/crystal-seal/paintings/crown-37.webp",
+    "size": 116642,
+    "sha256": "1f4c2cf732723c2b98e4444e51417a48e7c07d02cfb50396fa8222df02cc85db"
+  },
+  {
+    "target": "tech/public/crown-38.webp",
+    "source": "sites/crystal-seal/paintings/crown-38.webp",
+    "size": 144412,
+    "sha256": "059a2d3062a1e0d79fab922594d0c2579294d1792c21125677f8e9d00953e10a"
+  },
+  {
+    "target": "tech/public/crown-39.webp",
+    "source": "sites/crystal-seal/paintings/crown-39.webp",
+    "size": 116744,
+    "sha256": "e29c048f5a8670f5fe50175b72d2cc84f1fe87b41bb2bb0b68f6d0aa5f56ae1d"
+  },
+  {
+    "target": "tech/public/crown-40.webp",
+    "source": "sites/crystal-seal/paintings/crown-40.webp",
+    "size": 100120,
+    "sha256": "d332030cdd38b54c659e338eff269857d3c2e2d14c79e232c64b231977daf11f"
+  },
+  {
+    "target": "tech/public/crown-41.webp",
+    "source": "sites/crystal-seal/paintings/crown-41.webp",
+    "size": 150170,
+    "sha256": "a795cb4ad321a53a7ae11962dd49dc2d3c46e0f96a0b4b060e8af3ca37acd660"
+  },
+  {
+    "target": "tech/public/crown-42.webp",
+    "source": "sites/crystal-seal/paintings/crown-42.webp",
+    "size": 146832,
+    "sha256": "e09645bdc5a2227d854f23f983f4875f79f277b0729e36f6e6f62c78f09b9e51"
+  },
+  {
+    "target": "tech/public/crown-43.webp",
+    "source": "sites/crystal-seal/paintings/crown-43.webp",
+    "size": 128952,
+    "sha256": "ff89d2ba4f891d0dae628d345f694f9fc009a8b11e85343b514738375e934c37"
+  },
+  {
+    "target": "tech/public/crown-44.webp",
+    "source": "sites/crystal-seal/paintings/crown-44.webp",
+    "size": 109438,
+    "sha256": "ae3ed00873fde4612ee2f8945e2bfe5edb6496a8cd6449203c66889a5af5a123"
+  },
+  {
+    "target": "tech/public/crown-45.webp",
+    "source": "sites/crystal-seal/paintings/crown-45.webp",
+    "size": 137722,
+    "sha256": "7ecaf4b8b8c8baf55a2b2ebfa8917785ef6cc6010630fbb2239f02854cf35136"
+  },
+  {
+    "target": "tech/public/crown-46.webp",
+    "source": "sites/crystal-seal/paintings/crown-46.webp",
+    "size": 128152,
+    "sha256": "9a67e6ef35579d26377bae09d3da26188fb41e74531125e56162527d7efcaa2d"
+  },
+  {
+    "target": "tech/public/crown-47.webp",
+    "source": "sites/crystal-seal/paintings/crown-47.webp",
+    "size": 144404,
+    "sha256": "cbbf911f12acf5969380858641252e78c75a6745be27f8d74842d3bb192359bc"
+  },
+  {
+    "target": "tech/public/crown-48.webp",
+    "source": "sites/crystal-seal/paintings/crown-48.webp",
+    "size": 130290,
+    "sha256": "c1bd598f54544064e3c15ae2a950a96574352acc8be02d11e9f2ab493e4d28f1"
+  },
+  {
+    "target": "tech/public/decisions.html",
+    "source": "sites/common-room/inputs/reading-163/tech/public/decisions.html.txt",
+    "size": 368857,
+    "sha256": "4bd0fa26fcf91b336dd2a240f920f6aa77d2f8ff444f97fc9af08907de48a978"
+  },
+  {
+    "target": "tech/public/edition.css",
+    "source": "sites/edition/edition.css",
+    "size": 8414,
+    "sha256": "9615a6f6e969333a1357df85044e4ac727e0217cefcc293ba28a265fdf690ab2"
+  },
+  {
+    "target": "tech/public/edition.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/edition.js.txt",
+    "size": 7244,
+    "sha256": "7864ea18c646696aee82fb5846b9699260a01c0247319f7ebe99c89121edb567"
+  },
+  {
+    "target": "tech/public/hooded-crow.mp3",
+    "source": "sites/hooded-crow.mp3",
+    "size": 72351,
+    "sha256": "d3542f2095e0940106bd04c59c306cdec65ac6fe6f16779f65a2429574385d74"
+  },
+  {
+    "target": "tech/public/i-intro.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i-intro.js.txt",
+    "size": 23543,
+    "sha256": "21c30b52815e1bedbbdc4bc6493bce662943edbb32d41e2dc64664856bf69cfa"
+  },
+  {
+    "target": "tech/public/i-journal.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i-journal.js.txt",
+    "size": 15973,
+    "sha256": "32e98f4f4a5aa64e69853fa1714e7201191a7d5a4033a60a678473abe2af6e29"
+  },
+  {
+    "target": "tech/public/i-lantern.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i-lantern.js.txt",
+    "size": 4534,
+    "sha256": "92c6f898625712368c21e99379159a91a40a95fb5c75f1a35a8cd7218d6d906f"
+  },
+  {
+    "target": "tech/public/i-motion.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i-motion.js.txt",
+    "size": 15681,
+    "sha256": "f31848a3af1103fbd4d83ba6b539713d05819d2b5ed653c4c05a583d14f86bba"
+  },
+  {
+    "target": "tech/public/i-scenes.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i-scenes.js.txt",
+    "size": 13334,
+    "sha256": "d4609272b2c14bdfa93d1c55245d067bdbb149bf2ed1941fb764c4c615dae346"
+  },
+  {
+    "target": "tech/public/i-social.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i-social.js.txt",
+    "size": 83430,
+    "sha256": "ecd156b1d9deac076584cdfbd1375c2c5ca9e7a72c71cc09ca211d0b8a31fca5"
+  },
+  {
+    "target": "tech/public/i-tools.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i-tools.js.txt",
+    "size": 39746,
+    "sha256": "018df153cd53b225b8cfc5eed89ac74bc424b909c6c2ef6470825a8d05ad7680"
+  },
+  {
+    "target": "tech/public/i-veil.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i-veil.js.txt",
+    "size": 28682,
+    "sha256": "ae50aceb91ff6237faafc77f82cf4773940a889d7f3fa7dd2749b2e6c21b5607"
+  },
+  {
+    "target": "tech/public/i18n.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/i18n.js.txt",
+    "size": 1703363,
+    "sha256": "baa8d96ec88b3b5909ab428dd9de4b261a6ebf91363074826b7860fb930e0fe8"
+  },
+  {
+    "target": "tech/public/index.html",
+    "source": "sites/common-room/inputs/reading-163/tech/public/index.html.txt",
+    "size": 18708,
+    "sha256": "330d9ab76ad4baed7068f981126e14dbf1c967a08f39c7d05f654e46b1335b1d"
+  },
+  {
+    "target": "tech/public/intro.css",
+    "source": "sites/intro.css",
+    "size": 2929,
+    "sha256": "b042a98a53c65760729341b3e3e68f1b7069228a9fb38c4c43d45ee5de9173b3"
+  },
+  {
+    "target": "tech/public/intro.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/intro.js.txt",
+    "size": 22362,
+    "sha256": "db693a2b318c17496d04822bc9f3cc7b807ab5f21e83df4557c088d49c2a5eaa"
+  },
+  {
+    "target": "tech/public/journal.css",
+    "source": "sites/journal.css",
+    "size": 8087,
+    "sha256": "a65f5f0986b9a6b519f6f9d538e83c45e1fd080171f0e582b52651c7c21131f6"
+  },
+  {
+    "target": "tech/public/journal.js",
+    "source": "sites/journal.js",
+    "size": 20151,
+    "sha256": "e439ecd9e5ab0e5b71d1a7d73480b3022d97146e1db9a65b45c6c82856216773"
+  },
+  {
+    "target": "tech/public/lantern.css",
+    "source": "sites/lantern/lantern.css",
+    "size": 5767,
+    "sha256": "c854e12451bf5a1dfa9b753753f90c48a9166c0b167c263c0f3bd003dc3d8410"
+  },
+  {
+    "target": "tech/public/lantern.js",
+    "source": "sites/lantern/lantern.js",
+    "size": 4598,
+    "sha256": "fd7ddd20c63de88e805f7fb45fb4eeb09611740995f95616635dbdd234b40a5d"
+  },
+  {
+    "target": "tech/public/ledger.css",
+    "source": "sites/common-room/inputs/reading-163/shared/public/ledger.css.txt",
+    "size": 27650,
+    "sha256": "1861da51a9925020be8b1d3ba44e26b6bdc7c946115dbe318d88a21724486985"
+  },
+  {
+    "target": "tech/public/ledger.html",
+    "source": "sites/common-room/inputs/reading-163/shared/public/ledger.html.txt",
+    "size": 5100,
+    "sha256": "b440a023b9604a9357f05eb8d57e061dc26ade5ed761499be89548dcb04c16ab"
+  },
+  {
+    "target": "tech/public/ledger.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/ledger.js.txt",
+    "size": 360639,
+    "sha256": "cf72c040a75d5b260884cbdd021deecefbd985e439de4c936d65f2f41f5d644f"
+  },
+  {
+    "target": "tech/public/ledger.svg",
+    "source": "sites/ledger.svg",
+    "size": 3467,
+    "sha256": "b69e15cfd9fe3b4fd3c898b5d04ad0a8299ffabee145d60b5ab375918746c118"
+  },
+  {
+    "target": "tech/public/mark.svg",
+    "source": "sites/mark.svg",
+    "size": 455,
+    "sha256": "28d42c79683aa9115c0365ef79baf04c4f04d07f32ea55a07497067d51fa2431"
+  },
+  {
+    "target": "tech/public/motion.css",
+    "source": "sites/motion.css",
+    "size": 4423,
+    "sha256": "0bef93c7f5ae555a0e673a6e044f46349fc597be8182ac7bfc946d79541c2362"
+  },
+  {
+    "target": "tech/public/motion.js",
+    "source": "sites/motion.js",
+    "size": 15503,
+    "sha256": "91ac001dd10b94d187129091f371ef28b33f4866a6af932cb7ce5c1e25677793"
+  },
+  {
+    "target": "tech/public/questions.html",
+    "source": "sites/common-room/inputs/reading-163/shared/public/questions.html.txt",
+    "size": 269404,
+    "sha256": "96c4ac94f584d19012fec93c81a52001789379cc8f313a6c088b3580aac7b6ab"
+  },
+  {
+    "target": "tech/public/reading.css",
+    "source": "sites/common-room/inputs/reading-163/shared/public/reading.css.txt",
+    "size": 191776,
+    "sha256": "d7ab8751323751599c6a56bdb2bd7e6d00becb5a49809c40be59accd2ca36e64"
+  },
+  {
+    "target": "tech/public/reading.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/reading.js.txt",
+    "size": 72170,
+    "sha256": "ae288469f540905184c69225e0e8e8e2061688f73d96a7d01e8e9d373e6279b8"
+  },
+  {
+    "target": "tech/public/reference.html",
+    "source": "sites/common-room/inputs/reading-163/tech/public/reference.html.txt",
+    "size": 13540,
+    "sha256": "34b4a1d1067d20e48a5dede615e29cd44c16914f66cca06e8528ed16dd389504"
+  },
+  {
+    "target": "tech/public/ryoshi-desk.webp",
+    "source": "sites/night-watch/art/ryoshi-desk.webp",
+    "size": 411236,
+    "sha256": "badc77bb85070a2b26cc49ad097065ee3997e465046dc404da8f59b73a59f639"
+  },
+  {
+    "target": "tech/public/ryoshi-lake.webp",
+    "source": "sites/night-watch/art/ryoshi-lake.webp",
+    "size": 426624,
+    "sha256": "4a35c8802edcc886c910890cad8c1f2070b5befa9730d4598197bfbb9786f1fa"
+  },
+  {
+    "target": "tech/public/ryoshi-shrine.webp",
+    "source": "sites/night-watch/art/ryoshi-shrine.webp",
+    "size": 428270,
+    "sha256": "aa76c38f534b900c6df79cb03eb6ac6c7ceeb5c372e8dac6c2b6877b8c53dc27"
+  },
+  {
+    "target": "tech/public/scene-cipher.webp",
+    "source": "integration/local-console/registration/web-art/theme-cipher0.webp",
+    "size": 389376,
+    "sha256": "92324af4d759c431f230ac988fc39a34e0666b6a37573b8fafe194306ef2c629"
+  },
+  {
+    "target": "tech/public/scene-cipher1.webp",
+    "source": "integration/local-console/registration/web-art/theme-cipher1.webp",
+    "size": 451626,
+    "sha256": "84e27d42319fb8d110a7cc6aaa8ca397ebbfb8a5bcf0963bd22cf61ae2d4ad6f"
+  },
+  {
+    "target": "tech/public/scene-dream.webp",
+    "source": "integration/local-console/registration/web-art/scene-following.webp",
+    "size": 201338,
+    "sha256": "4de2f20f1e55bed6fe13dd4f752eec5d69aebf64d6c5e166116eb29f7d89c5e3"
+  },
+  {
+    "target": "tech/public/scene-dream1.webp",
+    "source": "integration/local-console/registration/web-art/scene-threads.webp",
+    "size": 207320,
+    "sha256": "79450b40ff34f13b321947e4405c6e17bf6ed4fb1ca744951ff91474cf898844"
+  },
+  {
+    "target": "tech/public/scene-dream2.webp",
+    "source": "integration/local-console/registration/web-art/scene-thread.webp",
+    "size": 176126,
+    "sha256": "83fb0ae075365e848826f43e29f7c5787eef428a84318ce8a1739c79f2d72aa2"
+  },
+  {
+    "target": "tech/public/scene-dream3.webp",
+    "source": "integration/local-console/registration/web-art/scene-compose.webp",
+    "size": 218002,
+    "sha256": "734427ebfadad0128df74b34a51e37f8724da6844c13634e2af0dab7cc34e6c8"
+  },
+  {
+    "target": "tech/public/scene-dream4.webp",
+    "source": "integration/local-console/registration/web-art/scene-profile.webp",
+    "size": 219870,
+    "sha256": "2f2168e4ffb93fedd99b781a6f8312be0d0950de16fb1d694f6481e9936bc8c7"
+  },
+  {
+    "target": "tech/public/scene-dream5.webp",
+    "source": "integration/local-console/registration/web-art/scene-messages.webp",
+    "size": 139930,
+    "sha256": "74d43bca05f98283260d155422c4591afe215ff882df6b2f193f590cb670287f"
+  },
+  {
+    "target": "tech/public/scene-dream6.webp",
+    "source": "integration/local-console/registration/web-art/scene-wallet.webp",
+    "size": 215194,
+    "sha256": "045f81c90ad172dde0d4217a7a209b2084d4e34d5c6b5cc679e8fe6f367eb285"
+  },
+  {
+    "target": "tech/public/scene-dream7.webp",
+    "source": "integration/local-console/registration/web-art/scene-transfer.webp",
+    "size": 259246,
+    "sha256": "4e07f3525ff669b20fabffdc841388309fe0ca28220ce22de8fad069a4096b8c"
+  },
+  {
+    "target": "tech/public/scene-dream8.webp",
+    "source": "integration/local-console/registration/web-art/scene-checkpoint.webp",
+    "size": 218410,
+    "sha256": "210c3d98e353083e36a8c1a163c91a888c7ccbed6096aeed020be5d6df3d894d"
+  },
+  {
+    "target": "tech/public/scene-dream9.webp",
+    "source": "integration/local-console/registration/web-art/scene-watch.webp",
+    "size": 179096,
+    "sha256": "232108017615a618693a0b72974aacf5d1782dbf05d5c9e111d828b23f5208bc"
+  },
+  {
+    "target": "tech/public/scene-eileen.webp",
+    "source": "integration/local-console/registration/web-art/theme-eileen0.webp",
+    "size": 410692,
+    "sha256": "89638ec7f1bfadfe878ce6ee665b613256020cda8e317dbe16a870067f89da86"
+  },
+  {
+    "target": "tech/public/scene-eileen1.webp",
+    "source": "integration/local-console/registration/web-art/theme-eileen1.webp",
+    "size": 365654,
+    "sha256": "bfa04f1eab28673996f3ab4cbc09fa2ace2267037e7bacce2be9209a3de6f5ca"
+  },
+  {
+    "target": "tech/public/scene-enkidu.webp",
+    "source": "integration/local-console/registration/web-art/theme-enkidu0.webp",
+    "size": 381342,
+    "sha256": "da9dc435970d896373f6528e168e1995d28a0031031ab34adbd28bd85859ce8d"
+  },
+  {
+    "target": "tech/public/scene-enkidu1.webp",
+    "source": "integration/local-console/registration/web-art/theme-enkidu1.webp",
+    "size": 427190,
+    "sha256": "dc41f0209a4ae190a361cf08a471f7870d34633d27d299a7b8f7ca2d8f8bd79c"
+  },
+  {
+    "target": "tech/public/scene-gilgamesh.webp",
+    "source": "integration/local-console/registration/web-art/theme-gilgamesh0.webp",
+    "size": 370544,
+    "sha256": "682b4a1ad343fa2785c4ada1ef7b1252e13ce1889449615370d0a857c84e6efa"
+  },
+  {
+    "target": "tech/public/scene-gilgamesh1.webp",
+    "source": "integration/local-console/registration/web-art/theme-gilgamesh1.webp",
+    "size": 372626,
+    "sha256": "3ae9c4355884d2b404c5c099d724d2fb6665d2563b3ba223e6b9ed4dcacb7bba"
+  },
+  {
+    "target": "tech/public/scene-relic.webp",
+    "source": "integration/local-console/registration/web-art/relic0.webp",
+    "size": 314626,
+    "sha256": "2fba6992179e9f67344864315b22cb4108e7fd4444f90e734d5a053f9fbe35dd"
+  },
+  {
+    "target": "tech/public/scene-relic1.webp",
+    "source": "integration/local-console/registration/web-art/relic1.webp",
+    "size": 306612,
+    "sha256": "27be101bb1efba872cae9d2c289e7ac5428f6a582c3c17a8e21087d0daaaede6"
+  },
+  {
+    "target": "tech/public/scene-relic2.webp",
+    "source": "integration/local-console/registration/web-art/relic2.webp",
+    "size": 285170,
+    "sha256": "c52498111e245f2d6a30289ad3d10ec1f0f073b137403928329ec02e9a278f1a"
+  },
+  {
+    "target": "tech/public/scene-shiba.webp",
+    "source": "integration/local-console/registration/web-art/theme-shiba0.webp",
+    "size": 389454,
+    "sha256": "c4b7c429230a1deff2c02d1f3b4888a078a72487c96452c395212b7ad4e7e0aa"
+  },
+  {
+    "target": "tech/public/scene-shiba1.webp",
+    "source": "integration/local-console/registration/web-art/theme-shiba1.webp",
+    "size": 387514,
+    "sha256": "0888e05c073c0b21da920e041e579afc899a96f7595f9d0236ec3b63927fbbd1"
+  },
+  {
+    "target": "tech/public/scene-vale1.webp",
+    "source": "integration/local-console/registration/web-art/vale1.webp",
+    "size": 138426,
+    "sha256": "8f8c5a5a599abe65e362e3e80aea4da5874d4f25b7803428b5c7adfba48a5464"
+  },
+  {
+    "target": "tech/public/scene-vale10.webp",
+    "source": "integration/local-console/registration/web-art/vale10.webp",
+    "size": 101750,
+    "sha256": "f5e1a644c3d5b663266887752cad8a494921b0ecdc92e338922bb249dc9d7418"
+  },
+  {
+    "target": "tech/public/scene-vale2.webp",
+    "source": "integration/local-console/registration/web-art/vale2.webp",
+    "size": 105998,
+    "sha256": "1ccbd7fd5bb1f7b7798fbdb4c87138f1cd1e8edc5c74f68894940f93318bda8b"
+  },
+  {
+    "target": "tech/public/scene-vale3.webp",
+    "source": "integration/local-console/registration/web-art/vale3.webp",
+    "size": 146830,
+    "sha256": "2ae09f904908beba4f85fb918573dddd707941ac9088a68984a787507dd57f35"
+  },
+  {
+    "target": "tech/public/scene-vale4.webp",
+    "source": "integration/local-console/registration/web-art/vale4.webp",
+    "size": 172858,
+    "sha256": "d53b9c9c5e689d0c44f8a31c7b79a13e2b3113b3b691614d19f7f47ab22026b6"
+  },
+  {
+    "target": "tech/public/scene-vale5.webp",
+    "source": "integration/local-console/registration/web-art/vale5.webp",
+    "size": 158138,
+    "sha256": "f17f0592580d0802b586d7ae5f9ce1294dfb3f99f59976cd4f09b443d50c78fb"
+  },
+  {
+    "target": "tech/public/scene-vale6.webp",
+    "source": "integration/local-console/registration/web-art/vale6.webp",
+    "size": 116004,
+    "sha256": "ea32469c1c545c9072ac292aaf768342474ee72d480ef12ac15146ad47a96a28"
+  },
+  {
+    "target": "tech/public/scene-vale7.webp",
+    "source": "integration/local-console/registration/web-art/vale7.webp",
+    "size": 137500,
+    "sha256": "4cd2432a2093c1b290c65280094ab9b77fccb87ae7eab5be8272dea5dd747de5"
+  },
+  {
+    "target": "tech/public/scene-vale8.webp",
+    "source": "integration/local-console/registration/web-art/vale8.webp",
+    "size": 116464,
+    "sha256": "33a089afe33cebf9ba062f38a7248797fb566adea8660b56e61878755f8a3dd8"
+  },
+  {
+    "target": "tech/public/scene-vale9.webp",
+    "source": "integration/local-console/registration/web-art/vale9.webp",
+    "size": 137672,
+    "sha256": "c52a210fc1931978b492651932c257984f28b3f895d9b46faef7cdcf9aeffb0c"
+  },
+  {
+    "target": "tech/public/scene-xubu.webp",
+    "source": "integration/local-console/registration/web-art/theme-xubu0.webp",
+    "size": 286660,
+    "sha256": "d226b6919b39778350b55457125f181778bef84ae68edb801c0803ba4f745cc8"
+  },
+  {
+    "target": "tech/public/scene-xubu1.webp",
+    "source": "integration/local-console/registration/web-art/theme-xubu1.webp",
+    "size": 338584,
+    "sha256": "f141fd2dd7d3ed258399b67376a7e67572b9f7827b9743b015a7d768c3107188"
+  },
+  {
+    "target": "tech/public/scenes.css",
+    "source": "sites/scenes.css",
+    "size": 5920,
+    "sha256": "a70e8ca79931b2f2a6991c36ed1183a52b64d868cffc594274e111e45412f01c"
+  },
+  {
+    "target": "tech/public/scenes.js",
+    "source": "sites/scenes.js",
+    "size": 8741,
+    "sha256": "26f1f669b05984d3ba7d18e5b61a402085819cffeab32d404c4bed815af5b6c8"
+  },
+  {
+    "target": "tech/public/social.js",
+    "source": "sites/social.js",
+    "size": 23747,
+    "sha256": "17fbff392803c66345c7ebfcb4b572c968099ab8444f4577feafe9f6fd1d5d8e"
+  },
+  {
+    "target": "tech/public/style.css",
+    "source": "sites/common-room/inputs/reading-163/shared/public/style.css.txt",
+    "size": 23325,
+    "sha256": "b54f99dbe0f6c5d1cf9468f7470376cf38aff5d2d9f7756e4cc02be4a95f5b60"
+  },
+  {
+    "target": "tech/public/tech-cipher.webp",
+    "source": "sites/tech-cipher.webp",
+    "size": 74256,
+    "sha256": "b85af25bbdd652c29f865bc97237d18acf5819888cd7ec0a404a512c7c23e17c"
+  },
+  {
+    "target": "tech/public/tech-dream.webp",
+    "source": "integration/local-console/registration/web-art/dream.webp",
+    "size": 253248,
+    "sha256": "abf243b39f41d4a01cd5f523b176c8c02d4b6409c0815e422762ee234e500567"
+  },
+  {
+    "target": "tech/public/tech-eileen.webp",
+    "source": "sites/tech-eileen.webp",
+    "size": 76826,
+    "sha256": "9993a5fa25432bcf648c52885c0e7801174c752dcb74741bbfbf29e270a172bf"
+  },
+  {
+    "target": "tech/public/tech-enkidu.webp",
+    "source": "sites/tech-enkidu.webp",
+    "size": 80048,
+    "sha256": "35a8fcfa2eba8db2a06cc9277cc302308d021902b9f240aeb082fb7f27d4759e"
+  },
+  {
+    "target": "tech/public/tech-gilgamesh.webp",
+    "source": "sites/tech-gilgamesh.webp",
+    "size": 71016,
+    "sha256": "bb23487a9a551c097da1b51027fd843c4da84cf0694c05ab99ca3438aeb653b2"
+  },
+  {
+    "target": "tech/public/tech-hunter.webp",
+    "source": "sites/tech-hunter.webp",
+    "size": 127482,
+    "sha256": "6a99f20f91454db7c706416a8018e593e3e927710896adf7b7fc23e03b2d744c"
+  },
+  {
+    "target": "tech/public/tech-king.webp",
+    "source": "sites/wayfinding/tech-king.webp",
+    "size": 293982,
+    "sha256": "e66434c5e265a8c40cbd8c8a0cfa53cbba28396850a355bfbb3e50ca10748dfe"
+  },
+  {
+    "target": "tech/public/tech-punk.webp",
+    "source": "sites/tech-punk.webp",
+    "size": 118112,
+    "sha256": "400f04a3698849c22ea4209fd21500272c7a13042623e63c0cba9242d1295c6b"
+  },
+  {
+    "target": "tech/public/tech-shiba.webp",
+    "source": "sites/tech-shiba.webp",
+    "size": 75760,
+    "sha256": "9b2176df984ed4f46440ad102f86944799612b805ead3461d304603d113288a2"
+  },
+  {
+    "target": "tech/public/tech-vale.webp",
+    "source": "integration/local-console/registration/web-art/vale0.webp",
+    "size": 144538,
+    "sha256": "0baaee2fb8148cc4b71da0a8a9b6ca22b6ec7aee2e80c27654180ec365ececce"
+  },
+  {
+    "target": "tech/public/tech-xubu.webp",
+    "source": "sites/tech-xubu.webp",
+    "size": 594250,
+    "sha256": "d8dbeec5df6f1a47a508c43fe8b649fc8c5217e160f284c03d3daae7b1242cba"
+  },
+  {
+    "target": "tech/public/technical.html",
+    "source": "sites/common-room/inputs/reading-163/tech/public/technical.html.txt",
+    "size": 20435,
+    "sha256": "8f738f9afb0d2ad980e194881e3b426f9e7692cad0955e134610baff83c30931"
+  },
+  {
+    "target": "tech/public/tools.js",
+    "source": "sites/common-room/inputs/reading-163/tech/public/tools.js.txt",
+    "size": 27359,
+    "sha256": "cf97a98fcf865bd198459c66820cc1f5b2668950c552487adc5a0ba90a4cd925"
+  },
+  {
+    "target": "tech/public/town.css",
+    "source": "sites/common-room/inputs/reading-163/shared/public/town.css.txt",
+    "size": 10239,
+    "sha256": "155af6ad800b9f81fbdb80dc62743a3e6ce5a0551c9c5a9a01003db50eec7454"
+  },
+  {
+    "target": "tech/public/veil.css",
+    "source": "sites/common-room/inputs/reading-163/shared/public/veil.css.txt",
+    "size": 9847,
+    "sha256": "e18350c803a19b7b16a8e489e05906296958b5e65f6b81fcfa68de2856a6c5e3"
+  },
+  {
+    "target": "tech/public/veil.js",
+    "source": "sites/common-room/inputs/reading-163/shared/public/veil.js.txt",
+    "size": 10607,
+    "sha256": "eccc8a0aef00542502f1e89f8d9010bd7f1c87703576d81f9958a1ee784023f6"
+  }
+]

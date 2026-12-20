@@ -1,0 +1,303 @@
+'use strict';
+
+// A small, public allowlist, checked against the originals by test-journal.mjs.
+// Keep the three samples separate. No live accounts, local storage or RPC reads.
+function journalData() {
+  const posts = [
+    {id: 'seed-post', author: 'pioneer', text: 'Build in the open. Keep the receipts. This local room is a sketch of the journey, with synthetic balances only.'},
+    {id: 'seed-signal', author: 'signal', text: 'A post can be inspected without pretending that its claim is true. Read the words. Check the record.'},
+    {id: 'seed-keeper', author: 'keeper', text: 'If one interface disappears, the records should still be useful. Local replay is a first check; permanent public storage is still unresolved.'},
+    {id: 'seed-language', author: 'signal', text: 'A quiet interface should make room for every voice. مرحبًا · こんにちは · welcome.'}
+  ];
+  const thread = [
+    {id: 'opening', author: 'evergreen', text: 'Who else is testing the feed today? I just registered this name and sent my first CAW.'},
+    {id: 'reply', author: 'nightowl', text: 'I am. Your post made it to my phone, and the receipt shows the whole payout.'},
+    {id: 'nested', author: 'evergreen', text: 'Great. I can see your reply and the original post together here.'}
+  ];
+  const receiver = [
+    {id: 'receiver-post', author: 'hunter01', text: 'post before branch replacement',
+      hash: '0xa7145ef7bbc6e88cf0db0824b8e3b635dba8d5834b2865570d5c625c130066d7', payouts: [2000, 3000]},
+    {id: 'receiver-limit', author: 'hunter01', text: 'A'.repeat(420),
+      hash: '0x8d23485ddce0e5ac863c274bd098595e9bd961565ec129858bf068577995a39d', payouts: [5000]}
+  ];
+  // Same directory and short codes as the local application. Public links only
+  // open a reading view, a local setup guide, a calculator or the theme picker.
+  const chapters = {
+    hunt: [
+      ['jr', 'feed', '#journal'],
+      ['fl', 'following', '#journal/following'],
+      ['th', 'threads', '#journal/threads'],
+      ['by', 'conversation', '#journal/thread'],
+      ['wd', 'compose', '#journal/receiver-limit'],
+      ['id', 'profile', '#journal/profile']
+    ],
+    workshop: [
+      ['wk', 'workshop', 'architecture'],
+      ['pm', 'review', '#explore'],
+      ['cr', 'crossing', '#boards/handoff-review'],
+      ['ar', 'archive', '#journal/receiver'],
+      ['wt', 'watch', '#receipts']
+    ],
+    messages: [
+      ['dm', 'messages', '#boards/before-transfer'],
+      ['bt', 'before-transfer', '#boards/handoff-review'],
+      ['fo', 'former-owner', '#boards/pending-recovery'],
+      ['no', 'pending-recovery', '#boards/inherited'],
+      ['sh', 'shared-history', '#boards/inherited'],
+      ['rc', 'inherited', '#boards/saved'],
+      ['at', 'saved', '#boards/third-owner']
+    ],
+    succession: [
+      ['tr', 'handoff-review', '#boards/handoff-history'],
+      ['dr', 'handoff-receipt', '#boards/attested'],
+      ['in', 'handoff-history', '#boards/confirmed'],
+      ['sr', 'confirmed', '#boards/attested'],
+      ['cs', 'attested', '#boards/confirmed'],
+      ['ef', 'archive-recovery', '#boards/inherited'],
+      ['iii', 'third-owner', '#boards/before-transfer']
+    ],
+    visions: [
+      ['ck', 'flock', '#journal'],
+      ['sk', 'flight', '#journal'],
+      ['co', 'palette', 'theme'],
+      ['ct', 'custom', 'theme']
+    ]
+  };
+  return {posts, thread, receiver, chapters};
+}
+
+function mountJournal({posts, thread, receiver, chapters}) {
+  const main = document.querySelector('#main');
+  const hero = document.querySelector('[data-scene-art]');
+  const companion = document.querySelector('.passage img');
+  const guide = document.querySelector('header .switch');
+  const {label:L, bind, count:formatCount, refresh, title:updateTitle} = window.cawLanguage;
+  const app = 'integration/local-console/registration/';
+  const source = 'https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/8227fafe294509e6207565b59884ed52b2b85e87/';
+  const groups = [
+    ['journal/samples', 'samples', posts, 'public/fixtures.json'],
+    ['journal/thread', 'thread', thread],
+    ['journal/receiver', 'receiver', receiver, app + 'samples/signed-receiver-feed/result.json']
+  ];
+  const views = new Map();
+  for (const id of ['journal', 'boards']) {
+    const panel = document.createElement('section');
+    panel.id = id;
+    panel.className = 'reader';
+    panel.hidden = true;
+    main.append(panel);
+    views.set(id, panel);
+  }
+
+  function syncTheme() {
+    const art = main.querySelector('.reader-banner img');
+    if (art) window.paintScene(art, art.dataset.topic);
+    for (const link of main.querySelectorAll('[data-guide]')) {
+      const url = new URL(guide.href);
+      url.hash = link.dataset.guide;
+      link.href = url.href;
+    }
+  }
+  const observer = new MutationObserver(syncTheme);
+  for (const img of [hero, companion]) observer.observe(img, {attributes: true, attributeFilter: ['src']});
+  observer.observe(guide, {attributes: true, attributeFilter: ['href']});
+
+  // Only known, fixed entries are rendered. Neither the URL nor the filter
+  // becomes markup. Source text is inserted as text even in a test fixture.
+  function entry(post, detail = false) {
+    const index = thread.indexOf(post);
+    const reply = index > 0 ? `<span>↳ @${thread[index - 1].author}</span>` : '';
+    const label = L(post.payouts ? 'sample.chain' : index >= 0 ? 'sample.script' : 'sample.sim');
+    const full = detail || post.text.length < 420;
+    const record = detail && post.payouts ? `<dl class="reader-record">
+      <dt data-msg="sample.hash"></dt><dd translate="no">${post.hash}</dd>
+      ${post.payouts.map((amount, i) => `<dt>${L('sample.staker',{id:i?'B':'A'})}</dt><dd translate="no">${formatCount(amount)} ${L('sample.testUnit')}</dd>`).join('')}
+      </dl>${post === receiver[0] ? '<a href="#receipts" data-msg="sample.compare"></a>' : ''}` : '';
+    const route = index >= 0 ? 'thread' : post.id;
+    return `<article class="reader-entry" data-entry="${post.id}">
+      <div class="reader-byline">
+        <a href="#journal/author/${post.author}">@${post.author}</a>${reply}<small>${label}</small>
+      </div>
+      <p dir="auto" lang="en" translate="no" data-body="${post.id}"></p>
+      ${record}
+      ${!detail ? `<a class="reader-open" href="#journal/${route}">${L(full ? (post.payouts ? 'sample.receipt' : index >= 0 ? 'sample.conversation' : 'sample.post') : 'sample.all')} →</a>` : ''}
+    </article>`;
+  }
+
+  function journal(path) {
+    const author = path.startsWith('journal/author/') && path.slice('journal/author/'.length);
+    const group = groups.find(([key, , sample]) => key === path ||
+      sample.some(p => p.author === author || path === 'journal/' + p.id)) || groups[0];
+    const [key, sample, items, file] = group;
+    const post = items.find(p => path === 'journal/' + p.id);
+    const profile = items.filter(p => p.author === author);
+    const visible = post ? [post] : profile.length ? profile : items;
+    const conversation = items === thread && !profile.length;
+    const title = profile.length ? '@' + profile[0].author : post ? L('sample.author',{name:post.author}) : L('feed.title');
+    const tabs = groups.map(([route, label]) =>
+      `<a href="#${route}" ${route === key ? 'aria-current="page"' : ''} data-msg="sample.${label}"></a>`).join('');
+    return [title, `<nav class="reader-tabs" data-access="feed.samples">${tabs}</nav>
+      <div class="reader-grid">
+        <div class="reader-feed${conversation ? ' reader-thread' : ''}">
+          <p class="reader-note" data-msg="sample.info.${sample}"></p>
+          ${visible.map(p => entry(p, Boolean(post) || conversation)).join('')}
+        </div>
+        <div class="reader-aside" role="note">
+          <h2 data-msg="sample.title"></h2>
+          <p data-msg="${conversation?'sample.reply':items===receiver?'sample.long':'sample.live'}"></p>
+          ${file ? `<a href="${source + file}" data-msg="sample.source"></a>` : '<a href="#boards/threads" data-msg="sample.how"></a>'}
+          <a href="#boards" data-msg="directory.back"></a>
+        </div>
+      </div>`];
+  }
+
+  const directoryLink = ([code, id]) =>
+    `<a data-code="${code}" data-topic="${id}" href="${id === 'feed' ? '#journal' : '#boards/' + id}"><span> /${code}/ </span> ${L('board.'+id)}</a>`;
+
+  function boards(path) {
+    for (const [chapter, rows] of Object.entries(chapters)) {
+      const topic = rows.find(row => path === 'boards/' + row[1]);
+      if (!topic) continue;
+      const [code, id, target] = topic;
+      const label = L('link.'+id);
+      const action = target === 'theme' ? `<button type="button" data-reader-theme>${label}</button>` :
+        target.startsWith('#') ? `<a href="${target}">${label} →</a>` :
+        `<a data-guide="${target}">${label} →</a>`;
+      return [L('board.'+id), `<div class="reader-grid">
+        <div class="reader-topic">
+          <div class="eyebrow">${L('directory.'+chapter)} &nbsp; /${code}/</div>
+          <p data-msg="about.${id}"></p>${action}
+          <a href="#boards" data-msg="directory.back"></a>
+        </div>
+        <div class="reader-aside" role="note"><h2 data-msg="directory.more"></h2>
+          ${rows.filter(row => row !== topic).map(directoryLink).join('')}
+        </div></div>`];
+    }
+    const chaptersHtml = Object.entries(chapters).map(([name, rows]) =>
+      `<section class="reader-chapter"><h2>${L('directory.'+name)}</h2>${rows.map(directoryLink).join('')}</section>`);
+    return [L('directory.title'), `<p class="reader-note"><a href="#journal/general" data-msg="nav.general"></a> · ${L('directory.new')}</p><div class="reader-search">
+        <label for="board-search" data-msg="directory.search"></label>
+        <input type="search" id="board-search" data-hint="directory.hint" autocomplete="off">
+        <span role="status"></span>
+      </div>
+      <nav class="reader-index" data-access="directory.index">${chaptersHtml.join('')}</nav>`];
+  }
+
+  function filterBoards(input) {
+    const query = input.value.trim().toLowerCase().replaceAll("'", '’');
+    const panel = views.get('boards');
+    let count = 0;
+    for (const chapter of panel.querySelectorAll('.reader-chapter')) {
+      let visible = 0;
+      for (const link of chapter.querySelectorAll('a')) {
+        link.hidden = !window.cawLanguage.search('board.'+link.dataset.topic, '/' + link.dataset.code + '/', query);
+        if (!link.hidden) visible++;
+      }
+      chapter.hidden = !visible;
+      count += visible;
+    }
+    const result=panel.querySelector('.reader-search [role=status]');
+    if (count) bind(result,'directory.count',{total:formatCount(count)});
+    else bind(result,'directory.none');
+  }
+
+  function localOption(id, path) {
+    const feed = id === 'journal';
+    const topic = Object.values(chapters).flat().find(row => 'boards/' + row[1] === path);
+    const route = feed ? '#feed' : topic ? '#/board/' + topic[1] : '#/boards';
+    return `<details class="developer-link"><summary data-msg="directory.local"></summary>
+      <div class="reader-local"><div><a data-guide="architecture" data-msg="directory.setup"></a>
+      <small data-msg="directory.computer"></small></div>
+      <label>${L('directory.port')} <input type="number" min="1024" max="65535" value="34736" id="evm-port"></label>
+      <a data-evm="${route}" href="http://127.0.0.1:34736/${route}" target="_blank" rel="noopener noreferrer" data-msg="directory.open"></a>
+      </div></details>`;
+  }
+
+  function render() {
+    const path = location.hash.slice(1);
+    const id = path.split('/')[0];
+    const panel = views.get(id);
+    if (!panel && !main.classList.contains('reading')) return;
+    for (const view of views.values()) {
+      view.replaceChildren();
+      view.hidden = true;
+    }
+    main.classList.toggle('reading', Boolean(panel));
+    if (!panel) {
+      updateTitle();
+      (document.getElementById(path) || document.body).scrollIntoView();
+      return;
+    }
+    const part = path.split('/')[1] || '';
+    const board = Object.values(chapters).flat().find(row => row[1] === part);
+    const live = id === 'journal' && ['', 'post', 'profile', 'u', 'following', 'threads', 'general'].includes(part);
+    const scene = id === 'boards' ? board?.[1] || 'boards' :
+      ({u:'profile',profile:'profile',post:'thread',author:'profile',thread:'thread',threads:'threads',following:'following',receiver:'archive'})[part] || 'feed';
+    const [title, content] = live ? [L(part === 'general' ? 'nav.general' : part === 'profile' ? 'feed.signIn' : part === 'post' ? 'feed.conversation' : 'feed.title'), ''] :
+      id === 'journal' ? journal(path) : boards(path);
+    panel.hidden = false;
+    panel.innerHTML = `<div class="reader-banner">
+        <img alt="" data-topic="${scene}">
+        <div class="kicker" data-msg="${id==='journal' && !live ? 'sample.test' : 'directory.public'}"></div>
+        <h1 tabindex="-1">${title}</h1>
+      </div>
+      <p class="scope-line" data-msg="${id==='journal' && !live ? 'globe.testNote' : 'globe.hostedNote'}"></p>
+      ${live || (id === 'boards' && board) ? '<div class="commons" aria-live="polite"></div>' : ''}
+      ${content}
+      <p class="reader-note"><a href="#welcome" data-msg="nav.first"></a> · <a href="#privacy" data-msg="nav.privacy"></a></p>
+      ${part==='general' ? '' : localOption(id, path)}
+      <nav class="reader-end" data-access="directory.more">
+        <a class="reader-home" href="#top" data-msg="nav.home"></a>
+        <a href="#${id === 'journal' ? 'boards' : 'journal'}" data-msg="${id === 'journal' ? 'nav.boards' : 'nav.journal'}"></a>
+        <a data-guide="architecture" data-msg="directory.setup"></a>
+      </nav>`;
+    for (const body of panel.querySelectorAll('[data-body]')) {
+      const post = [...posts, ...thread, ...receiver].find(p => p.id === body.dataset.body);
+      body.textContent = post.text;
+      // A translation is a separately labeled, closed disclosure. The
+      // original always stays visible. There is no live post lookup here.
+      const reading = window.exampleReading(post);
+      if (reading) {
+        const box = document.createElement('details');
+        box.className='parallel-reading';
+        const title = bind(document.createElement('summary'),'sample.parallel');
+        const second = document.createElement('p');
+        second.lang='ja';
+        second.translate=false;
+        second.textContent=reading;
+        box.append(title, second, bind(document.createElement('small'),'sample.draft'));
+        body.after(box);
+      }
+    }
+    const input = panel.querySelector('#board-search');
+    if (input) {
+      input.addEventListener('input', () => filterBoards(input));
+      filterBoards(input);
+    }
+    panel.querySelector('[data-reader-theme]')?.addEventListener('click', () => document.querySelector('#theme-toggle').click());
+    const port = panel.querySelector('#evm-port');
+    if (port) {
+      const link = panel.querySelector('[data-evm]');
+      const update = () => {
+        if (!port.value || !port.validity.valid) return link.removeAttribute('href');
+        link.href = 'http://127.0.0.1:' + port.valueAsNumber + '/' + link.dataset.evm;
+        try { sessionStorage.setItem('caw.port', port.value); } catch {}
+      };
+      try { port.value = sessionStorage.getItem('caw.port') || '34736'; } catch {}
+      port.addEventListener('input', update);
+      update();
+    }
+    syncTheme();
+    if (id === 'boards') window.paintDirectory(panel);
+    const commons = panel.querySelector('.commons');
+    if (commons) window.openJournal(commons, path, id==='boards' ? board[1] : '', Object.values(chapters).flat());
+    refresh(panel);
+    updateTitle();
+    panel.querySelector('h1').focus({preventScroll: true});
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', render);
+  render();
+}
+
+if (typeof document !== 'undefined' && typeof window.cawLanguage?.message==='function' && typeof window.cawLanguage?.bind==='function') mountJournal(journalData());
