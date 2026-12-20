@@ -1,0 +1,845 @@
+{
+  "scope": "PUBLIC_INVENTED_EXAMPLES",
+  "format": "UTF8_NDJSON_WITH_FINAL_LF",
+  "status": "INCOMPLETE_HISTORY",
+  "checkedPublications": 0,
+  "externalCustody": "NOT_RUN",
+  "independentCheckpoint": "NOT_RUN",
+  "networkPerformanceMeasured": false,
+  "positiveExamples": 4,
+  "zeroExamples": 1,
+  "verified": 120,
+  "prematureReadsRejected": 196,
+  "equalPackedPairs": 28,
+  "comparisons": 30,
+  "cases": {
+    "fresh": {
+      "positive": {
+        "ordinary": {
+          "rounds": [
+            2,
+            2
+          ],
+          "requestBytes": [
+            2174,
+            2243
+          ],
+          "responseBytes": [
+            19106,
+            20925
+          ],
+          "totalBytes": [
+            21280,
+            23168
+          ],
+          "packedBytes": [
+            18304,
+            20123
+          ]
+        },
+        "alternative": {
+          "rounds": [
+            3,
+            3
+          ],
+          "requestBytes": [
+            2388,
+            2457
+          ],
+          "responseBytes": [
+            19908,
+            21727
+          ],
+          "totalBytes": [
+            22296,
+            24184
+          ],
+          "packedBytes": [
+            18304,
+            20123
+          ]
+        },
+        "difference": {
+          "rounds": [
+            1,
+            1
+          ],
+          "requestBytes": [
+            214,
+            214
+          ],
+          "responseBytes": [
+            802,
+            802
+          ],
+          "totalBytes": [
+            1016,
+            1016
+          ],
+          "packedBytes": [
+            0,
+            0
+          ]
+        }
+      },
+      "zero": {
+        "ordinary": {
+          "rounds": [
+            1,
+            1
+          ],
+          "requestBytes": [
+            1753,
+            1753
+          ],
+          "responseBytes": [
+            8219,
+            8219
+          ],
+          "totalBytes": [
+            9972,
+            9972
+          ],
+          "packedBytes": [
+            8219,
+            8219
+          ]
+        },
+        "alternative": {
+          "rounds": [
+            1,
+            1
+          ],
+          "requestBytes": [
+            1615,
+            1615
+          ],
+          "responseBytes": [
+            7466,
+            7466
+          ],
+          "totalBytes": [
+            9081,
+            9081
+          ],
+          "packedBytes": [
+            7466,
+            7466
+          ]
+        },
+        "difference": {
+          "rounds": [
+            0,
+            0
+          ],
+          "requestBytes": [
+            -138,
+            -138
+          ],
+          "responseBytes": [
+            -753,
+            -753
+          ],
+          "totalBytes": [
+            -891,
+            -891
+          ],
+          "packedBytes": [
+            -753,
+            -753
+          ]
+        }
+      }
+    },
+    "poolLost": {
+      "positive": {
+        "ordinary": {
+          "rounds": [
+            3,
+            3
+          ],
+          "requestBytes": [
+            1401,
+            1470
+          ],
+          "responseBytes": [
+            15581,
+            17400
+          ],
+          "totalBytes": [
+            16982,
+            18870
+          ],
+          "packedBytes": [
+            18304,
+            20123
+          ]
+        },
+        "alternative": {
+          "rounds": [
+            2,
+            2
+          ],
+          "requestBytes": [
+            1187,
+            1256
+          ],
+          "responseBytes": [
+            14779,
+            16598
+          ],
+          "totalBytes": [
+            15966,
+            17854
+          ],
+          "packedBytes": [
+            18304,
+            20123
+          ]
+        },
+        "difference": {
+          "rounds": [
+            -1,
+            -1
+          ],
+          "requestBytes": [
+            -214,
+            -214
+          ],
+          "responseBytes": [
+            -802,
+            -802
+          ],
+          "totalBytes": [
+            -1016,
+            -1016
+          ],
+          "packedBytes": [
+            0,
+            0
+          ]
+        }
+      },
+      "zero": {
+        "ordinary": {
+          "rounds": [
+            1,
+            1
+          ],
+          "requestBytes": [
+            628,
+            628
+          ],
+          "responseBytes": [
+            3477,
+            3477
+          ],
+          "totalBytes": [
+            4105,
+            4105
+          ],
+          "packedBytes": [
+            7466,
+            7466
+          ]
+        },
+        "alternative": {
+          "rounds": [
+            1,
+            1
+          ],
+          "requestBytes": [
+            766,
+            766
+          ],
+          "responseBytes": [
+            4230,
+            4230
+          ],
+          "totalBytes": [
+            4996,
+            4996
+          ],
+          "packedBytes": [
+            8219,
+            8219
+          ]
+        },
+        "difference": {
+          "rounds": [
+            0,
+            0
+          ],
+          "requestBytes": [
+            138,
+            138
+          ],
+          "responseBytes": [
+            753,
+            753
+          ],
+          "totalBytes": [
+            891,
+            891
+          ],
+          "packedBytes": [
+            753,
+            753
+          ]
+        }
+      }
+    },
+    "onlyStake": {
+      "positive": {
+        "ordinary": {
+          "rounds": [
+            3,
+            3
+          ],
+          "requestBytes": [
+            1332,
+            1401
+          ],
+          "responseBytes": [
+            14428,
+            16076
+          ],
+          "totalBytes": [
+            15760,
+            17477
+          ],
+          "packedBytes": [
+            18304,
+            20123
+          ]
+        },
+        "alternative": {
+          "rounds": [
+            2,
+            2
+          ],
+          "requestBytes": [
+            1118,
+            1187
+          ],
+          "responseBytes": [
+            13626,
+            15274
+          ],
+          "totalBytes": [
+            14744,
+            16461
+          ],
+          "packedBytes": [
+            18304,
+            20123
+          ]
+        },
+        "difference": {
+          "rounds": [
+            -1,
+            -1
+          ],
+          "requestBytes": [
+            -214,
+            -214
+          ],
+          "responseBytes": [
+            -802,
+            -802
+          ],
+          "totalBytes": [
+            -1016,
+            -1016
+          ],
+          "packedBytes": [
+            0,
+            0
+          ]
+        }
+      },
+      "zero": {
+        "ordinary": {
+          "rounds": [
+            1,
+            1
+          ],
+          "requestBytes": [
+            559,
+            559
+          ],
+          "responseBytes": [
+            3141,
+            3141
+          ],
+          "totalBytes": [
+            3700,
+            3700
+          ],
+          "packedBytes": [
+            7466,
+            7466
+          ]
+        },
+        "alternative": {
+          "rounds": [
+            1,
+            1
+          ],
+          "requestBytes": [
+            559,
+            559
+          ],
+          "responseBytes": [
+            3141,
+            3141
+          ],
+          "totalBytes": [
+            3700,
+            3700
+          ],
+          "packedBytes": [
+            7466,
+            7466
+          ]
+        },
+        "difference": {
+          "rounds": [
+            0,
+            0
+          ],
+          "requestBytes": [
+            0,
+            0
+          ],
+          "responseBytes": [
+            0,
+            0
+          ],
+          "totalBytes": [
+            0,
+            0
+          ],
+          "packedBytes": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "metadataLost": {
+      "positive": {
+        "ordinary": {
+          "rounds": [
+            2,
+            2
+          ],
+          "requestBytes": [
+            773,
+            842
+          ],
+          "responseBytes": [
+            7448,
+            8847
+          ],
+          "totalBytes": [
+            8221,
+            9689
+          ],
+          "packedBytes": [
+            18304,
+            20123
+          ]
+        },
+        "alternative": {
+          "rounds": [
+            2,
+            2
+          ],
+          "requestBytes": [
+            773,
+            842
+          ],
+          "responseBytes": [
+            7448,
+            8847
+          ],
+          "totalBytes": [
+            8221,
+            9689
+          ],
+          "packedBytes": [
+            18304,
+            20123
+          ]
+        },
+        "difference": {
+          "rounds": [
+            0,
+            0
+          ],
+          "requestBytes": [
+            0,
+            0
+          ],
+          "responseBytes": [
+            0,
+            0
+          ],
+          "totalBytes": [
+            0,
+            0
+          ],
+          "packedBytes": [
+            0,
+            0
+          ]
+        }
+      },
+      "zero": {
+        "ordinary": {
+          "rounds": [
+            0,
+            0
+          ],
+          "requestBytes": [
+            0,
+            0
+          ],
+          "responseBytes": [
+            0,
+            0
+          ],
+          "totalBytes": [
+            0,
+            0
+          ],
+          "packedBytes": [
+            7466,
+            7466
+          ]
+        },
+        "alternative": {
+          "rounds": [
+            0,
+            0
+          ],
+          "requestBytes": [
+            0,
+            0
+          ],
+          "responseBytes": [
+            0,
+            0
+          ],
+          "totalBytes": [
+            0,
+            0
+          ],
+          "packedBytes": [
+            7466,
+            7466
+          ]
+        },
+        "difference": {
+          "rounds": [
+            0,
+            0
+          ],
+          "requestBytes": [
+            0,
+            0
+          ],
+          "responseBytes": [
+            0,
+            0
+          ],
+          "totalBytes": [
+            0,
+            0
+          ],
+          "packedBytes": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "oneBaseLost": {
+      "positive": {
+        "ordinary": {
+          "rounds": [
+            2,
+            2
+          ],
+          "requestBytes": [
+            704,
+            773
+          ],
+          "responseBytes": [
+            6446,
+            7599
+          ],
+          "totalBytes": [
+            7150,
+            8372
+          ],
+          "packedBytes": [
+            18304,
+            20123
+          ]
+        },
+        "alternative": {
+          "rounds": [
+            2,
+            2
+          ],
+          "requestBytes": [
+            704,
+            773
+          ],
+          "responseBytes": [
+            6446,
+            7599
+          ],
+          "totalBytes": [
+            7150,
+            8372
+          ],
+          "packedBytes": [
+            18304,
+            20123
+          ]
+        },
+        "difference": {
+          "rounds": [
+            0,
+            0
+          ],
+          "requestBytes": [
+            0,
+            0
+          ],
+          "responseBytes": [
+            0,
+            0
+          ],
+          "totalBytes": [
+            0,
+            0
+          ],
+          "packedBytes": [
+            0,
+            0
+          ]
+        }
+      },
+      "zero": {
+        "ordinary": {
+          "rounds": [
+            1,
+            1
+          ],
+          "requestBytes": [
+            283,
+            283
+          ],
+          "responseBytes": [
+            1221,
+            1221
+          ],
+          "totalBytes": [
+            1504,
+            1504
+          ],
+          "packedBytes": [
+            8219,
+            8219
+          ]
+        },
+        "alternative": {
+          "rounds": [
+            1,
+            1
+          ],
+          "requestBytes": [
+            283,
+            283
+          ],
+          "responseBytes": [
+            1221,
+            1221
+          ],
+          "totalBytes": [
+            1504,
+            1504
+          ],
+          "packedBytes": [
+            8219,
+            8219
+          ]
+        },
+        "difference": {
+          "rounds": [
+            0,
+            0
+          ],
+          "requestBytes": [
+            0,
+            0
+          ],
+          "responseBytes": [
+            0,
+            0
+          ],
+          "totalBytes": [
+            0,
+            0
+          ],
+          "packedBytes": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "openingHeld": {
+      "positive": {
+        "ordinary": {
+          "rounds": [
+            1,
+            1
+          ],
+          "requestBytes": [
+            421,
+            490
+          ],
+          "responseBytes": [
+            4316,
+            5640
+          ],
+          "totalBytes": [
+            4737,
+            6130
+          ],
+          "packedBytes": [
+            18304,
+            20123
+          ]
+        },
+        "alternative": {
+          "rounds": [
+            1,
+            1
+          ],
+          "requestBytes": [
+            421,
+            490
+          ],
+          "responseBytes": [
+            4316,
+            5640
+          ],
+          "totalBytes": [
+            4737,
+            6130
+          ],
+          "packedBytes": [
+            18304,
+            20123
+          ]
+        },
+        "difference": {
+          "rounds": [
+            0,
+            0
+          ],
+          "requestBytes": [
+            0,
+            0
+          ],
+          "responseBytes": [
+            0,
+            0
+          ],
+          "totalBytes": [
+            0,
+            0
+          ],
+          "packedBytes": [
+            0,
+            0
+          ]
+        }
+      },
+      "zero": {
+        "ordinary": {
+          "rounds": [
+            0,
+            0
+          ],
+          "requestBytes": [
+            0,
+            0
+          ],
+          "responseBytes": [
+            0,
+            0
+          ],
+          "totalBytes": [
+            0,
+            0
+          ],
+          "packedBytes": [
+            8219,
+            8219
+          ]
+        },
+        "alternative": {
+          "rounds": [
+            0,
+            0
+          ],
+          "requestBytes": [
+            0,
+            0
+          ],
+          "responseBytes": [
+            0,
+            0
+          ],
+          "totalBytes": [
+            0,
+            0
+          ],
+          "packedBytes": [
+            8219,
+            8219
+          ]
+        },
+        "difference": {
+          "rounds": [
+            0,
+            0
+          ],
+          "requestBytes": [
+            0,
+            0
+          ],
+          "responseBytes": [
+            0,
+            0
+          ],
+          "totalBytes": [
+            0,
+            0
+          ],
+          "packedBytes": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

@@ -6,6 +6,8 @@ A missing value stops the read. A verified exclusion path can prove zero. A seco
 
 [Choose between two strategies](COMPACT.md). The original first request asks for 13 positions. A compact first request asks for 11 and defers the two reward-tree inputs until a positive stake is proven. It needs an additional round for a staked name. Both check the same amounts. See [the reviewer's observation](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73#issuecomment-7798730431).
 
+[Compare recovery costs](WIRE.md) with the five public examples. Losing the pool can reverse the tradeoff between fewer initial keys and one fewer exchange. The comparison leaves both defaults unchanged.
+
 For a matching local archive, the [resumable reader](REFILL.md) regenerates the requests, verifies replies before saving them and reopens from disk. Use the manual steps below to exchange files without connecting the reader to an endpoint.
 
 ## Run with the invented example
