@@ -5,10 +5,13 @@ import {join} from 'node:path';
 import assert from 'node:assert/strict';
 const pw=createRequire(import.meta.url)('playwright');
 const [root,out,...names]=process.argv.slice(2);
+const guideOnly=names[0]==='--guide-only';
+if(guideOnly)names.shift();
+const domains=guideOnly?['codes']:['tech','codes'];
 assert(root&&out&&names.length);
 const {stamp,revision,edition}=JSON.parse(readFileSync(join(root,'release.json')));
-assert(['Reading 16 · In Clear Light','Reading 16.1 · In Clear Light'].includes(edition) && /^[a-f0-9]{40}$/.test(revision));
-assert(stamp===edition+' · '+revision.slice(0,10)+' · 2026-12-18');
+assert(['Reading 16 · In Clear Light','Reading 16.1 · In Clear Light','Reading 16.2 · In Clear Light'].includes(edition) && /^[a-f0-9]{40}$/.test(revision));
+assert(stamp===edition+' · '+revision.slice(0,10)+' · '+(edition.startsWith('Reading 16.2 ')?'2026-12-20':'2026-12-18'));
 const measure=async ({width,key,lang})=>{
     await document.fonts.ready;
     const $=s=>document.querySelector(s),r=n=>n.getBoundingClientRect(),d=document.documentElement;
@@ -145,8 +148,8 @@ async function test(browser,spec,n){
 for(const spec of names){
   assert(Object.hasOwn(options,spec));
   const browser=await pw[options[spec][0]].launch({headless:true,timeout:90000,...(options[spec][0]==='chromium'?{channel:['chrome','msedge'].includes(spec)?spec:'chrome'}:{})});
-  try{for(const n of ['tech','codes'])await test(browser,spec,n)}
+  try{for(const n of domains)await test(browser,spec,n)}
   finally{await browser.close()}
 }
-record.complete=record.runs.length===2*names.length&&record.runs.every(r=>r.passed);save();
+record.complete=record.runs.length===domains.length*names.length&&record.runs.every(r=>r.passed);save();
 assert(record.complete)

@@ -12,4 +12,4 @@ On 20 December, fresh browser runs reached the real websites over HTTPS. All 33 
 
 ## Separate issue during local sign-in
 
-An occasional Firefox test stayed in guest mode after a local sign-in. The wall clock had stepped back after a valid prompt appeared. The trusted click was refused before the browser requested the fictional profile. No other profile came into view. No test here demonstrates an unexpected login on another device.
+An occasional Firefox test stayed in guest mode after a local sign-in. The wall clock had stepped back after a valid prompt appeared. The trusted click was refused before the browser requested the fictional profile. No other profile came into view. A separate [timing test](TIMING.md) covers this case. No test here demonstrates an unexpected login on another device.

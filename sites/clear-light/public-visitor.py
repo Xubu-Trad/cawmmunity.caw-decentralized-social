@@ -2,12 +2,15 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from urllib.parse import urlsplit
-import sys,os,json,datetime
+import sys,os,json,datetime,re
 home=Path(sys.argv[1])
 out=Path(sys.argv[2])
 out.mkdir(parents=True,exist_ok=False)
 target=json.loads((home/'release.json').read_text())
-assert target['revision']!='preview' and target['edition'] in ('Reading 16 · In Clear Light','Reading 16.1 · In Clear Light')
+assert target['revision']!='preview' and target['edition'] in ('Reading 16 · In Clear Light','Reading 16.1 · In Clear Light','Reading 16.2 · In Clear Light')
+assert re.fullmatch('[0-9a-f]{40}',target['revision'])
+day='2026-12-20' if target['edition'].startswith('Reading 16.2 ') else '2026-12-18'
+assert target['stamp']==target['edition']+' · '+target['revision'][:10]+' · '+day
 report=dict(stamp=target['stamp'],utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
             source='Fresh contexts, HTTPS only, no login. Emulated sizes, no physical device or Safari claim.',views=[],complete=False)
 modes={'phone':('webkit',390,844),'tablet':('webkit',820,1180),'landscape':('webkit',1180,820),'desktop':('firefox',1440,900)}
