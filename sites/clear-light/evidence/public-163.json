@@ -1,0 +1,579 @@
+{
+  "source": "7bb0e68d9815c4b6fa3bcd72a30b20ee5ce255c9",
+  "stamp": "Reading 16.3 · In Clear Light · 7bb0e68d98 · 2026-12-20",
+  "inventorySHA256": "d01155c3bb7d70d1b4280f05f6a8e3c381eaa724ffea398d70b645ad074aa5c2",
+  "base": "49e7332144fea980f93c2a1ed4c06ce95894c1fc",
+  "published": [
+    {
+      "url": "https://cawmmunity.codes/",
+      "hostingVersion": 37,
+      "rollback": 36,
+      "publishedAt": "2026-12-20T02:59:55.258588+00:00",
+      "hostSource": "bac0295f855ad203f36fb51811169be40d1431ff",
+      "workerSHA256": "bf65636f969c6338ddb172276372451764a5beadf53ed6d904c4908d5468214d",
+      "status": "succeeded",
+      "audience": "public",
+      "certificates": [
+        {
+          "host": "cawmmunity.codes",
+          "status": "active"
+        },
+        {
+          "host": "www.cawmmunity.codes",
+          "status": "active"
+        }
+      ],
+      "verified": {
+        "domain": "cawmmunity.codes",
+        "time": "2026-12-20T03:02:46.886Z",
+        "stamp": "Reading 16.3 · In Clear Light · 7bb0e68d98 · 2026-12-20",
+        "https": true,
+        "matched": [
+          {
+            "url": "https://cawmmunity.codes/",
+            "sourceSHA256": "db05a51b7483d23438a6e17b82290940f041394d4764a51b6efa677f8dfe9edd",
+            "bytes": 18802,
+            "byteIdentical": false,
+            "addedChallengeBytes": 1114
+          },
+          {
+            "url": "https://cawmmunity.codes/i-scenes.js",
+            "sourceSHA256": "d4609272b2c14bdfa93d1c55245d067bdbb149bf2ed1941fb764c4c615dae346",
+            "bytes": 13334,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.codes/i-motion.js",
+            "sourceSHA256": "f31848a3af1103fbd4d83ba6b539713d05819d2b5ed653c4c05a583d14f86bba",
+            "bytes": 15681,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.codes/i-tools.js",
+            "sourceSHA256": "018df153cd53b225b8cfc5eed89ac74bc424b909c6c2ef6470825a8d05ad7680",
+            "bytes": 39746,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.codes/i-journal.js",
+            "sourceSHA256": "32e98f4f4a5aa64e69853fa1714e7201191a7d5a4033a60a678473abe2af6e29",
+            "bytes": 15973,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.codes/i-veil.js",
+            "sourceSHA256": "ae50aceb91ff6237faafc77f82cf4773940a889d7f3fa7dd2749b2e6c21b5607",
+            "bytes": 28682,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.codes/i-social.js",
+            "sourceSHA256": "ecd156b1d9deac076584cdfbd1375c2c5ca9e7a72c71cc09ca211d0b8a31fca5",
+            "bytes": 83430,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.codes/edition.js",
+            "sourceSHA256": "7864ea18c646696aee82fb5846b9699260a01c0247319f7ebe99c89121edb567",
+            "bytes": 7244,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.codes/i-intro.js",
+            "sourceSHA256": "21c30b52815e1bedbbdc4bc6493bce662943edbb32d41e2dc64664856bf69cfa",
+            "bytes": 23543,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.codes/reading.js",
+            "sourceSHA256": "ae288469f540905184c69225e0e8e8e2061688f73d96a7d01e8e9d373e6279b8",
+            "bytes": 72170,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.codes/reading.css",
+            "sourceSHA256": "d7ab8751323751599c6a56bdb2bd7e6d00becb5a49809c40be59accd2ca36e64",
+            "bytes": 191776,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          }
+        ],
+        "www": true,
+        "other": {
+          "from": "https://cawmmunity.codes/tech.html",
+          "to": "https://cawmmunity.tech/",
+          "status": 308
+        },
+        "wwwStatus": 308
+      }
+    },
+    {
+      "url": "https://cawmmunity.tech/",
+      "hostingVersion": 34,
+      "rollback": 33,
+      "publishedAt": "2026-12-20T03:01:20.651552+00:00",
+      "hostSource": "dc3beabcb046b9f2354965cc94ad9f574071ba32",
+      "workerSHA256": "bde39fbefc70d4f2c4085b18aeaff1297d117936a19dfb444e1cddf1201c316a",
+      "status": "succeeded",
+      "audience": "public",
+      "certificates": [
+        {
+          "host": "cawmmunity.tech",
+          "status": "active"
+        },
+        {
+          "host": "www.cawmmunity.tech",
+          "status": "active"
+        }
+      ],
+      "verified": {
+        "domain": "cawmmunity.tech",
+        "time": "2026-12-20T03:02:54.322Z",
+        "stamp": "Reading 16.3 · In Clear Light · 7bb0e68d98 · 2026-12-20",
+        "https": true,
+        "matched": [
+          {
+            "url": "https://cawmmunity.tech/i-scenes.js",
+            "sourceSHA256": "d4609272b2c14bdfa93d1c55245d067bdbb149bf2ed1941fb764c4c615dae346",
+            "bytes": 13334,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.tech/i-motion.js",
+            "sourceSHA256": "f31848a3af1103fbd4d83ba6b539713d05819d2b5ed653c4c05a583d14f86bba",
+            "bytes": 15681,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.tech/i-tools.js",
+            "sourceSHA256": "018df153cd53b225b8cfc5eed89ac74bc424b909c6c2ef6470825a8d05ad7680",
+            "bytes": 39746,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.tech/i-journal.js",
+            "sourceSHA256": "32e98f4f4a5aa64e69853fa1714e7201191a7d5a4033a60a678473abe2af6e29",
+            "bytes": 15973,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.tech/i-veil.js",
+            "sourceSHA256": "ae50aceb91ff6237faafc77f82cf4773940a889d7f3fa7dd2749b2e6c21b5607",
+            "bytes": 28682,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.tech/i-social.js",
+            "sourceSHA256": "ecd156b1d9deac076584cdfbd1375c2c5ca9e7a72c71cc09ca211d0b8a31fca5",
+            "bytes": 83430,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.tech/",
+            "sourceSHA256": "330d9ab76ad4baed7068f981126e14dbf1c967a08f39c7d05f654e46b1335b1d",
+            "bytes": 19822,
+            "byteIdentical": false,
+            "addedChallengeBytes": 1114
+          },
+          {
+            "url": "https://cawmmunity.tech/edition.js",
+            "sourceSHA256": "7864ea18c646696aee82fb5846b9699260a01c0247319f7ebe99c89121edb567",
+            "bytes": 7244,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.tech/i-intro.js",
+            "sourceSHA256": "21c30b52815e1bedbbdc4bc6493bce662943edbb32d41e2dc64664856bf69cfa",
+            "bytes": 23543,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.tech/reading.js",
+            "sourceSHA256": "ae288469f540905184c69225e0e8e8e2061688f73d96a7d01e8e9d373e6279b8",
+            "bytes": 72170,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          },
+          {
+            "url": "https://cawmmunity.tech/reading.css",
+            "sourceSHA256": "d7ab8751323751599c6a56bdb2bd7e6d00becb5a49809c40be59accd2ca36e64",
+            "bytes": 191776,
+            "byteIdentical": true,
+            "addedChallengeBytes": 0
+          }
+        ],
+        "www": true,
+        "other": {
+          "from": "https://cawmmunity.tech/codes.html",
+          "to": "https://cawmmunity.codes/",
+          "status": 308
+        },
+        "wwwStatus": 308
+      }
+    }
+  ],
+  "recheckedUTC": "2026-12-20",
+  "scope": "Signed-out public pages. Phone and tablet dimensions emulated. No production account activity, physical devices or cross-device provider claims.",
+  "publicProtocol": false,
+  "public": {
+    "guideBeforeJournal": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "visits": [
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "chrome",
+        "version": "159.0.8154.108",
+        "width": 1440,
+        "height": 900,
+        "frameMeasurements": 11,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "chrome",
+        "version": "159.0.8154.108",
+        "width": 1440,
+        "height": 900,
+        "frameMeasurements": 5,
+        "guestReads": 0,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "iphoneSize",
+        "version": "159.0.8154.108",
+        "width": 390,
+        "height": 844,
+        "frameMeasurements": 11,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "iphoneSize",
+        "version": "159.0.8154.108",
+        "width": 390,
+        "height": 844,
+        "frameMeasurements": 5,
+        "guestReads": 0,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "msedge",
+        "version": "159.0.4402.55",
+        "width": 1280,
+        "height": 900,
+        "frameMeasurements": 11,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "msedge",
+        "version": "159.0.4402.55",
+        "width": 1280,
+        "height": 900,
+        "frameMeasurements": 5,
+        "guestReads": 0,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "ipadSize",
+        "version": "159.0.8154.108",
+        "width": 820,
+        "height": 1180,
+        "frameMeasurements": 11,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "ipadSize",
+        "version": "159.0.8154.108",
+        "width": 820,
+        "height": 1180,
+        "frameMeasurements": 5,
+        "guestReads": 0,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "android",
+        "version": "159.0.8154.108",
+        "width": 412,
+        "height": 915,
+        "frameMeasurements": 11,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "android",
+        "version": "159.0.8154.108",
+        "width": 412,
+        "height": 915,
+        "frameMeasurements": 5,
+        "guestReads": 0,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "webkit",
+        "version": "26.0",
+        "width": 390,
+        "height": 844,
+        "frameMeasurements": 9,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "webkit",
+        "version": "26.0",
+        "width": 390,
+        "height": 844,
+        "frameMeasurements": 3,
+        "guestReads": 0,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "webkit",
+        "version": "26.0",
+        "width": 820,
+        "height": 1180,
+        "frameMeasurements": 9,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "webkit",
+        "version": "26.0",
+        "width": 820,
+        "height": 1180,
+        "frameMeasurements": 3,
+        "guestReads": 0,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "webkit",
+        "version": "26.0",
+        "width": 1180,
+        "height": 820,
+        "frameMeasurements": 9,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "webkit",
+        "version": "26.0",
+        "width": 1180,
+        "height": 820,
+        "frameMeasurements": 3,
+        "guestReads": 0,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.tech",
+        "engine": "firefox",
+        "version": "146.0.1",
+        "width": 1440,
+        "height": 900,
+        "frameMeasurements": 9,
+        "guestReads": 3,
+        "passed": true
+      },
+      {
+        "domain": "cawmmunity.codes",
+        "engine": "firefox",
+        "version": "146.0.1",
+        "width": 1440,
+        "height": 900,
+        "frameMeasurements": 3,
+        "guestReads": 0,
+        "passed": true
+      }
+    ],
+    "regular": [
+      {
+        "browser": "chrome",
+        "pages": [
+          "direct",
+          "reload",
+          "www"
+        ],
+        "allGuest": true
+      },
+      {
+        "browser": "msedge",
+        "pages": [
+          "direct",
+          "reload",
+          "www"
+        ],
+        "allGuest": true
+      }
+    ],
+    "navigation": [
+      {
+        "browser": "chrome",
+        "width": 390,
+        "destination": "journal",
+        "language": "ja",
+        "guestJournal": true,
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "chrome",
+        "width": 390,
+        "destination": "boards",
+        "language": "ja",
+        "guestJournal": null,
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "chrome",
+        "width": 390,
+        "destination": "account-proof",
+        "language": "ja",
+        "guestJournal": null,
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "chrome",
+        "width": 1440,
+        "destination": "journal",
+        "language": "fa",
+        "guestJournal": true,
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "chrome",
+        "width": 1440,
+        "destination": "boards",
+        "language": "fa",
+        "guestJournal": null,
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "chrome",
+        "width": 1440,
+        "destination": "account-proof",
+        "language": "fa",
+        "guestJournal": null,
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "msedge",
+        "width": 390,
+        "destination": "journal",
+        "language": "ja",
+        "guestJournal": true,
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "msedge",
+        "width": 390,
+        "destination": "boards",
+        "language": "ja",
+        "guestJournal": null,
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "msedge",
+        "width": 390,
+        "destination": "account-proof",
+        "language": "ja",
+        "guestJournal": null,
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "msedge",
+        "width": 1440,
+        "destination": "journal",
+        "language": "fa",
+        "guestJournal": true,
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "msedge",
+        "width": 1440,
+        "destination": "boards",
+        "language": "fa",
+        "guestJournal": null,
+        "headingVisible": true,
+        "back": true
+      },
+      {
+        "browser": "msedge",
+        "width": 1440,
+        "destination": "account-proof",
+        "language": "fa",
+        "guestJournal": null,
+        "headingVisible": true,
+        "back": true
+      }
+    ],
+    "totalGuestReads": 33,
+    "totalFrameMeasurements": 128,
+    "frameInsets": [
+      5,
+      5.1
+    ],
+    "additionalResizes": 32,
+    "resizeThemes": [
+      "xubu",
+      "vale"
+    ],
+    "resizeSizes": [
+      "390x844",
+      "844x390",
+      "820x1180",
+      "1180x820",
+      "1024x1366",
+      "1366x1024",
+      "1440x900"
+    ]
+  }
+}

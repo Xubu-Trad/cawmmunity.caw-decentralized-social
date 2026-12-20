@@ -1,6 +1,6 @@
 # Account access and full-screen frame · 20 December 2026
 
-**Local release candidate.** The tested website source is [7bb0e68d98](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/7bb0e68d9815c4b6fa3bcd72a30b20ee5ce255c9/sites/clear-light). [Reading 16.1](ARRIVAL-HOSTED.md) is the last publication verified here. The two public sites have different roles. The Journal handles accounts and the developer guide provides public information. No production account, wallet or database was used in these trials.
+**Local release candidate.** The tested website source is [7bb0e68d98](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/7bb0e68d9815c4b6fa3bcd72a30b20ee5ce255c9/sites/clear-light). For publication and subsequent signed-out tests see [Reading 16.3 live](PUBLIC-163.md). The two public sites have different roles. The Journal handles accounts and the developer guide provides public information. No production account, wallet or database was used in these trials.
 
 [Reproduction steps](START.md) · [Counts and file digests](evidence/start.json) · [Published sign-in behavior](HOSTED.md)
 
