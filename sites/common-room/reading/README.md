@@ -12,6 +12,16 @@ Open the language picker and expand **Translate on this device** if your browser
 
 During the public checks, fresh Chrome and Edge profiles both recognized the built-in Japanese example. Chrome offered English to Japanese, Spanish, French and Simplified Chinese downloads, with Persian unavailable. Edge reported all five unavailable. Neither exposed a ready detector. No model was installed for this check. Quality across languages and real devices is still open. A controlled translator used during local testing checks the interface and ordering of results, not the accuracy of an arbitrary translation.
 
+### Actual on-device Japanese translation
+
+In a [separate signed-out check](model171.json), Chrome 159 offered an English-to-Japanese language pack. The tester selected the download in a temporary profile and switched the source selector back to **Automatic**. With the page then offline, the live reader translated a fictional English post and nested reply outside the phrase list. Both results contained Japanese script, each original could be restored, and the page made zero further requests. The two messages existed only in the test tab. This checks automatic rendering with an installed pack. A native reader still needs to assess the wording.
+
+[Repeat this optional test](model171.mjs) with Node Playwright and an installed Chrome browser. Only use the additional flag if you want Chrome to prepare the language pack in a disposable profile. It may download model data. No account or real conversation is needed. An unsupported pair or failed preparation is incomplete.
+
+```bash
+node sites/common-room/reading/model171.mjs "$w/model" --prepare-japanese-in-temporary-profile
+```
+
 ## Public release on 20 December 2026 UTC
 
 | Site | Published | Version | Prior version | Source recorded by host |
