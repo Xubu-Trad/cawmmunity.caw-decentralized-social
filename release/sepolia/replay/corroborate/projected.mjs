@@ -67,10 +67,21 @@ function load(oper,a,b,h){
 // Neither reader receives the other's historical block hash, state root,
 // owner nonce, address predictions or account existence results.
 export function goPath(start,row){
-  const input=buf({parent:start.parentHash,slot:start.checkpoint,height:row.height,
-    headers:row.headers,history:row.history,accounts:row.accounts});
+  return pathReader(start,row,false);
+}
+
+export function continuedPath(start,row){
+  assert(start.execution>later&&start.execution<=later+4*8191&&
+    (row.height===later||row.height===start.execution),'continuation heights');
+  return pathReader(start,row,true);
+}
+
+function pathReader(start,row,continued){
+  const sample={parent:start.parentHash,slot:start.checkpoint,height:row.height,
+    headers:row.headers,history:row.history,accounts:row.accounts};
+  const input=buf(continued?{Start:start.execution,Input:sample}:sample);
   assert(input.length<=2<<20,'packet limit');
-  return decode(execFileSync('go',['run','-mod=readonly',location('lineage.go'),'--pilot'],{
+  return decode(execFileSync('go',['run','-mod=readonly',location('lineage.go'),continued?'--continued-pilot':'--pilot'],{
     input,cwd:location('../geth/'),timeout:160000,maxBuffer:8192,killSignal:'SIGKILL',
     stdio:['pipe','pipe','pipe'],env:{...process.env,CGO_ENABLED:'0',GOTOOLCHAIN:'local',
       GOWORK:'off',GOFLAGS:'',GOPROXY:'off',GOSUMDB:'off'}}));
@@ -79,6 +90,10 @@ export function goPath(start,row){
 export async function one(start,height,packet,reader=goPath){
   assert(selector(height)&&start.fingerprint===pair&&start.checkpoint===11833600&&
     start.execution===later&&packet.height===height,'restricted history');
+  return comparePath(start,height,packet,reader);
+}
+
+export async function comparePath(start,height,packet,reader){
   const a=await check(start,height,packet);
   const other=reader(start,packet);
   assert.deepEqual(other,{Route:a.route,BlockHash:a.blockHash,StateRoot:a.stateRoot,Timestamp:a.timestamp,

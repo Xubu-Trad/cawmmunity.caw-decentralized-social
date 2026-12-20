@@ -7,7 +7,7 @@ import {mkdirSync,mkdtempSync,rmdirSync,unlinkSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os';
 import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {checkedWindows,windowProof} from './window.mjs';
+import {checkedWindows,checkedWindow} from './window.mjs';
 import {derive,next} from './advance.mjs';
 import {run as observe,verify} from './witness.mjs';
 import {snapshot} from '../independent/acquire.mjs';
@@ -109,6 +109,17 @@ async function capture({history,fresh},previous,choice){
 }
 
 export async function bridge(argv){
+  return readPair(argv,false);
+}
+
+// Reopen the complete seven observations before advancing. The returned
+// context is internal only. Never reconstruct it from progress JSON.
+export async function pairedContext(argv){
+  assert(argv[0]==='verify','retained pair only');
+  return readPair(argv,true);
+}
+
+async function readPair(argv,context){
   const options=inputs(argv);
   const {mode,gap,six,seven,proof,policy,history,fresh,folder}=options;
   const {report,last,choice}=await origin(options);
@@ -128,10 +139,10 @@ export async function bridge(argv){
     if(mode==='--follow')mayCollect(item.signedSlot,item.observedAt,clock());
     // Reopen point six under the same external fingerprint. Two sources
     // and both readers must prove its signed root from the next state.
-    const paired=await windowProof(args,policy==='tenderly'?2:undefined);
+    const {report:paired,last:seventh,lastPath}=await checkedWindow(args,policy==='tenderly'?2:undefined);
     pairCheck(item,paired,mode,clock());
     if(mode!=='--follow')assert(paired.checkpoint===seven&&paired.proofSha256===proof,'outside pins');
-    return {schema:'caw/sepolia/recovered-pair/1',scope:paired.scope,network:11155111,
+    const result={schema:'caw/sepolia/recovered-pair/1',scope:paired.scope,network:11155111,
       checkpoints:7,prefix:report.latestFingerprint,previousWindows:report.windows.length,
       checkedFrom:{slot:last.signedSlot,root:last.signedRoot},
       gap:{fingerprint:six,slot:item.checkpoint,signedSlot:item.signedSlot,root:item.signedRoot,
@@ -141,6 +152,7 @@ export async function bridge(argv){
       latest:paired,paired:true,headersAndStorageRechecked:true,
       ...(item.geth.alternateHistory?{rotationInventory:item.geth.alternateHistory,
         checkedCommittees:item.geth.committees}:{}),...quiet};
+    return context?{report:result,original:choice,last:seventh,lastPath}:result;
   }finally{
     try{unlinkSync(file)}catch(e){if(e.code!=='ENOENT')throw e}
     rmdirSync(privateDir);

@@ -32,7 +32,7 @@ const privateDir=(dir,create)=>{
 const off={fundedUsernameRecovered:false,independentCustody:false,initialTrustEstablished:false,
   publicTransactions:false,currentBalanceProven:false,signingEnabled:false,spendingApprovedWei:'0'};
 
-function client(name){
+export function client(name){
   assert(sources.includes(name),'explicit provider');
   const primary=name==='panda'?publicReader(name):null;
   return async(method,params)=>{

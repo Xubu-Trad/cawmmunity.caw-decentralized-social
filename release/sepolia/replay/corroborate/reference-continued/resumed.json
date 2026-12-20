@@ -1,0 +1,109 @@
+{
+  "schema": "caw/sepolia/pilot-refill/1",
+  "network": 11155111,
+  "scope": "HISTORICAL_ONLY",
+  "checkpoints": 8,
+  "checkpoint": "4374b3114a27f007e3fc89636a02b89991935192f4a6c621fd437478b39f4356",
+  "receipts": 228,
+  "accountService": "thirdweb",
+  "historyService": "panda",
+  "retained": 3,
+  "accountQueries": 5,
+  "fetched": [
+    {
+      "height": 12373674,
+      "role": "FundedNames"
+    },
+    {
+      "height": 12378167,
+      "role": "pilot"
+    },
+    {
+      "height": 12378167,
+      "role": "TestCaw"
+    },
+    {
+      "height": 12378167,
+      "role": "CawUsernameRegistration"
+    },
+    {
+      "height": 12378167,
+      "role": "FundedNames"
+    }
+  ],
+  "proofFile": "5c0eed11c5b2f63cf11fd981c581a1b5bf422aa18b4eb0c039b0951f207f45f0",
+  "historyFile": "5f88f0b983f30e85c5b6fdd45a4aafd3b1c9047048d89cf5b98c10addd455f01",
+  "views": [
+    {
+      "height": 12373674,
+      "route": [
+        12378167,
+        12373674
+      ],
+      "hash": "0x2686d4621bcd4810dd53840f6cc31867837f2ffc94ca1d31cb0fef34a88a0912",
+      "stateRoot": "0x870ce576e058177b5e364c6d16c3d135cb487e03cf4158d1bc37a24bdaa2dc91",
+      "accountProofs": 4,
+      "testAccountWei": "2500000000000000000",
+      "nonce": "0",
+      "accountCode": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+      "projected": [
+        {
+          "role": "TestCaw",
+          "exists": false,
+          "codeHash": null
+        },
+        {
+          "role": "CawUsernameRegistration",
+          "exists": false,
+          "codeHash": null
+        },
+        {
+          "role": "FundedNames",
+          "exists": false,
+          "codeHash": null
+        }
+      ],
+      "addressesDigest": "84d8e16b19e24fb09a51a8a18fc477df2c16144c64638150f52ddf8178cfcf63"
+    },
+    {
+      "height": 12378167,
+      "route": [
+        12378167
+      ],
+      "hash": "0x7fac49de79a684aa4a54a153455763d0a01d82c30c99e38f223bcbeffba6ce75",
+      "stateRoot": "0xc718d44d566b9c4ffa7ba99e67f0a7994fd3a462b7084c9fa75552c79e629dbd",
+      "accountProofs": 4,
+      "testAccountWei": "2500000000000000000",
+      "nonce": "0",
+      "accountCode": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+      "projected": [
+        {
+          "role": "TestCaw",
+          "exists": false,
+          "codeHash": null
+        },
+        {
+          "role": "CawUsernameRegistration",
+          "exists": false,
+          "codeHash": null
+        },
+        {
+          "role": "FundedNames",
+          "exists": false,
+          "codeHash": null
+        }
+      ],
+      "addressesDigest": "84d8e16b19e24fb09a51a8a18fc477df2c16144c64638150f52ddf8178cfcf63"
+    }
+  ],
+  "accountReadersAgree": true,
+  "initialTrustEstablished": false,
+  "sourceIndependenceProved": false,
+  "independentCustody": false,
+  "currentBalanceProven": false,
+  "fundedUsernameRecovered": false,
+  "signingEnabled": false,
+  "publicTransactions": false,
+  "executionReplayed": false,
+  "spendingApprovedWei": "0"
+}

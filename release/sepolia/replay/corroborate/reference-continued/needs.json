@@ -1,0 +1,35 @@
+{
+  "schema": "caw/sepolia/pilot-needs/1",
+  "network": 11155111,
+  "scope": "HISTORICAL_ONLY",
+  "checkpoint": "4374b3114a27f007e3fc89636a02b89991935192f4a6c621fd437478b39f4356",
+  "checkpoints": 8,
+  "prior": "d55bbb5e9f03d4678c27318aad4bbc77001e79cbcda36d007d327bd6c0f19fc7",
+  "proofFile": "8963c846c55b610d978780ddcf770a13c0d69d8e13237d1114ceb91231619093",
+  "responses": 7,
+  "sourceIndependenceProved": false,
+  "independentCustody": false,
+  "initialTrustEstablished": false,
+  "executionReplayed": false,
+  "currentBalanceProven": false,
+  "fundedUsernameRecovered": false,
+  "signingEnabled": false,
+  "spendingApprovedWei": "0",
+  "publicTransactions": false,
+  "historyPathChecked": false,
+  "completeViewReturned": false,
+  "requests": [
+    {
+      "height": 12373674,
+      "need": [],
+      "projectionsKnown": true
+    },
+    {
+      "height": 12378167,
+      "need": [
+        "FundedNames"
+      ],
+      "projectionsKnown": true
+    }
+  ]
+}

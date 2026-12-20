@@ -1,0 +1,44 @@
+{
+  "scope": "Partial observations without a verified account view",
+  "network": 11155111,
+  "observations": [
+    {
+      "attempt": "First checkpoint collection",
+      "status": "INCOMPLETE",
+      "result": "No usable checkpoint. A later comparison recorded different epochs at the two checkpoint services. The original cause is not established."
+    },
+    {
+      "attempt": "One omission, PublicNode",
+      "began": "2026-12-20T20:05:24Z",
+      "mode": "--repair-online",
+      "action": "eth_getProof",
+      "transport": "publicnode",
+      "errorCode": 4444,
+      "accountView": false,
+      "status": "INCOMPLETE"
+    },
+    {
+      "attempt": "No pilot files, Tenderly account service and PublicNode path",
+      "began": "2026-12-20T20:09:14Z",
+      "mode": "--start-online",
+      "action": "eth_getProof",
+      "transport": "tenderly",
+      "error": "No accepted result from the account proof method",
+      "accountView": false,
+      "status": "INCOMPLETE"
+    },
+    {
+      "attempt": "One omission, Tenderly",
+      "began": "2026-12-20T20:12:49Z",
+      "mode": "--repair-online",
+      "action": "eth_getProof",
+      "transport": "tenderly",
+      "error": "No accepted result from the account proof method",
+      "accountView": false,
+      "status": "INCOMPLETE"
+    }
+  ],
+  "status": "INCOMPLETE",
+  "publicTransactions": false,
+  "independentCustody": false
+}

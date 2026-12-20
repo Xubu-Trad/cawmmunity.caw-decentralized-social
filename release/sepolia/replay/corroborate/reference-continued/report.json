@@ -1,0 +1,61 @@
+{
+  "schema": "caw/sepolia/continued/1",
+  "network": 11155111,
+  "scope": "RECENT_RELATIVE_TO_CALLER_ROOT",
+  "checkpoints": 8,
+  "seventh": "d55bbb5e9f03d4678c27318aad4bbc77001e79cbcda36d007d327bd6c0f19fc7",
+  "seventhProof": "6f279260971665ee902c4995be87d988afb7aa8109280c15a54727395e365678",
+  "additional": [
+    {
+      "index": 8,
+      "prior": "d55bbb5e9f03d4678c27318aad4bbc77001e79cbcda36d007d327bd6c0f19fc7",
+      "priorSignedSlot": 11833600,
+      "checkpoint": "4374b3114a27f007e3fc89636a02b89991935192f4a6c621fd437478b39f4356",
+      "slot": 11838432,
+      "root": "0x35549a9ebb3b3450bfb847cd0d984a47bf512e06b19d84917f3f5d6372b25a20",
+      "signedSlot": 11838432,
+      "signedRoot": "0x35549a9ebb3b3450bfb847cd0d984a47bf512e06b19d84917f3f5d6372b25a20",
+      "participants": 485,
+      "signatureSlot": 11838498,
+      "rotations": 1,
+      "gethPeriods": 343,
+      "proof": "83011f47c4059021246c9e51882b26c265c0e2dfc7b1100b8ba1ac6a0d23d8df",
+      "observedAt": 1797795970
+    }
+  ],
+  "latest": {
+    "schema": "caw/sepolia/two-rings-by-hash/1",
+    "checkpoint": "4374b3114a27f007e3fc89636a02b89991935192f4a6c621fd437478b39f4356",
+    "slot": 11838432,
+    "observedAt": 1797795970,
+    "header": "0x7fac49de79a684aa4a54a153455763d0a01d82c30c99e38f223bcbeffba6ce75",
+    "height": 12378167,
+    "stateRoot": "0xc718d44d566b9c4ffa7ba99e67f0a7994fd3a462b7084c9fa75552c79e629dbd",
+    "earlierSlot": 11833600,
+    "earlierRoot": "0x83140fe78bd26c9aaf6c714f306821feec74150be617af5c738e15764b0355f4",
+    "child": 12373676,
+    "childHash": "0x6f232a606678ea0d7d8b2d25867558ce97a01ba5d3b725266c09c115bce0102d",
+    "timestamp": 1797736812,
+    "proofs": 4,
+    "storageWordsPerSource": 3,
+    "providers": [
+      "publicnode",
+      "tenderly"
+    ],
+    "previousStateQueries": 0,
+    "readersAgree": true,
+    "priorCustodyProved": false,
+    "offlineProofOfTLS": false,
+    "initialTrustEstablished": false,
+    "publicTransactions": false,
+    "scope": "RECENT_RELATIVE_TO_CALLER_ROOT",
+    "proofSha256": "83011f47c4059021246c9e51882b26c265c0e2dfc7b1100b8ba1ac6a0d23d8df"
+  },
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "offlineProofOfTLS": false,
+  "distinctOperatorsProved": false,
+  "fundedDeployment": false,
+  "signingEnabled": false,
+  "publicTransactions": false
+}

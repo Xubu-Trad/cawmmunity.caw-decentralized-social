@@ -438,10 +438,24 @@ type pilotResult struct {
 // The Go account reader in pilot/account.go also verifies absence for
 // each target. This path independently derives which targets to check.
 func checkPilot(in pilotCheck) pilotResult {
-	var out pilotResult
 	need(in.Slot == 11833600 && (in.Height == 12342872 || in.Height == 12373674))
+	return pilotFrom(in, 12373674)
+}
+
+// This separate mode accepts only the last verified point or the prior
+// seventh point of the same bounded continuation. The caller constructs
+// Start, Slot and Parent from fresh in-process verification of the lineage.
+func checkContinuation(in pilotCheck, start uint64) pilotResult {
+	need(in.Slot > 11833600 && in.Slot <= 11833600+4*interval && in.Slot%32 == 0)
+	need(start > 12373674 && start <= 12373674+4*interval)
+	need(in.Height == 12373674 || in.Height == start)
+	return pilotFrom(in, start)
+}
+
+func pilotFrom(in pilotCheck, start uint64) pilotResult {
+	var out pilotResult
 	need(len(in.History) <= 4 && len(in.Headers) == len(in.History)+1 && len(in.Accounts) == 4)
-	n, expected, before := uint64(12373674), in.Parent, sepoliaGenesis+12*in.Slot
+	n, expected, before := start, in.Parent, sepoliaGenesis+12*in.Slot
 	for i, raw := range in.Headers {
 		h := executionHeader(raw, expected)
 		need(h.Number.Uint64() == n && h.Time < before && (i > 0 || h.Time+12 == before))
@@ -490,6 +504,15 @@ func main() {
 	b, err := io.ReadAll(io.LimitReader(os.Stdin, limit+1))
 	need(err == nil && len(b) <= limit)
 	dec := json.NewDecoder(bytes.NewReader(b))
+	if len(os.Args) == 2 && os.Args[1] == "--continued-pilot" {
+		var in struct {
+			Start uint64
+			Input pilotCheck
+		}
+		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)
+		need(json.NewEncoder(os.Stdout).Encode(checkContinuation(in.Input, in.Start)) == nil)
+		return
+	}
 	if len(os.Args) == 2 && os.Args[1] == "--pilot" {
 		var in pilotCheck
 		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)

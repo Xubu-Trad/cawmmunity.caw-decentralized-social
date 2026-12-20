@@ -92,7 +92,7 @@ export function checkParts(pin,body,receipts,other){
     receiptCumulativeGas:verified.ReceiptCumulativeGas};
 }
 
-async function retain(dir,pin){
+export async function retain(dir,pin){
   mkdirSync(dir,{mode:0o700});
   for(const provider of providers){
     const target=join(dir,provider);

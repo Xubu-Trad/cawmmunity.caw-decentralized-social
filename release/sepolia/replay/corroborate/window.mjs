@@ -7,7 +7,7 @@ import {resolve,join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {route,selector} from './route.mjs';
-import {advance,checkedAdvance} from './advance.mjs';
+import {checkedAdvance} from './advance.mjs';
 import {decode} from '../independent/anchor.mjs';
 import {snapshot} from '../independent/acquire.mjs';
 import {publicReader} from '../../pilot/funding.mjs';
@@ -105,15 +105,30 @@ async function compare(s,h,record,expected){
 }
 
 export async function windowProof(argv,alternateFrom){
+  return (await checkedWindow(argv,alternateFrom)).report;
+}
+
+// A continuation needs the exact signed observation behind the proved window.
+// Do not infer the signed head from the (sometimes earlier) agreed checkpoint.
+export async function checkedWindow(argv,alternateFrom){
   const [mode,...args]=argv;
   assert(['--online','verify','current'].includes(mode));
   const live=mode==='--online';
   const digest=live?null:args.shift();
   assert(live||/^[0-9a-f]{64}$/.test(digest));
-  const reopened=await advance([mode,...args],alternateFrom);
+  const {report:reopened,last,lastPath}=await checkedAdvance([mode,...args],alternateFrom);
   const expected=route(reopened.chain.length,alternateFrom);
-  const dir=live?args[2]:args.at(-2),file=join(dir,'window.json');
-  const s=selection(reopened),h=headers(dir,s);
+  const dir=live?args[2]:args.at(-2);
+  const report=await provePair(mode,dir,reopened.chain.slice(-2),expected,digest);
+  return {report,last,lastPath};
+}
+
+// Both signed observations must already have been verified in this process.
+// This helper checks only their storage relationship. It cannot authorize a tip.
+export async function provePair(mode,dir,chain,expected,digest){
+  assert(['--online','verify','current'].includes(mode)&&chain.length===2);
+  const live=mode==='--online',file=join(dir,'window.json');
+  const s=selection({chain}),h=headers(dir,s);
   const raw=live?json(await obtain(s,expected)):snapshot(file);
   assert(raw.length<=(1<<20));
   if(!live)assert.equal(sha(raw),digest,'outside storage fingerprint');
@@ -122,7 +137,7 @@ export async function windowProof(argv,alternateFrom){
     assert(clock()-(genesis+12*s.current.checkpoint)<=3600,'repeat with a fresh observation');
     writeFileSync(file,raw,{mode:0o600,flag:'wx',flush:true});
   }
-  return {...out,scope:reopened.scope,proofSha256:sha(raw)};
+  return {...out,scope:mode==='verify'?'HISTORICAL_ONLY':'RECENT_RELATIVE_TO_CALLER_ROOT',proofSha256:sha(raw)};
 }
 
 // Check every stored state bridge in the suffix, including the intermediate

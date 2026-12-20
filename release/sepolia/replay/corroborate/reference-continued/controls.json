@@ -1,0 +1,11 @@
+{
+  "scope": "FIXED_STATE_COVERAGE_CONTROLS",
+  "permutations": 16,
+  "missingSinglePaths": 8,
+  "missingPilot": 2,
+  "refusedDuplicates": 8,
+  "refusedChangedProofs": 24,
+  "refusedHistoryOrOrderByEachReader": 6,
+  "signedHistoryChecked": false,
+  "publicTransactions": false
+}

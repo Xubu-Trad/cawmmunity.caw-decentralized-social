@@ -2,6 +2,8 @@
 
 This read-only companion to [the archive operator](../operator/README.md) checks whether a new finalized execution parent descends from a root an operator chose independently. The normal archive reader still requires its own chain, checkpoint and target checks. There is no wallet, signing, contract, private messaging or testnet activation in this tool.
 
+[Follow an eighth observation across a committee change](CONTINUE.md), verify all 228 receipts and restore two historical pilot views from four separately held files. Follow the [missing evidence example](CONTINUE.md#missing-evidence) to request only the omitted proof.
+
 [Recover after a multi-day interruption and verify every receipt](GAP.md) follows seven observations, including an independent repair of a missing execution link.
 
 [Rebuild committee history from separate stores](ROTATIONS.md) when a successful response contains holes. A historical reproduction combined 251 updates from one source with 87 missing periods from a second.

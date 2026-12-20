@@ -1,0 +1,136 @@
+{
+  "schema": "caw/sepolia/continued-accounts/1",
+  "scope": "RECENT_RELATIVE_TO_CALLER_ROOT",
+  "network": 11155111,
+  "checkpoints": 8,
+  "earlierCheckpoint": "d55bbb5e9f03d4678c27318aad4bbc77001e79cbcda36d007d327bd6c0f19fc7",
+  "latestCheckpoint": "4374b3114a27f007e3fc89636a02b89991935192f4a6c621fd437478b39f4356",
+  "latestReceipt": {
+    "block": 12378167,
+    "hash": "0x7fac49de79a684aa4a54a153455763d0a01d82c30c99e38f223bcbeffba6ce75",
+    "stateRoot": "0xc718d44d566b9c4ffa7ba99e67f0a7994fd3a462b7084c9fa75552c79e629dbd",
+    "transactionRoot": "0x254b0152482af919f3cf8d2a3de111e6a1da4cf777e0ebd21b4935e6571a5634",
+    "receiptRoot": "0x32b4fb5d068afb4cc3775a26a2ca6e902c1599a56fd50fc13a289e5e6c8f80a4",
+    "transactionCount": 228,
+    "successful": 217,
+    "reverted": 11,
+    "logs": 554,
+    "blockGasUsed": 73276564,
+    "receiptCumulativeGas": 120804958,
+    "combinations": 4,
+    "bodyDigests": [
+      "a5cbe0ccb5cfa8f672240759a88ee84fc8ca53241f9eb1a103ac353daedfb7c8",
+      "728c275bb7e186746fc08300760e13641e926167c5fa4bc271c208814760a6fb"
+    ],
+    "receiptDigests": [
+      "25ecdfc8e5a8169ba1320e2eccc8d691920febea2b54281abd9d83518df63812",
+      "56ef59044536f8c7947ca592430e7c3980eefaf4d92e1421550c64c0b790eae0"
+    ]
+  },
+  "priorControl": {
+    "height": 12373674,
+    "route": [
+      12378167,
+      12373674
+    ],
+    "hash": "0x2686d4621bcd4810dd53840f6cc31867837f2ffc94ca1d31cb0fef34a88a0912",
+    "stateRoot": "0x870ce576e058177b5e364c6d16c3d135cb487e03cf4158d1bc37a24bdaa2dc91",
+    "accountProofs": 4,
+    "testAccountWei": "2500000000000000000",
+    "nonce": "0",
+    "accountCode": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+    "projected": [
+      {
+        "role": "TestCaw",
+        "exists": false,
+        "codeHash": null
+      },
+      {
+        "role": "CawUsernameRegistration",
+        "exists": false,
+        "codeHash": null
+      },
+      {
+        "role": "FundedNames",
+        "exists": false,
+        "codeHash": null
+      }
+    ],
+    "addressesDigest": "84d8e16b19e24fb09a51a8a18fc477df2c16144c64638150f52ddf8178cfcf63",
+    "combinations": 4
+  },
+  "latestControl": {
+    "height": 12378167,
+    "route": [
+      12378167
+    ],
+    "hash": "0x7fac49de79a684aa4a54a153455763d0a01d82c30c99e38f223bcbeffba6ce75",
+    "stateRoot": "0xc718d44d566b9c4ffa7ba99e67f0a7994fd3a462b7084c9fa75552c79e629dbd",
+    "accountProofs": 4,
+    "testAccountWei": "2500000000000000000",
+    "nonce": "0",
+    "accountCode": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+    "projected": [
+      {
+        "role": "TestCaw",
+        "exists": false,
+        "codeHash": null
+      },
+      {
+        "role": "CawUsernameRegistration",
+        "exists": false,
+        "codeHash": null
+      },
+      {
+        "role": "FundedNames",
+        "exists": false,
+        "codeHash": null
+      }
+    ],
+    "addressesDigest": "84d8e16b19e24fb09a51a8a18fc477df2c16144c64638150f52ddf8178cfcf63",
+    "combinations": 4
+  },
+  "historicalProofDigests": [
+    "abe12a615c0d801656ea79d1483d2611e572c83d8248c6e8f5aea61486bbc901",
+    "c0ee51fd1b86929492bfae580f685bc988a2a88301c9299fc11e533bdc721ce3"
+  ],
+  "hashes": [
+    {
+      "sourceSlot": "publicnode",
+      "height": 12378167,
+      "digest": "6946122e32e3f09389253d29ab33f4867b41caabc38d4f1e870c201b07a20c96"
+    },
+    {
+      "sourceSlot": "publicnode",
+      "height": 12373674,
+      "digest": "0e0bcb96af734f6416d0acbfdd22a4629c0803a9c3911fbb7f35f649d09038f6"
+    },
+    {
+      "sourceSlot": "tenderly",
+      "height": 12378167,
+      "digest": "00bdef8a78fae20e28611b045f9805dec6559b60bf60cb644bedb515b9e12142"
+    },
+    {
+      "sourceSlot": "tenderly",
+      "height": 12373674,
+      "digest": "710a6d969d224db02711a8136cc66e3e6a0414cad7d46ac4d1514afc28f35b40"
+    }
+  ],
+  "counts": {
+    "cached": 4,
+    "fetched": 16,
+    "retained": 0
+  },
+  "previousAccountRequests": 0,
+  "previousAccountProvidersQueriedForProofs": false,
+  "accountProofsReverified": true,
+  "independentCustody": false,
+  "initialTrustEstablished": false,
+  "sourceIndependenceProved": false,
+  "signingEnabled": false,
+  "spendingApprovedWei": "0",
+  "publicTransactions": false,
+  "fundedUsernameRecovered": false,
+  "executionReplayed": false,
+  "currentBalanceProven": false
+}

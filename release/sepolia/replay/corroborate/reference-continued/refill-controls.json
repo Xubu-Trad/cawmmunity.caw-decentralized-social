@@ -1,0 +1,13 @@
+{
+  "scope": "FIXED_ROOT_REFILL_CONTROLS",
+  "attempted": 13,
+  "accountQueries": 34,
+  "stoppedAfter": 3,
+  "afterResume": 5,
+  "completeRetryQueries": 0,
+  "damagedRetryRejected": true,
+  "unnecessaryAccountQueries": 0,
+  "rejectedWrongPointValueOrTarget": 3,
+  "signedHistoryChecked": false,
+  "publicTransactions": false
+}
