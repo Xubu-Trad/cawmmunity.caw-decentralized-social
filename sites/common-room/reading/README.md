@@ -1,5 +1,7 @@
 # The Common Room · Reading 17.1
 
+This record covers the earlier release. For the current homepage layout, deployment status and rollback versions, see [Reading 17.2](../display/README.md). The reading and translation features below carry forward.
+
 [Open the Journal](https://cawmmunity.tech/) · [Practice with imaginary funds](https://cawmmunity.tech/#wallet) · [Developer guide](https://cawmmunity.codes/) · [Changes since Reading 17](../README.md) · [Website source](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/ce7a67707d4c0a55e417238a2f527c9374ec278c/sites/common-room) · [Release observations](public-171.json) · [Build hashes](build-171.json)
 
 A new visitor chooses a reading language first. The picker has 29 choices. Preliminary translations are marked. Change the language later from the header. The preference stays in that browser. Following a link between the sites also carries your language to the other site.

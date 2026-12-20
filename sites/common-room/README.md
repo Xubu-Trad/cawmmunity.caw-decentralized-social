@@ -1,10 +1,12 @@
-# The Common Room · Reading 17.1
+# The Common Room · Reading 17.2
 
 [Open the Journal](https://cawmmunity.tech/#journal) · [Explore the Boards](https://cawmmunity.tech/#boards) · [Try the wallet](https://cawmmunity.tech/#wallet) · [Developer guide](https://cawmmunity.codes/) · [Rebuild from public files](inputs/README.md)
 
 The public site is a hosted social alpha. A website name does not reserve a username NFT. Journal posts, replies, pictures and Whispers are public. The practice feed is separate. Balances and practice names exist only in that page until you export the actions. The public protocol, external wallets, real funds, signing and private messages stay off.
 
-**20 December 2026 · [Reading 17.1 is live](reading/README.md).** The guide runs version 39 and the Journal version 36. See [the live checks](reading/public-171.json) and [the offline build](reading/reproduce.mjs) for this pair. The original Reading 17 release and rollback record are preserved below.
+**20 December 2026 · [Reading 17.2 is live](display/README.md).** The [guide](https://cawmmunity.codes/) runs version 40 and the [Journal](https://cawmmunity.tech/) version 37, both from [source c8680c268f](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/c8680c268fe2c6562e7b6a8a308215d4130dc882/sites/common-room/display). The frame follows the screen when you turn a tablet, including when the browser delays animation. [Public checks](display/public-172.json) · [Rebuild both sites](display/README.md#repeat-from-a-clean-checkout) · [Compare the previous release](reading/README.md).
+
+**Why verify the public files?** The scripts and styles we checked matched. In the raw homepage responses we saw [one extra browser challenge](display/README.md#public-delivery-has-an-important-limit). The browser policy remained in force. Rebuild from a revision you trust for independent checks. No public protocol or signing has been enabled.
 
 ## What people can try
 
@@ -48,7 +50,7 @@ The WebKit offline emulator also blocked its own local file API, including on a 
 
 ## Repeat the earlier release locally
 
-For the current pair use the [Reading 17.1 commands](reading/README.md#repeat-from-a-clean-checkout) instead.
+For the current pair use the [Reading 17.2 commands](display/README.md#repeat-from-a-clean-checkout).
 
 Follow [the build instructions](inputs/README.md) first. Use the same shell with `w` and `CAW_PAIR` set. The local launcher uses fictional identities and in-memory SQLite. Browser checks use Python Playwright with its three engines installed. The three optional executable overrides are `CAW_FIREFOX_BIN`, `CAW_WEBKIT_BIN` and `CAW_CHROMIUM_BIN`. Do not use a real profile.
 
