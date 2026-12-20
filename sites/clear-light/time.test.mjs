@@ -10,7 +10,11 @@ import {Script} from 'node:vm';
 const dir=process.env.PAIR;
 assert(dir);
 const body=readFileSync(join(dir,'cawmmunity.tech/public/i-social.js'),'utf8');
+const paired=JSON.parse(readFileSync(join(dir,'release.json'),'utf8'));
+assert(['Reading 16.2 · In Clear Light','Reading 16.3 · In Clear Light'].includes(paired.edition));
 assert.equal(createHash('sha256').update(body).digest('hex'),
+  paired.edition==='Reading 16.3 · In Clear Light'?
+  'ecd156b1d9deac076584cdfbd1375c2c5ca9e7a72c71cc09ca211d0b8a31fca5':
   '0b890ad7a88107221f7ac2404d3a4ec9ecd244f949e903c93336b110a962d50e');
 assert.equal(body,readFileSync(join(dir,'cawmmunity.codes/public/i-social.js'),'utf8'));
 const ttl=300000, origin=1797300000000;

@@ -6,9 +6,10 @@ import {lstatSync,mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:f
 import {join,resolve} from 'node:path';
 import {Script} from 'node:vm';
 import {patchClient,patchWorker} from './account-view.mjs';
+import {guard,dependents} from './start.mjs';
 import {patchTiming} from './time.mjs';
 const [src,out,revision,mode]=process.argv.slice(2);
-const timing=mode==='--timing',arrival=mode==='--arrival',update=arrival||timing;
+const start=mode==='--start',timing=start||mode==='--timing',arrival=mode==='--arrival',update=arrival||timing;
 assert(src&&out&&process.argv.length===(update?6:5)&&/^(preview|[a-f0-9]{40})$/.test(revision));
 const base=resolve(src),root=resolve(out),preview=join(root,'preview'),files=[];
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -32,7 +33,7 @@ if(timing){
 assert.equal(parent.revision,'dca612b60d669a2df8c2e0dcef2e405f3eacc25d');
 assert.equal(parent.inventory,'3d0e68e6c6b5c0538027a0a8fe52a1548b7dcc784e68c8802a39151ebb1a6d1f');
 }
-const edition=timing?'Reading 16.2 · In Clear Light':arrival?'Reading 16.1 · In Clear Light':'Reading 16 · In Clear Light',stamp=edition+' · '+revision.slice(0,10)+' · '+(timing?'2026-12-20':'2026-12-18');
+const edition=start?'Reading 16.3 · In Clear Light':timing?'Reading 16.2 · In Clear Light':arrival?'Reading 16.1 · In Clear Light':'Reading 16 · In Clear Light',stamp=edition+' · '+revision.slice(0,10)+' · '+(timing?'2026-12-20':'2026-12-18');
 const release={edition,stamp,revision,base:parent.inventory,parentRevision:parent.revision,
   mode:'paired',publicTransactions:false,live:false,translations:'draft',sites:[],changed:[]};
 const entries=read(join(base,update?'preview':'','SHA256SUMS'),parent.inventory).toString().trimEnd().split('\n');
@@ -68,6 +69,11 @@ for(const site of parent.sites){
     let data=before;
     if (name==='reading.css') data=Buffer.from(before+'\n'+shade);
     if (!arrival && name==='i-social.js') data=Buffer.from((timing?patchTiming:patchClient)(before.toString()));
+    if (start&&dependents.includes(name)) {
+      const messages=name==='reading.js'?read(join(old,'public','i18n.js')).toString():'';
+      data=Buffer.from(guard(name,data.toString(),messages));
+    }
+    if (start&&name==='reading.css') data=Buffer.from(data+'\n'+readFileSync(new URL('start.css',import.meta.url),'utf8').replaceAll('\r\n','\n'));
     if (name.endsWith('.html')) data=Buffer.from(before.toString().replaceAll(parent.stamp,stamp));
     if(!data.equals(before)){
       release.changed.push(path);
@@ -104,7 +110,7 @@ for(const site of parent.sites){
 }
 if(update){
   const changed=release.sites.flatMap(({domain,database})=>
-    ['index.html',database?'codes.html':'tech.html','reading.css',...(timing?['i-social.js']:[])].map(f=>domain+'/'+f));
+    ['index.html',database?'codes.html':'tech.html','reading.css',...(start?dependents:timing?['i-social.js']:[])].map(f=>domain+'/'+f));
   assert.deepEqual(release.changed.slice().sort(),changed.sort());
 }
 assert.equal(new Set(release.sites.map(site=>site.inventory)).size,2);

@@ -12,7 +12,7 @@ release,target=map(Path,sys.argv[1:3])
 if target.exists(): raise ValueError('Use a fresh output file')
 target.parent.mkdir(exist_ok=True,parents=True)
 meta=json.loads((release/'release.json').read_text())
-assert meta['edition'] in ('Reading 16 · In Clear Light','Reading 16.1 · In Clear Light','Reading 16.2 · In Clear Light')
+assert meta['edition'] in ('Reading 16 · In Clear Light','Reading 16.1 · In Clear Light','Reading 16.2 · In Clear Light','Reading 16.3 · In Clear Light')
 ink.args=SimpleNamespace(release=release)
 ink.pins={row['domain'].split('.')[-1]:row['worker'] for row in meta['sites']}
 assert sorted(ink.pins)==['codes','tech']

@@ -8,7 +8,7 @@ root=Path(__file__).resolve().parent
 tree,report=map(Path,sys.argv[1:3])
 if report.exists(): raise ValueError('Use a fresh report')
 meta=json.loads((tree/'release.json').read_text())
-assert meta['edition']=='Reading 16.2 · In Clear Light'
+assert meta['edition'] in ('Reading 16.2 · In Clear Light','Reading 16.3 · In Clear Light')
 journal=tree/'cawmmunity.tech'
 assert hashlib.sha256((journal/'dist/server/index.js').read_bytes()).hexdigest()==next(s['worker'] for s in meta['sites'] if s['domain']=='cawmmunity.tech')
 report.parent.mkdir(parents=True,exist_ok=True)

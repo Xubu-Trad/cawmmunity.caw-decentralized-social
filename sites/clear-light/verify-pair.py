@@ -28,7 +28,11 @@ target,final=release(c)
 assert old.keys()==candidate.keys()==final.keys()
 assert baseline['revision']=='49e7332144fea980f93c2a1ed4c06ce95894c1fc' and baseline['inventory']=='ab11eaa92d446f7fbc8d7082f9833c2bb1e645d224f39b1e845049ed83a71592'
 assert re.fullmatch('[0-9a-f]{40}',target['revision']) and preview['revision']=='preview'
-assert target['edition']==preview['edition']=='Reading 16.2 · In Clear Light'
+assert target['edition']==preview['edition'] and target['edition'] in ('Reading 16.2 · In Clear Light','Reading 16.3 · In Clear Light')
+start=target['edition']=='Reading 16.3 · In Clear Light'
+if start:
+    styles+=b'\n'+pathlib.Path(__file__).with_name('start.css').read_bytes().replace(b'\r\n',b'\n')
+scripts=["i-tools.js","i-veil.js","i-scenes.js","i-social.js","i-intro.js","i-journal.js","i-motion.js","edition.js","reading.js"] if start else ['i-social.js']
 for m in [target,preview]:
     assert m['publicTransactions'] is False and m['translations']=='draft'
     assert sorted((i['domain'],i['database']) for i in m['sites'])==[('cawmmunity.codes',False),('cawmmunity.tech',True)]
@@ -40,7 +44,10 @@ for site in target['sites']:
     pages={d+'/index.html',d+'/'+cross}
     script=d+'/i-social.js'
     names={k for k in final if k.startswith(d+'/')}
-    assert {k for k in names if old[k]!=final[k]}==pages|{script,d+'/reading.css'}
+    changes=pages|{d+'/'+n for n in scripts}|{d+'/reading.css'}
+    assert {k for k in names if old[k]!=final[k]}==changes
+    for m in [target,preview]:
+        assert changes=={k for k in m['changed'] if k.startswith(d+'/')}
     assert {k for k in names if candidate[k]!=final[k]}==pages
     for k in pages:
         for p,meta in [(a,baseline),(b,preview)]:
@@ -50,8 +57,8 @@ for site in target['sites']:
     assert all(sha(a/d/k)==sha(b/d/k)==sha(c/d/k) for k in essential)
     assert old[script]!=candidate[script]==final[script]
     assert file(c/d/'public/reading.css')==file(a/d/'public/reading.css')+b'\n'+styles
-    assert final[script]=='0b890ad7a88107221f7ac2404d3a4ec9ecd244f949e903c93336b110a962d50e'
-    report['sites'].append({'domain':d,'client':final[script],'worker':site['worker'],'assets':len(names),'changed':sorted(pages|{script,d+'/reading.css'}),'onlyReleaseStampDiffersFromPreview':True,'unchangedInfrastructure':essential,'styling':final[d+'/reading.css']})
+    assert final[script]==('ecd156b1d9deac076584cdfbd1375c2c5ca9e7a72c71cc09ca211d0b8a31fca5' if start else '0b890ad7a88107221f7ac2404d3a4ec9ecd244f949e903c93336b110a962d50e')
+    report['sites'].append({'domain':d,'client':final[script],'worker':site['worker'],'assets':len(names),'changed':sorted(changes),'onlyReleaseStampDiffersFromPreview':True,'unchangedInfrastructure':essential,'styling':final[d+'/reading.css']})
 assert len({v['client'] for v in report['sites']})==1
 report['complete']=True
 with out.open('x',encoding='utf8') as f: json.dump(report,f,indent=2);f.write('\n')

@@ -30,27 +30,56 @@ def wait_return(page):
           hud:document.querySelector('dialog[open]')?.className,commons:!!document.querySelector('.commons'),
           profile:location.hash==='#journal/profile',events:window.navEvents})"""),flush=True)
         raise
+if not __debug__:
+    raise RuntimeError('Assertions must be enabled')
+# The ordinary run fails at the first refused invitation. In the separate
+# user journey, one visible restart is allowed after proving the previous
+# request is dead. Never alter the clocks, markers or response here.
+manual=os.getenv('CAW_CONFIRM_RESTART','0')
+assert manual in ('0','1')
 def login(page,name):
     page.bring_to_front()
     page.wait_for_function("!document.hidden")
     page.goto(origin+'/#journal/profile')
     guest(page)
-    page.locator('.commons a[href^="/signin-with-chatgpt"]').first.click()
-    page.get_by_text(name,exact=True).click()
-    wait_return(page)
-    assert not page.locator('.profile-editor,#ink,[data-act=export],[href^="/signout-with-chatgpt"]').count()
-    assert 'journal-entry' not in page.url
-    assert not page.evaluate("()=>sessionStorage.getItem('caw.journal.return.2')||sessionStorage.getItem('caw.journal.choice.1')")
-    page.wait_for_function("!document.hidden")
-    page.locator('[data-local-continue]').click()
+    button=page.locator('.commons a[href^="/signin-with-chatgpt"]').first
+    retry='dialog[data-sign-in-retry][open]'
+    entries=[]
+    def inspect(req):
+        if req.url.startswith(origin+'/api/flock') and req.headers.get('x-caw-view')=='enter':
+            entries.append(1)
+    page.on('request',inspect)
     try:
-        page.locator('#pen-name').wait_for()
-    except Exception:
-        print('return state',page.evaluate("""()=>({visible:!document.hidden,
-          guest:!!document.querySelector('.guest'),pending:!!document.querySelector('[data-local-choice]'),
-          masked:document.documentElement.hasAttribute('data-caw-check'),editor:!!document.querySelector('#pen-name'),
-          offline:!!document.querySelector('.reader-note[role=alert]'),profile:location.hash==='#journal/profile'})"""))
-        raise
+        for attempt in range(2):
+            button.click()
+            page.get_by_text(name,exact=True).click()
+            page.locator(retry+', [data-local-continue]').first.wait_for(timeout=27000)
+            assert not page.locator('.profile-editor,#ink,[data-act=export],[href^="/signout-with-chatgpt"]').count()
+            assert 'journal-entry' not in page.url
+            assert not page.evaluate("()=>sessionStorage.getItem('caw.journal.return.2')||sessionStorage.getItem('caw.journal.choice.1')")
+            assert not entries
+            page.wait_for_function("!document.hidden")
+            stage='arrival'
+            if not page.locator(retry).count():
+                wait_return(page)
+                page.locator('[data-local-continue]').click()
+                page.locator('#pen-name, '+retry).first.wait_for()
+                stage='confirmation'
+            if not page.locator(retry).count():
+                page.locator('#pen-name').wait_for()
+                assert len(entries)==1
+                break
+            guest(page)
+            assert not entries and not page.locator('[data-local-continue]').count()
+            result['refusals'].append(dict(stage=stage,checks=len(tests),entries=len(entries)))
+            print('Time refusal',stage,'after',len(tests),'checks. Guest only. Zero entry requests.',flush=True)
+            assert manual=='1' and attempt==0,'First attempt needed a visible restart'
+            result['restarts']+=1
+            button=page.locator(retry+' a[href^="/signin-with-chatgpt"]')
+        else:
+            raise AssertionError('No valid confirmation')
+    finally:
+        page.remove_listener('request',inspect)
     if name not in ('inkstone','riverbell'):
         assert page.locator('#pen-name').input_value()==name
         page.locator('[data-act=export]').wait_for()
@@ -287,7 +316,7 @@ with sync_playwright() as p:
         width,height={'chromium':(1440,900),'webkit':(390,844),'firefox':(820,1180)}[engine]
         br=getattr(p,engine).launch(executable_path=os.getenv('CAW_'+engine.upper()+'_BIN'))
         tests=[]
-        result={'browser':engine,'version':br.version,'width':width,'height':height,'checks':tests,'ok':False}
+        result={'browser':engine,'version':br.version,'width':width,'height':height,'checks':tests,'ok':False,'allowRestart':manual=='1','restarts':0,'refusals':[]}
         report['tests'].append(result)
         try:
             check_engine(br,engine,width,height)

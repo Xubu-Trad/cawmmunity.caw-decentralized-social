@@ -10,7 +10,7 @@ out=Path(sys.argv[2]).resolve()
 engines=sys.argv[3:] or ['chromium','webkit','firefox']
 if out.exists() or not engines or not __debug__: raise ValueError('Use a fresh report and active checks')
 meta=json.loads((release/'release.json').read_text())
-assert meta['edition'] in ('Reading 16 · In Clear Light','Reading 16.1 · In Clear Light','Reading 16.2 · In Clear Light')
+assert meta['edition'] in ('Reading 16 · In Clear Light','Reading 16.1 · In Clear Light','Reading 16.2 · In Clear Light','Reading 16.3 · In Clear Light')
 report=dict(source=meta['revision'],edition=meta['edition'],scope='Local fictional guests and delayed public feed. Mobile dimensions only.',cases=[],complete=False)
 out.parent.mkdir(exist_ok=True,parents=True)
 def flush(): out.write_text(json.dumps(report,indent=2)+'\n')

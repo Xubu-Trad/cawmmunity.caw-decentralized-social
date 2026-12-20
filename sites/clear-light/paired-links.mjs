@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const [bundle,out,...channels]=process.argv.slice(2);
 const {stamp,revision,edition}=JSON.parse(readFileSync(join(bundle,'release.json')));
-assert(/^[a-f0-9]{40}$/.test(revision)&&['Reading 16.1 · In Clear Light','Reading 16.2 · In Clear Light'].includes(edition)&&stamp===edition+' · '+revision.slice(0,10)+' · '+(edition.startsWith('Reading 16.2 ')?'2026-12-20':'2026-12-18'));
+assert(/^[a-f0-9]{40}$/.test(revision)&&['Reading 16.1 · In Clear Light','Reading 16.2 · In Clear Light','Reading 16.3 · In Clear Light'].includes(edition)&&stamp===edition+' · '+revision.slice(0,10)+' · '+(/^Reading 16\.[23] /.test(edition)?'2026-12-20':'2026-12-18'));
 assert(channels.length);
 const result={stamp,scope:'Read-only illustrated links. Empty local profiles, no provider sign-in or physical device.',checks:[],complete:false};
 const save=()=>writeFileSync(out,JSON.stringify(result,null,2)+'\n');

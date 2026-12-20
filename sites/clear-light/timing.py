@@ -14,7 +14,7 @@ release,out=map(Path,sys.argv[1:3])
 meta=json.loads((release/'release.json').read_text())
 out.mkdir(parents=True,exist_ok=False)
 prior=meta['edition']=='Reading 16.1 · In Clear Light'
-assert prior or meta['edition']=='Reading 16.2 · In Clear Light'
+assert prior or meta['edition'] in ('Reading 16.2 · In Clear Light','Reading 16.3 · In Clear Light')
 report={'stamp':meta['stamp'],'scope':'Two scripted clocks, fictional host, local browsers only. No live account or hardware claim.','baseline':prior,'browsers':[],'complete':False}
 
 def save():
