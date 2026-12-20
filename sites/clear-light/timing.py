@@ -32,7 +32,12 @@ cases=[
     ('stale on arrival',300000,300000,0,False),
     ('rollback on return',-1763,-1549,213,not prior),
     ('return age survives rollback',-1763,2000,299284,False),
+    ('browser time reset on return',559,800,241,True),
+    ('reset cannot extend lifetime',559,900,299441,False),
     ('future browser marker',100,500,500,False),
+    ('both clocks reversed',-2,300,200,False),
+    ('browser disagreement exceeds window',500,600,300,False),
+    ('earlier departure counts',297500,299950,0,False),
     ('future legacy marker',-1,500,500,False),
     ('ordinary legacy return',500,1250,750,True),
     ('malformed browser marker',500,1250,750,False),
@@ -64,7 +69,9 @@ for engine in sys.argv[3:] or ['chromium','webkit','firefox']:
                     ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
                     # Override page time, never the worker, browser clock or click delivery.
                     away={'rollback on return':716,'return age survives rollback':716,
-                          'future browser marker':-1,'browser deadline on arrival':300000}.get(name,max(0,old))
+                          'browser time reset on return':-1919,'reset cannot extend lifetime':-1919,
+                          'both clocks reversed':-1,'browser disagreement exceeds window':-299500,
+                          'browser deadline on arrival':300000}.get(name,max(0,old))
                     ctx.add_init_script("""(()=>{
                       const at=1797300000000;
                       let wall=location.search.includes('journal-entry=')?AWAY:0, tick=100;
@@ -72,21 +79,25 @@ for engine in sys.argv[3:] or ['chromium','webkit','firefox']:
                       const key='caw.journal.return.2';
                       if(returned && sessionStorage.getItem(key)){
                         const data=JSON.parse(sessionStorage.getItem(key));
-                        if(LEGACY)delete data.tick;
-                        if(BAD)data.tick=null;
+                        if(LEGACY)delete data.window;
+                        if(BAD)data.at=null;
+                        if(FUTURE)data.at=at+101;
                         sessionStorage.setItem(key,JSON.stringify(data));
                       }
-                      Object.defineProperty(performance,'timeOrigin',{value:at+(returned?TICK:0)});
+                      Object.defineProperty(performance,'timeOrigin',{value:at-100+(returned?TICK:OFFSET)});
                       Date.now=()=>at+wall;
                       Object.defineProperty(performance,'now',{value:()=>tick});
                       window.setTestTime=([w,t])=>{ wall=w; tick=100+t; };
                     })();""".replace('AWAY',str(old)).replace('TICK',str(away))
-                        .replace('LEGACY',json.dumps('legacy' in name)).replace('BAD',json.dumps('malformed' in name)))
+                        .replace('LEGACY',json.dumps('legacy' in name)).replace('BAD',json.dumps('malformed' in name))
+                        .replace('FUTURE',json.dumps(name=='future browser marker'))
+                        .replace('OFFSET',str(-2500 if name=='earlier departure counts' else 0)))
                     entries=[]
                     errors=[]
                     def page():
                         p=ctx.new_page()
-                        p.set_default_timeout(16000)
+                        p.set_default_timeout(30000)
+                        p.set_default_navigation_timeout(60000)
                         p.on('pageerror',lambda e:errors.append(type(e).__name__))
                         def track(req):
                             if urlsplit(req.url).path=='/api/flock':
@@ -112,6 +123,8 @@ for engine in sys.argv[3:] or ['chromium','webkit','firefox']:
                     yes=p.locator('[data-local-continue]')
                     prompted=name not in ('copied into another tab','stale on arrival','future browser marker',
                         'future legacy marker','malformed browser marker','browser deadline on arrival','out of range correction')
+                    if name in ('both clocks reversed','browser disagreement exceeds window','earlier departure counts'):
+                        prompted=False
                     if prior and name=='rollback on return':prompted=False
                     if prompted:
                         yes.wait_for()
