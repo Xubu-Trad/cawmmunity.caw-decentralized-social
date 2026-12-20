@@ -1,0 +1,245 @@
+{
+  "scope": "Local Worker. One opaque Japanese label on Vale. No device or full accessibility claim.",
+  "source": "49e7332144fea980f93c2a1ed4c06ce95894c1fc",
+  "stamp": "Reading 16.1 · In Clear Light · 49e7332144 · 2026-12-18",
+  "label": "gate.changes",
+  "text": "変更点",
+  "coverage": 96,
+  "widthBoundary": 800,
+  "sheet": {
+    "codes": "e6aac7d637aab5d010cc0b60d0f55be9f461cdb5592858757d8686f6b6fbe799",
+    "tech": "e6aac7d637aab5d010cc0b60d0f55be9f461cdb5592858757d8686f6b6fbe799"
+  },
+  "results": [
+    {
+      "site": "tech",
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "width": 800,
+      "visible": true,
+      "fixed": true,
+      "edges": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "overflow": 0,
+      "shade": false,
+      "minimum": 16.70272,
+      "below": 0,
+      "samples": 226
+    },
+    {
+      "site": "tech",
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "width": 801,
+      "visible": true,
+      "fixed": true,
+      "edges": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "overflow": 0,
+      "shade": true,
+      "minimum": 8.08363,
+      "below": 0,
+      "samples": 321
+    },
+    {
+      "site": "codes",
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "width": 800,
+      "visible": true,
+      "fixed": true,
+      "edges": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "overflow": 0,
+      "shade": false,
+      "minimum": 16.70272,
+      "below": 0,
+      "samples": 226
+    },
+    {
+      "site": "codes",
+      "engine": "chromium",
+      "version": "145.0.7632.6",
+      "width": 801,
+      "visible": true,
+      "fixed": true,
+      "edges": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "overflow": 0,
+      "shade": true,
+      "minimum": 9.43074,
+      "below": 0,
+      "samples": 321
+    },
+    {
+      "site": "tech",
+      "engine": "webkit",
+      "version": "26.0",
+      "width": 800,
+      "visible": true,
+      "fixed": true,
+      "edges": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "overflow": 0,
+      "shade": false,
+      "minimum": 16.70272,
+      "below": 0,
+      "samples": 282
+    },
+    {
+      "site": "tech",
+      "engine": "webkit",
+      "version": "26.0",
+      "width": 801,
+      "visible": true,
+      "fixed": true,
+      "edges": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "overflow": 0,
+      "shade": true,
+      "minimum": 8.05044,
+      "below": 0,
+      "samples": 299
+    },
+    {
+      "site": "codes",
+      "engine": "webkit",
+      "version": "26.0",
+      "width": 800,
+      "visible": true,
+      "fixed": true,
+      "edges": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "overflow": 0,
+      "shade": false,
+      "minimum": 16.70272,
+      "below": 0,
+      "samples": 282
+    },
+    {
+      "site": "codes",
+      "engine": "webkit",
+      "version": "26.0",
+      "width": 801,
+      "visible": true,
+      "fixed": true,
+      "edges": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "overflow": 0,
+      "shade": true,
+      "minimum": 10.06982,
+      "below": 0,
+      "samples": 314
+    },
+    {
+      "site": "tech",
+      "engine": "firefox",
+      "version": "146.0.1",
+      "width": 800,
+      "visible": true,
+      "fixed": true,
+      "edges": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "overflow": 0,
+      "shade": false,
+      "minimum": 16.70272,
+      "below": 0,
+      "samples": 205
+    },
+    {
+      "site": "tech",
+      "engine": "firefox",
+      "version": "146.0.1",
+      "width": 801,
+      "visible": true,
+      "fixed": true,
+      "edges": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "overflow": 0,
+      "shade": true,
+      "minimum": 8.074,
+      "below": 0,
+      "samples": 235
+    },
+    {
+      "site": "codes",
+      "engine": "firefox",
+      "version": "146.0.1",
+      "width": 800,
+      "visible": true,
+      "fixed": true,
+      "edges": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "overflow": 0,
+      "shade": false,
+      "minimum": 16.70272,
+      "below": 0,
+      "samples": 205
+    },
+    {
+      "site": "codes",
+      "engine": "firefox",
+      "version": "146.0.1",
+      "width": 801,
+      "visible": true,
+      "fixed": true,
+      "edges": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "overflow": 0,
+      "shade": true,
+      "minimum": 10.06982,
+      "below": 0,
+      "samples": 235
+    }
+  ],
+  "errors": [],
+  "complete": true
+}

@@ -134,7 +134,7 @@ table=np.where(table<=.04045,table/12.92,((table+.055)/1.055)**2.4)
 def lum(rgb):return table[rgb]@weights
 
 
-def inspect(page):
+def inspect(page,*,label=None):
     records=page.evaluate(layout)
     buffers=[]
     for color in ('transparent','black','white'):
@@ -172,6 +172,9 @@ def inspect(page):
             below=int((factors<limit).sum()),samples=len(z),rect=[x,y,e,b],fill=r['fill']))
     assert observations and any(r['samples']>10 for r in observations),(len(records),records[:2],skipped,int(mask.sum()))
     low=[r for r in observations if r['below']]
+    if label is not None:
+        selected=[r for r in observations if r['tag']==label]
+        return dict(segments=selected,skipped=[why for why,group in skipped.items() if label in group])
     return {'measuredRuns':len(observations),'pixels':sum(x['samples'] for x in observations),
             'min':min(x['smallest'] for x in observations),'review':low,
             'skipped':{k:sorted(set(v)) for k,v in skipped.items()}}
@@ -191,7 +194,7 @@ if __name__=='__main__':
     p.add_argument('--presets',nargs='+',choices=presets,default=presets)
     args=p.parse_args()
     pair=json.loads((args.release/'release.json').read_text())
-    assert pair['edition'] in ('Reading 15 · The Outer Frame','Reading 16 · In Clear Light','Reading 16.1 · In Clear Light')
+    assert pair['edition'] in ('Reading 15 · The Outer Frame','Reading 16 · In Clear Light','Reading 16.1 · In Clear Light','Reading 16.2 · In Clear Light')
     pins={r['domain'].split('.')[-1]:r['worker'] for r in pair['sites']}
     assert len(pins)==2
     assert all(300<=w<=2560 for w in args.widths)
