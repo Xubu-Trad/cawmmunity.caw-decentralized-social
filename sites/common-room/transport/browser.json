@@ -1,0 +1,110 @@
+{
+  "at": "2026-12-20T21:16:48.186869+00:00",
+  "minimum": 86400,
+  "tests": [
+    {
+      "site": "codes",
+      "engine": "webkit",
+      "version": "26.0",
+      "profile": [
+        390,
+        844
+      ],
+      "errors": [],
+      "reading": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20",
+      "responses": {
+        "document": 1,
+        "stylesheet": 9,
+        "script": 8,
+        "image": 3,
+        "font": 3
+      },
+      "maxAges": {
+        "86400": 24
+      },
+      "missingOrShort": {},
+      "statuses": {
+        "200": 24
+      }
+    },
+    {
+      "site": "tech",
+      "engine": "webkit",
+      "version": "26.0",
+      "profile": [
+        390,
+        844
+      ],
+      "errors": [],
+      "reading": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20",
+      "guestOnly": true,
+      "responses": {
+        "document": 1,
+        "stylesheet": 12,
+        "script": 13,
+        "image": 4,
+        "font": 3,
+        "api": 1
+      },
+      "maxAges": {
+        "86400": 34
+      },
+      "missingOrShort": {},
+      "statuses": {
+        "200": 34
+      }
+    },
+    {
+      "site": "codes",
+      "engine": "firefox",
+      "version": "146.0.1",
+      "profile": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "reading": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20",
+      "responses": {
+        "document": 1,
+        "script": 8,
+        "stylesheet": 9,
+        "image": 4,
+        "font": 3
+      },
+      "maxAges": {
+        "86400": 25
+      },
+      "missingOrShort": {},
+      "statuses": {
+        "200": 25
+      }
+    },
+    {
+      "site": "tech",
+      "engine": "firefox",
+      "version": "146.0.1",
+      "profile": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "reading": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20",
+      "guestOnly": true,
+      "responses": {
+        "document": 1,
+        "stylesheet": 12,
+        "script": 13,
+        "image": 5,
+        "font": 3,
+        "api": 1
+      },
+      "maxAges": {
+        "86400": 35
+      },
+      "missingOrShort": {},
+      "statuses": {
+        "200": 35
+      }
+    }
+  ]
+}
