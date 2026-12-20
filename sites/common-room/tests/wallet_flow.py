@@ -93,6 +93,22 @@ def run(base,b,engine,w,h):
         check('0 tCAW' in p.inner_text('.coin-account .coin-row:nth-child(2)'),'Unstake, then withdraw all')
         raw=export();rows=json.loads(raw)
         assert rows[0]=='caw.practice.actions/1'
+        # The reader only receives bytes written by this fictional session.
+        reader=Path(__file__).resolve().parent.parent/'offline'/'reader.py'
+        offline=subprocess.run([sys.executable,'-I','-B',str(reader),'--statement'],
+             input=raw,capture_output=True,timeout=15,env={})
+        check(offline.returncode==0 and not offline.stderr,'External reader accepts the actual browser export')
+        summary=json.loads(offline.stdout)
+        independent=p.evaluate("""raw=>JSON.parse(JSON.stringify(
+              CAWPractice.replay(CAWPractice.decode(raw)),(_,v)=>typeof v==='bigint'?String(v):v))""",raw.decode())
+        check(summary==independent,'Independent Python calculation matches every wallet and history field')
+        unit=10**18
+        recovered=next(a for a in summary['accounts'] if a['name']=='nightjar')
+        check(recovered['owner']=='B' and recovered['epoch']==2 and
+              summary['posts'][-1]['writer']=='A' and summary['posts'][-1]['body']==example and
+              recovered['stake']==recovered['credit']=='0' and
+              summary['journal'][-1]['amount']==str(106800*unit) and
+              summary['vault']==str(133200*unit),'Check writer, owner, withdrawal and conserved vault without the site')
         check(len(rows[1])==17,'Only the 17 local actions are exported')
         stale=rows[1][:]
         stale[-1]=['withdraw','A','nightjar',1,'1']
@@ -105,7 +121,10 @@ def run(base,b,engine,w,h):
         check(p.evaluate("()=>[localStorage,sessionStorage].every(s=>!JSON.stringify(s).includes('lantern is lit'))"),'Practice text absent from browser storage')
         click('close')
         p.locator('#trial').wait_for(state='hidden')
-        check(not p.url.endswith('#wallet'),'Escape or close returns to the site')
+        # Dialog close is a queued event. A hidden element alone can precede
+        # the URL and focus restoration. Wait for both before inspecting them.
+        until(p,"location.hash!=='#wallet' && document.activeElement===document.querySelector('#seal summary')",timeout=4)
+        check(not p.url.endswith('#wallet'),'Return to Explore and restore focus')
         assert not errors,errors
         ctx.close()
         errors=[];ctx,p=fresh(b,engine,w,h,base,errors,allow_downloads=True)
@@ -120,6 +139,8 @@ def run(base,b,engine,w,h):
         p.locator('.coin-log .coin-receipt').first.wait_for()
         check(p.locator('.coin-log .coin-receipt').count()==17,'Visible complete history')
         p.keyboard.press('Escape');p.locator('#trial').wait_for(state='hidden')
+        until(p,"location.hash!=='#wallet'",timeout=4)
+        check(not p.url.endswith('#wallet'),'Escape restores the base URL for a direct visit')
         check(not errors,'No browser errors')
         info['ok']=True
     except Exception:

@@ -1,0 +1,705 @@
+{
+  "version": "Reading 17 · The Common Room · 033a9d4811 · 2026-12-20",
+  "source": "033a9d481109141e79149080a5635ca8852fe98a",
+  "publicRebuild": "586b139f276ab690f94b1c53fec321c320c6fbfc",
+  "verifiedFiles": 254,
+  "previousSource": "7bb0e68d9815c4b6fa3bcd72a30b20ee5ce255c9",
+  "domain": {
+    "codes": {
+      "url": "https://cawmmunity.codes/",
+      "version": 38,
+      "audience": "public",
+      "serviceRevision": "be49af7614c68d3f4c2c2ec2880c7bd57112f47b",
+      "serviceStatus": "succeeded",
+      "updatedUTC": "2026-12-20T15:19:37.307812+00:00",
+      "rollback": 37,
+      "previousWorker": "bf65636f969c6338ddb172276372451764a5beadf53ed6d904c4908d5468214d",
+      "worker": "5794931481add0fadf24c2ad795a6119ea05a3ed90c0effea5bd6e3b42521ebd",
+      "bytes": 33131802,
+      "staticChecks": {
+        "get": 173,
+        "head": 173
+      },
+      "screens": [
+        {
+          "profile": "phone",
+          "engine": "webkit",
+          "version": "26.0",
+          "utc": "2026-12-20T15:20:58.035918+00:00",
+          "checks": 13,
+          "dims": [
+            390,
+            844
+          ],
+          "frame": [
+            3,
+            3,
+            387,
+            841
+          ],
+          "overflow": 0,
+          "uncachedGuestReads": 0
+        },
+        {
+          "profile": "tablet",
+          "engine": "webkit",
+          "version": "26.0",
+          "utc": "2026-12-20T15:21:28.674830+00:00",
+          "checks": 13,
+          "dims": [
+            820,
+            1180
+          ],
+          "frame": [
+            3,
+            3,
+            817,
+            1177
+          ],
+          "overflow": 0,
+          "uncachedGuestReads": 0
+        },
+        {
+          "profile": "desktop",
+          "engine": "firefox",
+          "version": "146.0.1",
+          "utc": "2026-12-20T15:24:13.604857+00:00",
+          "checks": 14,
+          "dims": [
+            1440,
+            900
+          ],
+          "frame": [
+            3,
+            3,
+            1437,
+            897
+          ],
+          "overflow": 0,
+          "uncachedGuestReads": 0
+        },
+        {
+          "profile": "android",
+          "engine": "chromium",
+          "version": "145.0.7632.6",
+          "utc": "2026-12-20T15:21:43.361657+00:00",
+          "checks": 13,
+          "dims": [
+            412,
+            915
+          ],
+          "frame": [
+            3,
+            3,
+            409,
+            912
+          ],
+          "overflow": 0,
+          "uncachedGuestReads": 0
+        },
+        {
+          "profile": "laptop",
+          "engine": "chromium",
+          "version": "145.0.7632.6",
+          "utc": "2026-12-20T15:22:08.293595+00:00",
+          "checks": 13,
+          "dims": [
+            1366,
+            768
+          ],
+          "frame": [
+            3,
+            3,
+            1363,
+            765
+          ],
+          "overflow": 0,
+          "uncachedGuestReads": 0
+        }
+      ],
+      "matchedPublicSha256": {
+        "public/i18n.js": "cdc9a51f56426021be2650ab88eb78b8ce15a6d5e9a0780347673667c59de033",
+        "public/room.js": "a2c72040b4e693f7df66e0b97d9879424e62de06e8ab7f71c0f0b3000d656a03",
+        "public/room.css": "ca3213fcff5048c13f60438a2bccc05b8fdded057091eb02e18ce32cf7c0cc7d",
+        "public/wallet.js": "2230fb2d4ebde94e43d216f74f97d1269260bcf5e774c5adb5d48a66ea779c19",
+        "public/practice.js": "75c7177080806f3c82858f39d0b684853062760e248d9298d4ecc78908e7f03e",
+        "public/i-tools.js": "647225f96ca085b77fabf3929767d026db39d7f2e0af1196e413ea759711e439",
+        "public/i-social.js": "772476711bc0c28d616fbc20b0c2a92fa36e95c271c91297a9e21cf67e58a049",
+        "public/i-journal.js": "44517ba029c16eda5a67f91423836f1cd750a4eab7026765f51bf5ad70d1efdc",
+        "public/i-veil.js": "96ae9ee218891f837855aa13c351a8aead8a1a23b21fb74a46a6eee12dda1d88",
+        "public/reading.js": "68aff492a6944dce33ff77df13432ef58d9f134bd07e348d00221aa233374252",
+        "public/i-intro.js": "5b497bd5ed5c15a68efa70efea813a0c80dfaf1b4e987eeca184d9c1280aa826",
+        "public/codes-dream.webp": "73e3932e68907c0538b575292678162ffe051efabd3a3c3fdabd8583485bbda6",
+        "public/codes-eileen.webp": "e25a4f8376a57be545e3689a82b17230c71d4ab674bf3de4486667517487b838",
+        "public/codes-enkidu.webp": "efb870461fedcf533d23a3a7ac1779b2ed5fccb94f16e707edb713beab6a8d62",
+        "public/codes-gilgamesh.webp": "8fab04d19cce2317f5aa80b0d3f387375e7f4f1f4eef63121513c42d879c37a3",
+        "public/codes-hunter.webp": "0088ecc94a05225c905b930790469466c59a6051bb8e62ea507871cd5ab1ea19",
+        "public/codes-king.webp": "94bc3a1ce6ab721aafa6d66fd8230df2750968ee544997bce08cd26312a1c733"
+      }
+    },
+    "tech": {
+      "url": "https://cawmmunity.tech/",
+      "version": 35,
+      "audience": "public",
+      "serviceRevision": "bf6e934ae7bbc32e072a6ac071e76f5d280af0df",
+      "serviceStatus": "succeeded",
+      "updatedUTC": "2026-12-20T15:21:23.446325+00:00",
+      "rollback": 34,
+      "previousWorker": "bde39fbefc70d4f2c4085b18aeaff1297d117936a19dfb444e1cddf1201c316a",
+      "worker": "aed0bd105d10578501642c3093bb80dcfe6a61f131158fed24683502635e5d16",
+      "bytes": 33073984,
+      "staticChecks": {
+        "get": 173,
+        "head": 173
+      },
+      "screens": [
+        {
+          "profile": "phone",
+          "engine": "webkit",
+          "version": "26.0",
+          "utc": "2026-12-20T15:24:35.125855+00:00",
+          "checks": 21,
+          "dims": [
+            390,
+            844
+          ],
+          "frame": [
+            3,
+            3,
+            387,
+            841
+          ],
+          "overflow": 0,
+          "uncachedGuestReads": 2
+        },
+        {
+          "profile": "tablet",
+          "engine": "webkit",
+          "version": "26.0",
+          "utc": "2026-12-20T15:25:24.889579+00:00",
+          "checks": 21,
+          "dims": [
+            820,
+            1180
+          ],
+          "frame": [
+            3,
+            3,
+            817,
+            1177
+          ],
+          "overflow": 0,
+          "uncachedGuestReads": 2
+        },
+        {
+          "profile": "desktop",
+          "engine": "firefox",
+          "version": "146.0.1",
+          "utc": "2026-12-20T15:25:07.865966+00:00",
+          "checks": 22,
+          "dims": [
+            1440,
+            900
+          ],
+          "frame": [
+            3,
+            3,
+            1437,
+            897
+          ],
+          "overflow": 0,
+          "uncachedGuestReads": 2
+        },
+        {
+          "profile": "android",
+          "engine": "chromium",
+          "version": "145.0.7632.6",
+          "utc": "2026-12-20T15:25:39.875118+00:00",
+          "checks": 21,
+          "dims": [
+            412,
+            915
+          ],
+          "frame": [
+            3,
+            3,
+            409,
+            912
+          ],
+          "overflow": 0,
+          "uncachedGuestReads": 2
+        },
+        {
+          "profile": "laptop",
+          "engine": "chromium",
+          "version": "145.0.7632.6",
+          "utc": "2026-12-20T15:25:55.724972+00:00",
+          "checks": 21,
+          "dims": [
+            1366,
+            768
+          ],
+          "frame": [
+            3,
+            3,
+            1363,
+            765
+          ],
+          "overflow": 0,
+          "uncachedGuestReads": 2
+        }
+      ],
+      "matchedPublicSha256": {
+        "public/i18n.js": "cdc9a51f56426021be2650ab88eb78b8ce15a6d5e9a0780347673667c59de033",
+        "public/room.js": "a2c72040b4e693f7df66e0b97d9879424e62de06e8ab7f71c0f0b3000d656a03",
+        "public/room.css": "ca3213fcff5048c13f60438a2bccc05b8fdded057091eb02e18ce32cf7c0cc7d",
+        "public/wallet.js": "2230fb2d4ebde94e43d216f74f97d1269260bcf5e774c5adb5d48a66ea779c19",
+        "public/practice.js": "75c7177080806f3c82858f39d0b684853062760e248d9298d4ecc78908e7f03e",
+        "public/i-tools.js": "647225f96ca085b77fabf3929767d026db39d7f2e0af1196e413ea759711e439",
+        "public/i-social.js": "772476711bc0c28d616fbc20b0c2a92fa36e95c271c91297a9e21cf67e58a049",
+        "public/i-journal.js": "44517ba029c16eda5a67f91423836f1cd750a4eab7026765f51bf5ad70d1efdc",
+        "public/i-veil.js": "96ae9ee218891f837855aa13c351a8aead8a1a23b21fb74a46a6eee12dda1d88",
+        "public/reading.js": "68aff492a6944dce33ff77df13432ef58d9f134bd07e348d00221aa233374252",
+        "public/i-intro.js": "5b497bd5ed5c15a68efa70efea813a0c80dfaf1b4e987eeca184d9c1280aa826",
+        "public/tech-dream.webp": "7c0cf83cb056c8138c21500e44a32b5aec87584f157202955dd00b97ed88a81f",
+        "public/tech-eileen.webp": "35dc5ba84be3938d6ad08ce801c8f8234e8d54f7f6aed383ccb37b7ba884f747",
+        "public/tech-enkidu.webp": "b3735871745e3570a669ef5027b968a09d557d31f1a75cd1432c12bb79762b27",
+        "public/tech-gilgamesh.webp": "34a81a5b9fe1f31e43d364250da07cd35d08f0f595d731f58db84fbe405ab666",
+        "public/tech-hunter.webp": "d78f8a39b61f3d25ce88414095d6d483e397f83e563c272b35ac34148e1817eb",
+        "public/tech-king.webp": "da558d04e2a09fb46b6162d0d66af72369690cefb49d4d1781147dc178e1ffaa"
+      }
+    }
+  },
+  "public": {
+    "signedOutChecks": 172,
+    "windows": [
+      {
+        "browser": "chrome",
+        "version": "159.0.8154.108",
+        "initial": "codes",
+        "theme": "xubu",
+        "language": "ja",
+        "frameSizes": [
+          [
+            1536,
+            864
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            1536,
+            864
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "chrome",
+        "version": "159.0.8154.108",
+        "initial": "codes",
+        "theme": "vale",
+        "language": "fa",
+        "frameSizes": [
+          [
+            390,
+            844
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "chrome",
+        "version": "159.0.8154.108",
+        "initial": "tech",
+        "theme": "xubu",
+        "language": "ja",
+        "frameSizes": [
+          [
+            1536,
+            864
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            1536,
+            864
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "chrome",
+        "version": "159.0.8154.108",
+        "initial": "tech",
+        "theme": "vale",
+        "language": "fa",
+        "frameSizes": [
+          [
+            390,
+            844
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "msedge",
+        "version": "159.0.4402.72",
+        "initial": "codes",
+        "theme": "xubu",
+        "language": "ja",
+        "frameSizes": [
+          [
+            1536,
+            864
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            1536,
+            864
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "msedge",
+        "version": "159.0.4402.72",
+        "initial": "codes",
+        "theme": "vale",
+        "language": "fa",
+        "frameSizes": [
+          [
+            390,
+            844
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "msedge",
+        "version": "159.0.4402.72",
+        "initial": "tech",
+        "theme": "xubu",
+        "language": "ja",
+        "frameSizes": [
+          [
+            1536,
+            864
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            1536,
+            864
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "msedge",
+        "version": "159.0.4402.72",
+        "initial": "tech",
+        "theme": "vale",
+        "language": "fa",
+        "frameSizes": [
+          [
+            390,
+            844
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "passed": true
+      }
+    ],
+    "translationAvailability": [
+      {
+        "channel": "chrome",
+        "version": "159.0.8154.108",
+        "source": "Reading 17 · The Common Room · 033a9d4811 · 2026-12-20",
+        "detector": "unavailable",
+        "samples": {
+          "ja": "downloadable",
+          "fa": "unavailable",
+          "es": "downloadable",
+          "fr": "downloadable",
+          "zh-Hans": "downloadable"
+        },
+        "exact": true,
+        "original": true
+      },
+      {
+        "channel": "msedge",
+        "version": "159.0.4402.72",
+        "source": "Reading 17 · The Common Room · 033a9d4811 · 2026-12-20",
+        "detector": "unavailable",
+        "samples": {
+          "ja": "unavailable",
+          "fa": "unavailable",
+          "es": "unavailable",
+          "fr": "unavailable",
+          "zh-Hans": "unavailable"
+        },
+        "exact": true,
+        "original": true
+      }
+    ],
+    "practiceAfterLoad": [
+      {
+        "engine": "chromium",
+        "version": "145.0.7632.6",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "mode": "public page, browser offline",
+        "checks": 45
+      },
+      {
+        "engine": "webkit",
+        "version": "26.0",
+        "dimensions": [
+          390,
+          844
+        ],
+        "mode": "public page, block all HTTP(S)",
+        "checks": 45
+      },
+      {
+        "engine": "firefox",
+        "version": "146.0.1",
+        "dimensions": [
+          820,
+          1180
+        ],
+        "mode": "public page, browser offline",
+        "checks": 45
+      }
+    ]
+  },
+  "loopback": {
+    "accountIsolation": 90,
+    "separateBrowserAccounts": 26,
+    "attachments": 42,
+    "layoutCases": 28,
+    "layoutAssertions": 478,
+    "studio": 390,
+    "locales": [
+      "en",
+      "fa",
+      "es",
+      "ja",
+      "ar",
+      "zh-Hans",
+      "zh-Hant",
+      "ko",
+      "ru",
+      "tr",
+      "pt",
+      "fr",
+      "de",
+      "it",
+      "hi",
+      "ur",
+      "bn",
+      "id",
+      "vi",
+      "th",
+      "fil",
+      "uk",
+      "nl",
+      "pl",
+      "el",
+      "he",
+      "ro",
+      "ms",
+      "sw"
+    ],
+    "localeCombinations": 174,
+    "localeAssertions": 2088,
+    "publicConversationAndTranslatorDouble": 153,
+    "pairedUpgradeAndRollback": 30,
+    "serviceAndPractice": 37,
+    "practice": [
+      {
+        "engine": "chromium",
+        "version": "145.0.7632.6",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "mode": "loopback",
+        "checks": 45
+      },
+      {
+        "engine": "webkit",
+        "version": "26.0",
+        "dimensions": [
+          390,
+          844
+        ],
+        "mode": "loopback",
+        "checks": 45
+      },
+      {
+        "engine": "firefox",
+        "version": "146.0.1",
+        "dimensions": [
+          820,
+          1180
+        ],
+        "mode": "loopback",
+        "checks": 45
+      }
+    ]
+  },
+  "excluded": {
+    "physicalSafari": true,
+    "realAccountPair": true,
+    "realFunds": true,
+    "realSignatures": true,
+    "blockchainDeployment": true,
+    "translationForArbitraryBrowsers": true,
+    "independentCustody": true
+  },
+  "issuesObserved": [
+    "WebKit offline emulation prevented local file reads. The successful WebKit wallet test blocked HTTP and HTTPS instead.",
+    "The close check now waits for the native dialog event and return focus. Earlier URL-only sampling could run too early.",
+    "First upload exceeded the hosting file budget. No deployment of the oversize build. Both published workers store compressed static bodies.",
+    "Language detection unavailable in both clean Windows test profiles. The phrasebook works offline. Pack status is capability information only."
+  ]
+}
