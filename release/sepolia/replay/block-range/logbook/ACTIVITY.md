@@ -4,6 +4,8 @@ A public name can change hands. An older post keeps its original writer. Income 
 
 [The offline reader](activity.mjs) reconstructs posts, likes, reCAWs, follows and incoming activity from the authenticated [receipt inventory](README.md). Rebuild from scratch after a history change. No API, login, database, index snapshot, transaction bodies or provider search is used. This is a private local view of public actions. It has no write path or private messages.
 
+For a second implementation, [repeat the offline read in Python](../eels/ACTIVITY.md). It derives shares immediately and compares them to the JavaScript reader at each tested point. A saved reading position resets if ownership or the earlier branch changes. Account history stays intact.
+
 ## Try the invented exercise
 
 Use Node 24 and Bash from a clean checkout. These example names and texts are invented. A private query uses standard input. Do not log real names or selections. Use separate trusted end and program pins for any real trial.

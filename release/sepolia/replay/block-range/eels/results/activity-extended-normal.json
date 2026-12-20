@@ -1,0 +1,47 @@
+{
+  "scope": "LOCAL_RECEIPT_ACTIVITY_PARITY",
+  "isolated": false,
+  "implementations": [
+    "JavaScript",
+    "Python"
+  ],
+  "oneOperator": true,
+  "accountSelectionSentToArchive": false,
+  "externalNetworkRequired": false,
+  "feeScheduleAccepted": false,
+  "writeEnabled": false,
+  "publicReleaseReady": false,
+  "transactionReplay": false,
+  "transactionAssociation": false,
+  "publicFinality": false,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "signingAuthorityRecovered": false,
+  "comparisons": [
+    {
+      "label": "published and withdrawn",
+      "points": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "matchedAccounts": 8,
+      "publicationChecks": 10,
+      "executionPostChecks": 0,
+      "cursorResets": 1,
+      "freshIncoming": 1,
+      "missingAndContradictoryRefused": 2,
+      "reverseMixedInputMatched": true,
+      "cliChecks": 0,
+      "counts": {
+        "publish": 3,
+        "like": 1,
+        "recaw": 0,
+        "follow": 0
+      },
+      "reverted": 1,
+      "differentHolderThanWriter": 0
+    }
+  ]
+}

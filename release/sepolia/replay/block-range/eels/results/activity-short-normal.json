@@ -1,0 +1,47 @@
+{
+  "scope": "LOCAL_RECEIPT_ACTIVITY_PARITY",
+  "isolated": false,
+  "implementations": [
+    "JavaScript",
+    "Python"
+  ],
+  "oneOperator": true,
+  "accountSelectionSentToArchive": false,
+  "externalNetworkRequired": false,
+  "feeScheduleAccepted": false,
+  "writeEnabled": false,
+  "publicReleaseReady": false,
+  "transactionReplay": false,
+  "transactionAssociation": false,
+  "publicFinality": false,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "signingAuthorityRecovered": false,
+  "comparisons": [
+    {
+      "label": "transfer",
+      "points": [
+        8,
+        9,
+        11,
+        12
+      ],
+      "matchedAccounts": 8,
+      "publicationChecks": 8,
+      "executionPostChecks": 0,
+      "cursorResets": 1,
+      "freshIncoming": 1,
+      "missingAndContradictoryRefused": 2,
+      "reverseMixedInputMatched": true,
+      "cliChecks": 10,
+      "counts": {
+        "publish": 2,
+        "like": 1,
+        "recaw": 0,
+        "follow": 0
+      },
+      "reverted": 1,
+      "differentHolderThanWriter": 0
+    }
+  ]
+}

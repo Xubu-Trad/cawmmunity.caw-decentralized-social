@@ -1,0 +1,86 @@
+{
+  "scope": "LOCAL_RECEIPT_ACTIVITY_PARITY",
+  "isolated": true,
+  "implementations": [
+    "JavaScript",
+    "Python"
+  ],
+  "oneOperator": true,
+  "accountSelectionSentToArchive": false,
+  "externalNetworkRequired": false,
+  "feeScheduleAccepted": false,
+  "writeEnabled": false,
+  "publicReleaseReady": false,
+  "transactionReplay": false,
+  "transactionAssociation": false,
+  "publicFinality": false,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "signingAuthorityRecovered": false,
+  "comparisons": [
+    {
+      "label": "first",
+      "points": [
+        7,
+        13,
+        17,
+        19,
+        20,
+        25,
+        97,
+        98,
+        99,
+        169,
+        170
+      ],
+      "matchedAccounts": 21,
+      "publicationChecks": 23,
+      "executionPostChecks": 23,
+      "cursorResets": 1,
+      "freshIncoming": 3,
+      "missingAndContradictoryRefused": 2,
+      "reverseMixedInputMatched": true,
+      "cliChecks": 0,
+      "counts": {
+        "publish": 3,
+        "like": 1,
+        "recaw": 1,
+        "follow": 1
+      },
+      "reverted": 2,
+      "differentHolderThanWriter": 2
+    },
+    {
+      "label": "second",
+      "points": [
+        7,
+        13,
+        17,
+        19,
+        20,
+        25,
+        97,
+        98,
+        99,
+        169,
+        170
+      ],
+      "matchedAccounts": 21,
+      "publicationChecks": 23,
+      "executionPostChecks": 23,
+      "cursorResets": 1,
+      "freshIncoming": 3,
+      "missingAndContradictoryRefused": 2,
+      "reverseMixedInputMatched": true,
+      "cliChecks": 0,
+      "counts": {
+        "publish": 3,
+        "like": 1,
+        "recaw": 1,
+        "follow": 1
+      },
+      "reverted": 2,
+      "differentHolderThanWriter": 2
+    }
+  ]
+}

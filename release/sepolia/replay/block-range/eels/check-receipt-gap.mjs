@@ -3,8 +3,8 @@
 // Aggregate comparisons take place only after the receiving side has closed.
 import {spawnSync} from 'node:child_process';
 import assert from 'node:assert/strict';
-import {existsSync,mkdtempDisposableSync,readFileSync,realpathSync,unlinkSync} from 'node:fs';
-import {join,dirname,resolve} from 'node:path';
+import {existsSync,mkdtempDisposableSync,readFileSync,unlinkSync} from 'node:fs';
+import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {tmpdir} from 'node:os';
 import {file} from '../logbook/private-files.mjs';
@@ -16,6 +16,7 @@ import {fragments} from '../logbook/fragment-fixture.mjs';
 import {fingerprint} from '../logbook/fingerprint.mjs';
 import {compare} from '../logbook/compare.mjs';
 import {transfer} from '../logbook/verify.mjs';
+import {worker} from './isolated-read.mjs';
 import {command} from '../logbook/window-limit.mjs';
 
 const here=name=>fileURLToPath(new URL(name,import.meta.url));
@@ -30,39 +31,6 @@ const run=(binary,args,cwd,status=0)=>{
   if(status)assert(!r.stdout.length&&/^INCOMPLETE/.test(r.stderr)&&!/0x|caw-salvage|Traceback/.test(r.stderr));
   return r.stdout;
 };
-
-function processForReplay(folder,isolated){
-  const exe=process.env.CAW_EELS_PYTHON,src=process.env.CAW_EELS_SOURCE;
-  const entry=here('receipt_gap.py');
-  const boot='import sys,runpy;sys.path.insert(0,sys.argv.pop(1));sys.argv=sys.argv[1:];runpy.run_path(sys.argv[0],run_name="__main__")';
-  const python=['-I','-B','-c',boot,src,entry];
-  if(!isolated)return [exe,python];
-  // Use the already reviewed virtual environment and its separate standalone
-  // interpreter, without mounting the operator's project, reference or home.
-  const runtime=dirname(dirname(realpathSync(exe))),venv=dirname(dirname(exe));
-  const folders=[runtime,venv,src];
-  for(const f of folders){
-    assert(resolve(f)===f&&f.split('/').length>3&&realpathSync(f)===f);
-    assert(!folder.startsWith(f+'/')&&!entry.startsWith(f+'/'));
-  }
-  assert(venv!==runtime&&dirname(exe)===join(venv,'bin'));
-  const allow=[runtime,join(venv,'lib'),join(venv,'pyvenv.cfg'),src,lock,folder,...['ordinary.py','independent.py','receipt_projection.py','receipt_gap.py'].map(here)];
-  const args=['--unshare-user','--unshare-net','--unshare-pid','--unshare-ipc','--unshare-uts',
-    '--die-with-parent','--new-session','--cap-drop','ALL','--clearenv',
-    '--ro-bind','/usr/lib/x86_64-linux-gnu','/lib/x86_64-linux-gnu',
-    '--ro-bind','/usr/lib64','/lib64','--proc','/proc','--dev','/dev',
-    ...allow.flatMap(p=>['--ro-bind',p,p]),'--symlink',realpathSync(exe),exe,'--remount-ro','/','--chdir',folder,exe];
-  const launcher='/usr/bin/bwrap';
-  const probe=[
-    'import os,sys',
-    'assert not os.path.exists(sys.argv[1])',
-    'assert not os.path.exists(sys.argv[2])',
-    'assert os.statvfs(".").f_flag & os.ST_RDONLY',
-    'assert [r.split(":")[0].strip() for r in open("/proc/self/net/dev").readlines()[2:]]==["lo"]'
-  ].join('\n');
-  run(launcher,[...args,'-I','-B','-c',probe,receiver,here('results/first.json')],folder);
-  return [launcher,[...args,...python]];
-}
 
 function trial(name,original,range){
   const before=reference('./results/'+name+'.json');
@@ -105,7 +73,7 @@ async function exercise(t,other,state,isolated){
     const folder=replay.path;
     const h=join(folder,'headers'),gaps=join(folder,'needed');
     put(h,prepared);put(gaps,plan);
-    const [exe,start]=processForReplay(folder,isolated);
+    const [exe,start]=worker(folder,isolated,'receipt_gap.py');
     const call=(mode,code,...parts)=>run(exe,[...start,mode,lock,'170',pins.tip,gaps,h,...parts],folder,code);
     const supply=(k,records)=>{
       const f=join(folder,k);put(f,encode(records));return f;

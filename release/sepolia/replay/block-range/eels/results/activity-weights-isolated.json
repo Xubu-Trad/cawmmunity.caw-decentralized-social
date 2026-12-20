@@ -1,0 +1,14 @@
+{
+  "scope": "SYNTHETIC_REWARD_ARITHMETIC",
+  "isolated": true,
+  "comparison": {
+    "maxActive": 46,
+    "leafSwaps": 44,
+    "rewardSpends": 38,
+    "feesExcludingMultipleNames": 380,
+    "steps": 642,
+    "names": 46,
+    "observations": 29532,
+    "sha256": "dcd0217f6ffc433728b0e6b162f9f511efb6c1b5e45e0aa30ffd6e798937a12b"
+  }
+}
