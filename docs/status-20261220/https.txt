@@ -1,0 +1,14 @@
+cawmmunity.tech
+HTTP/2 200
+strict-transport-security: max-age=86400
+cawmmunity.codes
+HTTP/2 200
+strict-transport-security: max-age=86400
+www.cawmmunity.tech
+HTTP/2 308
+location: https://cawmmunity.tech/
+strict-transport-security: max-age=86400
+www.cawmmunity.codes
+HTTP/2 308
+location: https://cawmmunity.codes/
+strict-transport-security: max-age=86400
