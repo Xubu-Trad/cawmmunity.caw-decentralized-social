@@ -1,0 +1,836 @@
+{
+  "version": "Reading 17.1 · The Common Room · ce7a67707d · 2026-12-20",
+  "source": "ce7a67707d4c0a55e417238a2f527c9374ec278c",
+  "previousSource": "033a9d481109141e79149080a5635ca8852fe98a",
+  "domain": {
+    "codes": {
+      "url": "https://cawmmunity.codes/",
+      "version": 39,
+      "audience": "public",
+      "serviceRevision": "4dbafd9dcf237ade45b44f756cc0204d3fc7a3fa",
+      "serviceStatus": "succeeded",
+      "updatedUTC": "2026-12-20T16:28:36.789988+00:00",
+      "rollback": 38,
+      "previousWorker": "5794931481add0fadf24c2ad795a6119ea05a3ed90c0effea5bd6e3b42521ebd",
+      "worker": "d871c77a58c55a314b981207a892e9106e1d64e367d7c963a0b6327dd3fe5244",
+      "bytes": 33149122,
+      "localStatic": {
+        "get": 173,
+        "head": 173
+      },
+      "publicAssetDigests": {
+        "public/i18n.js": "7932d40675ef9aeab6043870524852e3a40c21648c8cc42cf2f9a1c410138917",
+        "public/room.js": "e1a517b1d2fa22d1816c65a7f1eda86376c1c48616e37993520d2adec390135d",
+        "public/room.css": "a40c0a2d6f6a6611f288b338449b734cb1f0474879e6ae9890ca25bbba5376cc",
+        "public/wallet.js": "2230fb2d4ebde94e43d216f74f97d1269260bcf5e774c5adb5d48a66ea779c19",
+        "public/practice.js": "75c7177080806f3c82858f39d0b684853062760e248d9298d4ecc78908e7f03e",
+        "public/i-tools.js": "647225f96ca085b77fabf3929767d026db39d7f2e0af1196e413ea759711e439",
+        "public/i-social.js": "772476711bc0c28d616fbc20b0c2a92fa36e95c271c91297a9e21cf67e58a049",
+        "public/i-journal.js": "44517ba029c16eda5a67f91423836f1cd750a4eab7026765f51bf5ad70d1efdc",
+        "public/i-veil.js": "96ae9ee218891f837855aa13c351a8aead8a1a23b21fb74a46a6eee12dda1d88",
+        "public/reading.js": "68aff492a6944dce33ff77df13432ef58d9f134bd07e348d00221aa233374252",
+        "public/i-intro.js": "5b497bd5ed5c15a68efa70efea813a0c80dfaf1b4e987eeca184d9c1280aa826",
+        "public/codes-dream.webp": "73e3932e68907c0538b575292678162ffe051efabd3a3c3fdabd8583485bbda6",
+        "public/codes-eileen.webp": "e25a4f8376a57be545e3689a82b17230c71d4ab674bf3de4486667517487b838",
+        "public/codes-enkidu.webp": "efb870461fedcf533d23a3a7ac1779b2ed5fccb94f16e707edb713beab6a8d62",
+        "public/codes-gilgamesh.webp": "8fab04d19cce2317f5aa80b0d3f387375e7f4f1f4eef63121513c42d879c37a3",
+        "public/codes-hunter.webp": "0088ecc94a05225c905b930790469466c59a6051bb8e62ea507871cd5ab1ea19",
+        "public/codes-king.webp": "94bc3a1ce6ab721aafa6d66fd8230df2750968ee544997bce08cd26312a1c733"
+      },
+      "screens": [
+        {
+          "profile": "desktop",
+          "engine": "firefox",
+          "version": "146.0.1",
+          "utc": "2026-12-20T16:43:08.149584+00:00",
+          "checks": 14,
+          "dims": [
+            1440,
+            900
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              1437,
+              897
+            ],
+            "king": [
+              3,
+              3,
+              1437,
+              897
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 0
+        },
+        {
+          "profile": "phone",
+          "engine": "webkit",
+          "version": "26.0",
+          "utc": "2026-12-20T16:43:21.653548+00:00",
+          "checks": 13,
+          "dims": [
+            390,
+            844
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              387,
+              841
+            ],
+            "king": [
+              3,
+              3,
+              387,
+              841
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 0
+        },
+        {
+          "profile": "tablet",
+          "engine": "webkit",
+          "version": "26.0",
+          "utc": "2026-12-20T16:43:35.976399+00:00",
+          "checks": 13,
+          "dims": [
+            820,
+            1180
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              817,
+              1177
+            ],
+            "king": [
+              3,
+              3,
+              817,
+              1177
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 0
+        },
+        {
+          "profile": "android",
+          "engine": "chromium",
+          "version": "145.0.7632.6",
+          "utc": "2026-12-20T16:43:42.169128+00:00",
+          "checks": 13,
+          "dims": [
+            412,
+            915
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              409,
+              912
+            ],
+            "king": [
+              3,
+              3,
+              409,
+              912
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 0
+        },
+        {
+          "profile": "laptop",
+          "engine": "chromium",
+          "version": "145.0.7632.6",
+          "utc": "2026-12-20T16:43:48.873671+00:00",
+          "checks": 13,
+          "dims": [
+            1366,
+            768
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              1363,
+              765
+            ],
+            "king": [
+              3,
+              3,
+              1363,
+              765
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 0
+        }
+      ]
+    },
+    "tech": {
+      "url": "https://cawmmunity.tech/",
+      "version": 36,
+      "audience": "public",
+      "serviceRevision": "a03083d518c454d829d66dae50cba48898dee491",
+      "serviceStatus": "succeeded",
+      "updatedUTC": "2026-12-20T16:41:49.214352+00:00",
+      "rollback": 35,
+      "previousWorker": "aed0bd105d10578501642c3093bb80dcfe6a61f131158fed24683502635e5d16",
+      "worker": "97a64efb6e05e1f0258d807f845bbb3f134d6f2897e14dd522a35619cb5fc482",
+      "bytes": 33091312,
+      "localStatic": {
+        "get": 173,
+        "head": 173
+      },
+      "publicAssetDigests": {
+        "public/i18n.js": "7932d40675ef9aeab6043870524852e3a40c21648c8cc42cf2f9a1c410138917",
+        "public/room.js": "e1a517b1d2fa22d1816c65a7f1eda86376c1c48616e37993520d2adec390135d",
+        "public/room.css": "a40c0a2d6f6a6611f288b338449b734cb1f0474879e6ae9890ca25bbba5376cc",
+        "public/wallet.js": "2230fb2d4ebde94e43d216f74f97d1269260bcf5e774c5adb5d48a66ea779c19",
+        "public/practice.js": "75c7177080806f3c82858f39d0b684853062760e248d9298d4ecc78908e7f03e",
+        "public/i-tools.js": "647225f96ca085b77fabf3929767d026db39d7f2e0af1196e413ea759711e439",
+        "public/i-social.js": "772476711bc0c28d616fbc20b0c2a92fa36e95c271c91297a9e21cf67e58a049",
+        "public/i-journal.js": "44517ba029c16eda5a67f91423836f1cd750a4eab7026765f51bf5ad70d1efdc",
+        "public/i-veil.js": "96ae9ee218891f837855aa13c351a8aead8a1a23b21fb74a46a6eee12dda1d88",
+        "public/reading.js": "68aff492a6944dce33ff77df13432ef58d9f134bd07e348d00221aa233374252",
+        "public/i-intro.js": "5b497bd5ed5c15a68efa70efea813a0c80dfaf1b4e987eeca184d9c1280aa826",
+        "public/tech-dream.webp": "7c0cf83cb056c8138c21500e44a32b5aec87584f157202955dd00b97ed88a81f",
+        "public/tech-eileen.webp": "35dc5ba84be3938d6ad08ce801c8f8234e8d54f7f6aed383ccb37b7ba884f747",
+        "public/tech-enkidu.webp": "b3735871745e3570a669ef5027b968a09d557d31f1a75cd1432c12bb79762b27",
+        "public/tech-gilgamesh.webp": "34a81a5b9fe1f31e43d364250da07cd35d08f0f595d731f58db84fbe405ab666",
+        "public/tech-hunter.webp": "d78f8a39b61f3d25ce88414095d6d483e397f83e563c272b35ac34148e1817eb",
+        "public/tech-king.webp": "da558d04e2a09fb46b6162d0d66af72369690cefb49d4d1781147dc178e1ffaa"
+      },
+      "screens": [
+        {
+          "profile": "desktop",
+          "engine": "firefox",
+          "version": "146.0.1",
+          "utc": "2026-12-20T16:44:22.943535+00:00",
+          "checks": 22,
+          "dims": [
+            1440,
+            900
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              1437,
+              897
+            ],
+            "king": [
+              3,
+              3,
+              1437,
+              897
+            ],
+            "boards": [
+              3,
+              3,
+              1437,
+              897
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 2
+        },
+        {
+          "profile": "phone",
+          "engine": "webkit",
+          "version": "26.0",
+          "utc": "2026-12-20T16:44:47.491812+00:00",
+          "checks": 21,
+          "dims": [
+            390,
+            844
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              387,
+              841
+            ],
+            "king": [
+              3,
+              3,
+              387,
+              841
+            ],
+            "boards": [
+              3,
+              3,
+              387,
+              841
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 2
+        },
+        {
+          "profile": "tablet",
+          "engine": "webkit",
+          "version": "26.0",
+          "utc": "2026-12-20T16:45:17.638290+00:00",
+          "checks": 21,
+          "dims": [
+            820,
+            1180
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              817,
+              1177
+            ],
+            "king": [
+              3,
+              3,
+              817,
+              1177
+            ],
+            "boards": [
+              3,
+              3,
+              817,
+              1177
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 2
+        },
+        {
+          "profile": "android",
+          "engine": "chromium",
+          "version": "145.0.7632.6",
+          "utc": "2026-12-20T16:45:31.272071+00:00",
+          "checks": 21,
+          "dims": [
+            412,
+            915
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              409,
+              912
+            ],
+            "king": [
+              3,
+              3,
+              409,
+              912
+            ],
+            "boards": [
+              3,
+              3,
+              409,
+              912
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 2
+        },
+        {
+          "profile": "laptop",
+          "engine": "chromium",
+          "version": "145.0.7632.6",
+          "utc": "2026-12-20T16:45:41.918613+00:00",
+          "checks": 21,
+          "dims": [
+            1366,
+            768
+          ],
+          "frames": {
+            "home": [
+              3,
+              3,
+              1363,
+              765
+            ],
+            "king": [
+              3,
+              3,
+              1363,
+              765
+            ],
+            "boards": [
+              3,
+              3,
+              1363,
+              765
+            ]
+          },
+          "overflow": 0,
+          "uncachedGuestReads": 2
+        }
+      ]
+    }
+  },
+  "public": {
+    "signedOutChecks": 172,
+    "windows": [
+      {
+        "browser": "chrome",
+        "version": "159.0.8154.108",
+        "initial": "codes",
+        "theme": "xubu",
+        "language": "ja",
+        "frameSizes": [
+          [
+            1536,
+            864
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            1536,
+            864
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "chrome",
+        "version": "159.0.8154.108",
+        "initial": "codes",
+        "theme": "vale",
+        "language": "fa",
+        "frameSizes": [
+          [
+            390,
+            844
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "chrome",
+        "version": "159.0.8154.108",
+        "initial": "tech",
+        "theme": "xubu",
+        "language": "ja",
+        "frameSizes": [
+          [
+            1536,
+            864
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            1536,
+            864
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "chrome",
+        "version": "159.0.8154.108",
+        "initial": "tech",
+        "theme": "vale",
+        "language": "fa",
+        "frameSizes": [
+          [
+            390,
+            844
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "msedge",
+        "version": "159.0.4402.72",
+        "initial": "codes",
+        "theme": "xubu",
+        "language": "ja",
+        "frameSizes": [
+          [
+            1536,
+            864
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            1536,
+            864
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "msedge",
+        "version": "159.0.4402.72",
+        "initial": "codes",
+        "theme": "vale",
+        "language": "fa",
+        "frameSizes": [
+          [
+            390,
+            844
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "msedge",
+        "version": "159.0.4402.72",
+        "initial": "tech",
+        "theme": "xubu",
+        "language": "ja",
+        "frameSizes": [
+          [
+            1536,
+            864
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            1536,
+            864
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "browser": "msedge",
+        "version": "159.0.4402.72",
+        "initial": "tech",
+        "theme": "vale",
+        "language": "fa",
+        "frameSizes": [
+          [
+            390,
+            844
+          ],
+          [
+            820,
+            1180
+          ],
+          [
+            1180,
+            820
+          ],
+          [
+            844,
+            390
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            390,
+            844
+          ]
+        ],
+        "passed": true
+      }
+    ],
+    "translationAvailability": [
+      {
+        "channel": "chrome",
+        "version": "159.0.8154.108",
+        "source": "Reading 17.1 · The Common Room · ce7a67707d · 2026-12-20",
+        "detector": "unavailable",
+        "samples": {
+          "ja": "downloadable",
+          "fa": "unavailable",
+          "es": "downloadable",
+          "fr": "downloadable",
+          "zh-Hans": "downloadable"
+        },
+        "exact": true,
+        "original": true,
+        "withEmoji": true,
+        "total": 38,
+        "chosenWithoutDownload": "en"
+      },
+      {
+        "channel": "msedge",
+        "version": "159.0.4402.72",
+        "source": "Reading 17.1 · The Common Room · ce7a67707d · 2026-12-20",
+        "detector": "unavailable",
+        "samples": {
+          "ja": "unavailable",
+          "fa": "unavailable",
+          "es": "unavailable",
+          "fr": "unavailable",
+          "zh-Hans": "unavailable"
+        },
+        "exact": true,
+        "original": true,
+        "withEmoji": true,
+        "total": 38,
+        "chosenWithoutDownload": "en"
+      }
+    ],
+    "practiceAfterLoad": [
+      {
+        "engine": "chromium",
+        "version": "145.0.7632.6",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "mode": "public page, browser offline",
+        "checks": 45
+      },
+      {
+        "engine": "webkit",
+        "version": "26.0",
+        "dimensions": [
+          390,
+          844
+        ],
+        "mode": "public page, block all HTTP(S)",
+        "checks": 45
+      },
+      {
+        "engine": "firefox",
+        "version": "146.0.1",
+        "dimensions": [
+          820,
+          1180
+        ],
+        "mode": "public page, browser offline",
+        "checks": 45
+      }
+    ]
+  },
+  "loopback": {
+    "accountIsolation": 90,
+    "separateBrowserAccounts": 26,
+    "delayedRefresh": 24,
+    "attachments": 42,
+    "layoutCases": 28,
+    "layoutAssertions": 478,
+    "studio": 390,
+    "locales": [
+      "en",
+      "fa",
+      "es",
+      "ja",
+      "ar",
+      "zh-Hans",
+      "zh-Hant",
+      "ko",
+      "ru",
+      "tr",
+      "pt",
+      "fr",
+      "de",
+      "it",
+      "hi",
+      "ur",
+      "bn",
+      "id",
+      "vi",
+      "th",
+      "fil",
+      "uk",
+      "nl",
+      "pl",
+      "el",
+      "he",
+      "ro",
+      "ms",
+      "sw"
+    ],
+    "localeCombinations": 174,
+    "localeAssertions": 2088,
+    "publicConversationAndTranslatorDouble": 153,
+    "languageHints": 54,
+    "pairedWith163": 30,
+    "practice": [
+      {
+        "engine": "chromium",
+        "version": "145.0.7632.6",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "mode": "loopback",
+        "checks": 45
+      },
+      {
+        "engine": "webkit",
+        "version": "26.0",
+        "dimensions": [
+          390,
+          844
+        ],
+        "mode": "loopback",
+        "checks": 45
+      },
+      {
+        "engine": "firefox",
+        "version": "146.0.1",
+        "dimensions": [
+          820,
+          1180
+        ],
+        "mode": "loopback",
+        "checks": 45
+      }
+    ],
+    "pairedWith17": 36,
+    "unit": 67,
+    "delayedChecks": [
+      {
+        "engine": "firefox",
+        "elapsed": 9.1,
+        "checks": 8
+      },
+      {
+        "engine": "chromium",
+        "elapsed": 9.5,
+        "checks": 8
+      },
+      {
+        "engine": "webkit",
+        "elapsed": 9.5,
+        "checks": 8
+      }
+    ]
+  },
+  "excluded": [
+    "No recording of signed-in public visitors or provider tokens",
+    "No unrelated physical devices or real-user sign-in",
+    "No language pack download or claim of universal translation",
+    "No protocol deployment, chain interaction, wallet connection or private messaging"
+  ],
+  "issuesObserved": [
+    "First concurrent same-machine run timed out on an owner visibility check in Firefox. The same checks passed in series. An unresponsive recheck keeps controls masked.",
+    "The original delayed-request fixture left an unresolved browser test-driver task at shutdown. Replaced the fixture with a delayed loopback server and reran the test.",
+    "The WebKit practice run blocked all HTTP(S) after loading the public page. The engine offline switch also prevented local file input in a control page.",
+    "Language models varied by browser and pair. Preliminary labels and the original text remain available."
+  ]
+}

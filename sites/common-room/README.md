@@ -1,19 +1,21 @@
-# The Common Room · Reading 17
+# The Common Room · Reading 17.1
 
 [Open the Journal](https://cawmmunity.tech/#journal) · [Explore the Boards](https://cawmmunity.tech/#boards) · [Try the wallet](https://cawmmunity.tech/#wallet) · [Developer guide](https://cawmmunity.codes/) · [Rebuild from public files](inputs/README.md)
 
 The public site is a hosted social alpha. A website name does not reserve a username NFT. Journal posts, replies, pictures and Whispers are public. The practice feed is separate. Balances and practice names exist only in that page until you export the actions. The public protocol, external wallets, real funds, signing and private messages stay off.
 
+**20 December 2026 · [Reading 17.1 is live](reading/README.md).** The guide runs version 39 and the Journal version 36. See [the live checks](reading/public-171.json) and [the offline build](reading/reproduce.mjs) for this pair. The original Reading 17 release and rollback record are preserved below.
+
 ## What people can try
 
-* Pick a language on arrival. Both sites remember the selection. The language picker labels preliminary translations. Turn automatic public reading on or off at any time. The reader handles 26 short phrases per language offline and offers on-device translation for other posts and replies when supported. It keeps the original available, waits for permission to download a pack and leaves unknown text alone. It sends no text to a translation server. The current device tests do not establish arbitrary translation on every browser.
+* Pick a language on arrival. Both sites remember the selection. The language picker labels preliminary translations. Turn automatic public reading on or off at any time. The reader handles 38 short phrases per language offline and offers on-device translation for other posts and replies when supported. It keeps the original available, waits for permission to download a pack and leaves unknown text alone. It sends no text to a translation server. The current device tests do not establish arbitrary translation on every browser.
 * Choose any of 12 illustrated themes in one step. **More themes** leads to the design options. The extra hundred themes are deferred. The Moonlit Vale, Xubu, Whitehat, Shiba Inu, Ryoshi and the former Neon Cryptopunk keep their previous scenes. The last is now **Cyberpunk**. The two Dreams, the Crow, Enkidu, Gilgamesh and the Old King each have new homepage paintings on both domains.
 * Choose one of 12 colored canvases or a preset. Pick a panel color, opacity, font and frame. Use the whole image by default or fill the banner and move the crop in either direction. The saved local cover is re-encoded. Animated GIF banners use the first frame. Files have type, size and structural limits. SVG and executable attachments are not supported. Session data, file metadata and the original unprocessed image do not go in a shared banner.
 * Try Gothic, Tablet, Wire, Folio and Mono in both plain appearances. The illustrated mode has 16 frame choices including off. Eight additional fonts are packaged with [their licenses](fonts/).
 * Browse a short-code board such as **/caw/**. The 29 entries keep the illustrated directory. A board filter, post detail, parent and reply must agree on the topic. General discussion and unscoped Journal posts stay out of the first board. The Journal still shows the combined feed.
 * Open **Explore → Wallet**. Choose an imaginary wallet. Preview registration, deposit, stake, post, like, reCAW, follow, transfer a name, unstake and withdraw. Costs and recipient splits appear before confirmation. Export history before reloading or closing the page. [Read the file without the app](offline/README.md) or use **Recover history** in another browser. Exports include your practice text in plain JSON. No password, private key or extension is involved.
 
-## Release record
+## Earlier release record · Reading 17
 
 Both deployments succeeded on 20 December 2026 UTC. [Website source at 033a9d4811](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/033a9d481109141e79149080a5635ca8852fe98a/sites/common-room) · [Build hashes](evidence/build-17.json) · [Live observations and limits](evidence/public-17.json)
 
@@ -44,7 +46,9 @@ The WebKit offline emulator also blocked its own local file API, including on a 
 
 **Still open.** A fresh signed-out browser never displayed the previous visitor's account controls in these checks. This does not reproduce two real ChatGPT accounts with one already signed in. Physical iPhone and iPad Safari, Android hardware, independent identity-provider testing and human review of every language remain outstanding. Fresh Windows profiles offered different sets of language packs. A downloadable pair does not prove model installation. No independent protocol custody or community release decision follows from these results.
 
-## Repeat locally
+## Repeat the earlier release locally
+
+For the current pair use the [Reading 17.1 commands](reading/README.md#repeat-from-a-clean-checkout) instead.
 
 Follow [the build instructions](inputs/README.md) first. Use the same shell with `w` and `CAW_PAIR` set. The local launcher uses fictional identities and in-memory SQLite. Browser checks use Python Playwright with its three engines installed. The three optional executable overrides are `CAW_FIREFOX_BIN`, `CAW_WEBKIT_BIN` and `CAW_CHROMIUM_BIN`. Do not use a real profile.
 
