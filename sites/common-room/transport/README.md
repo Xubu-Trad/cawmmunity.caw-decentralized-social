@@ -38,6 +38,8 @@ The release preserves access, authentication, data bindings and all practice-onl
 
 ## DNSSEC verification
 
+**[20 December 2026, 21:34 UTC](dns-authorities.json).** Each domain passed the direct chain check against three parent servers and two authoritative servers. The two sites had started signing before the parent DS records were visible. Recursive resolver caches can vary during that transition. This observation describes the signed records at that time. It cannot authenticate future website code or the owner of a publishing account.
+
 The registry and recursive resolvers can temporarily disagree during activation. [The read-only DNS check](check-dns.py) verifies the public chain directly without needing the owner's login or any private keys.
 
 Use an isolated Python environment with dnspython and its DNSSEC support, BIND dig and delv, a working system clock and current trust anchors. The test environment used Python 3.12, dnspython 2.8.0, cryptography 45.0.7 and BIND 9.18.39. Direct DNS queries to the registry servers and Namecheap must be permitted on the network. Use a new output file.
