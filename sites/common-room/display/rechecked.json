@@ -1,0 +1,184 @@
+{
+  "observed": "2026-12-20T20:10:09.401Z",
+  "reading": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20",
+  "files": [
+    {
+      "host": "cawmmunity.codes",
+      "path": "/",
+      "status": 200,
+      "sha256": "fe398d42add4bf272c1fcabe2077f7fedaa92e9a0d73bbc48325970e17a9affd",
+      "equalToEarlierDelivery": false,
+      "release": true,
+      "noStore": true,
+      "denyFraming": true,
+      "noSniff": true,
+      "sentPersonalCredentials": false
+    },
+    {
+      "host": "cawmmunity.codes",
+      "path": "/reading.js",
+      "status": 200,
+      "sha256": "66ccbc7b4a36ecf371f01ca68736122250932bb526100b9f7c994a78a94a1249",
+      "equalToEarlierDelivery": true,
+      "noStore": true,
+      "denyFraming": true,
+      "noSniff": true,
+      "sentPersonalCredentials": false
+    },
+    {
+      "host": "cawmmunity.codes",
+      "path": "/reading.css",
+      "status": 200,
+      "sha256": "7cfae8815520479e247f3dc5f9c86f574d5039f14cfcecae46de332ff62719e5",
+      "equalToEarlierDelivery": true,
+      "noStore": true,
+      "denyFraming": true,
+      "noSniff": true,
+      "sentPersonalCredentials": false
+    },
+    {
+      "host": "cawmmunity.codes",
+      "path": "/room.js",
+      "status": 200,
+      "sha256": "e1a517b1d2fa22d1816c65a7f1eda86376c1c48616e37993520d2adec390135d",
+      "equalToEarlierDelivery": true,
+      "noStore": true,
+      "denyFraming": true,
+      "noSniff": true,
+      "sentPersonalCredentials": false
+    },
+    {
+      "host": "cawmmunity.codes",
+      "path": "/room.css",
+      "status": 200,
+      "sha256": "a40c0a2d6f6a6611f288b338449b734cb1f0474879e6ae9890ca25bbba5376cc",
+      "equalToEarlierDelivery": true,
+      "noStore": true,
+      "denyFraming": true,
+      "noSniff": true,
+      "sentPersonalCredentials": false
+    },
+    {
+      "host": "cawmmunity.codes",
+      "path": "/i18n.js",
+      "status": 200,
+      "sha256": "7932d40675ef9aeab6043870524852e3a40c21648c8cc42cf2f9a1c410138917",
+      "equalToEarlierDelivery": true,
+      "noStore": true,
+      "denyFraming": true,
+      "noSniff": true,
+      "sentPersonalCredentials": false
+    },
+    {
+      "host": "cawmmunity.codes",
+      "path": "/practice.js",
+      "status": 200,
+      "sha256": "75c7177080806f3c82858f39d0b684853062760e248d9298d4ecc78908e7f03e",
+      "equalToEarlierDelivery": true,
+      "noStore": true,
+      "denyFraming": true,
+      "noSniff": true,
+      "sentPersonalCredentials": false
+    },
+    {
+      "host": "cawmmunity.codes",
+      "path": "/wallet.js",
+      "status": 200,
+      "sha256": "2230fb2d4ebde94e43d216f74f97d1269260bcf5e774c5adb5d48a66ea779c19",
+      "equalToEarlierDelivery": true,
+      "noStore": true,
+      "denyFraming": true,
+      "noSniff": true,
+      "sentPersonalCredentials": false
+    },
+    {
+      "host": "cawmmunity.tech",
+      "path": "/",
+      "status": 200,
+      "sha256": "5fd5cb23d49951a79f045ce90972e3c438e470491a5d663cd146fb0d885974c4",
+      "equalToEarlierDelivery": false,
+      "release": true,
+      "noStore": true,
+      "denyFraming": true,
+      "noSniff": true,
+      "sentPersonalCredentials": false
+    },
+    {
+      "host": "cawmmunity.tech",
+      "path": "/reading.js",
+      "status": 200,
+      "sha256": "66ccbc7b4a36ecf371f01ca68736122250932bb526100b9f7c994a78a94a1249",
+      "equalToEarlierDelivery": true,
+      "noStore": true,
+      "denyFraming": true,
+      "noSniff": true,
+      "sentPersonalCredentials": false
+    },
+    {
+      "host": "cawmmunity.tech",
+      "path": "/reading.css",
+      "status": 200,
+      "sha256": "7cfae8815520479e247f3dc5f9c86f574d5039f14cfcecae46de332ff62719e5",
+      "equalToEarlierDelivery": true,
+      "noStore": true,
+      "denyFraming": true,
+      "noSniff": true,
+      "sentPersonalCredentials": false
+    },
+    {
+      "host": "cawmmunity.tech",
+      "path": "/room.js",
+      "status": 200,
+      "sha256": "e1a517b1d2fa22d1816c65a7f1eda86376c1c48616e37993520d2adec390135d",
+      "equalToEarlierDelivery": true,
+      "noStore": true,
+      "denyFraming": true,
+      "noSniff": true,
+      "sentPersonalCredentials": false
+    },
+    {
+      "host": "cawmmunity.tech",
+      "path": "/room.css",
+      "status": 200,
+      "sha256": "a40c0a2d6f6a6611f288b338449b734cb1f0474879e6ae9890ca25bbba5376cc",
+      "equalToEarlierDelivery": true,
+      "noStore": true,
+      "denyFraming": true,
+      "noSniff": true,
+      "sentPersonalCredentials": false
+    },
+    {
+      "host": "cawmmunity.tech",
+      "path": "/i18n.js",
+      "status": 200,
+      "sha256": "7932d40675ef9aeab6043870524852e3a40c21648c8cc42cf2f9a1c410138917",
+      "equalToEarlierDelivery": true,
+      "noStore": true,
+      "denyFraming": true,
+      "noSniff": true,
+      "sentPersonalCredentials": false
+    },
+    {
+      "host": "cawmmunity.tech",
+      "path": "/practice.js",
+      "status": 200,
+      "sha256": "75c7177080806f3c82858f39d0b684853062760e248d9298d4ecc78908e7f03e",
+      "equalToEarlierDelivery": true,
+      "noStore": true,
+      "denyFraming": true,
+      "noSniff": true,
+      "sentPersonalCredentials": false
+    },
+    {
+      "host": "cawmmunity.tech",
+      "path": "/wallet.js",
+      "status": 200,
+      "sha256": "2230fb2d4ebde94e43d216f74f97d1269260bcf5e774c5adb5d48a66ea779c19",
+      "equalToEarlierDelivery": true,
+      "noStore": true,
+      "denyFraming": true,
+      "noSniff": true,
+      "sentPersonalCredentials": false
+    }
+  ]
+}

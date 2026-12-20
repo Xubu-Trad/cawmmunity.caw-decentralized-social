@@ -48,6 +48,19 @@ In [six browser checks](browser-policy.json), each homepage had the additional s
 
 The websites still depend on a hosting service and on a provider for website accounts. Public discussion is public, including Whispers. Practice exports are private local simulations. Treat them as editable records with no ownership or payment authority. A working website cannot establish independent custody of a funded archive or prove public finality.
 
+### Were any theme previews missing?
+
+Some early screenshots showed empty tiles. We opened the public theme picker in six more fresh profiles and checked the image itself, including the lower rows. At the first sample 6 to 12 previews had a nonzero natural width. After scrolling to each tile and waiting for decoding, [all 72](loaded-themes.json) had a distinct path within each picker, a decoded bitmap and a visible box. Each source was at least 1,145 pixels wide. These are three viewport checks per site in WebKit and Firefox. Physical iOS is still untested.
+
+| Site | Phone, first read | Tablet, first read | Desktop, first read | After decoding |
+| --- | ---: | ---: | ---: | ---: |
+| Journal | 12 | 11 | 12 | 36 / 36 |
+| Guide | 6 | 10 | 6 | 36 / 36 |
+
+The first measurement depends on network and rendering time. The recorded wait for each image begins after scrolling that tile into view. It does not measure total page load. The [test](../tests/loaded_themes.py) saves three screenshots per viewport. It requires signed-out, read-only access. It blocks requests to authentication routes and the public feed.
+
+A [later HTTPS check](rechecked.json) repeated seven script and stylesheet comparisons on each site. All 14 still matched the earlier delivery by digest. Both homepages still showed Reading 17.2 and cache restrictions, with different raw HTML hashes. The origin delivery limit above still applies.
+
 ### Which public posts translated offline?
 
 We checked [five English language pairs](models.json) with the published 17.2 Journal reader using installed Chrome 159. The test opened a new temporary profile for each target, chose the language on arrival and asked Chrome to prepare an available language pack. It then cleared the source selection, switched the page offline and presented a fictional post about a bird above a bridge and a nested reply about a camera. Neither example was in the local phrase list. We did not sign in, open a visitor's conversation, upload either example or change the site.
@@ -114,6 +127,8 @@ The next group reads live sites in fresh profiles. It expects the version above.
 
 ```bash
 python3 -B "$r/display/policy.py" "$w/policy"
+python3 -B "$r/tests/loaded_themes.py" "$w/loaded"
+node "$r/display/recheck.mjs" "$r/display/https-172.json" "$w/recheck.json"
 python3 -I -B "$r/display/markup.py" "$pair" "$w/markup.json"
 for site in codes tech; do
   python3 -B "$r/tests/public.py" "$pair/build.json" "$w/public" "$site"

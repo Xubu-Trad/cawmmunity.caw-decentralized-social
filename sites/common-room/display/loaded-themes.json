@@ -1,0 +1,1040 @@
+[
+  {
+    "host": "tech",
+    "device": "phone",
+    "engine": "webkit",
+    "version": "26.0",
+    "size": [
+      390,
+      844
+    ],
+    "signedIn": false,
+    "reading": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20",
+    "decoded": [
+      {
+        "theme": "vale",
+        "path": "/tech-vale.webp",
+        "source": [
+          1254,
+          402
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 93
+      },
+      {
+        "theme": "xubu",
+        "path": "/tech-xubu.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 304
+      },
+      {
+        "theme": "eileen",
+        "path": "/tech-eileen.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 497
+      },
+      {
+        "theme": "ryoshi",
+        "path": "/ryoshi-lake.webp",
+        "source": [
+          1672,
+          941
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 513
+      },
+      {
+        "theme": "cipher",
+        "path": "/tech-cipher.webp",
+        "source": [
+          1145,
+          228
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 115
+      },
+      {
+        "theme": "shiba",
+        "path": "/tech-shiba.webp",
+        "source": [
+          1145,
+          228
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 73
+      },
+      {
+        "theme": "king",
+        "path": "/tech-king.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 148
+      },
+      {
+        "theme": "gilgamesh",
+        "path": "/tech-gilgamesh.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 219
+      },
+      {
+        "theme": "enkidu",
+        "path": "/tech-enkidu.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 193
+      },
+      {
+        "theme": "dream",
+        "path": "/tech-dream.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 298
+      },
+      {
+        "theme": "hunter",
+        "path": "/tech-hunter.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 328
+      },
+      {
+        "theme": "punk",
+        "path": "/tech-punk.webp",
+        "source": [
+          1536,
+          508
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 99
+      }
+    ],
+    "pass": true,
+    "firstSample": 12,
+    "finished": "2026-12-20T20:21:36.556146+00:00"
+  },
+  {
+    "host": "tech",
+    "device": "tablet",
+    "engine": "webkit",
+    "version": "26.0",
+    "size": [
+      820,
+      1180
+    ],
+    "signedIn": false,
+    "reading": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20",
+    "decoded": [
+      {
+        "theme": "vale",
+        "path": "/tech-vale.webp",
+        "source": [
+          1254,
+          402
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 55
+      },
+      {
+        "theme": "xubu",
+        "path": "/tech-xubu.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 187
+      },
+      {
+        "theme": "eileen",
+        "path": "/tech-eileen.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 166
+      },
+      {
+        "theme": "ryoshi",
+        "path": "/ryoshi-lake.webp",
+        "source": [
+          1672,
+          941
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 152
+      },
+      {
+        "theme": "cipher",
+        "path": "/tech-cipher.webp",
+        "source": [
+          1145,
+          228
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 72
+      },
+      {
+        "theme": "shiba",
+        "path": "/tech-shiba.webp",
+        "source": [
+          1145,
+          228
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 68
+      },
+      {
+        "theme": "king",
+        "path": "/tech-king.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 185
+      },
+      {
+        "theme": "gilgamesh",
+        "path": "/tech-gilgamesh.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 142
+      },
+      {
+        "theme": "enkidu",
+        "path": "/tech-enkidu.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 145
+      },
+      {
+        "theme": "dream",
+        "path": "/tech-dream.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 150
+      },
+      {
+        "theme": "hunter",
+        "path": "/tech-hunter.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 155
+      },
+      {
+        "theme": "punk",
+        "path": "/tech-punk.webp",
+        "source": [
+          1536,
+          508
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 89
+      }
+    ],
+    "pass": true,
+    "firstSample": 11,
+    "finished": "2026-12-20T20:22:41.571806+00:00"
+  },
+  {
+    "host": "tech",
+    "device": "desktop",
+    "engine": "firefox",
+    "version": "146.0.1",
+    "size": [
+      1440,
+      900
+    ],
+    "signedIn": false,
+    "reading": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20",
+    "decoded": [
+      {
+        "theme": "vale",
+        "path": "/tech-vale.webp",
+        "source": [
+          1254,
+          402
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 193
+      },
+      {
+        "theme": "xubu",
+        "path": "/tech-xubu.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 146
+      },
+      {
+        "theme": "eileen",
+        "path": "/tech-eileen.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 96
+      },
+      {
+        "theme": "ryoshi",
+        "path": "/ryoshi-lake.webp",
+        "source": [
+          1672,
+          941
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 106
+      },
+      {
+        "theme": "cipher",
+        "path": "/tech-cipher.webp",
+        "source": [
+          1145,
+          228
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 138
+      },
+      {
+        "theme": "shiba",
+        "path": "/tech-shiba.webp",
+        "source": [
+          1145,
+          228
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 91
+      },
+      {
+        "theme": "king",
+        "path": "/tech-king.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 127
+      },
+      {
+        "theme": "gilgamesh",
+        "path": "/tech-gilgamesh.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 99
+      },
+      {
+        "theme": "enkidu",
+        "path": "/tech-enkidu.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 95
+      },
+      {
+        "theme": "dream",
+        "path": "/tech-dream.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 81
+      },
+      {
+        "theme": "hunter",
+        "path": "/tech-hunter.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 250
+      },
+      {
+        "theme": "punk",
+        "path": "/tech-punk.webp",
+        "source": [
+          1536,
+          508
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 63
+      }
+    ],
+    "pass": true,
+    "firstSample": 12,
+    "finished": "2026-12-20T20:23:32.248180+00:00"
+  },
+  {
+    "host": "codes",
+    "device": "phone",
+    "engine": "webkit",
+    "version": "26.0",
+    "size": [
+      390,
+      844
+    ],
+    "signedIn": false,
+    "reading": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20",
+    "decoded": [
+      {
+        "theme": "vale",
+        "path": "/codes-vale.webp",
+        "source": [
+          1254,
+          402
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 174
+      },
+      {
+        "theme": "xubu",
+        "path": "/codes-xubu.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 359
+      },
+      {
+        "theme": "eileen",
+        "path": "/codes-eileen.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 261
+      },
+      {
+        "theme": "ryoshi",
+        "path": "/ryoshi-desk.webp",
+        "source": [
+          1859,
+          846
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 229
+      },
+      {
+        "theme": "cipher",
+        "path": "/codes-cipher.webp",
+        "source": [
+          1145,
+          229
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 96
+      },
+      {
+        "theme": "shiba",
+        "path": "/codes-shiba.webp",
+        "source": [
+          1145,
+          229
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 64
+      },
+      {
+        "theme": "king",
+        "path": "/codes-king.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 136
+      },
+      {
+        "theme": "gilgamesh",
+        "path": "/codes-gilgamesh.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 125
+      },
+      {
+        "theme": "enkidu",
+        "path": "/codes-enkidu.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 135
+      },
+      {
+        "theme": "dream",
+        "path": "/codes-dream.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 123
+      },
+      {
+        "theme": "hunter",
+        "path": "/codes-hunter.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 121
+      },
+      {
+        "theme": "punk",
+        "path": "/codes-punk.webp",
+        "source": [
+          1536,
+          508
+        ],
+        "box": [
+          153,
+          112
+        ],
+        "waitMs": 67
+      }
+    ],
+    "pass": true,
+    "firstSample": 6,
+    "finished": "2026-12-20T20:22:15.788009+00:00"
+  },
+  {
+    "host": "codes",
+    "device": "tablet",
+    "engine": "webkit",
+    "version": "26.0",
+    "size": [
+      820,
+      1180
+    ],
+    "signedIn": false,
+    "reading": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20",
+    "decoded": [
+      {
+        "theme": "vale",
+        "path": "/codes-vale.webp",
+        "source": [
+          1254,
+          402
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 79
+      },
+      {
+        "theme": "xubu",
+        "path": "/codes-xubu.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 161
+      },
+      {
+        "theme": "eileen",
+        "path": "/codes-eileen.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 139
+      },
+      {
+        "theme": "ryoshi",
+        "path": "/ryoshi-desk.webp",
+        "source": [
+          1859,
+          846
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 173
+      },
+      {
+        "theme": "cipher",
+        "path": "/codes-cipher.webp",
+        "source": [
+          1145,
+          229
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 55
+      },
+      {
+        "theme": "shiba",
+        "path": "/codes-shiba.webp",
+        "source": [
+          1145,
+          229
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 57
+      },
+      {
+        "theme": "king",
+        "path": "/codes-king.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 136
+      },
+      {
+        "theme": "gilgamesh",
+        "path": "/codes-gilgamesh.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 141
+      },
+      {
+        "theme": "enkidu",
+        "path": "/codes-enkidu.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 134
+      },
+      {
+        "theme": "dream",
+        "path": "/codes-dream.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 127
+      },
+      {
+        "theme": "hunter",
+        "path": "/codes-hunter.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 110
+      },
+      {
+        "theme": "punk",
+        "path": "/codes-punk.webp",
+        "source": [
+          1536,
+          508
+        ],
+        "box": [
+          334,
+          123
+        ],
+        "waitMs": 75
+      }
+    ],
+    "pass": true,
+    "firstSample": 10,
+    "finished": "2026-12-20T20:22:59.008325+00:00"
+  },
+  {
+    "host": "codes",
+    "device": "desktop",
+    "engine": "firefox",
+    "version": "146.0.1",
+    "size": [
+      1440,
+      900
+    ],
+    "signedIn": false,
+    "reading": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20",
+    "decoded": [
+      {
+        "theme": "vale",
+        "path": "/codes-vale.webp",
+        "source": [
+          1254,
+          402
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 128
+      },
+      {
+        "theme": "xubu",
+        "path": "/codes-xubu.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 296
+      },
+      {
+        "theme": "eileen",
+        "path": "/codes-eileen.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 104
+      },
+      {
+        "theme": "ryoshi",
+        "path": "/ryoshi-desk.webp",
+        "source": [
+          1859,
+          846
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 112
+      },
+      {
+        "theme": "cipher",
+        "path": "/codes-cipher.webp",
+        "source": [
+          1145,
+          229
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 114
+      },
+      {
+        "theme": "shiba",
+        "path": "/codes-shiba.webp",
+        "source": [
+          1145,
+          229
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 98
+      },
+      {
+        "theme": "king",
+        "path": "/codes-king.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 188
+      },
+      {
+        "theme": "gilgamesh",
+        "path": "/codes-gilgamesh.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 140
+      },
+      {
+        "theme": "enkidu",
+        "path": "/codes-enkidu.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 164
+      },
+      {
+        "theme": "dream",
+        "path": "/codes-dream.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 116
+      },
+      {
+        "theme": "hunter",
+        "path": "/codes-hunter.webp",
+        "source": [
+          2172,
+          724
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 155
+      },
+      {
+        "theme": "punk",
+        "path": "/codes-punk.webp",
+        "source": [
+          1536,
+          508
+        ],
+        "box": [
+          326,
+          123
+        ],
+        "waitMs": 94
+      }
+    ],
+    "pass": true,
+    "firstSample": 6,
+    "finished": "2026-12-20T20:23:47.353000+00:00"
+  }
+]
