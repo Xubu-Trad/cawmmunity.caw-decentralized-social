@@ -9,7 +9,7 @@ import {need} from '../state/trie.mjs';
 import {parseBoundedJson} from '../../../../../public/bounded-json.mjs';
 import {retained} from './retain.mjs';
 import {collect} from './acquire.mjs';
-import {build} from './custody.mjs';
+import {build,buildWithState} from './custody.mjs';
 
 const digest=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x)&&x!=='0'.repeat(64);
 const pin=(...fields)=>createHash('sha256').update(
@@ -26,6 +26,8 @@ export function run(local,operation,side,id,fields){
   const answer=(phase,role,...info)=>local.answer(prior,pin(phase,role,id,...info)).response;
   const meta={scope:r.scope,scenario:'PROSPECTIVE_COMPARISON_ONLY',side,blocks:r.blocks,
     views:r.views,names:r.names,posts:r.posts,receipts:r.receipts,failed:r.failed,
+    ...(r.storageCompared?{checkedStorageHeights:r.checkedStorageHeights,priorViewsCompared:0,
+      allHeightsStorageChecked:false}:{}),
     originalOutageReproduced:false,independentCustody:false,independentOperationProved:false,
     timeProved:false,priorPossessionProved:false,identityProved:false,builderAbsenceProved:false,
     publicFinality:false,transactionReplay:false,signingAuthorityRecovered:false};
@@ -60,9 +62,12 @@ export function run(local,operation,side,id,fields){
 }
 
 export async function main(argv){
-  const [op,side,id,kind,tip,binding,control,...parts]=argv;
-  need(kind==='trial'||kind==='example','local history only');
-  const opts={end:kind==='trial'?170:12,tip,binding,control};
+  const [op,side,id,kind,tip,binding,...parts]=argv;
+  const state=kind==='trial-state'||kind==='example-state';
+  need(state||kind==='trial'||kind==='example','local history only');
+  const extra=parts.splice(0,state?2:1);
+  const opts={end:kind==='trial'||kind==='trial-state'?170:12,tip,binding,
+    ...(state?{}:{control:extra[0]})};
   const marker=parts.indexOf('--');
   need(marker>=0&&marker===parts.lastIndexOf('--')&&marker<=5,'explicit source');
   const fields=parts.slice(0,marker);
@@ -86,7 +91,8 @@ export async function main(argv){
       return bytes;
     });
   }
-  return run(build(files,opts),op,side,id,fields);
+  const local=state?buildWithState(files,opts,extra.map(path=>input(path))):build(files,opts);
+  return run(local,op,side,id,fields);
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   try{privateResult(await main(process.argv.slice(2)))}

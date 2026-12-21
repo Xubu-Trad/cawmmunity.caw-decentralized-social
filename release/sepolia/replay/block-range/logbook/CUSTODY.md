@@ -114,3 +114,38 @@ archive=(records example/blocks.ndjson example/receipts.ndjson example/proofs.nd
 For a Linux lab that already has both private trial stores, `node custody-round-check.mjs "$RECORDS_PARENT" "$RETAINED_PARENT"` runs the single-operator [fault exercise](custody-round-check.mjs). Each root contains `first` and `second` directories, each with a private `roles` array. Each record directory has the three NDJSON files. Each retained directory has a complete `partial` store from the interruption trial. The two input roots must be separate and outside the code checkout.
 
 [Our local results](custody-round.local.json) covered 24 fresh subprocesses across two histories. A retained on-disk store reopened against differently packaged NDJSON, with network access isolated and the other side's path denied. The private recovered histories matched. Both histories rejected reflection, a different exercise, reversed offers and replay against a different challenge. The test reports one operator, no external identity proof and no public finality. Actual participation by an outside operator remains open.
+
+## Checking storage without the builder's account summary
+
+For a new rehearsal there is a second way to enroll. Use `trial-state` on **both** machines. The eleven-view comparison file is unnecessary in this mode. Each receiver needs its own independently authenticated last block hash and ordered program binding, the ordinary history and two complete [storage frames](../state/README.md) at 97 and 170. Do not accept pins supplied only by the archive. Resolve disagreements before the cutoff. The reader cannot establish who authenticated a pin.
+
+The reader reconstructs 166 receipt-derived views. It opens the state root at each of the two selected heights through the linked headers and checks all four programs. It compares both name holders and epochs, balances, stake, direct earnings, rewards, pending amounts, pool totals, backing, token supply and recorded post authorship. Comparing the two later storage states does **not** prove the entire 166-view sequence. Ownership immediately before and after the handoff at 19 and 20 comes from the receipt reconstruction. A wallet nonce is outside the result. This remains a small local profile with fixed lengths and action counts.
+
+Use the [planned outage procedure](#a-planned-outage-with-two-participants), with only the following change before the first offer. Each participant chooses one input form and supplies their own bounded snapshots. Neither participant needs a file from the other's computer to prepare the offer.
+
+```bash
+pins=(trial-state "$TIP" "$BINDING" "$FRAME97" "$FRAME170")
+# archive=(held "$ROLES_JSON" "$RETAINED_DIRECTORY")
+# or
+# archive=(records "$BLOCKS" "$RECEIPTS" "$PROOFS")
+```
+
+The exchange commits to the storage policy, the two heights, the independently chosen pins and every reconstructed row. Equivalent proof encodings can give the same result only after each has been checked against the state roots. An offer under the original receipt policy cannot be used in the storage round. Losing one snapshot, reversing them or supplying another history's snapshot stops the read, even with a matching answer from the other participant. No partial account goes to standard output. Keep the earlier eleven-view exercise as a separate cross-engine comparison wherever the independently obtained comparison digest exists.
+
+### Reproduce the controls
+
+From this directory use Node 24. No dependency installation, wallet, RPC endpoint or original trial file is necessary for the first command. For a two-person dry run, use the same role, exercise, challenge and response procedure above with these public **invented** inputs.
+
+```bash
+node --test custody-state.test.mjs custody.test.mjs custody-round.test.mjs
+pins=(example-state "$(node -p "require('./example/pins.json').tip")" "$(node -p "require('./example/pins.json').binding")" example/before.json example/after.json)
+archive=(records example/blocks.ndjson example/receipts.ndjson example/proofs.ndjson)
+```
+
+The example checks storage at 11 and 12. A Linux operator with the original trial stores can repeat the isolated fault exercise with `node custody-round-check.mjs "$RECORDS_PARENT" "$RETAINED_PARENT" "$STORAGE_PARENT"`. Add a private directory containing first-97.json, first-170.json, second-97.json and second-170.json in the reader's frame format. This lab command uses known test pins and copies the matching frames into temporary private directories. Its two cases use the same original proof source. Use the two-person procedure above for any independent attempt.
+
+The [two local results](custody-state.local.json) each used 15 isolated processes. Both recovered the original writer, positive financial components and 12 changes to the account. Both stopped on a missing snapshot, a different trial or a reversed pair. A second operator still has to demonstrate pre-outage custody. The [R-08 review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73#issuecomment-7897122788) independently verified eight views on an earlier two-height synthetic exercise. Its original funded custody result was **NOT RUN**.
+
+### What to return
+
+Report the exact revision, input mode and heights, how the pins and storage were independently held, the agreed cutoff, how the builder and network were made unavailable, the aggregate counts, which checks failed safely and any shared sources. Keep individual records, amounts, transcripts, credentials and paths private. Classify a newly retained copy as a prospective test. It cannot establish custody during the original outage.

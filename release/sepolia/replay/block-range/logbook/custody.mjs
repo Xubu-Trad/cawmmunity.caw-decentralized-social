@@ -7,6 +7,7 @@ import {need} from '../state/trie.mjs';
 import {fingerprint} from './fingerprint.mjs';
 import {allTrialViews,flags,selected} from './recover.mjs';
 import {transfer} from './verify.mjs';
+import {checkStorage} from './storage.mjs';
 import {timeline} from './activity.mjs';
 
 const checkpoints=[7,13,17,19,20,25,97,98,99,169,170];
@@ -24,24 +25,46 @@ function frame(h,n,v){
     v.issued,holders,actions];
 }
 export function build(files,{end,tip,binding,control}){
+  need(end===12?control==='example':digest(control),'outside comparison');
+  return committed(files,{end,tip,binding,control},null);
+}
+
+// Separate prospective exercise. The two operators may never have received
+// an 11-view summary from the builder. Both must verify complete state proofs.
+// Old and new commitments, offers and responses are not interchangeable.
+export function buildWithState(files,{end,tip,binding},proofs){
+  need(Array.isArray(proofs)&&proofs.length===2&&proofs.every(Buffer.isBuffer),'two storage snapshots');
+  return committed(files,{end,tip,binding,control:null},proofs);
+}
+
+function committed(files,{end,tip,binding,control},proofs){
   const example=end===12;
-  need(example?control==='example':digest(control),'outside comparison');
   const h=allTrialViews(files,{end,tip,binding});
   const at=example?12:20;
   const handoff=transfer(h,at-1,at);
   const current=h.views.get(end);
   need(h.receipts===(example?17:29)&&current.records.size===2&&current.posts===(example?2:3)&&
     current.reverted===(example?1:2)&&h.views.size===end-4,'trial totals');
-  if(!example)need(subset(h,checkpoints)===control,'previously compared account views');
+  if(!example&&!proofs)need(subset(h,checkpoints)===control,'previously compared account views');
+  const heights=example?[11,12]:[97,170];
+  if(proofs)for(const [index,point] of heights.entries()){
+    const checked=checkStorage(h,point,proofs[index]);
+    need(checked.accountStorageCompared&&checked.supplyChecked&&checked.liabilitiesChecked&&
+      checked.names===2&&checked.accountPaths===4&&checked.storagePoint===point,'storage incomplete');
+  }
+  const detail=proofs?{checkedStorageHeights:heights,allHeightsStorageChecked:false}:{};
   const activity=timeline(files,{end,tip,binding});
   const frames=Array.from(h.views,([n,v])=>frame(h,n,v));
-  const preimage=['caw/held-recovery/1',end,tip,binding,control,frames];
+  const preimage=proofs?['caw/held-storage/1',end,tip,binding,heights,frames]:
+    ['caw/held-recovery/1',end,tip,binding,control,frames];
   const commitment=hash(preimage);
-  const receipt={scope:example?'INVENTED_CONTROL':'LOCAL_TRIAL_ONLY',blocks:end,receipts:h.receipts,
-    failed:current.reverted,firstView:5,views:frames.length,priorViewsCompared:example?0:checkpoints.length,
+  const scope=proofs?(example?'INVENTED_STORAGE_CONTROL':'LOCAL_PROSPECTIVE_STORAGE'):
+    (example?'INVENTED_CONTROL':'LOCAL_TRIAL_ONLY');
+  const receipt={scope,blocks:end,receipts:h.receipts,...detail,
+    failed:current.reverted,firstView:5,views:frames.length,priorViewsCompared:example||proofs?0:checkpoints.length,
     names:current.records.size,posts:current.posts,handoff,activity:activity.summary.counts,
     commitment,captureTimeAuthenticated:false,priorPossessionProved:false,independentOperationProved:false,
-    keyOrNonceRestored:false,storageCompared:false,...flags};
+    keyOrNonceRestored:false,storageCompared:!!proofs,...flags};
   // A verifier needs the actual rows or equivalent information, not the public
   // commitment alone. This is an equality check, not a possession protocol.
   function answer(prior,challenge){
@@ -77,7 +100,7 @@ export function build(files,{end,tip,binding,control}){
       previous=digest;
     }
     return {scope,privateOutput:true,through:end,changes,history:activity.byToken(token),
-      accountStorageCompared:false,walletNonceRecovered:false,...flags};
+      accountStorageCompared:!!proofs,...detail,walletNonceRecovered:false,...flags};
   }
   return {receipt,answer,verify,read,readTransfer};
 }
