@@ -4,6 +4,8 @@
 
 These are ahdmesh's [wallet experiment](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/6#issuecomment-6675991546) and [relay experiment](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/7#issuecomment-6676031726). WD-27 independently checked the published [wallet records](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/6#issuecomment-6789068363) and [relay records](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/7#issuecomment-6789676584). This additional run executes the existing test bytes in Go Ethereum's Prague VM. No input here comes from a live CAW deployment.
 
+[Independent Prague execution and exact receipt limits](DIVERSITY.md) · [Machine-readable comparison](prague-summary.json). The Python engine checks both competition orders and the full wallet and relay histories against the same public files. The missing initial state is still unresolved.
+
 ## Reproduce in a clean checkout
 
 Obtain the **original zip files** linked in the two issue comments. Keep them outside the repository. They are historical disposable test fixtures. Never import their accounts. Do not execute files from the archives. [packet.go](packet.go) checks every byte against the following SHA-256 digests before opening any member and reads the specific data members in memory. No extraction or installation from either attachment is needed.
