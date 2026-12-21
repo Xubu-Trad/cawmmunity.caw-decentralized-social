@@ -16,6 +16,7 @@ import (
 	"github.com/ethereum/go-ethereum/rlp"
 	"github.com/ethereum/go-ethereum/trie"
 	"io"
+	"math/big"
 	"os"
 )
 
@@ -493,6 +494,50 @@ func pilotFrom(in pilotCheck, start uint64) pilotResult {
 	return out
 }
 
+// Compare three previously held values directly at a later state. Rebuild
+// slot indices and timestamps here rather than accepting them from JavaScript.
+type heldWindow struct {
+	Parent common.Hash
+	Head   json.RawMessage
+	Peer   struct {
+		Network, Slot, Finalized, Height uint64
+		Root, SignedRoot, Hash           common.Hash
+	}
+	Sources []struct {
+		Provider      string
+		Blocks, Roots historyProof
+	}
+}
+
+func checkHeld(in heldWindow) map[string]any {
+	p := in.Peer
+	need(p.Network == 11155111 && p.Slot >= 353024*32 && p.Slot < 1<<30 && p.Slot%32 == 0 && p.Finalized == p.Slot+64)
+	need(p.Root != (common.Hash{}) && p.SignedRoot != (common.Hash{}) && p.Hash != (common.Hash{}) && p.Root != p.SignedRoot)
+	h := executionHeader(in.Head, in.Parent)
+	n := h.Number.Uint64()
+	tip := (h.Time-sepoliaGenesis)/12 + 1
+	need(tip%32 == 0 && tip > p.Finalized+1 && tip-p.Slot <= interval && p.Height > 0 && n > p.Height && n-p.Height <= interval)
+	need(len(in.Sources) == 2 && in.Sources[0].Provider == "publicnode" && in.Sources[1].Provider == "tenderly")
+	for _, r := range in.Sources {
+		bh := r.Blocks.words(h.Root, blockStore, blockCode, p.Height%interval)
+		need(bh[0] == p.Hash && len(r.Roots.StorageProof) == 4)
+		for j, slot := range []uint64{p.Slot, p.Finalized} {
+			at := sepoliaGenesis + 12*(slot+1)
+			k := at % interval
+			path := r.Roots
+			path.StorageProof = nil
+			for _, proof := range r.Roots.StorageProof {
+				if proof.Key == common.BigToHash(new(big.Int).SetUint64(k)) || proof.Key == common.BigToHash(new(big.Int).SetUint64(k+interval)) {
+					path.StorageProof = append(path.StorageProof, proof)
+				}
+			}
+			result := path.words(h.Root, rootsStore, rootsCode, k, k+interval)
+			need(result[0] == common.BigToHash(new(big.Int).SetUint64(at)) && result[1] == []common.Hash{p.Root, p.SignedRoot}[j])
+		}
+	}
+	return map[string]any{"slot": tip, "header": in.Parent, "height": n, "stateRoot": h.Root, "timestampWords": 2, "verifiedRoots": 3}
+}
+
 func main() {
 	defer func() {
 		if recover() != nil {
@@ -504,6 +549,27 @@ func main() {
 	b, err := io.ReadAll(io.LimitReader(os.Stdin, limit+1))
 	need(err == nil && len(b) <= limit)
 	dec := json.NewDecoder(bytes.NewReader(b))
+	if len(os.Args) == 2 && os.Args[1] == "--signed-execution" {
+		var in struct {
+			Signed    pin
+			Tip       light
+			Execution json.RawMessage
+		}
+		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)
+		need(in.Tip.binding() == in.Signed)
+		h := executionHeader(in.Execution, in.Tip.Parent)
+		need(h.Time+12 == sepoliaGenesis+12*in.Signed.Slot)
+		need(json.NewEncoder(os.Stdout).Encode(map[string]any{"slot": in.Signed.Slot, "parent": in.Tip.Parent, "number": h.Number.Uint64(), "stateRoot": h.Root}) == nil)
+		return
+	}
+
+	if len(os.Args) == 2 && os.Args[1] == "--held-window" {
+		var in heldWindow
+		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)
+		need(json.NewEncoder(os.Stdout).Encode(checkHeld(in)) == nil)
+		return
+	}
+
 	if len(os.Args) == 2 && os.Args[1] == "--continued-pilot" {
 		var in struct {
 			Start uint64
