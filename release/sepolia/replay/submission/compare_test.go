@@ -80,6 +80,25 @@ func TestRecipientAndRevert(t *testing.T) {
 	op.r.Logs = []*types.Log{{Address: common.Address{1}}}
 	test(a)
 }
+func TestPayerCounters(t *testing.T) {
+	a := payerState{"relay", "4", "63"}
+	b := payerState{"alternate", "0", "45"}
+	step := payerStep{"4", "3", [2]payerState{a, b}, [2]payerState{{"relay", "5", "57"}, b}}
+	step.verify(0, bn(6))
+	for _, change := range []func(*payerStep){
+		func(x *payerStep) { x.EnvelopeNonce = "5" },
+		func(x *payerStep) { x.After[0].Nonce = "4" },
+		func(x *payerStep) { x.After[1].Nonce = "1" },
+		func(x *payerStep) { x.After[1].Wei = "42" },
+		func(x *payerStep) { x.After[0].Wei = "55" },
+		func(x *payerStep) { x.After[0].Address = "alternate" },
+	} {
+		x := step
+		change(&x)
+		reject(t, func() { x.verify(0, bn(6)) })
+	}
+}
+
 func TestInterfaceBoundaries(t *testing.T) {
 	v := mockReport()
 	if len(v) != 26 {

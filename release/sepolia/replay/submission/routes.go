@@ -69,6 +69,22 @@ func prepare(p packet) seat {
 	return s
 }
 
+func payerView(w world, plan [2]operation) (view [2]payerState) {
+	for i, op := range plan {
+		addr := op.sender
+		view[i] = payerState{addr.Hex(), bn(w.st.GetNonce(addr)).String(), w.st.GetBalance(addr).ToBig().String()}
+	}
+	return view
+}
+
+func (p payerStep) verify(index int, fee *big.Int) {
+	must(index == 0 || index == 1, "payer index")
+	must(p.Before[1-index] == p.After[1-index] && p.Before[index].Address != p.Before[1-index].Address, "other payer changed")
+	a, b := p.Before[index], p.After[index]
+	must(a.Address == b.Address && a.Nonce == p.EnvelopeNonce && change(a.Nonce, b.Nonce).Cmp(bn(1)) == 0, "payer counter")
+	must(change(b.Wei, a.Wei).Cmp(fee) == 0, "payer cost")
+}
+
 func (s *seat) execute(order []int) []effect {
 	w := s.env
 	w.st = w.st.Copy()
@@ -85,6 +101,7 @@ func (s *seat) execute(order []int) []effect {
 		msg := value(core.TransactionToMessage(tx, types.MakeSigner(&chain, bn(w.height), w.when), s.base))
 		price := msg.GasPrice.ToBig()
 		before := w.balance(s.target)
+		changes := payerStep{EnvelopeNonce: bn(tx.Nonce()).String(), PriceWei: price.String(), Before: payerView(w, s.plan)}
 		native := w.st.GetBalance(op.sender).ToBig()
 		e := w.vm(w.st, op.sender, price, s.base)
 		w.st.SetTxContext(tx.Hash(), position, uint32(position+1))
@@ -99,6 +116,12 @@ func (s *seat) execute(order []int) []effect {
 		op.label = []string{"relay", "alternate"}[i]
 		out.add(op, before, w.balance(s.target), native)
 		m := &out.Posts[position]
+		changes.After = payerView(w, s.plan)
+		changes.verify(i, native)
+		if position > 0 {
+			must(changes.Before == out.Posts[position-1].Native.After, "native history gap")
+		}
+		m.Native = changes
 		m.Terms = terms(op)
 		m.NativePayer = op.sender.Hex()
 		m.MaxNativeWei = new(big.Int).Mul(tx.GasFeeCap(), bn(tx.Gas())).String()

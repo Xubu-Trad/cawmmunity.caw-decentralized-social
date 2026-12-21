@@ -15,7 +15,18 @@ import (
 	"github.com/holiman/uint256"
 )
 
+// A dry run records both submitters in fixed [relay, alternate] order.
+// Decimal strings avoid rounding in clients. Omit the field in historical
+// comparisons where the alternate was never executed.
+type payerState struct {
+	Address, Nonce, Wei string
+}
+type payerStep struct {
+	EnvelopeNonce, PriceWei string
+	Before, After           [2]payerState
+}
 type effect struct {
+	Native                                    payerStep `json:",omitzero"`
 	Label, Outcome                            string
 	Terms                                     actionTerms
 	NativePayer, MaxNativeWei                 string

@@ -219,6 +219,10 @@ func outage(file string, choice [2]turn, mode string) failureCase {
 		path := filepath.Join(d, "observed")
 		buf := value(os.ReadFile(path))
 		fake := parse[observation](buf)
+		fake.Result.Native.After[current.Choice].Nonce = fake.Result.Native.Before[current.Choice].Nonce
+		must(os.WriteFile(path, value(json.Marshal(fake)), 0600) == nil, "change native nonce")
+		must(verifyAfterRestart(d, file, current) == "CONFLICT", "changed payer counter")
+		fake = parse[observation](buf)
 		fake.Result.ToID3 = "0"
 		must(os.WriteFile(path, value(json.Marshal(fake)), 0600) == nil, "test change")
 		must(verifyAfterRestart(d, file, current) == "CONFLICT", "changed recipient")

@@ -50,3 +50,26 @@ The [route reader](routes.go) reconstructs test balances before predicting eithe
 [The controller](outage.go) actually starts separate worker processes. Before releasing the request it creates an exclusive record and syncs the file and directory. A worker that completes the test writes one observation on a second file descriptor. Another fresh process reopens the record and checks the local observation against independently recomputed effects. An absent observation stays unknown even if a dry replay would succeed. A changed recipient, wrong round and another attempt against a reserved record are rejected. Each case uses temporary private storage.
 
 The failure workers and reader share the same operator and code. The second channel can be fabricated by a party with local write access. The test cannot prove when an observation was acquired. It models a restart after the record was created, not disk loss, adversarial deletion, real inclusion or a physical outage. An actual client must also require a verified canonical receipt, finalized state and transaction association. A past rejection cannot revoke a reusable signature. The [retained stake-restoration case](README.md#what-a-retry-cost) illustrates why.
+
+## Read both transaction counts independently
+
+[ahdmesh reproduced the six worker scenarios and both submission orders](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/7#issuecomment-7900398820) at `e21c6c6`. He could not verify either native transaction count from the published output. The new `Native` object in [each disclosure and result](outage.json) shows the envelope nonce, effective gas price in wei and the two native accounts before and after that transaction. The order is always relay, alternate, even when the alternate goes first. All native amounts and counters are decimal strings. This changes the quote digest. Generate a new quote.
+
+| Submitted first | Opening counts | After the post | After the duplicate | Post nonce |
+| --- | --- | --- | --- | --- |
+| Relay | 4, 0 | 5, 0 | 5, 1 | 0 → 1 → 1 |
+| Alternate | 4, 0 | 4, 1 | 5, 1 | 0 → 1 → 1 |
+
+[An independent arithmetic reader](payers.mjs) uses the original zip, standard Python ZIP support and the project's locked ethers 6.16.0. It checks the fixed input digest, obtains the four starting balances, derives native senders and counters from the eleven signed setup transactions and the two original competing envelopes, and recomputes the two balances after each step. It uses the observed receipt price and gas by **position** for this one identical-payload, identical-price exercise. It does not reexecute the EVM or authenticate a public block. It compares these fields only. The separate Geth run above is still required.
+
+From the checkout root, prepare the existing dependencies with the locked local console package. Reuse a verified installation when available. Once prepared, run the comparison offline with the original `RELAY` file.
+
+~~~bash
+npm ci --ignore-scripts --no-audit --no-fund --prefix integration/local-console
+export NODE_PATH="$PWD/integration/local-console/node_modules"
+cd release/sepolia/replay/submission
+unshare -rn -- node payers.mjs "$RELAY" outage.json --controls > "$tmp/payers.json"
+cmp "$tmp/payers.json" payers.json
+~~~
+
+[The recorded output](payers.json) includes 44 refusals. Eleven changes at each of four positions cover the envelope counter, price, either account, wrong payer, wrong post count, reversed ordering and missing data. For first positions the changed estimate and review digest are recomputed too. Both the earlier combined replay and its strict failure remain unchanged. This closes the missing output locally. Independent confirmation and the question of who pays after a duplicate remain open.
