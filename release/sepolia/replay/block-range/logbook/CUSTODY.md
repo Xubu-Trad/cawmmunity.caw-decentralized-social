@@ -1,5 +1,7 @@
 # An offline challenge for a held username history
 
+[Different readers and ordinary archives](custody-dual.md) give the receipt holder and transaction holder separate recovery paths without historical storage queries. Choose a single procedure before the outage.
+
 [New recovery and witness instructions](custody-witness.md). One holder can rebuild the public account book even when the other holder and witness are unavailable. Keep private recovery separate from claims of independent custody.
 
 **For a fresh round** use the [holder instructions](custody-intake.md) if your archive can serve historical storage proofs. The table-based and receipt-only alternatives below use different agreements. Keep the same evidence policy for both holders throughout the run.

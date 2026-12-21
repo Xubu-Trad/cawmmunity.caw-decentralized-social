@@ -1,3 +1,5 @@
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash,randomBytes} from 'node:crypto';
@@ -120,4 +122,26 @@ test('reports must bind both prior inventories, both directions, comparison, cou
     assert(!existsSync(f.file('review')));
   }
   f.step('review',q.nextPin,805,l,f.save('two',y));
+});
+
+test('the CLI distinguishes touching clock ranges without disclosing witness data',t=>{
+  const f=fixture(t);
+  const path=fileURLToPath(new URL('custody-witness.mjs',import.meta.url));
+  const dir=join(f.file('lock'),'..');
+  const call=(stage,prior,...args)=>spawnSync(process.execPath,[path,stage,dir,prior,'60000',...args],
+    {encoding:'utf8',timeout:15000});
+  const a=call('lock','-',...f.plan);
+  assert.equal(a.status,0);
+  const p=JSON.parse(a.stdout).nextPin;
+  const b=call('arm',p,'practice');
+  assert.equal(b.status,2);
+  assert.equal(b.stdout,'');
+  assert.match(b.stderr,/INCOMPLETE. Clock ranges overlap or touch.*120001 ms/);
+  for(const value of [p,dir,f.id,f.fp,f.a,f.b])assert(!b.stderr.includes(value));
+  assert(!existsSync(f.file('arm')));
+  const c=call('arm',fresh(),'practice');
+  assert.equal(c.status,2);
+  assert.equal(c.stdout,'');
+  assert.doesNotMatch(c.stderr,/overlap/);
+  assert(!existsSync(f.file('arm')));
 });

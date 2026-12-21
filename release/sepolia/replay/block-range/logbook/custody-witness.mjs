@@ -9,6 +9,7 @@ import {privateResult} from '../state/state.mjs';
 import {need} from '../state/trie.mjs';
 import {file} from './private-files.mjs';
 import {digest,pin,distinct,session} from './custody-visit.mjs';
+import {dual,differentContext,differentArrival} from './custody-dual.mjs';
 
 const stages=['lock','arm','stopped','issue','review'];
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -18,13 +19,17 @@ const own=(value,keys)=>need(value&&typeof value==='object'&&!Array.isArray(valu
   same(Object.keys(value).sort(),keys.split(' ').sort()),'unexpected fields');
 function checkPair(x){
   need(['practice','observed'].includes(x.run)&&hex(x.revision,40)&&pin(x.context),'plan');
-  need(['example-paths','trial-paths','trial-legacy-zero'].includes(x.kind),'profile');
-  need(x.run==='practice'||x.kind==='trial-paths','only ordinary trial paths');
+  need(dual(x.kind)||['example-paths','trial-paths','trial-legacy-zero'].includes(x.kind),'profile');
+  need(x.run==='practice'||x.kind==='trial-paths'||x.kind==='split-canonical','only ordinary trial paths');
   need(Array.isArray(x.pair)&&x.pair.length===2,'both arrivals');
   for(const [n,p] of x.pair.entries()){
     own(p,'type context side mode commitment temporary files');
-    need(p.type==='private-arrival-1'&&p.side==='ab'[n]&&p.context===x.context,'same assignment');
+    need(p.type===(dual(x.kind)?'private-split-arrival-1':'private-arrival-1')&&p.side==='ab'[n]&&p.context===x.context,'same assignment');
     need(typeof p.temporary==='boolean'&&(!p.temporary||x.run==='practice'),'temporary history');
+    if(dual(x.kind)){
+      need(p.mode===(n?'body':'receipts')&&p.files===(n?2:3),'different reader coverage');
+      continue;
+    }
     need(['held','records'].includes(p.mode)&&
       p.files===(p.mode==='records'?8:x.kind==='example-paths'?33:209),'files');
   }
@@ -34,10 +39,10 @@ function checkPair(x){
 function checkReports(x,challenge,results){
   need(Array.isArray(results)&&results.length===2,'two reports');
   const sample=x.kind==='example-paths';
-  const expected=sample?[12,8,17,1,2,2,11,12]:[170,166,29,2,2,3,97,170];
+  const expected=sample?[12,8,17,1,2,2,11,12]:[170,166,29,2,2,3,dual(x.kind)?170:97,170];
   for(const [n,r] of results.entries()){
     own(r,'type arrival challenge sent received result totals');
-    need(r.type==='private-outcome-1'&&same(r.arrival,x.pair[n])&&
+    need(r.type===(dual(x.kind)?'private-split-report-1':'private-outcome-1')&&same(r.arrival,x.pair[n])&&
       r.challenge===challenge,'previous attendance and challenge');
     distinct([r.sent,r.received,r.result,challenge,x.context,r.arrival.commitment]);
     need(Array.isArray(r.totals)&&r.totals.length===9&&same(r.totals.slice(0,8),expected)&&
@@ -48,12 +53,20 @@ function checkReports(x,challenge,results){
     same(a.totals,b.totals),'reciprocal reports');
 }
 
+class UncertainOrder extends Error{
+  constructor(ms){
+    super('overlapping time ranges');
+    this.minimum=ms+1;
+  }
+}
+
 function after(previous,row){
   need(Number.isSafeInteger(row.at)&&row.at>=1_600_000_000_000&&row.at<4_102_444_800_000&&
     Number.isSafeInteger(row.error)&&row.error>0&&row.error<=86_400_000,'time and clock bound');
   // Even touching uncertainty intervals are inconclusive. The witness
   // brackets the outage instead of inferring its start from a late command.
-  if(previous)need(previous.at+previous.error<row.at-row.error,'overlapping time ranges');
+  if(previous&&previous.at+previous.error>=row.at-row.error)
+    throw new UncertainOrder(previous.error+row.error);
 }
 
 function validate(rows){
@@ -116,8 +129,9 @@ function summary(rows){
   return {scope:'WITNESS_COMPARISON_ONLY',revision:x.revision,policy:x.kind,
     witnessesClaimed:x.run==='observed',practice:x.run==='practice',
     strictlyOrderedRanges:true,pairedReopensReported:true,reciprocalRepliesMatch:true,
-    restoredOutputComparisonMatches:true,blocks,views,receipts,failed,names,posts,
-    comparedStorageHeights:[first,last],changes,
+    ...(dual(x.kind)?{receiptViewsComparedToExecution:views,executedAccountProofHeights:[last],
+      receiptStorageCompared:false}:{restoredOutputComparisonMatches:true,comparedStorageHeights:[first,last]}),
+    blocks,views,receipts,failed,names,posts,changes,
     independentCustody:false,identityProved:false,clockAuthenticated:false,restartProved:false,
     builderAbsenceProved:false,externalReviewRequired:true,publicFinality:false,signingEnabled:false};
 }
@@ -146,8 +160,17 @@ export function witness(args,clock=Date.now){
   const row={stage,at:0,error:Number(error),previous:index?earlier:null};
   if(index===0){
     const [run,revision,kind,id,fp,a,b,seal,left,right]=parts;
-    const context=session(revision,kind,id,fp,a,b,seal);
-    Object.assign(row,{run,revision,kind,context,pair:[decode(left),decode(right)]});
+    const context=dual(kind)?differentContext(revision,kind,id,fp,a,b):session(revision,kind,id,fp,a,b,seal);
+    const pair=[decode(left),decode(right)];
+    if(dual(kind)){
+      need(seal===context,'holder plan');
+      for(const [i,p] of pair.entries()){
+        const expected=differentArrival(revision,kind.slice(6),i?'body':'receipts',
+          id,fp,a,b,i?b:a,p.temporary);
+        need(same(p,expected),'previously committed inputs');
+      }
+    }
+    Object.assign(row,{run,revision,kind,context,pair});
     checkPair(row);
   }
   if(index===1)row.consent=parts[0];
@@ -168,8 +191,11 @@ export function witness(args,clock=Date.now){
 }
 
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
-  try{privateResult(witness(process.argv.slice(2)))}catch{
-    console.error('INCOMPLETE. Check separate pins, both arrivals, clock bounds, observed order and reciprocal reports.');
+  try{privateResult(witness(process.argv.slice(2)))}catch(error){
+    if(error instanceof UncertainOrder)
+      console.error('INCOMPLETE. Clock ranges overlap or touch. Verify the clocks and allow at least '+
+        error.minimum+' ms between observations. Keep defensible bounds. Do not backdate an event.');
+    else console.error('INCOMPLETE. Check separate pins, both arrivals, clock bounds, observed order and reciprocal reports.');
     process.exitCode=2;
   }
 }

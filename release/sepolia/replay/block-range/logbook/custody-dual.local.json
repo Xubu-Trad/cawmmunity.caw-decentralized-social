@@ -1,0 +1,99 @@
+{
+  "scope": "ONE_OPERATOR_LOCAL_RETAINED_ZERO",
+  "exercise": "initial body first, no outside roles",
+  "builderUnavailableVerified": false,
+  "independentCustody": false,
+  "publicTransactions": false,
+  "histories": [
+    {
+      "history": "first",
+      "sources": [
+        {
+          "side": "body",
+          "wrongReferenceRefused": true,
+          "interruptionHeight": 20,
+          "resumed": true,
+          "storageQueries": 0,
+          "selectedNameSent": false
+        },
+        {
+          "side": "receipts",
+          "wrongReferenceRefused": true,
+          "interruptionHeight": 20,
+          "resumed": true,
+          "storageQueries": 0,
+          "selectedNameSent": false
+        }
+      ],
+      "recovered": {
+        "views": 166,
+        "names": 2,
+        "posts": 3,
+        "changes": [
+          12,
+          12
+        ],
+        "bothSealsBeforeStop": true,
+        "freshChallengeAfterStop": true,
+        "booksMatch": true,
+        "selectedAfterStop": true,
+        "wrongPinRefusals": 2,
+        "reflectedAnswerRefused": true,
+        "replayedAnswerRefused": true,
+        "reversedSealsRefused": true,
+        "wrongProfileRefusals": 2,
+        "withheldFileRefusals": 2,
+        "witnessProcesses": 10,
+        "authenticatedOrigin": false,
+        "independentCustody": false,
+        "witnessedOutage": false,
+        "publicFinality": false
+      }
+    },
+    {
+      "history": "second",
+      "sources": [
+        {
+          "side": "body",
+          "wrongReferenceRefused": true,
+          "interruptionHeight": 20,
+          "resumed": true,
+          "storageQueries": 0,
+          "selectedNameSent": false
+        },
+        {
+          "side": "receipts",
+          "wrongReferenceRefused": true,
+          "interruptionHeight": 20,
+          "resumed": true,
+          "storageQueries": 0,
+          "selectedNameSent": false
+        }
+      ],
+      "recovered": {
+        "views": 166,
+        "names": 2,
+        "posts": 3,
+        "changes": [
+          12,
+          12
+        ],
+        "bothSealsBeforeStop": true,
+        "freshChallengeAfterStop": true,
+        "booksMatch": true,
+        "selectedAfterStop": true,
+        "wrongPinRefusals": 2,
+        "reflectedAnswerRefused": true,
+        "replayedAnswerRefused": true,
+        "reversedSealsRefused": true,
+        "wrongProfileRefusals": 2,
+        "withheldFileRefusals": 2,
+        "witnessProcesses": 10,
+        "authenticatedOrigin": false,
+        "independentCustody": false,
+        "witnessedOutage": false,
+        "publicFinality": false
+      }
+    }
+  ]
+}

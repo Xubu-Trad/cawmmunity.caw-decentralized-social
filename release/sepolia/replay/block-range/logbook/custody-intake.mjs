@@ -20,11 +20,11 @@ import {collectPaths,verifyPaths} from './custody-paths.mjs';
 const encode=x=>Buffer.from(JSON.stringify(x)+'\n');
 const digest=x=>createHash('sha256').update(x).digest('hex');
 const present=p=>!!lstatSync(p,{throwIfNoEntry:false});
-const rolesFrom=path=>{
+export const rolesFrom=path=>{
   const bytes=input(path);need(bytes.length<=2048,'role size');
   return parseBoundedJson(new TextDecoder('utf8',{fatal:true}).decode(bytes),2048);
 };
-function directory(p){
+export function directory(p){
   const x=lstatSync(p);
   need(x.isDirectory()&&realpathSync(p)===p&&x.uid===process.getuid()&&
     !(x.mode&0o077),'owned private directory');
@@ -33,7 +33,7 @@ function sync(p){
   const fd=openSync(p,constants.O_NOFOLLOW|constants.O_DIRECTORY|constants.O_RDONLY);
   try{fsyncSync(fd)}finally{closeSync(fd)}
 }
-function save(p,bytes){
+export function save(p,bytes){
   if(present(p)){need(file(p).equals(bytes),'different stored data');return}
   const folder=dirname(p),part=join(folder,'.writing-'+randomUUID());
   const fd=openSync(part,'wx',0o600);

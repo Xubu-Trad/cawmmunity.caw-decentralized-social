@@ -9,5 +9,5 @@ export const readerFiles=[
     'custody-round.mjs','custody.mjs','fingerprint.mjs','individual.mjs','ledger.mjs',
     'private-files.mjs','receipts.mjs','recover.mjs','repair.mjs','retain.mjs','rewards.mjs',
     'storage.mjs','verify.mjs',
-    'custody-intake.mjs','custody-reference.mjs','custody-inventory.mjs','custody-holder.mjs','custody-visit.mjs',
+    'custody-intake.mjs','custody-reference.mjs','custody-inventory.mjs','custody-holder.mjs','custody-visit.mjs','custody-dual.mjs',
 ].map(k=>fileURLToPath(new URL(k,import.meta.url)));
