@@ -2,6 +2,8 @@
 
 [WD-27 used the funded portal](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/108) and [offered a reading of all fourteen questions](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/109). The report of a local Anvil run belongs to WD-27. Our [comparison](timing.mjs) is a small integer model of alternatives. It does not use their chain, attest to their balances, modify a contract or count their comments as a vote. The versioned [round](round.json) and [proposed agreement process](README.md#a-proposed-public-decision-procedure) remain unchanged. Add objections and evidence on [#104](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104).
 
+[Follow-up to WD-27 on the first 5,000](DEFERRED.md) compares all three proposals against the same follow and exit.
+
 ## What changes a payout?
 
 A holder already has 100 staked. Another stakes 20,000 at block 10. Someone else pays 30,000 to follow a name at block 11. Neither staker is the payer. The followed name receives 24,000 and 6,000 goes to the two eligible leaves. The new staker requests a full exit in block 12.
