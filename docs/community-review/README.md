@@ -4,6 +4,8 @@
 
 If you have time for one question, try this. A holder pays to post from their first name. They stake under their second name. **Should they receive part of their own fee?** In the historical relay experiment the answer was yes. In the funded candidate the answer would be no. Say which interpretation you support, what would be unfair about it, and how someone else could check your answer. No account, asset or wallet is needed.
 
+[What the three-block staking test changes](TIMING.md) · [All 14 reviewer positions and open decisions](TIMING.md#fourteen-questions-still-open) · [The five setup steps in the burn experiment](C001.md)
+
 ## Six decisions that affect holders
 
 | Rows | What we know | What would change the rule |
