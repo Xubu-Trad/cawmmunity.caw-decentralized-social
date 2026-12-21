@@ -114,6 +114,8 @@ Repeat on a working copy after withholding a receipt, changing the challenge, re
 
 ### Public control and local evidence
 
+[Try both input formats without private records](custody-practice.md). The Linux command `node custody-practice.mjs --check` also withholds and restores the transfer receipt. Two reviewers can prepare their own inputs with different storage formats.
+
 To practice now, replace both arrays with the following. The 12-block invented history has no connection to the older custody question. Each participant should still use their own checkout and record the inputs independently. The two test sides can be exercised unattended with `node --test custody-round.test.mjs`.
 
 ```bash
