@@ -1,0 +1,117 @@
+{
+  "utc": "2026-12-20T21:16:31.213Z",
+  "mode": "live",
+  "threshold": 86400,
+  "sites": {
+    "codes": {
+      "requests": [
+        {
+          "label": "/",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400
+        },
+        {
+          "label": "/reading.js",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400,
+          "sha256": "66ccbc7b4a36ecf371f01ca68736122250932bb526100b9f7c994a78a94a1249"
+        },
+        {
+          "label": "/reading.css",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400,
+          "sha256": "7cfae8815520479e247f3dc5f9c86f574d5039f14cfcecae46de332ff62719e5"
+        },
+        {
+          "label": "/wallet.js",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400,
+          "sha256": "2230fb2d4ebde94e43d216f74f97d1269260bcf5e774c5adb5d48a66ea779c19"
+        },
+        {
+          "label": "/codes-king.webp",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400,
+          "sha256": "94bc3a1ce6ab721aafa6d66fd8230df2750968ee544997bce08cd26312a1c733"
+        },
+        {
+          "label": "www redirect",
+          "problems": [],
+          "status": 308,
+          "maxAge": 86400
+        },
+        {
+          "label": "/tech",
+          "problems": [],
+          "status": 308,
+          "maxAge": 86400
+        }
+      ],
+      "reading": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20"
+    },
+    "tech": {
+      "requests": [
+        {
+          "label": "/",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400
+        },
+        {
+          "label": "/reading.js",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400,
+          "sha256": "66ccbc7b4a36ecf371f01ca68736122250932bb526100b9f7c994a78a94a1249"
+        },
+        {
+          "label": "/reading.css",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400,
+          "sha256": "7cfae8815520479e247f3dc5f9c86f574d5039f14cfcecae46de332ff62719e5"
+        },
+        {
+          "label": "/wallet.js",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400,
+          "sha256": "2230fb2d4ebde94e43d216f74f97d1269260bcf5e774c5adb5d48a66ea779c19"
+        },
+        {
+          "label": "/tech-king.webp",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400,
+          "sha256": "da558d04e2a09fb46b6162d0d66af72369690cefb49d4d1781147dc178e1ffaa"
+        },
+        {
+          "label": "www redirect",
+          "problems": [],
+          "status": 308,
+          "maxAge": 86400
+        },
+        {
+          "label": "/codes",
+          "problems": [],
+          "status": 308,
+          "maxAge": 86400
+        },
+        {
+          "label": "/api/flock",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400
+        }
+      ],
+      "reading": "Reading 17.2 · The Common Room · c8680c268f · 2026-12-20"
+    }
+  },
+  "requests": 15,
+  "violations": 0
+}

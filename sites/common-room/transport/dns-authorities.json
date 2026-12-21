@@ -1,0 +1,65 @@
+{
+  "utc": "2026-12-20T21:34:49.291545+00:00",
+  "domains": {
+    "tech": {
+      "registryKeyTags": [
+        40589
+      ],
+      "parentKeySetValidated": true,
+      "parents": {
+        "ns01.trs-dns.com.": "validated DS matches RDAP",
+        "ns01.trs-dns.net.": "validated DS matches RDAP",
+        "ns10.trs-dns.info.": "validated DS matches RDAP"
+      },
+      "namecheap": {
+        "dns1.registrar-servers.com": {
+          "registryDigestMatched": true,
+          "dnskeySignaturesValid": true,
+          "validatedRecords": [
+            "A",
+            "CNAME"
+          ]
+        },
+        "dns2.registrar-servers.com": {
+          "registryDigestMatched": true,
+          "dnskeySignaturesValid": true,
+          "validatedRecords": [
+            "A",
+            "CNAME"
+          ]
+        }
+      },
+      "authorityChainComplete": true
+    },
+    "codes": {
+      "registryKeyTags": [
+        61088
+      ],
+      "parentKeySetValidated": true,
+      "parents": {
+        "v0n0.nic.codes.": "validated DS matches RDAP",
+        "v0n1.nic.codes.": "validated DS matches RDAP",
+        "v0n2.nic.codes.": "validated DS matches RDAP"
+      },
+      "namecheap": {
+        "dns1.registrar-servers.com": {
+          "registryDigestMatched": true,
+          "dnskeySignaturesValid": true,
+          "validatedRecords": [
+            "A",
+            "CNAME"
+          ]
+        },
+        "dns2.registrar-servers.com": {
+          "registryDigestMatched": true,
+          "dnskeySignaturesValid": true,
+          "validatedRecords": [
+            "A",
+            "CNAME"
+          ]
+        }
+      },
+      "authorityChainComplete": true
+    }
+  }
+}
