@@ -1,0 +1,117 @@
+{
+  "utc": "2026-12-21T00:01:39.364Z",
+  "mode": "live",
+  "threshold": 86400,
+  "sites": {
+    "codes": {
+      "requests": [
+        {
+          "label": "/",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400
+        },
+        {
+          "label": "/reading.js",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400,
+          "sha256": "66ccbc7b4a36ecf371f01ca68736122250932bb526100b9f7c994a78a94a1249"
+        },
+        {
+          "label": "/reading.css",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400,
+          "sha256": "7cfae8815520479e247f3dc5f9c86f574d5039f14cfcecae46de332ff62719e5"
+        },
+        {
+          "label": "/wallet.js",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400,
+          "sha256": "2230fb2d4ebde94e43d216f74f97d1269260bcf5e774c5adb5d48a66ea779c19"
+        },
+        {
+          "label": "/codes-king.webp",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400,
+          "sha256": "fd2f88d81a970f07ee81e565f0d0cf4feb982602f0b8453eed7298fb70be4a04"
+        },
+        {
+          "label": "www redirect",
+          "problems": [],
+          "status": 308,
+          "maxAge": 86400
+        },
+        {
+          "label": "/tech",
+          "problems": [],
+          "status": 308,
+          "maxAge": 86400
+        }
+      ],
+      "reading": "Reading 17.3 · Night Gallery · 54cef3a836 · 2026-12-20"
+    },
+    "tech": {
+      "requests": [
+        {
+          "label": "/",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400
+        },
+        {
+          "label": "/reading.js",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400,
+          "sha256": "66ccbc7b4a36ecf371f01ca68736122250932bb526100b9f7c994a78a94a1249"
+        },
+        {
+          "label": "/reading.css",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400,
+          "sha256": "7cfae8815520479e247f3dc5f9c86f574d5039f14cfcecae46de332ff62719e5"
+        },
+        {
+          "label": "/wallet.js",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400,
+          "sha256": "2230fb2d4ebde94e43d216f74f97d1269260bcf5e774c5adb5d48a66ea779c19"
+        },
+        {
+          "label": "/tech-king.webp",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400,
+          "sha256": "fd91de86c3563417bd293f57f7937476ee64115194c0e85206b38371f63fae45"
+        },
+        {
+          "label": "www redirect",
+          "problems": [],
+          "status": 308,
+          "maxAge": 86400
+        },
+        {
+          "label": "/codes",
+          "problems": [],
+          "status": 308,
+          "maxAge": 86400
+        },
+        {
+          "label": "/api/flock",
+          "problems": [],
+          "status": 200,
+          "maxAge": 86400
+        }
+      ],
+      "reading": "Reading 17.3 · Night Gallery · 54cef3a836 · 2026-12-20"
+    }
+  },
+  "requests": 15,
+  "violations": 0
+}

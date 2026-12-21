@@ -1,0 +1,51 @@
+{
+  "themes": 17,
+  "destinations": 48,
+  "paths": 816,
+  "distinctRGB": 816,
+  "minWidth": 300,
+  "minHeight": 144,
+  "aggregateRGB": "70ad49b7dba12e9a2a42b61e0707eddc5ebb3f6b8742d1834931913792f5224a",
+  "nearestMeanAbsoluteRGB": [
+    [
+      15.539,
+      "plate-ryoshi-08.webp",
+      "plate-hunter-08.webp"
+    ],
+    [
+      15.603,
+      "tech-eileen.webp",
+      "codes-eileen.webp"
+    ],
+    [
+      16.821,
+      "plate-ryoshi-18.webp",
+      "plate-hunter-18.webp"
+    ],
+    [
+      17.349,
+      "plate-ryoshi-08.webp",
+      "plate-king-08.webp"
+    ],
+    [
+      17.451,
+      "plate-eileen-08.webp",
+      "plate-hunter-08.webp"
+    ],
+    [
+      18.264,
+      "plate-eileen-04.webp",
+      "plate-king-04.webp"
+    ],
+    [
+      18.312,
+      "plate-vale-08.webp",
+      "plate-ryoshi-08.webp"
+    ],
+    [
+      18.612,
+      "plate-xubu-08.webp",
+      "plate-ryoshi-08.webp"
+    ]
+  ]
+}

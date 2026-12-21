@@ -1,0 +1,207 @@
+{
+  "reading": "Reading 17.3 \u00b7 Night Gallery \u00b7 54cef3a836 \u00b7 2026-12-20",
+  "mode": "local",
+  "all": [
+    {
+      "host": "codes",
+      "browser": "webkit",
+      "version": "26.0",
+      "viewport": [
+        390,
+        844
+      ],
+      "lang": "ja",
+      "anon": true,
+      "screens": [
+        "codes-webkit-cipher.jpg",
+        "codes-webkit-gilgamesh.jpg",
+        "codes-webkit-king.jpg",
+        "codes-webkit-enkidu.jpg",
+        "codes-webkit-dream.jpg",
+        "codes-webkit-hunter.jpg",
+        "codes-webkit-punk.jpg",
+        "codes-webkit-more.jpg",
+        "codes-webkit-herring.jpg",
+        "codes-webkit-rail.jpg"
+      ],
+      "initiallyVisible": 12,
+      "destinations": 20,
+      "motion": 17,
+      "errors": [],
+      "pass": true,
+      "minSwatchContrast": 4.76,
+      "crossLink": true,
+      "turned": true
+    },
+    {
+      "host": "tech",
+      "browser": "webkit",
+      "version": "26.0",
+      "viewport": [
+        390,
+        844
+      ],
+      "lang": "ja",
+      "anon": true,
+      "screens": [
+        "tech-webkit-cipher.jpg",
+        "tech-webkit-gilgamesh.jpg",
+        "tech-webkit-king.jpg",
+        "tech-webkit-enkidu.jpg",
+        "tech-webkit-dream.jpg",
+        "tech-webkit-hunter.jpg",
+        "tech-webkit-punk.jpg",
+        "tech-webkit-more.jpg",
+        "tech-webkit-herring.jpg",
+        "tech-webkit-rail.jpg",
+        "tech-webkit-journal.jpg",
+        "tech-webkit-focus-king.jpg",
+        "tech-webkit-boards.jpg",
+        "tech-webkit-focus-herring.jpg"
+      ],
+      "initiallyVisible": 12,
+      "destinations": 671,
+      "motion": 35,
+      "errors": [],
+      "pass": true,
+      "minSwatchContrast": 4.76,
+      "crossLink": true,
+      "guest": true,
+      "turned": true
+    },
+    {
+      "host": "codes",
+      "browser": "firefox",
+      "version": "146.0.1",
+      "viewport": [
+        1440,
+        900
+      ],
+      "lang": "en",
+      "anon": true,
+      "screens": [
+        "codes-firefox-cipher.jpg",
+        "codes-firefox-gilgamesh.jpg",
+        "codes-firefox-king.jpg",
+        "codes-firefox-enkidu.jpg",
+        "codes-firefox-dream.jpg",
+        "codes-firefox-hunter.jpg",
+        "codes-firefox-punk.jpg",
+        "codes-firefox-more.jpg",
+        "codes-firefox-herring.jpg",
+        "codes-firefox-rail.jpg"
+      ],
+      "initiallyVisible": 12,
+      "destinations": 20,
+      "motion": 17,
+      "errors": [],
+      "pass": true,
+      "minSwatchContrast": 4.76,
+      "crossLink": true,
+      "turned": true
+    },
+    {
+      "host": "tech",
+      "browser": "firefox",
+      "version": "146.0.1",
+      "viewport": [
+        1440,
+        900
+      ],
+      "lang": "en",
+      "anon": true,
+      "screens": [
+        "tech-firefox-cipher.jpg",
+        "tech-firefox-gilgamesh.jpg",
+        "tech-firefox-king.jpg",
+        "tech-firefox-enkidu.jpg",
+        "tech-firefox-dream.jpg",
+        "tech-firefox-hunter.jpg",
+        "tech-firefox-punk.jpg",
+        "tech-firefox-more.jpg",
+        "tech-firefox-herring.jpg",
+        "tech-firefox-rail.jpg",
+        "tech-firefox-journal.jpg",
+        "tech-firefox-boards.jpg",
+        "tech-firefox-focus-herring.jpg",
+        "tech-firefox-focus-king.jpg"
+      ],
+      "initiallyVisible": 12,
+      "destinations": 37,
+      "motion": 22,
+      "errors": [],
+      "pass": true,
+      "minSwatchContrast": 4.76,
+      "crossLink": true,
+      "guest": true,
+      "turned": true
+    },
+    {
+      "host": "codes",
+      "browser": "chromium",
+      "version": "145.0.7632.6",
+      "viewport": [
+        820,
+        1180
+      ],
+      "lang": "en",
+      "anon": true,
+      "screens": [
+        "codes-chromium-cipher.jpg",
+        "codes-chromium-gilgamesh.jpg",
+        "codes-chromium-king.jpg",
+        "codes-chromium-enkidu.jpg",
+        "codes-chromium-dream.jpg",
+        "codes-chromium-hunter.jpg",
+        "codes-chromium-punk.jpg",
+        "codes-chromium-more.jpg",
+        "codes-chromium-herring.jpg",
+        "codes-chromium-rail.jpg"
+      ],
+      "initiallyVisible": 12,
+      "destinations": 20,
+      "motion": 17,
+      "errors": [],
+      "pass": true,
+      "minSwatchContrast": 4.76,
+      "crossLink": true,
+      "turned": true
+    },
+    {
+      "host": "tech",
+      "browser": "chromium",
+      "version": "145.0.7632.6",
+      "viewport": [
+        820,
+        1180
+      ],
+      "lang": "en",
+      "anon": true,
+      "screens": [
+        "tech-chromium-cipher.jpg",
+        "tech-chromium-gilgamesh.jpg",
+        "tech-chromium-king.jpg",
+        "tech-chromium-enkidu.jpg",
+        "tech-chromium-dream.jpg",
+        "tech-chromium-hunter.jpg",
+        "tech-chromium-punk.jpg",
+        "tech-chromium-more.jpg",
+        "tech-chromium-herring.jpg",
+        "tech-chromium-rail.jpg",
+        "tech-chromium-journal.jpg",
+        "tech-chromium-focus-king.jpg",
+        "tech-chromium-boards.jpg",
+        "tech-chromium-focus-herring.jpg"
+      ],
+      "initiallyVisible": 12,
+      "destinations": 671,
+      "motion": 35,
+      "errors": [],
+      "pass": true,
+      "minSwatchContrast": 4.76,
+      "crossLink": true,
+      "guest": true,
+      "turned": true
+    }
+  ]
+}

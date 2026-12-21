@@ -1,5 +1,7 @@
 # Reading 17.3 · Night Gallery
 
+[Live websites, release revisions, rollback points and test results](results/README.md)
+
 Open **Theme** to switch illustrations. The 12 existing illustrated presets are still one click away. **More themes** adds Red Herring, Midnight Arcade, Last Train, Lunar Relay and Low Tide above the 12 solid canvases. The five new themes use a woodcut mystery, a pixel arcade, a sunlit rail journey, a retro space programme and a monochrome fishing village. The photographic scenes are generated illustrations.
 
 ## What changes on the two sites
@@ -27,7 +29,7 @@ umask 077
 w=$(mktemp -d)
 r=sites/common-room
 g="$r/lanterns"
-revision=$(git rev-parse HEAD)
+revision=54cef3a836741f0147a3e4913348fc06e13038d3
 node "$r/transport/reproduce.mjs" "$w/before"
 export CAW_PAIR="$w/pair"
 node "$g/build.mjs" "$w/before/pair" "$CAW_PAIR" "$revision"
