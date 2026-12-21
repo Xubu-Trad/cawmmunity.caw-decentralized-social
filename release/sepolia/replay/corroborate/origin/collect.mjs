@@ -44,8 +44,10 @@ async function rpc(peer,method,params){
   assert(data.jsonrpc==='2.0'&&data.id===1&&!Object.hasOwn(data,'error')&&data.result,'RPC result');
   return data.result;
 }
+export const headerPath=path=>typeof path==='string'&&
+  /^\/eth\/v1\/beacon\/headers\/(?:[1-9][0-9]{0,15}|0x[0-9a-f]{64})$/.test(path);
 export async function pinned(peer,path,body){
-  assert(source(peer.origin)&&digest(peer.spki)&&(body?path==='':/^\/eth\/v1\/beacon\/headers\/\d+$/.test(path)));
+  assert(source(peer.origin)&&digest(peer.spki)&&(body?path==='':headerPath(path)));
   const response=await new Promise((accept,reject)=>{
     const req=request(peer.origin+path,{method:body?'POST':'GET',agent:false,ca:rootCertificates,
       minVersion:'TLSv1.2',rejectUnauthorized:true,signal:AbortSignal.timeout(20000),

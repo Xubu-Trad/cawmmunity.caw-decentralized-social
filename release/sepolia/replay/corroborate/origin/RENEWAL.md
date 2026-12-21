@@ -2,6 +2,8 @@
 
 A new checkpoint cannot extend the life of the previous one by changing a timestamp. The [renewal reader](renew.mjs) replays the older history under its original constraints, validates another observation through both verification paths, and requires the **next** continuation to descend from the exact last checkpoint. The old receipt must have been pinned outside the archive when it was still recent. Its hash is a constraint, never a substitute for opening the proofs.
 
+For a new attempt with two separate synced nodes, [reopen their exact observations and every intervening beacon parent](LINEAGE.md) as part of renewal. That stronger route takes no caller override for the new slot or root.
+
 ## Observed on public Sepolia
 
 | Measurement | First observation | Subsequent observation |

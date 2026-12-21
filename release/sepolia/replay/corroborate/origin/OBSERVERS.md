@@ -2,6 +2,8 @@
 
 Two operators can compare the roots from their own synchronized Sepolia nodes before either opens a CAW history. The [offline reader](observers.mjs) requires the two local captures, the pinned execution-source policy and observation, the pinned third-source policy and header, and the exact first signed update. This step needs no period history, saved CAW account results, website, key or blockchain write.
 
+Use [the combined reader](LINEAGE.md) to carry these inputs into renewal without copying the new slot and root by hand. The separate command below is useful when neither operator has opened the history yet.
+
 ## Collect independently
 
 1. Pick the operators, clients and time references independently of the archive. Record how each node obtained its starting trust, how each execution client syncs and any shared upstream. Each operator should know which beacon process they control. Capture using [the local-only command](RENEWAL.md#ask-a-different-operator-to-start-from-their-own-client) on their respective computers.

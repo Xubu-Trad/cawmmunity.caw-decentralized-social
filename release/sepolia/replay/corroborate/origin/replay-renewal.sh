@@ -40,6 +40,11 @@ fresh=(origin/origins.json eccd24e86df5751ed798aec86a776b6970a984370ab450e35bd9e
   "$target/header.json" 38098ba0ea7ceaaa2326ad89fb206c23871955bc10e184312ec0739d791cdd5f
   "$target/later.json" fb04425b9d25250a3534175d3968c7cd470660e8cf95a22056415fc8aaa90cd8)
 previous=27f09dd997fa324855296c5d36897d5344211c24abfa12228ed4090266dd5721
+if [[ "$#" == 1 && "$1" == observed-fixture ]]; then
+  exec node origin/observed-check.mjs "$target/parents.json" 91b2bdf466a0800649fa638ba45dde8d813fdcd31af71f9202cb499248cb0232 \
+    "$r/when-recent.json" "$previous" "${observations[@]}" - - "${fresh[@]}" 10 tenderly \
+    "${steps[@]}" "${ninth[@]}" "$t" "$p10" "$w10"
+fi
 if [[ "$#" == 1 && "$1" == operator-fixture ]]; then
   exec node origin/operator-check.mjs "${fresh[@]}" 10 tenderly "${steps[@]}" "${ninth[@]}" "$t" "$p10" "$w10"
 fi
