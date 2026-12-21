@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {open,clock,timely,stamp} from './collect.mjs';
-import {run} from './bind.mjs';
+import {pair} from './bind.mjs';
 import {parse} from '../continue.mjs';
 
 const oldScope='HISTORICAL_ONLY',recent='RECENT_RELATIVE_TO_EXTERNAL_PINS';
@@ -49,14 +49,12 @@ export async function renew(argv){
   const [mode,receipt,pin,...all]=argv;
   assert(mode==='historical'||mode==='current','historical or current');
   const before=all.splice(0,12),after=all.splice(0,12);
-  const [count,policy,...chain]=all;
   const saved=open(receipt,pin,16384);
   const {total}=parse(['verify',...all]);
   assert(total>=9&&total===saved.checkpoints+1,'expected exactly one more checkpoint');
-  const prior=await run(['historical',...before,String(total-1),policy,...chain.slice(0,-3)]);
+  const [prior,next]=await pair(before,after,mode,all);
   retained(saved,prior,clock());
-  // The old result is a constraint, never a substitute for reopening all the inputs.
-  const next=await run([mode,...after,count,policy,...chain]);
+  // The old receipt remains a veto. No saved replay can replace the common prefix.
   link(saved,next,mode,clock());
   return {schema:'caw/sepolia/external-renewal/1',network:11155111,scope:next.scope,
     previousReceipt:pin,previousCheckpoint:prior.latest.checkpoint,

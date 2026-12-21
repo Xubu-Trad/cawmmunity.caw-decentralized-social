@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import {clock,open,recover,timely,beacon} from './collect.mjs';
 import {match} from './header.mjs';
 import {verifyOrigin} from './follow.mjs';
-import {resume} from '../continue.mjs';
+import {resume,successive} from '../continue.mjs';
 
 export function compare(head,chain,historical){
   const last=chain.additional.at(-1);
@@ -24,7 +24,7 @@ export function outside(point,slot,root) {
   assert(String(point.slot)===slot&&beacon(root)&&point.root===root,'caller checkpoint conflict');
   return true;
 }
-export async function run(args) {
+async function prepare(args) {
   const [mode,config,id,path,decision,policyFile,key,header,direct,signed,seal,slot,root,...tail]=args;
   assert(mode==='historical'||mode==='current','historical or current');
   const historical=mode==='historical';
@@ -36,19 +36,35 @@ export async function run(args) {
   const bytes=open(signed,seal);
   assert.deepEqual(message,bytes.start.data.header.beacon,'canonical beacon header mismatch');
   const head=await verifyOrigin(point,bytes,clock(),historical);
-  const chain=await resume([historical?'verify':'current',...tail]);
-  compare(head,chain,historical);
-  // Never turn a current read into a historical pass as a consequence of a slow replay.
-  const checkedAt=clock();
-  timely(point.slot,point.at,historical?point.at:checkedAt);
-  return {schema:'caw/sepolia/independent-origin-check/1',network:11155111,
-    scope:historical?'HISTORICAL_ONLY':'RECENT_RELATIVE_TO_EXTERNAL_PINS',
-    originPolicy:id,headerPolicy:key,observation:decision,header:direct,beaconProof:seal,
-    point,head,checkpoints:chain.checkpoints,latest:chain.additional.at(-1),
-    ...(historical?{}:{checkedAt,secondsRemaining:point.expires-checkedAt}),
-    callerRootAlsoMatched:extra,offlineProofOfTLS:false,independentOperationProved:false,
-    initialTrustEstablished:false,independentCustody:false,fundedDeployment:false,signingEnabled:false,
-    publicTransactions:false};
+  return {historical,tail,finish(chain){
+    compare(head,chain,historical);
+    // Never turn a current read into a historical pass as a consequence of a slow replay.
+    const checkedAt=clock();
+    timely(point.slot,point.at,historical?point.at:checkedAt);
+    return {schema:'caw/sepolia/independent-origin-check/1',network:11155111,
+      scope:historical?'HISTORICAL_ONLY':'RECENT_RELATIVE_TO_EXTERNAL_PINS',
+      originPolicy:id,headerPolicy:key,observation:decision,header:direct,beaconProof:seal,
+      point,head,checkpoints:chain.checkpoints,latest:chain.additional.at(-1),
+      ...(historical?{}:{checkedAt,secondsRemaining:point.expires-checkedAt}),
+      callerRootAlsoMatched:extra,offlineProofOfTLS:false,independentOperationProved:false,
+      initialTrustEstablished:false,independentCustody:false,fundedDeployment:false,signingEnabled:false,
+      publicTransactions:false};
+  }};
+}
+export async function run(args){
+  const p=await prepare(args);
+  return p.finish(await resume([p.historical?'verify':'current',...p.tail]));
+}
+
+// The previous check always keeps its historical scope. The long reader
+// checks the shared, caller-pinned prefix once and both terminal windows.
+export async function pair(before,after,mode,tail){
+  assert(before.length===12&&after.length===12&&['historical','current'].includes(mode),
+    'exact observation pair');
+  const prior=await prepare(['historical',...before]);
+  const next=await prepare([mode,...after]);
+  const [a,b]=await successive([mode==='current'?'current':'verify',...tail]);
+  return [prior.finish(a),next.finish(b)];
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)
   run(process.argv.slice(2)).then(result=>console.log(JSON.stringify(result,null,2)))

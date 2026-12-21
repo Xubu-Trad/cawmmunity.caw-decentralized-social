@@ -2,6 +2,8 @@
 
 **A separately authenticated start is still open.** A holder who previously established a root can now require continuity with it before following another source. A new holder without that starting evidence must still obtain an [independent checkpoint](https://ethereum.org/developers/docs/consensus-mechanisms/pos/weak-subjectivity/). Two public RPC responses cannot confer that trust.
 
+[Checkpoint 12](PEER.md) also reopens a publicly reported earlier root, checks it under a later execution state and follows the committee from that specific bootstrap. Initial trust and separate custody remain open.
+
 ## What changed
 
 The [offline reader](joined.mjs) joins four checks. Each can stop the run.

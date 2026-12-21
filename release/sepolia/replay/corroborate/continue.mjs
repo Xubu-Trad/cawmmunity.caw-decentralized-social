@@ -77,8 +77,13 @@ export function reading(result,at){
   return {height:last.height,hash:last.header,timestamp:stamp(last.slot)-12,stateRoot:last.stateRoot};
 }
 
-export async function resume(argv){
+// Verify the prefix once. Capture the penultimate state only inside
+// this traversal, before the last segment, never from a saved report.
+export function resume(argv){return replay(argv,false)}
+export function successive(argv){return replay(argv,true)}
+async function replay(argv,pair){
   const {base,steps,history,mode,total,previous}=parse(argv);
+  if(pair)assert(total>=9&&mode!=='--online','two retained steps');
   const context=await pairedContext(base);
   const {original,report}=context;
   let {last,lastPath}=context;
@@ -86,9 +91,19 @@ export async function resume(argv){
     report.latest.slot===last.checkpoint&&last.signaturesAgree&&last.verifiedAncestry);
   const first=last.fingerprint;
   const additional=[];
-  let latest;
+  let latest,prefix;
   const work=mkdtempDisposableSync(join(tmpdir(),'caw-continued-'));
   try{
+    function result(){
+      const value={schema:'caw/sepolia/continued/1',network:11155111,scope:latest.scope,
+        checkpoints:7+additional.length,seventh:first,seventhProof:report.latest.proofSha256,
+        seventhHeader:{slot:report.latest.slot,height:report.latest.height,
+          hash:report.latest.header,stateRoot:report.latest.stateRoot},additional:[...additional],latest,
+        initialTrustEstablished:false,independentCustody:false,offlineProofOfTLS:false,
+        distinctOperatorsProved:false,fundedDeployment:false,signingEnabled:false,publicTransactions:false};
+      reading(value,now());
+      return value;
+    }
     for(const {i,dir,pin,storage,obtain} of steps){
       const intent=i===total?mode:'verify';
       // Regenerate network settings from a local operator choice. A source
@@ -120,17 +135,11 @@ export async function resume(argv){
         signedSlot:current.signedSlot,signedRoot:current.signedRoot,participants:current.participants,
         signatureSlot:current.signatureSlot,rotations:current.rotations.length,
         gethPeriods:current.geth.periods,proof:latest.proofSha256,observedAt:latest.observedAt});
+      if(pair&&i===total-1)prefix=result();
       last=current;
       lastPath=folder;
     }
-    const value={schema:'caw/sepolia/continued/1',network:11155111,scope:latest.scope,
-      checkpoints:total,seventh:first,seventhProof:report.latest.proofSha256,
-      seventhHeader:{slot:report.latest.slot,height:report.latest.height,
-        hash:report.latest.header,stateRoot:report.latest.stateRoot},additional,latest,
-      initialTrustEstablished:false,independentCustody:false,offlineProofOfTLS:false,
-      distinctOperatorsProved:false,fundedDeployment:false,signingEnabled:false,publicTransactions:false};
-    reading(value,now());
-    return value;
+    return pair?[prefix,result()]:result();
   }finally{work.remove()}
 }
 
