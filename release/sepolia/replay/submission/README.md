@@ -20,7 +20,7 @@ set -euo pipefail
 cd release/sepolia/replay/geth
 export GOWORK=off GOTOOLCHAIN=local GOPROXY=off CGO_ENABLED=0
 p=../submission
-src=("$p"/{packet,prague,compare,wallet,routes,outage}.go)
+src=("$p"/{packet,prague,compare,wallet,routes,outage,opening,responses}.go)
 tmp=$(mktemp -d)
 unshare -rn -- go test -mod=readonly -count=1 "${src[@]}" "$p/compare_test.go"
 unshare -rn -- go vet -mod=readonly "${src[@]}" "$p/compare_test.go"
@@ -54,7 +54,7 @@ The [driver](compare.go) follows the two recorded sequences independently. Each 
 
 The sixth transaction, `PREREQUISITE-signed-type4`, authorized a separate account. Its code and nonce were read. No opening balance for that authority is recorded in the 1,105-entry RPC log. Rebuilding only the supplied state starts that account empty. The archived receipt used 36,800 gas. Geth used 46,000, with the same status and delegation. A **separate control** initializing that authority with one simulated wei reproduced 36,800. The following transactions continue on the empty-account branch, never the altered one.
 
-[Delegation refund eligibility](https://eips.ethereum.org/EIPS/eip-7702) depends on account emptiness. A one-wei control is sufficient to distinguish the two cases in this VM. It cannot establish the missing account state or diagnose the original engine by itself. Obtain the pre-transaction balance, nonce, code and authenticated state proof for the original block parent if available. Otherwise label a fresh two-prestate run separately and leave the historical discrepancy open.
+[ahdmesh reviewed the original records](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/6#issuecomment-7900027270). Code and nonce are recorded. The balance observation is missing. [Three separately constructed opening states](METERING.md) show why gas alone cannot settle it. Both 1 and 2 simulated wei produce 36,800 gas. Keep the original result incomplete. The new reader checks the account proof, first transaction and receipt under a separately supplied child hash.
 
 [wallet.go](wallet.go) adds 26 isolated interface controls using inert contracts and preinstalled delegation indicators. Both modes cover the 4,096 and 4,097 byte caller boundary, insufficient and excessive gas budgets, empty, short, padded, trailing and incorrect return data, a revert and the read-only rule. A 32-byte word with extra padding or a trailing byte can pass a loose prefix policy. An exact-word policy rejected both. This is a policy comparison with synthetic responses, not evidence about a named wallet. [ERC-1271](https://eips.ethereum.org/EIPS/eip-1271) compatibility, gas and size policy and consent after a wallet changes still need review. No rule was changed.
 

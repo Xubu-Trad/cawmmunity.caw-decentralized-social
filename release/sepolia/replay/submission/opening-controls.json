@@ -1,0 +1,27 @@
+{
+  "Scope": "SYNTHETIC_PARENT_CONTROLS_ONLY",
+  "HistoryVerified": false,
+  "Controls": [
+    {
+      "TestParentWei": 0,
+      "Gas": 46000,
+      "AccountPresent": false,
+      "JSONAndRLP": true,
+      "WrongAuthorityRefusals": 2
+    },
+    {
+      "TestParentWei": 1,
+      "Gas": 36800,
+      "AccountPresent": true,
+      "JSONAndRLP": true,
+      "WrongAuthorityRefusals": 2
+    },
+    {
+      "TestParentWei": 2,
+      "Gas": 36800,
+      "AccountPresent": true,
+      "JSONAndRLP": true,
+      "WrongAuthorityRefusals": 2
+    }
+  ]
+}

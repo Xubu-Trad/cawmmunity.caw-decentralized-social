@@ -257,6 +257,10 @@ func main() {
 			os.Exit(2)
 		}
 	}()
+	if len(os.Args) > 1 && (os.Args[1] == "--check-parent" || os.Args[1] == "--check-responses") {
+		openingCLI(os.Args[2:], os.Args[1] == "--check-responses")
+		return
+	}
 	if routeModes(os.Args[1:]) {
 		return
 	}
