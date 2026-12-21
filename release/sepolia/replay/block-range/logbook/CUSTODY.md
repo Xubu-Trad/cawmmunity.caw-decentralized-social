@@ -59,7 +59,7 @@ For a reviewer already holding **both** original trials, `node custody-check.mjs
 
 ## A planned outage with two participants
 
-Start with the [private cutoff card](custody-checklist.md). Each participant keeps their own. Use neutral labels and agree on the independent observer and actual outage criteria first.
+Start with the [private cutoff card](custody-checklist.md). Each participant keeps their own. The [private file inventory](custody-inventory.md) shows which files must survive a restart and how to check them against the saved seal. For a first rehearsal, one independent observer may check the reference and witness the outage. Record this shared role and prefer separate witnesses when available. Use neutral labels and agree on the independent observer and actual outage criteria first.
 
 [ahdmesh checked the original prerequisites](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73#issuecomment-7896536569) on 20 December 2026. He could not establish prior custody of either original 170-block history or the independently authenticated terminal and program pins. Both original commands are **NOT RUN** on his side. His earlier synthetic and execution results keep their earlier scope. An archive acquired now can only support a **new** exercise. It cannot fill the historical gap.
 

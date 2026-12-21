@@ -1,0 +1,56 @@
+[
+  {
+    "name": "first",
+    "scope": "LOCAL_REOPEN_AND_RESTORE",
+    "operators": 1,
+    "processes": 16,
+    "checkedStorageHeights": [
+      97,
+      170
+    ],
+    "recordsWithFrames": 5,
+    "heldWithFrames": 207,
+    "reopens": 2,
+    "switchedDigestsRefused": 2,
+    "missingReceiptsRefused": 2,
+    "reopenedAfterRepair": true,
+    "privateResultsMatched": true,
+    "nameCount": 2,
+    "postCount": 3,
+    "views": 166,
+    "changes": 12,
+    "peerAndOriginalDirectoriesDenied": true,
+    "externalNetworkDisabled": true,
+    "actualHostRestart": false,
+    "builderOutageObserved": false,
+    "independentCustody": false,
+    "publicFinality": false
+  },
+  {
+    "name": "second",
+    "scope": "LOCAL_REOPEN_AND_RESTORE",
+    "operators": 1,
+    "processes": 16,
+    "checkedStorageHeights": [
+      97,
+      170
+    ],
+    "recordsWithFrames": 5,
+    "heldWithFrames": 207,
+    "reopens": 2,
+    "switchedDigestsRefused": 2,
+    "missingReceiptsRefused": 2,
+    "reopenedAfterRepair": true,
+    "privateResultsMatched": true,
+    "nameCount": 2,
+    "postCount": 3,
+    "views": 166,
+    "changes": 12,
+    "peerAndOriginalDirectoriesDenied": true,
+    "externalNetworkDisabled": true,
+    "actualHostRestart": false,
+    "builderOutageObserved": false,
+    "independentCustody": false,
+    "publicFinality": false
+  }
+]

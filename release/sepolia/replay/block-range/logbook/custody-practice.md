@@ -21,7 +21,7 @@ One reader receives three newline-delimited files. The other acquires the exampl
 
 ## Two people can rehearse the handoff
 
-Use different clean checkouts of the same revision. Each person opens their own copy of the [private checklist template](custody-checklist.md). Follow the [exchange](CUSTODY.md#before-the-outage), choosing **one mode** for both sides. Use the following public test inputs in place of the original funded trial inputs. Each person obtains the two example pins locally.
+Use different clean checkouts of the same revision. If planning a restart, [choose persistent folders for the private inventory](custody-inventory.md#try-it-with-public-invented-data) before exchanging offers. Record the card itself after both seals agree. Each person opens their own copy of the [private checklist template](custody-checklist.md). Follow the [exchange](CUSTODY.md#before-the-outage), choosing **one mode** for both sides. Use the following public test inputs in place of the original funded trial inputs. Each person obtains the two example pins locally.
 
 ```bash
 tip=$(node -p "require('./example/pins.json').tip")
