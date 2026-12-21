@@ -105,7 +105,7 @@ export function recover(buffers,options){
 export function allTrialViews(buffers,{end,tip,binding}){
   need(end===12||end===170,'two rehearsal formats only');
   const points=Array.from({length:end-4},(_,i)=>i+5);
-  return replay(buffers,{end,tip,binding,points,includeActivity:true},true);
+  return replay(buffers,{end,tip,binding,points,includeActivity:true,includePrograms:true},true);
 }
 
 function replay(buffers,{end,tip,binding,points,includeActivity=false,includePrograms=false},full){

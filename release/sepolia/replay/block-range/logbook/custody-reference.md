@@ -2,6 +2,8 @@
 
 This is an optional way to establish the comparison values for a **new, local 170-block trial**. It answers [WD-27's question about an independent source](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73#issuecomment-7897836176). Keep the observer separate from both archive holders and the original builder. If one person supplies the data and the reference, report that dependence. A matching value alone cannot establish who held anything before an outage.
 
+If using [proof collection and a private holder inventory](custody-intake.md), keep the same outside fingerprint and follow that route instead of the earlier table or summary step below.
+
 ## Try the 12-block public example
 
 Use Node 24.20 or later in the 24 series and Bash on Linux. Run from the repository root. The temporary directory and every file in this example are local. This uses invented data from a single checkout.

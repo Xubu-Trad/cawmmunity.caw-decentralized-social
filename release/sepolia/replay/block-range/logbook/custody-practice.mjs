@@ -10,6 +10,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {example} from './rehearsal.mjs';
 import {unpack} from './recover.mjs';
+import {readerFiles} from './custody-reader-files.mjs';
 import {retain} from './retain.mjs';
 
 const file=k=>fileURLToPath(new URL(k,import.meta.url));
@@ -44,15 +45,7 @@ async function practice(dir){
   const pins=await held(b);
   for(const k of [...sourceNames,...snapshots])write(a,k,readFileSync(file('example/'+k)));
   // Allow the source modules alone, never the original example data directory.
-  const modules=[
-    '../../../../../public/bounded-json.mjs','../../../../../reference/ethereum-state-proof.mjs',
-    '../../../../../reference/keccak256.mjs','../../../observer/headers.mjs',
-    '../../../observer/transport.mjs','../../fragments/store.mjs','../state/pieces.mjs',
-    '../state/read.mjs','../state/state.mjs','../state/trie.mjs','acquire.mjs','activity.mjs',
-    'custody-round.mjs','custody.mjs','fingerprint.mjs','individual.mjs','ledger.mjs',
-    'private-files.mjs','receipts.mjs','recover.mjs','repair.mjs','retain.mjs','rewards.mjs',
-    'storage.mjs','verify.mjs',
-  ].map(k=>'--allow-fs-read='+file(k));
+  const modules=readerFiles.map(k=>'--allow-fs-read='+k);
   const cli=file('custody-round.mjs');
   const guard="const p=process.permission; if(!p||p.has('fs.read',process.env.OTHER)||p.has('fs.read',process.env.EXAMPLE)||p.has('child')||p.has('fs.write')) process.exit(81)";
   const results=[];

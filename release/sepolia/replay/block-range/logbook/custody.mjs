@@ -8,6 +8,7 @@ import {fingerprint} from './fingerprint.mjs';
 import {allTrialViews,flags,selected} from './recover.mjs';
 import {transfer} from './verify.mjs';
 import {checkStorage} from './storage.mjs';
+import {verifyPaths} from './custody-paths.mjs';
 import {timeline} from './activity.mjs';
 
 const checkpoints=[7,13,17,19,20,25,97,98,99,169,170];
@@ -37,7 +38,13 @@ export function buildWithState(files,{end,tip,binding},proofs){
   return committed(files,{end,tip,binding,control:null},proofs);
 }
 
-function committed(files,{end,tip,binding,control},proofs){
+export function buildWithPaths(files,{end,tip,binding},proofs,policy){
+  need((policy==='paths'||policy==='legacy-zero'&&end===170)&&
+    Array.isArray(proofs)&&proofs.length===2&&proofs.every(Buffer.isBuffer),'ordinary proof sets');
+  return committed(files,{end,tip,binding,control:null},proofs,policy);
+}
+
+function committed(files,{end,tip,binding,control},proofs,policy=null){
   const example=end===12;
   const h=allTrialViews(files,{end,tip,binding});
   const at=example?12:20;
@@ -48,17 +55,18 @@ function committed(files,{end,tip,binding,control},proofs){
   if(!example&&!proofs)need(subset(h,checkpoints)===control,'previously compared account views');
   const heights=example?[11,12]:[97,170];
   if(proofs)for(const [index,point] of heights.entries()){
-    const checked=checkStorage(h,point,proofs[index]);
+    const checked=policy?verifyPaths(h,point,policy,proofs[index]):checkStorage(h,point,proofs[index]);
     need(checked.accountStorageCompared&&checked.supplyChecked&&checked.liabilitiesChecked&&
       checked.names===2&&checked.accountPaths===4&&checked.storagePoint===point,'storage incomplete');
   }
   const detail=proofs?{checkedStorageHeights:heights,allHeightsStorageChecked:false}:{};
   const activity=timeline(files,{end,tip,binding});
   const frames=Array.from(h.views,([n,v])=>frame(h,n,v));
-  const preimage=proofs?['caw/held-storage/1',end,tip,binding,heights,frames]:
+  const preimage=policy?['caw/held-slots/1',policy,end,tip,binding,heights,frames]:proofs?['caw/held-storage/1',end,tip,binding,heights,frames]:
     ['caw/held-recovery/1',end,tip,binding,control,frames];
   const commitment=hash(preimage);
-  const scope=proofs?(example?'INVENTED_STORAGE_CONTROL':'LOCAL_PROSPECTIVE_STORAGE'):
+  const scope=policy?(example?'INVENTED_PATHS_CONTROL':policy==='paths'?
+    'LOCAL_PROSPECTIVE_PATHS':'LOCAL_RETAINED_ZERO_ONLY'):proofs?(example?'INVENTED_STORAGE_CONTROL':'LOCAL_PROSPECTIVE_STORAGE'):
     (example?'INVENTED_CONTROL':'LOCAL_TRIAL_ONLY');
   const receipt={scope,blocks:end,receipts:h.receipts,...detail,
     failed:current.reverted,firstView:5,views:frames.length,priorViewsCompared:example||proofs?0:checkpoints.length,

@@ -36,9 +36,9 @@ function saveCard(dest,bytes){
 function inspect(root,args){
   trusted(root,true);
   const [side,id,kind,tip,binding,...extra]=args;
-  need(['trial','example','trial-state','example-state'].includes(kind),'known trial');
+  need(['trial','example','trial-state','example-state','trial-paths','example-paths','trial-legacy-zero'].includes(kind),'known trial');
   const count=kind.startsWith('trial')?170:12;
-  const state=kind.endsWith('-state');
+  const state=kind!=='trial'&&kind!=='example';
   const extraPins=extra.splice(0,state?2:1);
   const [a,b,seal,dash,mode,...paths]=extra;
   need(dash==='--'&&paths.length>0&&paths.length<=64&&
@@ -84,6 +84,11 @@ function inspect(root,args){
   if(state){
     add(extraPins[0],'earlier storage');
     add(extraPins[1],'terminal storage');
+  }
+  if(['trial-paths','example-paths','trial-legacy-zero'].includes(kind)){
+    add(join(root,'.receipt-scope'),'collection scope');
+    add(join(root,'.complete'),'verified collection');
+    if(mode==='records')add(join(root,'roles'),'program order');
   }
   const enrollment=sha(JSON.stringify(['caw/local-setup/1',side,id,kind,tip,binding,
     state?null:extraPins[0],a,b,seal]));

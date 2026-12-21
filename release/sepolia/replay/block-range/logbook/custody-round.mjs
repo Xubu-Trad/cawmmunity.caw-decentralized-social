@@ -4,12 +4,12 @@
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
-import {input,privateResult} from '../state/state.mjs';
+import {input,privateResult,selection} from '../state/state.mjs';
 import {need} from '../state/trie.mjs';
 import {parseBoundedJson} from '../../../../../public/bounded-json.mjs';
 import {retained} from './retain.mjs';
 import {collect} from './acquire.mjs';
-import {build,buildWithState} from './custody.mjs';
+import {build,buildWithState,buildWithPaths} from './custody.mjs';
 
 const digest=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x)&&x!=='0'.repeat(64);
 const pin=(...fields)=>createHash('sha256').update(
@@ -18,7 +18,7 @@ function different(fields,blocked=[]){
   need(fields.every(x=>digest(x)&&!blocked.includes(x))&&new Set(fields).size===fields.length,
     'separate public challenges');
 }
-export function run(local,operation,side,id,fields){
+export function run(local,operation,side,id,fields,choose=selection){
   const r=local.receipt,prior=r.commitment;
   need(side==='a'||side==='b','role');
   const other=side==='a'?'b':'a';
@@ -61,20 +61,25 @@ export function run(local,operation,side,id,fields){
     need(fields.length===4,'separate challenge');
     return {...meta,response:answer('reopen',side,frozen,challenge)};
   }
-  need((operation==='check'||operation==='restore')&&fields.length===5&&digest(response),'answer needed');
+  need((operation==='check'||operation==='restore'||operation==='read-name')&&fields.length===5&&digest(response),'answer needed');
   const expected=pin('reopen',other,id,frozen,challenge);
   local.verify(prior,expected,response);
   if(operation==='check')return {...meta,otherResponseMatches:true,handoff:r.handoff,activity:r.activity};
-  const recovered=local.readTransfer(prior,expected,response);
+  // A name is chosen locally only after peer verification. Neither the
+  // source requests nor an offer depends on this choice.
+  const recovered=operation==='read-name'?local.read(prior,expected,response,choose()):
+    local.readTransfer(prior,expected,response);
   return {...meta,privateOutput:true,otherResponseMatches:true,recovered};
 }
 
 export async function main(argv){
   const [op,side,id,kind,tip,binding,...parts]=argv;
-  const state=kind==='trial-state'||kind==='example-state';
+  const policy=kind==='trial-paths'||kind==='example-paths'?'paths':
+    kind==='trial-legacy-zero'?'legacy-zero':null;
+  const state=!!policy||kind==='trial-state'||kind==='example-state';
   need(state||kind==='trial'||kind==='example','local history only');
   const extra=parts.splice(0,state?2:1);
-  const opts={end:kind==='trial'||kind==='trial-state'?170:12,tip,binding,
+  const opts={end:kind.startsWith('trial')?170:12,tip,binding,
     ...(state?{}:{control:extra[0]})};
   const marker=parts.indexOf('--');
   need(marker>=0&&marker===parts.lastIndexOf('--')&&marker<=5,'explicit source');
@@ -99,7 +104,8 @@ export async function main(argv){
       return bytes;
     });
   }
-  const local=state?buildWithState(files,opts,extra.map(path=>input(path))):build(files,opts);
+  const local=policy?buildWithPaths(files,opts,extra.map(path=>input(path)),policy):
+    state?buildWithState(files,opts,extra.map(path=>input(path))):build(files,opts);
   return run(local,op,side,id,fields);
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
