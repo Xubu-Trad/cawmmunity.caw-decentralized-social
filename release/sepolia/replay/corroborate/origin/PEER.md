@@ -2,6 +2,8 @@
 
 On 21 December 2026 at 07:13:57 UTC the full read-only Sepolia replay reached execution block **12,381,371**. An independently reported starting root constrained the reader before it accepted that result. This run is evidence about one history. **It cannot authenticate an initial root for a new participant.** No CAW deployment, accounts, wallet, secrets or spending were involved.
 
+A new [outside execution check](EXECUTION-FIRST.md) can pin an independently finalized execution hash before acquisition and compare the parent path with the storage proof. The historical results below do not have those separate inputs.
+
 ## The extra check
 
 [WD-27 published four values](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7900929267) at 03:48:54 UTC. Keep [the exact public values](corroboration/other-holder.json) separately from the archive and compare the *complete* hashes directly with the original. The publication time and its relation to independently controlled equipment have to be checked by the holder. The command takes a caller-supplied time, not a trusted timestamp service.
