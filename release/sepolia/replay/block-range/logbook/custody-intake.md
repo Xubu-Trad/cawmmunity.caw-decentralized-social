@@ -1,5 +1,7 @@
 # Collect a funded name history before the builder goes offline
 
+[Before losing access to the source, keep your own backup digest](custody-witness.md#one-surviving-reader). For an observed round, use the [witness procedure](custody-witness.md#two-holders-and-a-separate-witness) in place of generating a challenge by hand. These checks cannot authenticate a person or prove a time.
+
 [Working arrangements and volunteers](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73#issuecomment-7898892904) · [Outside reference](custody-reference.md) · [Private inventory](custody-inventory.md) · [Witness checklist](custody-checklist.md)
 
 **The outside run is open.** WD-27 offered one role subject to independent inputs. ahdmesh offered time and storage for the other and asked how to collect the records. The source, independent observer, UTC windows and cutoff still need confirmation. The two original funded histories remain **NOT RUN** for independent custody.
@@ -139,7 +141,7 @@ Report on [#73](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social
 
 ## Reproduce the local evidence
 
-[The seven targeted tests](custody-paths.test.mjs) use only the public example. The optional second command uses the repository's pinned Go Ethereum and Bubblewrap to rebuild the storage replies. Use Linux with unprivileged namespaces, `ip`, Bubblewrap, Node 24.20 and Go 1.27.5 with the pinned modules already available. Build only from the reviewed tree. No network is required except in the isolated loopback namespace.
+[The targeted tests](custody-paths.test.mjs) use only the public example. The optional second command uses the repository's pinned Go Ethereum and Bubblewrap to rebuild the storage replies. Use Linux with unprivileged namespaces, `ip`, Bubblewrap, Node 24.20 and Go 1.27.5 with the pinned modules already available. Build only from the reviewed tree. No network is required except in the isolated loopback namespace.
 
 ```bash
 node --test custody-paths.test.mjs

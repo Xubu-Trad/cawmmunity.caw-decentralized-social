@@ -140,3 +140,48 @@ test('a changed final reference leaves no complete marker, can resume only under
     assert((await intake(['reopen',...options])).offline);
   }finally{dir.remove()}
 });
+
+test('an individual with a separate backup pin restores the complete book without enrolling a peer',async t=>{
+  const local=mkdtempDisposableSync(join(tmpdir(),'keeper-'));
+  t.after(()=>local.remove());
+  const both=[],saved=[];
+  for(const mode of ['records','held']){
+    const base=join(local.path,mode);
+    await sample(['holder',round,mode,fingerprint,base]);
+    const args=['solo',kind,mode,round,fingerprint,base];
+    const {backupPin:pin}=await held(['backup-pin',...args]);
+    assert.match(pin,/^[a-f0-9]{64}$/);
+    await assert.rejects(held(['restore-alone',...args]));
+    await assert.rejects(held(['restore-alone',...args,'a'.repeat(64)]));
+    await assert.rejects(held(['answer',...args,pin]));
+    if(saved.length)await assert.rejects(held(['restore-alone',...args,saved[0]]));
+    saved.push(pin);
+    const book=await held(['restore-alone',...args,pin]);
+    assert.equal(book.allViewsReplayed,8);
+    assert.equal(book.receiptCount,17);
+    assert.equal(book.failedReceipts,1);
+    assert.equal(book.accounts.length,2);
+    assert.equal(book.posts.length,2);
+    assert.deepEqual(book.checkedStorageHeights,[11,12]);
+    assert(book.handoff.positiveComponentsPreserved&&book.handoff.priorWriterAndPostHeightPreserved);
+    assert(book.privateOutput&&book.offlineReconstructionOnly);
+    for(const k of ['peerChecked','independentCustody','preOutageCustodyProved','signingAuthorityRecovered',
+      'walletNonceRecovered','publicFinality','initialTrustEstablished'])assert.equal(book[k],false);
+    const final=h.views.get(12);
+    assert.deepEqual(book.pool,final.pool);
+    assert.deepEqual(book.transfers,final.transfers);
+    for(const account of book.accounts){
+      const record=final.records.get(account.history.token);
+      const current=account.changes.at(-1);
+      for(const k of ['owner','Epoch','Credit','Stake','Rewards','Pending','Direct'])
+        assert.equal(record[k],current[k]);
+      for(const id of account.history.postRefs)assert.equal(book.posts.filter(p=>p.ID===id).length,1);
+    }
+    both.push(book);
+    const storage=join(base,'paths-11.json');
+    renameSync(storage,storage+'.missing');
+    await assert.rejects(held(['restore-alone',...args,pin]));
+  }
+  assert.notEqual(saved[0],saved[1]);
+  assert.deepEqual(both[0],both[1]);
+});

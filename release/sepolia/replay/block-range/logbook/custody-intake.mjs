@@ -122,7 +122,8 @@ async function intake(args){
   }
   const disk=await checkDisk();
   need(tip===disk.tip&&binding===disk.binding&&file(marker).equals(tag),'changed disk');
-  const {receipt:x}=buildWithPaths(files,options,proofs,policy);
+  const local=buildWithPaths(files,options,proofs,policy);
+  const x=local.receipt;
   const seal=encode(digest(encode(['caw/holder-complete/1',digest(tag),x.commitment,
     files.map(digest),proofs.map(digest)])));
   if(!offline)save(manifest,seal);
@@ -133,7 +134,10 @@ async function intake(args){
     fullStorageTablesRequired:false,priorBuilderSummaryUsed:false,programSemanticsProved:false,
     externalIdentityProved:false,independentCustody:false,originalOutageReproduced:false,
     publicFinality:false,signingEnabled:false};
-  return {report,tip,binding,inputs:points.map(n=>join(root,'paths-'+n+'.json')),
+  // Only local callers can ask for a private result. Keep the digest off
+  // ordinary reports. It belongs apart from this store and its metadata.
+  const backupPin=digest(encode(['caw/standalone-reader/1',kind,mode,round,witness,digest(seal)]));
+  return {report,tip,binding,backupPin,standalone:local.standalone,inputs:points.map(n=>join(root,'paths-'+n+'.json')),
     source:held?['held',programs,sub]:['records',...paths]};
 }
 

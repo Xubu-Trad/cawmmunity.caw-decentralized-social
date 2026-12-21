@@ -110,7 +110,41 @@ function committed(files,{end,tip,binding,control},proofs,policy=null){
     return {scope,privateOutput:true,through:end,changes,history:activity.byToken(token),
       accountStorageCompared:!!proofs,...detail,walletNonceRecovered:false,...flags};
   }
-  return {receipt,answer,verify,read,readTransfer};
+  // Restoring public history never requires another person's availability.
+  // Keep it separate from the prospective peer and witness comparisons.
+  function standalone(request){
+    need(policy,'only already verified path trials');
+    const basis={scope:receipt.scope,privateOutput:true,through:end,priorHolderAgreementRequired:false,
+      peerChecked:false,preOutageCustodyProved:false,offlineReconstructionOnly:true,
+      checkedStorageHeights:heights,allHeightsStorageChecked:false,walletNonceRecovered:false,...flags};
+    if(request!==undefined){
+      const token=selected(h,end,request).account.tokenId;
+      return {...basis,selected:historyFor(token)};
+    }
+    const accounts=[],publications=new Map();
+    for(const token of [...current.records.keys()].sort()){
+      const {changes,history}=historyFor(token);
+      const {posts,...activity}=history;
+      const ids=posts.map(p=>{
+        const known=publications.get(p.ID);
+        need(!known||hash(known)===hash(p),'inconsistent duplicated publication');
+        publications.set(p.ID,p);
+        return p.ID;
+      });
+      need(changes.at(-1).postIds.every(id=>publications.get(id)?.token===token),'missing post');
+      accounts.push({changes,history:{...activity,postRefs:ids}});
+    }
+    need(publications.size===current.posts,'complete publication list');
+    const posts=[...publications.values()].sort((a,b)=>a.Sequence-b.Sequence);
+    for(const p of posts)need(current.records.has(p.token),'known author');
+    return {...basis,accounts,posts,transfers:current.transfers,
+      pool:current.pool,deposited:current.deposited,withdrawn:current.withdrawn,
+      surplus:current.surplus,issued:current.issued,walletTokens:current.walletTokens,
+      holders:Array.from(current.holders,([account,balance])=>[account,String(balance)]).sort(byKey),
+      socialCounts:receipt.activity,receiptCount:h.receipts,failedReceipts:current.reverted,
+      allViewsReplayed:frames.length,handoff};
+  }
+  return {receipt,answer,verify,read,readTransfer,standalone};
 }
 
 export function main(argv){

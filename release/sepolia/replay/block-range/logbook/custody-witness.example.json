@@ -1,0 +1,88 @@
+[
+  {
+    "case": "example",
+    "scope": "INVENTED_PATHS_CONTROL",
+    "operators": 1,
+    "blocks": 12,
+    "views": 8,
+    "receipts": 17,
+    "failedReceipts": 1,
+    "names": 2,
+    "posts": 2,
+    "restoredChanges": 6,
+    "storage": [
+      {
+        "point": 11,
+        "slots": 36,
+        "posts": 2,
+        "names": 2,
+        "legacyZeroRecords": 0
+      },
+      {
+        "point": 12,
+        "slots": 36,
+        "posts": 2,
+        "names": 2,
+        "legacyZeroRecords": 0
+      }
+    ],
+    "files": [
+      8,
+      33
+    ],
+    "interruptedCollectionsResumed": 2,
+    "wrongReferenceStoppedBeforeReceipts": 2,
+    "missingEvidenceRefused": 2,
+    "swappedCardsRefused": 2,
+    "reflectedAndStaleRepliesRefused": 2,
+    "strictPathRefusedOldTrial": null,
+    "nameChecksAfterDisconnect": 2,
+    "choiceSentToSource": false,
+    "restoredTransferMatches": true,
+    "originalAndPeerFilesUnavailable": true,
+    "isolatedOfflineReaders": true,
+    "separateOperator": false,
+    "publicFinality": false,
+    "signingEnabled": false,
+    "realOutageObserved": false,
+    "solo": {
+      "samePrivateBooks": true,
+      "selectedTransferMatches": true,
+      "wrongBackupRefused": true,
+      "notesAndOtherStoreUnavailable": true,
+      "livePeerNeeded": false
+    },
+    "drill": {
+      "witnessProcesses": 10,
+      "sourceReachableAfterArm": true,
+      "sourceRefusedBeforeChallenge": true,
+      "scope": "WITNESS_COMPARISON_ONLY",
+      "policy": "example-paths",
+      "witnessesClaimed": false,
+      "practice": true,
+      "strictlyOrderedRanges": true,
+      "pairedReopensReported": true,
+      "reciprocalRepliesMatch": true,
+      "restoredOutputComparisonMatches": true,
+      "blocks": 12,
+      "views": 8,
+      "receipts": 17,
+      "failed": 1,
+      "names": 2,
+      "posts": 2,
+      "comparedStorageHeights": [
+        11,
+        12
+      ],
+      "changes": 6,
+      "independentCustody": false,
+      "identityProved": false,
+      "clockAuthenticated": false,
+      "restartProved": false,
+      "builderAbsenceProved": false,
+      "externalReviewRequired": true,
+      "publicFinality": false,
+      "signingEnabled": false
+    }
+  }
+]

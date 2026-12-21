@@ -1,5 +1,7 @@
 # Can an ordinary archive recover a funded username?
 
+[Recover privately without a live peer](custody-witness.md#one-surviving-reader) or [compare two holders across an observed outage](custody-witness.md#two-holders-and-a-separate-witness). Both require a separately obtained starting reference. The two original local trials remain under one operator.
+
 [Collect your own copy before the cutoff](custody-intake.md) and re-open it from a separate machine. In the newest path each holder obtains ordinary RPC storage proofs alongside headers and receipts. A complete storage export or a previous builder balance sheet is no longer required. An independently controlled history and external witness are still needed.
 
 [Compare a held account across an outage](CUSTODY.md). Each retained trial now reconstructs 166 post-setup heights from ordinary responses. The offline reader refused a missing transfer and one from the other history. One operator held both histories. Independent custody remains open.
