@@ -1,0 +1,3499 @@
+{
+  "Scope": "LOCAL_GETH_PRAGUE_FROM_TWO_RETAINED_ANVIL_FIXTURES",
+  "StrictComparison": "INCOMPLETE_ISSUE6_INITIAL_DELEGATION_GAS",
+  "Wallet": {
+    "ExactReceipts": 42,
+    "Gate": {
+      "Label": "PREREQUISITE-signed-type4",
+      "Recorded": 36800,
+      "Empty": 46000,
+      "OneWeiControl": 36800,
+      "OpeningBalanceAuthenticated": false
+    },
+    "Issue": 6,
+    "ZipSHA256": "cca343fbef9277600215f910663b9bf367d5ed47303820a8c7039874187af7b4",
+    "Cases": 10,
+    "Transactions": 43,
+    "Events": 20,
+    "AppliedAuthorizations": 10,
+    "Calls": 752,
+    "ReadReverts": 8,
+    "CodeQueries": 84,
+    "NonceQueries": 80,
+    "NativeBalanceQueries": 0,
+    "Settled": 6,
+    "Reverted": 8,
+    "OutsideBlocks": 0,
+    "Posts": [
+      {
+        "Label": "E01-01-valid",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent EOA",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "120000000000000000",
+        "InclusionTime": 1800000001,
+        "Block": 18,
+        "Position": 0,
+        "AttemptHash": "0x7eddfa9c81bb9ecca102cebb175abe044ddb4e2f887cd4d18522e2ccb3e7f0aa",
+        "CalldataHash": "0x98b43c8bd70afaa56db11a24b23c9af2692a71c0a43ad2dde9ec55bfeb1b2181",
+        "GasUsed": 161892,
+        "NativeWei": "179284801777524",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-01-wrong-signer",
+        "Outcome": "REVERTED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "1",
+          "Text": "Independent EOA wrong signer",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "120000000000000000",
+        "InclusionTime": 1800000001,
+        "Block": 19,
+        "Position": 0,
+        "AttemptHash": "0xa1554e230da2f1ebcb1534099671dbd26cd92aacfe58205a18c5e4924c44fc4d",
+        "CalldataHash": "0x486d3251f5b14346acbc4c2aac0f777782273b4e7be892bd90f97ff8f488b933",
+        "GasUsed": 87691,
+        "NativeWei": "95947126328183",
+        "TestCharge": "0",
+        "ToID2": "0",
+        "ToID3": "0",
+        "Dust": "0",
+        "Before": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-02-contract",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "1",
+          "ActionNonce": "0",
+          "Text": "Independent contract owner",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "120000000000000000",
+        "InclusionTime": 1800000001,
+        "Block": 19,
+        "Position": 0,
+        "AttemptHash": "0xf0cde517a75959860cef31ba1404dc129e2e58c4ee2a6ee7e4c47007b97b4c9f",
+        "CalldataHash": "0x6f53769571727d4ffc366346ba0d06ceae64b034e88144664a37024fe35e50f2",
+        "GasUsed": 170788,
+        "NativeWei": "183119171472076",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x82c839Fa4a41E158f613EC8A1A84Be3c816D370F",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x82c839Fa4a41E158f613EC8A1A84Be3c816D370F",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-03-delegated",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent 7702 valid",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "120000000000000000",
+        "InclusionTime": 1800000001,
+        "Block": 19,
+        "Position": 0,
+        "AttemptHash": "0x922139dbbeab5202896686083a962301b910841049cba9f70c72c2b2e44a2268",
+        "CalldataHash": "0xfffeba16dca68f8b5f6faae1ff13f9d0f4e994971d86d19cfdc72e90ae23580d",
+        "GasUsed": 171504,
+        "NativeWei": "181003382232768",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-03-replay",
+        "Outcome": "REVERTED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent 7702 valid",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "120000000000000000",
+        "InclusionTime": 1800000001,
+        "Block": 20,
+        "Position": 0,
+        "AttemptHash": "0x116544604588a3a81e175fc2bb83883d692e49b85d68c9d8c4e4a8e8af2bccbf",
+        "CalldataHash": "0xfffeba16dca68f8b5f6faae1ff13f9d0f4e994971d86d19cfdc72e90ae23580d",
+        "GasUsed": 57943,
+        "NativeWei": "60755800520724",
+        "TestCharge": "0",
+        "ToID2": "0",
+        "ToID3": "0",
+        "Dust": "0",
+        "Before": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-04-non1271",
+        "Outcome": "REVERTED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent non1271",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "120000000000000000",
+        "InclusionTime": 1800000001,
+        "Block": 19,
+        "Position": 0,
+        "AttemptHash": "0x9308697898d2511ea4bf753ab88cd87663df80fcd39975686941e032446b3015",
+        "CalldataHash": "0x755035f9261b8b24471a6681331439eb5953829fd5bf970e29930debd927fb6a",
+        "GasUsed": 83601,
+        "NativeWei": "86710978016649",
+        "TestCharge": "0",
+        "ToID2": "0",
+        "ToID3": "0",
+        "Dust": "0",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        }
+      },
+      {
+        "Label": "E01-05-wrongmagic",
+        "Outcome": "REVERTED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent wrong magic",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "120000000000000000",
+        "InclusionTime": 1800000001,
+        "Block": 19,
+        "Position": 0,
+        "AttemptHash": "0x674d48beccb4ea557d3e5cb4dd1e047b62df800dae72458696b9556f594eb427",
+        "CalldataHash": "0x872a1848dcdefdbb09ddc37cfe5dbff0128533ab8bc9c403c86cb2263fe2f534",
+        "GasUsed": 85894,
+        "NativeWei": "88343190878446",
+        "TestCharge": "0",
+        "ToID2": "0",
+        "ToID3": "0",
+        "Dust": "0",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        }
+      },
+      {
+        "Label": "E01-06a-current-policy-accepts",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent same policy replacement",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "120000000000000000",
+        "InclusionTime": 1800000001,
+        "Block": 20,
+        "Position": 0,
+        "AttemptHash": "0xd1ae35caa8459925ee8e6b9c914d314e3d56cdfe1165732de30b446605c496c6",
+        "CalldataHash": "0x2a3fa0e581fe15c46abe80c45620899ddc702fe08069b3404dd41b1a7f38adff",
+        "GasUsed": 177949,
+        "NativeWei": "181353387873944",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-06b-prior-signer-rejected",
+        "Outcome": "REVERTED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent changed signer replacement",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "120000000000000000",
+        "InclusionTime": 1800000001,
+        "Block": 20,
+        "Position": 0,
+        "AttemptHash": "0x9e5bc898c55a2015012449cb7d44d6e1c2b323786bc377e40fd201e4365ee6ac",
+        "CalldataHash": "0x0bda48d10eb9a9ffc99e8bc941768d85d5791ba992bc8b76eb6876637b95b21b",
+        "GasUsed": 98847,
+        "NativeWei": "100116904114143",
+        "TestCharge": "0",
+        "ToID2": "0",
+        "ToID3": "0",
+        "Dust": "0",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        }
+      },
+      {
+        "Label": "E01-06b-current-signer-accepted",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent changed signer current",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "120000000000000000",
+        "InclusionTime": 1800000001,
+        "Block": 21,
+        "Position": 0,
+        "AttemptHash": "0x5b7e7ede46c4c0ae4ddbb4f24220f8c50b08edb513fc5ab9429fd6056bd2acf0",
+        "CalldataHash": "0x97ae35cb06ca7eb59c1f65545aed5501c2592f2465373a1f3ccbfbe0ab66f458",
+        "GasUsed": 177496,
+        "NativeWei": "179493159432576",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-07-old-epoch",
+        "Outcome": "REVERTED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent old epoch",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "120000000000000000",
+        "InclusionTime": 1800000001,
+        "Block": 20,
+        "Position": 0,
+        "AttemptHash": "0x356ac5526396cf8a1369dfb1ebd546d48e05e5232233025231995e854573c6d6",
+        "CalldataHash": "0x491143cc8d01caa40cc943f1a7f6d1bbd92d61aca183e793f7c0bbf1096ea89b",
+        "GasUsed": 55707,
+        "NativeWei": "56128088767344",
+        "TestCharge": "0",
+        "ToID2": "0",
+        "ToID3": "0",
+        "Dust": "0",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "2",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "2",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        }
+      },
+      {
+        "Label": "E01-07-current-epoch",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "2",
+          "ActionNonce": "0",
+          "Text": "Independent new epoch",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "120000000000000000",
+        "InclusionTime": 1800000001,
+        "Block": 21,
+        "Position": 0,
+        "AttemptHash": "0x641ab4f5bf70dad6e4783e4121de3934cae0dc41aaec06209f023d857f0976b8",
+        "CalldataHash": "0x95e80906e79d0e0a072a422f6923adafd2a464eac0aa30375200ba42650389a1",
+        "GasUsed": 164674,
+        "NativeWei": "165763751273272",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "2",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "2",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-08a-domain-rejected",
+        "Outcome": "REVERTED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-08a",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "120000000000000000",
+        "InclusionTime": 1800000001,
+        "Block": 19,
+        "Position": 0,
+        "AttemptHash": "0x209d002e873d85401bb4db5aa7a8ac10b5aa637d0efcb3aead6f25c9fab99bad",
+        "CalldataHash": "0x14b5e640c57ef26144044f8ae5e324c62fda8a054aa14997e10a38c43384f564",
+        "GasUsed": 89895,
+        "NativeWei": "90351338213565",
+        "TestCharge": "0",
+        "ToID2": "0",
+        "ToID3": "0",
+        "Dust": "0",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        }
+      },
+      {
+        "Label": "E01-08b-domain-rejected",
+        "Outcome": "REVERTED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-08b",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "120000000000000000",
+        "InclusionTime": 1800000001,
+        "Block": 19,
+        "Position": 0,
+        "AttemptHash": "0x877aac90ae1d856583b2aeb62a793c7ae3f01264b09fce8c0bce222b01fe2a0b",
+        "CalldataHash": "0x2dfb52b725e590a6315e07ac6e6731cb52431b9890ba6fdd7698dfca77c60027",
+        "GasUsed": 89895,
+        "NativeWei": "90244805716650",
+        "TestCharge": "0",
+        "ToID2": "0",
+        "ToID3": "0",
+        "Dust": "0",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        }
+      }
+    ]
+  },
+  "Relay": {
+    "ExactReceipts": 38,
+    "Gate": null,
+    "Issue": 7,
+    "ZipSHA256": "216c5ffde44fc6bd07d6c7a61b949ba0999322d51b6a7a205257264f8fd5c939",
+    "Cases": 13,
+    "Transactions": 38,
+    "Events": 28,
+    "AppliedAuthorizations": 0,
+    "Calls": 1984,
+    "ReadReverts": 7,
+    "CodeQueries": 3,
+    "NonceQueries": 15,
+    "NativeBalanceQueries": 82,
+    "Settled": 14,
+    "Reverted": 9,
+    "OutsideBlocks": 3,
+    "Posts": [
+      {
+        "Label": "E01-01-tampered",
+        "Outcome": "REVERTED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Changed unsigned text",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 12,
+        "Position": 0,
+        "AttemptHash": "0xe06ba7a18dc65e6861b0bb10d13363ee1784449c0df74848b6c6691cc5045622",
+        "CalldataHash": "0x216fbe082ffc8fe8304a0615f72a07e03a1835a963ceb28102caf5c26c18f722",
+        "GasUsed": 84424,
+        "NativeWei": "104433399441504",
+        "TestCharge": "0",
+        "ToID2": "0",
+        "ToID3": "0",
+        "Dust": "0",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        }
+      },
+      {
+        "Label": "E01-01-relay",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-01",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 13,
+        "Position": 0,
+        "AttemptHash": "0x06a898bad51299aa70c1e81912383c9cc28ff5bd0fffeda86cd51a53bfd38a66",
+        "CalldataHash": "0xb7fe62db06e7b660d106eebb542e0827376e7080b76f1a7212fa71dbc2492284",
+        "GasUsed": 163267,
+        "NativeWei": "197153260464264",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-02-after-relay-stop",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-02",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 12,
+        "Position": 0,
+        "AttemptHash": "0x5fd51a6a2131ba4d32229d18c7ea6b5c1996424438e65c1937a1f82dcb7fe8ea",
+        "CalldataHash": "0x4478a749c2ce341bf27100f8159c5652be2aab7b8d899d8b678cfe66daa26d04",
+        "GasUsed": 163267,
+        "NativeWei": "192963582221293",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-03-censorship-fallback",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-03",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 12,
+        "Position": 0,
+        "AttemptHash": "0x876ef4ed849a257e2e00653b99508e571d841423e3a86d158750f20c8baff211",
+        "CalldataHash": "0x93fda8e7053270c78c2b426eb4a18040f89a060ae6ce0f6eb54775f584c534d0",
+        "GasUsed": 163287,
+        "NativeWei": "189315101453067",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-04-relay-winner",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-04-relay",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 12,
+        "Position": 0,
+        "AttemptHash": "0x2a9f38f6ac21e004c2cd2dcbd1158a76878df32d5be6fec54bd639d3fa9a6f5b",
+        "CalldataHash": "0x1930e92fd41111d2f9332549e8ca9ce6d21aaa71a27ad6d94d6969e98b3f83ce",
+        "GasUsed": 166077,
+        "NativeWei": "189276748689825",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-04-relay-duplicate",
+        "Outcome": "REVERTED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-04-relay",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 12,
+        "Position": 1,
+        "AttemptHash": "0xa7ed2b80d93aa4c2111cdb6678782d8dc382ab87c4dd83cf36119029a609b269",
+        "CalldataHash": "0x1930e92fd41111d2f9332549e8ca9ce6d21aaa71a27ad6d94d6969e98b3f83ce",
+        "GasUsed": 57979,
+        "NativeWei": "66078244502775",
+        "TestCharge": "0",
+        "ToID2": "0",
+        "ToID3": "0",
+        "Dust": "0",
+        "Before": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-04-direct-winner",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-04-direct",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 12,
+        "Position": 0,
+        "AttemptHash": "0x9b66bff51d62c332a24f470e6eb9c1eb10ff24c85de6ca9989ad49a57761e7ed",
+        "CalldataHash": "0xd20b6d5952e02eda205ae133239d567333d6e20d3887ea78c7e1e1a9a1023f96",
+        "GasUsed": 166530,
+        "NativeWei": "186928586098800",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-04-direct-duplicate",
+        "Outcome": "REVERTED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-04-direct",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 12,
+        "Position": 1,
+        "AttemptHash": "0x42aadeb310206b8c03c674898ec502c693402933fa6b528e0948007ff979a5ec",
+        "CalldataHash": "0xd20b6d5952e02eda205ae133239d567333d6e20d3887ea78c7e1e1a9a1023f96",
+        "GasUsed": 57979,
+        "NativeWei": "65080961348840",
+        "TestCharge": "0",
+        "ToID2": "0",
+        "ToID3": "0",
+        "Dust": "0",
+        "Before": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-05a-direct-retry",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-05a",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 12,
+        "Position": 0,
+        "AttemptHash": "0x33a4a913eff2cee9428587c9d52a1a03f17c18a63e6be83556cd5499632a4fb4",
+        "CalldataHash": "0x1129e24de7f80c5ff84e5acf0c07061979a40c315f72b1163e54210b18d612f7",
+        "GasUsed": 163740,
+        "NativeWei": "181327253962380",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-05b-independent-funded",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-05b",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 12,
+        "Position": 0,
+        "AttemptHash": "0x85cb180217ca8d0defb3fc23b019b10b590d28cdf5eb4e47773f25dd1afa3d1f",
+        "CalldataHash": "0x813f548c21de15801ec320c35454ebb729d264759d7c4510f4e06ade54c85fc5",
+        "GasUsed": 163752,
+        "NativeWei": "179165974613736",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-05c-direct-after-drop",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-05c",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 12,
+        "Position": 0,
+        "AttemptHash": "0xb5f4811fd2716ed291185d6fe564e86fb999231870e6b3cceb22b2d3f9f88dcf",
+        "CalldataHash": "0x68636bab9d3a022f034fdc59647928b75a7fb17ef6245d5796847572bb2762cd",
+        "GasUsed": 163732,
+        "NativeWei": "177238611908008",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-05d-too-early",
+        "Outcome": "REVERTED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-05d",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 1800000101,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 12,
+        "Position": 0,
+        "AttemptHash": "0x98b5881a800e8dd28bed6423a203656757136b64fb0ddea310123fe869b21a1f",
+        "CalldataHash": "0x4c2601004451b9e02c0cb85c0e6adca3bc9567367e9c25129d236743c9a32cf2",
+        "GasUsed": 58067,
+        "NativeWei": "62264850696075",
+        "TestCharge": "0",
+        "ToID2": "0",
+        "ToID3": "0",
+        "Dust": "0",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        }
+      },
+      {
+        "Label": "E01-05d-same-signed-action",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-05d",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 1800000101,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000122,
+        "Block": 14,
+        "Position": 0,
+        "AttemptHash": "0x699a1ac396f395b9fd6d42bce411f48c86e6075cc66a9905d64e3962f6b6ce62",
+        "CalldataHash": "0x4c2601004451b9e02c0cb85c0e6adca3bc9567367e9c25129d236743c9a32cf2",
+        "GasUsed": 163780,
+        "NativeWei": "172850154415800",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-06-expired",
+        "Outcome": "REVERTED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-06",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800000011
+        },
+        "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000023,
+        "Block": 13,
+        "Position": 0,
+        "AttemptHash": "0x6812e18ac22be72b969665469e2f24381ac876d78b5e7a298ed99d5a9c401b0a",
+        "CalldataHash": "0xaa3164774b263c5f2ffb0228a2db9d1c49a25a9dd0a18399affcb2d73b3a3b52",
+        "GasUsed": 58029,
+        "NativeWei": "60493290501486",
+        "TestCharge": "0",
+        "ToID2": "0",
+        "ToID3": "0",
+        "Dust": "0",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        }
+      },
+      {
+        "Label": "E01-06-new-signature",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-06",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003623
+        },
+        "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000023,
+        "Block": 14,
+        "Position": 0,
+        "AttemptHash": "0xac6e6ee4a0e3bc02196a413441be3061ad222ab8900bc588f91d6f981672f896",
+        "CalldataHash": "0x89064395e60aacdc613153223062de979421e9f71d6b831297558c2c3d3625df",
+        "GasUsed": 163287,
+        "NativeWei": "169357807204398",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-07-skipped",
+        "Outcome": "REVERTED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "1",
+          "Text": "Independent E01-07-nonce1",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 12,
+        "Position": 0,
+        "AttemptHash": "0x8157ec5ecb5bf8d5dbb0993ec34fbfb85513a5a9c075011c9a0370e34c0ed681",
+        "CalldataHash": "0xb9c8979b0bd8a2206a6bc32ee82a0b251d2e488b71e333780cead4c8a5dcfc67",
+        "GasUsed": 58003,
+        "NativeWei": "59892853746000",
+        "TestCharge": "0",
+        "ToID2": "0",
+        "ToID3": "0",
+        "Dust": "0",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        }
+      },
+      {
+        "Label": "E01-07-zero-first",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-07-nonce0",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 13,
+        "Position": 0,
+        "AttemptHash": "0x6fdb4fd9cb8f1cf3c124e4abb273ac550713c571f851874819bf182974e82b86",
+        "CalldataHash": "0x3eddaa83c7df708307d3e0aa6d58e41866fd90831a846abb4433f137eff0f120",
+        "GasUsed": 166542,
+        "NativeWei": "171292610383458",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-07-one-now-valid",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "1",
+          "Text": "Independent E01-07-nonce1",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 14,
+        "Position": 0,
+        "AttemptHash": "0xcd178beb16d63080bc7cb7c64002c98d699ac8ae3922f3d24b9c5717607ed993",
+        "CalldataHash": "0xb9c8979b0bd8a2206a6bc32ee82a0b251d2e488b71e333780cead4c8a5dcfc67",
+        "GasUsed": 115254,
+        "NativeWei": "118135230481602",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        },
+        "After": {
+          "Credits": [
+            "90000000000000000000000",
+            "3333333333333333333342",
+            "6666666666666666666676"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "2",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "2",
+          "Messages": "2",
+          "Total": "100000000000000000000018"
+        }
+      },
+      {
+        "Label": "E01-08a-away",
+        "Outcome": "REVERTED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-08a",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 13,
+        "Position": 0,
+        "AttemptHash": "0x4c59ebae4e3c82f1b0169b5908533e21e1446312461aeb0293fc0342f4291b29",
+        "CalldataHash": "0x8cc0e96219a01b9aa48e4b8fe5f3c86f6a5e70738e776693f6744700ca0858f5",
+        "GasUsed": 55683,
+        "NativeWei": "56750612163588",
+        "TestCharge": "0",
+        "ToID2": "0",
+        "ToID3": "0",
+        "Dust": "0",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        }
+      },
+      {
+        "Label": "E01-08a-return-old",
+        "Outcome": "REVERTED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-08a",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 15,
+        "Position": 0,
+        "AttemptHash": "0xc099941f62527652020e57dbd1b1dacc3ee3e13660ea4b609c3c858ea993fa91",
+        "CalldataHash": "0x8cc0e96219a01b9aa48e4b8fe5f3c86f6a5e70738e776693f6744700ca0858f5",
+        "GasUsed": 55683,
+        "NativeWei": "56501211458934",
+        "TestCharge": "0",
+        "ToID2": "0",
+        "ToID3": "0",
+        "Dust": "0",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "2",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "2",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        }
+      },
+      {
+        "Label": "E01-08a-new-epoch",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "2",
+          "ActionNonce": "0",
+          "Text": "Independent E01-08a-current",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003602
+        },
+        "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000002,
+        "Block": 16,
+        "Position": 0,
+        "AttemptHash": "0x5d512aaa1181cfcf8910dcb252b26de79287ebaa223ae257b2ded20470ab72b0",
+        "CalldataHash": "0x27b4e33f88b07ae501e1b4d3cab0a8ef05a3b57e57621e1441c1e5937a7fed5a",
+        "GasUsed": 167484,
+        "NativeWei": "169638540136020",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "2",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "2",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      },
+      {
+        "Label": "E01-08b-old-distribution",
+        "Outcome": "REVERTED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-08b",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000001,
+        "Block": 13,
+        "Position": 0,
+        "AttemptHash": "0xfcd47ab89ae42e58db81a213c10c1249014c7727adf8ba7fc2d6c72b89b1d93a",
+        "CalldataHash": "0x7b95e62da77dbbafad71679f6a0c24482a895d52142aca28832467d794032b42",
+        "GasUsed": 64639,
+        "NativeWei": "65277015435799",
+        "TestCharge": "0",
+        "ToID2": "0",
+        "ToID3": "0",
+        "Dust": "0",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "3"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "3"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        }
+      },
+      {
+        "Label": "E01-08b-restored-distribution",
+        "Outcome": "SETTLED",
+        "Terms": {
+          "Action": "post from ID 1",
+          "OwnerEpoch": "0",
+          "ActionNonce": "0",
+          "Text": "Independent E01-08b",
+          "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+          "ValidAfter": 0,
+          "Deadline": 1800003601
+        },
+        "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+        "MaxNativeWei": "30000000000000000",
+        "InclusionTime": 1800000001,
+        "Block": 15,
+        "Position": 0,
+        "AttemptHash": "0x84dd4d9af8be55e4e5309928529904d7c9878f4e8f77523366a8d25a80794c73",
+        "CalldataHash": "0x7b95e62da77dbbafad71679f6a0c24482a895d52142aca28832467d794032b42",
+        "GasUsed": 163732,
+        "NativeWei": "164970778137748",
+        "TestCharge": "5000000000000000000000",
+        "ToID2": "1666666666666666666666",
+        "ToID3": "3333333333333333333333",
+        "Dust": "1",
+        "Before": {
+          "Credits": [
+            "100000000000000000000000",
+            "10",
+            "10"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "0",
+          "Messages": "0",
+          "Total": "100000000000000000000020"
+        },
+        "After": {
+          "Credits": [
+            "95000000000000000000000",
+            "1666666666666666666676",
+            "3333333333333333333343"
+          ],
+          "Stakes": [
+            "0",
+            "1",
+            "2"
+          ],
+          "Nonces": [
+            "1",
+            "0",
+            "0"
+          ],
+          "Owners": [
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+            "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+          ],
+          "Epochs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "Dust": "1",
+          "Messages": "1",
+          "Total": "100000000000000000000019"
+        }
+      }
+    ]
+  },
+  "SimulatedInterfaceOnly": [
+    {
+      "Kind": "contract",
+      "Return": "canonical",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": true,
+      "LooseWord": true,
+      "CanonicalWord": true
+    },
+    {
+      "Kind": "contract",
+      "Return": "exact upper bound",
+      "DummyBytes": 4096,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": true,
+      "LooseWord": true,
+      "CanonicalWord": true
+    },
+    {
+      "Kind": "contract",
+      "Return": "too long",
+      "DummyBytes": 4097,
+      "GasBudget": 100000,
+      "ReachedCall": false,
+      "CallSucceeded": false,
+      "LooseWord": false,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "contract",
+      "Return": "short selector",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": true,
+      "LooseWord": false,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "contract",
+      "Return": "short word",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": true,
+      "LooseWord": false,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "contract",
+      "Return": "trailing byte",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": true,
+      "LooseWord": true,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "contract",
+      "Return": "padding",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": true,
+      "LooseWord": true,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "contract",
+      "Return": "empty",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": true,
+      "LooseWord": false,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "contract",
+      "Return": "wrong word",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": true,
+      "LooseWord": false,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "contract",
+      "Return": "revert",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": false,
+      "LooseWord": false,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "contract",
+      "Return": "read only",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": false,
+      "LooseWord": false,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "contract",
+      "Return": "insufficient gas",
+      "DummyBytes": 65,
+      "GasBudget": 5,
+      "ReachedCall": true,
+      "CallSucceeded": false,
+      "LooseWord": false,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "contract",
+      "Return": "over configured cap",
+      "DummyBytes": 65,
+      "GasBudget": 100001,
+      "ReachedCall": false,
+      "CallSucceeded": false,
+      "LooseWord": false,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "delegated",
+      "Return": "canonical",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": true,
+      "LooseWord": true,
+      "CanonicalWord": true
+    },
+    {
+      "Kind": "delegated",
+      "Return": "exact upper bound",
+      "DummyBytes": 4096,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": true,
+      "LooseWord": true,
+      "CanonicalWord": true
+    },
+    {
+      "Kind": "delegated",
+      "Return": "too long",
+      "DummyBytes": 4097,
+      "GasBudget": 100000,
+      "ReachedCall": false,
+      "CallSucceeded": false,
+      "LooseWord": false,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "delegated",
+      "Return": "short selector",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": true,
+      "LooseWord": false,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "delegated",
+      "Return": "short word",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": true,
+      "LooseWord": false,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "delegated",
+      "Return": "trailing byte",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": true,
+      "LooseWord": true,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "delegated",
+      "Return": "padding",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": true,
+      "LooseWord": true,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "delegated",
+      "Return": "empty",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": true,
+      "LooseWord": false,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "delegated",
+      "Return": "wrong word",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": true,
+      "LooseWord": false,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "delegated",
+      "Return": "revert",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": false,
+      "LooseWord": false,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "delegated",
+      "Return": "read only",
+      "DummyBytes": 65,
+      "GasBudget": 100000,
+      "ReachedCall": true,
+      "CallSucceeded": false,
+      "LooseWord": false,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "delegated",
+      "Return": "insufficient gas",
+      "DummyBytes": 65,
+      "GasBudget": 5,
+      "ReachedCall": true,
+      "CallSucceeded": false,
+      "LooseWord": false,
+      "CanonicalWord": false
+    },
+    {
+      "Kind": "delegated",
+      "Return": "over configured cap",
+      "DummyBytes": 65,
+      "GasBudget": 100001,
+      "ReachedCall": false,
+      "CallSucceeded": false,
+      "LooseWord": false,
+      "CanonicalWord": false
+    }
+  ],
+  "CanonicalChainProved": false,
+  "PublicMempoolReproduced": false,
+  "GasSponsorGuaranteed": false,
+  "IndependentCustody": false,
+  "FundedRelease": false
+}
