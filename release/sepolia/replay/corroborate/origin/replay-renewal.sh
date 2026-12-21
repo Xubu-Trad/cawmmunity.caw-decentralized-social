@@ -40,6 +40,22 @@ fresh=(origin/origins.json eccd24e86df5751ed798aec86a776b6970a984370ab450e35bd9e
   "$target/header.json" 38098ba0ea7ceaaa2326ad89fb206c23871955bc10e184312ec0739d791cdd5f
   "$target/later.json" fb04425b9d25250a3534175d3968c7cd470660e8cf95a22056415fc8aaa90cd8)
 previous=27f09dd997fa324855296c5d36897d5344211c24abfa12228ed4090266dd5721
+if [[ "$#" == 1 && "$1" == corroboration ]]; then
+  latest=origin/corroboration
+  prior=4a558b6338594be026c3e6a57457d6c697f50f9980a7bbca473a7167bc6f6df3
+  anchor=84d08ffe3b6b8b50030b4c62e934d28c57eb01566b93c31504cad3293a3787aa
+  block=b35009dc8ff3d68bbffd7b5163ffa3173be8b2628517a3407d8ad3a65aa0fe03
+  earlier=cb6ea24c396044f74a9ca9ef6ff6af41d699725207417651df1bdf85d09eb7ab
+  parents=abeefd9272995f256a84a845ef5f4c69f9908f6d2c4c978b80f794c1b96f622b
+  link=01bd17e4ee4799432ee97d1f15a76c41fc1a759a30fba179141ba63d8d7e62c9
+  extended=ae64dc72291ec3f21f266acbbe8bb361d5aeeddd707b64ca48cbb70e1aa57ea4
+  final=1075a38d99ce66aa1df911c169307f1f570ef802bca88d84578dac8ce03ebdc3
+  p11=f095509e20afb746275f5aa3532a0a3a56b8f2003e5e3e570963a0be17d0d795
+  w11=79eac57c74e5244b915fd05cb9b8e8b92fff97bc9b5264c8c4c6c1571810dfba
+  exec node origin/joined.mjs sample historical 15 "${fresh[@]:0:2}" "${fresh[@]:4:2}" \
+    "$target" "$prior" "$latest" "$anchor" "$block" "$earlier" "$parents" - "$link" -- \
+    "$extended" "$final" 11 tenderly "${steps[@]}" "${ninth[@]}" "$t" "$p10" "$w10" "$latest/eleven" "$p11" "$w11"
+fi
 if [[ "$#" == 1 && "$1" == observed-fixture ]]; then
   exec node origin/observed-check.mjs "$target/parents.json" 91b2bdf466a0800649fa638ba45dde8d813fdcd31af71f9202cb499248cb0232 \
     "$r/when-recent.json" "$previous" "${observations[@]}" - - "${fresh[@]}" 10 tenderly \

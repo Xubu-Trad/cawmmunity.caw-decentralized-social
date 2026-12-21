@@ -1,6 +1,6 @@
 # Recheck the two receivers
 
-On 21 December 2026 UTC we ran the following suites in one isolated Linux network namespace with only loopback up. Node 24.20.0, the locked local console dependencies and Go 1.27.5 were installed before disconnecting. The result was 290 passed, zero skipped, zero failed. Local fixtures supply the inputs. This count measures regression coverage only.
+On 21 December 2026 UTC we ran the following suites in one isolated Linux network namespace with only loopback up. Node 24.20.0, the locked local console dependencies and Go 1.27.5 were installed before disconnecting. The latest result was 308 passed, zero skipped, zero failed. Local fixtures supply the inputs. This count measures regression coverage only.
 
 ```bash
 c=release/sepolia/replay/corroborate
@@ -19,3 +19,5 @@ The first 278-test run had one failure. A local variable shadowed the byte decod
 [Five direct ancestry tests](observed.test.mjs) brought the total to 283. The [separate Python comparison](LINEAGE.md#reproduce-the-checks) and the disconnected Go replay are outside this test count.
 
 [Seven private inventory tests](../../block-range/logbook/custody-inventory.test.mjs) brought the total to 290. The [two-history storage drill](../../block-range/logbook/custody-inventory.md#local-storage-drill) used separate filesystem and network namespaces and 32 processes. It is outside the public test count and still uses one operator.
+
+Seven [archive intake and path checks](../../block-range/logbook/custody-paths.test.mjs) brought the count to 297. Seven [prior-checkpoint and storage history checks](continuity.test.mjs) and four [combined and peer comparison checks](joined.test.mjs) brought the total to 308. The [two full history replays and independent Python checks](CORROBORATION.md) run separately from this count.
