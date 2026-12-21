@@ -65,12 +65,23 @@ export async function endpoint(parts,proofs,job){
       assert(q.jsonrpc==='2.0'&&Number.isSafeInteger(q.id)&&Array.isArray(q.params));
       const [p,s,point]=q.params;
       allow.count++;
+      if(allow.observe)await allow.observe(q);
       let result;
       if(q.method==='eth_chainId'){assert(!q.params.length);result='0xaa36a7'}
       else if(q.method==='eth_getBlockByNumber'){
         assert(q.params.length===2&&s===false);result=parts.blocks.get(Number(p))[0];
+      }else if(q.method==='eth_getTransactionReceipt'){
+        assert(allow.single&&q.params.length===1);
+        const matches=[];
+        for(const [n,[b]] of parts.blocks){
+          const i=b.transactions.indexOf(p);
+          if(i>=0)matches.push({...parts.batches.get(n)[0][i],transactionHash:p});
+        }
+        assert.equal(matches.length,1);
+        allow.receipts++;
+        result=matches[0];
       }else if(q.method==='eth_getBlockReceipts'){
-        assert(q.params.length===1);allow.receipts++;
+        assert(!allow.single&&q.params.length===1);allow.receipts++;
         if(allow.denyReceipt===Number(p))throw Error('withheld receipt');
         result=parts.batches.get(Number(p))[0];
       }else{

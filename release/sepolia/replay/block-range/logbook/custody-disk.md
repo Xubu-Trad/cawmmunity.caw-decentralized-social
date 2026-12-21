@@ -1,6 +1,6 @@
 # Recover from response files with no running service
 
-An archive operator can supply ordinary saved JSON-RPC results. A holder can bring those files to a computer with **no network**, rebuild the entire funded book, remove the source media and recover a single name later. No service port, reviewer account, builder database, wallet, new signature or selected name goes into collection. Both holder formats use the same checks as [live intake](custody-intake.md). A hosted download of our data cannot establish independent custody.
+An [archive operator](custody-source.md) can supply ordinary saved JSON-RPC results. A holder can bring those files to a computer with **no network**, rebuild the entire funded book, remove the source media and recover a single name later. No service port, reviewer account, builder database, wallet, new signature or selected name goes into collection. Both holder formats use the same checks as [live intake](custody-intake.md). A hosted download of our data cannot establish independent custody.
 
 This is a bounded reader for the invented 12-block exercise and compatible 170-block local trials. It does not accept a random production network. The two historical trials have explicit zero leaves, and remain separate from ordinary Ethereum proofs. Never retry an ordinary failure as a different evidence policy. There is no CAW deployment on public Sepolia in this exercise.
 

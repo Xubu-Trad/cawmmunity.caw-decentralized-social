@@ -5,6 +5,7 @@ import {networkInterfaces} from 'node:os';
 import {parseBoundedJson} from '../../../../../public/bounded-json.mjs';
 import {privateResult} from '../state/state.mjs';
 import {need} from '../state/trie.mjs';
+import {heldInputs} from './custody-intake.mjs';
 import {main as holder} from './custody-holder.mjs';
 import {witness} from './custody-witness.mjs';
 import {first} from './custody-first.mjs';
@@ -63,6 +64,13 @@ async function run(){
   const base='kind round reference',mode=role==='a'?'records':'held';
   const args=[x.kind,mode,x.round,x.reference,archive];
   need(['example-paths','trial-legacy-zero','trial-paths'].includes(x.kind),'ordinary archive');
+  if(x.op==='select'){
+    only(base+' backup name');
+    need(/^[a-z0-9]{1,64}$/.test(x.name),'name');
+    const saved=await heldInputs(...args);
+    need(x.backup===saved.backupPin,'earlier backup');
+    return saved.standalone(x.name);
+  }
   if(x.op==='solo'){
     only(base+' backup');
     return holder(['restore-alone','solo',...args,x.backup]);

@@ -44,6 +44,7 @@ Send one UTF-8 JSON object of at most 8 KiB on standard input. All fields, inclu
 
 | Role and op | Fields in addition to op | Result to retain or pass privately |
 | --- | --- | --- |
+| A or B, select | Base + backup + name | One name and its history from this copy only. Use the private request file. Never put the name on a command line or a witness card. |
 | A or B, solo | Base + backup | Private reconstructed book. Works without a witness, pair or challenge. Never exchange it. |
 | A and B, attend | Attendance | Save outputs at the witness as a-arrival.json and b-arrival.json. |
 | Witness, lock | run revision kind round reference a b seal error | Set run to practice or observed. Save nextPin independently. |
