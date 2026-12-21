@@ -7,7 +7,7 @@ Each participant keeps a separate copy. Use role labels in the shared record. Ke
 - [ ] **People.** A ___ B ___ Independent observer ___ Who will choose the challenge after the outage? ___
 - [ ] **Scope.** Commit ___ Mode ___ History ___ Planned cutoff in UTC ___ Time reference and known clock differences ___
 - [ ] **Custody.** My role ___ I retained the records on ___ from ___ under the control of ___ Shared upstream, provider, backup or other dependency ___
-- [ ] **Outside references.** Record where and when I authenticated the end hash and ordered program binding apart from this archive. For the receipt trial keep the 11-view reference. For the storage trial keep both frames at 97 and 170. Agree on the same policy.
+- [ ] **Outside references.** If using a [separate reference observer](custody-reference.md), record who chose the round and how I independently authenticated the observer and checked the fingerprint before the cutoff. Record where and when I authenticated the end hash and ordered program binding apart from this archive. For the receipt trial keep the 11-view reference. For the storage trial keep both frames at 97 and 170. Agree on the same policy.
 - [ ] **Exchange.** Each side retained the round identifier, the two offers in A then B order, and the matching seal apart from the archive. Record both acknowledgments and the observer's time ___
 - [ ] **Reopen.** On my intended restore host, start a new offline shell, reopen only my retained copy, load the [round variables and function](CUSTODY.md#before-the-outage) from my own notes, then run `run_round ready "$A" "$B" "$SEAL"`. Record scope, counts, time and any failure. Confirm both parties independently did this ___
 

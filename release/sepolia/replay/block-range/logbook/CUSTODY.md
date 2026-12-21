@@ -67,9 +67,11 @@ Start with the [private cutoff card](custody-checklist.md). Each participant kee
 
 ### Before the outage
 
+For a fresh trial, an independent observer can [establish the outside reference](custody-reference.md) from their own headers and four terminal account proofs without requesting names or receipts. Use the same round identifier for that check and this exchange. Keep the later outage challenge separate.
+
 1. Agree on a future outage, software commit, two operators and separate storage. Each operator chooses their own reader and independently acquires their own complete records and expected pins. Document the provenance of the data, reference values and any shared upstream. If your source is a later copy, say so. No need for signing, login or credentials.
 2. Agree on one supported local profile. Both require an independently authenticated tip and ordered four-program binding. The receipt profile requires the previous eleven-view comparison. The [prospective storage profile](#checking-storage-without-the-builders-account-summary) requires two complete state proofs instead. Do not take the reference values from the offered archive. **If either participant lacks the records or comparison, stop and report NOT RUN** for that trial. The public example below is useful for trying the commands immediately.
-3. One person generates a new public exercise identifier using `node -p "require('node:crypto').randomBytes(32).toString('hex')"`. Share it privately as `ROUND`. It is a correlation label, never a key. Use distinct roles `a` and `b` for this round. From the logbook directory, prepare one of the two source arrays on each computer.
+3. Use the observer's round identifier if already established. Otherwise one person generates a new public exercise identifier using `node -p "require('node:crypto').randomBytes(32).toString('hex')"`. Share it privately as `ROUND`. It is a correlation label, never a key. Use distinct roles `a` and `b` for this round. From the logbook directory, prepare one of the two source arrays on each computer.
 
 ```bash
 set -eu
