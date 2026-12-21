@@ -1,0 +1,69 @@
+{
+  "recordedDayUTC": "2026-12-21",
+  "scope": "PRACTICE_ONE_OPERATOR_ONLY",
+  "sample": "12-block public archive",
+  "operators": 1,
+  "stores": [
+    "records",
+    "held"
+  ],
+  "observedSameGuestRefusalBeforeRetry": true,
+  "laterLinuxGuestBootObserved": true,
+  "matchingSoloOutputs": true,
+  "hostRestartObserved": false,
+  "separateMachines": false,
+  "sourceStopBracketedInThisRun": false,
+  "physicalRestartProved": false,
+  "independentCustody": false,
+  "readingBoundsMs": {
+    "holders": 1000,
+    "witness": 500,
+    "externallyCalibrated": false
+  },
+  "witness": {
+    "scope": "WITNESS_COMPARISON_ONLY",
+    "revision": "3ac396fafed80fd95f3d1896003b9800007f2640",
+    "policy": "example-paths",
+    "witnessesClaimed": false,
+    "practice": true,
+    "strictlyOrderedRanges": true,
+    "pairedReopensReported": true,
+    "reciprocalRepliesMatch": true,
+    "restoredOutputComparisonMatches": true,
+    "comparedStorageHeights": [
+      11,
+      12
+    ],
+    "blocks": 12,
+    "views": 8,
+    "receipts": 17,
+    "failed": 1,
+    "names": 2,
+    "posts": 2,
+    "changes": 6,
+    "independentCustody": false,
+    "identityProved": false,
+    "clockAuthenticated": false,
+    "restartProved": false,
+    "builderAbsenceProved": false,
+    "externalReviewRequired": true,
+    "publicFinality": false,
+    "signingEnabled": false
+  },
+  "timeline": {
+    "scope": "PRIVATE_TIMELINE_CONSISTENCY_ONLY",
+    "revision": "3ac396fafed80fd95f3d1896003b9800007f2640",
+    "policy": "example-paths",
+    "practice": true,
+    "holderIntervalsChecked": 2,
+    "stagePinsCompared": 5,
+    "strictOrder": true,
+    "matchingReports": true,
+    "physicalRestartProved": false,
+    "independentCustody": false,
+    "clocksAuthenticated": false,
+    "actualOutageProved": false,
+    "recoveryReplayedByReviewer": false,
+    "signingEnabled": false
+  }
+}

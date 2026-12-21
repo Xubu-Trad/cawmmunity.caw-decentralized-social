@@ -4,7 +4,7 @@
 
 [Working arrangements and volunteers](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73#issuecomment-7898892904) · [Outside reference](custody-reference.md) · [Private inventory](custody-inventory.md) · [Witness checklist](custody-checklist.md)
 
-**The outside run is open.** WD-27 offered one role subject to independent inputs. ahdmesh offered time and storage for the other and asked how to collect the records. The source, independent observer, UTC windows and cutoff still need confirmation. The two original funded histories remain **NOT RUN** for independent custody.
+**The outside run is open.** [WD-27 accepted A for readiness](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73#issuecomment-7900929574) subject to an independent source. [ahdmesh was asked to confirm B for 22 December at 16:00 UTC](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73#issuecomment-7901118972). The fallback is 23 December at 01:00 UTC. The [separate source and independent witness](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) remain open. No cutoff is scheduled. The two original funded histories remain **NOT RUN** for independent custody.
 
 Each holder can now collect ordinary block, receipt and storage proof replies before a new outage. The receiver needs neither the builder's table dump nor an account summary. It reads all names first. No provider receives a request that identifies the user's **selection**. This is bounded to two local histories of known shape, a 12-block public control and a 170-block funded local exercise. No signing, real funds, real account keys or public transaction endpoints.
 
