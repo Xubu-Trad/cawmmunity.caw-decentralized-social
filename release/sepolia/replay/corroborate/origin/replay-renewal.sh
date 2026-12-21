@@ -40,7 +40,7 @@ fresh=(origin/origins.json eccd24e86df5751ed798aec86a776b6970a984370ab450e35bd9e
   "$target/header.json" 38098ba0ea7ceaaa2326ad89fb206c23871955bc10e184312ec0739d791cdd5f
   "$target/later.json" fb04425b9d25250a3534175d3968c7cd470660e8cf95a22056415fc8aaa90cd8)
 previous=27f09dd997fa324855296c5d36897d5344211c24abfa12228ed4090266dd5721
-if [[ "$#" == 1 && "$1" == corroboration ]]; then
+if [[ "$#" == 1 && ( "$1" == corroboration || "$1" == staggered-fixture ) ]]; then
   latest=origin/corroboration
   prior=4a558b6338594be026c3e6a57457d6c697f50f9980a7bbca473a7167bc6f6df3
   anchor=84d08ffe3b6b8b50030b4c62e934d28c57eb01566b93c31504cad3293a3787aa
@@ -52,7 +52,9 @@ if [[ "$#" == 1 && "$1" == corroboration ]]; then
   final=1075a38d99ce66aa1df911c169307f1f570ef802bca88d84578dac8ce03ebdc3
   p11=f095509e20afb746275f5aa3532a0a3a56b8f2003e5e3e570963a0be17d0d795
   w11=79eac57c74e5244b915fd05cb9b8e8b92fff97bc9b5264c8c4c6c1571810dfba
-  exec node origin/joined.mjs sample historical 15 "${fresh[@]:0:2}" "${fresh[@]:4:2}" \
+  entry=origin/joined.mjs
+  if [[ "$1" == staggered-fixture ]]; then entry=origin/interval-example.mjs; fi
+  exec node "$entry" sample historical 15 "${fresh[@]:0:2}" "${fresh[@]:4:2}" \
     "$target" "$prior" "$latest" "$anchor" "$block" "$earlier" "$parents" - "$link" -- \
     "$extended" "$final" 11 tenderly "${steps[@]}" "${ninth[@]}" "$t" "$p10" "$w10" "$latest/eleven" "$p11" "$w11"
 fi
