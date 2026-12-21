@@ -1,0 +1,42 @@
+{
+  "reading": "Reading 17.3 \u00b7 Night Gallery \u00b7 54cef3a836 \u00b7 2026-12-20",
+  "mode": "tech",
+  "all": [
+    {
+      "host": "tech",
+      "browser": "webkit",
+      "version": "26.0",
+      "viewport": [
+        390,
+        844
+      ],
+      "lang": "ja",
+      "anon": true,
+      "screens": [
+        "tech-webkit-cipher.jpg",
+        "tech-webkit-gilgamesh.jpg",
+        "tech-webkit-king.jpg",
+        "tech-webkit-enkidu.jpg",
+        "tech-webkit-dream.jpg",
+        "tech-webkit-hunter.jpg",
+        "tech-webkit-punk.jpg",
+        "tech-webkit-more.jpg",
+        "tech-webkit-herring.jpg",
+        "tech-webkit-rail.jpg",
+        "tech-webkit-boards.jpg"
+      ],
+      "initiallyVisible": 12,
+      "destinations": 36,
+      "motion": 3,
+      "errors": [
+        "unexpected request",
+        "unexpected request",
+        "unexpected request"
+      ],
+      "pass": false,
+      "minSwatchContrast": 4.76,
+      "crossLink": true,
+      "guest": true
+    }
+  ]
+}

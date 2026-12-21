@@ -1,0 +1,35 @@
+[
+  {
+    "mode": "stage",
+    "key": "codes",
+    "revision": "54cef3a836741f0147a3e4913348fc06e13038d3",
+    "worker": "78c57a5c11e5fef8e076dfc15d4d76938fa7897abe1d17138b3088682a539106",
+    "verified": true,
+    "size": 33376530,
+    "files": 895,
+    "changes": 817,
+    "retired": 69,
+    "unchanged": [
+      "build-worker.mjs"
+    ],
+    "manifestPreserved": true
+  },
+  {
+    "mode": "stage",
+    "key": "tech",
+    "revision": "54cef3a836741f0147a3e4913348fc06e13038d3",
+    "worker": "badf3d29936d6b5a878552f017ba05b7450b47034bdcb56b694611f29893522c",
+    "verified": true,
+    "size": 33318732,
+    "files": 895,
+    "changes": 817,
+    "retired": 69,
+    "unchanged": [
+      "build-worker.mjs",
+      "flock-api.mjs",
+      "drizzle/0000_flock.sql",
+      "drizzle/0001_note_photos.sql"
+    ],
+    "manifestPreserved": true
+  }
+]
