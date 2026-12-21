@@ -4,6 +4,8 @@ This is an optional way to establish the comparison values for a **new, local 17
 
 If using [proof collection and a private holder inventory](custody-intake.md), keep the same outside fingerprint and follow that route instead of the earlier table or summary step below.
 
+[A second offline implementation](../../geth/outside/README.md) computes the same reference with Geth and no JavaScript, receipts or name selection. The two tools can be compared before collection. Matching tools do not prove independent operation.
+
 ## Try the 12-block public example
 
 Use Node 24.20 or later in the 24 series and Bash on Linux. Run from the repository root. The temporary directory and every file in this example are local. This uses invented data from a single checkout.
