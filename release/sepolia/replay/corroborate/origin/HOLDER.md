@@ -4,6 +4,8 @@ Can a reader verify a later Sepolia state if the person who collected 35 histori
 
 [Source of the four public values](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7900929267) · [Earlier comparison](PEER.md) · [Obtaining a separate execution reference](EXECUTION-FIRST.md) · [Community checkpoint discussion](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82)
 
+For a first-client reservation, refreshed anchor, new committee or lost reader, use [the two-holder handoff](ADVANCE.md). This page exercises the earlier statement without claiming access to the other holder's private file.
+
 ## Three files, two readers
 
 Use the locked local-console dependencies and the Go dependencies in `../../geth` and `../../onboard/chain`. The readers use the local toolchain and cached modules. [Setup and historical period inputs](PEER.md) are shared with the longer comparison. Tested on Linux, Node 24.20.0, Go 1.27.5. The working directory is `release/sepolia/replay/corroborate/origin`. Check the source of a reference **before** opening an archive.

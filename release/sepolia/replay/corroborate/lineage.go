@@ -510,6 +510,13 @@ type heldWindow struct {
 }
 
 func checkHeld(in heldWindow) map[string]any {
+	return checkArchive(in, false, false)
+}
+
+// The retained-window command keeps its original provider policy and four
+// beacon words. An advance additionally proves the timestamp and root of
+// the next starting point from both inputs, selected by the header time.
+func checkArchive(in heldWindow, advance, local bool) map[string]any {
 	p := in.Peer
 	need(p.Network == 11155111 && p.Slot >= 353024*32 && p.Slot < 1<<30 && p.Slot%32 == 0 && p.Finalized == p.Slot+64)
 	need(p.Root != (common.Hash{}) && p.SignedRoot != (common.Hash{}) && p.Hash != (common.Hash{}) && p.Root != p.SignedRoot)
@@ -517,11 +524,22 @@ func checkHeld(in heldWindow) map[string]any {
 	n := h.Number.Uint64()
 	tip := (h.Time-sepoliaGenesis)/12 + 1
 	need(tip%32 == 0 && tip > p.Finalized+1 && tip-p.Slot <= interval && p.Height > 0 && n > p.Height && n-p.Height <= interval)
-	need(len(in.Sources) == 2 && in.Sources[0].Provider == "publicnode" && in.Sources[1].Provider == "tenderly")
-	for _, r := range in.Sources {
+	first, second := "publicnode", "tenderly"
+	if local {
+		need(advance)
+		first, second = "holder-a", "holder-b"
+	}
+	need(len(in.Sources) == 2 && in.Sources[0].Provider == first && in.Sources[1].Provider == second)
+	slots := []uint64{p.Slot, p.Finalized}
+	wanted := []common.Hash{p.Root, p.SignedRoot}
+	if advance {
+		need(tip > p.Finalized+64)
+		slots = append(slots, tip-64)
+	}
+	for i, r := range in.Sources {
 		bh := r.Blocks.words(h.Root, blockStore, blockCode, p.Height%interval)
-		need(bh[0] == p.Hash && len(r.Roots.StorageProof) == 4)
-		for j, slot := range []uint64{p.Slot, p.Finalized} {
+		need(bh[0] == p.Hash && len(r.Roots.StorageProof) == 2*len(slots))
+		for j, slot := range slots {
 			at := sepoliaGenesis + 12*(slot+1)
 			k := at % interval
 			path := r.Roots
@@ -532,10 +550,19 @@ func checkHeld(in heldWindow) map[string]any {
 				}
 			}
 			result := path.words(h.Root, rootsStore, rootsCode, k, k+interval)
-			need(result[0] == common.BigToHash(new(big.Int).SetUint64(at)) && result[1] == []common.Hash{p.Root, p.SignedRoot}[j])
+			if advance && i == 0 && j == 2 {
+				need(result[1] != (common.Hash{}) && result[1] != p.Root && result[1] != p.SignedRoot)
+				wanted = append(wanted, result[1])
+			}
+			need(result[0] == common.BigToHash(new(big.Int).SetUint64(at)) && result[1] == wanted[j])
 		}
 	}
-	return map[string]any{"slot": tip, "header": in.Parent, "height": n, "stateRoot": h.Root, "timestampWords": 2, "verifiedRoots": 3}
+	report := map[string]any{"slot": tip, "header": in.Parent, "height": n, "stateRoot": h.Root,
+		"timestampWords": len(slots), "verifiedRoots": len(slots) + 1}
+	if advance {
+		report["nextSlot"], report["nextRoot"] = tip-64, wanted[2]
+	}
+	return report
 }
 
 func main() {
@@ -549,6 +576,12 @@ func main() {
 	b, err := io.ReadAll(io.LimitReader(os.Stdin, limit+1))
 	need(err == nil && len(b) <= limit)
 	dec := json.NewDecoder(bytes.NewReader(b))
+	if len(os.Args) == 2 && (os.Args[1] == "--advance-local" || os.Args[1] == "--advance-control") {
+		var in heldWindow
+		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)
+		need(json.NewEncoder(os.Stdout).Encode(checkArchive(in, true, os.Args[1] == "--advance-local")) == nil)
+		return
+	}
 	if len(os.Args) == 2 && os.Args[1] == "--signed-execution" {
 		var in struct {
 			Signed    pin
