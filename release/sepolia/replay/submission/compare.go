@@ -257,6 +257,13 @@ func main() {
 			os.Exit(2)
 		}
 	}()
+	if routeModes(os.Args[1:]) {
+		return
+	}
+	if len(os.Args) > 1 && os.Args[1] == "--fixture-route" {
+		fixtureRoute(os.Args[2:])
+		return
+	}
 	strict := len(os.Args) == 4 && os.Args[3] == "--require-exact"
 	must(len(os.Args) == 3 || strict, "wallet zip and submission zip")
 	one := replay(6, load(os.Args[1], walletSHA, "issue6-e01/"))

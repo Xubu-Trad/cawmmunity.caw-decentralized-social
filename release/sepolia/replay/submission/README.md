@@ -20,7 +20,7 @@ set -euo pipefail
 cd release/sepolia/replay/geth
 export GOWORK=off GOTOOLCHAIN=local GOPROXY=off CGO_ENABLED=0
 p=../submission
-src=("$p"/{packet,prague,compare,wallet}.go)
+src=("$p"/{packet,prague,compare,wallet,routes,outage}.go)
 tmp=$(mktemp -d)
 unshare -rn -- go test -mod=readonly -count=1 "${src[@]}" "$p/compare_test.go"
 unshare -rn -- go vet -mod=readonly "${src[@]}" "$p/compare_test.go"
@@ -59,6 +59,8 @@ The sixth transaction, `PREREQUISITE-signed-type4`, authorized a separate accoun
 [wallet.go](wallet.go) adds 26 isolated interface controls using inert contracts and preinstalled delegation indicators. Both modes cover the 4,096 and 4,097 byte caller boundary, insufficient and excessive gas budgets, empty, short, padded, trailing and incorrect return data, a revert and the read-only rule. A 32-byte word with extra padding or a trailing byte can pass a loose prefix policy. An exact-word policy rejected both. This is a policy comparison with synthetic responses, not evidence about a named wallet. [ERC-1271](https://eips.ethereum.org/EIPS/eip-1271) compatibility, gas and size policy and consent after a wallet changes still need review. No rule was changed.
 
 ### What a retry cost
+
+[Run the alternate submitter and interruption exercise](ROUTES.md) to see both charges and the six worker results.
 
 The [relay records](replay.json) contain 15 setup or case transactions and 23 mined attempts. The other three attempts were withheld, rejected by the node or dropped while pending. Their signed data was checked but the transport classifications are supplied observations. None became simulated settlements. A relay outage and a reported censorship case both had a successful alternate submitter. The two competing pairs each used identical action calldata with different gas payers. Each settled once and the duplicate reverted. Both executions are applied before the shared block-end queries. The comparison also records each transaction's own state immediately before and after execution.
 
