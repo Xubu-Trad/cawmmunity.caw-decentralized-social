@@ -6,6 +6,8 @@
 
 All shell snippets run from this directory on private Linux machines with Node 24.20. Use reviewed code and persistent private storage with no other writers. Save the reviewed revision, runtime, reader, local notes and independent pins before disconnecting. Record the full agreed Git commit as `REV`, checking the files on disk as well. A revision string is a label, never proof of what ran. Use the [initial shell setup](custody-intake.md#start-in-private) including no overwrite, private permissions and the `field` helper. Keep shell tracing off. Exchange only the named private comparisons via authenticated channels. Do not post the files, pins, command arguments or personal data.
 
+For a new round with A on records and B on the held directory, the [optional pre-exchange check](custody-first.md) lets the witness record two blinded results before either holder releases a reply. Agree on this before collection. It is still under review. Keep the original five witness records and any completed runs.
+
 ## One surviving reader
 
 Each holder follows [collection](custody-intake.md#collect-before-the-cutoff). Keep the observer's independent reference and round separately. Do this next step **before** the outage. It requires no partner, no exchange of offers and no inventory supplied by the builder.

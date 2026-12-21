@@ -1,0 +1,60 @@
+{
+  "scope": "SINGLE_OPERATOR_INVENTED_COMPARISON",
+  "dateUTC": "2026-12-21",
+  "base": "c68f5d2a6a3fdff37aa05e8e5a27d74477c84345",
+  "execution": {
+    "reader": "Pinned JS source in V8 with host adapters for module loading, bytes, UTF-8 and SHA-256",
+    "storage": "In-memory file model with simulated Linux checks, deterministic test randomness and invented witness bounds",
+    "nativeNodeLinux": "NOT RUN for this change",
+    "physicalFileDurability": "NOT RUN",
+    "reason": "Local test volume unavailable. Re-run both Node commands on a private Linux host before adoption."
+  },
+  "inputs": {
+    "pins.json": "2e8c26475f4bffb375115c56c0cad245e551da927046929ee4afdc50fca8ecf0",
+    "blocks.ndjson": "e048fa04cfc7b25d35c034979bbece5095e6176f4164d751a5adf309fc112c1d",
+    "receipts.ndjson": "1db4737fc722a276a5ebdc436eed19987b5840d94cf541cd10e1534832c9920f",
+    "proofs.ndjson": "3f8c150e2cbd45f98c2a6b10292cc10e3c43a1b51c83795b12b3dbe43d0aa387",
+    "before.json": "1a14a299c4238c04c903d67f6ba9e95cf4d02cceff575f8bf16b704c55056e75",
+    "after.json": "26c132eab1ac200b3c2431df67b6be4ef39cf933ed9dbd9f4b5c8ddc16c98122"
+  },
+  "controls": {
+    "blocks": 12,
+    "receipts": 17,
+    "reverts": 1,
+    "accountViews": 8,
+    "programPaths": 4,
+    "comparedStorageHeights": [
+      11,
+      12
+    ],
+    "accounts": 2,
+    "publications": 2,
+    "transferredAccountChanges": 6,
+    "creditInPracticeUnits": "99700",
+    "stakeInPracticeUnits": "300",
+    "escrowInPracticeUnits": "100000",
+    "compactJsonUtf8Sha256": {
+      "book": "e44dc83bba594c58f04ce03cbab1d9233ddce78bae6e055bc6782f19af020f1b",
+      "transfer": "26f284621b935008b15aa9ce0d27849473a9a06b67efa0dcdb82831291417bbf"
+    },
+    "bookAndPairGroups": 4,
+    "rejectedBookEdits": 37,
+    "rejectedPreExchangeCases": 8,
+    "rejectedWitnessEdits": 22,
+    "storageModelRuns": 1,
+    "expectedProcessRefusals": 25,
+    "withheldStorageRepair": true,
+    "withheldWitnessArmRejected": true,
+    "earlierMaskLossRejected": true,
+    "orderedPairRechecked": true,
+    "openedCommitments": 2
+  },
+  "independentCustody": false,
+  "clockAuthenticated": false,
+  "authorityRecovered": false,
+  "builderOutageProved": false,
+  "liveChain": false,
+  "ordinary170BlockRun": "NOT RUN for this change",
+  "outsideReproduction": "NOT RUN",
+  "publicRelease": "BLOCKED"
+}
