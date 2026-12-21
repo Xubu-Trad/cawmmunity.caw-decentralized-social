@@ -14,13 +14,15 @@ const evidence={
 const id='c8680c268fe2c6562e7b6a8a308215d4130dc882';
 const dir=fileURLToPath(new URL('.',import.meta.url));
 const exec=(file,...args)=>execFileSync(process.execPath,[join(dir,file),...args],{stdio:'inherit'});
-assert(process.argv.length===3&&process.argv[2]);
+const packageOnly=process.argv.length===4&&process.argv[3]==='--package-only';
+assert((process.argv.length===3||packageOnly)&&process.argv[2]&&!process.argv[2].startsWith('--'),
+  'usage: node reproduce.mjs NEW_PRIVATE_DIRECTORY [--package-only]');
 const root=resolve(process.argv[2]);
 assert(!existsSync(root),'need a fresh output path');
 mkdirSync(root,{mode:0o700});
 assert.equal(realpathSync(root),root);
 const base=join(root,'reading171'),pair=join(root,'pair');
-exec('../reading/reproduce.mjs',base);
+exec('../reading/reproduce.mjs',base,...process.argv.slice(3));
 exec('build.mjs',join(base,'pair'),pair,id);
 const meta=JSON.parse(readFileSync(join(pair,'build.json'),'utf8'));
 assert.equal(meta.after,'Reading 17.2 · The Common Room · c8680c268f · 2026-12-20');
@@ -30,5 +32,5 @@ for(const [site,digest] of Object.entries(evidence)){
   assert.equal(hash,digest,site+' worker hash');
   assert.equal(meta.builds[site].worker,digest);
 }
-exec('../asset-check.mjs',pair);
+if(!packageOnly)exec('../asset-check.mjs',pair);
 console.log('Matched both Reading 17.2 workers. The trial uses placeholder manifests.');

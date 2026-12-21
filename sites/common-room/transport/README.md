@@ -28,6 +28,34 @@ python3 -B "$r/guest.py" 86400 "$w/guest.json"
 
 The local run compares 716 responses across two builds. It also checks 29 responses with a fictional identity and local database stub where needed. No production identity is used. In [15 public reads](live.json), both sites and redirects delivered the policy. In [fresh phone-sized WebKit and desktop Firefox profiles](browser.json), 118 observed responses carried the header. The Journal showed only guest controls. Two physical devices and separate real accounts remain a separate test.
 
+## Packaging alone
+
+[ahdmesh's review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/99#issuecomment-7897888103) separated local package reproducibility from delivery. The optional flag below skips the response tests in all three generations. It keeps the [input checks](../inputs/README.md), prior build comparisons and expected builder and Worker hashes. Keep the ordinary command above for a full local check. No public requests run in either command.
+
+Budget at least 600 MiB of free workspace per output in addition to the checkout, runtimes and any browser or test caches. Allow more on filesystems with larger allocation units. A run here produced 1,753 package files totaling 531,347,520 bytes. The reviewer measured roughly 511 MiB on disk. Use a fresh local directory on a volume with enough room.
+
+```bash
+set -eu
+umask 077
+r=sites/common-room/transport
+w=$(mktemp -d)
+node "$r/reproduce.mjs" "$w/packages" --package-only
+```
+
+To exercise the Workers separately with synthetic data, keep the same shell and use the packages you just built. Each report requires a new path. These commands need loopback for the local fixture. Use only reviewed, locally built packages.
+
+```bash
+old="$w/packages/reading172/pair"
+new="$w/packages/pair"
+node "$r/../asset-check.mjs" "$w/packages/reading172/reading171/pair"
+node "$r/../asset-check.mjs" "$old"
+node "$r/equivalence.mjs" "$old/cawmmunity.codes" "$old/cawmmunity.tech" \
+  "$new/cawmmunity.codes" "$new/cawmmunity.tech" 86400 "$w/equivalence.json"
+node "$r/check.mjs" local "$new/cawmmunity.codes" "$new/cawmmunity.tech" 86400 "$w/local.json"
+```
+
+On 21 December 2026 UTC, Node 24.20.0 rebuilt the packages without the three response test modules present. Another fresh build used the default command with those modules present. Every package path and byte matched across runs, excluding only the two response reports at the root of the full run. All 716 comparisons matched and 29 local responses passed. A missing output path, a misspelled flag or extra arguments must stop before creating a directory. These checks cover Reading 17.2 on Linux. They establish neither the current hosted version nor cross-platform output identity.
+
 ## What arrived in the HTML
 
 In [six live samples](delivery.json), zero raw homepage bodies matched their release hash. Each had a single extra 1,114-byte inline loader immediately before the closing body tag. Separating it recovered the exact release bytes. The verifier checks the script shape, the response-bound request ID in both positions, the timestamp and the full normalized code digest. Unrecognized changes fail. Do not update the expected digest just to make a new observation pass.

@@ -1,6 +1,6 @@
 # Rebuilding the paired alpha
 
-These are the exact static files, code and two schema definitions needed to start from Reading 16.3. [The index](files.json) maps both destinations to existing files and records their SHA-256 digests. Of 311 inputs, 199 have distinct content. The repository already held 163 of those. The other 36 text files are here with a final `.txt` suffix so they can be inspected as prior sources. Both sites use the same copy where the bytes agree.
+These are the exact static files, code and two schema definitions needed to start from Reading 16.3. [The index](files.json) maps both destinations to existing files and records their SHA-256 digests. The 311 destinations use 163 distinct source paths with 163 distinct SHA-256 values. Of those, 127 were already present elsewhere in the repository. The other 36 text files are here with a final `.txt` suffix so they can be inspected as prior sources. Both sites use the same copy where the bytes agree.
 
 From a clean checkout with original LF line endings and Node 24.20.0 on Linux, run the following from the repository root in an offline environment.
 
