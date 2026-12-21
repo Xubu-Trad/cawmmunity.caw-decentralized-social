@@ -21,7 +21,7 @@ function person(name){
 const actionButton=(op,text,value='',extra='')=>'<button type="button" class="tap '+extra+'" data-op="'+op+'" data-value="'+value+'">'+icon(op)+'<span>'+text+'</span></button>';
 const layout=
 '<div class="crest" aria-hidden="true"></div>'+
-'<header class="mast"><a href="#feed" class="brand" aria-label="CAW A Hunter’s Dream"><strong>CAW</strong> <span>A Hunter’s Dream</span></a>'+
+'<header class="mast"><a href="#feed" class="brand" aria-label="CAW A Hunter’s Dream"><strong translate="no">CAW</strong> <span>A Hunter’s Dream</span></a>'+
 '<div class="controls">'+
 '<div class="chain-mark"><i></i> Local EVM <b>1337</b></div>'+
 '<a class="boards-jump" href="#/boards" aria-label="Hunter’s Boards"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5l7-2 2 2 2-2 7 2v15l-7-2-2 2-2-2-7 2zM12 5v15M6 9l3-1m6 0 3 1M6 13l3-1m6 0 3 1"/></svg>Boards</a>'+
