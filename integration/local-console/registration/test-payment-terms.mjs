@@ -2,7 +2,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Interface,ZeroAddress,id,parseEther,toBeHex} from 'ethers';
-import {actionInfo,prepareAction} from './funded-actions.mjs';
+import {paymentInfo as actionInfo,prepareAction} from './funded-actions.mjs';
 import {copy,typedName,amountText,localeFor,splitText,reviewLines,explainError} from './payment-terms.mjs';
 
 const address=n=>'0x'+String(n).repeat(40);
@@ -63,7 +63,14 @@ test('English and draft Japanese labels cover the same fields without fees embed
   for(const tag of ['jafoo','en-GB','fr','__proto__',null])assert.equal(localeFor(tag),'en');
   assert.equal(ja.like,'いいね');
   assert.equal(ja.follow,'フォロー');
-  assert.match(ja.carry,/出金/);
+  assert.match(ja.carry,/出品中も残高は固定されません。譲渡までに出金/);
+  assert.match(en.carry,/seller can still withdraw/);
+  assert.match(ja.noFunds,/ウォレット画面で、このユーザー名に入金/);
+  assert.match(ja.ready,/署名できます/);
+  assert.match(ja.credited,/ユーザー名の残高/);
+  assert.notEqual(ja.credited,ja.payee);
+  assert.match(ja.epoch,/初代は1/);
+  assert.doesNotMatch(ja.epoch,/譲渡回数/);
   assert.match(en.carry,/even outside/);
 });
 
@@ -128,6 +135,8 @@ test('review data bind the correct name, epoch, amount and separate network cost
   for(const label of Object.values(copy)){
     const value=reviewLines(label,r,actionInfo('follow'),token);
     for(const expected of ['@second','@first',label.follow,label.gas,'24,000 CAW','6,000 CAW',payee,ledger,sender,'30,000'])assert(value.includes(expected));
+    assert(value.includes(label.credited+' @second'));
+    assert(value.includes(label.epoch+' 1 ·')&&value.includes(label.epoch+' 9 ·'));
     for(const change of [{amount:'0'},{approval:true},{payee:''},{funded:false}]){
       assert.throws(()=>reviewLines(label,{...r,payment:{...r.payment,...change}},actionInfo('follow'),token));
     }

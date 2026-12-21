@@ -387,7 +387,7 @@ export function mountSocial(api){
       if(funded&&(!p.funded||p.kind!==kind||p.name!==me.name||amountText(p.amount)!==cost||
          !!p.payee!==!!price.direct||p.approval!==r.needsApproval))throw Error('Review the payment again.');
       const line=funded?splitText(label,kind,price):terms[0].toUpperCase()+terms.slice(1)+' CAW.';
-      const recipient=p.recipient?label.payee+' '+(funded?'@'+p.payee+' · '+label.epoch+' '+p.targetEpoch+' · '+label.owner+' ':'')+p.recipient:'';
+      const recipient=p.recipient?(funded?label.credited:label.payee)+' '+(funded?'@'+p.payee+' · '+label.epoch+' '+p.targetEpoch+' · '+label.owner+' ':'')+p.recipient:'';
       body.innerHTML='<p class="tag">@'+escapeText(me.name)+' · '+cost+' '+label.cost+'</p><blockquote dir="auto">'+escapeText(context)+'</blockquote>'+
         '<p>'+escapeText(line)+'</p>'+
         (funded?'<p>'+label.from+' @'+escapeText(me.name)+' · '+label.nameBalance+' '+amountText(p.credit)+' CAW</p>':'')+

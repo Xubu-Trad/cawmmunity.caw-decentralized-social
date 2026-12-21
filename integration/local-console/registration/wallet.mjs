@@ -388,7 +388,9 @@ refresh();
 void refreshFunds();
 
 if(config.actions){
-  const {prepareAction,actionInfo}=funded||await import('/runtime-actions.mjs');
+  const runtime=funded||await import('/runtime-actions.mjs');
+  const {prepareAction}=runtime;
+  const actionInfo=funded?runtime.paymentInfo:runtime.actionInfo;
   document.querySelectorAll('[data-runtime]').forEach(link=>link.hidden=false);
   $('runtime').hidden=false;
   $('legacy-post').hidden=true;

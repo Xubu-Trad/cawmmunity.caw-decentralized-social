@@ -147,6 +147,9 @@ def check(browser, locale, width, capture=None):
         expect(by("#sign-action")).to_be_enabled()
         for word in ["@second","24,000","6,000",OTHER,"ガス代" if ja else "gas"]:
             expect(by("#terms")).to_contain_text(word)
+        for word in (["受取先（ユーザー名の残高） @second","初代は1） 1 ·","初代は1） 9 ·","署名できます"]
+                     if ja else ["Recipient (username credit) @second","starts at 1) 1 ·","starts at 1) 9 ·"]):
+            expect(by("#terms")).to_contain_text(word)
         picture("follow","#runtime .card:first-child")
         by("#terms-language").select_option("en" if ja else "ja")
         expect(by("#sign-action")).to_be_disabled()

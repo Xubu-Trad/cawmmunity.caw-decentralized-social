@@ -8,7 +8,6 @@ const scalar=key=>'function '+key+'(uint256) view returns(uint256)';
 const abi=new Interface([
   ...['credit','stake','directEarned','stakingEarned'].map(scalar),
   'function authority(uint256) view returns(address,uint256)',
-  'function lookup(string) view returns(uint256,address)',
   'function usernameOf(uint256) view returns(string)',
   'function balanceOf(address) view returns(uint256)',
   'function allowance(address,address) view returns(uint256)',
@@ -36,17 +35,15 @@ const tokenId=name=>{
 };
 export function actionInfo(kind){
   check(operations.includes(kind));
-  const [fee,direct]=prices[kind]||[0,0];
-  const pool=fee-direct;
-  const split=(who)=>who+' receives '+direct.toLocaleString('en-US')+' and stakers share '+pool.toLocaleString('en-US');
-  return {fee,direct,pool,terms:{
+  return {fee:prices[kind]?.[0]||0,terms:{
     deposit:'move test CAW from this wallet to the username',
     withdraw:'pay the current owner from available NFT credit',
     stake:'lock available credit as stake for this username',
     unstake:'return staked CAW to available NFT credit',
-    post:'eligible stakers share '+pool.toLocaleString('en-US'),
-    like:split('the author name'),recaw:split('the author name'),
-    follow:split('the followed name')
+    post:'eligible stakers share 5,000',
+    like:'the author name receives 1,600 and stakers share 400',
+    recaw:'the author name receives 2,000 and stakers share 2,000',
+    follow:'the followed name receives 24,000 and stakers share 6,000'
   }[kind]};
 }
 
@@ -98,7 +95,13 @@ export async function prepareAction(config,provider,sender,kind,name,input){
       destination=tokenId(input);
       // At the same canonical block, lookup returns a zero owner for an
       // unused name. authority alone can revert without naming the problem.
-      [,expected]=await read(config.registry,'lookup',input);
+      // Keep this write-preparation ABI out of the separate read-only build.
+      const names=new Interface(['function lookup(string) view returns(uint256,address)']);
+      const request={to:config.registry,data:names.encodeFunctionData('lookup',[input])};
+      const raw=await provider.send('eth_call',[request,at]);
+      const result=names.decodeFunctionResult('lookup',raw);
+      check(names.encodeFunctionResult('lookup',result)===raw.toLowerCase(),'Invalid account data.');
+      expected=result[1];
       if(expected===ZeroAddress)throw Object.assign(Error('This name is not registered.'),{code:'NOT_REGISTERED'});
       target=toBeHex(destination,32);
       payee=input;
@@ -213,4 +216,12 @@ export function verifyFundedPayment(logs,config,record){
   }
   return label+(prices[kind]?' paid from NFT credit':'')+' · '+kind+' verified for @'+p.name+
     (p.payee?' · paid @'+p.payee:'');
+}
+
+// Keep payment preparation outside the packaged read-only verifier.
+// Use the exact action pricing table, including the amount credited directly.
+export function paymentInfo(kind){
+  const quote=actionInfo(kind);
+  const direct=prices[kind]?.[1]||0;
+  return {...quote,direct,pool:quote.fee-direct};
 }
