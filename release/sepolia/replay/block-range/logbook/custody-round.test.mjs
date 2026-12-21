@@ -62,3 +62,17 @@ test('CLI with only one party or missing material emits no private result or loc
     assert.match(res.stderr,/^INCOMPLETE/);assert.doesNotMatch(res.stderr,/ndjson|0x|mist|fern|\.js/);
   }
 });
+
+test('fresh pre-cutoff read rechecks retained seal and inputs without generating a challenge',async()=>{
+  for(const side of ['a','b']){
+    const report=await main(cli('ready',side,[...ab,seal]));
+    assert.equal(report.stage,'LOCAL_PRE_CUTOFF_CHECK_ONLY');
+    assert(report.retainedSealMatches);
+    for(const field of ['otherStorageChecked','outageObserved','challengeIssued','timeProved',
+      'independentOperationProved','independentCustody'])assert.equal(report[field],false);
+    assert.doesNotMatch(JSON.stringify(report),/mist|fern|0x|[a-f0-9]{64}|recovered|response":/);
+  }
+  for(const fields of [ab,[...ab,newer],cut,[...cut,rb]])
+    await assert.rejects(main(cli('ready','a',fields)));
+  await assert.rejects(main(cli('ready','a',[...ab,seal],rows.slice(0,2))));
+});

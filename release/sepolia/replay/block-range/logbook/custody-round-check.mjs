@@ -50,12 +50,18 @@ function trial(which,lhs,rhs,copies){
     assert.equal(res.stderr,'');
     return JSON.parse(res.stdout);
   }
-  // Four new processes before the exercise cutoff. No endpoint or file
+  // Seven new processes before the exercise cutoff. No endpoint or file
   // controlled by the other side is visible even during preparation.
   const offers=[invoke('a','offer').offer,invoke('b','offer').offer];
   assert.notEqual(offers[0],offers[1]);
   const locked=invoke('a','confirm',offers).seal;
   assert.equal(invoke('b','confirm',offers).seal,locked);
+  for(const side of ['a','b']){
+    const stage=invoke(side,'ready',[...offers,locked]);
+    assert(stage.retainedSealMatches&&!stage.challengeIssued&&!stage.otherStorageChecked);
+    assert(!stage.timeProved&&!stage.outageObserved&&!stage.independentCustody);
+  }
+  invoke('a','ready',[...offers,nonce()],2);
   const challenge=nonce();
   const request=[...offers,locked,challenge];
   const l=invoke('a','answer',request).response,r=invoke('b','answer',request).response;
@@ -80,8 +86,8 @@ function trial(which,lhs,rhs,copies){
     assert.equal(x.priorViewsCompared,0);
     assert.equal(y.recovered.accountStorageCompared,true);
     assert.equal(x.allHeightsStorageChecked,false);
-    assert.equal(processes,15);
-  }else assert.equal(processes,12);
+    assert.equal(processes,18);
+  }else assert.equal(processes,15);
   const {changes,history}=y.recovered;
   const ix=changes.findIndex(row=>row.height===20);
   assert(ix>0);
@@ -92,6 +98,7 @@ function trial(which,lhs,rhs,copies){
   }
   assert(history.posts.some(p=>p.Writer===before.owner&&p.Epoch===before.Epoch&&p.Block<20&&after.postIds.includes(p.ID)));
   return {which,scope:copies?'LOCAL_STORAGE_REHEARSAL':'LOCAL_PROSPECTIVE_FAULT_TEST',operators:1,processes,
+    localPreCutoffChecks:2,wrongSavedSealRefused:true,
     ...(copies?{checkedStorageHeights:[97,170],priorViewSummaryUsed:false,
       missingStorageRefused:true,wrongTrialProofRefused:true,reversedHeightsRefused:true,
       sharedLocalProofSource:true,allHeightsStorageChecked:false}:{}),

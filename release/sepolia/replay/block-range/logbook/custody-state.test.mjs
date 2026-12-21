@@ -67,3 +67,11 @@ test('missing, damaged and wrong-height snapshots cannot produce a partial profi
     assert.match(r.stderr,/^INCOMPLETE/);
   }
 });
+
+test('the private checklist requires both snapshots in the elected storage mode',async()=>{
+  const ready=files=>main(['ready','a',id,'example-state',pins.tip,pins.binding,...files,...pair,
+    sealed,'--','records',...inputs]);
+  assert.deepEqual((await ready(frames)).checkedStorageHeights,[11,12]);
+  await assert.rejects(ready(frames.slice().reverse()));
+  await assert.rejects(ready([frames[0],frames[0]]));
+});

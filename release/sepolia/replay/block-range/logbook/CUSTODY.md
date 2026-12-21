@@ -59,6 +59,8 @@ For a reviewer already holding **both** original trials, `node custody-check.mjs
 
 ## A planned outage with two participants
 
+Start with the [private cutoff card](custody-checklist.md). Each participant keeps their own. Use neutral labels and agree on the independent observer and actual outage criteria first.
+
 [ahdmesh checked the original prerequisites](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73#issuecomment-7896536569) on 20 December 2026. He could not establish prior custody of either original 170-block history or the independently authenticated terminal and program pins. Both original commands are **NOT RUN** on his side. His earlier synthetic and execution results keep their earlier scope. An archive acquired now can only support a **new** exercise. It cannot fill the historical gap.
 
 [`custody-round.mjs`](custody-round.mjs) reads two existing formats directly. One operator can use ordinary block, receipt and proof records while the other uses a private [retain.mjs](retain.mjs) store on an entirely different computer. It never dials a service, asks the other operator for a name, or falls back to a builder's archive. Each step reconstructs the history. The two operators exchange different values. Echoing the other party's response back to it fails.
@@ -66,7 +68,7 @@ For a reviewer already holding **both** original trials, `node custody-check.mjs
 ### Before the outage
 
 1. Agree on a future outage, software commit, two operators and separate storage. Each operator chooses their own reader and independently acquires their own complete records and expected pins. Document the provenance of the data, reference values and any shared upstream. If your source is a later copy, say so. No need for signing, login or credentials.
-2. Use one supported local trial profile. It still requires the outside tip, ordered four-program binding and previous eleven-view comparison. Do not obtain all three from the offered archive. **If either participant lacks the records or comparison, stop and report NOT RUN** for that trial. The public example below is useful for trying the commands immediately.
+2. Agree on one supported local profile. Both require an independently authenticated tip and ordered four-program binding. The receipt profile requires the previous eleven-view comparison. The [prospective storage profile](#checking-storage-without-the-builders-account-summary) requires two complete state proofs instead. Do not take the reference values from the offered archive. **If either participant lacks the records or comparison, stop and report NOT RUN** for that trial. The public example below is useful for trying the commands immediately.
 3. One person generates a new public exercise identifier using `node -p "require('node:crypto').randomBytes(32).toString('hex')"`. Share it privately as `ROUND`. It is a correlation label, never a key. Use distinct roles `a` and `b` for this round. From the logbook directory, prepare one of the two source arrays on each computer.
 
 ```bash
@@ -87,6 +89,14 @@ run_round confirm "$A" "$B"
 ```
 
 Compare the two seals. If they match, retain the common seal and both offers separately from the records. Have each participant independently record the date, ordered offers, seal, storage operator and the planned outage boundary before any service stops. Prefer a third witness or independently timestamped records. Do not publish the raw messages, even as links to a private directory.
+
+Before the cutoff, each person opens a clean offline shell and reloads the variables and function from their own private notes. Run the following only in that fresh process.
+
+```bash
+run_round ready "$A" "$B" "$SEAL"
+```
+
+The new operation replays the stored history, checks the saved order and seal, and confirms both snapshots in storage mode. It prints only local status and aggregate counts. Ask the other person to repeat the check on their computer, then record both confirmations. The command cannot inspect their disk or prove the timing. It does not issue a challenge or produce a private account.
 
 ### After the outage
 
@@ -113,7 +123,7 @@ archive=(records example/blocks.ndjson example/receipts.ndjson example/proofs.nd
 
 For a Linux lab that already has both private trial stores, `node custody-round-check.mjs "$RECORDS_PARENT" "$RETAINED_PARENT"` runs the single-operator [fault exercise](custody-round-check.mjs). Each root contains `first` and `second` directories, each with a private `roles` array. Each record directory has the three NDJSON files. Each retained directory has a complete `partial` store from the interruption trial. The two input roots must be separate and outside the code checkout.
 
-[Our local results](custody-round.local.json) covered 24 fresh subprocesses across two histories. A retained on-disk store reopened against differently packaged NDJSON, with network access isolated and the other side's path denied. The private recovered histories matched. Both histories rejected reflection, a different exercise, reversed offers and replay against a different challenge. The test reports one operator, no external identity proof and no public finality. Actual participation by an outside operator remains open.
+[Our earlier receipt run](custody-round.local.json) at `82103221` covered 24 fresh subprocesses across two histories. A retained on-disk store reopened against differently packaged NDJSON, with network access isolated and the other side's path denied. The private recovered histories matched. Both histories rejected reflection, a different exercise, reversed offers and replay against a different challenge. The test reports one operator, no external identity proof and no public finality. Actual participation by an outside operator remains open.
 
 ## Checking storage without the builder's account summary
 
@@ -144,7 +154,13 @@ archive=(records example/blocks.ndjson example/receipts.ndjson example/proofs.nd
 
 The example checks storage at 11 and 12. A Linux operator with the original trial stores can repeat the isolated fault exercise with `node custody-round-check.mjs "$RECORDS_PARENT" "$RETAINED_PARENT" "$STORAGE_PARENT"`. Add a private directory containing first-97.json, first-170.json, second-97.json and second-170.json in the reader's frame format. This lab command uses known test pins and copies the matching frames into temporary private directories. Its two cases use the same original proof source. Use the two-person procedure above for any independent attempt.
 
-The [two local results](custody-state.local.json) each used 15 isolated processes. Both recovered the original writer, positive financial components and 12 changes to the account. Both stopped on a missing snapshot, a different trial or a reversed pair. A second operator still has to demonstrate pre-outage custody. The [R-08 review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73#issuecomment-7897122788) independently verified eight views on an earlier two-height synthetic exercise. Its original funded custody result was **NOT RUN**.
+The [two storage results](custody-state.local.json) at `b8706f39` each used 15 isolated processes. Both recovered the original writer, positive financial components and 12 changes to the account. Both stopped on a missing snapshot, a different trial or a reversed pair. A second operator still has to demonstrate pre-outage custody. The [R-08 review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73#issuecomment-7897122788) independently verified eight views on an earlier two-height synthetic exercise. Its original funded custody result was **NOT RUN**.
+
+### Reopening the records before cutoff
+
+In the [21 December rehearsal](custody-ready.local.json) the same operator ran both modes across the two original local histories. Each retained directory reopened alongside a separately packaged record stream. Each side ran its own readiness check with network access disabled and the peer directory inaccessible. All four comparisons refused a wrong saved seal before issuing a challenge. Both names, all three publications, the earlier writer and the stake and earnings checks matched after the simulated cutoff. The two failed transactions in each 29-receipt history are expected inputs.
+
+Each history used 15 fresh processes in receipt mode and 18 in storage mode, 66 processes in total. This is still one person and two histories. [The private cutoff card](custody-checklist.md) records the facts the software cannot establish. A successful local rehearsal leaves the independent custody gate open.
 
 ### What to return
 

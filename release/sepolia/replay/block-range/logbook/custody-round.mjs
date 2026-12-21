@@ -48,6 +48,14 @@ export function run(local,operation,side,id,fields){
     return {...meta,seal:frozen};
   }
   need(seal===frozen,'outside seal');
+  if(operation==='ready'){
+    // In a fresh process main() has reopened this side's actual retained
+    // inputs, repeated the selected policy and recomputed both offers.
+    // Do not generate a test challenge or disclose the transcript.
+    need(fields.length===3,'pre-cutoff only');
+    return {...meta,stage:'LOCAL_PRE_CUTOFF_CHECK_ONLY',retainedSealMatches:true,
+      otherStorageChecked:false,outageObserved:false,challengeIssued:false};
+  }
   different([challenge],[id,prior,a,b,seal]);
   if(operation==='answer'){
     need(fields.length===4,'separate challenge');
