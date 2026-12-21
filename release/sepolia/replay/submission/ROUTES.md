@@ -2,6 +2,8 @@
 
 **Local exercise only.** This uses one already published test post, the two existing signed envelopes from ahdmesh's Issue 7 E-01 competition and a disposable Geth state. No signer, RPC, wallet, server, new transaction signature or public funds are used. Neither route has an exclusive credential. The public network, mempool, relay economy and authenticated receipt inclusion remain untested by this exercise.
 
+[If the original payer stays the same](CARRIER.md), compare two independent transport programs carrying identical bytes and a lost answer. All tests used one operator.
+
 ## Read the charge before choosing
 
 The action is the post `Independent E01-04-relay` from ID 1 at epoch 0 and action nonce 0. See [the two disclosures](outage.json) for the full fixture addresses, input hash, stake distribution commitment, target, time window, balances and native gas payers. 10¹⁸ base units equal one synthetic CAW in this particular three-name probe.
