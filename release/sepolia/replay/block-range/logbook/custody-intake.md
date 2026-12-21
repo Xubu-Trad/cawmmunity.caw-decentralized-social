@@ -46,6 +46,8 @@ Each holder supplies their own `ROLES_JSON` and an explicit `PORT` (1024 through
 
 ## Collect before the cutoff
 
+If the operator supplies ordinary response files, follow the [disconnected procedure](custody-disk.md) in place of the port-based start and resume steps. Rejoin at the agreement after a complete import. Keep your own copy and a separate pin before the outage.
+
 Set `KIND=example-paths` for practice or `KIND=trial-paths` for ordinary funded proofs. Choose `SIDE=a` or `SIDE=b` and set `STORE`, `NOTES`, `ROUND` and `FP` as above. A uses record streams and B a retained directory in these instructions. Do not switch formats after collection starts.
 
 ```bash

@@ -53,3 +53,7 @@ Tests use invented reports and the local clock, compare JavaScript and Python, a
 In the [one-operator practice](custody-window.local.json) at `3ac396fafed80fd95f3d1896003b9800007f2640`, a new command under the same Linux guest boot could **not** record a later reading. After a later guest boot, each of the two private stores reopened. The unassisted readers produced byte-identical books. The JavaScript witness audit and Python comparison of nine pins agreed. All 12 blocks, 17 receipts including one revert, eight views, two names, two posts and six changes are from the public invented example.
 
 This was a Linux guest restart, with no observation of a physical host restart or independent time source. The example data service was already gone before the comparison. This cannot count as an observed cutoff. The [separate route check](custody-cutoff.md) explicitly requires that all agreed services still answer before arming.
+
+## Later guest restart and disconnected comparison
+
+On 21 December 2026 the two formats reopened after a Linux guest restart for the example and both historical retained-zero trials. The two earlier trials resumed after withholding a response during intake. Each restoration without the peer matched the full book from the other format. The [local record](custody-disk.local.json) includes the original wrapper failure and the separate successful audit. Only the invented case included live cutoff probes. These are same-operator checks. No inference about physical power loss, separate sources or an independent witness is warranted.

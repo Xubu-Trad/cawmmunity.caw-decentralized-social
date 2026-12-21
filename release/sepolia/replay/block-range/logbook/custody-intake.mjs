@@ -54,10 +54,12 @@ async function request(url,req){
 }
 const streams=['blocks.ndjson','receipts.ndjson','proofs.ndjson'];
 
-async function intake(args){
+async function intake(args,disk){
   const [action,kind,mode,round,witness,roleFile,root,port]=args;
   const offline=action==='reopen';
-  need(process.platform==='linux'&&(offline?args.length===7:
+  const ingest=disk!==undefined;
+  need(process.platform==='linux'&&(offline?!ingest&&args.length===7:
+    ingest?args.length===7&&['start','resume'].includes(action):
     ['start','resume'].includes(action)&&args.length===8&&/^[1-9][0-9]{3,4}$/.test(port)&&
       Number(port)>=1024&&Number(port)<=65535),'private Linux host or source');
   need(['trial-paths','example-paths','trial-legacy-zero'].includes(kind)&&
@@ -75,7 +77,8 @@ async function intake(args){
   const checkDisk=()=>match(held?['held',sub]:['records',paths[0],paths[2]]);
   // Confirm the separately obtained reference at the beginning, before
   // collecting receipts or storage. A different role order cannot match it.
-  const {tip,binding,end}=await (offline?checkDisk():match(['--local',port]));
+  const checkSource=()=>match(ingest?['records',...disk.reference]:['--local',port]);
+  const {tip,binding,end}=await (offline?checkDisk():checkSource());
   const options={tip,binding,end,roles};
   const tag=encode(digest(encode(['caw/holder-source/1',kind,mode,round,witness,tip,binding,roles])));
   if(fresh){
@@ -90,12 +93,13 @@ async function intake(args){
     save(programs,encode(roles));
   }
   need(file(programs).equals(encode(roles)),'other program order');
-  const url=offline?null:'http://127.0.0.1:'+port;
+  const url=offline||ingest?null:'http://127.0.0.1:'+port;
   let newlyFetched=0;
   if(!offline){
-    if(held)await retain(sub,options,[reader(url)]);
+    const source=ingest?disk.reader:reader(url);
+    if(held)await retain(sub,options,[source]);
     else{
-      const {files}=await collect([reader(url)],options);
+      const {files}=await collect([source],options);
       for(const [i,p] of paths.entries())save(p,files[i]);
     }
   }
@@ -104,7 +108,8 @@ async function intake(args){
   const proofs=[],slots=[];
   for(const n of points){
     const path=join(root,'paths-'+n+'.json');
-    if(!offline&&!present(path)){
+    if(ingest)save(path,disk.packets.get(n));
+    else if(!offline&&!present(path)){
       const {packet}=await collectPaths(history,n,policy,async req=>{
         newlyFetched++;return request(url,req);
       });
@@ -117,11 +122,11 @@ async function intake(args){
       legacyZeroRecords:check.trialZeroRecords});
   }
   if(!offline){
-    const last=await match(['--local',port]);
+    const last=await checkSource();
     need(tip===last.tip&&binding===last.binding,'changed source');
   }
-  const disk=await checkDisk();
-  need(tip===disk.tip&&binding===disk.binding&&file(marker).equals(tag),'changed disk');
+  const recheck=await checkDisk();
+  need(tip===recheck.tip&&binding===recheck.binding&&file(marker).equals(tag),'changed disk');
   const local=buildWithPaths(files,options,proofs,policy);
   const x=local.receipt;
   const seal=encode(digest(encode(['caw/holder-complete/1',digest(tag),x.commitment,
@@ -143,6 +148,18 @@ async function intake(args){
 
 export async function main(args){
   return (await intake(args)).report;
+}
+
+// This entry point accepts a pre-checked in-memory archive reader and
+// proof packets. The CLI above never loads code or routes from that archive.
+// Re-read everything from the new store without the importer before returning.
+export async function fromDisk(args,disk){
+  need(disk&&Array.isArray(disk.reference)&&disk.reference.length===2&&
+    typeof disk.reader==='function'&&disk.packets instanceof Map,'disk source');
+  await intake(args,disk);
+  const [,kind,mode,round,witness,,root]=args;
+  const local=await heldInputs(kind,mode,round,witness,root);
+  return {...local.report,source:'REPLAYED_RESPONSES',sourceAuthenticationProved:false};
 }
 
 // Only re-open local data. The expected reference still comes from outside.

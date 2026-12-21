@@ -1,0 +1,105 @@
+{
+  "scope": "ONE_OPERATOR_RESTART_AND_DISK_REHEARSAL",
+  "dateUTC": "2026-12-21",
+  "earlierReader": "3fb0fc408112e61dbb1f22f12ed8ef1fe83fff8f",
+  "environment": {
+    "node": "24.20.0",
+    "restart": "Linux guest, earlier wall and uptime bounds, no physical host inference",
+    "localTimingAssumptionsMs": {
+      "witness": 500,
+      "holders": 1000
+    }
+  },
+  "before": {
+    "inventories": 6,
+    "formats": [
+      "records",
+      "held"
+    ],
+    "trialInterruptions": [
+      "withheld receipt",
+      "missing storage response"
+    ],
+    "missingEvidenceRefused": true,
+    "recoveredAfterRepair": true
+  },
+  "after": {
+    "witnessStageCount": 5,
+    "holderIntervalsPerExercise": 2,
+    "preOutagePinsRecheckedLocally": 6,
+    "practiceComparisons": [
+      {
+        "policy": "example-paths",
+        "blocks": 12,
+        "views": 8,
+        "receipts": 17,
+        "failed": 1,
+        "names": 2,
+        "posts": 2,
+        "changes": 6,
+        "comparedStorageHeights": [
+          11,
+          12
+        ],
+        "reciprocalRepliesMatch": true,
+        "restoredOutputComparisonMatches": true
+      },
+      {
+        "policy": "trial-legacy-zero",
+        "blocks": 170,
+        "views": 166,
+        "receipts": 29,
+        "failed": 2,
+        "names": 2,
+        "posts": 3,
+        "changes": 12,
+        "comparedStorageHeights": [
+          97,
+          170
+        ],
+        "reciprocalRepliesMatch": true,
+        "restoredOutputComparisonMatches": true
+      },
+      {
+        "policy": "trial-legacy-zero",
+        "blocks": 170,
+        "views": 166,
+        "receipts": 29,
+        "failed": 2,
+        "names": 2,
+        "posts": 3,
+        "changes": 12,
+        "comparedStorageHeights": [
+          97,
+          170
+        ],
+        "reciprocalRepliesMatch": true,
+        "restoredOutputComparisonMatches": true
+      }
+    ],
+    "sampleRouteProbes": {
+      "routes": 2,
+      "activeBeforeArm": true,
+      "refusedBeforeStopRecord": true,
+      "refusedAfterChallenge": true,
+      "continuousOutageProved": false
+    },
+    "privateLocalSelectionsComparedInBothLegacyTrials": true,
+    "priorBatchShellStatus": "First wrapper returned nonzero after producing three reports. A second disconnected audit matched every saved result and exited zero. Its stage hashes were recalculated from local copies."
+  },
+  "portability": {
+    "source": "Reordered envelopes made from retained test results on this same machine, including a local test chain label",
+    "reopenedWithoutService": 6,
+    "earlierBackupPinMatched": 6,
+    "byteIdenticalSoloBooks": 6,
+    "selectionSentToProvider": false,
+    "independentAcquisition": false
+  },
+  "independentCustody": false,
+  "independentWitness": false,
+  "externalClockProof": false,
+  "actualBuilderOutageProved": false,
+  "publicFinality": false,
+  "publicRelease": false,
+  "signingEnabled": false
+}

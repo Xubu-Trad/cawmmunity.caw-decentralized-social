@@ -143,3 +143,41 @@ export function verifyPaths(history,point,policy,packet){
   need(!requests(ctx,parts).length,'missing reward branch');
   return compare(ctx,parts);
 }
+
+// Air-gapped collection. Match replies by account and exact slot set.
+// Derive the second round only from a complete first round. A partial
+// result is a request list, never authority to retain a recovery.
+export function nextPaths(history,point,policy,replies){
+  need(Array.isArray(replies)&&replies.length<=32&&lines(replies).length<=limit,'reply budget');
+  const ctx=context(history,point,policy),parts=[],sets=[],answers=new Map();
+  const index=(address,keys)=>{
+    need(typeof address==='string'&&/^0x[0-9a-f]{40}$/.test(address)&&
+      Array.isArray(keys)&&keys.length>0&&keys.length<=16,'address and slots');
+    const list=keys.map(key);
+    need(new Set(list).size===list.length,'repeated slot');
+    return address+':'+list.sort().join(',');
+  };
+  for(const reply of replies){
+    need(Array.isArray(reply?.storageProof)&&reply.storageProof.length<=16,'slot answer');
+    const k=index(reply.address,reply.storageProof.map(item=>item.key));
+    need(!answers.has(k),'repeated answer');
+    answers.set(k,reply);
+  }
+  for(let i=0;i<2;i++){
+    const ask=requests(ctx,parts);
+    if(!ask.length)break;
+    const missing=[],batch=[];
+    for(const req of ask){
+      const k=index(req.params[0],req.params[1]);
+      if(!answers.has(k))missing.push(req);
+      else{batch.push(answers.get(k));answers.delete(k)}
+    }
+    if(missing.length)return {complete:false,stage:i+1,missing};
+    parts.push(absorb(ctx,ask,batch));
+    sets.push(batch);
+  }
+  need(!answers.size&&!requests(ctx,parts).length,'unrequested or incomplete replies');
+  const packet=line([schema,policy,point,sets]);
+  verifyPaths(history,point,policy,packet);
+  return {complete:true,packet};
+}
