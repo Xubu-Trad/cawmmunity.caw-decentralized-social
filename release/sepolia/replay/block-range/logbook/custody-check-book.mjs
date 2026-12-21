@@ -21,7 +21,7 @@ export function transferred(book){
   const {through,scope,accounts,transfers,posts,pool,checkedStorageHeights,holders}=book;
   const sample=through===12,at=sample?12:20;
   need(sample?scope==='INVENTED_PATHS_CONTROL':through===170&&
-    ['LOCAL_PROSPECTIVE_PATHS','LOCAL_RETAINED_ZERO_ONLY'].includes(scope),'known profile');
+    ['LOCAL_PROSPECTIVE_PATHS','LOCAL_RETAINED_ZERO_ONLY','DERIVED_PRACTICE_ONLY'].includes(scope),'known profile');
   need(book.privateOutput===true&&book.offlineReconstructionOnly===true,'standalone book');
   for(const field of ['priorHolderAgreementRequired','peerChecked','preOutageCustodyProved',
     'allHeightsStorageChecked','walletNonceRecovered','transactionReplay','transactionAssociation',

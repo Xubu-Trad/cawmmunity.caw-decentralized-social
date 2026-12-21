@@ -127,7 +127,7 @@ export async function record(args){
   need(after.tip===ref.tip&&after.binding===ref.binding&&file(join(work,'.scope')).equals(key)&&
     line(rolesFrom(programs)).equals(line(roles)),'moving source');
   finish(work,parts);
-  return {scope:'LOCAL_SOURCE_EXPORT_ONLY',kind,blocks:end,receipts:report.receipts,
+  return {scope:book.receipt.scope==='DERIVED_PRACTICE_ONLY'?'DERIVED_PRACTICE_ONLY':'LOCAL_SOURCE_EXPORT_ONLY',kind,blocks:end,receipts:report.receipts,
     reverted:report.failed,names:report.names,posts:report.posts,views:book.receipt.views,
     points,fetched:counts,ordinaryFiles:parts.length,selectedNameRequested:false,
     witnessCredentialsRequired:false,referenceAuthenticated:false,

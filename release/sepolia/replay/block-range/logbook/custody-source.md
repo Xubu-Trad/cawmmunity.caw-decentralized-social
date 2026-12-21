@@ -51,3 +51,5 @@ The harness stops one recorder at a storage proof request and the other at the t
 | [Each retained history](custody-source.local.json) | 29 (2) | 166 | 2 / 3 | 12 | 97, 170 |
 
 The 12-block example uses `example-paths` and 12 receipt **groups**. Both 170-block histories were refused in `trial-paths` and checked under the explicitly separate `trial-legacy-zero` policy because their storage tries contain explicit zero entries. Never downgrade a rejected capture. The examples are one operator's local tests. Neither counts as a fresh witnessed ordinary run, transaction replay, Sepolia finality or public funding.
+
+[Separate ordinary-storage control](custody-derived.md). We replayed each history with new state roots under ordinary storage rules. The resulting test inputs can never be used as the originals.

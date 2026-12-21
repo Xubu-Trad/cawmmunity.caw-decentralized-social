@@ -50,6 +50,10 @@ The storage proof requests used a block hash and no username. The two routes sha
 
 The fourth reported value was a digest of WD-27's own file. No block can prove the contents of that file. Our checkpoint has a different digest. Neither reader claims that it saw his original file.
 
+### Expired on the real clock
+
+Both `current` commands returned exit 1 and zero bytes on stdout between 13:17:33 and 13:17:37 UTC on 21 December. The historical short replay then reproduced [the same bytes](holder-check/direct-historical.json). No clock override or replacement reference was supplied. Use historical mode only to check these saved files. At or after expiration they cannot authorize a current result.
+
 ## Rebuild the short input and compare the long path
 
 The projection takes an independently pinned bootstrap, the earlier evidence, the later evidence, and any transition out of the holder's own committee. Omit the transition with two dashes only for a same-period pair. The output is unverified until both readers accept it.

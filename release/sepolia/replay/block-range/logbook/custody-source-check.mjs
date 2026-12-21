@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {join,resolve} from 'node:path';
 import {tmpdir,networkInterfaces} from 'node:os';
 import {openSync,readFileSync,closeSync,existsSync,mkdirSync,mkdtempDisposableSync,readdirSync,realpathSync,writeFileSync} from 'node:fs';
-import {rawData,produce,endpoint} from './custody-archive-fixture.mjs';
+import {rawData,derivedData,produce,endpoint} from './custody-archive-fixture.mjs';
 import {replies} from './custody-sample.mjs';
 import {main as reference} from './custody-reference.mjs';
 import {main as disk} from './custody-disk.mjs';
@@ -75,7 +75,8 @@ function isolated(who,request,refuse=false){
 }
 
 async function exercise(src,exe){
-  const example=src.end===12,kind=example?'example-paths':'trial-legacy-zero';
+  const example=src.end===12,derived=src.derived===true;
+  const kind=example?'example-paths':derived?'trial-paths':'trial-legacy-zero';
   const people=tmp(),round=fresh(),peopleList=[];
   try{
     for(const side of ['a','b']){
@@ -118,6 +119,7 @@ async function exercise(src,exe){
               return capture(args,port,s);
             });
             assert.equal(report.blocks,src.end);
+            assert.equal(report.scope,derived?'DERIVED_PRACTICE_ONLY':'LOCAL_SOURCE_EXPORT_ONLY');
             if(a)assert(report.fetched[0]===0&&report.fetched[1]>0,'saved proof reuse');
             outputs.push(report);
             who.inbox=join(work,'ordinary');
@@ -131,9 +133,13 @@ async function exercise(src,exe){
           const style=mode(side);
           await assert.rejects(disk(['start',kind,style,round,fresh(),programs,inbox,root]));
           assert(!existsSync(root));
-          if(!example)await assert.rejects(disk(['start','trial-paths',style,round,result,programs,inbox,root]));
+          if(!example&&!derived)await assert.rejects(disk(['start','trial-paths',style,round,result,programs,inbox,root]));
           const imported=await disk(['start',kind,style,round,result,programs,inbox,root]);
           assert(imported.networkRequests===0&&imported.recheckedFromDisk&&!imported.independentCustody);
+          if(derived){
+            assert.equal(imported.scope,'DERIVED_PRACTICE_ONLY');
+            await assert.rejects(holder(['offer',side,kind,style,round,result,root]),/practice cannot answer/);
+          }
           const saved=await holder(['backup-pin','solo',kind,style,round,result,root]);
           who.backup=saved.backupPin;
         }
@@ -150,6 +156,7 @@ async function exercise(src,exe){
       const selected=isolated(who,pick);
       assert(selected.selected&&!selected.accounts&&!selected.posts&&!selected.peerChecked);
       const full=isolated(who,{op:'solo',...req});
+      if(derived)assert.equal(full.scope,'DERIVED_PRACTICE_ONLY');
       assert.equal(full.accounts.length,2);
       assert.equal(full.posts.length,example?2:3);
       assert.deepEqual(transferred(full),selected.selected);
@@ -157,7 +164,8 @@ async function exercise(src,exe){
     }
     assert.deepEqual(books[0],books[1]);
     const t=transferred(books[0]),x=prepared.outputs[0];
-    return {example:src.name,profile:kind,sources:['block','single'],operators:1,
+    return {example:src.name,profile:kind,
+      ...(derived?{derivedPracticeOnly:true,historicalWorldRoot:false,holderOffersRefused:2}:{}),sources:['block','single'],operators:1,
       blocks:x.blocks,views:x.views,receipts:x.receipts,reverted:x.reverted,names:x.names,posts:x.posts,
       changes:t.changes.length,storage:x.points,sourceProcessesStoppedMidRead:2,resumedFromNewPort:2,
       previousProofStageReused:true,ordinaryFilesPerSource:6,wrongOutsideValueRefused:2,
@@ -169,10 +177,12 @@ async function exercise(src,exe){
 async function main(){
   assert(process.platform==='linux'&&Object.keys(networkInterfaces()).every(s=>s==='lo'));
   const [op,exe,...paths]=process.argv.slice(2);
-  assert(op==='example'&&!exe||op==='local'&&exe&&paths.length===2);
+  assert(op==='example'&&!exe||op==='local'&&exe&&paths.length===2||
+    op==='derived'&&exe&&paths.length===1);
   const reports=[];
-  for(const name of op==='local'?['first','second']:['example']){
-    reports.push(await exercise(rawData(name,...paths),exe&&resolve(exe)));
+  for(const name of op==='example'?['example']:['first','second']){
+    const data=op==='derived'?derivedData(name,paths[0]):rawData(name,...paths);
+    reports.push(await exercise(data,exe&&resolve(exe)));
   }
   console.log(JSON.stringify(reports,null,2));
 }
