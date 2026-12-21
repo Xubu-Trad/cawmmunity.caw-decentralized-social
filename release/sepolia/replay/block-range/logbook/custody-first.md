@@ -1,5 +1,7 @@
 # Can each holder recover before seeing the other answer?
 
+[Run one role with only its own files visible](custody-room.md) · Optional Linux procedure for fresh rounds.
+
 **Optional review exercise. Independent operation NOT RUN. Public release blocked.** Do not restart a completed rehearsal just to adopt this step. For a new attempt, agree on one exact revision before collection. This adds a private comparison between the original challenge and the original review. It never gates [standalone recovery](custody-witness.md#one-surviving-reader).
 
 A holder could otherwise wait to see the other answer before recording a result. Here each holder first opens their own inventory, rebuilds the book with the separate earlier backup digest and calculates their own answer. They commit privately to both outputs using fresh random masking bytes. The witness keeps both commitments before anyone exchanges answers. Each holder reopens their own archive and checks the very same ordered pair before releasing their reply. The witness can later compare both commitments against the normal reciprocal reports without receiving the book, the name or the posts.

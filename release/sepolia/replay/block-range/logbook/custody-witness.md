@@ -1,5 +1,7 @@
 # Restore alone and compare across an observed cutoff
 
+[Run one role with only its own files visible](custody-room.md) · Optional Linux procedure for fresh rounds.
+
 [Open arrangements](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73) · [Separate source and witness needed](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) · [Collect ordinary replies](custody-intake.md) · [What a human must check](custody-checklist.md)
 
 **Public deployment blocked. Independent custody of the original funded histories is NOT RUN.** No one can turn a later download into evidence of earlier possession. Arrange a new local exercise before any outage. A holder may recover privately without asking the builder, peer or witness for permission. The separate comparison below measures the result and records the proposed order of events.

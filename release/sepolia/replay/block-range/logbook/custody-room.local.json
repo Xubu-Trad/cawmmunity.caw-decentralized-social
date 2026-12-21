@@ -1,0 +1,74 @@
+{
+  "scope": "LOCAL_PRACTICE_ONLY",
+  "dateUTC": "2026-12-21",
+  "custodians": 1,
+  "independentSource": false,
+  "publicFinality": false,
+  "separateNetworkNamespaces": true,
+  "readerMounts": [
+    "own-private-notes",
+    "one-read-only-store"
+  ],
+  "observerArchiveMount": false,
+  "externalReview": false,
+  "rawCopiesPublished": false,
+  "counts": {
+    "invented": {
+      "kind": "example-paths",
+      "refused": 11,
+      "success": 24,
+      "blocks": 12,
+      "views": 8,
+      "receipts": 17,
+      "failed": 1,
+      "names": 2,
+      "posts": 2,
+      "changes": 6,
+      "comparedStorageHeights": [
+        11,
+        12
+      ],
+      "independentCustody": false,
+      "builderAbsenceProved": false,
+      "practice": true
+    },
+    "first": {
+      "kind": "trial-legacy-zero",
+      "refused": 11,
+      "success": 24,
+      "blocks": 170,
+      "views": 166,
+      "receipts": 29,
+      "failed": 2,
+      "names": 2,
+      "posts": 3,
+      "changes": 12,
+      "comparedStorageHeights": [
+        97,
+        170
+      ],
+      "independentCustody": false,
+      "builderAbsenceProved": false,
+      "practice": true
+    },
+    "second": {
+      "kind": "trial-legacy-zero",
+      "refused": 11,
+      "success": 24,
+      "blocks": 170,
+      "views": 166,
+      "receipts": 29,
+      "failed": 2,
+      "names": 2,
+      "posts": 3,
+      "changes": 12,
+      "comparedStorageHeights": [
+        97,
+        170
+      ],
+      "independentCustody": false,
+      "builderAbsenceProved": false,
+      "practice": true
+    }
+  }
+}
