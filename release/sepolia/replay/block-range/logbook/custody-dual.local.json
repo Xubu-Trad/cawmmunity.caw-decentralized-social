@@ -1,6 +1,6 @@
 {
   "scope": "ONE_OPERATOR_LOCAL_RETAINED_ZERO",
-  "exercise": "initial body first, no outside roles",
+  "exercise": "receipt holder A, execution holder B",
   "builderUnavailableVerified": false,
   "independentCustody": false,
   "publicTransactions": false,
@@ -9,7 +9,7 @@
       "history": "first",
       "sources": [
         {
-          "side": "body",
+          "side": "receipts",
           "wrongReferenceRefused": true,
           "interruptionHeight": 20,
           "resumed": true,
@@ -17,7 +17,7 @@
           "selectedNameSent": false
         },
         {
-          "side": "receipts",
+          "side": "body",
           "wrongReferenceRefused": true,
           "interruptionHeight": 20,
           "resumed": true,
@@ -54,7 +54,7 @@
       "history": "second",
       "sources": [
         {
-          "side": "body",
+          "side": "receipts",
           "wrongReferenceRefused": true,
           "interruptionHeight": 20,
           "resumed": true,
@@ -62,7 +62,7 @@
           "selectedNameSent": false
         },
         {
-          "side": "receipts",
+          "side": "body",
           "wrongReferenceRefused": true,
           "interruptionHeight": 20,
           "resumed": true,
@@ -95,5 +95,100 @@
         "publicFinality": false
       }
     }
-  ]
+  ],
+  "previousRun": {
+    "exercise": "initial body first, no outside roles",
+    "histories": [
+      {
+        "history": "first",
+        "sources": [
+          {
+            "side": "body",
+            "wrongReferenceRefused": true,
+            "interruptionHeight": 20,
+            "resumed": true,
+            "storageQueries": 0,
+            "selectedNameSent": false
+          },
+          {
+            "side": "receipts",
+            "wrongReferenceRefused": true,
+            "interruptionHeight": 20,
+            "resumed": true,
+            "storageQueries": 0,
+            "selectedNameSent": false
+          }
+        ],
+        "recovered": {
+          "views": 166,
+          "names": 2,
+          "posts": 3,
+          "changes": [
+            12,
+            12
+          ],
+          "bothSealsBeforeStop": true,
+          "freshChallengeAfterStop": true,
+          "booksMatch": true,
+          "selectedAfterStop": true,
+          "wrongPinRefusals": 2,
+          "reflectedAnswerRefused": true,
+          "replayedAnswerRefused": true,
+          "reversedSealsRefused": true,
+          "wrongProfileRefusals": 2,
+          "withheldFileRefusals": 2,
+          "witnessProcesses": 10,
+          "authenticatedOrigin": false,
+          "independentCustody": false,
+          "witnessedOutage": false,
+          "publicFinality": false
+        }
+      },
+      {
+        "history": "second",
+        "sources": [
+          {
+            "side": "body",
+            "wrongReferenceRefused": true,
+            "interruptionHeight": 20,
+            "resumed": true,
+            "storageQueries": 0,
+            "selectedNameSent": false
+          },
+          {
+            "side": "receipts",
+            "wrongReferenceRefused": true,
+            "interruptionHeight": 20,
+            "resumed": true,
+            "storageQueries": 0,
+            "selectedNameSent": false
+          }
+        ],
+        "recovered": {
+          "views": 166,
+          "names": 2,
+          "posts": 3,
+          "changes": [
+            12,
+            12
+          ],
+          "bothSealsBeforeStop": true,
+          "freshChallengeAfterStop": true,
+          "booksMatch": true,
+          "selectedAfterStop": true,
+          "wrongPinRefusals": 2,
+          "reflectedAnswerRefused": true,
+          "replayedAnswerRefused": true,
+          "reversedSealsRefused": true,
+          "wrongProfileRefusals": 2,
+          "withheldFileRefusals": 2,
+          "witnessProcesses": 10,
+          "authenticatedOrigin": false,
+          "independentCustody": false,
+          "witnessedOutage": false,
+          "publicFinality": false
+        }
+      }
+    ]
+  }
 }

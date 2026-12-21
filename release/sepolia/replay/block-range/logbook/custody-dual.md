@@ -54,7 +54,7 @@ node "$l/custody-collect.mjs" start "$SIDE" "$ROUND" "$FP" "$ROLES_JSON" "$ROOT"
 read_local seal > "$NOTES/first"
 ~~~
 
-Save your own `seal` from that last private result in independent notes. Exchange seals only after each is fixed, separately with the witness. Everyone keeps A's value as `SA` and B's as `SB`. They must be different. **Restart the actual computer** while the sources are still available. Retain the original digests, revision, commands and paths outside the archive. After restart, set the variables and function again and run this to check the prior bytes and supply the witness with your private arrival card. Both cards must agree on `context`, called `CTX` below.
+Save your own `seal` from that last private result in independent notes. Exchange seals only after each is fixed, separately with the witness. Everyone keeps A's value as `SA` and B's as `SB`. They must be different. For an additional [independent clock and commitment check](custody-window.md), record the first reading before restarting. **Restart the actual computer** while the sources are still available. Retain the original digests, revision, commands and paths outside the archive. After restart, set the variables and function again and run this to check the prior bytes and supply the witness with your private arrival card. Both cards must agree on `context`, called `CTX` below.
 
 ~~~bash
 read_local reopen "$REV" "$SA" "$SB" > "$NOTES/arrival"

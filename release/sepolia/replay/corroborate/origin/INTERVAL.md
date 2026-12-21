@@ -54,7 +54,9 @@ o=release/sepolia/replay/corroborate/origin
 node --test "$o/interval.test.mjs"
 result=$(mktemp)
 GOWORK=off GOPROXY=off GOTOOLCHAIN=local unshare -rn -- bash "$o/replay-renewal.sh" staggered-fixture > "$result"
-node -e 'const r=require("fs").readFileSync(process.argv[1]); const {scope,realOperatorInputs,decision:d}=JSON.parse(r); require("assert")(scope==="SIMULATED_OBSERVERS_ONLY"&&realOperatorInputs===0&&d.earlierLinks===58&&d.signedLinks===88&&d.height===12380003&&!d.initialTrustEstablished)' "$result"
+cmp "$result" "$o/corroboration/guarded-history.json"
 ~~~
+
+[The full historical output](corroboration/guarded-history.json) is pinned at SHA-256 `c992714152b2fa390370108615811038fcf9f4d37e980c62154024cfd1454347`. It checked 58 earlier and 88 later parent links across the two paths. The short interval stayed within the same committee period. The observers were generated for this test.
 
 A different operator must retain the starting pins, perform the collection while current and publish a separately witnessed result before this can count as outside evidence.

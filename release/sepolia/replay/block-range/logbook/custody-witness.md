@@ -32,6 +32,8 @@ The backup pin covers the verified responses and collection context. It is forma
 
 ## Two holders and a separate witness
 
+For a private [cross-check of both reopens and all five stage commitments](custody-window.md), take the first reading before the planned restart. A process restart alone cannot pass the boot interval check.
+
 A, B and the observer independently check the same agreed revision, four programs, archive provenance, end hash, fingerprint and scope. Obtain the reference through a channel separate from the data supplier. Disclose common providers, administrators, machines and backup paths. [Enroll and reopen both holders](custody-intake.md#make-the-pre-outage-agreement) including a real restart, before stopping anything. Stop if any required path depends on the builder, if the two people cannot operate independently, or if the reference is unavailable.
 
 **A and B** run the following separately. Transfer only the produced arrival file privately to the witness. It binds the agreed pair to that holder's earlier inventory without sharing the card or file paths.

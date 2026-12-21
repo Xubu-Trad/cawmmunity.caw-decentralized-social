@@ -1,0 +1,42 @@
+{
+  "scope": "SIMULATED_OBSERVERS_ONLY",
+  "realOperatorInputs": 0,
+  "decision": {
+    "schema": "caw/sepolia/held-continuation/1",
+    "scope": "HISTORICAL_ONLY",
+    "network": 11155111,
+    "operatorPolicy": "813aaa366a9369874e6739394b374073de9565011963f2d9640aac2d20e65a4b",
+    "reservation": "dada5af6b81298de666fa157f8a39138b755b513e741d1b6c4e8e758a67ae6e0",
+    "predecessor": "4a558b6338594be026c3e6a57457d6c697f50f9980a7bbca473a7167bc6f6df3",
+    "previousReceipt": "4a558b6338594be026c3e6a57457d6c697f50f9980a7bbca473a7167bc6f6df3",
+    "observations": [
+      "cb7b984f018dd58edea48847d374f25ed0a62632e5e63b2af40ae9030c7dc64b",
+      "17b34ae8da0f982635479ee7ea5926e27ecfe5c903995058c2f9fcaf5d1ea3b7"
+    ],
+    "shared": {
+      "slot": 11840288,
+      "root": "0xa1ccb8b99e73b26f7b5b7dfa69373cf65bc69a782dd76ced18a73d8239552754"
+    },
+    "earlierCommittee": "96da8311475ddf1ec4d81615d9bd795611aded9fc4413c02b7fddb22376ef5e8",
+    "transition": "-",
+    "earlierLinks": 58,
+    "signedLinks": 88,
+    "rotationsFromEarlier": 0,
+    "rotationsFromPrevious": 0,
+    "signedSlot": 11840384,
+    "signedRoot": "0x64272bad7a53d0f4c8389cd60d1b95e52341de9f1fe4ca8b888b4f648bff5305",
+    "height": 12380003,
+    "execution": "0x6c132d9c5f347e911df11205c9f128a7b7db2f872ec0f878d4ee5e27fe82e7b7",
+    "index": 11,
+    "checkpoint": "f095509e20afb746275f5aa3532a0a3a56b8f2003e5e3e570963a0be17d0d795",
+    "firstSignedSlot": 11840352,
+    "firstSignedRoot": "0xe5bca815c5c6568383fee78f220564949b58d7b323f40540026f5c277d06b004",
+    "previousAndOutsideInputsReplayed": true,
+    "initialTrustEstablished": false,
+    "independentCustody": false,
+    "observerIdentitiesProved": false,
+    "signingEnabled": false,
+    "publicTransactions": false,
+    "fundedDeployment": false
+  }
+}
