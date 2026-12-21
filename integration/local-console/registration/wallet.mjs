@@ -1,4 +1,5 @@
 import {BrowserProvider,Contract,Interface,formatEther,getAddress,id,ZeroAddress} from '/ethers.mjs';
+import {copy,typedName,localeFor,splitText,reviewLines,explainError} from './payment-terms.mjs';
 import {minedReceipt} from '/mined-receipt.mjs';
 const $ = key => document.getElementById(key);
 const config = await fetch('/config').then(res=>{
@@ -18,6 +19,34 @@ const funded=config.actions?.funded ? await import('/funded-actions.mjs') : null
 const changes=funded?(await import('/changes.mjs')).mountChanges(config,()=>wallet):null;
 const actionTarget=()=>$('wallet-page').hidden?$('feedback'):$('action-receipt');
 let fundsRequest=0,fundsTimer;
+let language='en';
+if(funded){
+  language=localeFor(navigator.language);
+  try{const saved=localStorage.getItem('local-action-language');if(saved==='ja'||saved==='en')language=saved;}catch{}
+}
+const t=()=>copy[language];
+function walletLanguage(){
+  $('operation').labels[0].id='operation-label';
+  const label=t();
+  for(const id of ['quote','offer','distribution','terms','fee','fee-label','sign-action','operation',
+    'runtime-title','credit-note','registration-warning','argument-label','funded-controls','action-status',
+    'inspect-action','review','approve','register','funded-amounts','operation-label']){
+    $(id).translate=false;$(id).lang=language;
+  }
+  for(const [id,key] of Object.entries({review:'price',approve:'allow',register:'register','operation-label':'action',
+    'inspect-action':'reviewAction','sign-action':'sign','runtime-title':'heading','registration-warning':'carry','credit-note':'carry'}))
+    $(id).textContent=label[key];
+  for(const option of $('operation').options)option.textContent=label[option.value];
+  for(const button of document.querySelectorAll('[data-money]'))button.textContent=label[button.dataset.money];
+  $('funded-amounts').querySelectorAll('dt').forEach((el,i)=>{
+    el.textContent=[label.available+' CAW',label.staked,label.direct,label.rewards][i];
+  });
+  $('terms-language').value=language;
+  $('registration-warning').hidden=$('terms-options').hidden=false;
+  $('credit-note').hidden=$('operation').value!=='deposit';
+  $('terms-scope').textContent=label.scope;
+}
+
 async function refreshFunds(){
   if(!funded)return;
   clearTimeout(fundsTimer);
@@ -45,6 +74,7 @@ if(funded){
   $('funded-refresh').onclick=refreshFunds;
   $('operation').add(new Option('Stake username credit','stake'));
   $('operation').add(new Option('Unstake to username','unstake'));
+  walletLanguage();
   for(const button of document.querySelectorAll('[data-money]'))button.onclick=()=>{
     $('operation').value=button.dataset.money;
     $('operation').onchange();
@@ -76,10 +106,16 @@ function clearOffer(){
   $('identity-state').textContent='Username NFT';
 }
 function validName(name){
-  if(!/^[a-z0-9]+$/.test(name))throw Error('Use lowercase letters and digits.');
+  if(!/^[a-z0-9]+$/.test(name))throw Error(t().badName);
+}
+// Make the exact registration string visible before quoting or checking it.
+function acceptName(){
+  const field=$('name'),value=typedName(field.value);
+  if(value!==field.value){field.value=value;field.dispatchEvent(new Event('input'));}
+  return value;
 }
 $('check-name').onclick=async()=>{
-  const version=++lookupVersion,name=$('name').value;
+  const name=acceptName(),version=++lookupVersion;
   $('check-name').disabled=true;
   $('offer').textContent='Checking local registry…';
   $('offer').dataset.tone='';
@@ -129,6 +165,7 @@ function saved(){try{return JSON.parse(localStorage.getItem(key));}catch{return 
 function refresh(){
   for(const k of ['connect','fund','review','approve','register','recheck']) $(k).disabled=busy;
   $('inspect-action').disabled=busy||!account;
+  $('terms-language').disabled=busy;
   $('sign-action').disabled=busy||!actionReview;
   $('recover-action').disabled=busy||!account||!$('action-history').value;
   $('action-history').disabled=busy||!account||!$('action-history').length;
@@ -168,7 +205,7 @@ async function balances(){
     $('gas').textContent='Balance unavailable. Refresh your wallet.';
   }
 }
-function invalidate(){epoch++;actionReview=null;$('original').hidden=true;$('original-body').textContent='';$('action-status').textContent='';$('terms').textContent='';review=null;$('quote').textContent='';refresh();}
+function invalidate(){epoch++;actionReview=null;$('original').hidden=true;$('original-body').textContent='';$('action-status').textContent='';$('terms').textContent='';$('payment-record').hidden=true;$('payment-record').open=false;$('payment-record').querySelector('pre').textContent='';review=null;$('quote').textContent='';refresh();}
 function reset(){
   walletVersion++;
   changes?.clear();
@@ -242,7 +279,7 @@ function action(k,fn){
     }catch(e){
       if(version===walletVersion){
         status.dataset.tone=local.dataset.tone='error';
-        status.textContent=e.shortMessage||e.message||'Could not complete the request.';
+        status.textContent=explainError(e,t());
       }
     }finally{
       if(social && version===walletVersion)local.textContent=status.textContent;
@@ -276,12 +313,13 @@ async function snapshot(name){
   if(await token.balanceOf(account)<price)throw Error('This name costs '+formatAmount(price)+' CAW. Add test funds or choose a longer name.');
   return {name,price,approved:allowance>=price,account};
 }
-action('review',async()=>{invalidate();await check();const n=epoch,r=await snapshot($('name').value);if(n!==epoch)return;
+action('review',async()=>{acceptName();invalidate();const n=epoch;await check();if(n!==epoch)return;
+  const r=await snapshot($('name').value);if(n!==epoch)return;
   clearOffer();review=r;
-  $('quote').textContent=['@'+r.name+' · '+formatAmount(r.price)+' test CAW',
-    r.approved?'Existing allowance covers this price.':'Approve this amount for '+config.registry,
-    'Local sink '+config.sink,'NFT recipient '+account].join('\n');
-  $('status').textContent=r.approved?'Ready to register.':'Review the price, then approve it in your wallet.';});
+  $('quote').textContent=['@'+r.name+' · '+formatAmount(r.price)+' '+t().cost,
+    r.approved?t().enough:t().spender+' '+config.registry,
+    t().sink+' '+config.sink,t().recipient+' '+account,t().gas].join('\n');
+  $('status').textContent=r.approved?t().loaded:t().need;});
 async function submit(kind){
   const r=review,n=epoch,version=walletVersion;await check();const fresh=await snapshot(r.name);
   if(n!==epoch||fresh.price!==r.price||fresh.account!==r.account||$('name').value!==r.name)throw Error('Review the name again.');
@@ -360,17 +398,28 @@ if(config.actions){
     $('counter').dataset.tone=post&&count>420?'error':'';
   }
   $('argument').oninput=()=>{invalidate();updateCounter();};
-  $('operation').onchange=()=>{
-    $('argument').value='';
-    const kind=$('operation').value,{fee,terms}=actionInfo(kind);
+  function operationTerms(){
+    const kind=$('operation').value,quote=actionInfo(kind),{fee,terms}=quote,label=t();
     $('argument').rows=kind==='post'?3:2;
     $('argument').placeholder={post:'What would you like to share?',like:'0x…',recaw:'0x…',follow:'newhunter'}[kind]||'0.00';
-    $('fee-label').textContent=fee?'Action fee':'Direction';
-    $('fee').textContent=fee?fee.toLocaleString('en-US')+' CAW':{deposit:'Wallet → NFT',withdraw:'NFT → Wallet',stake:'Credit → Stake',unstake:'Stake → Credit'}[kind];
-    $('distribution').textContent=terms[0].toUpperCase()+terms.slice(1)+ (fee?' CAW.':'.');
+    $('fee-label').textContent=fee?label.fee:label.direction;
+    $('credit-note').hidden=!funded||kind!=='deposit';
+    $('fee').textContent=fee?fee.toLocaleString('en-US')+' CAW':label[kind+'Path'];
+    $('distribution').textContent=funded?splitText(label,kind,quote):terms[0].toUpperCase()+terms.slice(1)+ (fee?' CAW.':'.');
     updateCounter();
-    $('argument-label').textContent={post:'Post text',like:'Original post transaction hash',recaw:'Original post transaction hash',follow:'Username to follow'}[kind]||'CAW amount';
+    $('argument-label').textContent=label[{post:'text',like:'hash',recaw:'hash',follow:'name'}[kind]||'amount'];
     invalidate();
+  }
+  $('operation').onchange=()=>{$('argument').value='';operationTerms();};
+  $('terms-language').onchange=()=>{
+    if(!funded||busy)return;
+    language=localeFor($('terms-language').value);
+    try{localStorage.setItem('local-action-language',language);}catch{}
+    walletLanguage();
+    operationTerms();
+    clearOffer();
+    $('status').textContent='';
+    socialUI?.languageChanged();
   };
   // Browser back from an independent tool can restore a select with no
   // matching option. Start with an empty draft and a valid action.
@@ -391,16 +440,26 @@ if(config.actions){
     return prepareAction(config,provider,account,$('operation').value,$('name').value,$('argument').value);
   }
   action('inspect-action',async()=>{
+    acceptName();
+    if($('operation').value==='follow')$('argument').value=typedName($('argument').value);
     invalidate();const n=epoch,r=await inspect();
     if(n!==epoch)return;
-    actionReview=r;
+    const label=t();
+    const terms=funded?reviewLines(label,r,actionInfo(r.payment.kind),config.token):r.summary;
+    if(funded){
+      const record=$('payment-record');
+      record.hidden=false;
+      record.querySelector('summary').textContent=label.details;
+      record.querySelector('pre').textContent=r.summary;
+    }
     if(r.original){
       $('original-author').textContent='Original post by @'+r.original.name;
       $('original-body').textContent=r.original.body;
       $('original').hidden=false;
     }
-    $('terms').textContent=(r.needsApproval?'Approval only. Review again to pay.':'Ready for signature.')+'\n'+r.summary;
-    $('sign-action').textContent=r.needsApproval?'Approve exact amount':'Sign action';
+    $('terms').textContent=(r.needsApproval?label.another:label.ready)+'\n'+terms;
+    $('sign-action').textContent=r.needsApproval?label.approve:label.sign;
+    actionReview=r;
     return r;
   });
   async function showReceipt(record,p,version,wait){
@@ -475,7 +534,7 @@ if(config.actions){
     $('name').dispatchEvent(new Event('input'));
   };
   const api={
-    config,changes,getAccount:()=>account,getWallet:()=>wallet,getName:()=>$('name').value,
+    config,changes,language:()=>language,getAccount:()=>account,getWallet:()=>wallet,getName:()=>$('name').value,
     getBalance:()=>$('balance').textContent,refreshBalance:balances,setName,actionInfo,
     beginHandoff(){
       if(busy)return false;

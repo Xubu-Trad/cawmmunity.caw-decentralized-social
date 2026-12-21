@@ -1,0 +1,202 @@
+"""Paid-action review on real portal modules with invented read-only responses.
+
+Use a disposable Playwright profile. The fixture refuses every write, signature
+and unrecognized request. No signing extension, Anvil, or remote service.
+"""
+from pathlib import Path
+import json
+import os
+import re
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = Path(__file__).resolve().parent
+URL = "http://127.0.0.1:13370"
+OWNER, OTHER, REGISTRY, LEDGER, TOKEN, SINK = ("0x" + str(i) * 40 for i in range(1, 7))
+GENESIS = "0x" + "7" * 64
+CONFIG = dict(genesis=GENESIS, registry=REGISTRY, token=TOKEN, sink=SINK,
+              endpoint=URL, chainId=1337, actions={"funded": LEDGER}, readOnly=True)
+
+
+def profile(name, owner):
+    return dict(name=name, owner=owner, following=[], credit="42000", stake="11",
+                directEarned="0", stakingEarned="0", epoch=1, tokenId="1")
+
+
+SOCIAL = dict(profiles=[profile("first", OWNER), profile("second", OTHER)], likes=[],
+              items=[dict(height=8, index=0, post=dict(name="second", author=OTHER, body="A public post",
+                         timestamp=1234, hash="0x"+"a"*64, blockHash="0x"+"b"*64,
+                         kind="post", credits=[]))], head="0x8", height=8, signed=False,
+              funded={"address": LEDGER})
+
+PROVIDER = """
+window.unexpected=[];
+window.ethereum={request:async({method,params=[]})=>{
+  const fail=()=>{unexpected.push(method);throw Error('Outside read fixture: '+method)};
+  if(method==='eth_chainId')return '0x539';
+  if(method==='eth_getBlockByNumber')return {number:'0x8',hash:'0x'+'7'.repeat(64)};
+  if(method==='eth_accounts'||method==='eth_requestAccounts')return ['0x'+'1'.repeat(40)];
+  if(method==='eth_getBalance')return '0x100';
+  if(method!=='eth_call')return fail();
+  const {Interface,id,parseEther,ZeroAddress}=await import(location.origin+'/ethers.mjs');
+  const query=new Interface([
+    'function authority(uint256) view returns(address,uint256)',
+    'function lookup(string) view returns(uint256,address)',
+    'function balanceOf(address) view returns(uint256)',
+    'function allowance(address,address) view returns(uint256)',
+    ...['credit','stake','directEarned','stakingEarned'].map(k=>'function '+k+'(uint256) view returns(uint256)')
+  ]);
+  const {to,data,from}=params[0];
+  const req=query.parseTransaction({data});
+  if(!req){
+    if(from==='0x'+'1'.repeat(40)&&[id('execute((uint8,uint256,uint256,uint256,bytes32,uint256,string))'),
+        id('approve(address,uint256)')].some(x=>data.startsWith(x.slice(0,10))))return '0x';
+    return fail();
+  }
+  const name=req.args[0],first='0x'+'1'.repeat(40),second='0x'+'2'.repeat(40);
+  const result={
+    authority:name===BigInt(id('first'))?[first,1n]:[second,9n],
+    lookup:[parseEther('1000'),name==='second'?second:ZeroAddress],
+    balanceOf:[to==='0x'+'3'.repeat(40)?1n:parseEther('90000')],allowance:[0n],
+    credit:[parseEther('42000')],stake:[parseEther('11')],directEarned:[0n],stakingEarned:[0n]
+  }[req.name];
+  return query.encodeFunctionResult(req.name,result);
+}};
+"""
+
+
+def check(browser, locale, width, capture=None):
+    ja = locale.startswith("ja")
+    context = browser.new_context(locale=locale, viewport={"width":width,"height":860},
+                                  reduced_motion="reduce", has_touch=width<1000, service_workers="block")
+    context.set_default_timeout(6000)
+    errors = []
+
+    def serve(route):
+        req = route.request
+        path = urlsplit(req.url).path
+        files = {
+            "/": ROOT / "wallet.html",
+            "/ethers.mjs": ROOT.parent / "node_modules/ethers/dist/ethers.js",
+            "/website.css": ROOT.parents[2] / "public/website.css",
+            "/styles.css": ROOT.parents[2] / "public/styles.css",
+        }
+        responses = {"/config":CONFIG,"/social":SOCIAL,"/checkpoint/head":dict(head="0x8",signed=False),
+                     "/name-quote/newhunter":dict(name="newhunter",blockNumber=8,owner="0x"+"0"*40,
+                                                  price=str(1000*10**18))}
+        if req.method == "GET" and req.url.startswith(URL+"/"):
+            if path in responses:
+                return route.fulfill(body=json.dumps(responses[path]),content_type="application/json")
+            if path in files or re.fullmatch(r"/[a-z0-9.-]+\.(?:mjs|css)",path):
+                file=files.get(path,ROOT/path[1:])
+                if file.is_file():
+                    kind = {".css":"text/css",".html":"text/html"}.get(file.suffix,"text/javascript")
+                    return route.fulfill(body=file.read_bytes(),content_type=kind+"; charset=utf-8")
+            if req.resource_type in ("image","media","font") or path == "/favicon.ico":
+                return route.fulfill(status=204)
+        errors.append((req.method,req.url[:130]))
+        route.abort()
+
+    context.route("**/*",serve)
+    context.add_init_script(PROVIDER)
+    page=context.new_page()
+    page.on("pageerror",lambda err: errors.append(str(err)))
+    by=page.locator
+    def picture(label,selector):
+        if capture:
+            name=f"{browser.browser_type.name}-{locale}-{width}-{label}.png"
+            by(selector).screenshot(path=Path(capture)/name, animations="disabled")
+    def fit():
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+    try:
+        page.goto(URL+"/#wallet")
+        expect(by("#terms-language")).to_have_value("ja" if ja else "en")
+        expect(by("#registration-warning")).to_contain_text("出金" if ja else "withdraw")
+        by("#name").fill(" @NewHunter ")
+        by("#check-name").click()
+        expect(by("#name")).to_have_value("newhunter")
+        expect(by("#offer")).to_contain_text("@newhunter")
+        by("#connect").click()
+        expect(by("#account")).to_have_text(OWNER)
+        by("#review").click()
+        expect(by("#quote")).to_contain_text("1,000")
+        expect(by("#quote")).to_contain_text(SINK)
+        by("#name").fill("first")
+        by("#operation").select_option("deposit")
+        by("#argument").fill("0.000000000000000001")
+        by("#inspect-action").click()
+        expect(by("#terms")).to_contain_text("0.000000000000000001")
+        expect(by("#terms")).to_contain_text("入金されません" if ja else "does not deposit")
+        expect(by("#terms")).to_contain_text(TOKEN)
+        expect(by("#credit-note")).to_be_visible()
+        expect(by("#sign-action")).to_be_enabled()
+        fit()
+        by("#operation").select_option("withdraw")
+        by("#argument").fill("42000.000000000000000001")
+        by("#inspect-action").click()
+        expect(by("#action-status")).to_contain_text("42,000.000000000000000001")
+        expect(by("#sign-action")).to_be_disabled()
+        by("#operation").select_option("follow")
+        by("#argument").fill("unknown")
+        by("#inspect-action").click()
+        expect(by("#action-status")).to_contain_text("未登録" if ja else "not registered")
+        expect(by("#sign-action")).to_be_disabled()
+        by("#argument").fill(" @SECOND ")
+        by("#inspect-action").click()
+        expect(by("#sign-action")).to_be_enabled()
+        for word in ["@second","24,000","6,000",OTHER,"ガス代" if ja else "gas"]:
+            expect(by("#terms")).to_contain_text(word)
+        picture("follow","#runtime .card:first-child")
+        by("#terms-language").select_option("en" if ja else "ja")
+        expect(by("#sign-action")).to_be_disabled()
+        expect(by("#argument")).to_have_value("second")
+        expect(by("#terms")).to_be_empty()
+        by("#terms-language").select_option("ja" if ja else "en")
+        page.evaluate("location.hash='profile/SECOND'")
+        expect(by(".bio .person")).to_contain_text("@second")
+        expect(by("button[data-op=follow]")).to_contain_text("フォロー" if ja else "Follow")
+        by("button[data-op=follow]").click()
+        expect(by("#confirm-send")).to_be_enabled()
+        for text in ["@second",OTHER,"30,000","24,000","6,000","ガス代" if ja else "gas"]:
+            expect(by("#review-data")).to_contain_text(text)
+        picture("confirm","#confirm")
+        fit()
+        page.keyboard.press("Escape")
+        expect(by("#confirm")).to_be_hidden()
+        page.evaluate("location.hash='feed'")
+        expect(by("#fees")).to_contain_text("いいね" if ja else "Like")
+        expect(by(".rates")).to_have_attribute("translate","no")
+        expect(by(".post [data-op=like]")).to_contain_text("いいね" if ja else "Like")
+        by("#body").fill("public <em>review</em>")
+        by("#publish").click()
+        expect(by("#confirm-send")).to_be_enabled()
+        expect(by("#review-data")).to_contain_text("5,000")
+        expect(by("#review-data blockquote")).to_have_text("public <em>review</em>")
+        expect(by("#review-data blockquote em")).to_have_count(0)
+        by("#dismiss").click()
+        expect(by("#body")).to_have_value("public <em>review</em>")
+        fit()
+        assert page.evaluate("unexpected")==[]
+        assert not errors, errors
+        print("PASS",browser.browser_type.name,browser.version,locale,width,flush=True)
+    except Exception:
+        print("Diagnostics",errors,page.evaluate("unexpected"),
+              by("#status").text_content(),by("#sync-state").all_text_contents(),
+              by("#review-error").all_text_contents(),flush=True)
+        raise
+    finally:
+        context.close()
+
+
+if __name__=="__main__":
+    with sync_playwright() as p:
+        for engine in os.environ.get("CAW_UI_ENGINES","chromium").split(","):
+            assert engine in ("chromium","webkit","firefox")
+            browser=getattr(p,engine).launch()
+            try:
+                for width in [390,820,1440]:
+                    for locale in ["en-US","ja-JP"]:
+                        check(browser,locale,width,os.environ.get("CAW_CAPTURE"))
+            finally:
+                browser.close()

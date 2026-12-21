@@ -22,9 +22,10 @@ export function mediaStore(config,relayPort) {
   // Use a single insert for the quota and per-deployment deduplication.
   function save(hash,bytes){
     const limit=128*1024*1024;
-    const result=open().prepare('INSERT OR IGNORE INTO media SELECT ?,?,? WHERE '+
-      '(SELECT coalesce(sum(length(jpeg)),0) FROM media)<=? AND (SELECT count(*) FROM media)<512')
-      .run(scope,hash,bytes,limit-bytes.length);
+    const result=open().prepare('INSERT OR IGNORE INTO media(scope,digest,jpeg) '+
+      'SELECT ?,?,? FROM (SELECT coalesce(sum(length(jpeg)),0) AS used,count(*) AS pictures '+
+      'FROM media WHERE scope=?) WHERE used<=? AND pictures<512')
+      .run(scope,hash,bytes,scope,limit-bytes.length);
     return result.changes || db.prepare('SELECT 1 FROM media WHERE scope=? AND digest=?').get(scope,hash);
   }
   async function serve(req,res,host) {

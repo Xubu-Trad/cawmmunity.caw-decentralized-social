@@ -1,6 +1,6 @@
 // One payment path for the wallet, Journal, profiles and replies. All amounts are raw
 // units until display. Historical authorship and the current payee are distinct.
-const {Interface,ZeroHash,getAddress,formatEther,id,parseEther,toBeHex}=await import(
+const {Interface,ZeroAddress,ZeroHash,getAddress,formatEther,id,parseEther,toBeHex}=await import(
   import.meta.url.startsWith('file:')?'ethers':'/ethers.mjs');
 const operations=['deposit','withdraw','stake','unstake','post','like','recaw','follow'];
 const prices={post:[5000,0],like:[2000,1600],recaw:[4000,2000],follow:[30000,24000]};
@@ -8,6 +8,7 @@ const scalar=key=>'function '+key+'(uint256) view returns(uint256)';
 const abi=new Interface([
   ...['credit','stake','directEarned','stakingEarned'].map(scalar),
   'function authority(uint256) view returns(address,uint256)',
+  'function lookup(string) view returns(uint256,address)',
   'function usernameOf(uint256) view returns(string)',
   'function balanceOf(address) view returns(uint256)',
   'function allowance(address,address) view returns(uint256)',
@@ -35,15 +36,17 @@ const tokenId=name=>{
 };
 export function actionInfo(kind){
   check(operations.includes(kind));
-  return {fee:prices[kind]?.[0]||0,terms:{
+  const [fee,direct]=prices[kind]||[0,0];
+  const pool=fee-direct;
+  const split=(who)=>who+' receives '+direct.toLocaleString('en-US')+' and stakers share '+pool.toLocaleString('en-US');
+  return {fee,direct,pool,terms:{
     deposit:'move test CAW from this wallet to the username',
     withdraw:'pay the current owner from available NFT credit',
     stake:'lock available credit as stake for this username',
     unstake:'return staked CAW to available NFT credit',
-    post:'eligible stakers share 5,000',
-    like:'the author name receives 1,600 and stakers share 400',
-    recaw:'the author name receives 2,000 and stakers share 2,000',
-    follow:'the followed name receives 24,000 and stakers share 6,000'
+    post:'eligible stakers share '+pool.toLocaleString('en-US'),
+    like:split('the author name'),recaw:split('the author name'),
+    follow:split('the followed name')
   }[kind]};
 }
 
@@ -83,15 +86,20 @@ export async function prepareAction(config,provider,sender,kind,name,input){
   }else if(kind==='unstake'){
     check(stake>=amount,'This amount exceeds the username’s stake.');
   }else{
-    check(credit>=amount,'Not enough NFT credit. Open Wallet to deposit CAW or unstake.');
+    if(credit<amount)throw Object.assign(Error('Not enough NFT credit. Open Wallet to deposit CAW or unstake.'),
+      {code:'LOW_CREDIT',needed:amount,available:credit});
   }
   if(kind==='post'){
     check(input.trim() && Array.from(input).length<=420,'Enter 1–420 characters.');
     body=input;
   }else if(fee){
-    let destination;
+    let destination,expected;
     if(kind==='follow'){
       destination=tokenId(input);
+      // At the same canonical block, lookup returns a zero owner for an
+      // unused name. authority alone can revert without naming the problem.
+      [,expected]=await read(config.registry,'lookup',input);
+      if(expected===ZeroAddress)throw Object.assign(Error('This name is not registered.'),{code:'NOT_REGISTERED'});
       target=toBeHex(destination,32);
       payee=input;
     }else{
@@ -113,6 +121,7 @@ export async function prepareAction(config,provider,sender,kind,name,input){
       original={name:payee,body:pub.body,writer,epoch:String(version)};
     }
     [recipient,targetEpoch]=await read(config.registry,'authority',destination);
+    if(kind==='follow')check(recipient===expected,'Recipient changed. Review again.');
     check(targetEpoch>0n && recipient!==owner,'Choose a username owned by another wallet.');
   }
   const action=[operations.indexOf(kind),account,epoch,amount,target,targetEpoch,body];
