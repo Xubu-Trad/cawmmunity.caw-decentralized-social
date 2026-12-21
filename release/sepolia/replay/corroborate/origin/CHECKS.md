@@ -1,6 +1,6 @@
 # Recheck the two receivers
 
-On 20 December 2026 UTC we ran the following suites in one isolated Linux network namespace with only loopback up. Node 24.20.0, the locked local console dependencies and Go 1.27.5 were installed before disconnecting. The result was 253 passed, zero skipped, zero failed. Local fixtures supply the inputs. This count measures regression coverage only.
+On 21 December 2026 UTC we ran the following suites in one isolated Linux network namespace with only loopback up. Node 24.20.0, the locked local console dependencies and Go 1.27.5 were installed before disconnecting. The result was 273 passed, zero skipped, zero failed. Local fixtures supply the inputs. This count measures regression coverage only.
 
 ```bash
 c=release/sepolia/replay/corroborate
@@ -9,3 +9,7 @@ node --test --test-concurrency=2 "$c"/*.test.mjs "$c"/origin/*.test.mjs "$l"/*.t
 ```
 
 The [two observed heads and cold restart](README.md) and [offline restoration of the trial accounts](../../block-range/logbook/CUSTODY.md) are separate exercises. The public tests do not reproduce custody of either private trial. New acceptance evidence should record the actual source revision, runtime, pre-outage operator and pin provenance, network isolation and earliest disagreement.
+
+The suite includes [renewal and rollback](renew.test.mjs), [client sampling](operator.test.mjs), [two observers](observers.test.mjs), [pre-cutoff receipt checks](../../block-range/logbook/custody-round.test.mjs) and [two-height state checks](../../block-range/logbook/custody-state.test.mjs). The loopback service in the client tests is a local fixture. It cannot establish independent provenance.
+
+The [two historical replays](RENEWAL.md#reproduce-after-disconnection) require the separately held period files. The [offline comparison of receipt and storage modes](../../block-range/logbook/CUSTODY.md#reopening-the-records-before-cutoff) requires private trial holdings. None of those commands add to the 273-test count.

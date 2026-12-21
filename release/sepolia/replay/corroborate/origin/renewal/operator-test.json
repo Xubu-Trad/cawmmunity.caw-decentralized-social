@@ -1,0 +1,12 @@
+{
+  "scope": "SIMULATED_LOCAL_RESPONSES_ONLY",
+  "realOperatorNodeTested": false,
+  "start": 11839616,
+  "firstSigned": 11839680,
+  "signed": 11839712,
+  "executionBlock": 12379371,
+  "checkpoints": 10,
+  "independentOperationProved": false,
+  "initialTrustEstablished": false,
+  "publicFinalityForCAW": false
+}

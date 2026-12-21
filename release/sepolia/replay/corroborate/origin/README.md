@@ -2,6 +2,8 @@
 
 This is a read-only Sepolia experiment. It does not start from a root suggested by a CAW archive. Its result is relative to the operator's own choice of sources and local time. It does not prove that the sources are run independently, and does not settle [weak subjectivity](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/weak-subjectivity/).
 
+[Compare two nodes before reading an archive](OBSERVERS.md) · [Reopen an expired checkpoint and require the next signed observation](RENEWAL.md) · [Compare your own synced client](RENEWAL.md#ask-a-different-operator-to-start-from-their-own-client) · [Tests](CHECKS.md)
+
 ## What was observed on 20 December 2026 UTC
 
 1. The local collector pinned dRPC and Thirdweb by HTTPS origin and certificate public key. Both returned Sepolia chain ID 11155111 and the same recomputed finalized execution header at **12,378,943**. Thirdweb supplied the storage proof. A proof provider cannot select a different state root.
