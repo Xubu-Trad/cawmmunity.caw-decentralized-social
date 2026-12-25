@@ -32,31 +32,48 @@ SOCIAL = dict(profiles=[profile("first", OWNER), profile("second", OTHER)], like
 
 PROVIDER = """
 window.unexpected=[];
+window.transferred=false;window.blockPool=false;window.nextEpoch=9n;
 window.ethereum={request:async({method,params=[]})=>{
   const fail=()=>{unexpected.push(method);throw Error('Outside read fixture: '+method)};
   if(method==='eth_chainId')return '0x539';
   if(method==='eth_getBlockByNumber')return {number:'0x8',hash:'0x'+'7'.repeat(64)};
   if(method==='eth_accounts'||method==='eth_requestAccounts')return ['0x'+'1'.repeat(40)];
   if(method==='eth_getBalance')return '0x100';
-  if(method!=='eth_call')return fail();
   const {Interface,id,parseEther,ZeroAddress}=await import(location.origin+'/ethers.mjs');
   const query=new Interface([
+    'function authors(bytes32) view returns(uint256,address,uint256)',
+    'function usernameOf(uint256) view returns(string)',
+    'event Publish(bytes32 indexed post,uint256 indexed account,address indexed writer,uint256 epoch,string body)',
     'function authority(uint256) view returns(address,uint256)',
     'function lookup(string) view returns(uint256,address)',
     'function balanceOf(address) view returns(uint256)',
     'function allowance(address,address) view returns(uint256)',
     ...['credit','stake','directEarned','stakingEarned'].map(k=>'function '+k+'(uint256) view returns(uint256)')
   ]);
+  const writer='0x'+(window.transferred?'8':'2').repeat(40);
+  if(method==='eth_getTransactionReceipt'){
+    if(params[0]!=='0x'+'a'.repeat(64))return null;
+    const log=query.encodeEventLog('Publish',[id('post'),BigInt(id('second')),writer,1n,'A public post']);
+    const locationFields={transactionHash:params[0],blockHash:'0x'+'b'.repeat(64),blockNumber:'0x4',transactionIndex:'0x0'};
+    const ledger='0x'+'4'.repeat(40);
+    return {...locationFields,status:'0x1',to:ledger,from:writer,contractAddress:null,
+      gasUsed:'0x1000',cumulativeGasUsed:'0x1000',effectiveGasPrice:'0x1',type:'0x2',logsBloom:'0x'+'0'.repeat(512),
+      logs:[{...locationFields,...log,address:ledger,logIndex:'0x0',removed:false}]};
+  }
+  if(method!=='eth_call')return fail();
   const {to,data,from}=params[0];
   const req=query.parseTransaction({data});
   if(!req){
+    if(window.blockPool && data.startsWith(id('execute((uint8,uint256,uint256,uint256,bytes32,uint256,string))').slice(0,10)))
+      throw {code:3,data:query.encodeErrorResult('Error',['NO_ELIGIBLE_STAKE']),message:'execution reverted'};
     if(from==='0x'+'1'.repeat(40)&&[id('execute((uint8,uint256,uint256,uint256,bytes32,uint256,string))'),
         id('approve(address,uint256)')].some(x=>data.startsWith(x.slice(0,10))))return '0x';
     return fail();
   }
   const name=req.args[0],first='0x'+'1'.repeat(40),second='0x'+'2'.repeat(40);
   const result={
-    authority:name===BigInt(id('first'))?[first,1n]:[second,9n],
+    authors:[BigInt(id('second')),writer,1n],usernameOf:['second'],
+    authority:name===BigInt(id('first'))?[first,1n]:[second,window.nextEpoch],
     lookup:[parseEther('1000'),name==='second'?second:ZeroAddress],
     balanceOf:[to==='0x'+'3'.repeat(40)?1n:parseEther('90000')],allowance:[0n],
     credit:[parseEther('42000')],stake:[parseEther('11')],directEarned:[0n],stakingEarned:[0n]
@@ -70,7 +87,9 @@ def check(browser, locale, width, capture=None):
     ja = locale.startswith("ja")
     context = browser.new_context(locale=locale, viewport={"width":width,"height":860},
                                   reduced_motion="reduce", has_touch=width<1000, service_workers="block")
-    context.set_default_timeout(6000)
+    # Software-rendered Linux WebKit can take longer to settle on a
+    # resized panel. Keep Playwright's visibility and stability checks.
+    context.set_default_timeout(30000 if browser.browser_type.name=="webkit" else 12000)
     errors = []
 
     def serve(route):
@@ -156,8 +175,44 @@ def check(browser, locale, width, capture=None):
         expect(by("#argument")).to_have_value("second")
         expect(by("#terms")).to_be_empty()
         by("#terms-language").select_option("ja" if ja else "en")
+        expect(by(".activity h2")).to_have_text("アクティビティ" if ja else "Activity")
+        pending="取引ハッシュだけでは" if ja else "hash alone does not prove delivery"
+        expect(by(".activity")).to_contain_text(pending)
+        changed="現在の所有者のウォレットは異なります" if ja else "different wallet"
+        writer="0x"+"8"*40
+        post="0x"+"a"*64
+        label="投稿元: @second" if ja else "Original post by @second"
+        blocked="直接の支払いを含め" if ja else "including any direct share"
+        for op in ("like","recaw"):
+            by("#operation").select_option(op)
+            by("#argument").fill(post)
+            for moved in (False,True):
+                page.evaluate("m=>{window.transferred=m;window.nextEpoch=m?2n:1n}",moved)
+                by("#inspect-action").click()
+                expect(by("#sign-action")).to_be_enabled()
+                expect(by("#original-author")).to_have_text(label)
+                expect(by("#terms")).to_contain_text(OTHER)
+                if moved:
+                    expect(by("#terms")).to_contain_text(writer)
+                    expect(by("#terms")).to_contain_text(changed)
+                else:
+                    expect(by("#terms")).not_to_contain_text(changed)
+                fit()
+        # Another transfer between review and the final read. The fixture
+        # rejects every send, so an attempted wallet call fails this test.
+        page.evaluate("window.nextEpoch=3n;true")
+        by("#sign-action").click()
+        expect(by("#action-status")).to_contain_text("変わりました" if ja else "changed")
+        expect(by("#sign-action")).to_be_disabled()
+        page.evaluate("window.blockPool=true")
+        by("#inspect-action").click()
+        expect(by("#action-status")).to_contain_text(blocked)
+        expect(by("#sign-action")).to_be_disabled()
+        page.evaluate("window.blockPool=false;window.nextEpoch=9n;true")
         page.evaluate("location.hash='profile/SECOND'")
-        expect(by(".bio .person")).to_contain_text("@second")
+        # A fresh profile read can outlast the default 5 s on headless WebKit.
+        # Wait for the actual identity, never an arbitrary sleep or a stale card.
+        expect(by(".bio .person")).to_contain_text("@second",timeout=20000)
         expect(by("button[data-op=follow]")).to_contain_text("フォロー" if ja else "Follow")
         by("button[data-op=follow]").click()
         expect(by("#confirm-send")).to_be_enabled()
@@ -171,6 +226,25 @@ def check(browser, locale, width, capture=None):
         expect(by("#fees")).to_contain_text("いいね" if ja else "Like")
         expect(by(".rates")).to_have_attribute("translate","no")
         expect(by(".post [data-op=like]")).to_contain_text("いいね" if ja else "Like")
+        for op in ("like","recaw"):
+            for moved in (False,True):
+                page.evaluate("m=>{window.transferred=m;window.nextEpoch=m?2n:1n}",moved)
+                by(".post [data-op="+op+"]").click()
+                expect(by("#confirm-send")).to_be_enabled()
+                visible=by("#review-data").inner_text()
+                assert OTHER in visible and pending in visible
+                assert (changed in visible)==moved and (writer in visible)==moved
+                fit()
+                if moved and op=="like":
+                    picture("moved","#confirm")
+                by("#dismiss").click()
+                expect(by("#confirm")).to_be_hidden()
+        page.evaluate("window.blockPool=true")
+        by(".post [data-op=like]").click()
+        expect(by("#review-error")).to_contain_text(blocked)
+        expect(by("#confirm-send")).to_be_hidden()
+        by("#dismiss").click()
+        page.evaluate("window.blockPool=false")
         by("#body").fill("public <em>review</em>")
         by("#publish").click()
         expect(by("#confirm-send")).to_be_enabled()
@@ -196,10 +270,7 @@ if __name__=="__main__":
     with sync_playwright() as p:
         for engine in os.environ.get("CAW_UI_ENGINES","chromium").split(","):
             assert engine in ("chromium","webkit","firefox")
-            browser=getattr(p,engine).launch()
-            try:
-                for width in [390,820,1440]:
-                    for locale in ["en-US","ja-JP"]:
+            for width in [390,820,1440]:
+                for locale in ["en-US","ja-JP"]:
+                    with getattr(p,engine).launch() as browser:
                         check(browser,locale,width,os.environ.get("CAW_CAPTURE"))
-            finally:
-                browser.close()

@@ -7,6 +7,16 @@ export const copy={
     postOrReply:'Post or reply',fees:'Action fees',local:'Local test network',fee:'Action fee',direction:'Direction',
     review:'Review',reviewAction:'Review action',action:'Action',details:'Transaction details',cost:'test CAW',public:'public',
     use:'Fees use the selected name’s credit. Your wallet pays local network gas separately. Your other names cannot earn from your payment.',
+    originalPost:'Original post by',writer:'Publishing wallet',changed:'This post was published from a different wallet than the current owner’s. The direct share goes to the username’s credit. Its current owner can withdraw it.',
+    returned:'The publishing wallet owns the name again in a later ownership period.',
+    noPool:'No eligible stake remains after excluding the payer’s names. The entire action is blocked, including any direct share. No CAW has been charged.',
+    activity:'Activity',savedAction:'Saved action or approval',recheck:'Recheck receipt',followingLink:'Following ↗',
+    pending:'A transaction hash alone does not prove delivery. Check the receipt before retrying.',
+    historyNote:'Recheck without submitting again. This browser keeps history separately for each wallet and deployment.',
+    none:'No saved transactions for this wallet yet.',connectHistory:'Connect your wallet to load saved transactions.',
+    missing:'Receipt unavailable. Delivery is unconfirmed. Recheck the saved hash before retrying.',
+    changedReview:'The action or its recipient changed. Review again before signing.',
+    reverted:'Transaction reverted. Network gas may still have been spent.',
     gas:'The wallet also pays network gas in local test ETH. Check the estimate in your wallet.',
     pool:'Eligible stakers',author:'Author’s username',target:'Followed username',payee:'Recipient',credited:'Recipient (username credit)',from:'From',
     nameBalance:'NFT credit',owner:'Current owner',epoch:'ownership period (starts at 1)',original:'Original transaction',
@@ -35,6 +45,16 @@ export const copy={
     postOrReply:'投稿・返信',fees:'操作ごとの手数料',local:'ローカルテスト環境',fee:'操作手数料',direction:'移動先',
     review:'内容を確認',reviewAction:'操作内容を確認',action:'操作',details:'取引の詳細（原文）',cost:'テスト用 CAW',public:'公開',
     use:'手数料は選んだユーザー名の残高から引かれます。ガス代はウォレットで別途支払います。自分が持つ他のユーザー名にも、この支払いの報酬は入りません。',
+    originalPost:'投稿元:',writer:'投稿時のウォレット',changed:'この投稿を公開したウォレットと、現在の所有者のウォレットは異なります。支払いはユーザー名の残高に入り、現在の所有者が出金できます。',
+    returned:'投稿時のウォレットが、代数が変わった後で再びこのユーザー名を所有しています。',
+    noPool:'支払者のユーザー名を除くと、対象となるステーキングがありません。直接の支払いを含め、操作全体を実行できません。CAW は引かれていません。',
+    activity:'アクティビティ',savedAction:'保存済みの操作または承認',recheck:'取引結果を再確認',followingLink:'フォロー中 ↗',
+    pending:'取引ハッシュだけでは送信先への到達を確認できません。再送する前に取引結果を確認してください。',
+    historyNote:'再送せずに取引結果を確認できます。履歴はこのブラウザでウォレットと環境ごとに保存されます。',
+    none:'このウォレットの保存済み取引はまだありません。',connectHistory:'ウォレットを接続すると保存済みの取引が表示されます。',
+    missing:'取引結果を取得できず、到達は未確認です。再送する前に保存済みのハッシュを再確認してください。',
+    changedReview:'操作内容または受取先が変わりました。署名する前にもう一度確認してください。',
+    reverted:'取引は取り消されました。ガス代はかかった可能性があります。',
     gas:'ガス代は、ウォレットからローカルのテスト用 ETH で別途支払います。ウォレットで見積もりを確認してください。',
     pool:'対象のステーキング参加者',author:'投稿者のユーザー名',target:'フォロー先のユーザー名',payee:'受取先',credited:'受取先（ユーザー名の残高）',from:'支払元',
     nameBalance:'NFT の利用可能残高',owner:'現在の所有者',epoch:'所有者の代数（初代は1）',original:'元の取引',
@@ -81,6 +101,22 @@ export function splitText(label,kind,quote){
     label.pool+' '+pool.toLocaleString('en-US')+' CAW'].filter(Boolean).join(' · ');
 }
 
+// Both payment surfaces use the publication record checked against the
+// ledger and the recipient at the reviewed block. A name can return to the
+// same wallet in a later epoch. Comparing wallet strings alone misses that.
+export function authorLines(label,{original:o,payment:p}){
+  if(!['like','recaw'].includes(p.kind))return [];
+  const address=x=>typeof x==='string'&&/^0x[0-9a-f]{40}$/i.test(x)&&BigInt(x)!==0n;
+  const period=x=>typeof x==='string'&&/^[1-9][0-9]{0,77}$/.test(x)&&BigInt(x)<2n**256n;
+  if(!o||o.name!==p.payee||!address(o.writer)||!address(p.recipient)||
+      !period(o.epoch)||!period(p.targetEpoch)||BigInt(o.epoch)>BigInt(p.targetEpoch))
+    throw Error(label.changedReview);
+  const moved=o.writer.toLowerCase()!==p.recipient.toLowerCase();
+  if(moved&&o.epoch===p.targetEpoch)throw Error(label.changedReview);
+  const line=label.writer+' '+o.writer+' · '+label.epoch+' '+o.epoch;
+  return o.epoch===p.targetEpoch?[line]:[line,moved?label.changed:label.returned];
+}
+
 export function reviewLines(label,r,quote,token){
   const p=r.payment;
   if(!p.funded||!Object.hasOwn(label,p.kind)||quote.fee&&BigInt(p.amount)!==BigInt(quote.fee)*10n**18n||
@@ -90,16 +126,18 @@ export function reviewLines(label,r,quote,token){
     '@'+p.name+' · '+label.epoch+' '+p.epoch+' · '+label.nameBalance+' '+amountText(p.credit)+' CAW',
     splitText(label,p.kind,quote),
     p.payee&&label.credited+' @'+p.payee+' · '+label.epoch+' '+p.targetEpoch+' · '+label.owner+' '+p.recipient,
+    ...authorLines(label,r),
     quote.fee&&label.distribution,
     label.address+' '+p.sender,label.contract+' '+p.target,
     p.approval&&label.token+' '+token,
     p.approval&&label.separate,
     p.kind==='deposit'&&label.carry,
-    label.gas
+    label.gas,label.pending
   ].filter(Boolean).join('\n');
 }
 
 export function explainError(err,label){
+  if(err.code==='NO_ELIGIBLE_STAKE')return label.noPool;
   if(err.code==='NOT_REGISTERED')return label.unknown;
   if(err.code==='LOW_CREDIT')return [label.noFunds,label.needed+' '+amountText(err.needed)+' CAW',
     label.available+' '+amountText(err.available)+' CAW'].join(' ');

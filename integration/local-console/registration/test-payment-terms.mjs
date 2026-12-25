@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Interface,ZeroAddress,id,parseEther,toBeHex} from 'ethers';
 import {paymentInfo as actionInfo,prepareAction} from './funded-actions.mjs';
-import {copy,typedName,amountText,localeFor,splitText,reviewLines,explainError} from './payment-terms.mjs';
+import {copy,typedName,amountText,localeFor,splitText,reviewLines,explainError,authorLines} from './payment-terms.mjs';
 
 const address=n=>'0x'+String(n).repeat(40);
 const [sender,payee,registry,ledger,token]=[1,2,3,4,5].map(address);
@@ -18,7 +18,7 @@ const reader=new Interface([
   ...['stake','credit','directEarned','stakingEarned'].map(k=>'function '+k+'(uint256) view returns(uint256)')
 ]);
 
-function fixture({who=payee,authority=who,credit=units(42000),allowance=0n}={}){
+function fixture({who=payee,authority=who,credit=units(42000),allowance=0n,fail=null}={}){
   const calls=[];
   return {calls,async send(method,args){
     if(method==='eth_getBlockByNumber'){
@@ -33,6 +33,7 @@ function fixture({who=payee,authority=who,credit=units(42000),allowance=0n}={}){
       assert.equal(tx.from,sender);
       assert([ledger,token].includes(to));
       calls.push('simulate');
+      if(fail)throw fail;
       return '0x';
     }
     const call=reader.parseTransaction({data});
@@ -50,6 +51,45 @@ function fixture({who=payee,authority=who,credit=units(42000),allowance=0n}={}){
     return reader.encodeFunctionResult(name,result);
   }};
 }
+test('show original and recipient periods for the same writer, a new owner and a return',()=>{
+  for(const kind of ['like','recaw'])for(const label of Object.values(copy)){
+    const p={kind,funded:true,name:'first',epoch:'1',recipient:payee,payee:'second',targetEpoch:'9',
+      amount:String(units(actionInfo(kind).fee)),credit:String(units(40000)),sender,target:ledger,approval:false};
+    const o={name:'second',writer:address(6),epoch:'2'};
+    function lines(original,payment=p){
+      return reviewLines(label,{original,payment,needsApproval:false},actionInfo(kind),token);
+    }
+    const info=lines(o);
+    assert(info.includes(label.changed)&&info.includes(label.writer+' '+o.writer)&&
+      info.includes(label.epoch+' 2')&&info.includes(label.epoch+' 9')&&info.includes(label.pending));
+    assert(info.indexOf(o.writer)<info.indexOf(label.changed));
+    assert(lines({...o,writer:payee}).includes(label.returned));
+    const before=lines({...o,writer:payee,epoch:'9'});
+    assert(!before.includes(label.changed)&&!before.includes(label.returned));
+    const mixed='0x'+'aB'.repeat(20);
+    assert.equal(authorLines(label,{original:{...o,writer:mixed,epoch:'9'},payment:{...p,recipient:mixed.toLowerCase()}}).length,1);
+    for(const bad of [null,{...o,writer:ZeroAddress},{...o,name:'other'},{...o,epoch:'09'},{...o,epoch:'9'},{...o,epoch:'10'}])
+      assert.throws(()=>lines(bad),e=>e.message===label.changedReview);
+    assert.deepEqual(authorLines(label,{payment:{kind:'follow'}}),[]);
+  }
+});
+
+test('an empty pool stops the entire fee before submission, never reinterpret unrelated errors',async()=>{
+  const data=reader.encodeErrorResult('Error',['NO_ELIGIBLE_STAKE']);
+  for(const fail of [{data},{info:{error:{data}}},{error:{data}}]){
+    for(const [kind,value] of [['post','in the journal'],['follow','second']]){
+      await assert.rejects(prep(fixture({fail}),kind,value),err=>{
+        assert.equal(err.code,'NO_ELIGIBLE_STAKE');
+        for(const label of Object.values(copy))assert.equal(explainError(err,label),label.noPool);
+        return true;
+      });
+    }
+    await assert.rejects(prep(fixture({fail}),'withdraw','1'),e=>e===fail);
+  }
+  for(const fail of [Error('NO_ELIGIBLE_STAKE'),{data:data+'00'},{data:'0x'},{code:'TIMEOUT'}])
+    await assert.rejects(prep(fixture({fail}),'post','test'),e=>e===fail);
+});
+
 const prep=(provider,op,input)=>prepareAction(config,provider,sender,op,'first',input);
 
 test('English and draft Japanese labels cover the same fields without fees embedded in phrases',()=>{

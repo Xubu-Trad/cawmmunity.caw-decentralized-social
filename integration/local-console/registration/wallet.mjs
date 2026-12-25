@@ -27,6 +27,14 @@ if(funded){
 const t=()=>copy[language];
 function walletLanguage(){
   $('operation').labels[0].id='operation-label';
+  const card=$('action-history').closest('.activity');
+  card.lang=language;card.translate=false;
+  card.querySelector('h2').textContent=t().activity;
+  card.querySelector('a').textContent=t().followingLink;
+  card.querySelector('p').textContent=t().historyNote+' '+t().pending;
+  $('history-label').textContent=t().savedAction;
+  $('recover-action').textContent=t().recheck;
+  $('original-author').lang=language;$('original-author').translate=false;
   const label=t();
   for(const id of ['quote','offer','distribution','terms','fee','fee-label','sign-action','operation',
     'runtime-title','credit-note','registration-warning','argument-label','funded-controls','action-status',
@@ -172,7 +180,7 @@ function refresh(){
   const empty=!$('action-history').length;
   for(const id of ['history-label','action-history','recover-wrap'])$(id).hidden=empty;
   $('empty-history').hidden=!empty;
-  $('empty-history').textContent=account?'No saved transactions for this wallet yet.':'Connect your wallet to load saved transactions.';
+  $('empty-history').textContent=account?t().none:t().connectHistory;
   const name=$('name').value;
   for(const link of document.querySelectorAll('a[href^="/checkpoint/following"]')){
     const fragment=/^[a-z0-9]+$/.test(name)?'#name='+name:'';
@@ -330,8 +338,8 @@ async function submit(kind){
   await check();if(n!==epoch)throw Error('Review changed.');
   const hash=await wallet.request({method:'eth_sendTransaction',params:[{from:r.account,to:target.target,data,chainId:'0x539'}]});
   if(version!==walletVersion)return;
-  $('status').textContent='Submitted '+hash;
-  if(!approve)changes?.submitted($('receipt'),r.name,hash);
+  $('status').textContent=(funded?t().pending+'\n':'Submitted ')+hash;
+  if(!approve)changes?.submitted($('receipt'),r.name,hash,t().pending);
   if(!approve){
     const record={hash,name:r.name,account:r.account};
     clearOffer();localStorage.setItem(key,JSON.stringify(record));invalidate();
@@ -455,7 +463,7 @@ if(config.actions){
       record.querySelector('pre').textContent=r.summary;
     }
     if(r.original){
-      $('original-author').textContent='Original post by @'+r.original.name;
+      $('original-author').textContent=label.originalPost+' @'+r.original.name;
       $('original-body').textContent=r.original.body;
       $('original').hidden=false;
     }
@@ -468,14 +476,14 @@ if(config.actions){
     const {hash,sender,to,data,approval}=record;
     const rc=wait?await minedReceipt(p,hash):await p.getTransactionReceipt(hash);
     if(version!==walletVersion)return;
-    if(!rc)throw Error('Receipt unavailable. Recheck the saved hash.');
+    if(!rc)throw Error(t().missing);
     const tx=await p.getTransaction(hash);
     const block=await p.getBlock(rc.blockNumber);
     if(version!==walletVersion)return;
     if(rc.hash!==hash||rc.from!==sender||tx?.from!==sender||tx.hash!==hash||
        tx.to!==to||tx.data!==data||tx.value!==0n||tx.blockHash!==rc.blockHash||block?.hash!==rc.blockHash)
       throw Error('Mined transaction did not match the review.');
-    if(rc.status!==1)throw Error('Transaction reverted: '+hash);
+    if(rc.status!==1)throw Error(t().reverted+' '+hash);
     let evidence='Saved before payment verification. Only the transaction was checked.';
     if(record.payment?.funded){
       if(!funded)throw Error('The saved payment belongs to a funded deployment.');
@@ -507,9 +515,11 @@ if(config.actions){
     await showReceipt(record,p,version,false);
   });
   action('sign-action',async()=>{
-    const n=epoch,old=actionReview,r=await inspect();
-    await check();
-    if(n!==epoch||!old||JSON.stringify(old)!==JSON.stringify(r)){invalidate();throw Error('Action changed. Review again.');}
+    const n=epoch,old=actionReview;
+    let r;
+    try{r=await inspect();await check();}
+    catch(e){invalidate();throw e;}
+    if(n!==epoch||!old||JSON.stringify(old)!==JSON.stringify(r)){invalidate();throw Error(t().changedReview);}
     const sender=account,p=provider,version=walletVersion;
     invalidate();
     const hash=await wallet.request({method:'eth_sendTransaction',params:[{...r.tx,from:sender,chainId:'0x539'}]});
@@ -517,13 +527,13 @@ if(config.actions){
     localStorage.setItem(historyPrefix+sender+':'+hash,JSON.stringify(record));
     if(version!==walletVersion)return;
     loadHistory(hash);
-    $('action-receipt').textContent='Submitted '+hash;
-    if(!record.approval && record.payment?.funded)changes.submitted(actionTarget(),record.payment.name,hash);
+    $('action-receipt').textContent=(funded?t().pending+'\n':'Submitted ')+hash;
+    if(!record.approval && record.payment?.funded)changes.submitted(actionTarget(),record.payment.name,hash,t().pending);
     try{return await showReceipt(record,p,version,true);}
     catch(e){
       if(version===walletVersion)changes?.clear();
       if(version===walletVersion && e.code==='TIMEOUT'){
-        $('status').textContent='Timed out waiting for receipt. Recheck the saved hash.';
+        $('status').textContent=t().missing;
         return;
       }
       throw e;

@@ -1,4 +1,4 @@
-import {copy,typedName,splitText,amountText} from './payment-terms.mjs';
+import {copy,typedName,splitText,amountText,authorLines} from './payment-terms.mjs';
 import {threadIndex,replyPrefix,encodeReply} from '/threads.mjs';
 import {mountFlight} from '/flight.mjs';
 import {mountDirectory,boardTarget} from './board-routes.mjs';
@@ -387,11 +387,14 @@ export function mountSocial(api){
       if(funded&&(!p.funded||p.kind!==kind||p.name!==me.name||amountText(p.amount)!==cost||
          !!p.payee!==!!price.direct||p.approval!==r.needsApproval))throw Error('Review the payment again.');
       const line=funded?splitText(label,kind,price):terms[0].toUpperCase()+terms.slice(1)+' CAW.';
+      const authors=funded?authorLines(label,r):[];
       const recipient=p.recipient?(funded?label.credited:label.payee)+' '+(funded?'@'+p.payee+' · '+label.epoch+' '+p.targetEpoch+' · '+label.owner+' ':'')+p.recipient:'';
       body.innerHTML='<p class="tag">@'+escapeText(me.name)+' · '+cost+' '+label.cost+'</p><blockquote dir="auto">'+escapeText(context)+'</blockquote>'+
         '<p>'+escapeText(line)+'</p>'+
         (funded?'<p>'+label.from+' @'+escapeText(me.name)+' · '+label.nameBalance+' '+amountText(p.credit)+' CAW</p>':'')+
         (recipient?'<p class="mono">'+escapeText(recipient)+'</p>':'')+
+        authors.map((text,i)=>'<p class="'+(i?'note':'mono')+'">'+escapeText(text)+'</p>').join('')+
+        (funded?'<p class="note">'+escapeText(label.pending)+'</p>':'')+
         '<p class="review-cost">'+(funded?label.distribution+' ':'')+label.gas+'</p>'+
         '<p class="note">'+(r.needsApproval?label.first:(afterApproval?'Approval verified. ':'')+label.final)+'</p>'+
         '<details><summary>'+label.details+'</summary><pre lang="en">'+escapeText(r.summary+(r.original?'\nOriginal '+value:''))+'</pre></details>';

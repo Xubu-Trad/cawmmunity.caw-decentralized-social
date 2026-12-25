@@ -147,7 +147,17 @@ export async function prepareAction(config,provider,sender,kind,name,input){
   }
   const data=owned.length?abi.encodeFunctionData('executeWithNames',[action,owned]):abi.encodeFunctionData('execute',[action]);
   const tx=needsApproval?{to:config.token,data:abi.encodeFunctionData('approve',[ledger,amount])}:{to:ledger,data};
-  await provider.send('eth_call',[{...tx,from:sender},at]);
+  try{
+    await provider.send('eth_call',[{...tx,from:sender},at]);
+  }catch(e){
+    // Only the exact contract reason from this unpaid simulation qualifies.
+    // A receipt failure, free-form RPC message or timeout is not this case.
+    const reason=abi.encodeErrorResult('Error',['NO_ELIGIBLE_STAKE']);
+    if(fee&&!needsApproval&&[e?.data,e?.info?.error?.data,e?.error?.data].some(v=>
+        typeof v==='string'&&v.toLowerCase()===reason))
+      throw Object.assign(Error('No eligible stake.'),{code:'NO_ELIGIBLE_STAKE'});
+    throw e;
+  }
   const summary=['@'+name+' · ownership epoch '+epoch,'Available NFT credit '+display(credit)+' CAW · stake '+display(stake)+' CAW',
     kind+' · '+display(amount)+' CAW · '+terms+(fee?' CAW':''),
     payee && 'Recipient @'+payee+' · epoch '+targetEpoch+' · '+recipient,
