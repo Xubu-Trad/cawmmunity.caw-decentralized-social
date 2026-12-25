@@ -8,15 +8,16 @@ import {pathToFileURL} from 'node:url';
 import {parseBoundedJson} from '../../../../../public/bounded-json.mjs';
 import {input} from '../state/state.mjs';
 import {need} from '../state/trie.mjs';
-import {reader,checkRequest,collect,save,Missing} from './acquire.mjs';
+import {reader,checkRequest,collect,collectRange,save,Missing} from './acquire.mjs';
 
 const parse=buf=>parseBoundedJson(new TextDecoder('utf8',{fatal:true}).decode(buf));
 
-function location(path,options,create=false){
+function location(path,options,create=false,range=false){
   checkRequest(options);
   const {end,tip,binding}=options;
   const scope=Buffer.from(createHash('sha256')
-    .update(JSON.stringify(['local-receipts-v1',end,tip,binding])).digest('hex')+'\n');
+    .update(JSON.stringify(range?['local-receipts-range/1',options.origin,end,tip,binding]:
+      ['local-receipts-v1',end,tip,binding])).digest('hex')+'\n');
   return storeLocation(path,scope,create);
 }
 
@@ -45,16 +46,26 @@ function cacheReader(dir,{end,roles}){
 export function retained(path,options){
   return cacheReader(location(path,options),options);
 }
+export function retainedRange(path,options){
+  return cacheReader(location(path,options,false,true),options);
+}
+export async function retainRange(path,options,sources){
+  return keep(path,options,sources,true);
+}
 export async function retain(path,options,sources){
+  return keep(path,options,sources,false);
+}
+async function keep(path,options,sources,range){
   need(sources.length>=1&&sources.length<=3&&new Set(sources).size===sources.length&&
     sources.every(f=>typeof f==='function'),'sources');
-  const dir=location(path,options,true);
+  const dir=location(path,options,true,range);
   const local=cacheReader(dir,options);
   const record=(kind,n,row)=>install(dir,kind+'-'+n+'.json',
     Buffer.from(JSON.stringify(row)+'\n'));
-  const {report}=await collect([local,...sources],options,record);
+  const run=range?collectRange:collect;
+  const {report}=await run([local,...sources],options,record);
   // Reopen from the retained bytes alone before returning success.
-  const {report:check}=await collect([retained(dir,options)],options);
+  const {report:check}=await run([(range?retainedRange:retained)(dir,options)],options);
   const {metrics,...summary}=report;
   const {metrics:localOnly,...reopened}=check;
   need(JSON.stringify(summary)===JSON.stringify(reopened),'different offline result');

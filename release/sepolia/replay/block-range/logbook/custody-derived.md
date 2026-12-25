@@ -19,6 +19,8 @@ From this directory use Linux, Node 24, bubblewrap, util-linux, iproute2 and the
 ```bash
 set -euo pipefail
 umask 077
+# This file needs no listener. The complete logbook suite includes mock RPC sources.
+# For that suite use: unshare -rn bash -ec 'ip link set lo up; node --test ./*.test.mjs'
 unshare -rn node --test custody-derived.test.mjs
 work=$(mktemp -d)
 ( cd ../../geth && GOPROXY=off GOWORK=off go build -mod=readonly -o "$work/ordinary" ../block-range/state/testdata/ordinary.go )

@@ -80,6 +80,10 @@ function absorb(ctx,ask,responses){
 function compare(ctx,parts){
   const {view,roles,headers,pins,localTrial,point}=ctx;
   const {access,count,zeros}=verifiedPaths(headers,roles,parts,pins,localTrial);
+  return matchView(view,roles,point,{access,count,zeros});
+}
+
+export function matchView(view,roles,point,{access,count,zeros}){
   const [asset,,pool]=access;
   need(asset(word(2n))===BigInt(view.issued)&&pool(word(7n))===BigInt(view.active)&&
     pool(word(11n))===BigInt(view.posts),'supply, participants or publication count');

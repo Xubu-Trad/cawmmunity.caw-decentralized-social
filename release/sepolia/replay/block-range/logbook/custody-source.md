@@ -2,6 +2,8 @@
 
 **For a separate local archive operator.** A holder now has two choices. They can collect from their own [running archive](custody-intake.md) or import six [files](custody-disk.md) from someone who already holds the history. The recorder needs neither a holder's name nor the witness round or fingerprint. The archive is untrusted. Independent control, advance possession, a source of trust and the actual outage all need outside evidence.
 
+[A different transfer height or only one storage point](range.md) can now be tested with a separate five-file reader. Its output is for comparison only. Do not mix the evidence formats.
+
 ## Before a new round
 
 1. Agree the local exercise, immutable reader revision, expected history and ordered program addresses and runtime hashes. The [program file](custody-intake.md#option-2-fresh-local-funded-history) is private. The reader is limited to this exercise. Stop on other histories. Never point it at a public network.
