@@ -37,4 +37,6 @@ node docs/community-review/deferred.mjs | cmp - docs/community-review/deferred.j
 node docs/community-review/review.mjs
 ~~~
 
+A second [comparison of refusal and full return](EMPTY.md) follows the direct payment and social action nonce through empty pools.
+
 The [tests](deferred.test.mjs) cover 384 combinations of deposit age, installment count, payer, stake size, withdrawal and payment timing, plus small reserves, failed payments, top-ups and exact output. These are alternative arithmetic choices. The [versioned decisions](round.json) and [review procedure](README.md#a-proposed-public-decision-procedure) are unchanged. Please record a counterexample or objection on [#109](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/109). In particular, if no later fee ever arrives, should the first post fail up front or should its fee remain committed indefinitely?
