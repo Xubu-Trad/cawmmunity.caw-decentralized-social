@@ -6,7 +6,7 @@ Can another person recover a funded name and its history if the first builder di
 
 ## Current priorities
 
-**26 December 2026 UTC. The first release gate is open.** The next milestone is a result from other people using their own archives. Please use an existing review. Opening more experiments or publishing more illustrations will not answer this question.
+**26 December 2026 UTC. Independent recovery remains unproven.** The next milestone is a result from other people using their own archives. Please use an existing review. Opening more experiments or publishing more illustrations will not answer this question.
 
 ### 1. Recover a funded name with the builder offline
 
@@ -19,15 +19,29 @@ Proposed common revision `8a90899caae23809bcbf53d13bddfd853a092549`. Agree the s
 | Source | [ahdmesh restored a self-created 36-block Geth history](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8092416884) after deleting the source. Three names, three posts and four transfers survived. | One person held source, history and references. A complete older copy opened with its own older reference. A separately operated fresh source with historical storage is still needed. |
 | Holder A | [WD-27 offered to collect independently](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8096946845), subject to a source, a witness and a date agreed in advance. | No new held archive or separate reference yet. |
 | Holder B | [ahdmesh was invited](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8098302669). | Confirmation for this fresh round is pending. The [prior A and B practice](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73#issuecomment-8080408419) remains separate. 28 December at 16:00 UTC is a written check for changes only. |
-| Outside witness | The [ordered procedure](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/8a90899caae23809bcbf53d13bddfd853a092549/release/sepolia/replay/block-range/logbook/TRANSFER-VISIT.md) checks both earlier commitments, restart records, cutoff, new challenge and answers. | A different operator must authenticate the reference outside the source and both copies, observe each restart and loss of the builder and fallbacks, and record uncertainty. No cutoff or witness confirmed. |
+| Outside witness | The [ordered procedure](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/8a90899caae23809bcbf53d13bddfd853a092549/release/sepolia/replay/block-range/logbook/TRANSFER-VISIT.md) checks both earlier commitments, restart records, cutoff, new challenge and answers. | An outside witness must authenticate the reference independently of the source and both copies, observe each restart and loss of the builder and fallbacks, and record uncertainty. No cutoff or witness confirmed. |
 | Social history | [WD-27 ran 255 checks](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8096201287) at `318dba3a`. The maintainer's later complete rerun passed 267 after an interrupted run. [The local reader](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/8a90899caae23809bcbf53d13bddfd853a092549/release/sepolia/replay/block-range/logbook/READING.md) distinguishes absent media, missing reply parents and unchecked references. | No external reading of the new held histories yet. Do the same comparisons on both copies. Separate agreement on account state from availability of pictures or links. |
 
 **The next major update is the result of that exercise, including any failure.** Record the following separately for A, B and the witness. Share only aggregate results and scope in public. Never post names, addresses, actual balances, provider details, private files, digests or screenshots from the exercise.
 
-1. Identify the agreed revision, who controlled each source and reference, shared dependencies, the observation order and clock uncertainty. Both holders must collect ordinary responses and retain separate pins before the outage. Reopen after restart before agreeing to stop anything.
+1. Identify the agreed revision, who controlled each source and reference, shared dependencies, the observation order and clock uncertainty. Both holders must collect ordinary responses and retain their own references before the outage. Check the first parent, a point before the first funded transfer and the final block. Report a missing handoff or a run above the eight-height limit without trimming the history. Reopen after restart before agreeing to stop anything.
 2. Record what the witness saw go offline and how the builder and fallback services were excluded. Restore independently from untouched records. A replacement download, a borrowed file or a missing pin leaves the claim open. Reconstruct all accounts and history before making a local selection. Never send the selected name or its hash to a provider.
 3. Compare the selected name privately, including ownership periods, credit, stake, accrued earnings, actions, post order and original references. Keep the original writer, holder at action, current holder and payment recipient distinct. Record missing links and photos separately. Do not add pending earnings twice.
 4. Publish agreement, missing material, first disagreement and dissent. Preserve the first failure beside any retry. Leave unknowns unknown. The challenge cannot establish real identities, custody or a service outage on its own. A successful return does not grant control of the account or permission to deploy.
+
+**Public result for the fresh exercise**
+
+| Observation | Holder A | Holder B | Outside witness |
+| --- | --- | --- | --- |
+| Independently retained history and references before loss | Offered to collect | Invited | Needed |
+| Original files reopened after restart | Awaiting collection | Awaiting collection | No observation |
+| Builder, source and fallback access removed | No agreed window | No agreed window | No observed cutoff |
+| Offline reconstruction and local selection | No result | No result | No comparison |
+| Missing files, first disagreement or dissent | Unknown | Unknown | Unknown |
+
+Replace these entries only from linked first-hand reports in [#116](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116). Give the agreed revision, role, shared dependencies, order and uncertainty, last verified step and first failure. State which parts of ownership, balances and history survived, which were missing and where the readers disagreed. Identify any repair or replacement input. Keep the original failure in the record and give a retry its own entry. Publish a partial or conflicting return immediately, even when the other holder has yet to report.
+
+The recovery milestone advances on an independently witnessed return from both pre-existing copies, including private agreement on the funded history and disclosure of any missing evidence. A missing required proof, an unobserved outage or an unexplained mismatch leaves it open. A failed return determines what to fix next.
 
 ### 2. Authenticate the starting checkpoint
 
@@ -35,17 +49,29 @@ Keep this in [#115](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-so
 
 [Historical Sepolia replay at `8dbc05e2`](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/8dbc05e2cdb8e40848a04704891637220e35c78a/release/sepolia/replay/corroborate/origin/ROTATION-FIVE.md) reached finalized slot 11,880,544 and execution block 12,417,332 through five committee changes. The short and long paths agreed. The recorded age was 988 seconds. The comparison window expired on **26 December at 16:18:33 UTC**. This is an expired example. The earlier outside attempt stopped and a later attempt succeeded. The same operator controlled the captures. The 214 passing local checks cannot establish independent origin.
 
-For the next comparison, record where and when the root was first established, custody and common upstreams, age with clock error, continuity from the earlier point, the rotation path and exact execution state. Compare a later independently authenticated successor. Reject a stale or conflicting root, a broken handoff, a reused observation or a rollback. Publish the first mismatch and stop if trust cannot be established. The funded local trial and this public read-only exercise have different sources and distinct acceptance criteria.
+[Offer a separate observation](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8099032727) · [Check earlier custody and later continuity](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/8dbc05e2cdb8e40848a04704891637220e35c78a/release/sepolia/replay/corroborate/origin/STANDING.md)
+
+The next checkpoint report should let a different reader answer three questions.
+
+| Question | Evidence needed | When to stop |
+| --- | --- | --- |
+| Who knew the starting point first? | A separately controlled observer keeps the original bootstrap and first signed proof before either reader chooses a start. Establish its origin through an already trusted channel outside both archives. Disclose shared clients, operators and upstreams. | Neither reader can show how the first root was chosen or both routes depend on the same unverified source. |
+| Was it recent when used? | Record original observation time, clock uncertainty, allowed age, expiry and completion time. Use the same uncertainty bound in both checks. | Either observation is late, repeated, undated or within the uncertainty margin at expiry. |
+| Can an older history be substituted? | Reopen the earlier observation from separate custody. Follow committee changes through an independently checked later point and match the finalized execution block and state. | The earlier point disappears, a handoff breaks, the replacement ends early, the state differs or an observer disagrees. Preserve the first failure. |
+
+The local recovery trial and the public read-only checkpoint exercise have different sources and distinct acceptance criteria. Neither substitutes for the other.
 
 ### 3. Consolidate existing reviews
 
 At the start of this review there were **90 open pull requests**. Check the exact revision, reviewer, commands, observed failures and untested scope. Merge independently reproduced work only within its reviewed scope and intended base. Close superseded proposals where their exact commits survive in the later history. Retain distinct fixes, unresolved objections and incomplete integration as experiments. Preserve every review, branch and source link. A merged evidence packet is not a release decision.
 
-The active paths are [recovery](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116), [checkpoint origin](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115) and [their common prerequisite](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/112). For other work, [see the review register](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/101). Send a contrary result to the original review even if it has closed.
+**Queue review, 26 December.** [All 90 original revisions, review links and outcomes](community-review/PR-REVIEW.md) are listed together. The review retained **24** submissions, closed **49** comparisons whose exact commits already survived, and merged **16** bounded contributions, seven into main and nine into their existing research bases. [#101](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/101) carries this documentation separately. These are review counts. The two outside checks above still need answers.
+
+The active paths are [recovery](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116), [checkpoint origin](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115) and [their common prerequisite](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/112). For other work, [see the review register](community-review/PR-REVIEW.md). Send a contrary result to the original review even if it has closed.
 
 ### 4. Keep one public decision record in parallel
 
-Use the [living decision map](community-review/README.md) for the 14 open questions across 16 source conflicts. Check original wording, alternatives and recorded dissent in one place. The process, trial rules, permanent rules and release each need their own explicit agreement. A test, silence or a merge settles none of them. [Review the candidate](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104).
+Use the [living decision map](community-review/README.md#living-decision-map) for the 14 open questions across 16 source conflicts. Check original wording, alternatives and recorded dissent in one place. The process, trial rules, permanent rules and release each need their own explicit agreement. A test, silence or a merge settles none of them. [Review the candidate](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104).
 
 ### 5. Defer presentation work
 
@@ -254,6 +280,8 @@ A fresh Node 24.20.0 run at [9972212cb1](https://github.com/Xubu-Trad/cawmmunity
 
 ## How to help now
 
+**Start with the [current work order](#current-priorities).** Offer a source, independently held second archive or witness in [#103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103). Agree the time, history, roles and exact revision before collecting anything. Use the existing [recovery review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116) for the return. The older exercises below can help someone practise. They cannot supply missing pre-outage evidence for the new run.
+
 1. Without a trial archive, run the [invented example](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/9972212cb12c00f65817017b71c26bbf7ff4fc5a/release/sepolia/replay/block-range/logbook/README.md#try-it-from-a-clean-checkout) and [interrupt its collector](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/9972212cb12c00f65817017b71c26bbf7ff4fc5a/release/sepolia/replay/block-range/logbook/RETENTION.md#run-the-public-exercise). Record failures as carefully as successful runs.
 2. With matching records acquired independently, run the [disconnected check](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/9972212cb12c00f65817017b71c26bbf7ff4fc5a/release/sepolia/replay/block-range/logbook/RETENTION.md#what-an-outside-archive-operator-can-do). Give the revision and acquisition history before comparing results. A fresh download from the original operator cannot prove earlier independent custody.
 3. Check the [cost split](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/9972212cb12c00f65817017b71c26bbf7ff4fc5a/release/sepolia/replay/block-range/logbook/ACTIVITY.md) and [capacity assumptions](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/87#issuecomment-7792526490). A client must show the same fee and recipient as a verified result at the relevant block. Test first use, policy boundaries, stale observations, failed actions and transfers. Do not guess a fallback charge.
@@ -266,7 +294,7 @@ The [manifesto](https://github.com/cawdevelopment/manifesto/blob/main/README.md)
 
 ## Earlier engineering record
 
-The dated entries below preserve prior findings and historical priorities. Use the table above for current work.
+The dated entries below preserve prior findings and historical priorities. Use the [current priorities](#current-priorities) for the work order.
 
 ## Current application priority — November 12, 2026
 
