@@ -1,0 +1,81 @@
+{
+  "schema": "caw/sepolia/reopened-after-gap/1",
+  "network": 11155111,
+  "scope": "HISTORICAL_ONLY",
+  "previous": 13,
+  "start": "308957ede7013e982fcc720c02e46ebf51e36cdeae8a34ef3e1fb1fca5040741",
+  "intermediate": {
+    "pin": "dfac365c617c4b3e6ae7d397a3373bb9db71d6da30a93d4db3137af49cc9c54d",
+    "slot": 11875552,
+    "observedAt": 1798241087,
+    "signedSlot": 11875552,
+    "root": "0x71b731e4f345018e47ff52dea5c2a41b6dbc65ed911a9ed066517e897eee0733",
+    "participants": 481,
+    "signatureSlot": 11875617,
+    "execution": 12412659,
+    "route": [
+      12412659,
+      12404468,
+      12396277,
+      12388086,
+      12382889
+    ],
+    "rotations": 4,
+    "fromGeth": 347
+  },
+  "checked": [
+    {
+      "pin": "25c9961c85753a58d4c8d7c46c01d019ef48712d2e66123a66d178de68baf8a8",
+      "slot": 11875648,
+      "observedAt": 1798242173,
+      "signedSlot": 11875648,
+      "root": "0x826cc52d34499634dab877d7e778a0f32c691ce4938d631f810f0d84cd26f705",
+      "participants": 481,
+      "signatureSlot": 11875713,
+      "execution": 12412752,
+      "route": [
+        12412752,
+        12412661
+      ],
+      "rotations": 0,
+      "fromGeth": 347,
+      "storage": "5dabce72f1e63277cd3edf050f35a9ad3b36d23f94f4339dc367d541d6da86c7"
+    }
+  ],
+  "checkpoints": 15,
+  "latest": {
+    "schema": "caw/sepolia/two-rings-by-hash/1",
+    "checkpoint": "25c9961c85753a58d4c8d7c46c01d019ef48712d2e66123a66d178de68baf8a8",
+    "slot": 11875648,
+    "observedAt": 1798242310,
+    "header": "0x713717321a2aa4b0d7f08bd5ac7caad0e2ab73bcd7c7e2ec5e29b7958fa37fa8",
+    "height": 12412752,
+    "stateRoot": "0x3d85c5b42d257bb6d367f686c1fec2239b6e743778b569dce7932e7b372d968d",
+    "earlierSlot": 11875552,
+    "earlierRoot": "0x71b731e4f345018e47ff52dea5c2a41b6dbc65ed911a9ed066517e897eee0733",
+    "child": 12412661,
+    "childHash": "0x48030d89129911842e695ae811616663dcfe7d0f79871009452281588721f216",
+    "timestamp": 1798240236,
+    "proofs": 4,
+    "storageWordsPerSource": 3,
+    "providers": [
+      "publicnode",
+      "tenderly"
+    ],
+    "previousStateQueries": 0,
+    "readersAgree": true,
+    "priorCustodyProved": false,
+    "offlineProofOfTLS": false,
+    "initialTrustEstablished": false,
+    "publicTransactions": false,
+    "scope": "HISTORICAL_ONLY",
+    "proofSha256": "5dabce72f1e63277cd3edf050f35a9ad3b36d23f94f4339dc367d541d6da86c7"
+  },
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "distinctOperatorsProved": false,
+  "offlineProofOfTLS": false,
+  "fundedDeployment": false,
+  "signingEnabled": false,
+  "publicTransactions": false
+}

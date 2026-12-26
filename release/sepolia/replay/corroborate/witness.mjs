@@ -16,6 +16,18 @@ import {startCommittee} from '../../observer/finality.mjs';
 const now=()=>Math.floor(Date.now()/1000);
 const period=slot=>Math.floor(slot/8192);
 const genesis=1655733600;
+// Additional groups extend the locked 1102..1439 history. Each update is
+// still checked in order by Go. This does not widen the four-period jump,
+// change initial trust, or accept a partial batch.
+const historyStop=1440,extraCap=20;
+export function recentGroups(selected){
+  assert(Number.isSafeInteger(selected)&&selected>=historyStop&&
+    selected<=historyStop+extraCap,'historical coverage');
+  const out=[];
+  for(let start=historyStop;start<selected;start+=10)
+    out.push({start,count:Math.min(10,selected-start)});
+  return out;
+}
 const slotTime=slot=>genesis+12*slot;
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const bytes=v=>Buffer.from(JSON.stringify(v)+'\n');
@@ -99,11 +111,11 @@ async function observe(p,dir,attestation) {
   const steps=[],preceding=[];
   const last=period(Number(tip.data.signature_slot)),first=period(p.slot);
   assert(last>=first && last-first<=4,'checkpoint outside rotation window');
-  assert(first>=1440 && first<=1448,'historical coverage');
-  for(let j=1440;j<first;j+=10){
-    const count=Math.min(10,first-j);
+  for(const {start:j,count} of recentGroups(first)){
     const group=await consensus('light_client/updates?start_period='+j+'&count='+count);
     assert(Array.isArray(group) && group.length===count,'period coverage');
+    for(const [i,step] of group.entries())
+      assert.equal(period(Number(step.data.signature_slot)),j+i,'recent period order');
     preceding.push(...group);
   }
   for(let j=first;j<last;j++) {
@@ -158,9 +170,10 @@ async function corroborate(dir,record,javascript,checkBinding) {
   const base=decode(checked('base.json'));
   const history=[base.data],segments=[];
   const first=period(Number(base.data.header.beacon.slot));
-  const stop=1440,selected=period(Number(record.start.data.header.beacon.slot));
+  const stop=historyStop,selected=period(Number(record.start.data.header.beacon.slot));
   const extra=record.preceding ?? [];
-  assert(first===1102 && selected>=stop && selected<=stop+8 && Array.isArray(extra) &&
+  recentGroups(selected);
+  assert(first===1102 && Array.isArray(extra) &&
     extra.length===selected-stop,'unsupported historical range');
   for(let n=first;n<stop;n+=10) {
     const data=checked(n+'.json');
