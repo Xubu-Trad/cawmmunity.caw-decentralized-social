@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strconv"
 	"strings"
 	"syscall"
 	"unicode/utf8"
@@ -129,6 +130,10 @@ func lines(raw []byte, n int) []object {
 }
 
 func chain(rows []object) *types.Header {
+	return chainAt(rows, genesis, false)
+}
+
+func chainAt(rows []object, parent string, variable bool) *types.Header {
 	headers := make([]*types.Header, len(rows))
 	for _, m := range rows {
 		fields(m, headerNames+" hash uncles transactions withdrawals", "totalDifficulty size")
@@ -136,7 +141,7 @@ func chain(rows []object) *types.Header {
 		// Requiring canonical field names prevents case-insensitive aliases from
 		// overriding another value during decoding by the Geth JSON reader.
 		must(json.Unmarshal(encode(m), &h) == nil, "header")
-		must(h.Number != nil && h.Number.IsUint64() && h.Time == 1900000000+h.Number.Uint64(), "time")
+		must(h.Number != nil && h.Number.IsUint64() && (variable || h.Time == 1900000000+h.Number.Uint64()), "time")
 		height := h.Number.Uint64()
 		must(height > 0 && height <= uint64(len(rows)) && headers[height-1] == nil, "height")
 		must(h.Difficulty != nil && h.Difficulty.Sign() == 0 && h.GasLimit <= 1000000000 && h.GasUsed <= h.GasLimit &&
@@ -152,9 +157,11 @@ func chain(rows []object) *types.Header {
 		must(bytes.Equal(m["hash"], encode(h.Hash().Hex())), "wrong computed header")
 		headers[height-1] = &h
 	}
-	prev := common.HexToHash(genesis)
+	prev := common.HexToHash(parent)
+	var lastTime uint64
 	for _, h := range headers {
-		must(h != nil && h.ParentHash == prev, "different history")
+		must(h != nil && h.ParentHash == prev && h.Time > lastTime, "different history")
+		lastTime = h.Time
 		prev = h.Hash()
 	}
 	return headers[len(headers)-1]
@@ -233,8 +240,23 @@ func reference(kind, round string, roleBytes, blocks, proofs []byte) string {
 	return sha([]any{"caw/pre-cutoff-reference/1", kind, round, n, tip, binding})
 }
 
+// The reference observer chooses the parent and last height independently.
+func rangeReference(round, parent string, n int, roleBytes, blocks, proofs []byte) string {
+	must(pin(round) && pin(parent) && round != parent && n >= 5 && n <= 4096, "range domain")
+	var roles [][]string
+	decode(roleBytes, &roles)
+	must(len(roles) == 4, "four roles required")
+	last := chainAt(lines(blocks, n), "0x"+parent, true)
+	prove(last.Root, roles, lines(proofs, 4))
+	binding := sha([]any{"caw/local-storage/1", roles})
+	tip := last.Hash().Hex()
+	must(round != binding && round != tip[2:] && tip[2:] != parent, "reused value")
+	return sha([]any{"caw/local-range/1", round, 11155111, "0x" + parent, n, tip, binding})
+}
+
 func run(args []string) {
-	must(len(args) == 7 && (args[0] == "reference" || args[0] == "match"), "arguments")
+	variable := len(args) == 9 && args[1] == "range"
+	must((len(args) == 7 || variable) && (args[0] == "reference" || args[0] == "match"), "arguments")
 	get := func(p string) string {
 		b := read(p, 66, true)
 		s := string(bytes.TrimSuffix(bytes.TrimSuffix(b, []byte("\n")), []byte("\r")))
@@ -242,7 +264,14 @@ func run(args []string) {
 		return s
 	}
 	round := get(args[2])
-	v := reference(args[1], round, read(args[3], 2048, false), read(args[4], 8<<20, false), read(args[5], 8<<20, false))
+	var v string
+	if variable {
+		n, err := strconv.Atoi(args[8])
+		must(err == nil && strconv.Itoa(n) == args[8], "independent height")
+		v = rangeReference(round, get(args[7]), n, read(args[3], 2048, false), read(args[4], 8<<20, false), read(args[5], 8<<20, false))
+	} else {
+		v = reference(args[1], round, read(args[3], 2048, false), read(args[4], 8<<20, false), read(args[5], 8<<20, false))
+	}
 	if args[0] == "reference" {
 		out, err := os.OpenFile(args[6], os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
 		must(err == nil, "new private file required")

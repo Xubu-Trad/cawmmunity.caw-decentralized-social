@@ -1,10 +1,14 @@
 # Restore alone and compare across an observed cutoff
 
+[Run one role with only its own files visible](custody-room.md) · Optional Linux procedure for fresh rounds.
+
 [Open arrangements](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73) · [Separate source and witness needed](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) · [Collect ordinary replies](custody-intake.md) · [What a human must check](custody-checklist.md)
 
 **Public deployment blocked. Independent custody of the original funded histories is NOT RUN.** No one can turn a later download into evidence of earlier possession. Arrange a new local exercise before any outage. A holder may recover privately without asking the builder, peer or witness for permission. The separate comparison below measures the result and records the proposed order of events.
 
 All shell snippets run from this directory on private Linux machines with Node 24.20. Use reviewed code and persistent private storage with no other writers. Save the reviewed revision, runtime, reader, local notes and independent pins before disconnecting. Record the full agreed Git commit as `REV`, checking the files on disk as well. A revision string is a label, never proof of what ran. Use the [initial shell setup](custody-intake.md#start-in-private) including no overwrite, private permissions and the `field` helper. Keep shell tracing off. Exchange only the named private comparisons via authenticated channels. Do not post the files, pins, command arguments or personal data.
+
+For a new round with A on records and B on the held directory, the [optional pre-exchange check](custody-first.md) lets the witness record two blinded results before either holder releases a reply. Agree on this before collection. It is still under review. Keep the original five witness records and any completed runs.
 
 ## One surviving reader
 

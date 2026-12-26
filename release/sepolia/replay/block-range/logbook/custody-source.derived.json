@@ -1,0 +1,80 @@
+[
+  {
+    "example": "first",
+    "profile": "trial-paths",
+    "derivedPracticeOnly": true,
+    "historicalWorldRoot": false,
+    "holderOffersRefused": 2,
+    "sources": [
+      "block",
+      "single"
+    ],
+    "operators": 1,
+    "blocks": 170,
+    "views": 166,
+    "receipts": 29,
+    "reverted": 2,
+    "names": 2,
+    "posts": 3,
+    "changes": 12,
+    "storage": [
+      97,
+      170
+    ],
+    "sourceProcessesStoppedMidRead": 2,
+    "resumedFromNewPort": 2,
+    "previousProofStageReused": true,
+    "ordinaryFilesPerSource": 6,
+    "wrongOutsideValueRefused": 2,
+    "selectedReads": 2,
+    "absentNameRefused": 2,
+    "changedBackupRefused": 2,
+    "onlyOneArchiveMounted": true,
+    "selectedMatchesFullHistory": true,
+    "fundedTransferAndOriginalWriter": true,
+    "allAccountsAndPostsMatch": true,
+    "sourceMediaPresentAtRead": false,
+    "independentCustody": false,
+    "actualBuilderOutage": false,
+    "publicFinality": false
+  },
+  {
+    "example": "second",
+    "profile": "trial-paths",
+    "derivedPracticeOnly": true,
+    "historicalWorldRoot": false,
+    "holderOffersRefused": 2,
+    "sources": [
+      "block",
+      "single"
+    ],
+    "operators": 1,
+    "blocks": 170,
+    "views": 166,
+    "receipts": 29,
+    "reverted": 2,
+    "names": 2,
+    "posts": 3,
+    "changes": 12,
+    "storage": [
+      97,
+      170
+    ],
+    "sourceProcessesStoppedMidRead": 2,
+    "resumedFromNewPort": 2,
+    "previousProofStageReused": true,
+    "ordinaryFilesPerSource": 6,
+    "wrongOutsideValueRefused": 2,
+    "selectedReads": 2,
+    "absentNameRefused": 2,
+    "changedBackupRefused": 2,
+    "onlyOneArchiveMounted": true,
+    "selectedMatchesFullHistory": true,
+    "fundedTransferAndOriginalWriter": true,
+    "allAccountsAndPostsMatch": true,
+    "sourceMediaPresentAtRead": false,
+    "independentCustody": false,
+    "actualBuilderOutage": false,
+    "publicFinality": false
+  }
+]

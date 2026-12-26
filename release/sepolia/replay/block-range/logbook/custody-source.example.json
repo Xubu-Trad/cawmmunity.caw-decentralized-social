@@ -1,0 +1,38 @@
+[
+  {
+    "example": "example",
+    "profile": "example-paths",
+    "sources": [
+      "block",
+      "single"
+    ],
+    "operators": 1,
+    "blocks": 12,
+    "views": 8,
+    "receipts": 17,
+    "reverted": 1,
+    "names": 2,
+    "posts": 2,
+    "changes": 6,
+    "storage": [
+      11,
+      12
+    ],
+    "sourceProcessesStoppedMidRead": 2,
+    "resumedFromNewPort": 2,
+    "previousProofStageReused": true,
+    "ordinaryFilesPerSource": 6,
+    "wrongOutsideValueRefused": 2,
+    "selectedReads": 2,
+    "absentNameRefused": 2,
+    "changedBackupRefused": 2,
+    "onlyOneArchiveMounted": true,
+    "selectedMatchesFullHistory": true,
+    "fundedTransferAndOriginalWriter": true,
+    "allAccountsAndPostsMatch": true,
+    "sourceMediaPresentAtRead": false,
+    "independentCustody": false,
+    "actualBuilderOutage": false,
+    "publicFinality": false
+  }
+]

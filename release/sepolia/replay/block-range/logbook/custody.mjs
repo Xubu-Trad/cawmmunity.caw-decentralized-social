@@ -65,7 +65,10 @@ function committed(files,{end,tip,binding,control},proofs,policy=null){
   const preimage=policy?['caw/held-slots/1',policy,end,tip,binding,heights,frames]:proofs?['caw/held-storage/1',end,tip,binding,heights,frames]:
     ['caw/held-recovery/1',end,tip,binding,control,frames];
   const commitment=hash(preimage);
-  const scope=policy?(example?'INVENTED_PATHS_CONTROL':policy==='paths'?
+  // The offline EELS control changes the headers and world roots. Permit
+  // private reads but never issue a custody commitment for that rehearsal.
+  const derived=h.headers.some(row=>row[12]==='0x'+Buffer.from('CAW/DERIVED-PRACTICE/1').toString('hex'));
+  const scope=derived?'DERIVED_PRACTICE_ONLY':policy?(example?'INVENTED_PATHS_CONTROL':policy==='paths'?
     'LOCAL_PROSPECTIVE_PATHS':'LOCAL_RETAINED_ZERO_ONLY'):proofs?(example?'INVENTED_STORAGE_CONTROL':'LOCAL_PROSPECTIVE_STORAGE'):
     (example?'INVENTED_CONTROL':'LOCAL_TRIAL_ONLY');
   const receipt={scope,blocks:end,receipts:h.receipts,...detail,
@@ -76,6 +79,7 @@ function committed(files,{end,tip,binding,control},proofs,policy=null){
   // A verifier needs the actual rows or equivalent information, not the public
   // commitment alone. This is an equality check, not a possession protocol.
   function answer(prior,challenge){
+    need(!derived,'practice cannot answer a custody challenge');
     need(prior===commitment&&digest(challenge)&&![prior,control,binding,tip.slice(2)].includes(challenge),'challenge');
     return {...receipt,challenge,response:hash(['caw/held-response/1',challenge,preimage])};
   }
