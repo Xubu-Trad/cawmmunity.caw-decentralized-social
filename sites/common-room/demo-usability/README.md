@@ -1,6 +1,6 @@
 # Journal usability demo (optional)
 
-A tester's notes from using the public Journal, turned into thirty-three small, separate changes. Each one is its own file in `items/` and its own commit, so you can take any of them, change them, or ignore them all.
+A tester's notes from using the public Journal, turned into thirty-four small, separate changes. Each one is its own file in `items/` and its own commit, so you can take any of them, change them, or ignore them all.
 
 The edits are applied to an already built Reading 17.3 pair, because the release builder layers frozen inputs. If you adopt one, please port it to the reviewed source (`night-watch/desk.js`, `night-watch/journal.js`, `access/messages/*.json` and so on). These are demo patches, not a release.
 
@@ -38,6 +38,7 @@ The edits are applied to an already built Reading 17.3 pair, because the release
 | `logo-spin` | (A matter of taste.) | The logo mark turns once, about 1 s, every 10 s. Words do not move. Not with reduced motion, paused banner motion, or in a background tab. Easy to leave out on its own |
 | `no-profile-tab` | My profile was both a Journal tab and a seal menu entry | The tab is dropped; the seal menu keeps it. On profile pages no tab looks selected, the page heading says where you are, and `#journal/profile` still opens |
 | `profile-order` | The look box sat below rarely used data links, and Sign out was repeated on the page | My profile reads: editor, then the look box, then privacy / download / delete last. Sign out is left to the seal menu once a profile exists |
+| `no-session-row` | Signed in, a thin "@name … Sign out" row sat above every list, repeating the seal menu | The row is dropped; your name, My profile and Sign out stay in the seal menu on every page and at phone width |
 | `guest-to-notice` | `guest-actions` sent Like / reCAW straight to sign-in, skipping the notice about what ChatGPT may share | They open that notice and move to it; if it is missing, they still go to sign-in |
 
 New strings exist in English and Japanese only; other languages show the English text for them (without that fallback the Journal did not load in those languages).
