@@ -1,0 +1,34 @@
+{
+  "scope": "HISTORICAL_ONLY",
+  "network": 11155111,
+  "sources": "PUBLIC_PROOFS_ONLY",
+  "outsideRoot": "0x16e3d90f14ac6d470ece95bfde7a3aadb43a29861b4d3b7aa7344e244d7c1432",
+  "outsideSlot": 11875680,
+  "finalized": 11875744,
+  "root": "0x5e247c378af4590888e40211f13f3c00fcad14e2feca872dc53c45616161e579",
+  "height": 12412842,
+  "hash": "0x56706aa7d56fd8255966cd681ad2344d886a0f52f6ef65f489185134a8017565",
+  "stateRoot": "0xc6a7257133e64ebdc5dd0a5b438fa49a80ac0664b5f86b43b1605bb62b8fc068",
+  "signatureSlots": [
+    11875809,
+    11875810
+  ],
+  "participants": [
+    464,
+    481
+  ],
+  "shortRotations": 0,
+  "archiveRotations": 347,
+  "checkpoints": 16,
+  "archive": "3b6457c25fb0e56f1d2f0a0645bb8bf48b3149404bbc37e05e4331eb8810df4e",
+  "storage": "dfe9903afd41f6aea7a794d5bc2b877dbca153ea48e10b76237a5fc77be474e0",
+  "uncertaintySeconds": 15,
+  "expiresExclusive": 1798244313,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "externalClockAuthenticated": false,
+  "operatorIdentityVerified": false,
+  "offlineProofOfTLS": false,
+  "publicTransactions": false,
+  "signingEnabled": false
+}

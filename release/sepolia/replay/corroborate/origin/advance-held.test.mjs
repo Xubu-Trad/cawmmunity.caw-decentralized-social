@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {refusedByExecution} from '../reader-failure.mjs';
 import test from 'node:test';
 import {mkdtempSync,rmSync,existsSync,statSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -40,7 +41,7 @@ test('each of six occupied beacon words and the earlier execution hash must veri
     }
   }
   c.right.roots.storageProof[3].value='0x0';
-  assert.throws(()=>viaGeth(c.peer,c.left,c.right,p,false));
+  assert.throws(()=>viaGeth(c.peer,c.left,c.right,p,false),refusedByExecution);
 });
 
 test('prior receipt order, state roots, client sessions and local finality bind the pair',async()=>{
