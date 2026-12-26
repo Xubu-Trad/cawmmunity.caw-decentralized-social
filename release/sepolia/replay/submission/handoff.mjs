@@ -136,5 +136,40 @@ export function handoff(read){
     const r=item.rows[position];
     return append(prior,{at:when,via:'held',tx:r.transaction,result:claim(position,r)});
   }
-  return {transactions:[...index.keys()],review,start,inspect,query,reopen};
+  // Both saved records must stand on their own. Reconcile only measurement
+  // events. A new carrier's answer never becomes an observation and neither
+  // party sets the order of effects, the price or the winning payer.
+  function reconcileCopies(left,right,expectedReview,now){
+    const opened=[left,right].map(({record,held})=>{
+      const saved=inspect(record,held,now);
+      assert(saved.record.review===expectedReview,'different independently retained review');
+      return saved;
+    });
+    const {transaction}=opened[0].record;
+    assert.equal(opened[1].record.transaction,transaction,'different reviewed envelope');
+    const inputs=opened.map(({screen},i)=>({
+      head:i===0?left.held:right.held,via:screen.service,result:screen.reply,
+      status:screen.label,seen:screen.checks.filter(c=>c.paidWei!==null).map(c=>c.transaction)
+    }));
+    const meta={scope:'LOCAL_RECEIPT_RECONCILIATION',review:review(transaction),inputs,
+      duplicateCopy:left.held===right.held,independentSourcesEstablished:false,submissionPermitted:false,
+      releaseAuthorized:false,publicFunds:false,maySign:false,mayConnect:false,maySend:false};
+    const items=new Map();
+    for(const {record} of opened)for(const e of record.events)if(e.via==='held')
+      items.set(e.result,{...e,at:now});
+    // A contradiction is different from a missing observation. Do not
+    // collapse two individually consistent histories into one ledger.
+    const options=index.get(transaction).possible.filter(k=>[...items.values()].every(e=>
+      rows.get(k).rows.some((item,i)=>item.transaction===e.tx&&claim(i,item)===e.result)));
+    if(!options.length)return {...meta,decision:'CONFLICT',screen:null};
+    // This is a derived view only. Keep both input records, their actual
+    // observation times and the separate review. No third record is issued.
+    const sorted=[...items.values()].sort((a,b)=>a.result<b.result?-1:a.result>b.result?1:0);
+    const joined={...opened[0].record,events:sorted};
+    const {screen}=inspect(joined,key(joined),now);
+    const decision=screen.complete?'COMPLETE_LOCAL_RECORD':screen.missingEarlierRecord?
+      'MISSING_EARLIER_RECEIPT':screen.measuredPrefix?'MISSING_OTHER_COST':'NO_RECEIPT';
+    return {...meta,decision,screen};
+  }
+  return {transactions:[...index.keys()],review,start,inspect,query,reopen,reconcileCopies};
 }

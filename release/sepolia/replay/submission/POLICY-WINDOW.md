@@ -1,5 +1,7 @@
 # What if the wallet changes its mind after a timeout?
 
+[Compare two partial receipt records](PAIRED.md) · [Offline reader](paired-reviews.mjs) · [Interruption controls](paired-reviews.test.mjs)
+
 The first carrier goes quiet. The second returns an identifier. The user still needs two answers.
 
 * **What did the earlier post cost?** Inspect the saved receipt independently of the wallet's answer today. A timeout leaves both the post and the bill unknown. A later revocation cannot undo a receipt.
