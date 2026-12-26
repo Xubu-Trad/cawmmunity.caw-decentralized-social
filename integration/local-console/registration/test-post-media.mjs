@@ -5,6 +5,7 @@ import {once} from 'node:events';
 import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {DatabaseSync} from 'node:sqlite';
 import {test} from 'node:test';
 import {mediaStore} from './post-media.store.mjs';
 import {digestPhoto,journalJPEG,decodePhoto,photoTag,maxBytes} from './post-media.mjs';
@@ -80,4 +81,41 @@ test('separate client, duplicate upload, restart, isolation and malformed input'
   const after=await start(),other=await start(undefined,'b');
   assert.equal((await fetch(other.url)).status,404);
   assert.deepEqual(Buffer.from(await (await fetch(after.url)).arrayBuffer()),bytes);
+
+  // Fill A's remaining slots directly with synthetic rows, without issuing
+  // 511 HTTP requests. B shares the file, never A's quota or content.
+  const db=new DatabaseSync(join(home,'public-post-media','pictures.sqlite'));
+  const a='a/test/funded';
+  try {
+    db.exec('BEGIN');
+    const add=db.prepare('INSERT INTO media(scope,digest,jpeg) VALUES(?,?,?)');
+    for(let i=1;i<512;i++)add.run(a,'test'+i,bytes);
+    db.exec('COMMIT');
+    const counter=db.prepare('SELECT count(*) AS n FROM media WHERE scope=?');
+    assert.equal(counter.get(a).n,512);
+    assert.equal(await after.put(),204);
+    assert.equal(counter.get(a).n,512);
+    const alt=Buffer.from(bytes);
+    alt[alt.length-3]^=1;
+    assert.ok(journalJPEG(alt));
+    const altHash=await digestPhoto(alt);
+    const distinct=async app=>{
+      const origin=new URL(app.url).origin;
+      return (await fetch(origin+'/post-media/'+altHash,{method:'PUT',body:alt,
+        headers:{Origin:origin,'Content-Type':'image/jpeg'}})).status;
+    };
+    assert.equal(await distinct(after),507);
+    assert.equal(await other.put(),204);
+    assert.equal(await distinct(other),204);
+    // The byte limit applies even with few rows. Synthetic length() via
+    // fixed-size zeros in temporary storage, never a live archive.
+    db.prepare('DELETE FROM media WHERE scope=? AND digest<>?').run(a,hash);
+    db.prepare('INSERT INTO media VALUES(?,?,zeroblob(?))').run(a,'padding',128*1024*1024-2*bytes.length+1);
+    assert.equal(await distinct(after),507);
+    assert.equal(await after.put(),204);
+    const third=await start(undefined,'c');
+    assert.equal(await third.put(),204);
+    assert.equal(counter.get(a).n,2);
+    assert.deepEqual(Buffer.from(await (await fetch(after.url)).arrayBuffer()),bytes);
+  }finally{db.close()}
 });

@@ -31,3 +31,42 @@
 .account-change th:first-child { width:30%; text-align:left }
 .account-change .proof-address { color:#a6bdb5; font: .78rem/1.5 monospace }
 .account-change small { color:#c4d0c8 }
+
+/* Action terms remain readable next to long addresses at phone widths. */
+.terms-options:not([hidden]) {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.55rem;
+  margin-block:.9rem; font-size:.9rem; color:inherit;
+}
+.terms-options select { width:auto; max-width:100%; min-height:44px }
+.terms-options span { font-size:.86rem }
+.carry-warning,.review-cost {
+  padding:.75rem 1rem; line-height:1.6; color:inherit;
+  border-inline-start:2px solid var(--accent,#39ff77);
+  background:color-mix(in srgb,currentColor 6%,transparent);
+  overflow-wrap:anywhere;
+}
+#terms,#quote,#payment-record pre,#review-data pre {
+  overflow-wrap:anywhere; white-space:pre-wrap; font-variant-numeric:tabular-nums;
+}
+#payment-record summary { cursor:pointer; padding-block:.75rem }
+#confirm .mono,#action-status,#credit-note,#registration-warning { overflow-wrap:anywhere }
+#funded-controls button,#funded-amounts dt,#confirm-send { white-space:normal; line-height:1.45 }
+#fees b { font-variant-numeric:tabular-nums; white-space:nowrap }
+
+/* Give the transfer warning room before either consent button. */
+.appreciation,#terms[data-holder] {
+  border:1px solid color-mix(in srgb,var(--accent,#39ff77) 58%,transparent);
+  background:color-mix(in srgb,var(--accent,#39ff77) 5%,transparent);
+  padding:.95rem 1.05rem; border-radius:9px; line-height:1.52;
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere; color:inherit;
+}
+.appreciation strong { font-size:1.12rem }
+#review-data .appreciation p { margin:.45rem 0 0; color:inherit }
+#review-data summary { cursor:pointer; min-height:44px; padding-block:.75rem }
+#review-data .appreciation[data-holder=moved],#terms[data-holder=moved] {
+  border-inline-start:4px solid #ffc46a;
+}
+#review-data .appreciation[data-holder=back],#terms[data-holder=back] {
+  border-inline-start:4px double currentColor;
+}
+#payment-record pre,#review-data details pre { max-width:100%; font-size:.84rem; line-height:1.55 }

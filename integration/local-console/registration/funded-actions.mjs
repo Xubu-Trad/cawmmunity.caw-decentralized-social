@@ -1,6 +1,6 @@
 // One payment path for the wallet, Journal, profiles and replies. All amounts are raw
 // units until display. Historical authorship and the current payee are distinct.
-const {Interface,ZeroHash,getAddress,formatEther,id,parseEther,toBeHex}=await import(
+const {Interface,ZeroAddress,ZeroHash,getAddress,formatEther,id,parseEther,toBeHex}=await import(
   import.meta.url.startsWith('file:')?'ethers':'/ethers.mjs');
 const operations=['deposit','withdraw','stake','unstake','post','like','recaw','follow'];
 const prices={post:[5000,0],like:[2000,1600],recaw:[4000,2000],follow:[30000,24000]};
@@ -83,15 +83,26 @@ export async function prepareAction(config,provider,sender,kind,name,input){
   }else if(kind==='unstake'){
     check(stake>=amount,'This amount exceeds the username’s stake.');
   }else{
-    check(credit>=amount,'Not enough NFT credit. Open Wallet to deposit CAW or unstake.');
+    if(credit<amount)throw Object.assign(Error('Not enough NFT credit. Open Wallet to deposit CAW or unstake.'),
+      {code:'LOW_CREDIT',needed:amount,available:credit});
   }
   if(kind==='post'){
     check(input.trim() && Array.from(input).length<=420,'Enter 1–420 characters.');
     body=input;
   }else if(fee){
-    let destination;
+    let destination,expected;
     if(kind==='follow'){
       destination=tokenId(input);
+      // At the same canonical block, lookup returns a zero owner for an
+      // unused name. authority alone can revert without naming the problem.
+      // Keep this write-preparation ABI out of the separate read-only build.
+      const names=new Interface(['function lookup(string) view returns(uint256,address)']);
+      const request={to:config.registry,data:names.encodeFunctionData('lookup',[input])};
+      const raw=await provider.send('eth_call',[request,at]);
+      const result=names.decodeFunctionResult('lookup',raw);
+      check(names.encodeFunctionResult('lookup',result)===raw.toLowerCase(),'Invalid account data.');
+      expected=result[1];
+      if(expected===ZeroAddress)throw Object.assign(Error('This name is not registered.'),{code:'NOT_REGISTERED'});
       target=toBeHex(destination,32);
       payee=input;
     }else{
@@ -113,6 +124,7 @@ export async function prepareAction(config,provider,sender,kind,name,input){
       original={name:payee,body:pub.body,writer,epoch:String(version)};
     }
     [recipient,targetEpoch]=await read(config.registry,'authority',destination);
+    if(kind==='follow')check(recipient===expected,'Recipient changed. Review again.');
     check(targetEpoch>0n && recipient!==owner,'Choose a username owned by another wallet.');
   }
   const action=[operations.indexOf(kind),account,epoch,amount,target,targetEpoch,body];
@@ -135,7 +147,17 @@ export async function prepareAction(config,provider,sender,kind,name,input){
   }
   const data=owned.length?abi.encodeFunctionData('executeWithNames',[action,owned]):abi.encodeFunctionData('execute',[action]);
   const tx=needsApproval?{to:config.token,data:abi.encodeFunctionData('approve',[ledger,amount])}:{to:ledger,data};
-  await provider.send('eth_call',[{...tx,from:sender},at]);
+  try{
+    await provider.send('eth_call',[{...tx,from:sender},at]);
+  }catch(e){
+    // Only the exact contract reason from this unpaid simulation qualifies.
+    // A receipt failure, free-form RPC message or timeout is not this case.
+    const reason=abi.encodeErrorResult('Error',['NO_ELIGIBLE_STAKE']);
+    if(fee&&!needsApproval&&[e?.data,e?.info?.error?.data,e?.error?.data].some(v=>
+        typeof v==='string'&&v.toLowerCase()===reason))
+      throw Object.assign(Error('No eligible stake.'),{code:'NO_ELIGIBLE_STAKE'});
+    throw e;
+  }
   const summary=['@'+name+' · ownership epoch '+epoch,'Available NFT credit '+display(credit)+' CAW · stake '+display(stake)+' CAW',
     kind+' · '+display(amount)+' CAW · '+terms+(fee?' CAW':''),
     payee && 'Recipient @'+payee+' · epoch '+targetEpoch+' · '+recipient,
@@ -204,4 +226,12 @@ export function verifyFundedPayment(logs,config,record){
   }
   return label+(prices[kind]?' paid from NFT credit':'')+' · '+kind+' verified for @'+p.name+
     (p.payee?' · paid @'+p.payee:'');
+}
+
+// Keep payment preparation outside the packaged read-only verifier.
+// Use the exact action pricing table, including the amount credited directly.
+export function paymentInfo(kind){
+  const quote=actionInfo(kind);
+  const direct=prices[kind]?.[1]||0;
+  return {...quote,direct,pool:quote.fee-direct};
 }

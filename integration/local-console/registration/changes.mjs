@@ -104,8 +104,8 @@ export function mountChanges(config,getWallet){
     }
   }
   button.onclick=()=>verify(tools,hash.value.trim().toLowerCase(),[username.value.trim().replace(/^@/,'')]);
-  return {verify,clear,submitted(target,name,txHash){
+  return {verify,clear,submitted(target,name,txHash,notice){
     remember(name,txHash);
-    status(target,'Submitted · waiting for a mined receipt','pending');
+    status(target,notice||'Hash returned · delivery unconfirmed until the receipt is checked','pending');
   }};
 }

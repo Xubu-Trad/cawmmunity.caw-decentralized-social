@@ -1,3 +1,4 @@
+import {copy,typedName,splitText,amountText,reactionReview} from './payment-terms.mjs';
 import {threadIndex,replyPrefix,encodeReply} from '/threads.mjs';
 import {mountFlight} from '/flight.mjs';
 import {mountDirectory,boardTarget} from './board-routes.mjs';
@@ -56,13 +57,14 @@ export function mountSocial(api){
   const root=$('social');
   root.innerHTML=layout;
   const funded=Boolean(api.config.actions.funded);
+  const language=()=>funded?api.language():'en';
+  const t=()=>copy[language()];
   const amount=value=>{
     const [integer,fraction]=String(value).split('.');
     return BigInt(integer).toLocaleString('en-US')+(fraction && fraction!=='0'?'.'+fraction:'');
   };
   if(funded){
     root.querySelector('.rail .text-link').textContent='Legacy receipt viewer ↗';
-    root.querySelector('.rates p:last-child').textContent='Fees use the selected name’s credit. Only gas comes from your wallet. Staking rewards exclude names you own.';
   }
   mountTheme(root);
   const flight=mountFlight(root.querySelector('.mast'));
@@ -84,9 +86,24 @@ export function mountSocial(api){
   const quote=kind=>api.actionInfo(kind);
   const errorText=e=>e?.shortMessage||e?.message||'Unable to complete this request.';
   const feedLink='/checkpoint/following?from=wallet';
-  for(const [k,label] of [['post','Post or reply'],['like','Like'],['recaw','reCAW'],['follow','Follow']]){
-    $('fees').insertAdjacentHTML('beforeend','<div><span>'+label+'</span><b>'+qty(quote(k).fee)+'</b></div>');
+  function labelActions(){
+    const label=t(),rates=root.querySelector('.rates');
+    for(const el of [rates,modal,$('cost'),$('publish')]){
+      el.lang=language();el.translate=false;
+    }
+    rates.querySelector('.tag').textContent=label.local;
+    rates.querySelector('h2').textContent=label.fees;
+    if(funded)rates.querySelector('p:last-child').textContent=label.use;
+    $('fees').replaceChildren();
+    for(const k of ['post','like','recaw','follow']){
+      const action=k==='post'?label.postOrReply:label[k];
+      $('fees').insertAdjacentHTML('beforeend','<div><span>'+escapeText(action)+'</span><b>'+qty(quote(k).fee)+' CAW</b></div>');
+    }
+    $('publish').firstChild.nodeValue=label.review+' ';
+    $('dismiss').setAttribute('aria-label',label.close);
+    $('go-wallet').textContent=label.open;
   }
+  labelActions();
   function updateIdentity(){
     const user=active(),address=api.getAccount();
     const identity=(address||'')+'/'+(user?.name||'')+'/'+(user?.epoch||'');
@@ -116,7 +133,7 @@ export function mountSocial(api){
     const n=Array.from(box.value).length,max=420-(reply?Array.from(replyPrefix(reply)).length:0)-photos.suffix().length;
     $('count').textContent=n+' / '+max;
     $('count').classList.toggle('warn',n>max);
-    $('cost').textContent=qty(quote('post').fee)+' CAW · public';
+    $('cost').textContent=qty(quote('post').fee)+' CAW · '+t().public;
     $('publish').disabled=!data||photos.busy||(!box.value.trim()&&!photos.suffix())||n>max;
     $('reply-banner').hidden=!reply;
     const target=groups.byHash.get(reply);
@@ -156,9 +173,9 @@ export function mountSocial(api){
       '<div class="by">'+person(author)+'<time datetime="'+time+'" title="'+time+'">'+time.slice(11,16)+' UTC · #'+height+'</time></div>'+
       (parent?'<a class="via" href="#thread/'+entry.root+'">Reply to @'+parent.item.post.name+'</a>':'')+
       photoCard(entry?.text??p.body,escapeText)+
-      '<div class="tools">'+actionButton('reply','Reply'+(replies?' '+replies:''),hash)+
+      '<div class="tools" lang="'+language()+'" translate="no">'+actionButton('reply',t().reply+(replies?' '+replies:''),hash)+
       (own||shared?'<span class="muted">'+icon('recaw')+' reCAW '+echoes.length+'</span>':actionButton('recaw','reCAW'+(echoes.length?' '+echoes.length:''),hash))+
-      (own||likedByMe?'<span class="muted">'+icon('like')+' '+(likedByMe?'Liked':'Like')+' '+liked.length+'</span>':actionButton('like','Like'+(liked.length?' '+liked.length:''),hash))+
+      (own||likedByMe?'<span class="muted">'+icon('like')+' '+(likedByMe?t().liked:t().like)+' '+liked.length+'</span>':actionButton('like',t().like+(liked.length?' '+liked.length:''),hash))+
       (!thread?'<a aria-label="Open thread" href="#thread/'+(entry?.root||hash)+'">'+icon('threads')+'</a>':'')+'</div>'+
       '<details><summary>'+icon('receipt')+qty(paid)+' CAW · payment receipt</summary>'+
       '<p class="mono">'+p.hash+'</p><p class="mono">Block '+p.blockHash+'</p>'+
@@ -182,7 +199,7 @@ export function mountSocial(api){
       '<details><summary>Username NFT · owner and balance</summary><p class="mono">Owner '+user.owner+'</p>'+
       '<p class="mono">Token '+user.tokenId+'</p><p>Ownership epoch '+user.epoch+' · NFT balance '+user.credit+' CAW</p></details>'+
       '<div class="actions">'+(mine?'<a class="text-link" href="#wallet" data-manage="'+user.name+'">Manage wallet ↗</a>':
-      (followed?'<span class="tag">Following</span>':'<button class="primary" data-op="follow" data-value="'+user.name+'">Follow · '+qty(quote('follow').fee)+' CAW</button>')+
+      (followed?'<span class="tag" translate="no">'+t().following+'</span>':'<button class="primary" translate="no" lang="'+language()+'" data-op="follow" data-value="'+user.name+'">'+t().follow+' · '+qty(quote('follow').fee)+' CAW</button>')+
       '<a class="text-link" href="#messages/'+user.name+'">'+icon('messages')+' Message</a>')+'</div></section>';
   }
   function render(){
@@ -295,6 +312,9 @@ export function mountSocial(api){
     const previous=page;
     page=Object.hasOwn(names,key)||['following','thread','boards'].includes(key)?key:'feed';
     which=value;
+    if(page==='profile'&&value){
+      try{which=typedName(decodeURIComponent(value));}catch{which='?';}
+    }
     if(previous==='messages' && page!=='messages')direct.hide();
     if(key==='runtime')page='wallet';
     if(page!==previous)$('feedback').textContent='';
@@ -344,14 +364,15 @@ export function mountSocial(api){
     const ticket=++request,me=active();
     reviewed=null;
     if(!modal.open)modal.showModal();
-    $('confirm-title').textContent='Review '+({post:reply?'reply':'post',like:'like',recaw:'reCAW',follow:'follow'})[kind];
+    const label=t();
+    $('confirm-title').textContent=label.review+' · '+label[kind==='post'&&reply?'reply':kind];
     $('go-wallet').hidden=!!me;
     $('review-error').textContent='';
-    submit.disabled=true;submit.textContent='Checking…';
+    submit.disabled=true;submit.textContent=label.working;
     const body=$('review-data');
     body.replaceChildren();
     if(!me){
-      body.textContent='Connect the wallet that owns your username or register a new one. Your draft stays on this page.';
+      body.textContent=label.setup;
       submit.hidden=true;return;
     }
     submit.hidden=false;
@@ -360,18 +381,39 @@ export function mountSocial(api){
       const r=await api.review(kind,value,me.name);
       if(ticket!==request || !modal.open)return;
       if(afterApproval && r.needsApproval)throw Error('Allowance is still pending. Recheck your activity before retrying.');
-      const {terms,fee}=quote(kind);
+      const price=quote(kind),{terms,fee}=price,p=r.payment;
       const context=r.original?'@'+r.original.name+'\n'+r.original.body:kind==='follow'?'@'+value:value;
-      body.innerHTML='<p class="tag">@'+me.name+' · '+qty(fee)+' test CAW</p><blockquote dir="auto">'+escapeText(context)+'</blockquote>'+
-        '<p>'+escapeText(terms[0].toUpperCase()+terms.slice(1))+' CAW. Your wallet also pays local gas.</p>'+
-        (funded?'<p>From @'+me.name+' · NFT credit '+r.available+' CAW</p>':'')+
-        (r.payment.recipient?'<p class="mono">Recipient '+(funded?'@'+escapeText(r.payment.payee)+' · epoch '+r.payment.targetEpoch+' · ':'')+r.payment.recipient+'</p>':'')+
-        '<p class="note">'+(r.needsApproval?'First approve the exact amount. Payment requires a separate signature.':
-          (afterApproval?'Approval verified. ':'')+'Signing now sends the payment and records the action.')+'</p>'+
-        '<details><summary>Transaction details</summary><pre>'+escapeText(r.summary)+(r.original?'\nOriginal '+value:'')+'</pre></details>';
+      const cost=qty(fee);
+      if(funded&&(!p.funded||p.kind!==kind||p.name!==me.name||amountText(p.amount)!==cost||
+         !!p.payee!==!!price.direct||p.approval!==r.needsApproval))throw Error('Review the payment again.');
+      const reaction=funded&&reactionReview(label,r,price,api.config.token);
+      if(reaction){
+        // Insert only escaped strings, including the original public post.
+        const detail=escapeText(reaction.details);
+        body.innerHTML='<section class="appreciation" data-holder="'+reaction.state+'">'+
+          '<strong>'+escapeText(reaction.title)+'</strong>'+
+          '<p>'+escapeText(reaction.split)+'</p><p>'+escapeText(reaction.who)+'</p></section>'+
+          '<p>'+escapeText(reaction.from)+'</p><blockquote dir="auto">'+escapeText(context)+'</blockquote>'+
+          '<p class="review-cost">'+escapeText(label.gas)+' '+escapeText(label.distribution)+'</p>'+
+          '<p class="note">'+escapeText(label.pending)+'</p>'+
+          '<details><summary>'+escapeText(label.records)+'</summary><pre>'+detail+'</pre>'+
+          '<pre lang="en">'+escapeText(r.summary+'\nOriginal '+value)+'</pre></details>'+
+          '<p class="note">'+escapeText(label.final)+'</p>';
+      }else{
+        const line=funded?splitText(label,kind,price):terms[0].toUpperCase()+terms.slice(1)+' CAW.';
+        const recipient=p.recipient?(funded?label.credited:label.payee)+' '+(funded?'@'+p.payee+' · '+label.epoch+' '+p.targetEpoch+' · '+label.owner+' ':'')+p.recipient:'';
+        body.innerHTML='<p class="tag">@'+escapeText(me.name)+' · '+cost+' '+label.cost+'</p><blockquote dir="auto">'+escapeText(context)+'</blockquote>'+
+          '<p>'+escapeText(line)+'</p>'+
+          (funded?'<p>'+label.from+' @'+escapeText(me.name)+' · '+label.nameBalance+' '+amountText(p.credit)+' CAW</p>':'')+
+          (recipient?'<p class="mono">'+escapeText(recipient)+'</p>':'')+
+          (funded?'<p class="note">'+escapeText(label.pending)+'</p>':'')+
+          '<p class="review-cost">'+(funded?label.distribution+' ':'')+label.gas+'</p>'+
+          '<p class="note">'+(r.needsApproval?label.first:(afterApproval?'Approval verified. ':'')+label.final)+'</p>'+
+          '<details><summary>'+label.details+'</summary><pre lang="en">'+escapeText(r.summary+(r.original?'\nOriginal '+value:''))+'</pre></details>';
+      }
       if(kind==='post')photos.review(body);
       reviewed={r,kind,value,name:me.name,parent:reply};
-      submit.textContent=r.needsApproval?'Approve '+qty(fee)+' CAW':kind==='post'?'Sign & publish':'Sign & pay';
+      submit.textContent=r.needsApproval?'Approve '+cost+' CAW':kind==='post'?label.write:label.pay;
       submit.disabled=false;
     }catch(error){
       if(ticket===request){$('review-error').textContent=errorText(error);submit.hidden=true;$('go-wallet').hidden=false;}
@@ -382,7 +424,7 @@ export function mountSocial(api){
     const {r,kind,value,name,parent}=reviewed;
     reviewed=null;signing=true;submit.disabled=true;
     $('dismiss').disabled=true;
-    submit.textContent='Waiting for wallet…';
+    submit.textContent=t().waiting;
     try{
       if(active()?.name!==name || (kind==='post' && (parent!==reply || value!==publication())))throw Error('Draft changed. Review it again.');
       if(parent && kind==='post'){
@@ -433,6 +475,7 @@ export function mountSocial(api){
   if(api.getName() && ['like','recaw'].includes($('operation').value) && $('argument').value)history.replaceState(null,'','#wallet');
   route();
   return {
+    languageChanged(){labelActions();counter();if(page!=='wallet')render();},
     connected(){handoff.reset();},
     reset(){handoff.reset();direct.reset();if(modal.open)modal.close();box.value='';drafts.clear();photos.reset();reply=null;data=null;groups=threadIndex([]);$('feedback').textContent='';if(page!=='wallet')route();},
     nameChanged(){direct.reset();}
