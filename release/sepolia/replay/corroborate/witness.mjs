@@ -237,7 +237,7 @@ function binding(prior,r,sub,live,x,signed,root,tail){
     signedHeight:signed.executionBlock,signedParent:signed.executionHash},'independent execution binding');
 }
 
-export async function verify(dir,policyPath,history,fingerprintFromOutside,current=false) {
+async function checkedWitness(dir,policyPath,fingerprintFromOutside) {
   const p=policy(policyPath);
   const file=snapshot(join(dir,'witness.json'),3<<20);
   assert(fingerprint(fingerprintFromOutside) && sha(file)===fingerprintFromOutside,'separate fingerprint');
@@ -272,6 +272,39 @@ export async function verify(dir,policyPath,history,fingerprintFromOutside,curre
     trace.push(...link.route);
     carry={file:tail,proof:link};
   }
+  return {p,r,sub,live,x,signed,trace,rotations,carry};
+}
+
+// This comparison starts with the previous reader's *computed* signed root.
+// Do not let an archive's choice.json or its historical period list choose it.
+// This is a veto on conflicting history. It never returns a current checkpoint.
+export async function heldSegment(dir,policyPath,fingerprintFromOutside,old){
+  const {p,r,sub,live,x,signed,rotations,carry}=await checkedWitness(dir,policyPath,fingerprintFromOutside);
+  assert(p.slot===old.slot&&p.root===old.root&&p.child===old.height+2&&
+    r.start.data.header.execution_block_hash===old.hash&&
+    x.checkpoint===signed.finalizedSlot&&!carry&&x.route[0]===signed.executionBlock,
+    'wrong ancestor or indirect checkpoint');
+  const packets=[r.start.data,...r.steps.map(item=>item.update.data),r.tip.data];
+  const input=Buffer.concat(packets.map(bytes));
+  const count=rotations.length;
+  assert(input.length<2<<20&&count===period(signed.signatureSlot)-period(p.slot),'bounded span');
+  const cwd=fileURLToPath(new URL('../onboard/chain/',import.meta.url));
+  const command=count>1?'--held-span':'--held-root';
+  const g=decode(execFileSync('go',['run','-mod=readonly','.',command,String(old.slot),old.root],{
+    cwd,input,timeout:170000,killSignal:'SIGKILL',stdio:['pipe','pipe','pipe'],maxBuffer:65536,
+    env:{...process.env,GOTOOLCHAIN:'local',GOPROXY:'off',GOWORK:'off',GOFLAGS:'',CGO_ENABLED:'0'}}));
+  assert(g.Start===old.slot&&g.Source===old.root&&g.Beacon===signed.finalizedBeaconRoot&&
+    g.Slot===signed.finalizedSlot&&g.SignatureSlot===signed.signatureSlot&&g.MinParticipants>=342&&
+    g.Participants===signed.participants&&g.Rotations===count,'held committee disagreement');
+  binding(p,r,sub,live,x,signed,g,null);
+  return {fingerprint:fingerprintFromOutside,prior:{slot:p.slot,root:p.root},observedAt:live.at,
+    signedAt:r.time,checkpoint:x.checkpoint,signedSlot:g.Slot,signedRoot:g.Beacon,
+    signatureSlot:g.SignatureSlot,participants:g.Participants,rotations:count,minimum:g.MinParticipants,
+    execution:x.route[0],parentHash:x.execution,stateRoot:r.execution.stateRoot,priorRoute:x.route};
+}
+
+export async function verify(dir,policyPath,history,fingerprintFromOutside,current=false) {
+  const {p,r,sub,live,x,signed,trace,rotations,carry}=await checkedWitness(dir,policyPath,fingerprintFromOutside);
   const geth=await corroborate(history,r,signed,result=>binding(p,r,sub,live,x,signed,result,carry));
   const age=now()-slotTime(x.checkpoint);
   if(current)assert(age>=0 && age<=3600,'stale observation');

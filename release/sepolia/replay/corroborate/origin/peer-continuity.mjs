@@ -1,0 +1,167 @@
+// The outside record can reject a history. It cannot refresh itself, prove
+// who held an old file or turn a historical root into weak subjectivity.
+// Check any separately reserved recent client samples BEFORE the archive.
+import assert from 'node:assert/strict';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {networkInterfaces} from 'node:os';
+import {heldSegment} from '../witness.mjs';
+import {provePair} from '../window.mjs';
+import {route} from '../route.mjs';
+import {shortPath} from './aligned.mjs';
+import {clock,open,digest,beacon,stamp} from './collect.mjs';
+import {replay} from './cold-holder.mjs';
+
+const integer=n=>Number.isSafeInteger(n)&&n>0;
+const period=n=>Math.floor(n/8192);
+const historic='HISTORICAL_ONLY';
+const historyLimit=4*8192;
+const positiveTip=x=>x&&integer(x.slot)&&x.slot%32===0&&beacon(x.root);
+const word=p=>typeof p==='string'&&p.length>0&&p.length<4096&&p!=='-';
+
+export function split(args){
+  const [scope,kind,margin,...all]=args;
+  const live=scope==='current';
+  assert((live||scope==='historical')&&['two-clients','control','trace'].includes(kind)&&
+    (!live||kind==='two-clients')&&/^[1-9][0-9]?$/.test(margin)&&Number(margin)<=60,
+    'current comparisons require two outside observations');
+  const count=kind==='trace'?0:kind==='control'?10:16;
+  const data=all.splice(0,count);
+  assert(data.length===count&&all.shift()==='earlier','outside arguments');
+  const [peer,ps,time,short,ss,history,hs,marker,...steps]=all;
+  assert([peer,short,history].every(word)&&/^[1-9][0-9]{9}$/.test(time)&&marker==='later'&&
+    steps.length>=6&&steps.length<=33&&steps.length%3===0,'earlier and later arguments');
+  const [end,slot,root]=steps.splice(-3);
+  assert(end==='until'&&steps.length>=6&&/^[1-9][0-9]{6,8}$/.test(slot)&&
+    Number(slot)%32===0&&beacon(root),'pin the expected tip separately');
+  const pins=[ps,ss,hs,...data.filter((_,i)=>i%2)];
+  const plan=[];
+  let gaps=0;
+  while(steps.length){
+    const [dir,pin,proof]=steps.splice(0,3),gap=proof==='gap';
+    assert(word(dir)&&!plan.some(k=>k.dir===dir),'unique station');
+    if(gap){
+      assert(!plan.at(-1)?.gap&&++gaps<=2,'unpaired gaps');
+    }else pins.push(proof);
+    pins.push(pin);
+    plan.push({dir,pin,proof,gap});
+  }
+  assert(!plan.at(-1).gap&&pins.every(digest)&&new Set(pins).size===pins.length,
+    'distinct outside pins and paired ending');
+  return {live,mode:kind,error:Number(margin),data,peer,ps,received:Number(time),short,ss,history,hs,plan,expected:{slot:Number(slot),root}};
+}
+
+// Compare the clock on recorded observations even in historical mode.
+// Adjacent observations must be ordered at the stated uncertainty. A gap is
+// not a substitute for a missing paired sample. The caller pins the plan.
+export function onward(prior,item,step,at,error){
+  const older=prior.signedSlot,delta=item.signedSlot-older;
+  assert(integer(at)&&integer(error)&&error<=60&&
+    [older,prior.signatureSlot,prior.observedAt,item.observedAt,item.signedAt,item.signedSlot,
+      item.signatureSlot,item.execution,item.participants,item.minimum].every(integer)&&
+    prior.observedAt+error<item.observedAt-error&&item.observedAt<=item.signedAt&&item.signedAt<=at&&
+    item.observedAt-error>=stamp(item.signedSlot)&&item.signedAt>=stamp(item.signatureSlot)&&
+    item.signedAt+error<stamp(item.signedSlot)+3600&&item.signedAt-item.observedAt<=300,
+    'sample clock or age');
+  const span=step.gap?historyLimit:8191;
+  assert(delta>0&&delta<=span&&item.signedSlot%32===0&&item.checkpoint===item.signedSlot&&
+    item.observedAt+error<stamp(older)+span*12&&
+    item.prior.slot===older&&item.prior.root===prior.signedRoot&&
+    item.fingerprint===step.pin&&digest(step.pin)&&beacon(item.signedRoot)&&
+    item.signedRoot!==prior.signedRoot&&beacon(item.stateRoot)&&beacon(item.parentHash)&&
+    item.execution>prior.execution+2&&item.priorRoute.at(-1)===prior.execution+2&&
+    item.priorRoute[0]===item.execution&&item.priorRoute.length<=5&&
+    (step.gap?item.priorRoute.length>=3:item.priorRoute.length===2),
+    'history substituted, recovery gap too long or paired window required');
+  assert(item.signatureSlot>prior.signatureSlot&&item.signatureSlot>item.signedSlot&&
+    item.rotations===period(item.signatureSlot)-period(older)&&item.rotations>=0&&item.rotations<=4&&
+    item.minimum>=342&&item.minimum<=item.participants&&item.participants<=512,'committee');
+}
+export function bindPair(prior,item,s,step,error,at){
+  assert(!step.gap&&digest(step.proof)&&s.scope===historic&&s.proofSha256===step.proof&&
+    s.checkpoint===item.fingerprint&&s.proofs===4&&s.readersAgree===true&&
+    s.earlierSlot===prior.signedSlot&&s.earlierRoot===prior.signedRoot&&
+    s.height===item.execution&&s.slot===item.signedSlot&&s.stateRoot===item.stateRoot&&s.header===item.parentHash&&
+    integer(s.observedAt)&&s.observedAt>=item.signedAt&&s.observedAt<=at&&
+    s.observedAt+error<stamp(s.slot)+1800,'paired proof mismatch or late storage');
+}
+
+export function finish(prior,latest,early,begin,end,live,error,expected){
+  assert(positiveTip(expected)&&expected.slot===prior.signedSlot&&expected.root===prior.signedRoot,
+    'truncated or different terminal history');
+  assert(integer(begin)&&integer(end)&&end>=begin&&integer(error)&&error<=60&&
+    latest.proofs===4&&latest.readersAgree&&latest.checkpoint===prior.fingerprint&&
+    latest.observedAt<=begin&&latest.slot===prior.signedSlot&&latest.header===prior.parentHash&&
+    latest.stateRoot===prior.stateRoot&&latest.height===prior.execution,'terminal observation');
+  let limit=stamp(prior.signedSlot)+1800-error;
+  if(early){
+    const {point,tip,mode,at,first}=early;
+    assert(['two-clients','control'].includes(mode)&&(!live||mode==='two-clients')&&
+      point.slot+64===point.finalized&&point.finalized===tip.slot&&tip.slot===prior.signedSlot&&
+      tip.root===prior.signedRoot&&tip.height===prior.execution&&tip.hash===prior.parentHash&&
+      tip.stateRoot===prior.stateRoot&&tip.participants>=342&&tip.participants<=512,
+      'earlier clients or later archive disagree');
+    assert(first-error>=stamp(tip.slot)&&first<=at&&at>=stamp(tip.signatureSlot)&&
+      tip.signatureSlot>tip.slot&&tip.signatureSlot<prior.signatureSlot&&
+      prior.signatureSlot-tip.signatureSlot<=64&&at+error<prior.observedAt-error,
+      'ambiguous order or same signed update');
+    limit=Math.min(limit,stamp(point.slot)+3600-error);
+  }else assert(!live,'no current trace-only result');
+  assert(latest.observedAt<limit&&(!live||end<limit),'stale comparison');
+  return limit;
+}
+
+export async function run(args){
+  const a=split(args),began=clock(),{error,live}=a;
+  assert(Object.values(networkInterfaces()).flat().every(i=>i.internal),'offline only');
+  const early=a.mode==='trace'?null:await shortPath(a,began);
+  if(early)assert(early.tip.slot===a.expected.slot&&early.tip.root===a.expected.root,
+    'recent samples reject the target before archive access');
+  // Recheck the old signed block and its successor directly. Never accept
+  // an exported pass or the archive's chosen first start as input.
+  const peer=open(a.peer,a.ps,1024),bundle=open(a.short,a.ss),row=open(a.history,a.hs);
+  const old=await replay(peer,a.received,error,bundle,row,false);
+  const r=old.result;
+  let prior={signedSlot:r.slot,signedRoot:r.root,signatureSlot:r.signatureSlot,
+    observedAt:row.at,execution:r.height,parentHash:r.hash};
+  let latest=null;
+  let rotations=r.rotations;
+  const path=[];
+  for(const step of a.plan){
+    const item=await heldSegment(join(step.dir,'checkpoint'),join(step.dir,'choice.json'),step.pin,
+      {slot:prior.signedSlot,root:prior.signedRoot,height:prior.execution,hash:prior.parentHash});
+    onward(prior,item,step,began,error);
+    latest=null;
+    if(!step.gap){
+      latest=await provePair('verify',step.dir,[prior,item],route(2,2),step.proof);
+      bindPair(prior,item,latest,step,error,began);
+    }
+    path.push({slot:item.signedSlot,root:item.signedRoot,signatureSlot:item.signatureSlot,
+      participants:item.participants,minimum:item.minimum,rotations:item.rotations,execution:item.execution,
+      elapsedSlots:item.signedSlot-prior.signedSlot,headerCount:item.priorRoute.length,
+      recordedAgeSeconds:item.signedAt-stamp(item.signedSlot),checkpoint:step.pin,storage:latest?.proofSha256??null});
+    rotations+=item.rotations;
+    prior={...item,observedAt:latest?.observedAt??item.signedAt};
+  }
+  const end=clock();
+  const limit=finish(prior,latest,early,began,end,live,error,a.expected);
+  return {schema:'caw/sepolia/held-continuity/1',network:11155111,
+    scope:live?'TIMELY_COMPARISON_ONLY':historic,outside:a.mode,
+    startingSlot:old.startingSlot,startingRoot:old.startingRoot,received:a.received,
+    reportedAgeAtReceipt:a.received-stamp(old.startingSlot),uncertaintySeconds:error,
+    earlierFinalized:old.original.slot,previousSigned:r.slot,earlierStorage:a.hs,
+    linkedPeriods:rotations,oldPeriodFiles:0,path,
+    finalized:prior.signedSlot,root:prior.signedRoot,height:latest.height,
+    hash:latest.header,stateRoot:latest.stateRoot,
+    recentStartingSlot:early?.point.slot??null,earlierSignature:early?.tip.signatureSlot??null,
+    recordedProofAgeSeconds:latest.observedAt-stamp(latest.slot),
+    checkedAt:live?end:null,expiresExclusive:limit,archiveRequests:0,
+    initialTrustEstablished:false,independentCustody:false,operatorIdentityVerified:false,
+    holderCheckpointFileVerified:false,externalClockAuthenticated:false,offlineProofOfTLS:false,
+    publicTransactions:false,signingEnabled:false,fundedDeployment:false};
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)
+  run(process.argv.slice(2)).then(s=>console.log(JSON.stringify(s,null,2))).catch(()=>{
+    console.error('INCOMPLETE. Check peer and local references, ordered transitions, age and storage windows.');
+    process.exitCode=2;
+  });

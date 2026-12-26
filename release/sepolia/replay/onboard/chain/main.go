@@ -3,6 +3,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -123,7 +124,7 @@ func caller(input io.Reader, args []string) (result, error) {
 		return run(input)
 	}
 	bad := errors.New("expected separate anchor")
-	if len(args) != 3 || args[0] != "--held-root" {
+	if len(args) != 3 || (args[0] != "--held-root" && args[0] != "--held-span") {
 		return result{}, bad
 	}
 	n, err := strconv.ParseUint(args[1], 10, 64)
@@ -133,6 +134,20 @@ func caller(input io.Reader, args []string) (result, error) {
 	var root common.Hash
 	if root.UnmarshalText([]byte(args[2])) != nil || root.Hex() != args[2] || root == (common.Hash{}) {
 		return result{}, bad
+	}
+	if args[0] == "--held-span" {
+		// Distinct opt-in historical veto. One-hop callers cannot import a
+		// longer gap, and the old embedded checkpoint mode is unchanged.
+		const limit = 2 << 20
+		b, err := io.ReadAll(io.LimitReader(input, limit+1))
+		if err != nil || len(b) > limit {
+			return result{}, bad
+		}
+		r, err := validate(bytes.NewReader(b), root, n, 4)
+		if err != nil || r.Rotations < 2 || r.Rotations > 4 {
+			return result{}, bad
+		}
+		return r, nil
 	}
 	return validate(input, root, n, 1)
 }

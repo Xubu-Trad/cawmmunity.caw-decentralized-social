@@ -1,5 +1,7 @@
 # A separately observed head after four committee changes
 
+[Recheck the same endpoint from a previously reported root](HELD-CONTINUITY.md) without the 35 original period files. The earlier record is a consistency check only.
+
 Could a returning reader catch a replacement history that disagrees with a recent view they obtained elsewhere? This check makes the earlier view a veto. It still needs a trustworthy source for that view. **The public example is historical. Independent starting trust, independent custody and public activation remain open.**
 
 [Offline reader](aligned.mjs) · [Recovery across the gap](../resume-gap.mjs) · [Public files](reopened/) · [Reproduction script](reopened-example.sh) · [Two-client collection](ADVANCE.md)
