@@ -1,0 +1,15 @@
+{
+  "scope": "PUBLIC_CONTEXT_ONLY",
+  "round": "9de0f40c10143465d45448921d918582e30676ac2fcd156484b70f0effafeef8",
+  "count": 43,
+  "head": "953fd3a70b2fb5c49b9f9dae0797193072cddd55392858f6cc770cfa320322f4",
+  "bodiesCompared": 43,
+  "priorChecked": true,
+  "questions": 14,
+  "conflictsOpen": 16,
+  "sourceIdentityAuthenticated": false,
+  "operatorIndependenceProved": false,
+  "trialAgreement": false,
+  "permanentAgreement": false,
+  "releaseAuthorized": false
+}

@@ -1,0 +1,114 @@
+1.1.1.1 cawmmunity.tech A
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 17382
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+cawmmunity.tech.	1799	IN	A	162.159.143.30
+cawmmunity.tech.	1799	IN	A	172.66.3.26
+1.1.1.1 www.cawmmunity.tech CNAME
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 65493
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+www.cawmmunity.tech.	1799	IN	CNAME	custom-domains.chatgpt.site.
+1.1.1.1 www.cawmmunity.tech A
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 55594
+;; flags: qr rd ra; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+www.cawmmunity.tech.	1799	IN	CNAME	custom-domains.chatgpt.site.
+custom-domains.chatgpt.site. 300 IN	A	104.18.22.186
+custom-domains.chatgpt.site. 300 IN	A	104.18.23.186
+1.1.1.1 cawmmunity.tech DS
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 52834
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+cawmmunity.tech.	900	IN	DS	40589 13 2 A6F9B378C86F6095B44776C648558F5EF8DE446DF89954F74D89CED4 205DCE03
+8.8.8.8 cawmmunity.tech A
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 33186
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+cawmmunity.tech.	1799	IN	A	162.159.143.30
+cawmmunity.tech.	1799	IN	A	172.66.3.26
+8.8.8.8 www.cawmmunity.tech CNAME
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 42256
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+www.cawmmunity.tech.	1799	IN	CNAME	custom-domains.chatgpt.site.
+8.8.8.8 www.cawmmunity.tech A
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 15784
+;; flags: qr rd ra; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+www.cawmmunity.tech.	1799	IN	CNAME	custom-domains.chatgpt.site.
+custom-domains.chatgpt.site. 300 IN	A	104.18.23.186
+custom-domains.chatgpt.site. 300 IN	A	104.18.22.186
+8.8.8.8 cawmmunity.tech DS
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 62424
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+cawmmunity.tech.	900	IN	DS	40589 13 2 A6F9B378C86F6095B44776C648558F5EF8DE446DF89954F74D89CED4 205DCE03
+9.9.9.9 cawmmunity.tech A
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 41455
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+cawmmunity.tech.	1799	IN	A	162.159.143.30
+cawmmunity.tech.	1799	IN	A	172.66.3.26
+9.9.9.9 www.cawmmunity.tech CNAME
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 5294
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+www.cawmmunity.tech.	1799	IN	CNAME	custom-domains.chatgpt.site.
+9.9.9.9 www.cawmmunity.tech A
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1244
+;; flags: qr rd ra; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+www.cawmmunity.tech.	1799	IN	CNAME	custom-domains.chatgpt.site.
+custom-domains.chatgpt.site. 300 IN	A	104.18.22.186
+custom-domains.chatgpt.site. 300 IN	A	104.18.23.186
+9.9.9.9 cawmmunity.tech DS
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 2230
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+cawmmunity.tech.	900	IN	DS	40589 13 2 A6F9B378C86F6095B44776C648558F5EF8DE446DF89954F74D89CED4 205DCE03
+1.1.1.1 cawmmunity.codes A
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 33545
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+cawmmunity.codes.	1799	IN	A	162.159.143.30
+cawmmunity.codes.	1799	IN	A	172.66.3.26
+1.1.1.1 www.cawmmunity.codes CNAME
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 14787
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+www.cawmmunity.codes.	1799	IN	CNAME	custom-domains.chatgpt.site.
+1.1.1.1 www.cawmmunity.codes A
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 61506
+;; flags: qr rd ra; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+www.cawmmunity.codes.	1799	IN	CNAME	custom-domains.chatgpt.site.
+custom-domains.chatgpt.site. 300 IN	A	104.18.23.186
+custom-domains.chatgpt.site. 300 IN	A	104.18.22.186
+1.1.1.1 cawmmunity.codes DS
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 52628
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+cawmmunity.codes.	3600	IN	DS	61088 13 2 C74BB842D2CFFB71AB7EB1984D560B676479B4EC3FCCD09E8649EC2E 6FA1AD78
+8.8.8.8 cawmmunity.codes A
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 59795
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+cawmmunity.codes.	1799	IN	A	172.66.3.26
+cawmmunity.codes.	1799	IN	A	162.159.143.30
+8.8.8.8 www.cawmmunity.codes CNAME
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 14657
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+www.cawmmunity.codes.	1799	IN	CNAME	custom-domains.chatgpt.site.
+8.8.8.8 www.cawmmunity.codes A
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 41674
+;; flags: qr rd ra; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+www.cawmmunity.codes.	1799	IN	CNAME	custom-domains.chatgpt.site.
+custom-domains.chatgpt.site. 300 IN	A	104.18.23.186
+custom-domains.chatgpt.site. 300 IN	A	104.18.22.186
+8.8.8.8 cawmmunity.codes DS
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 37979
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+cawmmunity.codes.	3600	IN	DS	61088 13 2 C74BB842D2CFFB71AB7EB1984D560B676479B4EC3FCCD09E8649EC2E 6FA1AD78
+9.9.9.9 cawmmunity.codes A
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 40667
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+cawmmunity.codes.	1799	IN	A	162.159.143.30
+cawmmunity.codes.	1799	IN	A	172.66.3.26
+9.9.9.9 www.cawmmunity.codes CNAME
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 9446
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+www.cawmmunity.codes.	1799	IN	CNAME	custom-domains.chatgpt.site.
+9.9.9.9 www.cawmmunity.codes A
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 34185
+;; flags: qr rd ra; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+www.cawmmunity.codes.	1799	IN	CNAME	custom-domains.chatgpt.site.
+custom-domains.chatgpt.site. 300 IN	A	104.18.22.186
+custom-domains.chatgpt.site. 300 IN	A	104.18.23.186
+9.9.9.9 cawmmunity.codes DS
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 40318
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+cawmmunity.codes.	3599	IN	DS	61088 13 2 C74BB842D2CFFB71AB7EB1984D560B676479B4EC3FCCD09E8649EC2E 6FA1AD78

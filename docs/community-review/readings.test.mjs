@@ -1,0 +1,76 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {inventory,readings} from './readings.mjs';
+
+const previous={count:22,head:'c926ea6663e363c5cc615f4287b1f420f4bf2380781ab1f23c703ce3f9de3d9a'};
+test('retain the earlier order and every view without counting votes',()=>{
+  const result=inventory({previous});
+  assert(result.count>=22&&result.priorChecked);
+  assert.equal(result.questions,14);
+  assert.equal(result.conflictsOpen,16);
+  assert.equal(result.bodiesCompared,0);
+  for(const k of ['sourceIdentityAuthenticated','operatorIndependenceProved',
+    'trialAgreement','permanentAgreement','releaseAuthorized'])assert.equal(result[k],false);
+});
+test('an earlier understanding cannot be silently rewritten or promoted',()=>{
+  for(const change of [d=>d.events.reverse(),d=>d.events.splice(4,1),d=>d.events.splice(2),
+    d=>d.events[0].by='other',d=>d.events[3].note+=' changed',d=>d.events[7].kind='support',
+    d=>d.events[0].earlier=d.events[2].id,d=>d.events[1].rows.push('15'),
+    d=>d.events[0].url=d.events[4].url,d=>d.events[4].url+='?vote=1',
+    d=>d.events.at(-1).trial=true,d=>d.scope='approved',d=>d.round='c'.repeat(64)]){
+    const data=structuredClone(readings);
+    change(data);assert.throws(()=>inventory({data,previous}));
+  }
+  assert.throws(()=>inventory({previous:{...previous,head:'f'.repeat(64)}}));
+});
+test('independent record exports must match every author, time, URL and exact body',()=>{
+  const data=structuredClone(readings),files=data.events.map((e,i)=>{
+    const text='test row '+i+'\n記録';
+    e.sha256=createHash('sha256').update(text).digest('hex');
+    return {html_url:e.url,user:{login:e.by},created_at:e.at,body:text.replace('\n','\r\n')};
+  });
+  assert.equal(inventory({data,files}).bodiesCompared,files.length);
+  for(const change of [f=>f.pop(),f=>f.reverse(),f=>f[0].body+=' ',f=>f[0].created_at=f[1].created_at,
+    f=>f[3].html_url=f[4].html_url,f=>f[0].user.login='other']){
+    const copy=structuredClone(files);change(copy);
+    assert.throws(()=>inventory({data,files:copy}));
+  }
+});
+
+test('both appended reports are part of the new checkpoint, including the blocked result',()=>{
+  const current={count:24,head:'fb5c76a6d7f1779fb1e3f80d1cdb48ec0c111b96565949227737638404965aa3'};
+  assert(inventory({previous:current}).priorChecked);
+  for(const change of [d=>d.events.splice(23),d=>d.events[22].note='All checks passed.',
+    d=>d.events[23].rows.pop(),d=>d.events[23].earlier=null]){
+    const data=structuredClone(readings);
+    change(data);
+    assert.throws(()=>inventory({data,previous:current}));
+  }
+});
+
+test('later successful reports cannot remove the initial listener failure or the missing Go checks',()=>{
+  const previous={"count":33,"head":"9c1eeb3bc659f6d488e7b3dc64929de1ce9dee88f72a15781f1a3f5fc490d804"};
+  assert.equal(inventory({previous}).priorChecked,true);
+  for(const id of [8085423013,8086128530,8086128820]){
+    const data=structuredClone(readings);
+    data.events.find(r=>r.id===id).note='Everyone agreed with the release.';
+    assert.throws(()=>inventory({data,previous}));
+  }
+});
+
+test('custody offers, older pins and partial runs remain observations when the decision record is empty',()=>{
+  const previous={count:43,head:'953fd3a70b2fb5c49b9f9dae0797193072cddd55392858f6cc770cfa320322f4'};
+  const checked=inventory({previous});
+  for(const field of ['operatorIndependenceProved','trialAgreement','permanentAgreement','releaseAuthorized'])
+    assert.equal(checked[field],false);
+  for(const [id,kind] of [[8092416884,'check'],[8094480274,'check'],[8096946845,'process']]){
+    const data=structuredClone(readings),entry=data.events.find(x=>x.id===id);
+    assert.equal(entry.kind,kind);
+    entry.note='Everyone endorsed the permanent release after the exercise.';
+    assert.throws(()=>inventory({data,previous}));
+  }
+  const missing=structuredClone(readings);
+  missing.events=missing.events.filter(x=>x.id!==8094480274);
+  assert.throws(()=>inventory({data:missing,previous}));
+});
