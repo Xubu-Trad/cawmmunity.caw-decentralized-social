@@ -12,6 +12,10 @@ export default {
     },
     {file: 'i18n.js', find: '"lf.signPrompt":"Sign in to post"', replace: '"lf.signPrompt":"Sign in to post","demo.needSignIn":"Sign in to like or reCAW","demo.needProfile":"Create a profile to like or reCAW"'},
     {file: 'i18n.js', find: '"lf.signPrompt":"ログインして投稿"', replace: '"lf.signPrompt":"ログインして投稿","demo.needSignIn":"ログインすると、いいね・リポストができます","demo.needProfile":"プロフィールを作ると、いいね・リポストができます"'},
+    // Only en and ja carry the demo.* strings. Every other language throws
+    // "Unregistered message" and the Journal fails to load, so fall back to
+    // the English text for any demo.* string a language lacks.
+    {file: 'i18n.js', find: 'window.cawLanguage = startLanguage(messages);', replace: "for (const lang of Object.keys(messages)) for (const key of Object.keys(messages.en)) if (key.startsWith('demo.') && !Object.hasOwn(messages[lang], key)) messages[lang][key] = messages.en[key];\n  window.cawLanguage = startLanguage(messages);"},
   ],
   append: [{
     file: 'reading.css',
