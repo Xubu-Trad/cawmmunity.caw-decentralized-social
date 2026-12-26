@@ -1,6 +1,6 @@
 # Journal usability demo (optional)
 
-A tester's notes from using the public Journal, turned into seventeen small, separate changes. Each one is its own file in `items/` and its own commit, so you can take any of them, change them, or ignore them all.
+A tester's notes from using the public Journal, turned into twenty small, separate changes. Each one is its own file in `items/` and its own commit, so you can take any of them, change them, or ignore them all.
 
 The edits are applied to an already built Reading 17.3 pair, because the release builder layers frozen inputs. If you adopt one, please port it to the reviewed source (`night-watch/desk.js`, `night-watch/journal.js`, `access/messages/*.json` and so on). These are demo patches, not a release.
 
@@ -23,6 +23,9 @@ The edits are applied to an already built Reading 17.3 pair, because the release
 | `shade-in-theme` | With the light/dark slot kept, the illustrated header showed an empty gap that looked like a missing icon | Light/dark moves into the Theme dialog and shows only in the simple view; the header holds Language, Theme and Simple |
 | `preview-toggle` | "Back to editing" under the preview only closed it | Preview closes from the same button (ringed while open) or a small Close next to the preview heading, which stays reachable on a phone when a long post pushes the buttons off screen; the cursor returns to the text box |
 | `guest-actions` | Signed out, Like / reCAW looked like buttons but did nothing | Links to sign-in (or profile) with a short reason (en and ja only) |
+| `samples-layout` | The sample pages had "About this example" on the right, a taller banner and their own width, so the frame jumped when switching tabs; a hovered tab was underlined like the selected one | Same grid as the other tabs (about box on the left, collapsed on phones), same banner and tab position; hover only brightens the text |
+| `sign-in-buttons` | "Sign in to post" looked like a heading and "Sign in with ChatGPT" was pale on its card | Both are filled pill buttons with dark text; "Sign in to post" still opens the notice before sign-in |
+| `guest-to-notice` | `guest-actions` sent Like / reCAW straight to sign-in, skipping the notice about what ChatGPT may share | They open that notice and move to it; if it is missing, they still go to sign-in |
 
 Translation was checked for real by the tester in Chrome on Windows (an English post, Download, then translated). Edge was not checked.
 
