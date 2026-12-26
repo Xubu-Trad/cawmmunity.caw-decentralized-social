@@ -1,0 +1,83 @@
+{
+  "scope": "BOUNDED_REWARD_READER_COMPARISON",
+  "unit": "10^-18 trial CAW",
+  "histories": 13824,
+  "allocationsPerPass": 96768,
+  "passes": [
+    "lazy",
+    "settle every leaf after every payment"
+  ],
+  "samePopulationComparisons": 1296,
+  "groupsWithDifferentTotalsForA": 848,
+  "largestWithinGroupSpread": "17",
+  "largestAbsoluteDistanceFromOneFloorA": "17",
+  "historiesDifferentFromSingleFloorA": 6132,
+  "examples": [
+    {
+      "slots": "AB",
+      "weightA": 1,
+      "weightB": 2,
+      "share": 5000,
+      "steps": 3,
+      "carry": true,
+      "A": "5000000000000000000000",
+      "B": "10000000000000000000000",
+      "comparedWithOneFloorA": "0"
+    },
+    {
+      "slots": "ABP",
+      "weightA": 1,
+      "weightB": 2,
+      "share": 5000,
+      "steps": 3,
+      "carry": true,
+      "A": "5000000000000000000000",
+      "B": "10000000000000000000000",
+      "comparedWithOneFloorA": "0"
+    },
+    {
+      "slots": "APB",
+      "weightA": 1,
+      "weightB": 2,
+      "share": 5000,
+      "steps": 3,
+      "carry": false,
+      "A": "4999999999999999999998",
+      "B": "10000000000000000000002",
+      "comparedWithOneFloorA": "-2"
+    },
+    {
+      "slots": "BPA",
+      "weightA": 1,
+      "weightB": 2,
+      "share": 5000,
+      "steps": 3,
+      "carry": false,
+      "A": "5000000000000000000001",
+      "B": "9999999999999999999999",
+      "comparedWithOneFloorA": "1"
+    },
+    {
+      "slots": "APBQ",
+      "weightA": 1,
+      "weightB": 2,
+      "share": 5000,
+      "steps": 3,
+      "carry": false,
+      "A": "4999999999999999999998",
+      "B": "10000000000000000000002",
+      "comparedWithOneFloorA": "-2"
+    }
+  ],
+  "transfer": {
+    "earlierEarnings": "1666666666666666666666",
+    "duringPayerOwnership": "0",
+    "transferableExitCredit": "1667666666666666666666",
+    "newEarningsAfterReentry": "1666666666666666666667"
+  },
+  "contractExecuted": false,
+  "generalProof": false,
+  "independentOperator": false,
+  "roundingAgreed": false,
+  "release": false
+}

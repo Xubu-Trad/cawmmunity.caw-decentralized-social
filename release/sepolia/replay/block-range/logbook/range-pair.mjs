@@ -12,11 +12,30 @@ export function fields(x,names){
   need(x&&typeof x==='object'&&!Array.isArray(x)&&same(Object.keys(x),names.split(' ')),'packet layout');
 }
 
-export function context(mode,revision,height,round,ref){
-  need(['practice','reopened'].includes(mode)&&/^[a-f0-9]{40}$/.test(revision)&&
+// The new policy never reuses a five-file arrival or previous answer.
+// Marked reconstruction and retained zero controls cannot qualify for a
+// two-height reopened round. Heights are fixed by the original profile.
+export function profile(mode,height){
+  need(typeof mode==='string'&&/^(?:(two|legacy)-)?(?:linked-)?(?:practice|reopened)$/.test(mode),'method');
+  const legacy=mode.startsWith('legacy-'),paired=legacy||mode.startsWith('two-');
+  const linked=mode.includes('linked-'),practice=mode.endsWith('practice');
+  if(paired)need((height===12&&practice&&!legacy||height===170)&&(!legacy||practice),'proof policy');
+  return {linked,practice,paired,prefix:(legacy?'legacy-':paired?'two-':'')+(linked?'linked-':'')};
+}
+export const asymmetric=mode=>mode==='mixed-practice'||mode==='mixed-reopened';
+export function context(mode,revision,height,round,ref,itinerary){
+  // Mixed holders use their own verifier. Existing holder commands keep
+  // rejecting these modes. The witness commits the stop list at arrival.
+  if(asymmetric(mode))distinct([round,ref,itinerary]);
+  else{
+    profile(mode,height);
+    need(itinerary===undefined,'unexpected mixed policy');
+  }
+  need(/^[a-f0-9]{40}$/.test(revision)&&
     !/^0+$/.test(revision)&&uint(height,5,4096),'software and height');
   distinct([round,ref]);
-  return hash('plan',mode,revision,height,round,ref);
+  return asymmetric(mode)?hash('mixed-plan',mode,revision,height,round,ref,itinerary):
+    hash('plan',mode,revision,height,round,ref);
 }
 
 // Keep the integral backup pin and the machine's boot identifier local.
@@ -28,7 +47,7 @@ export function attend(plan,who,seal,secret,boot){
 }
 export function reopen(plan,who,seal,secret,boot,current,mode){
   const arrival=attend(plan,who,seal,secret,boot);
-  need(pin(current)&&(mode==='practice'||(mode==='reopened'&&current!==boot)),'same boot');
+  need(pin(current)&&(profile(mode,170).practice||current!==boot),'same boot');
   return {type:'ready',arrival,check:hash('ready',arrival,seal,secret,current)};
 }
 
@@ -72,6 +91,9 @@ export function disclosed(ready,order,result,mask){
   const opening={type:'private-opening',who,result,mask};
   return {held,opening};
 }
+// Issue a local category list only after BOTH openings match the
+// independently frozen commitments. Never emit masks, results or hashes.
+export class Difference extends Error {}
 function agree(rows,open){
   both(open);
   const [,ready,,challenge,freeze]=rows;
@@ -81,7 +103,8 @@ function agree(rows,open){
     need(same(r,opening)&&same(held,freeze.data[i]),'different answer after freeze');
   }
   distinct([open[0].mask,open[1].mask,challenge.data,...freeze.data.map(v=>v.seal)]);
-  need(same(open[0].result,open[1].result),'different independent answers');
+  const changed=['book','account','activity'].filter(k=>open[0].result[k]!==open[1].result[k]);
+  if(changed.length)throw new Difference('different independent answers ('+changed.join(', ')+')');
 }
 export const recordPin=r=>hash('record',r);
 export function stage(log,plan,at,error,data){
@@ -120,6 +143,12 @@ export function answer(rows,ready,book,one,mask){
   need(rows.length===4,'issued challenge required');
   mine(rows,ready);
   const order=recordPin(rows[3]);
+  return disclosed(ready,order,restoredHashes(order,book,one),mask);
+}
+// Same bytes for the first comparison and a clean recovery. The latter
+// has no station secrets, previous opening or first machine's output.
+export function restoredHashes(order,book,one){
+  need(pin(order),'private challenge');
   const a=one.account,t=one.activity;
   const changes=book.changes.filter(c=>c.token===a.tokenId);
   const writers=changes.filter(c=>c.funded&&c.writerAtPriorEpoch&&
@@ -132,10 +161,10 @@ export function answer(rows,ready,book,one,mask){
     t.holderAtView===a.owner&&t.token===a.tokenId&&t.credit===a.Credit&&
     t.stake===a.Stake&&t.earnedDirect===a.Direct&&t.rewards===a.Rewards&&t.pending===a.Pending,
     'account, transfer, original post and balance must agree');
-  return disclosed(ready,order,{
+  return {
     book:hash('full',order,book),account:hash('one',order,one),
     activity:hash('activity',order,t,writers)
-  },mask);
+  };
 }
 export function reveal(rows,ready,local){
   const pos=mine(rows,ready);

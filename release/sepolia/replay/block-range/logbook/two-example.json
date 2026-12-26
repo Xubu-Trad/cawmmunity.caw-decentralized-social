@@ -1,0 +1,50 @@
+[
+  {
+    "sample": "example",
+    "profile": "example-paths",
+    "blocks": 12,
+    "receipts": 17,
+    "failed": 1,
+    "names": 2,
+    "posts": 2,
+    "originalAccountViews": 8,
+    "points": [
+      11,
+      12
+    ],
+    "writerTransferred": true,
+    "originalHistoryReferencesMatched": true,
+    "originalBodiesMatched": false,
+    "gasPayers": null,
+    "signatures": 0,
+    "networkPayerDifferentFromActor": null,
+    "recipientDifferentFromOriginalWriter": 0,
+    "differentCurrentHolderForEarlierRecipient": true,
+    "recoveredSelectedBalancesMatched": true,
+    "earlyOpeningRefused": true,
+    "swappedAnswersRefused": true,
+    "missingBlockOrReceiptRefused": true,
+    "storageRemovalRefusedAtBothHeights": true,
+    "wrongPinsRefused": 4,
+    "outsideImplementations": 2,
+    "recordersInterrupted": 2,
+    "receiptStyles": [
+      "block",
+      "single"
+    ],
+    "signedBodyRecordersInterrupted": 0,
+    "originalSlotsReusedAfterInterruption": true,
+    "damagedThenRepairedPagesMatched": true,
+    "privateAnswersAgreed": 2,
+    "outsideSelectionSent": false,
+    "localServersRunningAtRead": false,
+    "operators": 1,
+    "guestReboot": false,
+    "independentCustody": false,
+    "outageWitnessed": false,
+    "originAuthenticated": false,
+    "transactionReplay": false,
+    "signingEnabled": false,
+    "release": false
+  }
+]

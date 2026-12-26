@@ -28,7 +28,7 @@ async function capture(args){
   return JSON.parse(Buffer.concat(out));
 }
 const rnd=()=>randomBytes(32).toString('hex');
-function privateStep(args,input='',refuse=false){
+export function privateStep(args,input='',refuse=false){
   lastStage=args.slice(0,2).join(' ');
   const p=spawnSync(process.execPath,[launch,...args],{input,encoding:'utf8',
     env:{PATH:process.env.PATH},maxBuffer:16384,timeout:300000,killSignal:'SIGKILL'});
@@ -46,7 +46,8 @@ function privateStep(args,input='',refuse=false){
   return r;
 }
 
-async function exercise(sample,go,observer){
+export async function exercise(sample,go,observer,extraRead,readView,beforeArrival){
+  const mode=extraRead?'linked-practice':'practice';
   const temp=mkdtempDisposableSync(join(tmpdir(),'caw-two-stores-'));
   try{
     const h=(...x)=>join(temp.path,...x),newDir=(...x)=>{const d=h(...x);mkdirSync(d,{mode:0o700});return d};
@@ -71,11 +72,13 @@ async function exercise(sample,go,observer){
       h('w','headers'),h('w','proofs'),h('w','other'),h('w','parent'),n],{timeout:60000});
     assert.equal(g.status,0,'independent reference implementation');
     assert.equal(pin(h('w','ref')),pin(h('w','other')));
-    const inputs=d=>[...cfg(d),h(d,'round'),h(d,'ref'),h(d,'source','ordinary'),h(d,'receipt')];
-    const holder=(op,d,...extra)=>['holder',op,'practice',rev,d,h(d,'station'),...inputs(d),...extra];
+    const more={};
+    const inputs=d=>[...cfg(d),h(d,'round'),h(d,'ref'),h(d,'source','ordinary')];
+    const holder=(op,d,...extra)=>['holder',op,mode,rev,d,h(d,'station'),...inputs(d),
+      ...(more[d]??[h(d,'receipt')]),...extra];
     const pair=file=>sides.map(d=>h(d,'station',file+'.json'));
     const log=op=>[h('w',op+'.json'),h('w',op+'.pin')];
-    const witness=(op,...files)=>['witness',op,'practice',rev,w,n,h('w','round'),h('w','ref'),'1',...files];
+    const witness=(op,...files)=>['witness',op,mode,rev,w,n,h('w','round'),h('w','ref'),'1',...files];
     put(h('w','stop-id'),Buffer.from(rnd()));
     // A uses block receipt groups. B queries transaction by transaction from
     // a new listener. There is no lookup of a spelling during either capture.
@@ -89,13 +92,17 @@ async function exercise(sample,go,observer){
           assert(result.files===5&&!result.selectedNameRequested&&!stats.refused&&stats.storage>0);
           receiptRows.push([result.receipts,stats.receipts]);
         });
-        run(['seal',...inputs(d)]);
+        if(extraRead){
+          lastStage='separate block capture '+d;
+          more[d]=await extraRead.before(h,d,inputs(d));
+        }else run(['seal',...inputs(d),h(d,'receipt')]);
+        if(beforeArrival)await beforeArrival(h,d);
         privateStep(holder('arrive',d));
       }
       // A genuine reboot is mandatory in reopened mode. An extra station
       // cannot pass it by running the same commands in another process.
       const cold=newDir('no-reboot');
-      const coldArgs=op=>holder(op,'a').with(2,'reopened').with(5,cold);
+      const coldArgs=op=>holder(op,'a').with(2,extraRead?'linked-reopened':'reopened').with(5,cold);
       privateStep(coldArgs('arrive'));
       privateStep(coldArgs('restart'),'',true);
       assert(!existsSync(join(cold,'check-in.json')));
@@ -114,7 +121,7 @@ async function exercise(sample,go,observer){
     assert(!existsSync(h('a','station','opening.json')));
     // Simulate a damaged receipt reference at B. No spelling lookup before
     // the whole-book check and no frozen answer from just the other holder.
-    const b=h('b','receipt'),saved=readFileSync(b);
+    const b=extraRead?more.b[0]:h('b','receipt'),saved=readFileSync(b);
     writeFileSync(b,Buffer.from('changed'));
     privateStep(holder('hold','b',...log('challenge')),local,true);
     assert(!existsSync(h('b','station','selected')));
@@ -127,7 +134,8 @@ async function exercise(sample,go,observer){
     assert.equal(report.privateCommitmentsMatched,2);
     assert.equal(receiptRows[0][0],receiptRows[1][0]);
     assert.equal(receiptRows[1][0],receiptRows[1][1]);
-    return {sample:sample.name,blocks:sample.end,receipts:receiptRows[1][0],
+    const checked=extraRead?await extraRead.after(h,inputs,more):readView?await readView(h,inputs):{};
+    return {sample:sample.name,blocks:sample.end,receipts:receiptRows[1][0],...checked,
       blockReceiptReads:receiptRows[0][1],singleReceiptReads:receiptRows[1][1],
       holderDirectories:2,separateReplays:4,sameBootRefused:true,referenceReaders:2,sourceRunningAtLookup:false,
       earlyOpeningRefused:true,damagedBackupRefused:true,swappedAnswersRefused:true,

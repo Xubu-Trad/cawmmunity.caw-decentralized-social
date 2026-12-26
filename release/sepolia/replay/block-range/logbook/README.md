@@ -1,5 +1,25 @@
 # Can an ordinary archive recover a funded username?
 
+[Recognize a recovered history](RECOGNITION.md) · Compare dates, recurring holders and a remembered name offline. Find the first incomplete step without selecting a username.
+
+[Two damaged copies](JOINT.md) can sometimes recover the same funded history together. In the local example one lost its terminal proofs and the other lost the block and receipts for the second transfer. **Keep the solo failures.** A combined result cannot qualify as independent custody.
+
+[Try restoring after losing both stations](MIXED-RETURN.md) using either store on its own, without the prior answers or log.
+
+[Compare a full archive with several disjoint intervals](MIXED.md). Each holder can reopen their original responses and check both sides of a funded name transfer. Keep the reference list outside the archives.
+
+[Do different people have the blocks, receipts and final proofs?](COLUMNS.md) Each source can leave before the next is available. Keep just the completed five files and separate inputs for the offline restore. This route checks terminal state only.
+
+[Collect one interval at a time](SOURCES.md) from local services with different histories. Replace a failed service without sending it a name or asking it to reproduce older heights. The isolated installer keeps scratch files out of the reader. [WD-27 independently passed 218/218](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8086128530) at `f25f6f3d` before this collector was added.
+
+[Check five storage points across disjoint archives](INTERVALS.md). Follow one post through two transfers, the reCAW that paid the second holder and the recovery by a third. No Go or wallet is needed for this invented offline example.
+
+[Repair from two incomplete local disks](ROW-REPAIR.md) · Retain the private row order before a loss. Reassemble the original bytes offline and require the same receipt, then repeat the original reader checks.
+
+[Recover a 14-block Journal without Go](PHOTOS.md). Compare two different encodings, a missing photo and a damaged first copy. A reserve restores one picture. The other stays unavailable. This is an invented offline practice run.
+
+[Lost the reader machine?](REPLACEMENT.md) An optional private check can rebuild both recorded results from the original responses and small separately held values. The ordinary solo reader remains available without a witness.
+
 [Recover privately without a live peer](custody-witness.md#one-surviving-reader) or [compare two holders across an observed outage](custody-witness.md#two-holders-and-a-separate-witness). Both require a separately obtained starting reference. The two original local trials remain under one operator.
 
 [Recover from plain response files with networking off](custody-disk.md). A holder can ask for missing proof groups, finish either local format and reopen without a provider. The [six local comparisons](custody-disk.local.json) do not establish independent custody.
