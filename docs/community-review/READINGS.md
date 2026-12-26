@@ -1,6 +1,8 @@
 # What people tested, what they challenged and what remains open
 
-**26 December 2026 UTC.** [22 public records](readings.json) refer to different revisions. They connect [the 14 questions](round.json) to concrete examples without changing the candidate. This is a selected record of the discussion. It cannot establish identities, independence or consent. **All trial and permanent decisions are open.** A passing test does not give the person who ran it a deciding vote.
+**26 December 2026 UTC.** [24 public records](readings.json) refer to different revisions. They connect [the 14 questions](round.json) to concrete examples without changing the candidate. This is a selected record of the discussion. It cannot establish identities, independence or consent. **All trial and permanent decisions are open.** A passing test does not give the person who ran it a deciding vote.
+
+**Two later reports.** [WD-27 ran all 181 Node logbook tests](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8082650557) at `3877b7d4`. They passed offline. [The separate checkpoint run](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8082650167) at `ba3be7fc` recorded 157 passes and 11 failures because Go was unavailable. [The test lists differ by revision](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/2a2b2f807d38b79a7808f68ec17c93c6f55ba119/release/sepolia/replay/corroborate/REVIEW.md). Neither run demonstrates separately operated recovery. The logbook result predates [the source-loss rehearsal](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/6e8fdc70990086536f32f77c60643d34777c34f8/release/sepolia/replay/block-range/logbook/EXTEND.md). Its scope excludes private data, Go and browser tests. The missing-Go report prompted a stricter failure check and a setup guide. A prerequisite failure can never authenticate a checkpoint.
 
 ## Findings a decision needs to address
 
@@ -25,7 +27,7 @@ node readings.mjs --prior 22 c926ea6663e363c5cc615f4287b1f420f4bf2380781ab1f23c7
 node readings.mjs --urls
 ~~~
 
-The first check of the record on December 26 included a second read of all 22 GitHub issue and comment bodies. The in-memory JavaScript checks compared each public URL, handle, creation time and text hash. The three test groups included 20 expected refusals. The [aggregate](readings.checked.json) records the scope. The verifier alone does not visit GitHub, so **bodiesCompared** is zero without files.
+The first check of the record on December 26 included a second read of all 22 GitHub issue and comment bodies. The in-memory JavaScript checks compared each public URL, handle, creation time and text hash. The three test groups included 20 expected refusals. A second comparison re-read all 24 public objects, kept that 22-entry prefix and checked the two additions. The [aggregate](readings.checked.json) records this scope. The verifier alone does not visit GitHub, so **bodiesCompared** is zero without files.
 
 To confirm the text yourself, save the public REST JSON objects from the printed URLs in that order as 001.json, 002.json and so on in a private directory. Each record needs html_url, user.login, created_at and body. Exclude cookies, credentials and unrelated metadata. Use a local export or an ordinary public GET. Line endings become LF before hashing. Do not edit white space, including the final newline.
 

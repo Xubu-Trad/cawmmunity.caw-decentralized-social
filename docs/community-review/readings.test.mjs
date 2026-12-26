@@ -14,7 +14,7 @@ test('retain the earlier order and every view without counting votes',()=>{
     'trialAgreement','permanentAgreement','releaseAuthorized'])assert.equal(result[k],false);
 });
 test('an earlier understanding cannot be silently rewritten or promoted',()=>{
-  for(const change of [d=>d.events.reverse(),d=>d.events.splice(4,1),d=>d.events.pop(),
+  for(const change of [d=>d.events.reverse(),d=>d.events.splice(4,1),d=>d.events.splice(2),
     d=>d.events[0].by='other',d=>d.events[3].note+=' changed',d=>d.events[7].kind='support',
     d=>d.events[0].earlier=d.events[2].id,d=>d.events[1].rows.push('15'),
     d=>d.events[0].url=d.events[4].url,d=>d.events[4].url+='?vote=1',
@@ -35,5 +35,16 @@ test('independent record exports must match every author, time, URL and exact bo
     f=>f[3].html_url=f[4].html_url,f=>f[0].user.login='other']){
     const copy=structuredClone(files);change(copy);
     assert.throws(()=>inventory({data,files:copy}));
+  }
+});
+
+test('both appended reports are part of the new checkpoint, including the blocked result',()=>{
+  const current={count:24,head:'fb5c76a6d7f1779fb1e3f80d1cdb48ec0c111b96565949227737638404965aa3'};
+  assert(inventory({previous:current}).priorChecked);
+  for(const change of [d=>d.events.splice(23),d=>d.events[22].note='All checks passed.',
+    d=>d.events[23].rows.pop(),d=>d.events[23].earlier=null]){
+    const data=structuredClone(readings);
+    change(data);
+    assert.throws(()=>inventory({data,previous:current}));
   }
 });

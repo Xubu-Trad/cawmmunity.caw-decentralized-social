@@ -340,6 +340,37 @@
       "kind": "check",
       "earlier": 8055199954,
       "note": "24 Chromium screens and two changes during review at 26078d81. Identity display passed in that scope. Requests an explicit withdrawer in all cases. Later wording read only."
+    },
+    {
+      "id": 8082650167,
+      "by": "WD-27",
+      "at": "2026-12-26T02:39:08Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8082650167",
+      "sha256": "6b3cc03128dc3b53aec5add26ec09e56a0e7b09d61eba7c7e6c82a3ae34aa995",
+      "rows": [
+        "12",
+        "14"
+      ],
+      "kind": "check",
+      "earlier": null,
+      "note": "Checkpoint tests at ba3be7fc. WD-27 counted 157 passes and 11 missing Go failures out of 168. No short replay, historical restart, second reader result or live client test. Requests a dependency path and revision-specific counts."
+    },
+    {
+      "id": 8082650557,
+      "by": "WD-27",
+      "at": "2026-12-26T02:39:10Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8082650557",
+      "sha256": "8ebcea652726fd7e46e3aba92bffe49a220e800e4d2ee0b630796adfc9f88ad5",
+      "rows": [
+        "04",
+        "08",
+        "10",
+        "12",
+        "14"
+      ],
+      "kind": "check",
+      "earlier": 8079178032,
+      "note": "181 of 181 Node logbook tests at 3877b7d4, including reading model, splice and carry order. No Go, browser, private input drill or separately held ordinary history for this path."
     }
   ]
 }
