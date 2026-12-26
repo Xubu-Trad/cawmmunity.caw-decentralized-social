@@ -65,6 +65,8 @@ eels_read carrier_test.py "$RELAY" "$R04" "$t/replay" "$t/go"
 
 [r04.py](r04.py) pins both zip files, checks the outside manifest, preserves ordering across rollback and compares each of the 38 rows with the recorded receipts and selected EELS fields. Fifteen setup or case transactions and 23 mined post attempts are included. The three unmined submissions are excluded. The 304 comparison groups are the contributor's report. The table alone cannot independently establish the definitions or all contents of those groups. [Negative checks](carrier_test.py) alter row order, each gas value, identity, costs, recipients, duplicates, transport coverage and time.
 
+[Wallet change checks](WALLET-DELIVERY.md) now compare the reviewed authority and the fresh state before considering a retry. The same wallet address can point at different code or at a second target with identical code. Every result still requires a fresh check or another review.
+
 ## What would close the question?
 
 These tests share one custodian and a controlled chain state. They use a private local journal and a synthetic crash after persistence. They cannot establish two real operators, power-loss durability, independent availability, canonical inclusion, reorganization behavior, willingness to pay gas or community agreement. A live protocol would also need independently verified receipt and account state, a fresh authority and fee review, and a way to wait or stop without automatically choosing another payer. [Wallet opening state](METERING.md) is still incomplete. No public sending path is enabled.
