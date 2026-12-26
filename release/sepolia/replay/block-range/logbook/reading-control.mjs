@@ -21,7 +21,7 @@ export function reader(view,fn){
     focus(){this.focused=true}
   }
   const by=key=>nodes.get(key);
-  for(const k of ['scope','heading','locale','limit','view','record','pictures','list','gap','found','tools','find'])
+  for(const k of ['scope','heading','locale','limit','view','record','coverage','pictures','list','gap','found','tools','find'])
     new Element('div').id=k;
   by('view').content={textContent:encode(view).toString('base64')};
   const documentValue={documentElement:{},getElementById:by,createElement:k=>new Element(k)};

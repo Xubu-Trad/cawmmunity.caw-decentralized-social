@@ -99,7 +99,7 @@ cawmmunity.caw</div><button id="locale" type="button">日本語</button></div>
 <main><aside id="record"></aside><section>
 <div class="bar"><nav id="tools"></nav><span id="found" role="status"></span></div>
 <input type="search" id="find" maxlength="512" autocomplete="off" spellcheck="false" autocapitalize="none">
-<div id="pictures" hidden></div><div id="list"></div></section></main></div>
+<div id="coverage" hidden></div><div id="pictures" hidden></div><div id="list"></div></section></main></div>
 <template id="view">${content.toString('base64')}</template>
 <script>${script}</script></body></html>`);
 }

@@ -1,5 +1,19 @@
 # Read the recovered Journal offline
 
+## What is missing from your copy?
+
+Open **Check saved references**. Paste up to 32 complete `caw1` references, one per line. Compare the program, block and post together. Repeated lines count once. A changed segment fails the match. An invalid line cancels the entire check. The page clears the input on submission and lists line numbers without echoing the links. Use Clear to start over. This comparison makes no request to a provider.
+
+A miss means this particular local selection cannot establish that reference. You may have opened a different name, a different history or only an earlier prefix. It does **not** establish deletion. A picture missing from several posts counts once per digest. A missing reply parent and an unchecked link have separate counts. Keep the original writer, the holder when the action happened, the recipient and the last proved holder separate when reporting a result.
+
+For the [14-block picture exercise](PHOTOS.md), remove a picture only from a disposable copy. Try one present reference twice, one from a different post and one with a changed last digit. Check the displayed counts in English and Japanese. Repeat with the [held intervals](INTERVALS.md) and with only the earlier files in the [interruption exercise](PAST.md). Never upload saved references, personal pages or clipboard contents to a public issue.
+
+~~~bash
+node --test reading-gaps.test.mjs
+# On Linux with the pinned Playwright engines, only synthetic inputs
+unshare -rn bash -ec 'ip link set lo up; exec python3 -B past-browser.py'
+~~~
+
 [Returning after an absence](RECOGNITION.md) · Compare trial block times, follow a returning address through separate holding periods and check a spelling locally. The browser steps below now also check those controls.
 
 [Check five storage points across disjoint archives](INTERVALS.md). Follow one post through two transfers, the reCAW that paid the second holder and the recovery by a third. No Go or wallet is needed for this invented offline example.

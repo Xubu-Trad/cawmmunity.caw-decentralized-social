@@ -113,6 +113,28 @@ def check(width, browser, files, engine, output):
     page.locator("#find").fill("灯")
     assert page.locator("#list article").count() == 2
     ref = view["posts"][-1]["bookmark"]
+    page.locator("#coverage summary").click()
+    saved = page.locator("#saved-links")
+    assert "Unmatched pictures in local copies 2 / 2" in page.locator("#loss-count").inner_text()
+    wrong = ref.replace(ref.split("/")[2], MARK)
+    saved.fill(ref + "\n" + wrong + "\n" + ref)
+    page.locator("#compare-links").focus()
+    page.keyboard.press("Enter")
+    assert saved.input_value() == ""
+    assert "1 of 2 unique references matched · no match on lines 2" in page.locator("#checked-links").inner_text()
+    assert page.locator("#coverage").get_by_text("Line 1 · post 1", exact=True).count() == 1
+    assert wrong not in page.locator("#coverage").inner_text()
+    fits()
+    shoot("references")
+    saved.fill("https://example.invalid/" + ref)
+    assert not page.locator("#checked-links").inner_text()
+    page.locator("#compare-links").click()
+    assert "No lines checked" in page.locator("#checked-links").inner_text()
+    saved.fill(ref)
+    page.locator("#compare-links").click()
+    page.locator("#coverage").get_by_text("Line 1 · post 1", exact=True).click()
+    assert page.locator("#card-1:focus").count() == 1 and page.locator("#list article").count() == 1
+    page.locator("#posts").click()
     page.locator("#find").fill(ref)
     assert page.locator("#list article").count() == 1 and page.locator("#card-1").is_visible()
     page.locator("#find").fill(ref.replace(ref.split("/")[2], MARK))
@@ -144,6 +166,7 @@ def check(width, browser, files, engine, output):
     page.locator("#picture-result", has_text="1 skipped").wait_for()
     page.locator("#photo-reserve").set_input_files([packet, packet, invalid])
     page.locator("#picture-result", has_text="1 on reserve only").wait_for()
+    assert "Unmatched pictures in local copies 1 / 2" in page.locator("#loss-count").text_content()
     assert "2 skipped" in page.locator("#picture-result").inner_text()
     assert not page.locator("#list img").count()
     assert "untrusted.jpg" not in page.locator("body").inner_text()
@@ -206,6 +229,13 @@ def check(width, browser, files, engine, output):
     assert page.locator(".warn").count() == 1
     assert "↳ 0x" in page.locator("#list").inner_text()
     assert other["posts"][0]["reference"] == "unchecked"
+    page.locator("#coverage summary").click()
+    assert "missing parents 0 · unchecked replies 1" in page.locator("#loss-count").inner_text()
+    page.locator("#saved-links").fill(other["posts"][0]["bookmark"])
+    page.locator("#locale").click()
+    assert page.locator("#saved-links").input_value() == ""
+    assert "返信先未照合 1" in page.locator("#loss-count").text_content()
+    page.locator("#locale").click()
     assert page.locator(".body[dir=auto]").count() == 2
     page.set_viewport_size({"width": 844 if width == 390 else 390, "height": 560})
     fits()
@@ -215,6 +245,8 @@ def check(width, browser, files, engine, output):
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Enable assertions")
     folder = Path(sys.argv[1])
     output = Path(sys.argv[2]) if len(sys.argv) == 3 else None
     if output:

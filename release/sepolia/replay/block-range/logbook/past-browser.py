@@ -14,7 +14,7 @@ def check(width, browser, files, engine):
                               reduced_motion="reduce", offline=engine != "webkit", service_workers="block")
     # WebKit's simulated offline mode also blocks file: navigation.
     # Launch inside an isolated namespace and block HTTP independently.
-    ctx.route(re.compile(r"(?i)^https?://"), lambda route: route.abort())
+    ctx.route(re.compile(r"^https?://", re.IGNORECASE), lambda route: route.abort())
     page = ctx.new_page()
     blocked, errors = [], []
     page.set_default_timeout(15000)
@@ -49,6 +49,18 @@ def check(width, browser, files, engine):
                     holder = "ブロック11時点の保有者" if ja else "Holder at block 11"
                 else:
                     holder = "復元時の保有者" if ja else "Holder at recovery"
+                page.locator("#coverage summary").click()
+                saved = page.locator("#saved-links")
+                exact = page.locator("#list .info .mono").nth(1).text_content()
+                assert exact.startswith("caw1/")
+                saved.fill(exact + "\n" + exact[:-2] + ("01" if exact[-2:] == "00" else "00"))
+                page.locator("#compare-links").click()
+                state = page.locator("#checked-links").inner_text()
+                assert ("一致した参照 1 / 2" if ja else "1 of 2 unique references matched") in state
+                assert (("過去の履歴のみ" if ja else "earlier history only") in state) == past
+                assert saved.input_value() == ""
+                fits()
+                page.locator("#coverage summary").click()
                 assert holder in page.locator("#list").inner_text()
                 assert ("投稿時の執筆者" if ja else "Original writer") in page.locator("#list").inner_text()
                 fits()

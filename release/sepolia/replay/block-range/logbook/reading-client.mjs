@@ -172,7 +172,97 @@ export function paint(journalJPEG,keccak){
     if(!photos.has(hash))throw Error();
     return {hash,raw};
   }
+  // Always compare the complete tuple, regardless of the current page,
+  // search text or language. Never turn a pasted reference into a URL.
+  const exact=new Map(data.posts.map(p=>[p.bookmark,p]));
+  const pointer=/^caw1\/[0-9a-f]{64}\/0x[0-9a-f]{64}\/0x[0-9a-f]{64}$/;
+  const issues=data.posts.filter(p=>p.reference==='missing'||p.reference==='unchecked');
+  const absent=h=>!copies.get('first')?.has(h)&&!copies.get('reserve')?.has(h);
+  function coverage(){
+    const box=byId('coverage');
+    box.hidden=tab!=='posts';box.replaceChildren();
+    if(box.hidden)return;
+    const note=el('details','crosscheck');
+    const top=el('summary'),numbers=el('span','totals');
+    const report=el('div','reference-list');
+    const tip=el('p','muted',t(
+      'Only this local copy is checked. A missing match can mean a different history, a different selection or a lost reference.',
+      '手元のデータのみを照合します。一致しない場合は、履歴や選択範囲が異なるか、参照先が失われている可能性があります。'));
+    const inbox=el('textarea');inbox.id='saved-links';inbox.rows=2;
+    inbox.maxLength=6656;inbox.dir='ltr';inbox.spellcheck=false;
+    for(const a of ['autocomplete','autocorrect','autocapitalize'])inbox.setAttribute(a,'off');
+    inbox.setAttribute('translate','no');
+    const label=el('label','',t('Saved references · one per line, up to 32','保存した参照 · 1行に1件、最大32件'));
+    label.htmlFor=inbox.id;
+    const result=el('div','ref-state');result.id='checked-links';
+    result.setAttribute('role','status');
+    const matches=el('div','reference-list');
+    function clear(){result.replaceChildren();matches.replaceChildren()}
+    inbox.addEventListener('input',clear);
+    function open(row,label){return button(label,()=>showPost(row.id),'link')}
+    const compare=button(t('Check on this device','この端末で照合'),()=>{
+      const text=inbox.value;
+      inbox.value='';clear();
+      // Invalid input, excessive counts or partial pastes invalidate the
+      // batch. Results contain line numbers and post numbers only.
+      const rows=text.length<6656?text.trim().split(/\r?\n/).map(s=>s.trim()):[];
+      if(!rows.length||rows.length>32||!rows.every(s=>pointer.test(s))){
+        result.textContent=t('Use complete caw1 references only. No lines checked.',
+          '完全なcaw1参照を入力してください。照合は行われませんでした。');return;
+      }
+      const unique=new Set(),missing=[];
+      for(const [i,row] of rows.entries()){
+        if(unique.has(row))continue;
+        unique.add(row);
+        const hit=exact.get(row);
+        if(!hit)missing.push(i+1);
+        else matches.append(open(hit,t('Line '+(i+1)+' · post '+hit.sequence,
+          (i+1)+'行目 · 投稿 '+hit.sequence)));
+      }
+      result.textContent=t((unique.size-missing.length)+' of '+unique.size+' unique references matched',
+        '一致した参照 '+(unique.size-missing.length)+' / '+unique.size+'件（重複を除く）')+
+        (missing.length?t(' · no match on lines ',' · 一致なし（行） ')+missing.join(', '):'')+
+        (past?t(' · earlier history only',' · 過去の履歴のみ'):'');
+    });
+    compare.id='compare-links';
+    const reset=button(t('Clear','消去'),()=>{inbox.value='';clear();inbox.focus()},'link');
+    reset.id='clear-links';
+    top.append(el('span','',t('Check saved references','保存した参照の照合')),numbers);
+    const row=el('div','ref-actions');row.append(compare,reset);
+    note.append(top,tip,report,label,inbox,row,result,matches);
+    note.addEventListener('toggle',()=>{if(!note.open){inbox.value='';clear()}});
+    box.append(note);
+    function inventory(){
+      report.replaceChildren();
+      const absentCount=Array.from(photos).filter(absent).length;
+      const lost=issues.filter(p=>p.reference==='missing').length;
+      const other=issues.length-lost;
+      numbers.textContent=past?t('Through block '+data.blocks+' only','ブロック'+data.blocks+'まで'):
+        lost||other||absentCount?t('Review gaps','未確認の項目あり'):t('Through block '+data.blocks,'ブロック'+data.blocks+'まで');
+      const count=el('p','muted',t(
+        'Unmatched pictures in local copies '+absentCount+' / '+photos.size+
+          ' · missing parents '+lost+' · unchecked replies '+other,
+        '手元のコピーで未確認の画像 '+absentCount+' / '+photos.size+
+          '枚 · 返信元なし '+lost+'件 · 返信先未照合 '+other+'件'));
+      count.id='loss-count';report.append(count);
+      const affected=data.posts.filter(p=>p.photo&&absent(p.photo)||p.reference==='missing'||p.reference==='unchecked');
+      // Keep the view bounded. The full counts above include every visible
+      // row, even when the user has searched for a different post.
+      for(const p of affected.slice(0,12)){
+        const reason=[];
+        if(p.photo&&absent(p.photo))reason.push(t('picture','画像'));
+        if(p.reference==='missing')reason.push(t('missing parent','返信元なし'));
+        if(p.reference==='unchecked')reason.push(t('unchecked reply','返信先未照合'));
+        report.append(open(p,t('Post ','投稿 ')+p.sequence+' · '+reason.join(' / ')));
+      }
+      if(affected.length>12)report.append(el('p','muted',t('Showing the first 12 affected posts.',
+        '該当する投稿のうち最初の12件を表示しています。')));
+    }
+    inventory();
+    return inventory;
+  }
   function localCopies(){
+    const refreshCoverage=coverage();
     pending++;
     const box=byId('pictures');
     box.hidden=tab!=='posts'||!photos.size;box.replaceChildren();
@@ -185,6 +275,7 @@ export function paint(journalJPEG,keccak){
     const status=el('span','muted');status.id='picture-result';status.setAttribute('role','status');
     const epoch={first:0,reserve:0};
     function counts(){
+      refreshCoverage();
       let first=0,reserve=0;
       for(const h of photos){
         if(copies.get('first')?.has(h))first++;

@@ -118,3 +118,16 @@ input:disabled+label,.media button:disabled{opacity:.68;cursor:wait}
 .wallet .mono{white-space:normal;word-break:break-all}
 .alias{font-weight:650}
 :where(.recognize,.meta) .link:hover{background:#113023}
+
+.crosscheck{border-block:1px solid var(--line);margin:.35rem 0 1rem;padding:.22rem .08rem}
+.crosscheck[open]{border:1px solid var(--faint);border-radius:.7rem;background:var(--glass);padding:.33rem 1rem 1rem}
+.crosscheck summary{font-weight:620;line-height:1.5;padding:.6rem .1rem;min-height:44px}
+.crosscheck .totals{display:inline-block;margin-inline-start:.65rem;font-size:.8rem;letter-spacing:.02em;font-weight:500;color:var(--pale)}
+.ref-actions,.reference-list{display:flex;flex-wrap:wrap;gap:.2rem .9rem;align-items:center}
+.reference-list p{flex:1 0 100%;padding-block:.45rem}
+.reference-list .link{margin:0;text-align:start;max-width:100%;white-space:normal}
+.crosscheck label{display:block;color:var(--ink);font-weight:560;font-size:.94rem;margin-block:.85rem .35rem}
+.crosscheck textarea{display:block;width:100%;max-width:100%;padding:.7rem;margin-bottom:.8rem;background:#050c0f;color:var(--ink);border:1px solid var(--faint);border-radius:.4rem;resize:vertical;font:1rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+.crosscheck textarea:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.crosscheck button{min-height:44px}
+.ref-state:not(:empty){margin-top:.7rem;font-size:.95rem;color:#e9ffe9;overflow-wrap:anywhere}
