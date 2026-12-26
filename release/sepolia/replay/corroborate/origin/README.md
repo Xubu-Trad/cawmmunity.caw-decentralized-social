@@ -1,5 +1,7 @@
 # A second way to find the starting checkpoint
 
+[Compare a separately retained outside history](OUTSIDE.md). Check both block and state roots from before the cutoff through the new reservation. Every extra observation can stop the comparison. External capture is open.
+
 [Verify a later state from the earlier holder root using three files](HOLDER.md). The short reader and full 13-checkpoint reader reached the same execution block. Both records are historical. Independent starting trust remains open.
 
 This is a read-only Sepolia experiment. It does not start from a root suggested by a CAW archive. Its result is relative to the operator's own choice of sources and local time. It does not prove that the sources are run independently, and does not settle [weak subjectivity](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/weak-subjectivity/).

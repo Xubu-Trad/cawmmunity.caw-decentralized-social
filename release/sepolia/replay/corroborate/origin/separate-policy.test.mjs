@@ -266,6 +266,12 @@ test('the archive must follow both offline confirmations at the stated uncertain
   assert.throws(()=>split(withLines.with(42,withLines[36])));
   const full=withLines.with(1,'payload-starts').toSpliced(43,0,'el-a',id(52),'el-b',id(53));
   assert.equal(split(full).data.length,44);
+  const extra=full.with(1,'outside-starts').toSpliced(47,0,'prior-file',id(54),'full-file',id(55));
+  assert.equal(split(extra).data.length,48);
+  assert.equal(split(extra.with(0,'historical')).live,false);
+  assert.throws(()=>split(extra.with(1,'payload-starts')));
+  assert.throws(()=>split(full.with(1,'outside-starts')));
+  assert.throws(()=>split(extra.with(50,extra[48])));
   assert.equal(split(full.with(0,'historical')).live,false);
   assert.throws(()=>split(full.with(1,'parent-starts')));
   assert.throws(()=>split(withLines.with(1,'payload-starts')));

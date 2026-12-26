@@ -22,10 +22,10 @@ const word=p=>typeof p==='string'&&p.length>0&&p.length<4096&&p!=='-';
 export function split(args){
   const [scope,kind,margin,...all]=args;
   const live=scope==='current';
-  assert((live||scope==='historical')&&['two-clients','local-pair','two-starts','cold-starts','parent-starts','payload-starts','control','trace'].includes(kind)&&
-    (!live||kind==='two-clients'||kind==='local-pair'||kind==='two-starts'||kind==='cold-starts'||kind==='parent-starts'||kind==='payload-starts')&&/^[1-9][0-9]?$/.test(margin)&&Number(margin)<=60,
+  assert((live||scope==='historical')&&['two-clients','local-pair','two-starts','cold-starts','parent-starts','payload-starts','outside-starts','control','trace'].includes(kind)&&
+    (!live||kind==='two-clients'||kind==='local-pair'||kind==='two-starts'||kind==='cold-starts'||kind==='parent-starts'||kind==='payload-starts'||kind==='outside-starts')&&/^[1-9][0-9]?$/.test(margin)&&Number(margin)<=60,
     'current comparisons require two outside observations');
-  const count=kind==='trace'?0:kind==='two-clients'?16:kind==='payload-starts'?44:kind==='parent-starts'?40:kind==='cold-starts'?36:kind==='two-starts'?24:10;
+  const count=kind==='trace'?0:kind==='two-clients'?16:kind==='outside-starts'?48:kind==='payload-starts'?44:kind==='parent-starts'?40:kind==='cold-starts'?36:kind==='two-starts'?24:10;
   const data=all.splice(0,count);
   assert(data.length===count&&all.shift()==='earlier','outside arguments');
   const [peer,ps,time,short,ss,history,hs,marker,...steps]=all;
@@ -144,7 +144,8 @@ export function finish(prior,latest,early,begin,end,live,error,expected){
 export async function run(args){
   const a=split(args),began=clock(),{error,live}=a;
   assert(Object.values(networkInterfaces()).flat().every(i=>i.internal),'offline only');
-  const early=a.mode==='trace'?null:(a.mode==='parent-starts'||a.mode==='payload-starts')?
+  const external=a.mode==='outside-starts',execution=external||a.mode==='payload-starts';
+  const early=a.mode==='trace'?null:(a.mode==='parent-starts'||execution)?
     await (await import('./parent-held.mjs')).withParents(a,began):
     a.mode==='cold-starts'?
     await (await import('./cold-starts.mjs')).beforeArchive(a,began):
@@ -152,8 +153,9 @@ export async function run(args){
     await (await import('./separate-starts.mjs')).outsideStarts(a.data,error,began,live):
     a.mode==='local-pair'?
     await (await import('./local-entry.mjs')).outsidePair(a.data,error,began,live):await shortPath(a,began);
-  if(a.mode==='payload-starts')assert(early?.executionLine?.retained===3,'both execution walks required');
-  if(a.mode==='parent-starts'||a.mode==='payload-starts')assert(early?.mode==='cold-starts'&&early.parentLine&&
+  if(external)assert(early?.outsideLine?.entries>=6,'missing outside line');
+  if(execution)assert(early?.executionLine?.retained===3,'both execution walks required');
+  if(a.mode==='parent-starts'||execution)assert(early?.mode==='cold-starts'&&early.parentLine&&
     early.parentLine.retainedPoints===6,'both parent lines required');
   if(early)assert(early.tip.slot===a.expected.slot&&early.tip.root===a.expected.root,
     'recent samples reject the target before archive access');
@@ -197,6 +199,7 @@ export async function run(args){
     hash:latest.header,stateRoot:latest.stateRoot,
     recentStartingSlot:early?.point.slot??null,earlierSignature:early?.tip.signatureSlot??null,
     ...(early?.executionLine?{executionLine:early.executionLine,executionReplayed:false}:{}),
+    ...(external?{outsideLine:early.outsideLine}:{}),
     ...(early?.parentLine?{parentLine:early.parentLine}:{}),
     ...(early?.mode==='cold-starts'?{bothReopened:true,lastComparison:early.at}:{}),
     ...(a.mode==='two-starts'||early?.mode==='cold-starts'?{reportedCutoff:early.cut,retainedStarts:early.paths}:{}),

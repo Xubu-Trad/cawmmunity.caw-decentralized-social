@@ -1,5 +1,7 @@
 # Could the same three execution stops hide a different middle?
 
+[Compare a separately retained outside history](OUTSIDE.md). Check both block and state roots from before the cutoff through the new reservation. Every extra observation can stop the comparison. External capture is open.
+
 [Two starting records](SEPARATE.md) · [Restart procedure](COLD-STARTS.md) · [Six consensus stops](PARENTS.md) · [Execution check](payload-line.mjs) · [Controls](payload-line.test.mjs)
 
 **Extra rejection check on Sepolia. External run open.** This exercise checks an ordinary execution header at every block height between three observations. It needs no username, account, transaction list or storage lookup during the walk. It cannot establish control of a client, identify a witness or authenticate a first root. It supplies no evidence of a CAW deployment.
