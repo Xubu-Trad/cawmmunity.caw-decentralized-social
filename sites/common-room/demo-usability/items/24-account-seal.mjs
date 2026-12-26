@@ -31,7 +31,7 @@ export default {
     const face = document.createElement('span');
     face.className = 'demo-me';
     face.innerHTML = avatar(me);
-    crystal.append(face);
+    crystal.parentElement.append(face);
     const box = document.createElement('div');
     box.className = 'demo-account';
     box.innerHTML = '<span class="demo-account-name" translate="no">@' + escape(me.name) + '</span>' +
@@ -58,9 +58,13 @@ export default {
   append: [{
     file: 'reading.css',
     text: [
-      '#seal summary .crystal{position:relative}',
-      '#seal .demo-me{position:absolute;inset:12%;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:#0b1a12;box-shadow:0 0 0 2px #3ee07a}',
-      '#seal .demo-me .portrait{inline-size:100%!important;block-size:100%!important;margin:0!important;border-radius:50%;object-fit:cover;display:grid;place-items:center;font:700 1.05rem system-ui,sans-serif;color:#eafff1;background:none;border:0}',
+      // The seal's crystal has its own glint layers on top, so the picture
+      // covers the whole round button and the crystal is hidden (it keeps
+      // its space, so nothing in the header moves).
+      'html #seal[data-demo-me] > summary{position:relative}',
+      'html #seal[data-demo-me] > summary .crystal{visibility:hidden!important}',
+      'html #seal > summary > .demo-me{position:absolute!important;inset:2px!important;z-index:5;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:#0b1a12;box-shadow:0 0 0 2px #3ee07a;pointer-events:none}',
+      '#seal .demo-me .portrait{inline-size:100%!important;block-size:100%!important;margin:0!important;border-radius:50%;object-fit:cover;display:grid;place-items:center;font:700 1.2rem system-ui,sans-serif;color:#eafff1;background:none;border:0}',
       '#seal .demo-account{display:grid;gap:.15rem;padding:.35rem .25rem .6rem;margin-block-end:.4rem;border-block-end:1px solid currentColor;border-color:color-mix(in srgb,currentColor 25%,transparent)}',
       '#seal .demo-account-name{font:700 .95rem system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:none;letter-spacing:normal;padding:.2rem .5rem}',
       '#seal .demo-account-warn{margin:.2rem .5rem;font-size:.8rem;opacity:.85}',
