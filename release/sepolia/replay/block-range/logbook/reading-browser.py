@@ -20,7 +20,7 @@ def check(width, browser, files, engine, output):
                               reduced_motion="reduce", offline=engine != "webkit", service_workers="block")
     # WebKit's simulated offline mode also blocks file: navigation.
     # Launch inside an isolated namespace and block HTTP independently.
-    ctx.route(re.compile(r"(?i)^https?://"), lambda route: route.abort())
+    ctx.route(re.compile(r"^https?://", re.IGNORECASE), lambda route: route.abort())
     page = ctx.new_page()
     blocked, errors = [], []
     page.set_default_timeout(15000)
@@ -34,8 +34,13 @@ def check(width, browser, files, engine, output):
         assert not errors and not blocked, (errors, blocked)
 
     def shoot(tag):
-        if output:
-            page.screenshot(path=output / f"{engine}-{width}-{tag}.png")
+        # Playwright's WebKit screenshot synchronizer injects a style node,
+        # even with the caret left alone. Never relax CSP or ignore errors.
+        if output and engine != "webkit":
+            # Playwright's default caret hiding can insert an inline stylesheet.
+            # Keep the page policy intact and capture it exactly as the reader sees it.
+            page.screenshot(path=output / f"{engine}-{width}-{tag}.png", caret="initial")
+            fits()
 
     def open_page(name):
         p = files / (name + ".html")
@@ -214,6 +219,8 @@ if __name__ == "__main__":
     output = Path(sys.argv[2]) if len(sys.argv) == 3 else None
     if output:
         output.mkdir(mode=0o700, exist_ok=True)
+        if "webkit" in os.getenv("ENGINES", "chromium webkit").split():
+            print("WebKit interactions only. Use Chromium for captures under the strict policy.", flush=True)
     with sync_playwright() as pl:
         for engine in os.getenv("ENGINES", "chromium webkit").split():
             for width in (390, 820, 1440):

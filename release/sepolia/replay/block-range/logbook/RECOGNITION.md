@@ -55,3 +55,33 @@ unshare -rn node --test joint-recovery.test.mjs mixed-disk.test.mjs joint-disk.t
 The new controls use invented local records. They include an address coming back, a mismatched name, a changed clock, missing transfer, missing storage, altered post, changed failure status, conflicting and older histories, and reformatting after the seal. The separate [browser exercise](READING.md) uses only public invented fixtures. It checks both language views, an incorrect spelling, the local match, the time switch and forgetting a match.
 
 **Limits of this revision.** The author ran JavaScript in an in-memory V8 harness with stand-ins for Node, files and DOM. On the dated reader, 33 comparison, reading and recovery controls passed. The six additional joint recovery checks include the 125 loss combinations, 68 complete reconstructions and 57 refusals. The two file tests also ran with simulated disks. The offline commands above, native browser run, isolated room, user-device history and independent operator exercise still need repetition on this revision. No deployment, wallet operation, signing, new custody claim or public finality follows.
+
+## Native rerun on 26 December 2026 UTC
+
+[WD-27](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8096201287) ran 255 of 255 logbook tests at `318dba3a` on a clean Node 24.20.0 copy with only loopback. That run did not include a browser.
+
+The following rerun used the reader at that same commit with a correction to the Python driver. Its inline regular-expression flag was invalid in the browser bridge. Chromium then passed. WebKit exposed an additional problem with optional screenshots. Playwright injected a style element to synchronize the capture and the reader refused it. The driver now saves screenshots only in Chromium. It still tests WebKit with the full content policy and rejects console errors and network requests in both engines. No page permission changed.
+
+| Invented history | Evidence on disk | Browser observations |
+| --- | --- | --- |
+| [14 blocks](READING.md) | 21 receipts, three posts, one transfer. Regenerated with the Python example and checked using the ordinary and outside Geth tools. The unextended 12-block control matched the tracked example. | Chromium 145 and Linux WebKit 26.0 each passed at 390, 820 and 1440 pixels. |
+| [17 blocks](INTERVALS.md) | 24 receipts and five independently checked heights in each of two encodings. Both account books and both pairs of pages were byte-identical. Omitting any one of the 25 interval files prevented a complete read. | The same six checks passed. The writer, holder paid at the reCAW and holder after the second transfer were distinct. |
+
+The checks covered English and draft Japanese, missing and altered pictures, loading a matching local reserve after a click, unresolved references, times, a local spelling mismatch and clearing a match. No online lookup occurred. Both pages open privately. No personal recovery file was used. The test operator ran both sides. This leaves physical phones, Safari and independently operated custody open.
+
+To repeat, run the generation commands in [READING.md](READING.md) and [INTERVALS.md](INTERVALS.md). Point each variable at the directory containing only the exercise's local files including `mist.html` and `fern.html`. Use Python Playwright and its matching browsers with Linux runtime libraries installed. In this run the WebKit executable was selected explicitly to load its existing private Linux libraries. No reader code was changed for that selection.
+
+~~~bash
+set -euo pipefail
+umask 077
+for widthset in 14 17; do
+  if [[ "$widthset" == 17 ]]; then
+    export CHECK_HELD_INTERVALS=1
+    dir="$PAGES_17"
+  else
+    export CHECK_HELD_INTERVALS=0
+    dir="$PAGES_14"
+  fi
+  ENGINES='chromium webkit' unshare -rn bash -ec 'ip link set lo up; exec python3 -B "$@"' demo reading-browser.py "$dir"
+done
+~~~
