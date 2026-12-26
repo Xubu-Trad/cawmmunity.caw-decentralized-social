@@ -1,6 +1,6 @@
 # Journal usability demo (optional)
 
-A tester's notes from using the public Journal, turned into thirteen small, separate changes. Each one is its own file in `items/` and its own commit, so you can take any of them, change them, or ignore them all.
+A tester's notes from using the public Journal, turned into fifteen small, separate changes. Each one is its own file in `items/` and its own commit, so you can take any of them, change them, or ignore them all.
 
 The edits are applied to an already built Reading 17.3 pair, because the release builder layers frozen inputs. If you adopt one, please port it to the reviewed source (`night-watch/desk.js`, `night-watch/journal.js`, `access/messages/*.json` and so on). These are demo patches, not a release.
 
@@ -18,6 +18,8 @@ The edits are applied to an already built Reading 17.3 pair, because the release
 | `preview-by-send` | Preview sat in its own row under the composer, next to Cancel | Preview sits right before Post / Reply; the pair wraps together on narrow screens |
 | `cancel-to-close` | A lone Cancel under the composer was easy to hit by mistake | Cancel is dropped; the dialog's top-right close button does the same and is named "Cancel" while the composer is open (the draft stays in the tab either way) |
 | `recaw-mark` | On a profile, reCAWed posts looked like the person's own | A post by someone else on a profile shows "↻ @name · reCAW" |
+| `journal-tabs` | "General" opened the board page without the Journal tabs, and "Samples" showed only its own sample tabs, so there was no tab back to Latest | The Journal tabs stay on General and above the sample tabs (Following / My profile are not shown on the sample pages) |
+| `steady-header` | Pressing "Simple" moved the header controls: the label changed width, a light/dark button appeared, and the site menu took `margin-inline-start:auto` | Light/dark keeps its slot (invisible until simple mode), the toggle always says "Simple" with a ring and `aria-pressed` when on, and the menu no longer pushes the controls |
 | `guest-actions` | Signed out, Like / reCAW looked like buttons but did nothing | Links to sign-in (or profile) with a short reason (en and ja only) |
 
 Translation was checked for real by the tester in Chrome on Windows (an English post, Download, then translated). Edge was not checked.
