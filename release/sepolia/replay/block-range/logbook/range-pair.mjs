@@ -13,7 +13,7 @@ export function fields(x,names){
 }
 
 export function context(mode,revision,height,round,ref){
-  need(['practice','reopened'].includes(mode)&&/^[a-f0-9]{40}$/.test(revision)&&
+  need(['practice','reopened','linked-practice','linked-reopened'].includes(mode)&&/^[a-f0-9]{40}$/.test(revision)&&
     !/^0+$/.test(revision)&&uint(height,5,4096),'software and height');
   distinct([round,ref]);
   return hash('plan',mode,revision,height,round,ref);
@@ -28,7 +28,8 @@ export function attend(plan,who,seal,secret,boot){
 }
 export function reopen(plan,who,seal,secret,boot,current,mode){
   const arrival=attend(plan,who,seal,secret,boot);
-  need(pin(current)&&(mode==='practice'||(mode==='reopened'&&current!==boot)),'same boot');
+  need(pin(current)&&(['practice','linked-practice'].includes(mode)||
+    (['reopened','linked-reopened'].includes(mode)&&current!==boot)),'same boot');
   return {type:'ready',arrival,check:hash('ready',arrival,seal,secret,current)};
 }
 

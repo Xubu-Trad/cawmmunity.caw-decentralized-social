@@ -2,6 +2,7 @@
 Requires Linux with working unprivileged namespaces, a trusted checkout and a
 private, empty result directory. A selected spelling enters by stdin only.
 """
+import hashlib
 import os
 from pathlib import Path
 import resource
@@ -41,8 +42,26 @@ def private(value, directory=False):
     return p
 
 
-def run(mode, height, parent, programs, round_file, outside, archive, receipt, output):
-    need(sys.platform == "linux" and mode in ("check", "all", "one"))
+def check_helper(path, expected, source, out):
+    # Holder-built, read-only helper, with its digest held apart from the
+    # data supplier. A digest supplied by the archive has no authority.
+    binary = Path(path)
+    need(binary.is_absolute() and str(binary.resolve(strict=True)) == path)
+    s = binary.lstat()
+    need(stat.S_ISREG(s.st_mode) and stat.S_IMODE(s.st_mode) in (0o500, 0o700)
+         and s.st_uid == os.geteuid() and s.st_nlink == 1 and 0 < s.st_size < (64 << 20))
+    need(source not in binary.parents and out not in binary.parents)
+    digest = hashlib.sha256(binary.read_bytes()).hexdigest().encode("ascii")
+    need(expected.read_bytes() in (digest, digest + b"\n"))
+    return binary
+
+
+def run(mode, height, parent, programs, round_file, outside, archive, receipt, output, *side):
+    linked = mode.startswith("linked-")
+    if linked:
+        mode = mode[7:]
+    need(len(side) == (3 if linked else 0))
+    need(sys.platform == "linux" and (mode in ("check", "all", "one") or (mode == "seal" and linked)))
     os.umask(0o077)
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     box, node = shutil.which("bwrap"), shutil.which("node")
@@ -52,15 +71,29 @@ def run(mode, height, parent, programs, round_file, outside, archive, receipt, o
     need(not any(out.iterdir()) and {item.name for item in source.iterdir()} == PARTS)
     for item in PARTS:
         private(str(source / item))
-    inputs = [private(p) for p in (parent, programs, round_file, outside, receipt)]
-    need(len(set(inputs)) == 5 and not any(source in i.parents for i in inputs))
+    inputs = [private(p) for p in (parent, programs, round_file, outside)]
+    if mode == "seal":
+        need(receipt == "-")
+    else:
+        inputs.append(private(receipt))
+    need(len(set(inputs)) == len(inputs) and not any(source in i.parents for i in inputs))
     opts = [box, "--unshare-all", "--new-session", "--die-with-parent", "--cap-drop", "ALL",
             "--clearenv", "--proc", "/proc", "--dev", "/dev", "--ro-bind",
             str(Path(node).resolve()), "/node"]
     for lib in ("/lib", "/lib64", "/usr/lib"):
         if Path(lib).is_dir():
             opts.extend(["--ro-bind", lib, lib])
-    for directory, names in MODULES.items():
+    modules = dict(MODULES)
+    reader = "range-reader.mjs"
+    if linked:
+        body, binary, checksum = side
+        body, checksum = private(body), private(checksum)
+        need(body != checksum and all(p not in inputs and source not in p.parents for p in (body, checksum)))
+        helper = check_helper(binary, checksum, source, out)
+        reader = "associated-reader.mjs"
+        modules[LOG] += " associated-reader"
+        opts.extend(["--ro-bind", str(body), "/bodies.rlp", "--ro-bind", str(helper), "/inspect"])
+    for directory, names in modules.items():
         for stem in names.split():
             path = directory / (stem + ".mjs")
             src = ROOT / path
@@ -72,14 +105,14 @@ def run(mode, height, parent, programs, round_file, outside, archive, receipt, o
         opts.extend(["--ro-bind", str(path), refs[-1]])
     opts.extend(["--ro-bind", str(source), "/archive", "--bind", str(out), "/result",
                  "--remount-ro", "/", "--chdir", "/result", "--", "/node",
-                 "/reader/" + str(LOG) + "/range-reader.mjs", mode, height,
-                 *refs[:4], "/archive", refs[4]])
+                 "/reader/" + str(LOG) + "/" + reader, mode, height,
+                 *refs[:4], "/archive", "/result/receipt" if mode == "seal" else refs[4]])
     request = b""
     if mode == "one":
         need(not sys.stdin.isatty())
         request = sys.stdin.buffer.read(67)
         need(0 < len(request) < 67)
-    if mode != "check":
+    if mode in ("one", "all"):
         opts.append("/result/private.json")
     proc = subprocess.run(opts, input=request, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                           timeout=900, check=False, close_fds=True, env={"PATH": "/usr/bin:/bin"})

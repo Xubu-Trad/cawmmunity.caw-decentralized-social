@@ -53,11 +53,15 @@ function isolated(mode,args,dir){
   mkdirSync(dir,{mode:0o700});
   // Read a spelling only after the isolated whole-book replay succeeds.
   const input=mode==='one'?selection()+'\n':'';
-  const res=spawnSync('python3',['-I','-B',room,mode,...args,dir],{
+  const linked=args.length===10;
+  const res=spawnSync('python3',['-I','-B',room,linked?'linked-'+mode:mode,
+    ...args.slice(0,7),dir,...args.slice(7)],{
     input,env:{PATH:process.env.PATH},maxBuffer:8192,timeout:930000,killSignal:'SIGKILL'});
   need(res.status===0&&!res.signal&&res.stderr.length===0,'isolated reader');
   const report=packet(res.stdout,4096);
-  need(report.positiveFiveComponentTransfers>0&&report.terminalValuesCompared===true&&
+  need(report.transactionAssociation===linked&&report.transactionReplay===false&&
+    (!linked||report.signaturesChecked===report.receiptCount&&report.bodyBlocks===report.blocks)&&
+    report.positiveFiveComponentTransfers>0&&report.terminalValuesCompared===true&&
     report.independentCustody===false&&report.eligibleForWitness===false,
     'checked trial with a funded transfer required');
   if(mode==='check')return report;
@@ -69,8 +73,9 @@ function holder(op,mode,rev,who,dir,...args){
   privateDir(dir);
   need(['arrive','restart','hold','open'].includes(op)&&['a','b'].includes(who),'holder command');
   const records=['hold','open'].includes(op);
-  need(args.length===(records?9:7),'holder inputs');
-  const inputs=args.slice(0,7);
+  const count=mode.startsWith('linked-')?10:7;
+  need(args.length===count+(records?2:0),'holder inputs');
+  const inputs=args.slice(0,count);
   const [height,,,round,ref,,receipt]=inputs;
   const h=k=>join(dir,k);
   const plan=context(mode,rev,counter(height),pin(round),pin(ref));
@@ -99,7 +104,7 @@ function holder(op,mode,rev,who,dir,...args){
     return op;
   }
   need(same(card,read(h('check-in.json'))),'readiness changed');
-  const rows=audit(read(args[7]),plan,pin(args[8]),op==='hold'?'challenge':'freeze');
+  const rows=audit(read(args[count]),plan,pin(args[count+1]),op==='hold'?'challenge':'freeze');
   mine(rows,card);
   if(op==='hold'){
     const book=isolated('all',inputs,h('complete'));

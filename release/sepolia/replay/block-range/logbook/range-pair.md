@@ -1,5 +1,7 @@
 # Compare two offline recoveries without sharing the selected account
 
+[Also check who paid network fees](ASSOCIATED.md) when both holders have retained full signed blocks. All roles must agree on a linked comparison before starting. These additional files cannot be inferred from receipt hashes.
+
 **Who can use this?** A holder with the [five-file range archive](range.md), a second holder who acquired the same history separately and an outside observer with an independently authenticated reference. No signing, keys, browser, paid service or access to a shared database. Do not share this rehearsal's private files here.
 
 This is an additional check on terminal storage and replayed receipts. Only the [six-file route](custody-source.md) checks the two original storage points. The witness for that route still requires its [original records](custody-witness.md). Neither format establishes control of a machine or proves an outage by itself.
