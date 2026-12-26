@@ -8,7 +8,8 @@ import {replies} from './custody-sample.mjs';
 import {main as outside} from './custody-reference.mjs';
 import {nextPaths} from './custody-paths.mjs';
 import {allTrialViews,bindingOf} from './recover.mjs';
-import {put,encode,one} from './range-reader.mjs';
+import {plan,index,repair} from './row-index.mjs';
+import {put,encode,one,bytes} from './range-reader.mjs';
 import {context,profile} from './range-pair.mjs';
 import {project} from './reading-model.mjs';
 import {restore} from './two-proof.mjs';
@@ -99,3 +100,26 @@ test('new proof profiles cannot reuse another evidence plan or qualify a legacy 
     ['legacy-linked-reopened',170],['two-linked-practice',14],['legacy-practice',12],['linked-two-practice',170]])
     assert.throws(()=>profile(mode,n));
 });
+
+test('rebuild both proof heights from different damaged disks without a new seal',()=>example(async(open,key,folder)=>{
+  const original=await open();
+  const seal=encode(original.receipt),held=plan(seal,bytes(seal));
+  const parts=[encode('0xaa36a7'),...['blocks','receipts','proofs','slots-11','slots-12']
+    .map(k=>one(key(k),2<<20))];
+  const list=index(held,parts);
+  const a=parts.with(2,null).with(4,null),b=parts.with(0,null).with(1,null).with(5,null);
+  const combine=(left,right)=>repair(held,list,bytes(list),left,right);
+  for(const lost of [a,b])assert(!combine(lost,lost).parts);
+  assert(!combine(a,b.with(4,parts[5])).parts);
+  const result=combine(a,b);
+  assert.equal(result.report.both,4);
+  assert(result.report.complete&&!result.report.semanticReplay&&!result.report.independentCustody);
+  const dst=join(folder,'replacement');
+  mkdirSync(dst,{mode:0o700});
+  held.files.forEach((name,i)=>put(join(dst,name),result.parts[i]));
+  const after=await open({folder:dst});
+  assert.deepEqual(after.receipt,original.receipt);
+  assert.deepEqual(after.book,original.book);
+  assert.deepEqual(after.report.checkedStorageHeights,[11,12]);
+  assert.deepEqual(after.byName('mist'),original.byName('mist'));
+}));

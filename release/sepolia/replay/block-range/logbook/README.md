@@ -1,5 +1,7 @@
 # Can an ordinary archive recover a funded username?
 
+[Repair from two incomplete local disks](ROW-REPAIR.md) · Retain the private row order before a loss. Reassemble the original bytes offline and require the same receipt, then repeat the original reader checks.
+
 [Recover a 14-block Journal without Go](PHOTOS.md). Compare two different encodings, a missing photo and a damaged first copy. A reserve restores one picture. The other stays unavailable. This is an invented offline practice run.
 
 [Lost the reader machine?](REPLACEMENT.md) An optional private check can rebuild both recorded results from the original responses and small separately held values. The ordinary solo reader remains available without a witness.

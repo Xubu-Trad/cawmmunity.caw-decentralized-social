@@ -1,5 +1,7 @@
 # Recover the same writer at two storage heights
 
+[Repair from two incomplete local disks](ROW-REPAIR.md) · Retain the private row order before a loss. Reassemble the original bytes offline and require the same receipt, then repeat the original reader checks.
+
 If you already retained six ordinary files, you can now open them directly on a replacement machine. You do not need the old intake directory, the builder's database, a prepared balance table or a live archive. Both proofs are mandatory. The optional signed blocks let you distinguish the gas payer from the name holder.
 
 [Run the public example](#repeat-the-public-control) · [Check a separate source](#a-new-separately-held-trial) · [Read the result](READING.md) · [Offer an outside source or witness](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103)
