@@ -1,6 +1,6 @@
 # Recover a funded local name without prescribing when it changed hands
 
-[Outside observers](WATCH.md) can now retain their own headers and four program proofs and check the next point without the old service.
+[Outside observers](WATCH.md) can now retain their own headers and four program proofs and check the next point without the old service. A [local observer can check the same planned listeners before and during both recoveries](RANGE-WINDOW.md).
 
 **Lost the original source?** [Extend a previously sealed local copy with just the missing range](EXTEND.md), or [join retained files offline](SPLICE.md).
 

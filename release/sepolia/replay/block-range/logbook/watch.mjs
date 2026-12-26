@@ -14,7 +14,7 @@ const outside=(path,dir)=>path!==dir&&!path.startsWith(dir+sep);
 function point(parent,roles,[n,tip,round]){
   return {settings:settings(n,parent,roles),tip:pin(tip),round:pin(round)};
 }
-function saved(parent,roles,args){
+export function saved(parent,roles,args){
   const [,,,dir,reference,seal]=args;
   privateDir(dir);
   need(readdirSync(dir).sort().join('|')==='headers.ndjson|programs.ndjson|watch.pin','observer files only');
