@@ -135,9 +135,9 @@ export async function verify(c,live){
     (!local||advanced.root===p.signedRoot),'advance is not the observed block');
   assert.deepEqual({...advanced,rotations:fresh.rotations},fresh,'new bootstrap diverges');
   viaGeth(peer,c.left,c.right,p,local);
-  second(peer,prior.bootstrap,prior.early,prior.transitions??[],old);
-  second(peer,prior.bootstrap,next.frame,before,advanced);
-  second(p,next.start,next.frame,steps,fresh);
+  second(peer,prior.bootstrap,prior.early,prior.transitions??[],old,c.error);
+  second(peer,prior.bootstrap,next.frame,before,advanced,c.error);
+  second(p,next.start,next.frame,steps,fresh,c.error);
   const end=clock();
   assert(end>=start,'clock moved back');
   checkBefore(c,p,end,live);

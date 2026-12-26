@@ -1,6 +1,7 @@
 // An independent, earlier checkpoint is a veto on an otherwise valid
 // replacement. It is never a second vote or a shortcut to the live path.
 import assert from 'node:assert/strict';
+import {signatureObserved} from '../witness.mjs';
 import {networkInterfaces} from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {clock,stamp,digest,beacon} from './collect.mjs';
@@ -37,7 +38,7 @@ export function continuity(earlier,{report,bindings},begin,end,live){
     point.height===tip.height&&point.hash===tip.hash&&point.stateRoot===tip.stateRoot&&
     [point.root,tip.root,tip.hash,tip.stateRoot].every(beacon)&&point.root!==tip.root&&
     positive(tip.participants)&&tip.participants>=342&&tip.participants<=512&&
-    tip.signatureSlot>tip.slot&&first-e>=stamp(tip.slot)&&at>=stamp(tip.signatureSlot)&&
+    tip.signatureSlot>tip.slot&&first-e>=stamp(tip.slot)&&signatureObserved(tip.signatureSlot,at,e)&&
     at+e<Math.min(stamp(point.slot)+3600,stamp(tip.slot)+1800),'prior observation too old or different');
   assert(report.network===11155111&&report.initialTrustEstablished===false&&
     report.independentCustody===false&&report.publicTransactions===false&&

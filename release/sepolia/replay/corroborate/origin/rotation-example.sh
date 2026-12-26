@@ -29,13 +29,13 @@ case "${1:-}" in
     exec node origin/prior-stop.mjs historical control 15 "${prior[@]}" against trace 15 "${old[@]}" "${suffix[@]}" ;;
   repeat)
     # A missing executable, bad pin or earlier error does not count as the
-    # expected refusal. Run the real verification all the way to finish().
+    # expected refusal. The five-second sample fails before archive access.
     node --input-type=module - historical control 15 "${later[@]}" "${old[@]}" "${suffix[@]}" <<'JS'
 import assert from 'node:assert/strict'
 import {run} from './origin/peer-continuity.mjs'
 await assert.rejects(run(process.argv.slice(2)),
-  {code:'ERR_ASSERTION',message:'ambiguous order or same signed update'})
-console.log('Repeated committee update refused')
+  {code:'ERR_ASSERTION',message:'signature time overlaps clock uncertainty'})
+console.log('Later observation refused at 5 seconds with a 15-second clock bound')
 JS
     ;;
   *) exit 2 ;;

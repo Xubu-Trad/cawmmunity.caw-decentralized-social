@@ -2,7 +2,7 @@
 # Read-only comparison of public proof fixtures. No trust decision from these pins.
 set -euo pipefail
 umask 077
-if [[ "${1:-}" == short ]]; then
+if [[ "${1:-}" == short || "${1:-}" == uncertain ]]; then
   # The parser checks the shape, with no access to the period archive.
   HISTORY=unused
 else
@@ -10,8 +10,8 @@ else
   [[ "$HISTORY" == /* && -d "$HISTORY" ]] || exit 2
 fi
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-[[ $# == 1 && ( "$1" == historical || "$1" == restart || "$1" == short || "$1" == rotation ) ]] || exit 2
-if [[ "$1" != short ]]; then node history-check.mjs "$HISTORY" >&2; fi
+[[ $# == 1 && ( "$1" == historical || "$1" == restart || "$1" == short || "$1" == rotation || "$1" == uncertain ) ]] || exit 2
+if [[ "$1" != short && "$1" != uncertain ]]; then node history-check.mjs "$HISTORY" >&2; fi
 export GOTOOLCHAIN=local GOWORK=off GOPROXY=off CGO_ENABLED=0
 
 p1=85001ce00abe3316653afd27116a5f0d54fe34e3a38c606b5d75513cf4c5b3d5
@@ -58,6 +58,16 @@ o=origin/reopened/short
 prior=(control 15 origin/origins.json "$p" origin/header-source.json "$h" "$o/origin.json" 465d2647f8d040a33601aa0916a1652c4c52df6fbbc028a12c3bf49286e79b14 "$o/header.json" f95f9aa81e479cb21b37845a6d6946150dcc30dc73b82eca8be42f50bfeeacbc "$o/follow.json" f109be63dc5ff869570bdaf3fb453a0f4a43ef909e775dbb612572de5fb12a7d against)
 
 case "$1" in
+  uncertain)
+    # Require a specific timing refusal, after both implementations agree.
+    node --input-type=module - historical "${prior[@]}" "${suffix[@]}" "${prefix[@]}" <<'JS'
+import assert from 'node:assert/strict'
+import {split,shortPath} from './origin/aligned.mjs'
+await assert.rejects(shortPath(split(process.argv.slice(2)),Math.floor(Date.now()/1000)),
+  {code:'ERR_ASSERTION',message:'signature time overlaps clock uncertainty'})
+console.log('Short observation refused at 14 seconds with a 15-second clock bound')
+JS
+    ;;
   short)
     # This checks the short path only. Print no archive comparison or approval.
     node --input-type=module - historical "${prior[@]}" "${suffix[@]}" "${prefix[@]}" <<'JS'
@@ -72,7 +82,12 @@ JS
   rotation)
     suffix+=("origin/rotation-five/seventeen" c58ff796261e06e405daad490ebab01d14bfac97e2d21126de2dd8aa5b89ba2f f0ac20507313d68f27ac390ca5cb3a4430ebbe78d07fc4f80c312808d0a3c3cc)
     suffix+=("origin/rotation-five/eighteen" fdafeea9b3e5ae53874ebc9591c01133a781f3c801d5cbdffaa8fb3561be79a9 7b8e9a4aec7ec9eeb20b57cb4c64e47b480652be6989246542771d64b67e2abb)
-    exec node resume-gap.mjs verify "${suffix[@]}" "${prefix[@]}"
+    # Apply the same uncertainty to the actual signed frames at stops 14–18.
+    node --input-type=module - verify "${suffix[@]}" "${prefix[@]}" <<'JS'
+import {recover} from './resume-gap.mjs'
+const report=await recover(process.argv.slice(2),15)
+console.log(JSON.stringify(report,null,2))
+JS
     ;;
   historical)
     exec node origin/aligned.mjs historical "${prior[@]}" "${suffix[@]}" "${prefix[@]}"

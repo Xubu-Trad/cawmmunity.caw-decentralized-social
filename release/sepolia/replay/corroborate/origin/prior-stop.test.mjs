@@ -86,3 +86,16 @@ test('an old control is a veto only, never a current two-operator comparison',()
   }
   assert.throws(()=>inputs(['historical',...earlier.slice(0,2),'bad',...earlier.slice(2)]));
 });
+
+test('a receipt cannot predate the signature anywhere in its declared clock range',()=>{
+  const signed=stamp(given.tip.signatureSlot);
+  const sample=(age,mode='control')=>({...given,mode,first:signed-8,
+    point:{...given.point,at:signed-1},at:signed+age});
+  const proof={...history,report:{...history.report,outside:'standing-starts',scope:'TIMELY_COMPARISON_ONLY'}};
+  for(const age of [0,14]){
+    assert.throws(()=>run(sample(age)),/prior observation/);
+    assert.throws(()=>continuity(sample(age,'two-clients'),proof,limit-3,limit-1,true),/prior observation/);
+  }
+  assert.equal(run(sample(15)).priorSignature,given.tip.signatureSlot);
+  assert.equal(continuity(sample(15,'two-clients'),proof,limit-3,limit-1,true).release,false);
+});

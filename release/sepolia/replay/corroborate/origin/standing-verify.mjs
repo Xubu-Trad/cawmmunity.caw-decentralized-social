@@ -15,7 +15,7 @@ export async function verifyStanding(input,now,live){
     assert(Object.values(networkInterfaces()).flat().every(n=>n.internal),'offline only');
     const js=direct(peer,prior.bootstrap,frame,transitions);
     compareReader(expected[i],js);
-    second(peer,prior.bootstrap,frame,transitions,js);
+    second(peer,prior.bootstrap,frame,transitions,js,origin.error);
     return js;
   });
   const p=await proveEarlier(input,now,live);

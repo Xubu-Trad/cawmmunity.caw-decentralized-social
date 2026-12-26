@@ -3,6 +3,7 @@
 // consensus paths and both execution bindings have been independently read.
 // No online option, cached pass, provider selection, or wallet access.
 import assert from 'node:assert/strict';
+import {signatureObserved} from '../witness.mjs';
 import {pathToFileURL} from 'node:url';
 import {clock,stamp,beacon,digest,open,recover as fromExecution} from './collect.mjs';
 import {match} from './header.mjs';
@@ -66,7 +67,7 @@ export async function shortPath({live,mode,error,data},when){
     point.finalized===tip.slot&&point.height===tip.height&&point.hash===tip.hash&&
     point.stateRoot===tip.stateRoot,'first state differed');
   reserved(mode,hold,point,tip,raw.began,error);
-  second(point,early.start,{at:early.at,tip:early.tip,execution:early.execution},early.steps,tip);
+  second(point,early.start,{at:early.at,tip:early.tip,execution:early.execution},early.steps,tip,error);
   return {point,tip,mode,error,at:early.at,first:raw.began};
 }
 
@@ -102,9 +103,9 @@ export function convergence(input,chain,began,end,live){
     target.fromGeth===period(target.signatureSlot)-1102,'unexpected signature or rotation order');
   const expires=Math.min(stamp(point.slot)+3600,stamp(tip.slot)+1800)-error;
   assert(positive(point.at)&&positive(target.observedAt)&&positive(s.observedAt)&&
-    first-error>=stamp(tip.slot)&&at>=stamp(tip.signatureSlot)&&
+    first-error>=stamp(tip.slot)&&signatureObserved(tip.signatureSlot,at,error)&&
     at+error<target.observedAt-error&&target.observedAt<=s.observedAt&&
-    s.observedAt>=stamp(target.signatureSlot)&&s.observedAt<=began&&s.observedAt<expires&&
+    signatureObserved(target.signatureSlot,s.observedAt,error)&&s.observedAt<=began&&s.observedAt<expires&&
     (!live||end<expires),'ambiguous order or stale input');
   return {scope:live?'TIMELY_COMPARISON_ONLY':'HISTORICAL_ONLY',network:11155111,
     sources:mode==='two-clients'?'TWO_LOCAL_OBSERVATIONS_AND_PUBLIC_PROOFS':'PUBLIC_PROOFS_ONLY',
@@ -121,7 +122,7 @@ export function convergence(input,chain,began,end,live){
 export async function run(args){
   const request=split(args),began=clock();
   const early=await shortPath(request,began);
-  const later=await recover(request.tail);
+  const later=await recover(request.tail,request.error);
   return convergence(early,later,began,clock(),request.live);
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)

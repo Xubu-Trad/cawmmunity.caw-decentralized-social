@@ -20,6 +20,7 @@ The unit is a registered Node test, including test cases that invoke Go. The fil
 | [1a1d1316](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/1a1d13169b31aa38618c522dbd788b58992de7b0) | 34 | 187 | [WD-27](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8086128820) reported **164 passed, 23 failed** after installing the locked JavaScript dependencies. The same 23 Go launches failed with `spawnSync go ENOENT`. The four beacon and five execution groups passed. |
 | [7d79c137](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/7d79c13754dd10a1a5fbe349d386d8843fa292f8) | 41 | 206 | [WD-27](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8094480274) ran 182 passing and 24 failing without Go. The full isolated rerun here with Node 24.20.0 and Go 1.27.5 passed 206/206 including both readers. |
 | [Retained checkpoint](origin/ROTATION-FIVE.md) | 44 | 214 | Eight additional tests check the inventory, the prior observation and the exact end of both retained paths. The [rotation example](origin/rotation-record.test.mjs) rejects an older 16-observation output. |
+| [Clock bounds](origin/ROTATION-FIVE.md#when-can-an-observer-use-a-signed-update) | 44 | 220 | Six new tests cover the lower time bound, actual observation times and the earlier ambiguous record. The old positive fixture is retained as a refusal. |
 
 **Correction, 26 December.** Thank you to WD-27 for catching the stale count. The previous last row carried 175 forward after three tests were added to an existing file. At `aabaa71c` WD-27 used a clean Git archive on Linux/WSL with Node 24.20.0, network isolation, loopback enabled and test concurrency one. The prerequisite check located the JS library and exited 2 because Go was absent. The filtered group below passed 8/8 and the separate policy file passed 8/8. Both groups are already part of the 178. The additional failures are consistent with the stricter unavailable-reader checks. There is no independent Go result here. Short example, actual restart, historical exercise and live two-client observation were unrun.
 
@@ -53,9 +54,23 @@ unshare -rn bash -ec '
   export GOTOOLCHAIN=local GOWORK=off GOPROXY=off CGO_ENABLED=0 GOFLAGS=""
   node review-check.mjs
   node --test --test-concurrency=1 *.test.mjs origin/*.test.mjs
-  bash origin/reopened-example.sh short
+  bash origin/reopened-example.sh uncertain
 '
 ~~~
+
+## Reproduce the clock boundary without Go
+
+Reviewers can run the five timing checks below with the locked JavaScript dependencies and no Go executable. Three checks exercise the comparison paths. One checks the input rules and one reads unaltered public records. A passing subset establishes neither the second reader's result nor fresh custody.
+
+~~~bash
+unshare -rn node --test --test-concurrency=1 \
+  --test-name-pattern='^(the earlier and later signature slots|apply the full clock margin|a receipt cannot predate|a retained signature needs|the unmodified public traces)' \
+  origin/aligned.test.mjs origin/peer-continuity.test.mjs origin/prior-stop.test.mjs origin/rotation-record.test.mjs
+~~~
+
+With both readers installed, run `unshare -rn bash origin/rotation-example.sh repeat` as well. The two refusal examples require the exact clock error after both readers have checked the signed data. Missing Go, a damaged input or a failed reader makes the exercise incomplete. The 14-second and 5-second samples must fail at the 15-second margin. The [110-second sample](origin/ROTATION-FIVE.md#when-can-an-observer-use-a-signed-update) remains useful for historical comparison.
+
+## Other partial checks
 
 For a contributor without Go, this **partial** check names exactly eight tests from the earlier pair of files. It cannot confirm execution by both implementations. Report the eight names and any missing dependencies separately. Do not use a subset to waive a failure of the complete suite.
 

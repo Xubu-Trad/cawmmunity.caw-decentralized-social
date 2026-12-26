@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {split,onward,bindPair,finish} from './peer-continuity.mjs';
 import {stamp,encode} from './collect.mjs';
-import {heldSegment} from '../witness.mjs';
+import {heldSegment,signatureObserved} from '../witness.mjs';
 
 const f=p=>fileURLToPath(new URL(p,import.meta.url));
 const obj=p=>JSON.parse(readFileSync(f(p)));
@@ -118,4 +118,28 @@ test('Go checks the raw committee packets and keeps the older single-transition 
   const start=obj('reopened/fifteen/choice.json');
   assert.equal(check(lane,'--held-root',start),0);
   assert.equal(check(lane,'--held-span',start),false);
+});
+
+test('apply the full clock margin to every signed step and outside stop',()=>{
+  const signed=stamp(item.signatureSlot);
+  const stepAt=(age,error=15)=>onward(prior,{...item,observedAt:signed-5,signedAt:signed+age},
+    step,t+1150,error);
+  for(const error of [1,15,60]){
+    assert.throws(()=>stepAt(error-1,error),/sample clock or age/);
+    stepAt(error,error);
+    stepAt(error+1,error);
+  }
+  const check=age=>finish(item,proof,{...earlier,first:t+740,at:stamp(earlier.tip.signatureSlot)+age},
+    t+1050,t+1060,true,15,expected);
+  assert.throws(()=>check(14),/ambiguous order/);
+  assert.equal(check(15),t+1785);
+});
+
+test('a retained signature needs a known margin and the time of the actual signed sample',()=>{
+  const at=stamp(slot+66);
+  for(const error of [undefined,null,0,-5,1.5,61,'15',NaN])assert.equal(signatureObserved(slot+66,at+90,error),false);
+  for(const value of [0,'123',Infinity,NaN,Number.MAX_SAFE_INTEGER])assert.equal(signatureObserved(value,at+90,15),false);
+  assert.equal(signatureObserved(slot+66,at+14,15),false);
+  assert.equal(signatureObserved(slot+66,at+15,15),true);
+  assert.equal(signatureObserved(slot+66,at+16,15),true);
 });

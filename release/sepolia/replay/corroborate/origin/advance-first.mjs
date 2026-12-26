@@ -55,7 +55,7 @@ export async function initial(args){
   const s=direct(subsequent,bootstrap,early,transitions);
   assert(s.slot===hold.finalized&&s.root===hold.signedRoot&&s.height===subsequent.height&&
     s.hash===subsequent.hash&&x.root===hold.root&&x.slot===hold.slot,'independent inputs changed');
-  second(subsequent,bootstrap,early,transitions,s);
+  second(subsequent,bootstrap,early,transitions,s,error);
   const end=clock(),expires=stamp(hold.slot)+3600-error;
   assert(end>=began&&(!live||end<expires),'clock rollback or stale observation');
   const report={scope:live?'CURRENT_RELATIVE_TO_TWO_CLIENT_RECORDS':'HISTORICAL_NO_OUTPUT',

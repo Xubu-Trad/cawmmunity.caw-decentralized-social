@@ -8,6 +8,8 @@ Could a returning reader catch a replacement history that disagrees with a recen
 
 [Offline reader](aligned.mjs) · [Recovery across the gap](../resume-gap.mjs) · [Public files](reopened/) · [Reproduction script](reopened-example.sh) · [Two-client collection](ADVANCE.md)
 
+**Correction after checking clock uncertainty.** The outside sample was 14 seconds past its signing slot with an assumed 15-second error. The [current reader](ROTATION-FIVE.md#when-can-an-observer-use-a-signed-update) must refuse that sample. Keep both earlier reports as a record of the original run. The separate archive restart and the [five-rotation comparison](ROTATION-FIVE.md) use different evidence.
+
 ## What was actually observed
 
 On 25–26 December 2026 UTC, the earlier 13-step archive was reopened and extended. The new reader verifies the retained prefix from its original inputs. It checks the exact previous slot and root, progress, signer quorum, rotation count, chronology and execution links. A jump by itself cannot return a current result. After a gap it needs a fresh paired observation with storage proofs. A second pair here gives the comparison below.
@@ -23,7 +25,7 @@ Both paths reached the same finalized beacon root, execution height, hash and st
 
 * The shorter route uses the [execution policy](origins.json), [header source](header-source.json) and a signed light-client update. It checks the execution binding and that the selected starting header matches the one proved under the execution state. JavaScript and Geth recheck the selected committee and execution result.
 * The replacement route checks the earlier archive, ordered committee transitions and a link back through execution history. Each new paired result verifies four proofs with three storage values per execution source. See [EIP-4788](https://eips.ethereum.org/EIPS/eip-4788) and [EIP-2935](https://eips.ethereum.org/EIPS/eip-2935).
-* The [first local comparison](reopened/at-comparison.json) finished at 00:16:07 UTC, before the exclusive cutoff of 00:18:33 with 15 seconds of assumed clock uncertainty. After expiry the [offline result](reopened/historical.json) agrees on every field except scope. Reopening cannot reset the clock. Neither local clock nor past TLS sessions are independently attested.
+* Under the earlier rule, the [first local comparison](reopened/at-comparison.json) finished at 00:16:07 UTC, before the exclusive cutoff of 00:18:33 with 15 seconds of assumed clock uncertainty. After expiry the [offline result](reopened/historical.json) agrees on every field except scope. Reopening cannot reset the clock. Neither local clock nor past TLS sessions are independently attested.
 * An attempt at slot 11,875,616 lacked the required adjacent parent. The two sources showed the parent at 11,875,614. This run was rejected. An earlier attempt at the final pair stopped on the time check. These failed runs are excluded. New inputs must pass without changing the bounds.
 
 ## Repeat the public control
@@ -34,13 +36,13 @@ Use Node 24, the locked local-console dependencies and the offline Go dependenci
 set -euo pipefail
 cd release/sepolia/replay/corroborate
 unshare -rn node --test --test-concurrency=1 resume-gap.test.mjs origin/aligned.test.mjs
-unshare -rn bash origin/reopened-example.sh short
+unshare -rn bash origin/reopened-example.sh uncertain
 export HISTORY="${HISTORY:?directory of locked period files}"
 unshare -rn bash origin/reopened-example.sh restart | cmp - origin/reopened/restart.json
-unshare -rn bash origin/reopened-example.sh historical | cmp - origin/reopened/historical.json
+unshare -rn bash origin/reopened-example.sh rotation | cmp - origin/rotation-five/long.json
 ```
 
-The [script](reopened-example.sh) pins the exact public inputs for reproduction. The restart command reopens through step 15. The historical command verifies the outside path before processing any of the retained archive and then reopens all 16 steps. Neither command accepts an earlier success report in place of the proofs. The additional historical groups after period 1439 are capped at 20. This does not widen the four-transition limit on a gap or the one-transition limit on the short proof. A skipped required slot, incomplete group or broken link blocks acceptance.
+The [script](reopened-example.sh) pins the exact public inputs for reproduction. The restart command reopens through step 15. The rotation command reopens all 18 steps. The uncertain command succeeds only when both readers have run and the original outside observation fails at the clock check. The former short and historical commands must now exit unsuccessfully. Their original responses are preserved at [8dbc05e2](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/8dbc05e2cdb8e40848a04704891637220e35c78a/release/sepolia/replay/corroborate/origin/reopened). The additional historical groups after period 1439 are capped at 20. This does not widen the four-transition limit on a gap or the one-transition limit on the short proof. A skipped required slot, incomplete group or broken link blocks acceptance.
 
 ## A new operator run
 

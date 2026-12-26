@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import {decode} from '../../independent/anchor.mjs';
 import {fields} from '../../beacon/header.mjs';
-import {rotate} from '../witness.mjs';
+import {rotate,signatureObserved} from '../witness.mjs';
 import {digest,clock,stamp,open,encode,store} from './collect.mjs';
 import {reference,withGeth,verifyWindow,order} from './holder-window.mjs';
 
@@ -47,7 +47,7 @@ export function direct(peer,start,frame,steps){
     hash:s.executionHash,stateRoot:frame.execution.stateRoot};
 }
 
-export function second(peer,start,frame,steps,js){
+export function second(peer,start,frame,steps,js,error){
   const data=[start.data,...steps.map(x=>x.update.data),frame.tip.data];
   const g=go('../../onboard/chain/',['.','--held-root',String(peer.slot),peer.root],
     Buffer.concat(data.map(encode)));
@@ -59,6 +59,8 @@ export function second(peer,start,frame,steps,js){
       execution:frame.execution}));
   assert.deepEqual(h,{slot:js.slot,parent:js.hash,number:js.height,stateRoot:js.stateRoot},
     'signed execution disagreement');
+  // Demand agreement from both readers before classifying a timing refusal.
+  assert(signatureObserved(js.signatureSlot,frame.at,error),'signature time overlaps clock uncertainty');
 }
 
 export function timing(peer,received,error,bundle,row,s,now,live){
@@ -86,8 +88,8 @@ export async function replay(peer,received,error,bundle,row,live){
   timing(peer,received,error,bundle,row,s,began,live);
   assert(s.slot===result.slot&&s.height===result.height&&s.stateRoot===result.stateRoot&&
     result.signatureSlot>original.signatureSlot,'state binding');
-  second(peer,bootstrap,early,[],original);
-  second(peer,bootstrap,current,transitions,result);
+  second(peer,bootstrap,early,[],original,error);
+  second(peer,bootstrap,current,transitions,result,error);
   withGeth(peer,current.execution,row,s);
   const end=clock();
   assert(end>=began,'clock moved back');

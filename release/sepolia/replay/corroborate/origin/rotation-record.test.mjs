@@ -3,6 +3,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
+import {signatureObserved} from '../witness.mjs';
+import {stamp} from './collect.mjs';
 
 const read=name=>JSON.parse(readFileSync(new URL('./rotation-five/'+name+'.json',import.meta.url)));
 const long=read('long'),short=read('trace'),prior=read('prior');
@@ -50,4 +52,19 @@ test('both historical paths and the earlier receipt end on the same 18th observa
   const swapped=structuredClone(long);
   swapped.checked[2].storage=long.checked[3].storage;
   assert.throws(()=>agree(swapped,short,prior));
+});
+
+test('the unmodified public traces straddle the declared 15 second signature margin',()=>{
+  for(const [path,age,eligible] of [
+    ['reopened/short',14,false],['rotation-five/earlier',110,true],['rotation-five/later',5,false]
+  ]){
+    const frame=JSON.parse(readFileSync(new URL('./'+path+'/follow.json',import.meta.url)));
+    const slot=Number(frame.tip.data.signature_slot);
+    assert.equal(frame.at-stamp(slot),age);
+    assert.equal(signatureObserved(slot,frame.at,15),eligible);
+  }
+  for(const row of short.path){
+    const at=stamp(row.slot)+row.recordedAgeSeconds;
+    assert.equal(signatureObserved(row.signatureSlot,at,short.uncertaintySeconds),true);
+  }
 });

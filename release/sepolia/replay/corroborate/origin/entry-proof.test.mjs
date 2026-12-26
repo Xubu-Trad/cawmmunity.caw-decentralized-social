@@ -4,8 +4,10 @@ import {readFileSync} from 'node:fs';
 import {example} from './entry-example.mjs';
 import {provenance,observation,freeze,checkOrder,verifyEntry} from './entry-proof.mjs';
 import {stamp} from './collect.mjs';
-const file=s=>JSON.parse(readFileSync(new URL('reopened/short/'+s+'.json',import.meta.url),'utf8'));
-const sample=()=>example(file('origin'),file('header'),file('follow'));
+function sample(dir='reopened/short'){
+  const file=s=>JSON.parse(readFileSync(new URL(dir+'/'+s+'.json',import.meta.url),'utf8'));
+  return example(file('origin'),file('header'),file('follow'));
+}
 const zero='0x'+'00'.repeat(32);
 
 test('two private station shapes and one genuine retained execution proof, simulated times only',async()=>{
@@ -72,12 +74,23 @@ test('a warm copy cannot pass in place of the earlier reservation, exact signatu
   await assert.rejects(verifyEntry(policy,a,b,lock,proof,now,true));
 });
 
+test('the saved 14 second observation fails after both readers check the original evidence',async()=>{
+  const {policy,a,b,lock,proof,now,error}=await sample();
+  assert.equal(error,15);
+  assert.equal(proof.frame.at-stamp(11875809),14);
+  await assert.rejects(verifyEntry(policy,a,b,lock,proof,now,false),
+    {code:'ERR_ASSERTION',message:'signature time overlaps clock uncertainty'});
+});
+
 test('both consensus implementations check the recorded signed header and execution binding offline',async()=>{
-  const {policy,a,b,lock,proof,now}=await sample();
+  const {policy,a,b,lock,proof,now}=await sample('rotation-five/earlier');
   const result=await verifyEntry(policy,a,b,lock,proof,now,false);
   assert.equal(result.mode,'local-pair');
-  assert.equal(result.tip.signatureSlot,11875809);
-  assert.equal(result.tip.participants,464);
+  assert.equal(result.tip.signatureSlot,11880578);
+  assert.equal(proof.frame.at-stamp(result.tip.signatureSlot),110);
+  assert.equal(result.tip.participants,487);
+  assert.equal(result.tip.slot,11880512);
+  assert.equal(result.tip.height,12417300);
   assert.equal(result.tip.hash,lock.point.hash);
   assert.equal(result.tip.stateRoot,lock.point.stateRoot);
   const later=structuredClone(proof);

@@ -15,7 +15,7 @@ const data=['policy-a',k(20),'policy-b',k(21),'origin',k(22),'header',k(23),'dir
 const tail=['against','gap',k(9),'pair',k(10),k(11),...base];
 const slot=11875744;
 const t=stamp(slot);
-const input={mode:'control',error:15,first:t+790,at:t+794,
+const input={mode:'control',error:15,first:t+790,at:t+795,
   point:{slot:slot-64,root:h(1),finalized:slot,height:110,hash:h(2),stateRoot:h(3),at:t+792},
   tip:{slot,root:h(4),signatureSlot:slot+65,participants:464,rotations:0,
     height:110,hash:h(2),stateRoot:h(3)}};
@@ -123,4 +123,19 @@ test('two simulated captures must be reopened before any archived prefix',async 
   await assert.rejects(shortPath({...cfg,live:true},now));
   await assert.rejects(shortPath({...cfg,data:[...y,...x,...outside.slice(4)]},now));
   await assert.rejects(shortPath({...cfg,data:outside.with(5,k(444))},now));
+});
+
+test('the earlier and later signature slots must both fit the uncertainty bound',()=>{
+  const early=age=>({...input,at:stamp(input.tip.signatureSlot)+age});
+  const replay=(source,target)=>convergence(source,target,t+981,t+1000,true);
+  assert.throws(()=>replay(early(14),chain),/ambiguous order/);
+  assert.equal(replay(early(15),chain).initialTrustEstablished,false);
+  const late=age=>{
+    const other=structuredClone(chain);
+    other.checked[0].signatureSlot=slot+80;
+    other.latest.observedAt=stamp(slot+80)+age;
+    return other;
+  };
+  assert.throws(()=>replay(early(15),late(14)),/ambiguous order/);
+  assert.equal(replay(early(15),late(15)).expiresExclusive,t+1785);
 });

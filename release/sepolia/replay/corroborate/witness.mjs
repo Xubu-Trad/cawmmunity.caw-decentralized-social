@@ -29,6 +29,14 @@ export function recentGroups(selected){
   return out;
 }
 const slotTime=slot=>genesis+12*slot;
+// Local admission rule. Even the earliest time allowed by the observer's
+// uncertainty must be in or after the signing slot. The receipt or a later
+// storage proof cannot stand in for the time the signed update was observed.
+export function signatureObserved(slot,at,error){
+  return Number.isSafeInteger(slot)&&slot>0&&Number.isSafeInteger(slotTime(slot))&&
+    Number.isSafeInteger(at)&&Number.isSafeInteger(error)&&error>=1&&error<=60&&
+    at-error>=slotTime(slot);
+}
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const bytes=v=>Buffer.from(JSON.stringify(v)+'\n');
 const hash=s=>typeof s==='string' && /^0x[0-9a-f]{64}$/.test(s);
@@ -303,9 +311,13 @@ export async function heldSegment(dir,policyPath,fingerprintFromOutside,old){
     execution:x.route[0],parentHash:x.execution,stateRoot:r.execution.stateRoot,priorRoute:x.route};
 }
 
-export async function verify(dir,policyPath,history,fingerprintFromOutside,current=false) {
+export async function verify(dir,policyPath,history,fingerprintFromOutside,current=false,uncertainty) {
   const {p,r,sub,live,x,signed,trace,rotations,carry}=await checkedWitness(dir,policyPath,fingerprintFromOutside);
   const geth=await corroborate(history,r,signed,result=>binding(p,r,sub,live,x,signed,result,carry));
+  // The aligned reader supplies a bound. Use the time in the exact checked
+  // witness, before the later storage proof is considered.
+  if(uncertainty!==undefined)assert(signatureObserved(signed.signatureSlot,r.time,uncertainty),
+    'signature time overlaps clock uncertainty');
   const age=now()-slotTime(x.checkpoint);
   if(current)assert(age>=0 && age<=3600,'stale observation');
   return {scope:current?'RECENT_RELATIVE_TO_CALLER_ROOT':'HISTORICAL_ONLY',

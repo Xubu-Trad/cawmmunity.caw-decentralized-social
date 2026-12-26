@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {networkInterfaces} from 'node:os';
-import {heldSegment} from '../witness.mjs';
+import {heldSegment,signatureObserved} from '../witness.mjs';
 import {provePair} from '../window.mjs';
 import {route} from '../route.mjs';
 import {shortPath} from './aligned.mjs';
@@ -61,7 +61,7 @@ export function onward(prior,item,step,at,error){
     [older,prior.signatureSlot,prior.observedAt,item.observedAt,item.signedAt,item.signedSlot,
       item.signatureSlot,item.execution,item.participants,item.minimum].every(integer)&&
     integer(closed)&&closed>=prior.observedAt&&closed+error<item.observedAt-error&&item.observedAt<=item.signedAt&&item.signedAt<=at&&
-    item.observedAt-error>=stamp(item.signedSlot)&&item.signedAt>=stamp(item.signatureSlot)&&
+    item.observedAt-error>=stamp(item.signedSlot)&&signatureObserved(item.signatureSlot,item.signedAt,error)&&
     item.signedAt+error<stamp(item.signedSlot)+3600&&item.signedAt-item.observedAt<=300,
     'sample clock or age');
   const span=step.gap?historyLimit:8191;
@@ -104,7 +104,7 @@ export function finish(prior,latest,early,begin,end,live,error,expected){
       tip.stateRoot===prior.stateRoot&&tip.participants>=342&&tip.participants<=512,
       'earlier clients or later archive disagree');
     assert(integer(prior.observedAt)&&prior.observedAt<=prior.signedAt&&prior.signedAt<=latest.observedAt&&
-      first-error>=stamp(tip.slot)&&first<=at&&at>=stamp(tip.signatureSlot)&&
+      first-error>=stamp(tip.slot)&&first<=at&&signatureObserved(tip.signatureSlot,at,error)&&
       tip.signatureSlot>tip.slot&&tip.signatureSlot<prior.signatureSlot&&
       prior.signatureSlot-tip.signatureSlot<=64&&at+error<prior.observedAt-error,
       'ambiguous order or same signed update');
@@ -112,7 +112,7 @@ export function finish(prior,latest,early,begin,end,live,error,expected){
     if(mode==='cold-starts'){
       const {returnedAt,comparedAt,confirmed}=early;
       assert(digest(confirmed)&&Array.isArray(comparedAt)&&comparedAt.length===2&&
-        integer(returnedAt)&&stamp(tip.signatureSlot)<=returnedAt&&at===Math.max(...comparedAt)&&
+        integer(returnedAt)&&signatureObserved(tip.signatureSlot,returnedAt,error)&&at===Math.max(...comparedAt)&&
         comparedAt.every(x=>integer(x)&&x-error>returnedAt+error),'two restarts before archive');
       if(early.standingLine!==undefined){
         const s=early.standingLine;

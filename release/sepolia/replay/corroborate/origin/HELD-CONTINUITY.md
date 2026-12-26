@@ -8,9 +8,9 @@
 
 [Setup and exact test counts](../REVIEW.md) · Install dependencies in `integration/local-console` before opening the checkpoint tests. A missing Go reader leaves the comparison incomplete.
 
-**Yes, in this bounded historical test.** The new reader starts with a root [WD-27 published on 21 December](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7900929267) and reaches the same December 26 state as the [long path](REOPENED.md) without asking for the original 35 period files. A valid prefix ending too early is also a failure. **Current trust and independent custody remain unproved.**
+**The historical trace still replays.** The new reader starts with a root [WD-27 published on 21 December](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7900929267) and reaches the same December 26 state as the [long path](REOPENED.md) without asking for the original 35 period files. A valid prefix ending too early is also a failure. **Current trust and independent custody remain unproved.**
 
-[Reader](peer-continuity.mjs) · [Historical result](reopened/held-compare.json) · [Trace without a recent observation](reopened/held-trace.json) · [Tests](peer-continuity.test.mjs)
+[Reader](peer-continuity.mjs) · [Superseded comparison](reopened/held-compare.json) · [Trace without a recent observation](reopened/held-trace.json) · [Tests](peer-continuity.test.mjs)
 
 ## Reproduce on a disconnected machine
 
@@ -20,13 +20,13 @@ Start in release/sepolia/replay/corroborate. Use the [same locked dependencies](
 set -euo pipefail
 export GOWORK=off GOPROXY=off GOTOOLCHAIN=local CGO_ENABLED=0
 unshare -rn bash origin/peer-example.sh trace | cmp - origin/reopened/held-trace.json
-unshare -rn bash origin/peer-example.sh compare | cmp - origin/reopened/held-compare.json
+unshare -rn bash origin/reopened-example.sh uncertain
 unshare -rn node --test origin/peer-continuity.test.mjs
 unshare -rn bash -ec 'ip link set lo up; exec node --test --test-concurrency=1 *.test.mjs origin/*.test.mjs'
 (cd ../onboard/chain && unshare -rn go vet -mod=readonly ./...)
 ~~~
 
-On 26 December both comparisons completed with no archive requests. All 162 tests passed, including five new tests, and go vet passed. A missing or duplicated transition, trailing packet, changed prior execution hash, incorrect committee count, switched proof, overlapping clocks or wrong terminal root must fail. The age test checks a second before the limit and at the exclusive limit. The current mode rejects a public control even during the time window.
+**Time correction.** The former `compare` command now refuses its [14-second sample](ROTATION-FIVE.md#when-can-an-observer-use-a-signed-update). The `uncertain` command requires that precise refusal after both readers run. The original 26 December comparisons completed with no archive requests. All 162 tests passed, including five new tests, and go vet passed. A missing or duplicated transition, trailing packet, changed prior execution hash, incorrect committee count, switched proof, overlapping clocks or wrong terminal root must fail. The age test checks a second before the limit and at the exclusive limit. The current mode rejects a public control even during the time window.
 
 ## What the records support
 
@@ -37,7 +37,7 @@ On 26 December both comparisons completed with no archive requests. All 162 test
 | 11,843,488 | Last signed point before the gap. Both readers verify it directly from the reported root. |
 | 11,875,552 | 32,064 slots later. Four committee transitions, minimum 478 participants, 481 on the tip. Five execution headers link the two observations. No intermediate paired storage sample is claimed here. |
 | 11,875,648 and 11,875,744 | Two subsequent paired observations. Each uses four proofs, comparing the earlier block hash, timestamp and beacon root in the newer state. The final execution block is 12,412,842. |
-| Outside comparison | A separate public control from 11,875,680 yielded signature slot 11,875,809. The longer history yielded 11,875,810. Both bound the same finalized beacon, execution hash, height and state root. The last storage observation was 1,054 seconds after the finalized slot. Its comparison window expired at 00:18:33 UTC on 26 December. |
+| Outside comparison | A separate public control from 11,875,680 yielded signature slot 11,875,809. The longer history yielded 11,875,810. Both bound the same finalized beacon, execution hash, height and state root. This earlier result is superseded. The last storage observation was 1,054 seconds after the finalized slot. Its comparison window expired at 00:18:33 UTC on 26 December. |
 
 The reader recomputes [the earlier proof](HOLDER.md) before accepting any successor. It verifies each outgoing and incoming committee with the JavaScript reader and Geth. Geth receives the last computed slot and root, the bootstrap, ordered raw updates and signed tip. The new **--held-span** option accepts only two through four rotations. The earlier **--held-root** path still rejects long jumps. Both execution readers bind the prior beacon header and its execution parent, the signed head and the execution ancestry path. The original record may still carry older redundant packets. Their presence supplies no trust. Neither the published success summaries nor the old period store are inputs.
 

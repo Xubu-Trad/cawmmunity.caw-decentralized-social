@@ -36,15 +36,15 @@ test('the same two readers require a real prior transition, including the outgoi
   const js=direct(start,raw.start,frame,raw.steps);
   assert.equal(js.rotations,1);
   assert.equal(js.signatureSlot,11838498);
-  second(start,raw.start,frame,raw.steps,js);
+  second(start,raw.start,frame,raw.steps,js,15);
   for(const bad of [[],[...raw.steps,...raw.steps]]){
     assert.throws(()=>direct(start,raw.start,frame,bad));
-    assert.throws(()=>second(start,raw.start,frame,bad,js),refusedByReader);
+    assert.throws(()=>second(start,raw.start,frame,bad,js,15),refusedByReader);
   }
   const altered=structuredClone(raw.steps);
   altered[0].update.data.next_sync_committee_branch[0]='0x'+'11'.repeat(32);
   assert.throws(()=>direct(start,raw.start,frame,altered));
-  assert.throws(()=>second(start,raw.start,frame,altered,js),refusedByReader);
+  assert.throws(()=>second(start,raw.start,frame,altered,js,15),refusedByReader);
 });
 
 test('neither reader accepts a different retained origin, signature, or execution claim',()=>{
@@ -59,7 +59,7 @@ test('neither reader accepts a different retained origin, signature, or executio
   ]){
     const z=structuredClone({peer,bootstrap,current});edit(z);
     assert.throws(()=>direct(z.peer,z.bootstrap,z.current,[]));
-    assert.throws(()=>second(z.peer,z.bootstrap,z.current,[],js),refusedByReader);
+    assert.throws(()=>second(z.peer,z.bootstrap,z.current,[],js,15),refusedByReader);
   }
 });
 

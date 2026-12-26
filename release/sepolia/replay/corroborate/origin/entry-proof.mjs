@@ -105,6 +105,6 @@ export async function verifyEntry(policy,a,b,lock,proof,now,live){
   assert(tip.slot===point.finalized&&tip.root===point.signedRoot&&
     tip.height===point.height&&tip.hash===point.hash&&tip.stateRoot===point.stateRoot&&
     frame.at>=stamp(tip.signatureSlot),'signed checkpoint differs');
-  second(point,start,frame,transitions,tip);
+  second(point,start,frame,transitions,tip,held.error);
   return {point,tip,at:frame.at,first:Math.min(a.began,b.began),mode:'local-pair',error:held.error};
 }

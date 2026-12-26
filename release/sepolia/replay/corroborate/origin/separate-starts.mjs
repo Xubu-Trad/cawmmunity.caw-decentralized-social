@@ -44,7 +44,7 @@ export function earlierStarts(policy,rows,error,began,live){
     assert(old.slot===peer.finalized&&old.root===peer.signedRoot&&
       old.height===peer.height&&old.hash===peer.hash&&
       stamp(old.signatureSlot)<=prior.early.at,'incorrect earlier start');
-    second(peer,prior.bootstrap,prior.early,prior.transitions,old);
+    second(peer,prior.bootstrap,prior.early,prior.transitions,old,error);
   }
   return priorLimit;
 }

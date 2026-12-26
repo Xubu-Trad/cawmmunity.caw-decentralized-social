@@ -93,8 +93,10 @@ function summary(row){
     rotations:row.rotations.length,fromGeth:row.geth.periods};
 }
 
-export async function recover(argv){
+export async function recover(argv,uncertainty){
   const {prefix,mode,previous,history,gap,pairs,pins}=options(argv);
+  if(uncertainty!==undefined)assert(Number.isSafeInteger(uncertainty)&&uncertainty>0&&uncertainty<=60&&
+    !gap.fresh&&pairs.every(step=>!step.fresh),'bounded replay requires retained observations');
   const {report,original,...context}=await checkedPrefix(prefix);
   let {last,lastPath}=context;
   assert(report.checkpoints===previous&&report.latest.checkpoint===last.fingerprint&&
@@ -121,7 +123,7 @@ export async function recover(argv){
         mkdirSync(s.dir,{mode:0o700});
       }else assert(snapshot(file,4096).equals(bytes),'different source or signed start');
       const item=s.fresh?await observe(['--online',generated,history,folder]):
-        await verify(folder,generated,history,s.fingerprint,intent==='current');
+        await verify(folder,generated,history,s.fingerprint,intent==='current',uncertainty);
       if(s.fresh)distinct(pins,item.fingerprint);
       else assert.equal(item.fingerprint,s.fingerprint);
       contiguous(last,item,clock(),s.gap);
