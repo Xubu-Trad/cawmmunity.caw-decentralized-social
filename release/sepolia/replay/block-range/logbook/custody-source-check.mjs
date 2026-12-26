@@ -21,7 +21,7 @@ const write=(p,data)=>writeFileSync(p,JSON.stringify(data),{flag:'wx',mode:0o600
 const tmp=()=>mkdtempDisposableSync(join(realpathSync(tmpdir()),'caw-source-'));
 const mode=side=>side==='a'?'records':'held';
 
-async function capture(plan,port,stats,stop){
+export async function capture(plan,port,stats,stop){
   const {work,style,kind,roles}=plan;
   const n=existsSync(work)?'resume':'start',folder=join(work,'ordinary');
   stats.single=style==='single';
@@ -186,4 +186,4 @@ async function main(){
   }
   console.log(JSON.stringify(reports,null,2));
 }
-main().catch(()=>{console.error('INCOMPLETE. Check Linux namespace, local files, tools and the first refusal.');process.exitCode=2});
+if(process.argv[1]&&resolve(process.argv[1])===here('custody-source-check.mjs'))main().catch(()=>{console.error('INCOMPLETE. Check Linux namespace, local files, tools and the first refusal.');process.exitCode=2});

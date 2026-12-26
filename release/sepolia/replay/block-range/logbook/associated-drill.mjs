@@ -19,7 +19,7 @@ const room=fileURLToPath(new URL('range-room.py',import.meta.url));
 const q=n=>'0x'+n.toString(16);
 const json=p=>JSON.parse(one(p,1<<20));
 let stage='input';
-async function blocks(server,raw,job){
+export async function blocks(server,raw,job){
   const child=spawn(server,['blocks'],{env:{GOMAXPROCS:'2'},stdio:['pipe','pipe','pipe'],timeout:150000});
   const done=once(child,'close');
   child.stdin.on('error',()=>{});child.stderr.resume();

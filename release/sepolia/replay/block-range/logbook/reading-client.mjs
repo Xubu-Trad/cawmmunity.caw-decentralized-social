@@ -215,6 +215,12 @@ export function paint(journalJPEG){
     byId('limit').textContent=(data.practice?t('Reconstructed practice history. ','再構成した練習用履歴です。 '):'')+
       t('Read only. No public finality, recovered keys or spending. Keep this file private.',
         '閲覧専用。公開網での確定や鍵の復元、送金はできません。ファイルは非公開で保管してください。翻訳は暫定版です。');
+    if(data.checked){
+      const [a,b]=data.checked;
+      byId('limit').textContent+=' '+t('Account proofs at blocks '+a+' and '+b+'.',
+        'ブロック'+a+'と'+b+'の口座情報を検証しました。')+(data.storage==='legacy-zero'?
+        t(' Historical local storage rules only.',' 過去のローカル試行専用です。'):'');
+    }
     ledger();
     const tabs=byId('tools');tabs.replaceChildren();
     for(const [name,label] of [['posts',t('Posts','投稿')],['actions',t('Activity','活動')],['changes',t('Transfers','譲渡')]]){

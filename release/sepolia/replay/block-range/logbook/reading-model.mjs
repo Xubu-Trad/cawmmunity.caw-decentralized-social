@@ -107,6 +107,7 @@ export function project(history,selection,binding){
     period:e.epoch,credit:e.credit,stake:e.stake,network:delivered(e.network)})).reverse();
   return {schema:'caw/private-reading/1',blocks:report.blocks,receipts:report.receiptCount,
     reverted:report.reverted,linked,practice:report.scope==='DERIVED_PRACTICE_ONLY',owner:account.owner,
+    ...(report.checkedStorageHeights?{checked:report.checkedStorageHeights,storage:report.storagePolicy}:{}),
     name:own,epoch:Epoch,credit:Credit,stake:Stake,direct:Direct,rewards:Rewards,pending:Pending,
     posts:rows,actions,changes};
 }

@@ -57,19 +57,28 @@ def check_helper(path, expected, source, out):
 
 
 def run(mode, height, parent, programs, round_file, outside, archive, receipt, output, *side):
+    command = mode
+    profile = mode.split("-", 1)[0]
+    two = profile in ("two", "legacy")
+    parts = PARTS
+    if two:
+        need(height == "170" or (height == "12" and profile == "two"))
+        first = "11" if height == "12" else "97"
+        parts = (PARTS - {"slots.ndjson"}) | {"slots-" + p + ".ndjson" for p in (first, height)}
+        mode = mode[len(profile) + 1:]
     linked = mode.startswith("linked-")
     if linked:
         mode = mode[7:]
     need(len(side) == (3 if linked else 0))
-    need(sys.platform == "linux" and (mode in ("check", "all", "one", "page") or (mode == "seal" and linked)))
+    need(sys.platform == "linux" and (mode in ("check", "all", "one", "page") or (mode == "seal" and (two or linked))))
     os.umask(0o077)
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     box, node = shutil.which("bwrap"), shutil.which("node")
     need(box and node)
     source, out = private(archive, True), private(output, True)
     need(source != out and out not in source.parents and source not in out.parents)
-    need(not any(out.iterdir()) and {item.name for item in source.iterdir()} == PARTS)
-    for item in PARTS:
+    need(not any(out.iterdir()) and {item.name for item in source.iterdir()} == parts)
+    for item in parts:
         private(str(source / item))
     inputs = [private(p) for p in (parent, programs, round_file, outside)]
     if mode == "seal":
@@ -103,6 +112,12 @@ def run(mode, height, parent, programs, round_file, outside, archive, receipt, o
         style = ROOT / path
         need(style.resolve(strict=True) == style and stat.S_ISREG(style.lstat().st_mode))
         opts.extend(["--ro-bind", str(style), "/reader/" + str(path)])
+    if two:
+        reader = "two-proof.mjs"
+        modules[LOG] += (" acquire custody custody-disk custody-intake custody-reference"
+                         " fingerprint individual repair retain storage verify two-proof")
+        if not linked and mode != "page":
+            modules[LOG] += " associated-reader"
     for directory, names in modules.items():
         for stem in names.split():
             path = directory / (stem + ".mjs")
@@ -116,7 +131,7 @@ def run(mode, height, parent, programs, round_file, outside, archive, receipt, o
     opts.extend(["--ro-bind", str(source), "/archive", "--bind", str(out), "/result",
                  "--remount-ro", "/", "--chdir", "/result", "--", "/node",
                  "/reader/" + str(LOG) + "/" + reader,
-                 "linked-page" if linked and mode == "page" else mode, height,
+                 command if two or mode == "page" else mode, height,
                  *refs[:4], "/archive", "/result/receipt" if mode == "seal" else refs[4]])
     request = b""
     if mode in ("one", "page"):

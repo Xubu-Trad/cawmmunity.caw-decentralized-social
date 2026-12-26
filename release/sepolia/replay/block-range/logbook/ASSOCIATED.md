@@ -1,5 +1,7 @@
 # Who paid for the transaction that carried this action?
 
+[Recover from the original six files](TWO-PROOFS.md) if both heights were retained. A terminal-only seal cannot replace either storage proof.
+
 The event answers who controlled the name, who wrote the post and who received the direct credit. The network payer can be someone else. A receipt's provider-supplied sender or transaction hash cannot establish that fourth identity.
 
 The new **linked** path takes the [five ordinary response files](range.md) plus a separately retained stream of complete, signed blocks. Both archives must cover the same height range. The header and program reference must come through the separate observation process. This path has its own receipt and comparison mode. An old five-file receipt, a hash list, a wallet label or a helper supplied by an archive will not do.

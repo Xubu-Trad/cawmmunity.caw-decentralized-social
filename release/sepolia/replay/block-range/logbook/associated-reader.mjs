@@ -80,7 +80,7 @@ export function link(parts,end,opened){
   return entries;
 }
 
-function apply(book,entries){
+export function apply(book,entries){
   const positions=new Map(entries.map(p=>[p.height+'/'+p.index,p]));
   function attach(e){
     const p=positions.get(e.height+'/'+(e.receiptIndex??e.index));

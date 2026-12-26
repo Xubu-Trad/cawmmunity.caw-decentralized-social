@@ -11,7 +11,7 @@ import {privateResult,selection} from '../state/state.mjs';
 import {need} from '../state/trie.mjs';
 import {one,pin,privateDir,put,bytes,encode} from './range-reader.mjs';
 import {digest} from './custody-visit.mjs';
-import {context,same,fields,attend,reopen,stages as names,stage as append,recordPin,audit,mine,answer,reveal} from './range-pair.mjs';
+import {profile,context,same,fields,attend,reopen,stages as names,stage as append,recordPin,audit,mine,answer,reveal} from './range-pair.mjs';
 
 const room=fileURLToPath(new URL('range-room.py',import.meta.url));
 const random=()=>randomBytes(32).toString('hex');
@@ -49,12 +49,12 @@ function observed(stage,mode,rev,dir,n,round,ref,bound,...args){
   return stage;
 }
 
-function isolated(mode,args,dir){
+function isolated(mode,args,dir,policy){
   mkdirSync(dir,{mode:0o700});
   // Read a spelling only after the isolated whole-book replay succeeds.
   const input=mode==='one'?selection()+'\n':'';
-  const linked=args.length===10;
-  const res=spawnSync('python3',['-I','-B',room,linked?'linked-'+mode:mode,
+  const {linked,paired,prefix}=policy;
+  const res=spawnSync('python3',['-I','-B',room,prefix+mode,
     ...args.slice(0,7),dir,...args.slice(7)],{
     input,env:{PATH:process.env.PATH},maxBuffer:8192,timeout:930000,killSignal:'SIGKILL'});
   need(res.status===0&&!res.signal&&res.stderr.length===0,'isolated reader');
@@ -64,6 +64,12 @@ function isolated(mode,args,dir){
     report.positiveFiveComponentTransfers>0&&report.terminalValuesCompared===true&&
     report.independentCustody===false&&report.eligibleForWitness===false,
     'checked trial with a funded transfer required');
+  if(paired){
+    const n=counter(args[0]);
+    need(report.blocks===n&&same(report.checkedStorageHeights,n===12?[11,12]:[97,170])&&
+      report.storagePolicy===(prefix.startsWith('legacy-')?'legacy-zero':'paths')&&
+      report.originalComparisonViews===n-4&&report.scope!=='DERIVED_PRACTICE_ONLY','both heights');
+  }
   if(mode==='check')return report;
   const value=packet(one(join(dir,'private.json'),1<<20),1<<20);
   need(same(value.report,report),'inconsistent private report');
@@ -73,7 +79,8 @@ function holder(op,mode,rev,who,dir,...args){
   privateDir(dir);
   need(['arrive','restart','hold','open'].includes(op)&&['a','b'].includes(who),'holder command');
   const records=['hold','open'].includes(op);
-  const count=mode.startsWith('linked-')?10:7;
+  const policy=profile(mode,counter(args[0]));
+  const count=policy.linked?10:7;
   need(args.length===count+(records?2:0),'holder inputs');
   const inputs=args.slice(0,count);
   const [height,,,round,ref,,receipt]=inputs;
@@ -87,7 +94,7 @@ function holder(op,mode,rev,who,dir,...args){
   };
   if(op==='arrive'){
     need(!readdirSync(dir).length,'empty private station');
-    isolated('check',inputs,h('before'));
+    isolated('check',inputs,h('before'),policy);
     verify();
     const secret=random(),card=attend(plan,who,seal,secret,current);
     save(h('private.json'),{secret,boot:current,card});
@@ -99,7 +106,7 @@ function holder(op,mode,rev,who,dir,...args){
   const card=reopen(plan,who,seal,p.secret,p.boot,current,mode);
   need(same(card.arrival,p.card)&&same(card.arrival,read(h('arrival.json'))),'arrival');
   if(op==='restart'){
-    isolated('check',inputs,h('after'));
+    isolated('check',inputs,h('after'),policy);
     verify();save(h('check-in.json'),card);
     return op;
   }
@@ -107,8 +114,8 @@ function holder(op,mode,rev,who,dir,...args){
   const rows=audit(read(args[count]),plan,pin(args[count+1]),op==='hold'?'challenge':'freeze');
   mine(rows,card);
   if(op==='hold'){
-    const book=isolated('all',inputs,h('complete'));
-    const local=isolated('one',inputs,h('selected'));
+    const book=isolated('all',inputs,h('complete'),policy);
+    const local=isolated('one',inputs,h('selected'),policy);
     verify();
     const value=answer(rows,card,book,local,random());
     save(h('answer.private.json'),value);

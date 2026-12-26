@@ -28,7 +28,7 @@ async function capture(args){
   return JSON.parse(Buffer.concat(out));
 }
 const rnd=()=>randomBytes(32).toString('hex');
-function privateStep(args,input='',refuse=false){
+export function privateStep(args,input='',refuse=false){
   lastStage=args.slice(0,2).join(' ');
   const p=spawnSync(process.execPath,[launch,...args],{input,encoding:'utf8',
     env:{PATH:process.env.PATH},maxBuffer:16384,timeout:300000,killSignal:'SIGKILL'});

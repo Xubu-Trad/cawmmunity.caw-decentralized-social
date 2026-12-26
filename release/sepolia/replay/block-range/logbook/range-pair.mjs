@@ -12,8 +12,19 @@ export function fields(x,names){
   need(x&&typeof x==='object'&&!Array.isArray(x)&&same(Object.keys(x),names.split(' ')),'packet layout');
 }
 
+// The new policy never reuses a five-file arrival or previous answer.
+// Marked reconstruction and retained zero controls cannot qualify for a
+// two-height reopened round. Heights are fixed by the original profile.
+export function profile(mode,height){
+  need(typeof mode==='string'&&/^(?:(two|legacy)-)?(?:linked-)?(?:practice|reopened)$/.test(mode),'method');
+  const legacy=mode.startsWith('legacy-'),paired=legacy||mode.startsWith('two-');
+  const linked=mode.includes('linked-'),practice=mode.endsWith('practice');
+  if(paired)need((height===12&&practice&&!legacy||height===170)&&(!legacy||practice),'proof policy');
+  return {linked,practice,paired,prefix:(legacy?'legacy-':paired?'two-':'')+(linked?'linked-':'')};
+}
 export function context(mode,revision,height,round,ref){
-  need(['practice','reopened','linked-practice','linked-reopened'].includes(mode)&&/^[a-f0-9]{40}$/.test(revision)&&
+  profile(mode,height);
+  need(/^[a-f0-9]{40}$/.test(revision)&&
     !/^0+$/.test(revision)&&uint(height,5,4096),'software and height');
   distinct([round,ref]);
   return hash('plan',mode,revision,height,round,ref);
@@ -28,8 +39,7 @@ export function attend(plan,who,seal,secret,boot){
 }
 export function reopen(plan,who,seal,secret,boot,current,mode){
   const arrival=attend(plan,who,seal,secret,boot);
-  need(pin(current)&&(['practice','linked-practice'].includes(mode)||
-    (['reopened','linked-reopened'].includes(mode)&&current!==boot)),'same boot');
+  need(pin(current)&&(profile(mode,170).practice||current!==boot),'same boot');
   return {type:'ready',arrival,check:hash('ready',arrival,seal,secret,current)};
 }
 

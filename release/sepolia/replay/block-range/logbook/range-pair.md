@@ -1,10 +1,12 @@
 # Compare two offline recoveries without sharing the selected account
 
+**If you hold both storage points**, use [the six-file procedure](TWO-PROOFS.md) with the trial reference and a new round. Keep the matching holder function and mode throughout. The five-file example below retains only terminal storage.
+
 [Also check who paid network fees](ASSOCIATED.md) when both holders have retained full signed blocks. All roles must agree on a linked comparison before starting. These additional files cannot be inferred from receipt hashes.
 
 **Who can use this?** A holder with the [five-file range archive](range.md), a second holder who acquired the same history separately and an outside observer with an independently authenticated reference. No signing, keys, browser, paid service or access to a shared database. Do not share this rehearsal's private files here.
 
-This is an additional check on terminal storage and replayed receipts. Only the [six-file route](custody-source.md) checks the two original storage points. The witness for that route still requires its [original records](custody-witness.md). Neither format establishes control of a machine or proves an outage by itself.
+This is an additional check on terminal storage and replayed receipts. The earlier [six-file witness](custody-witness.md) keeps its own intake format. Its records and arrivals are not interchangeable with a new round. Neither format establishes control of a machine or proves an outage by itself.
 
 ## What I ran on 25 and 26 December 2026 UTC
 
