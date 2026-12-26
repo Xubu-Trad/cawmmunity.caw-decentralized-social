@@ -25,6 +25,8 @@ WD-27 also reported 11/12 for the short test list and 8/11 for the new pair. The
 
 Some prior negative tests accepted any thrown error when invoking a second reader. An absent executable could satisfy such an assertion without checking the supplied proof. The direct refusal controls for held windows, changed proofs and committee packets now require the expected program diagnostic, no output, no signal or spawn error and exit status 1. Build errors and missing tools remain failures. A program diagnostic still cannot tell which internal condition stopped that reader. Keep the valid-packet controls and the independent JavaScript checks.
 
+The [two parent walks](origin/PARENTS.md) add one file with four registered tests after `aabaa71c`. The expected total for this addition alone is 182 across 33 files. The new CLI transport exercise is a separate command. There is no new full Linux count yet.
+
 ## Reproduce
 
 Start at the repository root after provisioning. The first command inside the namespace checks the installed module and builds both Go targets offline. It has no proof inputs. A successful prerequisite check has **zero tests run**. The suite must still run.

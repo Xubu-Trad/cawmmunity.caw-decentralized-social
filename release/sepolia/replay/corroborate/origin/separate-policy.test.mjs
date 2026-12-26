@@ -257,4 +257,19 @@ test('the archive must follow both offline confirmations at the stated uncertain
   assert.equal(split(args).data.length,36);
   assert.throws(()=>split(args.with(1,'two-starts')));
   assert.throws(()=>split(args.with(4,args[36])));
+  const withLines=args.with(1,'parent-starts').toSpliced(39,0,'path-a',id(50),'path-b',id(51));
+  assert.equal(split(withLines).data.length,40);
+  assert.equal(split(withLines.with(0,'historical')).live,false);
+  assert.throws(()=>split(withLines.with(1,'cold-starts')));
+  assert.throws(()=>split(args.with(1,'parent-starts')));
+  assert.throws(()=>split(withLines.with(42,withLines[40])));
+  assert.throws(()=>split(withLines.with(42,withLines[36])));
+  const p={at:t+994,newest:target,oldest:target-384,headers:382,skipped:3,retainedPoints:6,
+    boundaries:Math.floor(target/8192)-Math.floor((target-384)/8192),line:id('history')};
+  const complete=(part={},observedAt=t+1008)=>mark({observedAt},{parentLine:{...p,...part}});
+  assert.equal(complete(),k.expiry);
+  assert.throws(()=>complete({},p.at+2*e));
+  for(const part of [{at:early.at+2*e},{newest:target-1},{oldest:target-385},{retainedPoints:5},
+      {boundaries:p.boundaries+1},{headers:381},{skipped:-1},{line:'success'}])
+    assert.throws(()=>complete(part));
 });

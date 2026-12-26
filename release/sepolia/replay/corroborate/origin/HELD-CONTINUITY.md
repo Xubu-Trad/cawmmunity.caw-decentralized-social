@@ -1,5 +1,7 @@
 # Can an old outside observation disqualify a replacement Sepolia history?
 
+[Check every parent across both starts](PARENTS.md) · Both operators can follow the later finalized root through all six retained points. A missing parent or conflicting observation stops the comparison. External capture remains open.
+
 [Two different starting records](SEPARATE.md) · A stricter operator exercise with four local checks, a common reservation and two distinct finality updates. External run pending.
 
 [Setup and exact test counts](../REVIEW.md) · Install dependencies in `integration/local-console` before opening the checkpoint tests. A missing Go reader leaves the comparison incomplete.

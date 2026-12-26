@@ -1,5 +1,7 @@
 # Can both holders reopen the starting points after a restart?
 
+[Check every parent across both starts](PARENTS.md) · Both operators can follow the later finalized root through all six retained points. A missing parent or conflicting observation stops the comparison. External capture remains open.
+
 [Inputs and capture](SEPARATE.md) · [Station commands](cold-starts.mjs) · [Checks](cold-origins.mjs) · [Tests](separate-policy.test.mjs) · [Older peer comparison](HELD-CONTINUITY.md)
 
 **Open exercise.** A and B already hold different Sepolia starts. Each saves a receipt, restarts their own verification guest, checks the older bytes again and keeps the new receipt with a witness before the agreed cutoff. After the cutoff, both guests independently compare the same newer target. The later archive must have been observed **after both confirmations**. One missing confirmation stops the comparison.
