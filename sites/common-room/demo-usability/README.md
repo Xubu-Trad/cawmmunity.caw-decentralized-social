@@ -1,6 +1,6 @@
 # Journal usability demo (optional)
 
-A tester's notes from using the public Journal, turned into twenty-eight small, separate changes. Each one is its own file in `items/` and its own commit, so you can take any of them, change them, or ignore them all.
+A tester's notes from using the public Journal, turned into thirty small, separate changes. Each one is its own file in `items/` and its own commit, so you can take any of them, change them, or ignore them all.
 
 The edits are applied to an already built Reading 17.3 pair, because the release builder layers frozen inputs. If you adopt one, please port it to the reviewed source (`night-watch/desk.js`, `night-watch/journal.js`, `access/messages/*.json` and so on). These are demo patches, not a release.
 
@@ -33,6 +33,8 @@ The edits are applied to an already built Reading 17.3 pair, because the release
 | `seal-sign-in` | Signed out, the seal menu had no way to sign in | A green "Sign in" button at the top of the seal menu; it moves to the Journal and opens the same notice about what ChatGPT may share, from any page |
 | `portrait-picker` | The picture row showed the browser's "Choose File / No file chosen", and "Remove picture" even with no picture | "Choose image" and "Remove picture" side by side; Remove only when there is a picture; a chosen picture shows at once with a dashed ring and "Save your profile to publish this picture." |
 | `profile-look` | People looked in the profile editor for a way to change the big banner, which is a per-browser theme | A separate box below the editor, "How the site looks for you" (only you see this), with the current theme and buttons that open the existing Theme dialog or its Create a theme part. Separate from Save profile |
+| `seal-glow` | Nothing marked the moment of signing in | Right after signing in, the seal glows once (under a second) as it becomes your picture. Not on reloads, page changes or redraws; none with reduced motion or paused banner motion; nothing moves |
+| `profile-order` | The look box sat below rarely used data links, and Sign out was repeated on the page | My profile reads: editor, then the look box, then privacy / download / delete last. Sign out is left to the seal menu once a profile exists |
 | `guest-to-notice` | `guest-actions` sent Like / reCAW straight to sign-in, skipping the notice about what ChatGPT may share | They open that notice and move to it; if it is missing, they still go to sign-in |
 
 New strings exist in English and Japanese only; other languages show the English text for them (without that fallback the Journal did not load in those languages).
