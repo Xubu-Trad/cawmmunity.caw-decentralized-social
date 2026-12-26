@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Interface,ZeroAddress,id,parseEther,toBeHex} from 'ethers';
 import {paymentInfo as actionInfo,prepareAction} from './funded-actions.mjs';
-import {copy,typedName,amountText,localeFor,splitText,reviewLines,explainError,authorLines} from './payment-terms.mjs';
+import {copy,typedName,amountText,localeFor,splitText,reviewLines,explainError,authorLines,reactionReview} from './payment-terms.mjs';
 
 test('a reverted transaction can cost gas and is distinct from cancellation in Japanese',()=>{
   assert.match(copy.ja.reverted,/失敗しました（リバート）。ガス代/);
@@ -200,4 +200,35 @@ test('approval and deposit each warn about transfer and show the exact value',as
       assert.equal(text.includes(label.separate),!allowance);
     }
   }
+});
+
+test('compact consent identifies the withdrawer for every review and preserves the evidence',()=>{
+  for(const kind of ['like','recaw'])for(const label of Object.values(copy)){
+    const quote=actionInfo(kind);
+    const p={kind,funded:true,name:'first',epoch:'1',recipient:payee,payee:'second',targetEpoch:'9',
+      amount:String(units(quote.fee)),credit:String(units(40000)),reference:id('post'),sender,target:ledger,approval:false};
+    for(const [state,writer,epoch] of [['kept',payee,'9'],['moved',address(6),'2'],['back',payee,'2']]){
+      const r={original:{name:'second',writer,epoch},payment:p,needsApproval:false};
+      const view=reactionReview(label,r,quote,token);
+      assert.equal(view.details,reviewLines(label,r,quote,token)+'\n'+label.postId+' '+p.reference);
+      assert(view.details.includes(writer)&&view.details.includes(payee));
+      assert.equal(view.state,state);
+      assert.equal(view.who,label[state]);
+      assert.match(view.who,/withdraw|出金/);
+      assert(view.from.includes('@first')&&view.from.includes('40,000'));
+      assert(view.title.includes(quote.fee.toLocaleString('en-US')));
+      assert(view.split.includes('@second +'+quote.direct.toLocaleString('en-US')+' CAW'));
+      assert(view.split.includes(label.pool+' +'+quote.pool.toLocaleString('en-US')+' CAW'));
+      assert(![view.from,view.title,view.split,view.who].join(' ').includes('0x'));
+      // A short display never licenses skipping validation of either record.
+      for(const change of [{recipient:ZeroAddress},{amount:'0'},{targetEpoch:'0'},{targetEpoch:'01'},
+                            {name:'<bad>'},{approval:true},{credit:'1'},{sender:payee},{sender:ZeroAddress},
+                            {target:ZeroAddress},{epoch:'01'},{reference:'0x00'},{reference:'0x'+'0'.repeat(64)},
+                            {name:p.payee},{name:undefined},{credit:'01'}])
+        assert.throws(()=>reactionReview(label,{...r,payment:{...p,...change}},quote,token));
+      assert.throws(()=>reactionReview(label,r,{...quote,direct:quote.direct+1},token));
+      assert.throws(()=>reactionReview(label,{...r,original:null},quote,token));
+    }
+  }
+  assert.equal(reactionReview(copy.en,{payment:{kind:'follow'}}),null);
 });

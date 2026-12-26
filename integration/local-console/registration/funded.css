@@ -52,3 +52,21 @@
 #confirm .mono,#action-status,#credit-note,#registration-warning { overflow-wrap:anywhere }
 #funded-controls button,#funded-amounts dt,#confirm-send { white-space:normal; line-height:1.45 }
 #fees b { font-variant-numeric:tabular-nums; white-space:nowrap }
+
+/* Give the transfer warning room before either consent button. */
+.appreciation,#terms[data-holder] {
+  border:1px solid color-mix(in srgb,var(--accent,#39ff77) 58%,transparent);
+  background:color-mix(in srgb,var(--accent,#39ff77) 5%,transparent);
+  padding:.95rem 1.05rem; border-radius:9px; line-height:1.52;
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere; color:inherit;
+}
+.appreciation strong { font-size:1.12rem }
+#review-data .appreciation p { margin:.45rem 0 0; color:inherit }
+#review-data summary { cursor:pointer; min-height:44px; padding-block:.75rem }
+#review-data .appreciation[data-holder=moved],#terms[data-holder=moved] {
+  border-inline-start:4px solid #ffc46a;
+}
+#review-data .appreciation[data-holder=back],#terms[data-holder=back] {
+  border-inline-start:4px double currentColor;
+}
+#payment-record pre,#review-data details pre { max-width:100%; font-size:.84rem; line-height:1.55 }

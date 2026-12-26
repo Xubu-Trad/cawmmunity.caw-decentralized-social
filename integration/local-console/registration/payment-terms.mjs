@@ -8,6 +8,11 @@ export const copy={
     review:'Review',reviewAction:'Review action',action:'Action',details:'Transaction details',cost:'test CAW',public:'public',
     use:'Fees use the selected name’s credit. Your wallet pays local network gas separately. Your other names cannot earn from your payment.',
     originalPost:'Original post by',writer:'Publishing wallet',changed:'This post was published from a different wallet than the current owner’s. The direct share goes to the username’s credit. Its current owner can withdraw it.',
+    postId:'Ledger post ID',
+    records:'Compare wallets and ownership periods',
+    kept:'The name has stayed with the publishing wallet since this post. Its owner can withdraw the name’s share.',
+    moved:'This name changed hands. The new holder can withdraw its share. The publishing wallet no longer controls the name.',
+    back:'The name has returned to the publishing wallet. Its holder can withdraw the name’s share again.',
     returned:'The publishing wallet owns the name again in a later ownership period.',
     noPool:'No eligible stake remains after excluding the payer’s names. The entire action is blocked, including any direct share. No CAW has been charged.',
     activity:'Activity',savedAction:'Saved action or approval',recheck:'Recheck receipt',followingLink:'Following ↗',
@@ -46,6 +51,11 @@ export const copy={
     review:'内容を確認',reviewAction:'操作内容を確認',action:'操作',details:'取引の詳細（原文）',cost:'テスト用 CAW',public:'公開',
     use:'手数料は選んだユーザー名の残高から引かれます。ガス代はウォレットで別途支払います。自分が持つ他のユーザー名にも、この支払いの報酬は入りません。',
     originalPost:'投稿元:',writer:'投稿時のウォレット',changed:'この投稿を公開したウォレットと、現在の所有者のウォレットは異なります。支払いはユーザー名の残高に入り、現在の所有者が出金できます。',
+    postId:'台帳上の投稿 ID',
+    records:'ウォレットと所有者の代数を比較',
+    kept:'投稿後、このユーザー名の所有者は変わっていません。投稿時のウォレットの所有者がユーザー名の取り分を出金できます。',
+    moved:'投稿後、所有者が変わりました。ユーザー名の取り分を出金できるのは、投稿時のウォレットの所有者ではなく、現在の所有者です。',
+    back:'このユーザー名は投稿時のウォレットに戻っています。現在は、その所有者が再びユーザー名の取り分を出金できます。',
     returned:'このユーザー名は投稿時のウォレットに戻っています（所有者の代数は変わっています）。',
     noPool:'支払者のユーザー名を除くと、対象となるステーキングがありません。直接の支払いを含め、操作全体を実行できません。CAW は引かれていません。',
     activity:'アクティビティ',savedAction:'保存済みの操作または承認',recheck:'取引結果を再確認',followingLink:'フォロー中 ↗',
@@ -134,6 +144,33 @@ export function reviewLines(label,r,quote,token){
     p.kind==='deposit'&&label.carry,
     label.gas,label.pending
   ].filter(Boolean).join('\n');
+}
+
+// A name can change hands. State who can withdraw now, even on a return.
+// Validate the full record before making the compact view. No new payment path.
+export function reactionReview(label,r,quote,token){
+  const p=r.payment;
+  if(!['like','recaw'].includes(p.kind))return null;
+  const details=reviewLines(label,r,quote,token)+'\n'+label.postId+' '+p.reference;
+  const id=(s,width)=>typeof s==='string'&&s.length===2+width&&/^0x[0-9a-f]+$/i.test(s)&&BigInt(s)>0n;
+  const name=s=>typeof s==='string'&&/^[a-z0-9]+$/.test(s);
+  const units=s=>typeof s==='string'&&/^[1-9][0-9]{0,77}$/.test(s)&&BigInt(s)<2n**256n;
+  if(!name(p.payee)||!name(p.name)||p.payee===p.name||!id(p.reference,64)||
+      !id(p.sender,40)||!id(p.target,40)||p.sender.toLowerCase()===p.recipient.toLowerCase()||
+      !units(p.epoch)||!units(p.amount)||!units(p.credit)||BigInt(p.credit)<BigInt(p.amount)||
+      !(quote.fee>0&&quote.direct>0)||p.approval||r.needsApproval!==false)
+    throw Error(label.changedReview);
+  const moved=r.original.writer.toLowerCase()!==p.recipient.toLowerCase();
+  const state=moved?'moved':r.original.epoch===p.targetEpoch?'kept':'back';
+  const leg=amount=>amount.toLocaleString('en-US')+' CAW';
+  return {
+    state,
+    title:label[p.kind]+' · '+amountText(p.amount)+' '+label.cost,
+    split:'@'+p.payee+' +'+leg(quote.direct)+'  ·  '+label.pool+' +'+leg(quote.pool),
+    who:label[state],
+    from:label.from+' @'+p.name+'  ·  '+label.available+' '+amountText(p.credit)+' CAW',
+    details
+  };
 }
 
 export function explainError(err,label){

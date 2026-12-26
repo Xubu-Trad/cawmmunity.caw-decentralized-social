@@ -183,24 +183,48 @@ def check(browser, locale, width, capture=None):
         post="0x"+"a"*64
         label="投稿元: @second" if ja else "Original post by @second"
         blocked="直接の支払いを含め" if ja else "including any direct share"
+        # Before opening the record, the reader can already tell who can
+        # withdraw, how much leaves their name and where each part goes.
+        cases=[("kept",1),("moved",2),("back",3)]
+        def ownership(state,epoch):
+            page.evaluate("([m,n])=>{window.transferred=m;window.nextEpoch=BigInt(n)}",
+                          [state=="moved",epoch])
+        def verify(op,state,epoch,wallet):
+            summary=by("#terms" if wallet else "#review-data .appreciation")
+            details=by("#payment-record" if wallet else "#review-data details")
+            visible=by("#terms" if wallet else "#review-data").inner_text()
+            expect(summary).to_have_attribute("data-holder",state)
+            assert "0x" not in visible and pending in visible
+            for text in ["@first","@second","42,000","ガス代" if ja else "gas","出金" if ja else "withdraw",
+                         "1,600" if op=="like" else "2,000","400 CAW" if op=="like" else "4,000"]:
+                assert text in visible, (op,state,text,visible)
+            phrase={"kept":("変わっていません","stayed"),"back":("戻っています","returned"),
+                    "moved":("所有者が変わりました","changed hands")}[state]
+            assert phrase[0 if ja else 1] in visible
+            assert details.get_attribute("open") is None
+            fit()
+            if not wallet and op=="like":
+                picture(state,"#confirm")
+            details.locator("summary").click()
+            record=details.inner_text()
+            assert OTHER in record and (writer in record)==(state=="moved")
+            assert (changed in record)==(state=="moved")
+            for n in (1,epoch):
+                assert ("初代は1） " if ja else "starts at 1) ")+str(n) in record
+            fit()
+            details.locator("summary").click()
         for op in ("like","recaw"):
             by("#operation").select_option(op)
             by("#argument").fill(post)
-            for moved in (False,True):
-                page.evaluate("m=>{window.transferred=m;window.nextEpoch=m?2n:1n}",moved)
+            for state,epoch in cases:
+                ownership(state,epoch)
                 by("#inspect-action").click()
                 expect(by("#sign-action")).to_be_enabled()
                 expect(by("#original-author")).to_have_text(label)
-                expect(by("#terms")).to_contain_text(OTHER)
-                if moved:
-                    expect(by("#terms")).to_contain_text(writer)
-                    expect(by("#terms")).to_contain_text(changed)
-                else:
-                    expect(by("#terms")).not_to_contain_text(changed)
-                fit()
+                verify(op,state,epoch,True)
         # Another transfer between review and the final read. The fixture
         # rejects every send, so an attempted wallet call fails this test.
-        page.evaluate("window.nextEpoch=3n;true")
+        page.evaluate("window.nextEpoch=5n;true")
         by("#sign-action").click()
         expect(by("#action-status")).to_contain_text("変わりました" if ja else "changed")
         expect(by("#sign-action")).to_be_disabled()
@@ -227,26 +251,31 @@ def check(browser, locale, width, capture=None):
         expect(by(".rates")).to_have_attribute("translate","no")
         expect(by(".post [data-op=like]")).to_contain_text("いいね" if ja else "Like")
         for op in ("like","recaw"):
-            for moved in (False,True):
-                page.evaluate("m=>{window.transferred=m;window.nextEpoch=m?2n:1n}",moved)
+            for state,epoch in cases:
+                ownership(state,epoch)
                 by(".post [data-op="+op+"]").click()
                 expect(by("#confirm-send")).to_be_enabled()
-                visible=by("#review-data").inner_text()
-                assert OTHER in visible and pending in visible
-                assert (changed in visible)==moved and (writer in visible)==moved
-                fit()
-                if moved and op=="like":
-                    picture("moved","#confirm")
+                verify(op,state,epoch,False)
+                if state=="back":
+                    # Same wallet, new period after opening. Stop before the
+                    # refusal boundary and discard the stale consent.
+                    ownership("back",5)
+                    by("#confirm-send").click()
+                    expect(by("#review-error")).to_contain_text("変わりました" if ja else "changed")
+                    expect(by("#confirm-send")).to_be_hidden()
+                    assert page.evaluate("unexpected")==[]
                 by("#dismiss").click()
                 expect(by("#confirm")).to_be_hidden()
-        page.evaluate("window.transferred=false;window.nextEpoch=3n;true")
+
+        # Positive control: a stable review reaches the fixture's refusal.
+        # It cannot sign, submit, save a hash or reach an external provider.
+        ownership("kept",1)
         by(".post [data-op=like]").click()
         expect(by("#confirm-send")).to_be_enabled()
-        returned="投稿時のウォレットに戻っています" if ja else "owns the name again"
-        expect(by("#review-data")).to_contain_text(returned)
-        expect(by("#review-data")).not_to_contain_text(changed)
-        fit()
-        picture("returned","#confirm")
+        by("#confirm-send").click()
+        expect(by("#confirm-send")).to_be_hidden()
+        assert page.evaluate("unexpected.splice(0)")==["eth_sendTransaction"]
+        assert page.evaluate("Object.keys(localStorage).filter(k=>k.includes('0x'+'a'.repeat(64)))")==[]
         by("#dismiss").click()
         expect(by("#confirm")).to_be_hidden()
         page.evaluate("window.blockPool=true")

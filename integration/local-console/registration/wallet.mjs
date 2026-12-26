@@ -1,5 +1,5 @@
 import {BrowserProvider,Contract,Interface,formatEther,getAddress,id,ZeroAddress} from '/ethers.mjs';
-import {copy,typedName,localeFor,splitText,reviewLines,explainError} from './payment-terms.mjs';
+import {copy,typedName,localeFor,splitText,reviewLines,reactionReview,explainError} from './payment-terms.mjs';
 import {minedReceipt} from '/mined-receipt.mjs';
 const $ = key => document.getElementById(key);
 const config = await fetch('/config').then(res=>{
@@ -213,7 +213,7 @@ async function balances(){
     $('gas').textContent='Balance unavailable. Refresh your wallet.';
   }
 }
-function invalidate(){epoch++;actionReview=null;$('original').hidden=true;$('original-body').textContent='';$('action-status').textContent='';$('terms').textContent='';$('payment-record').hidden=true;$('payment-record').open=false;$('payment-record').querySelector('pre').textContent='';review=null;$('quote').textContent='';refresh();}
+function invalidate(){epoch++;actionReview=null;$('original').hidden=true;$('original-body').textContent='';$('action-status').textContent='';$('terms').textContent='';delete $('terms').dataset.holder;$('payment-record').hidden=true;$('payment-record').open=false;$('payment-record').querySelectorAll('pre').forEach(el=>el.textContent='');review=null;$('quote').textContent='';refresh();}
 function reset(){
   walletVersion++;
   changes?.clear();
@@ -455,12 +455,19 @@ if(config.actions){
     invalidate();const n=epoch,r=await inspect();
     if(n!==epoch)return;
     const label=t();
-    const terms=funded?reviewLines(label,r,actionInfo(r.payment.kind),config.token):r.summary;
+    const reaction=funded&&reactionReview(label,r,actionInfo(r.payment.kind),config.token);
+    const terms=reaction?[reaction.title,reaction.split,reaction.who,reaction.from,label.gas,
+      label.distribution,label.pending,label.final].join('\n'):
+      funded?reviewLines(label,r,actionInfo(r.payment.kind),config.token):r.summary;
     if(funded){
       const record=$('payment-record');
       record.hidden=false;
-      record.querySelector('summary').textContent=label.details;
-      record.querySelector('pre').textContent=r.summary;
+      if(reaction)$('terms').dataset.holder=reaction.state;
+      record.querySelector('summary').textContent=reaction?label.records:label.details;
+      const translated=record.querySelector('.wallet-record');
+      translated.hidden=!reaction;
+      translated.textContent=reaction?reaction.details:'';
+      record.querySelector('pre[lang="en"]').textContent=r.summary;
     }
     if(r.original){
       $('original-author').textContent=label.originalPost+' @'+r.original.name;
