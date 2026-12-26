@@ -4,6 +4,8 @@ A holder can now start with ordinary responses from a compatible local archive, 
 
 This is a separate, bounded comparison. The [six-file path](custody-source.md) still requires its two storage points and the [witness process](custody-witness.md) keeps its original admission rules. This five-file program cannot issue a passing custody certificate. Neither the author nor the software can establish that a second person controlled a machine, held the data in advance or observed an outage.
 
+For a separate comparison with two private stations, see [the paired procedure](range-pair.md). Each holder commits to a recovered result before seeing the other holder's answer.
+
 ## What was tested
 
 Six inputs were checked twice on 25 December 2026. The two aggregate reports matched byte for byte on the repeat. For each input we stopped the capture process at its first terminal storage query, reopened its files in a **different process** on another loopback port and fetched zero receipt groups again. After the mock servers and proof helpers exited, isolated readers reopened the same archive for a full book and for one local spelling. The chosen account, its changes and its original writer matched. Each input had a transfer with positive credit, stake, direct earnings, staking rewards and pending rewards. These are different fields, **never five additive balances**.
