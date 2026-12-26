@@ -22,10 +22,10 @@ const word=p=>typeof p==='string'&&p.length>0&&p.length<4096&&p!=='-';
 export function split(args){
   const [scope,kind,margin,...all]=args;
   const live=scope==='current';
-  assert((live||scope==='historical')&&['two-clients','local-pair','two-starts','cold-starts','parent-starts','payload-starts','outside-starts','control','trace'].includes(kind)&&
-    (!live||kind==='two-clients'||kind==='local-pair'||kind==='two-starts'||kind==='cold-starts'||kind==='parent-starts'||kind==='payload-starts'||kind==='outside-starts')&&/^[1-9][0-9]?$/.test(margin)&&Number(margin)<=60,
+  assert((live||scope==='historical')&&['two-clients','local-pair','two-starts','cold-starts','parent-starts','payload-starts','outside-starts','standing-starts','control','trace'].includes(kind)&&
+    (!live||kind==='two-clients'||kind==='local-pair'||kind==='two-starts'||kind==='cold-starts'||kind==='parent-starts'||kind==='payload-starts'||kind==='outside-starts'||kind==='standing-starts')&&/^[1-9][0-9]?$/.test(margin)&&Number(margin)<=60,
     'current comparisons require two outside observations');
-  const count=kind==='trace'?0:kind==='two-clients'?16:kind==='outside-starts'?48:kind==='payload-starts'?44:kind==='parent-starts'?40:kind==='cold-starts'?36:kind==='two-starts'?24:10;
+  const count=kind==='trace'?0:kind==='two-clients'?16:kind==='standing-starts'?54:kind==='outside-starts'?48:kind==='payload-starts'?44:kind==='parent-starts'?40:kind==='cold-starts'?36:kind==='two-starts'?24:10;
   const data=all.splice(0,count);
   assert(data.length===count&&all.shift()==='earlier','outside arguments');
   const [peer,ps,time,short,ss,history,hs,marker,...steps]=all;
@@ -114,6 +114,16 @@ export function finish(prior,latest,early,begin,end,live,error,expected){
       assert(digest(confirmed)&&Array.isArray(comparedAt)&&comparedAt.length===2&&
         integer(returnedAt)&&stamp(tip.signatureSlot)<=returnedAt&&at===Math.max(...comparedAt)&&
         comparedAt.every(x=>integer(x)&&x-error>returnedAt+error),'two restarts before archive');
+      if(early.standingLine!==undefined){
+        const s=early.standingLine;
+        assert(early.outsideLine&&early.parentLine&&early.executionLine&&
+          s.scope==='HELD_ORIGIN_REPLAY_ONLY'&&s.readersAgree===true&&digest(s.commitment)&&
+          s.root===tip.root&&s.height===tip.height&&s.hash===tip.hash&&s.stateRoot===tip.stateRoot&&
+          integer(s.signatureSlot)&&s.signatureSlot>tip.signatureSlot&&s.signatureSlot<prior.signatureSlot&&
+          integer(s.at)&&stamp(s.signatureSlot)+error<=s.at&&s.at+2*error<prior.observedAt&&
+          integer(s.expiresExclusive)&&s.expiresExclusive<=point.expires&&s.at<s.expiresExclusive,
+          'third held root must precede a different archive update');
+      }
       if(early.executionLine!==undefined){
         const q=early.executionLine;
         assert(early.parentLine&&q.retained===3&&q.high===tip.height&&integer(q.low)&&
@@ -134,7 +144,7 @@ export function finish(prior,latest,early,begin,end,live,error,expected){
     if(mode==='two-starts'||mode==='cold-starts'){
       assert(early.error===error&&integer(point.expires)&&point.expires<=limit,
         'different clock margin or expiry');
-      limit=point.expires;
+      limit=early.standingLine?.expiresExclusive??point.expires;
     }
   }else assert(!live,'no current trace-only result');
   assert(latest.observedAt<limit&&(!live||end<limit),'stale comparison');
@@ -144,7 +154,7 @@ export function finish(prior,latest,early,begin,end,live,error,expected){
 export async function run(args){
   const a=split(args),began=clock(),{error,live}=a;
   assert(Object.values(networkInterfaces()).flat().every(i=>i.internal),'offline only');
-  const external=a.mode==='outside-starts',execution=external||a.mode==='payload-starts';
+  const standing=a.mode==='standing-starts',external=standing||a.mode==='outside-starts',execution=external||a.mode==='payload-starts';
   const early=a.mode==='trace'?null:(a.mode==='parent-starts'||execution)?
     await (await import('./parent-held.mjs')).withParents(a,began):
     a.mode==='cold-starts'?
@@ -153,6 +163,7 @@ export async function run(args){
     await (await import('./separate-starts.mjs')).outsideStarts(a.data,error,began,live):
     a.mode==='local-pair'?
     await (await import('./local-entry.mjs')).outsidePair(a.data,error,began,live):await shortPath(a,began);
+  if(standing)assert(early?.standingLine?.readersAgree===true,'missing held origin');
   if(external)assert(early?.outsideLine?.entries>=6,'missing outside line');
   if(execution)assert(early?.executionLine?.retained===3,'both execution walks required');
   if(a.mode==='parent-starts'||execution)assert(early?.mode==='cold-starts'&&early.parentLine&&
@@ -162,6 +173,8 @@ export async function run(args){
   // Recheck the old signed block and its successor directly. Never accept
   // an exported pass or the archive's chosen first start as input.
   const peer=open(a.peer,a.ps,1024),bundle=open(a.short,a.ss),row=open(a.history,a.hs);
+  if(standing)assert(peer.root!==early.standingLine.sourceRoot&&peer.slot!==early.standingLine.sourceSlot,
+    'same starting point as the archive');
   const old=await replay(peer,a.received,error,bundle,row,false);
   const r=old.result;
   let prior={signedSlot:r.slot,signedRoot:r.root,signatureSlot:r.signatureSlot,
@@ -200,6 +213,7 @@ export async function run(args){
     recentStartingSlot:early?.point.slot??null,earlierSignature:early?.tip.signatureSlot??null,
     ...(early?.executionLine?{executionLine:early.executionLine,executionReplayed:false}:{}),
     ...(external?{outsideLine:early.outsideLine}:{}),
+    ...(standing?{standingLine:early.standingLine}:{}),
     ...(early?.parentLine?{parentLine:early.parentLine}:{}),
     ...(early?.mode==='cold-starts'?{bothReopened:true,lastComparison:early.at}:{}),
     ...(a.mode==='two-starts'||early?.mode==='cold-starts'?{reportedCutoff:early.cut,retainedStarts:early.paths}:{}),

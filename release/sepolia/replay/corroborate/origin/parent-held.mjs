@@ -11,8 +11,8 @@ import {beforeArchive} from './cold-starts.mjs';
 import {acceptLines,bytes,fingerprint,stamp} from './parent-line.mjs';
 
 export async function withParents(a,began){
-  const outside=a.mode==='outside-starts',combined=outside||a.mode==='payload-starts';
-  assert((combined||a.mode==='parent-starts')&&a.data.length===(outside?48:combined?44:40),'outside lines and pins required');
+  const standing=a.mode==='standing-starts',outside=standing||a.mode==='outside-starts',combined=outside||a.mode==='payload-starts';
+  assert((combined||a.mode==='parent-starts')&&a.data.length===(standing?54:outside?48:combined?44:40),'outside lines and pins required');
   const pins=a.data.filter((_,i)=>i%2);
   assert(pins.every(digest)&&new Set(pins).size===a.data.length/2,'distinct station inputs');
   const earlier=await beforeArchive({...a,mode:'cold-starts',data:a.data.slice(0,36)},began);
@@ -28,18 +28,25 @@ export async function withParents(a,began){
     joined(older,earlier,copies,[40,42].map(i=>readWalk(snapshot(a.data[i],maxBytes),a.data[i+1])),began,a.live):
     {parentLine:acceptLines(older,earlier,copies,began,a.live)};
   if(outside){
-    checked.outsideLine=corroborate(read(0,16384),older,earlier,copies,
-      read(44,65536),read(46,65536),began,a.live);
+    const first=read(44,65536),complete=read(46,65536);
+    checked.outsideLine=corroborate(read(0,16384),older,earlier,copies,first,complete,began,a.live);
+    if(standing){
+      const {verifyStanding}=await import('./standing-verify.mjs');
+      const [origin,before,after]=[48,50,52].map(i=>read(i,1048576));
+      checked.standingLine=await verifyStanding({origin,before,after,first,complete,older,
+        current:earlier,parents:copies},began,a.live);
+    }
   }
   const end=clock();
-  assert(end>=began&&(!a.live||end<earlier.point.expires),'late parent comparison');
+  const expires=checked.standingLine?.expiresExclusive??earlier.point.expires;
+  assert(end>=began&&(!a.live||end<expires),'late parent comparison');
   return {...earlier,...checked};
 }
 
 export async function check(args){
-  const outside=args[0]==='--outside',combined=outside||args[0]==='--execution';
+  const standing=args[0]==='--standing',outside=standing||args[0]==='--outside',combined=outside||args[0]==='--execution';
   const [scope,margin,...data]=combined?args.slice(1):args;
-  const mode=outside?'outside-starts':combined?'payload-starts':'parent-starts';
+  const mode=standing?'standing-starts':outside?'outside-starts':combined?'payload-starts':'parent-starts';
   const began=clock(),live=scope==='current',error=Number(margin);
   const root=data.pop(),slot=data.pop();
   assert((live||scope==='historical')&&/^[1-9][0-9]?$/.test(margin)&&error<=60&&
@@ -48,7 +55,8 @@ export async function check(args){
   const r=await withParents({live,error,expected,mode,data},began);
   return {scope:live?'TIMELY_COMPARISON_ONLY':'HISTORICAL_ONLY',
     ...r.parentLine,...(combined?{executionLine:r.executionLine,executionReplayed:false}:{}),
-    ...(outside?{outsideLine:r.outsideLine}:{}),expiresExclusive:r.point.expires,
+    ...(outside?{outsideLine:r.outsideLine}:{}),...(standing?{standingLine:r.standingLine}:{}),
+    expiresExclusive:r.standingLine?.expiresExclusive??r.point.expires,
     ageAtLastLine:Math.max(r.parentLine.at,r.executionLine?.at??0)-stamp(r.tip.slot),uncertaintySeconds:error,
     reportedCutoff:r.cut,priorComparedAt:r.at,olderPaths:r.paths,tip:r.tip,
     archiveRequests:0,initialTrustEstablished:false,independentCustody:false,

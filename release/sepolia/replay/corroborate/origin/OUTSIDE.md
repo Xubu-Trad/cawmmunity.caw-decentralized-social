@@ -6,6 +6,8 @@
 
 The two original operators, both restart records, the two distinct signed finality observations, the JavaScript and Go readers, the consensus and execution ancestry checks and the later archive comparison remain necessary in this mode. A third observer adds a reason to stop. No endpoint vote can create initial trust. Read [Ethereum's weak subjectivity guidance](https://ethereum.org/developers/docs/consensus-mechanisms/pos/weak-subjectivity/) before choosing a starting point.
 
+For an actual origin packet, use [the standing client path](STANDING.md) from the start. It requires a retained proof and both later history readings. You cannot add them retroactively to an earlier log.
+
 ## A useful negative result
 
 On 26 December 2026 UTC I matched **both** the state root and the full beacon block root in a historical [Sepolia checkpoint listing](https://checkpoint-sync.sepolia.ethpandaops.io/) at slot 11843488 with the [previously retained finality update](holder-check/short-path.json). The [test](outside-ledger.test.mjs) recomputes the root from the five SSZ header fields. The slot time was 21 December at 12:17:36 UTC. The listing was already more than four days old and ethPandaOps was already a [declared dependency](holder-check/thirteen/choice.json). It supplies **no new independent source or live starting point**. The listing can roll away. The test contains the transcribed public values and verifies the saved update, without trying to prove when or from whom the values were received.
