@@ -57,4 +57,6 @@ node sites/clear-light/preview.mjs "$w/pair" 34803 tech
 
 Open `http://127.0.0.1:34803/`. Sign in with a fictional profile from the local chooser. Only the fictional local preview was used, with no hosted site, account or database.
 
-Checked by hand in the desktop app's Chromium pane, in Japanese, at 1211 px wide. No other browsers or sizes, and the repository's Playwright suites were not rerun.
+Checked by hand in a Chromium-based browser on Windows, mostly in Japanese (some English and Spanish), at desktop width and at an emulated 390 px phone width. No other browsers or real phones, and the repository's Playwright suites were not rerun.
+
+Screenshots from that local preview are in `screens/` (fictional profiles and test pictures only).
