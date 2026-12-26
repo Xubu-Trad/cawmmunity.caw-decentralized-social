@@ -1,6 +1,6 @@
 # Journal usability demo (optional)
 
-A tester's notes from using the public Journal, turned into twenty small, separate changes. Each one is its own file in `items/` and its own commit, so you can take any of them, change them, or ignore them all.
+A tester's notes from using the public Journal, turned into twenty-five small, separate changes. Each one is its own file in `items/` and its own commit, so you can take any of them, change them, or ignore them all.
 
 The edits are applied to an already built Reading 17.3 pair, because the release builder layers frozen inputs. If you adopt one, please port it to the reviewed source (`night-watch/desk.js`, `night-watch/journal.js`, `access/messages/*.json` and so on). These are demo patches, not a release.
 
@@ -25,6 +25,11 @@ The edits are applied to an already built Reading 17.3 pair, because the release
 | `guest-actions` | Signed out, Like / reCAW looked like buttons but did nothing | Links to sign-in (or profile) with a short reason (en and ja only) |
 | `samples-layout` | The sample pages had "About this example" on the right, a taller banner and their own width, so the frame jumped when switching tabs; a hovered tab was underlined like the selected one | Same grid as the other tabs (about box on the left, collapsed on phones), same banner and tab position; hover only brightens the text |
 | `sign-in-buttons` | "Sign in to post" looked like a heading and "Sign in with ChatGPT" was pale on its card | Both are filled pill buttons with dark text; "Sign in to post" still opens the notice before sign-in |
+| `draft-through-sign-in` | A signed-out draft was lost on sign-in, so the panel asked people to copy it first | The text is kept in this tab only (sessionStorage), comes back after a cancelled sign-in, goes into the post box after sign-in and is then removed; never posted by itself. Copy draft and its notice are gone |
+| `preview-photos` | The preview left out attached images, and a reply preview said "Public post" | Copies of the attached images under the preview text; a reply says "Public reply" |
+| `heading-hash` | Any multi-line post's first line (up to 82 characters) became a heading | Only a first line starting with `# ` is a heading, shown without the `# `; `#CAW` stays a hashtag. Posts without `# ` lose their automatic heading |
+| `account-seal` | Nothing in the header showed you were signed in; Sign out was only in the Journal action bar | While signed in, your picture or initial sits on the CAW seal, and its menu starts with @name, My profile and Sign out (with a note when an unsent draft would be lost). Seal size and menu behaviour are unchanged |
+| `one-post-button` | Signed out, the list had both "Draft a post" and "Sign in to post +" | One "Post" button where the signed-in button is; it opens the draft panel with "Sign in to post" below. Signed-out Like / reCAW open that notice |
 | `guest-to-notice` | `guest-actions` sent Like / reCAW straight to sign-in, skipping the notice about what ChatGPT may share | They open that notice and move to it; if it is missing, they still go to sign-in |
 
 Translation was checked for real by the tester in Chrome on Windows (an English post, Download, then translated). Edge was not checked.
