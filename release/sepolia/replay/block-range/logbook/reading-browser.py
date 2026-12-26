@@ -15,6 +15,7 @@ MARK = "0xc25b1184fc3b83bc16430c881af8daf036bdd6d96840af4ad6323c27ccfc4829"
 
 
 def check(width, browser, files, engine, output):
+    intervals = os.getenv("CHECK_HELD_INTERVALS") == "1"
     ctx = browser.new_context(viewport={"width": width, "height": 870 if width < 600 else 950},
                               reduced_motion="reduce", offline=engine != "webkit", service_workers="block")
     # WebKit's simulated offline mode also blocks file: navigation.
@@ -42,7 +43,12 @@ def check(width, browser, files, engine, output):
         src = p.read_text("utf-8")
         token = re.search(r'<template id="view">([A-Za-z0-9+/=]+)</template>', src)[1]
         view = json.loads(base64.b64decode(token, validate=True))
-        assert view["blocks"] == 14 and view["receipts"] == 21 and not view["linked"]
+        expected = (17, 24) if intervals else (14, 21)
+        assert (view["blocks"], view["receipts"]) == expected and not view["linked"]
+        if intervals:
+            assert [o["height"] for o in view["checkpoints"]] == [11, 12, 15, 16, 17]
+        else:
+            assert "checkpoints" not in view
         assert all(p["body"].startswith(("The light above", "↳ 0x", "The lantern has"))
                    for p in view["posts"])
         page.goto(p.resolve().as_uri())
@@ -58,7 +64,17 @@ def check(width, browser, files, engine, output):
     assert page.get_by_text("Image absent.", exact=False).count() == 2
     assert view["posts"][-1]["originalWriter"] != view["owner"]
     assert page.locator("#card-1").get_by_text("Period 1").count() == 1
-    assert page.locator("#card-1").get_by_text("Period 2").count() == 1
+    assert page.locator("#card-1").get_by_text("Period 3" if intervals else "Period 2").count() == 1
+    if intervals:
+        page.locator(".held-points summary").click()
+        assert page.locator(".history-point").count() == 5
+        for i, amount in enumerate(["51,900", "51,900", "45,900", "45,900", "75,900"]):
+            row = page.locator(".history-point").nth(i)
+            assert amount in row.inner_text()
+            assert view["checkpoints"][i]["owner"] in row.inner_text()
+        fits()
+        shoot("points")
+        page.locator(".held-points summary").click()
     shoot("posts")
     page.locator("#find").fill("灯")
     assert page.locator("#list article").count() == 2
@@ -113,7 +129,13 @@ def check(width, browser, files, engine, output):
     assert not page.locator("#open-local-1, #list img").count()
     page.locator("#actions").click()
     assert page.locator("#list article").count() == len(view["actions"])
-    assert page.get_by_text("Recipient at action").count() == 1
+    assert page.get_by_text("Recipient at action").count() == (3 if intervals else 1)
+    if intervals:
+        echo = page.locator("#list .action").filter(has=page.get_by_text("reCAW", exact=True))
+        assert echo.count() == 1
+        addresses = [view["checkpoints"][i]["owner"] for i in (0, 1, 3)]
+        assert len(set(addresses)) == 3 and all(addr in echo.inner_text() for addr in addresses)
+        assert "2,000 / 2,000 CAW" in echo.inner_text()
     assert "1,600 / 400 CAW" in page.locator("#list").inner_text()
     assert page.get_by_text("Network cost", exact=True).count() == 0
     assert page.evaluate("!document.querySelector('audio,video,iframe,form,a[href]')")
@@ -122,11 +144,17 @@ def check(width, browser, files, engine, output):
     page.locator("#list .action .link").first.click()
     assert page.locator("#card-3:focus,#card-1:focus").count() == 1
     page.locator("#changes").click()
-    assert page.locator("#list article").count() == 1
+    assert page.locator("#list article").count() == (2 if intervals else 1)
     page.locator("#locale").focus()
     page.keyboard.press("Enter")
     assert page.locator("html").get_attribute("lang") == "ja"
     assert "譲渡先" in page.locator("#list").inner_text()
+    if intervals:
+        page.locator(".held-points summary").click()
+        assert "5 時点" in page.locator(".held-points summary").inner_text()
+        assert "未確定分" in page.locator(".held-points").inner_text()
+        fits()
+        page.locator(".held-points summary").click()
     fits()
     page.locator("#posts").click()
     assert "本文は復元済み" in page.locator("#list").inner_text()

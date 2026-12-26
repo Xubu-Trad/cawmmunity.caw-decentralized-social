@@ -1,6 +1,8 @@
 // TEST INPUT ONLY. Reproduce the committed tip in reading-drill.mjs
 // from the public 12-block example without Python, Go, RPC or user data.
-// Synthetic state only at 11–14, no transaction proof, no execution.
+// Optional extension through 17 adds a reCAW on the earlier writer's
+// post, a second transfer and a follow. Storage is modeled independently.
+// Synthetic state only at 11–17, no transaction proof, no execution.
 import {rawData} from './custody-archive-fixture.mjs';
 import {data,hash,need,word,rlp,concat,mapping,tableWitness} from '../state/trie.mjs';
 import {recoverRange} from './recover.mjs';
@@ -45,10 +47,12 @@ function batch(n,tx){
   return {gas,root:receiptsRoot(values),receipts,bloom:'0x'+bloom.toString(16).padStart(512,'0')};
 }
 
-function state(roles,posts,old,other,n){
+function state(roles,posts,old,other,n,third){
   const [asset,,pool,wallet]=roles.map(x=>x[0]);
   const [a,b]=posts.map(x=>x.name),after=n>=13,changed=n>=12;
-  const movement=n===14?-5000:n===13?2500:0;
+  const movement=n>=14?-5000:n===13?2500:0;
+  const direct=n===17?26000:n>=15?2000:0;
+  const due=n===17?8000:n>=15?2000:0;
   // Same four storage tables as the invented Python control. Derive
   // keys from the actual photo-bearing texts, never from display labels.
   const cells=[[],[],[],[]];
@@ -57,24 +61,25 @@ function state(roles,posts,old,other,n){
   const issued=20000000000000000n;
   token(asset,issued-112000n);token(wallet,12000-movement);token(pool,100000+movement);
   set(0,2,money(issued));
-  for(const [id,holder,period] of [[a,changed?wallet:old,changed?2:1],[b,other,1]]){
+  for(const [id,holder,period] of [[a,n>=16?third:changed?wallet:old,n>=16?3:changed?2:1],[b,other,1]]){
     set(1,slot(id,2),holder);set(1,slot(id,8),period);
   }
   const amount=(id,i,v)=>set(2,slot(id,i),money(v));
-  amount(a,1,after?46900+movement:46500);
-  amount(a,2,100);amount(a,3,1600);
+  amount(a,1,after?46900+movement+direct:46500);
+  amount(a,2,100);amount(a,3,1600+direct);
   if(after)amount(a,4,5400);
-  amount(b,1,47800);amount(b,2,200);amount(b,4,5000);
+  amount(b,1,n===17?18800:n>=15?48800:47800);
+  amount(b,2,200);amount(b,4,n>=15?10000:5000);
   set(2,5,money(99700+movement));set(2,6,money(300));set(2,7,2);set(2,slot(b,8),1);
   set(2,10,1);set(2,11,after?3:2);
   const leaf=(level,j,stake,pending)=>set(2,data(hash(concat(w(j),slot(level,9)))),
     (money(pending)<<128n)|money(stake));
-  leaf(0,0,100,after?0:5400);leaf(0,1,200,after?5000:0);leaf(1,0,300,0);
+  leaf(0,0,100,after?due:5400);leaf(0,1,200,n>=15?0:after?5000:0);leaf(1,0,300,0);
   for(const p of posts.slice(0,after?3:2)){
     const key=hex(slot(p.id,12));
     [p.name,p.writer,p.period].forEach((value,i)=>set(2,w(add(key,i)),value));
   }
-  set(3,0,n===14?4:n===13?3:1);
+  set(3,0,n>=14?4:n===13?3:1);
   const root=Array.from({length:17},()=>Buffer.alloc(0));
   const rows=roles.map(([address,codeHash],i)=>{
     const table=tableWitness(cells[i].sort()),storageHash=table.root;
@@ -95,6 +100,13 @@ function state(roles,posts,old,other,n){
 }
 
 export function photoExample(){
+  return successive(14);
+}
+
+export function successive(end,branch='a'){
+  need(Number.isSafeInteger(end)&&end>=11&&end<=17&&
+    (branch==='a'||branch==='b'&&end>=16),'invented interval');
+  const third='0x'+(branch==='a'?'d3':'d4').repeat(20);
   const {roles,parts}=rawData('example');
   const [asset,,pool,wallet]=roles.map(x=>x[0]);
   const tx=[[]];
@@ -122,15 +134,29 @@ export function photoExample(){
   tx[12][0][0].topics[2]=pad(wallet);
   tx.push([[coins(wallet,pool,2500),action(0,2500)],
     [posts[2].log,tx[8][0][1],action(4,5000)]],[[coins(pool,wallet,7500),action(1,7500)]]);
+  // Fern reCAWs Mist's original post in period 2. A new person
+  // holds Mist by the time Fern follows the name in period 3.
+  function interact(kind,cost,credit,target,period){
+    const logs=structuredClone(tx[9][0]);
+    logs[0].data=row(money(credit),0);
+    logs[1].data=row(money(cost-credit),money(100));
+    logs[2].data=row(1,kind,money(cost),target,period);
+    return logs;
+  }
+  const transfer=structuredClone(tx[12][0]);
+  transfer[0].topics[1]=pad(wallet);
+  transfer[0].topics[2]=pad(third);
+  tx.push([interact(6,4000,2000,posts[0].id,2)],[transfer],
+    [interact(7,30000,24000,a,3)]);
   const fields=['parentHash','sha3Uncles','miner','stateRoot','transactionsRoot','receiptsRoot',
     'logsBloom','difficulty','number','gasLimit','gasUsed','timestamp','extraData','mixHash','nonce',
     'baseFeePerGas','withdrawalsRoot','blobGasUsed','excessBlobGas','parentBeaconBlockRoot'];
   const numeric=new Set([7,8,9,10,11,15,17,18]);
   const origin=parts.blocks.get(1)[0].parentHash,blocks=[],batches=[];
   let tip=origin,last;
-  for(let n=1;n<=14;n++){
+  for(let n=1;n<=end;n++){
     const built=batch(n,tx[n]);
-    if(n>=11)last=state(roles,posts,old,other,n);
+    if(n>=11)last=state(roles,posts,old,other,n,third);
     const root=last?.root??hash(concat(text('unmodeled'),w(n)));
     const dummy=hash(concat(text('no transaction proof'),w(n)));
     const header=[tip,hash(rlp([])),hex(Buffer.alloc(20)),root,tx[n].length?dummy:emptyRoot,built.root,
@@ -140,10 +166,11 @@ export function photoExample(){
     const block=Object.fromEntries(fields.map((k,i)=>[k,numeric.has(i)?q(header[i]):header[i]]));
     blocks.push({...block,hash:tip,uncles:[],withdrawals:[],
       transactions:tx[n].map((_,i)=>hash(concat(data(dummy),w(i))))});
+    if(n===14)need(tip===sampleTip,'Python reading control tip mismatch');
     if(tx[n].length)batches.push(built.receipts.map(r=>({...r,blockHash:tip})));
   }
-  need(tip===sampleTip,'Python reading control tip mismatch');
-  const opts=limits('14',origin.slice(2),roles),round='3'.repeat(64);
+  const opts=limits(String(end),origin.slice(2),roles);
+  const round=end===14?'3'.repeat(64):bytes(text('invented round '+end+' '+branch));
   const held=[encode('0xaa36a7'),list(blocks),list(batches),list(roles.map(([addr])=>last.proof(addr)))];
   const pins=anchor(opts,held[1],held[3]),reference=commitment(pins,round);
   const history=recoverRange(held.slice(1,4),pins),answers=[];

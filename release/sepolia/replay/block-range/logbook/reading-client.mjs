@@ -289,6 +289,30 @@ export function paint(journalJPEG){
       data.reverted+t(' reverted across this archive',' 件が失敗（全体）')),
       el('p','foot',data.linked?t('Signed blocks matched to receipts. No execution replay.','署名付きブロックと取引結果が一致。再実行は未実施。'):
       t('Receipt history only. Network payer unknown.','取引結果のみ。ガスの支払元は不明です。')));
+    if(data.checkpoints){
+      const proof=el('details','info held-points');
+      proof.append(el('summary','',t('Compare '+data.checkpoints.length+' storage checks',
+        '保存状態を比較（'+data.checkpoints.length+' 時点）')),
+        el('p','muted',t('Trial snapshots in order. Pending is included in credit. The last block is the end of this archive.',
+          '試行時の記録を古い順に表示します。未確定分は残高に含まれます。最後のブロックがこの履歴の終点です。')));
+      for(const row of data.checkpoints){
+        const h=el('section','history-point');
+        h.append(el('h3','',t('Block ','ブロック ')+row.height));
+        if(row.present){
+          const details=el('dl','');
+          origin(details,t('Holder','保有者'),row.owner,row.epoch);
+          line(details,t('Credit','残高'),token(row.credit));
+          line(details,t('Staked','ステーク'),token(row.stake));
+          line(details,t('Lifetime direct','累計直接分'),token(row.direct));
+          line(details,t('Lifetime rewards','累計報酬'),token(row.rewards));
+          line(details,t('Pending in credit','残高に含む未確定分'),token(row.pending));
+          line(details,t('Posts','投稿数'),String(row.posts));
+          h.append(details);
+        }else h.append(el('p','muted',t('Name absent at this block.','この時点では名前がありません。')));
+        proof.append(h);
+      }
+      side.append(proof);
+    }
   }
   function results(){
     clearMedia();

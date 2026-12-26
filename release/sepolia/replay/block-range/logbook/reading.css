@@ -95,3 +95,8 @@ summary{display:list-item;list-style-position:inside}
 .copies .load{display:inline-flex;align-items:center;font-size:.95rem}
 .copies .clear{border-bottom-color:var(--faint)}
 input:disabled+label,.media button:disabled{opacity:.68;cursor:wait}
+
+.held-points .history-point{border-block-start:1px solid var(--faint);margin-block-start:.7rem;padding-block-start:.85rem;overflow-wrap:anywhere}
+.history-point h3{font-size:.94rem;color:var(--mint);letter-spacing:.03em;margin:0}
+.history-point .mono{word-break:break-all;white-space:normal}
+.history-point dl{margin-block:.5rem}
