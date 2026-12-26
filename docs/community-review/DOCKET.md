@@ -35,3 +35,5 @@ For each scope, event numbers point into the history. A withdrawal must refer to
 ### Result on 26 December 2026
 
 Fifteen checks in the three files above passed using an in-memory JavaScript runner with file and Node interfaces supplied by the runner. Rechecked 33 public source objects against their saved digests, including the earlier 24. Four new checks cover every open scope, aliases for the same observation, an objection and failure that persist across replies, and changes to an earlier export. Synthetic events exist only in tests. This result excludes a native command-line rerun, live custody, a vote and release approval.
+
+[WD-27 independently ran all 45 Node checks](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/101#issuecomment-8093305773) at `5a5af2d4` from a clean archive on Node 24.20.0. This included the docket. No ruling was made on the procedure or on any of the questions.
