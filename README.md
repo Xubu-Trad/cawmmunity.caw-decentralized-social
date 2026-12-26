@@ -39,6 +39,17 @@ The destination is a system others can reproduce and operate without Xubu's acco
 
 **26 December 2026 UTC · Website alpha live · Funded accounts local · Public Sepolia blocked**
 
+**The next release gate is independent recovery.** Can two holders restore the same funded trial name and its history when the original builder and source are offline? The name must stay on each offline reader. **No witnessed result yet.**
+
+[WD-27 offered to collect A](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8096946845). [We asked ahdmesh about B](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8098302669). Their earlier practice copies stay separate. We still need an operator with a fresh local history and a different person who can establish the reference and witness both recoveries. [Offer one role](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) or [read the procedure](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/8a90899caae23809bcbf53d13bddfd853a092549/release/sepolia/replay/block-range/logbook/TRANSFER-VISIT.md). No shutdown is scheduled.
+
+[Recovery results and work order](docs/ROADMAP.md#current-priorities) · [Starting checkpoint](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115) · [All 14 decisions and dissent](docs/community-review/README.md) · [Earlier independent tests](docs/ROADMAP.md#who-reproduced-what)
+
+The next public result should say **what each holder got back, what was missing and where their answers differed**. A failed attempt is worth publishing. Community review and explicit agreement on the rules and exact release remain necessary. Public signing, protocol payments, deployment and private messaging stay disabled.
+
+<details>
+<summary>Earlier recovery exercises, payment comparisons and their limits</summary>
+
 [Current roadmap](docs/ROADMAP.md) · [Compare implementations](docs/IMPLEMENTATION_COMPARISON.md) · [Try both archive formats on a public example](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/c052435feda002a27334056964379a6a112666a0/release/sepolia/replay/block-range/logbook/custody-practice.md)
 
 [Arrange the witnessed trial](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) · [Independent recovery review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/100) · [Compare two Sepolia nodes](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/dffd3e27045c9556afc1f007d270879b4be7a08e/release/sepolia/replay/corroborate/origin/OBSERVERS.md) · [DNSSEC evidence](docs/status-20261220/README.md)
@@ -86,6 +97,8 @@ The destination is a system others can reproduce and operate without Xubu's acco
 **Should your second name earn part of your own post fee?** The two local models disagree. [Try the calculation and review all 14 choices](docs/community-review/README.md). Holders can describe what feels unfair. Developers can repeat each check and report the first mismatch. [Compare a first post, last-minute stake and a sale](docs/community-review/TIMING.md) against [WD-27's review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/109). [Check all five setup steps](docs/community-review/C001.md) in the burn record. No rule or release is approved by this register.
 
 [Earlier 93-header exercise](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/dffd3e27045c9556afc1f007d270879b4be7a08e/release/sepolia/replay/corroborate/origin/LINEAGE.md#reproduce-the-checks) · [Checkpoint 12 and replay steps](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/8b72ffb1769c0aa03cd551c8114302febefa04cf/release/sepolia/replay/corroborate/origin/PEER.md)
+
+</details>
 
 [Reading 17.3 · Night Gallery](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/36013d476b06f4034c89247b177dc887d4b6a246/sites/common-room/lanterns/results/README.md) is live on [the community site](https://cawmmunity.tech/) (version 39) and [the developer guide](https://cawmmunity.codes/) (version 42). Choose a language on arrival. The Journal translates familiar phrases locally. Longer posts and replies depend on language support on your device. You can always show the original.
 

@@ -58,3 +58,19 @@ test('later successful reports cannot remove the initial listener failure or the
     assert.throws(()=>inventory({data,previous}));
   }
 });
+
+test('custody offers, older pins and partial runs remain observations when the decision record is empty',()=>{
+  const previous={count:43,head:'953fd3a70b2fb5c49b9f9dae0797193072cddd55392858f6cc770cfa320322f4'};
+  const checked=inventory({previous});
+  for(const field of ['operatorIndependenceProved','trialAgreement','permanentAgreement','releaseAuthorized'])
+    assert.equal(checked[field],false);
+  for(const [id,kind] of [[8092416884,'check'],[8094480274,'check'],[8096946845,'process']]){
+    const data=structuredClone(readings),entry=data.events.find(x=>x.id===id);
+    assert.equal(entry.kind,kind);
+    entry.note='Everyone endorsed the permanent release after the exercise.';
+    assert.throws(()=>inventory({data,previous}));
+  }
+  const missing=structuredClone(readings);
+  missing.events=missing.events.filter(x=>x.id!==8094480274);
+  assert.throws(()=>inventory({data:missing,previous}));
+});
