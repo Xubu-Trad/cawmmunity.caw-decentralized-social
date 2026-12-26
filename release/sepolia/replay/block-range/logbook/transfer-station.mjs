@@ -87,6 +87,20 @@ async function collect(mode,inputs,work,port,open){
     selectorToProvider:false,independentCustody:false,retainOfflineBeforeLoss:true};
 }
 
+// Identical full restore for enrolment, first reboot and offline return.
+// Accept files only. No name input and no live RPC through this entry.
+export function reopenTransfers(paths){
+  isolated();separate(paths);
+  need(paths.length===8,'full set of transfer inputs required');
+  const [card,outside,folder,seal,prior,dir,receipt,retained]=paths;
+  const observation=pin(outside),original=pin(prior),supplement=pin(retained);
+  const plan=prepare({card:one(card,4096),outside:observation,ordinary:openParts(folder),
+    original:one(seal,1024),retained:original});
+  const result=plan.restore(read(dir,plan.required),one(receipt,4096),supplement);
+  return {observation,original,supplement,result};
+}
+export {isolated,separate};
+
 export async function station([mode,...list]){
   const online=mode==='start'||mode==='resume';
   if(!online)isolated();
@@ -99,14 +113,14 @@ export async function station([mode,...list]){
     original:one(seal,1024),retained:pin(prior)});
   if(online)return collect(mode,inputs,receipt,retained,open);
   separate(list);
-  const plan=open(),proofs=read(dir,plan.required);
   if(mode==='retain'){
+    const plan=open(),proofs=read(dir,plan.required);
     const data=plan.inventory(proofs);
     put(receipt,data);
     need(one(receipt,4096).equals(data),'receipt write');
     return {scope:'LOCAL_TRANSFER_INVENTORY_ONLY',separateDigestStillRequired:true,independentCustody:false};
   }
-  const result=plan.restore(proofs,one(receipt,4096),pin(retained));
+  const {result}=reopenTransfers(list.slice(0,8));
   if(mode==='answer')put(out,Buffer.from(result.compare(pin(extra))+'\n'));
   if(mode==='page'){
     const {view,blockTimes}=result.page(selection);

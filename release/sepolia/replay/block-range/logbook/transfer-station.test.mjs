@@ -12,8 +12,8 @@ import {mkdirSync,mkdtempDisposableSync,readFileSync,readdirSync,writeFileSync} 
 import {successive} from './photo-example.mjs';
 import {bytes,digest,put,names} from './range-reader.mjs';
 
-async function run(args,input='',ok=true){
-  const child=spawn(process.execPath,['transfer-station.mjs',...args],
+async function run(args,input='',ok=true,program='transfer-station.mjs'){
+  const child=spawn(process.execPath,[program,...args],
     {cwd:new URL('.',import.meta.url),stdio:['pipe','pipe','pipe']});
   const done=once(child,'close');
   let out='',err='';
@@ -128,9 +128,69 @@ async function drill(root){
   await run(['page',...left,path('none')],'fern\n',false);
   await run(['check',...b,...left.slice(6)],'',false);
   await run(['start',...left],'',false);
+  // The observer retains each opening before the restart. This local
+  // practice has one kernel, so it must refuse an observed reboot claim.
+  const exercise=save('exercise','6'.repeat(64)),rev='8'.repeat(40);
+  const A=['practice',rev,'a',exercise,...left],B=['practice',rev,'b',exercise,...right];
+  const visit=(args,ok=true)=>run(args,'',ok,'transfer-ceremony.mjs');
+  const items=[];
+  for(const role of [A,B]){
+    const key=role[2],pre=path('before-'+key),arr=path('arrival-'+key);
+    await visit(['before',...role,pre]);
+    const keep=save('pre-'+key,bytes(readFileSync(pre)));
+    items.push([pre,keep,arr]);
+    await visit(['arrive',...role,pre,keep,arr]);
+  }
+  const [[pa,ka,ar],[pb,kb,br]]=items;
+  await visit(['arrive',...A,pa,kb,path('none')],false);
+  const observed=[...A];observed[0]='observed';
+  const once=path('real-before');
+  // A temporary store must not be eligible for observed use.
+  if(root.startsWith('/tmp/'))await visit(['before',...observed,once],false);
+  const log=dir('timeline');
+  const lock=['lock',log,'-','1','practice',rev,exercise,outside,ka,kb,ar,br,path('lock')];
+  await visit(lock.with(-4,ka),false);
+  await visit(lock.with(-3,br).with(-2,ar),false);
+  await visit(lock);
+  await visit(['issue',log,path('lock'),'1',path('none')],false);
+  await visit(['arm',log,path('lock'),'1','practice',path('arm')]);
+  await visit(['stopped',log,path('arm'),'1','practice',path('stopped')]);
+  await visit(['issue',log,path('stopped'),'1',path('issue')]);
+  await visit(['answer',...A,pa,ka,log,path('stopped'),path('none')],false);
+  const issue=path('issue'),ra=path('report-a'),rb=path('report-b');
+  await visit(['answer',...A,pa,ka,log,issue,ra]);
+  await visit(['answer',...B,pb,kb,log,issue,rb]);
+  assert.notDeepEqual(readFileSync(ra),readFileSync(rb));
+  for(const file of [pa,pb,ar,br,ra,rb])assert.doesNotMatch(readFileSync(file,'utf8'),
+    /mist|fern|0x[0-9a-f]{40}|\/home\/|\/tmp\/|\bCredit\b/i);
+  const review=['review',log,issue,'1',ra,rb,path('final')];
+  await visit(review.with(5,ra),false);
+  const comparison=await visit(review);
+  assert.equal(comparison.practice,true);
+  assert.equal(comparison.distinctBootMarks,1);
+  assert.equal(comparison.matchingFileCommitments,false);
+  assert.equal(comparison.postCutoffAnswersMatched,true);
+  assert.deepEqual(comparison.heights,[11,12,14]);
+  for(const f of ['independentCustody','restartProved','selectedNameRequested','builderAbsenceProved','release'])
+    assert.equal(comparison[f],false);
+  assert.deepEqual(await visit(['audit',log,path('final')]),comparison);
+  await visit(['audit',log,issue],false);
+  const witnessed=['page',...A,pa,ka,log,issue,path('final')];
+  await visit(['page',...A,pa,ka,log,issue,issue,path('none')],false);
+  // No page is produced until the complete log, challenge and own
+  // response have all been re-opened with separately held anchors.
+  await run([...witnessed,path('after-review')],'mist\n',true,'transfer-ceremony.mjs');
+  assert.deepEqual(readFileSync(path('after-review')),readFileSync(path('viewA')));
+  await run([...witnessed,path('none')],'fern\n',false,'transfer-ceremony.mjs');
+  const previousReport=readFileSync(join(log,'review.json'));
+  writeFileSync(join(log,'review.json'),previousReport.subarray(0,-10));
+  await visit([...witnessed,path('none')],false);
+  writeFileSync(join(log,'review.json'),previousReport);
+
   const proof=join(a[5],kind(11));
   writeFileSync(proof,readFileSync(proof).subarray(0,100));
   await run(['page',...left,path('none')],'mist\n',false);
+  await visit(['answer',...A,pa,ka,log,issue,path('none')],false);
   assert.ok(!readdirSync(root).includes('none'));
   assert.deepEqual(await run(['check',...right]),checks);
 }

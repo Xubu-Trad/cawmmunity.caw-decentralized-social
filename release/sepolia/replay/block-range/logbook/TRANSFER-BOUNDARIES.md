@@ -1,5 +1,7 @@
 # What travelled with the name?
 
+[Use two holders and an outside witness](TRANSFER-VISIT.md) for a fresh funded transfer exercise. It requires commitments before restart and compares both answers before a private name is selected. Either holder may still use the standalone recovery path.
+
 A balance at the end cannot tell a buyer what was in a name when it changed hands. A holder can now check the state at the end of the block before each funded writer transfer, the transfer block itself and the agreed end. **Keep those proofs while a state archive still has them.** Reopening the five ordinary files later cannot create a missing proof.
 
 [ahdmesh's 36-block Geth exercise](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8092416884) is why this reader accepts a chosen end instead of assuming a particular 12- or 170-block script. The deleted source cannot supply this new evidence retrospectively. The existing [fixed two-proof reader](TWO-PROOFS.md) and [five-file reader](range.md) still work.
