@@ -69,16 +69,23 @@ export function audit(entries,round,previousCount=0,previous=round){
   assert.equal(round,info.round);
   assert(Array.isArray(entries)&&entries.length<=1000&&Number.isSafeInteger(previousCount)&&
     previousCount>=0&&previousCount<=entries.length&&hash(previous));
-  const used=new Set(readJSON(roundFile).context.map(x=>x.link));
+  // A PR discussion has both issues/N and pull/N routes. The same
+  // GitHub comment cannot enter twice or turn into a different vote.
+  const key=s=>s.slice(s.indexOf('#')+1);
+  const context=readJSON(pinnedFile('readings.json'));
+  assert.equal(context.scope,'PUBLIC_CONTEXT_ONLY');
+  assert.equal(context.round,round);
+  const used=new Set(readJSON(roundFile).context.map(x=>key(x.link)));
+  for(const event of context.events)if(event.url.includes('#'))used.add(key(event.url));
   const open=new Map();
   let head=round;
   if(!previousCount)assert.equal(previous,round);
   for(const [i,e] of entries.entries()){
     exact(e,'round prior row scope kind by link repliesTo');
     assert(e.round===round&&e.prior===head&&info.rows.includes(e.row)&&['trial','permanent','process'].includes(e.scope));
-    assert(reviewer(e.by)&&link(e.link)&&!used.has(e.link));
+    assert(reviewer(e.by)&&link(e.link)&&!used.has(key(e.link)));
     assert(['objection','response','withdrawal','support','reproduction','failure','abstention'].includes(e.kind));
-    used.add(e.link);
+    used.add(key(e.link));
     if(['response','withdrawal'].includes(e.kind)){
       const original=open.get(e.repliesTo);
       assert(original&&original.row===e.row&&original.scope===e.scope);

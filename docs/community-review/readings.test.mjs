@@ -48,3 +48,13 @@ test('both appended reports are part of the new checkpoint, including the blocke
     assert.throws(()=>inventory({data,previous:current}));
   }
 });
+
+test('later successful reports cannot remove the initial listener failure or the missing Go checks',()=>{
+  const previous={"count":33,"head":"9c1eeb3bc659f6d488e7b3dc64929de1ce9dee88f72a15781f1a3f5fc490d804"};
+  assert.equal(inventory({previous}).priorChecked,true);
+  for(const id of [8085423013,8086128530,8086128820]){
+    const data=structuredClone(readings);
+    data.events.find(r=>r.id===id).note='Everyone agreed with the release.';
+    assert.throws(()=>inventory({data,previous}));
+  }
+});

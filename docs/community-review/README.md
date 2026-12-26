@@ -6,7 +6,7 @@ If you have time for one question, try this. A holder pays to post from their fi
 
 [What the three-block staking test changes](TIMING.md) · [All 14 reviewer positions and open decisions](TIMING.md#fourteen-questions-still-open) · [The five setup steps in the burn experiment](C001.md) · [What would a full return undo?](EMPTY.md) · [Can an empty pool wait?](DEFERRED.md)
 
-[Public readings and unresolved objections](READINGS.md) · [Check the record](readings.mjs) · [Compare the last indivisible units](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/3877b7d4a70962a50f4015aa79b3bbe9065389f2/release/sepolia/replay/block-range/logbook/CARRY-ORDER.md)
+[Public readings and unresolved objections](READINGS.md) · [Check the record](readings.mjs) · [Track open questions and earlier dissent](DOCKET.md) · [Compare the last indivisible units](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/3877b7d4a70962a50f4015aa79b3bbe9065389f2/release/sepolia/replay/block-range/logbook/CARRY-ORDER.md)
 
 [When a name comes back, can an old permission come back too?](AUTHORITY.md) Compare the existing demo’s answer with open questions about conversation history and migration. The comparison includes a transfer back to the original device and an example of how a copied balance could count twice.
 
@@ -60,7 +60,7 @@ test "$(git -C "$RESEARCH" rev-parse HEAD)" = "$rev"
 node review.mjs --check-draft "$rev" "$RESEARCH/release/sepolia/review/rules-v1.md"
 ~~~
 
-[The audit](review.mjs) checks pinned local source files, proposal coverage and the [draft digest](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/dffd3e27045c9556afc1f007d270879b4be7a08e/release/sepolia/review/rules-v1.md). Eleven prior references are **context only**. The empty input means feedback for this proposed round has not been imported. It does not imply zero objections. Use an independently retained public transcript and verify author, links, text, identity, time, shared interests, completeness and the actual checkout yourself. No script can settle those.
+[The audit](review.mjs) checks pinned local source files, proposal coverage and the [draft digest](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/dffd3e27045c9556afc1f007d270879b4be7a08e/release/sepolia/review/rules-v1.md). The original eleven references and the [33 recorded observations](READINGS.md) are **context only**. Some overlap. The empty input means feedback for this proposed round has not been imported. It does not imply zero objections. Use an independently retained public transcript and verify author, links, text, identity, time, shared interests, completeness and the actual checkout yourself. No script can settle those.
 
 For optional local tracking, keep a JSON array with one object per public event. Use exactly the fields below. All fields except an unused `repliesTo` are strings. The GitHub link format is only a sample tracker for this repository. Retain evidence from other channels too, including dissent and reproducibility failures.
 

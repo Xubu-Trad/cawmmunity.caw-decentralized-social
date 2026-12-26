@@ -371,6 +371,150 @@
       "kind": "check",
       "earlier": 8079178032,
       "note": "181 of 181 Node logbook tests at 3877b7d4, including reading model, splice and carry order. No Go, browser, private input drill or separately held ordinary history for this path."
+    },
+    {
+      "id": 8085042722,
+      "by": "WD-27",
+      "at": "2026-12-26T04:58:50Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8085042722",
+      "sha256": "9dd9af567694c354051ed36a8b0dc2b9416bf520b95a2dfe6f7ddffcc80e96b9",
+      "rows": [
+        "12",
+        "14"
+      ],
+      "kind": "check",
+      "earlier": 8082650167,
+      "note": "aabaa71c, 155 of 178 checkpoint checks. Go unavailable for 23. The earlier 175 expected applied to a different revision. The operator had no live endpoints."
+    },
+    {
+      "id": 8085422719,
+      "by": "WD-27",
+      "at": "2026-12-26T05:21:03Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/111#issuecomment-8085422719",
+      "sha256": "bb5764257934af91392b5ec68b2073cb9fb1d2140e86c14f2bd844be4a42a49c",
+      "rows": [
+        "05",
+        "06",
+        "10",
+        "13"
+      ],
+      "kind": "check",
+      "earlier": null,
+      "note": "5243a1f, 11 payment language checks passed and Japanese source read. Asked for the changed ownership period to stay explicit when a name comes back. No browser run."
+    },
+    {
+      "id": 8085423013,
+      "by": "WD-27",
+      "at": "2026-12-26T05:21:04Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8085423013",
+      "sha256": "d73aec73a32046f60f897d375b2de419d83349309f08e72f417bea9faca798a0",
+      "rows": [
+        "04",
+        "08",
+        "10",
+        "12",
+        "14"
+      ],
+      "kind": "check",
+      "earlier": 8082650557,
+      "note": "e9e542e1, one listener failure in 206 checks. Two isolated repeats and two later full runs passed. Cause unknown. Outside the namespace the listener check failed consistently. No private archive."
+    },
+    {
+      "id": 8085423308,
+      "by": "WD-27",
+      "at": "2026-12-26T05:21:05Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/113#issuecomment-8085423308",
+      "sha256": "3fb754fc48eea6baa752718134abbe85619c8c558959b702f64d39a3a08dc43a",
+      "rows": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "13",
+        "14"
+      ],
+      "kind": "check",
+      "earlier": null,
+      "note": "6763c159, all 16 submission checks passed. No Go tests, wallet or carrier run."
+    },
+    {
+      "id": 8085423612,
+      "by": "WD-27",
+      "at": "2026-12-26T05:21:06Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/101#issuecomment-8085423612",
+      "sha256": "f250d7460c3dc563d7677e4e597c49acc4f613da79a66c922c594656da57a8ef",
+      "rows": [
+        "01",
+        "08",
+        "09",
+        "14"
+      ],
+      "kind": "check",
+      "earlier": null,
+      "note": "3a904aca, all 35 review checks passed. No pinned archive for c001.py was fetched."
+    },
+    {
+      "id": 8086128282,
+      "by": "WD-27",
+      "at": "2026-12-26T06:02:42Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/111#issuecomment-8086128282",
+      "sha256": "5ba14f03e7680588bbf16ff31f12070550f790f69aefb8a437b1f59ea1bc7b22",
+      "rows": [
+        "05",
+        "06",
+        "10",
+        "13"
+      ],
+      "kind": "check",
+      "earlier": 8085422719,
+      "note": "40bf7198, all 12 payment wording checks passed. Both languages now describe the changed ownership period and reject inconsistent transfer counts. Source and Node checks only."
+    },
+    {
+      "id": 8086128530,
+      "by": "WD-27",
+      "at": "2026-12-26T06:02:43Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8086128530",
+      "sha256": "23b75a9224c08ef30718f937fdfa333f73bd702f5fce85d8d19e833fc7432cf6",
+      "rows": [
+        "04",
+        "08",
+        "10",
+        "12",
+        "14"
+      ],
+      "kind": "check",
+      "earlier": 8085423013,
+      "note": "f25f6f3d, one clean run of all 218 logbook checks passed including interval and repair cases. No Go or browser run. This predates the mixed witness comparison."
+    },
+    {
+      "id": 8086128820,
+      "by": "WD-27",
+      "at": "2026-12-26T06:02:44Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8086128820",
+      "sha256": "1def9050cc4090ebb0028944a596ece4a8e4fe727701c15d77344b5e3bccddd4",
+      "rows": [
+        "12",
+        "14"
+      ],
+      "kind": "check",
+      "earlier": 8085042722,
+      "note": "1a1d1316, 164 passes and 23 missing Go failures in 187 checks. Nine new groups passed. The missing dependencies and revised counts remain visible."
+    },
+    {
+      "id": 8086129151,
+      "by": "WD-27",
+      "at": "2026-12-26T06:02:45Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/101#issuecomment-8086129151",
+      "sha256": "506a3558d9ccf18d6339dc135ccf699fae2494eaa28b2cc124a5dc1263b591b1",
+      "rows": [
+        "10",
+        "11",
+        "13",
+        "14"
+      ],
+      "kind": "check",
+      "earlier": 8085423612,
+      "note": "2db5dda2, all 40 community review checks passed including the authority comparison. No community disposition or release decision follows."
     }
   ]
 }
