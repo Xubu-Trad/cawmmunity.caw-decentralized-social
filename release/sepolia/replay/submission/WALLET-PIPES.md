@@ -4,6 +4,8 @@ A post can be delivered even when the first service stays silent. A second servi
 
 [What the holder sees](pipe-review.mjs) · [Fourteen allowed review pairs](wallet-pipes.json) · [Node receiver](wallet-pipe.mjs) · [Go receiver and Geth exercise](wallet_pipe_test.go) · [Separate EELS check](pipe_check.py) · [Tests](pipe-review.test.mjs)
 
+If the wallet changed its policy while the response was missing, [check permission separately from what already settled](POLICY-WINDOW.md).
+
 ## Inspect the costs without any archive
 
 From this directory, with Node 24, try the following.
