@@ -22,10 +22,10 @@ const word=p=>typeof p==='string'&&p.length>0&&p.length<4096&&p!=='-';
 export function split(args){
   const [scope,kind,margin,...all]=args;
   const live=scope==='current';
-  assert((live||scope==='historical')&&['two-clients','control','trace'].includes(kind)&&
-    (!live||kind==='two-clients')&&/^[1-9][0-9]?$/.test(margin)&&Number(margin)<=60,
+  assert((live||scope==='historical')&&['two-clients','local-pair','control','trace'].includes(kind)&&
+    (!live||kind==='two-clients'||kind==='local-pair')&&/^[1-9][0-9]?$/.test(margin)&&Number(margin)<=60,
     'current comparisons require two outside observations');
-  const count=kind==='trace'?0:kind==='control'?10:16;
+  const count=kind==='trace'?0:kind==='two-clients'?16:10;
   const data=all.splice(0,count);
   assert(data.length===count&&all.shift()==='earlier','outside arguments');
   const [peer,ps,time,short,ss,history,hs,marker,...steps]=all;
@@ -96,7 +96,8 @@ export function finish(prior,latest,early,begin,end,live,error,expected){
   let limit=stamp(prior.signedSlot)+1800-error;
   if(early){
     const {point,tip,mode,at,first}=early;
-    assert(['two-clients','control'].includes(mode)&&(!live||mode==='two-clients')&&
+    assert(['two-clients','local-pair','control'].includes(mode)&&
+      (!live||mode==='two-clients'||mode==='local-pair')&&
       point.slot+64===point.finalized&&point.finalized===tip.slot&&tip.slot===prior.signedSlot&&
       tip.root===prior.signedRoot&&tip.height===prior.execution&&tip.hash===prior.parentHash&&
       tip.stateRoot===prior.stateRoot&&tip.participants>=342&&tip.participants<=512,
@@ -114,7 +115,8 @@ export function finish(prior,latest,early,begin,end,live,error,expected){
 export async function run(args){
   const a=split(args),began=clock(),{error,live}=a;
   assert(Object.values(networkInterfaces()).flat().every(i=>i.internal),'offline only');
-  const early=a.mode==='trace'?null:await shortPath(a,began);
+  const early=a.mode==='trace'?null:a.mode==='local-pair'?
+    await (await import('./local-entry.mjs')).outsidePair(a.data,error,began,live):await shortPath(a,began);
   if(early)assert(early.tip.slot===a.expected.slot&&early.tip.root===a.expected.root,
     'recent samples reject the target before archive access');
   // Recheck the old signed block and its successor directly. Never accept

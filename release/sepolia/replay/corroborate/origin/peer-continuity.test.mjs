@@ -64,6 +64,20 @@ test('fresh proof alone cannot renew a stale claim or replace a conflicting outs
     assert.throws(()=>at(t+1060,{...earlier,tip:{...earlier.tip,...change}}));
 });
 
+test('two local client pairs require five separately pinned files and the later signed proof',()=>{
+  const data=['policy',pin('1'),'left',pin('2'),'right',pin('3'),'hold',pin('4'),'signed',pin('5')];
+  const args=['current','local-pair','15',...data,...input.slice(3)];
+  const plan=split(args);
+  assert.equal(plan.mode,'local-pair');
+  assert(plan.live);assert.deepEqual(plan.data,data);
+  for(const change of [args.with(4,pin('a')),args.with(10,pin('3')),
+    args.filter((_,i)=>i!==8),args.with(1,'control')])assert.throws(()=>split(change));
+  const goal={...earlier,mode:'local-pair'};
+  assert.equal(finish(item,proof,goal,t+1050,t+1060,true,15,expected),t+1785);
+  assert.throws(()=>finish(item,proof,{...goal,tip:{...goal.tip,signatureSlot:item.signatureSlot}},
+    t+1050,t+1060,true,15,expected));
+});
+
 const original=obj('holder-check/direct-historical.json').result;
 const base='reopened/fourteen/',tag='dfac365c617c4b3e6ae7d397a3373bb9db71d6da30a93d4db3137af49cc9c54d';
 test('four real transitions and five ancestry headers no longer require the builder period store',async()=>{

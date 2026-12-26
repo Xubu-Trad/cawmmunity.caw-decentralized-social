@@ -11,7 +11,7 @@ import {beacon,clock,encode,store} from './collect.mjs';
 import {config,ready,verify} from './advance-held.mjs';
 
 const period=slot=>Math.floor(slot/8192);
-function localReader(port){
+export function localReader(port){
   assert(/^[1-9][0-9]{3,4}$/.test(port)&&+port>=1024&&+port<=65535,'loopback beacon port');
   const agent=new Agent({keepAlive:false,proxyEnv:{}});
   const host='127.0.0.1';
