@@ -14,6 +14,37 @@ function delivered(network){
   return {hash,networkPayer,networkChargeWei,gasUsed,priceWei};
 }
 
+// Rewind the entire trial from the checked terminal owners. Replaying only
+// the selected name would miss a transfer of the other side of a reaction.
+function rolesAtReceipt(accounts,events,changes,end){
+  const held=new Map(accounts.map(a=>[a.tokenId,[a.owner,BigInt(a.Epoch)]]));
+  const owner=(x)=>/^0x[0-9a-f]{40}$/.test(x)&&BigInt(x)>0n;
+  const check=(token,address,epoch)=>{
+    const now=held.get(token);
+    need(now&&owner(address)&&now[0]===address&&now[1]>0n&&String(now[1])===epoch,
+      'owner or period disagrees at receipt');
+  };
+  const entries=events.map(e=>[e.height,e.receiptIndex,e,false]);
+  for(const e of changes)entries.push([e.height,e.index,e,true]);
+  entries.sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
+  let previous;
+  for(const [height,i,e,move] of entries){
+    need(Number.isSafeInteger(height)&&height>0&&height<=end&&Number.isSafeInteger(i)&&i>=0&&
+      previous!==height+'/'+i,'receipt position');
+    previous=height+'/'+i;
+    if(move){
+      check(e.token,e.to,e.epoch);
+      need(owner(e.from)&&e.from!==e.to&&BigInt(e.epoch)>1n,'prior owner');
+      held.set(e.token,[e.from,BigInt(e.epoch)-1n]);
+    }else{
+      check(e.actor,e.actorHolder,e.actorEpoch);
+      if(e.recipient!==null)check(e.recipient,e.recipientHolder,e.recipientEpoch);
+      else need(e.recipientHolder===null&&e.recipientEpoch===null,'unexpected recipient');
+    }
+  }
+  need([...held.values()].every(([address,n])=>owner(address)&&n===1n),'missing ownership history');
+}
+
 // Internal adapter, not a JSON import. Both arguments originate from the
 // same fresh execution of rebuild or associated inside the reader room.
 export function project(history,selection,binding){
@@ -29,6 +60,7 @@ export function project(history,selection,binding){
     t.token===account.tokenId&&t.holderAtView===account.owner&&t.epochAtView===account.Epoch&&
     t.credit===account.Credit&&t.stake===account.Stake&&t.earnedDirect===account.Direct&&
     t.rewards===account.Rewards&&t.pending===account.Pending,'selection is inconsistent');
+  rolesAtReceipt(accounts,events,history.changes,report.blocks);
   const published=new Map(),posts=new Map(),world=[],relations=new Map();
   const own=account.tokenId,include=new Set();
   const received=[],outgoing=[];
@@ -74,7 +106,15 @@ export function project(history,selection,binding){
     }
   }
   need(published.size===posts.size&&exact(t.incoming,received)&&exact(t.outgoing,outgoing)&&
-    t.posts.length===include.size&&t.posts.every(p=>include.has(p.ID)&&p.Body===posts.get(p.ID).item.Body)&&
+    t.posts.length===include.size&&new Set(t.posts.map(p=>p.ID)).size===include.size&&
+    t.posts.every(p=>{
+      if(!include.has(p.ID))return false;
+      const {a,item,publication,credits}=posts.get(p.ID);
+      const likes=credits.filter(e=>e.kind==='like').length;
+      return p.token===a.tokenId&&p.holderAtView===a.owner&&p.epochAtView===a.Epoch&&
+        p.blockHash===publication.blockHash&&p.likes===likes&&p.reCAWs===credits.length-likes&&
+        ['Block','Sequence','Writer','Epoch','Body'].every(k=>p[k]===item[k]);
+    })&&
     exact(selection.changes,history.changes.filter(x=>x.token===own)),'incomplete activity');
   const threads=threadIndex(world).byHash;
   // A signed reply points at the outer transaction, never a display label.

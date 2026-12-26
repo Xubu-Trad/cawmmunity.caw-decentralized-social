@@ -15,6 +15,9 @@ export function paint(journalJPEG){
   let ja=false,tab='posts',query='',chosen=null;
   const openImages=new Map();
   const t=(en,jp)=>ja?jp:en;
+  const past=data.schema==='caw/past-reading/1';
+  const when=()=>past?t('Holder at block '+data.blocks,'ブロック'+data.blocks+'時点の保有者'):
+    t('Holder at recovery','復元時の保有者');
   const id=(s,short=false)=>{
     const v=el('bdi','mono',!short?s:s.slice(0,8)+'…'+s.slice(-6));
     v.dir='ltr';
@@ -124,7 +127,7 @@ export function paint(journalJPEG){
     if(row.photo)card.append(image(row));
     const roles=el('dl','roles');
     origin(roles,t('Original writer','投稿時の執筆者'),row.originalWriter,row.writerPeriod);
-    origin(roles,t('Holder at recovery','復元時の保有者'),row.currentHolder,row.currentPeriod);
+    origin(roles,when(),past?row.ownerAtBlock:row.currentHolder,past?row.periodAtBlock:row.currentPeriod);
     card.append(roles);
     const info=el('details','info');
     const list=el('dl','');
@@ -148,7 +151,7 @@ export function paint(journalJPEG){
     if(r.recipient){
       line(list,t('Name credited','入金先の名前 ID'),id(r.recipient));
       origin(list,t('Recipient at action','実行時の受取人'),r.recipientAtAction,r.recipientEpoch);
-      line(list,t('Holder at recovery','復元時の保有者'),id(r.recipientNow));
+      line(list,when(),id(past?r.recipientAtBlock:r.recipientNow));
     }
     line(list,t('Trial charge','試行時の費用'),token(r.charge)+' CAW');
     line(list,t('Direct / staking pool','直接分 / プール分'),token(r.direct)+' / '+token(r.pool)+' CAW');
@@ -161,12 +164,23 @@ export function paint(journalJPEG){
     meta.append(el('h3','',t('Name transfer','名前の譲渡')),el('small','',point(r)));
     const list=el('dl','roles');
     line(list,t('From','譲渡元'),id(r.from));origin(list,t('To','譲渡先'),r.to,r.period);
-    line(list,t('Credit carried','引継残高'),token(r.credit)+' CAW');
-    line(list,t('Stake carried','引継ステーク'),token(r.stake)+' CAW');
+    if(!past){
+      line(list,t('Credit carried','引継残高'),token(r.credit)+' CAW');
+      line(list,t('Stake carried','引継ステーク'),token(r.stake)+' CAW');
+    }
     terms(list,r.network);card.append(meta,list);return card;
   }
   function ledger(){
     const side=byId('record'),amounts=el('dl','balances'),item=el('details','info');
+    if(past){
+      side.replaceChildren(el('small','over',t('Current account','現在の口座')),
+        el('h2','unknown',t('Holder and balance unknown','保有者と残高は不明')),
+        el('p','muted',when()+' · '+period(data.periodAtBlock)),id(data.ownerAtBlock),
+        el('p','muted',t('Name ID','名前 ID')),id(data.name),
+        el('p','foot',t('Earlier receipts only. Network payer unknown.',
+          '過去の取引結果のみ。ガスの支払元は不明です。')));
+      return;
+    }
     const totals=el('dl','');
     line(amounts,t('Credit','残高'),token(data.credit));
     line(amounts,t('Staked','ステーク'),token(data.stake));
@@ -211,7 +225,16 @@ export function paint(journalJPEG){
     document.documentElement.lang=ja?'ja':'en';
     const lang=byId('locale');lang.textContent=ja?'English':'日本語';
     byId('scope').textContent=t('Private file · local trial','手元のファイル · ローカル試行');
-    byId('heading').textContent=t('Recovered Journal','復元した記録');
+    byId('heading').textContent=past?t('Earlier Journal','過去の記録'):t('Recovered Journal','復元した記録');
+    if(past){
+      const start=data.blocks+1,end=data.observedThrough;
+      const range=start===end?String(end):start+'–'+end;
+      byId('gap').replaceChildren(el('strong','',t('Incomplete · verified through block '+data.blocks,
+        '履歴の一部のみ · ブロック'+data.blocks+'まで確認済み')),
+        t((start===end?'Block ':'Blocks ')+range+
+          (start===end?' has':' have')+' headers only in this view. Posts, transfers and credits may be missing.',
+          'ブロック'+range+'はヘッダーのみです。投稿、譲渡、入金の一部が表示されない可能性があります。'));
+    }
     byId('limit').textContent=(data.practice?t('Reconstructed practice history. ','再構成した練習用履歴です。 '):'')+
       t('Read only. No public finality, recovered keys or spending. Keep this file private.',
         '閲覧専用。公開網での確定や鍵の復元、送金はできません。ファイルは非公開で保管してください。翻訳は暫定版です。');

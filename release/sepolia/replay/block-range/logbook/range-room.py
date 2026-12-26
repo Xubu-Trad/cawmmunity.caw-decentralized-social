@@ -69,7 +69,10 @@ def run(mode, height, parent, programs, round_file, outside, archive, receipt, o
     linked = mode.startswith("linked-")
     if linked:
         mode = mode[7:]
-    need(len(side) == (3 if linked else 0))
+    past = mode == "past-page" and not linked and not two
+    if past:
+        mode = "page"
+    need(len(side) == (7 if past else 3 if linked else 0))
     need(sys.platform == "linux" and (mode in ("check", "all", "one", "page") or (mode == "seal" and (two or linked))))
     os.umask(0o077)
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
@@ -85,6 +88,9 @@ def run(mode, height, parent, programs, round_file, outside, archive, receipt, o
         need(receipt == "-")
     else:
         inputs.append(private(receipt))
+    if past:
+        need(side[0].isascii() and side[0].isdecimal() and len(side[0]) <= 4)
+        inputs.extend(private(p) for p in side[1:])
     need(len(set(inputs)) == len(inputs) and not any(source in i.parents for i in inputs))
     opts = [box, "--unshare-all", "--new-session", "--die-with-parent", "--cap-drop", "ALL",
             "--clearenv", "--proc", "/proc", "--dev", "/dev", "--ro-bind",
@@ -112,6 +118,9 @@ def run(mode, height, parent, programs, round_file, outside, archive, receipt, o
         style = ROOT / path
         need(style.resolve(strict=True) == style and stat.S_ISREG(style.lstat().st_mode))
         opts.extend(["--ro-bind", str(style), "/reader/" + str(path)])
+    if past:
+        reader = "past-page.mjs"
+        modules[LOG] += " archive-window past-page watch-core custody-visit"
     if two:
         reader = "two-proof.mjs"
         modules[LOG] += (" acquire custody custody-disk custody-intake custody-reference"
@@ -141,11 +150,16 @@ def run(mode, height, parent, programs, round_file, outside, archive, receipt, o
     if mode in ("one", "all"):
         opts.append("/result/private.json")
     elif mode == "page":
-        opts.append("/result/private.html")
+        if past:
+            opts.extend(["/result/past-only.html", side[0], *refs[5:]])
+        else:
+            opts.append("/result/private.html")
     proc = subprocess.run(opts, input=request, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                           timeout=900, check=False, close_fds=True, env={"PATH": "/usr/bin:/bin"})
-    need(proc.returncode == 0 and 0 < len(proc.stdout) <= 4096)
+    need(proc.returncode == (3 if past else 0) and 0 < len(proc.stdout) <= 4096)
     sys.stdout.buffer.write(proc.stdout)
+    if past:
+        sys.exit(3)
 
 
 if __name__ == "__main__":

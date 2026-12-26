@@ -1,5 +1,7 @@
 # Read the recovered Journal offline
 
+**Missing recent records?** An [explicit earlier view](PAST.md) can read a complete older archive under a later observer record. It leaves current ownership and balance unknown and returns a distinct incomplete status. It never runs as a fallback.
+
 [Recover from the original six files](TWO-PROOFS.md) if both heights were retained. A terminal-only seal cannot replace either storage proof.
 
 Which wallet wrote this, who received a later credit, and who holds the name now? You can now inspect the evidence without running the original app. The selected public history becomes **one local HTML file**. It contains account activity and identifiers. Treat it like a private statement. The page has no publishing, wallet or messaging control. Neither the page nor a screenshot can prove its own authenticity. Regenerate from separately pinned records if in doubt.
