@@ -1,0 +1,242 @@
+{
+  "format": "caw-public-review-1",
+  "scope": "LOCAL_PROPOSAL_ONLY",
+  "researchRevision": "dffd3e27045c9556afc1f007d270879b4be7a08e",
+  "draftSHA256": "2411566ff23fb657e1a229b1ad0eaa05b601198254e007e701307df25de86226",
+  "pinnedSources": {
+    "manifesto-pinned.md": "066b14262bd29118a8f86d75bece0d5bde96c2b665b1a3b356c3867689094761",
+    "r2-message.txt": "2a77d034354b3ee698dd0266f93dfd5627e033cb8f79ec891498b80b7eab0e52",
+    "SPEC_CONFLICTS.md": "97ef7b7fc5c0540ae218684f9b2bd1f91f34e75658610ce8065f795ed02671b9"
+  },
+  "rows": [
+    {
+      "id": "01",
+      "conflicts": [
+        "C-001"
+      ],
+      "source": "L36",
+      "proposal": "Keep registration blocked for the original token. Require exact debit and a credit to zero if the literal rule stands.",
+      "other": "Explicitly agree a different destination before using it. A credit at another address cannot establish destruction, inaccessibility or supply reduction.",
+      "trial": "OPEN",
+      "permanent": "OPEN"
+    },
+    {
+      "id": "02",
+      "conflicts": [
+        "C-003"
+      ],
+      "source": "L37,128-135",
+      "proposal": "Use the eight proposed tiers only in trials. Fix prices in an immutable generation with no privileged setter.",
+      "other": "Revisit the 8+ plateau and units before adoption. An alternative schedule needs fresh cost examples.",
+      "trial": "OPEN",
+      "permanent": "OPEN"
+    },
+    {
+      "id": "03",
+      "conflicts": [
+        "C-013"
+      ],
+      "source": "L38",
+      "proposal": "Use exact nonempty ASCII a-z and 0-9, unique across registrations. Never normalize two names into one after issuance.",
+      "other": "Decide a hard length limit, expiration and reuse. Show how history and identity remain distinguishable under any reuse.",
+      "trial": "OPEN",
+      "permanent": "OPEN"
+    },
+    {
+      "id": "04",
+      "conflicts": [
+        "C-007"
+      ],
+      "source": "L51-52,117,138",
+      "proposal": "Post for 5,000 trial units, entirely to eligible stakes, excluding the paying holder at settlement.",
+      "other": "Define whether other names of the payer are eligible and whether a first post should be possible without another staker.",
+      "trial": "OPEN",
+      "permanent": "OPEN"
+    },
+    {
+      "id": "05",
+      "conflicts": [
+        "C-002"
+      ],
+      "source": "L54-55,118,139",
+      "proposal": "Compare 2,000 for a like split 1,600 to the author's name and 400 to stakes.",
+      "other": "All 2,000 directly to the original poster is a competing reading of the prose. Decide what happens after a transfer.",
+      "trial": "OPEN",
+      "permanent": "OPEN"
+    },
+    {
+      "id": "06",
+      "conflicts": [
+        "C-002"
+      ],
+      "source": "L57-58,119,140",
+      "proposal": "Compare 4,000 for a reCAW split 2,000 to the author's name and 2,000 to stakes.",
+      "other": "Compare paying 4,000 to the original poster. An author at publication and the name holder at settlement may differ.",
+      "trial": "OPEN",
+      "permanent": "OPEN"
+    },
+    {
+      "id": "07",
+      "conflicts": [
+        "C-003",
+        "C-007"
+      ],
+      "source": "L137",
+      "proposal": "Test following at 30,000 split 24,000 to the followed name and 6,000 to stakes.",
+      "other": "Set repeat charging and post-transfer behavior explicitly. Show the cost before approving any action.",
+      "trial": "OPEN",
+      "permanent": "OPEN"
+    },
+    {
+      "id": "08",
+      "conflicts": [
+        "C-007"
+      ],
+      "source": "L46,52",
+      "proposal": "Freeze holder eligibility for the quote. Reject when a material recipient, charge or stake assumption changes. Test the existing owner-excluded allocation with carry.",
+      "other": "Compare exclusion by name, floor with residue, changed weights and empty pool policies. The local tree and the historical probe use different rules.",
+      "trial": "OPEN",
+      "permanent": "OPEN"
+    },
+    {
+      "id": "09",
+      "conflicts": [
+        "C-004"
+      ],
+      "source": "L32,138",
+      "proposal": "Compare 1 to 420 valid Unicode scalars without normalization. Count the exact UTF-8 bytes that would be authorized.",
+      "other": "Compare visible grapheme clusters, combining sequences, line endings, controls and URLs. Pin any Unicode or normalization version before changing the rule.",
+      "trial": "OPEN",
+      "permanent": "OPEN"
+    },
+    {
+      "id": "10",
+      "conflicts": [
+        "C-005"
+      ],
+      "source": "L40-47",
+      "proposal": "Preserve posts, attribution, credit, stake and earnings with the name. Require clear transfer disclosure and test recipient consent.",
+      "other": "Decide whether to mandate explicit recipient acceptance and how inherited social rights affect future fees. External wallet tokens stay separate.",
+      "trial": "OPEN",
+      "permanent": "OPEN"
+    },
+    {
+      "id": "11",
+      "conflicts": [
+        "C-005"
+      ],
+      "source": "L40-41,65",
+      "proposal": "Keep private messages disabled until inherited history, peer consent, free delivery, owner changes and independent recovery are demonstrated.",
+      "other": "Future-only messaging would change the history promise. Test existing copies separately from access to future messages.",
+      "trial": "OPEN",
+      "permanent": "OPEN"
+    },
+    {
+      "id": "12",
+      "conflicts": [
+        "C-006",
+        "C-014"
+      ],
+      "source": "L43-44,68-73,144-150",
+      "proposal": "Keep complete signed text and original references verifiable without the frontend. Fetch external content only on user choice.",
+      "other": "Agree an availability policy for attachments, link shortening, retrieval costs and independent copies. A content identifier alone does not serve bytes.",
+      "trial": "OPEN",
+      "permanent": "OPEN"
+    },
+    {
+      "id": "13",
+      "conflicts": [
+        "C-008",
+        "C-009",
+        "C-016"
+      ],
+      "source": "L60-65,83-84",
+      "proposal": "Require explicit cost and recipient review, limited authorizations and replaceable submitters. Investigate voluntary migration without an administrator.",
+      "other": "Review sponsor funding and failed gas, direct submission, prior commitments and recovery after compromise. A new algorithm cannot identify a rightful owner from a compromised credential.",
+      "trial": "OPEN",
+      "permanent": "OPEN"
+    },
+    {
+      "id": "14",
+      "conflicts": [
+        "C-010",
+        "C-011",
+        "C-012",
+        "C-015"
+      ],
+      "source": "L23-28,75-89,154 and R2 L5-11",
+      "proposal": "Keep access independent of builder, domain and interface. Require review, contributions, explicit agreement and a documented exit test. No privileged proxy, multisig or deployer override.",
+      "other": "Agree eligibility, decision method, conflicts, appeals, release scope and representation. Keep optional frontend moderation distinct from protocol exclusion.",
+      "trial": "OPEN",
+      "permanent": "OPEN"
+    }
+  ],
+  "context": [
+    {
+      "row": "01",
+      "reviewer": "WD-27",
+      "link": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/1#issuecomment-6785253587",
+      "limit": "Record consistency only. No fresh fork execution."
+    },
+    {
+      "row": "08",
+      "reviewer": "ahdmesh",
+      "link": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/5#issuecomment-6717782194",
+      "limit": "Asked which changes invalidate a quote. No economic choice approved."
+    },
+    {
+      "row": "09",
+      "reviewer": "ahdmesh",
+      "link": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/8#issuecomment-6721358137",
+      "limit": "Limited Unicode comparison. Counting rule still open."
+    },
+    {
+      "row": "13",
+      "reviewer": "ahdmesh",
+      "link": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/15#issuecomment-6768960043",
+      "limit": "Migration partially supported. Post-compromise recovery on hold."
+    },
+    {
+      "row": "13",
+      "reviewer": "WD-27",
+      "link": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/6#issuecomment-6789068363",
+      "limit": "Offline wallet evidence review only."
+    },
+    {
+      "row": "13",
+      "reviewer": "WD-27",
+      "link": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/7#issuecomment-6789676584",
+      "limit": "Offline relay evidence review only."
+    },
+    {
+      "row": "13",
+      "reviewer": "ahdmesh",
+      "link": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/6#issuecomment-7900027270",
+      "limit": "Pretransaction balance unavailable. No new execution."
+    },
+    {
+      "row": "10",
+      "reviewer": "ahdmesh",
+      "link": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/100#issuecomment-7897436643",
+      "limit": "Public example. Both roles run by one person."
+    },
+    {
+      "row": "10",
+      "reviewer": "ahdmesh",
+      "link": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/100#issuecomment-7898370488",
+      "limit": "Independent calculations on the public reference. No original custody."
+    },
+    {
+      "row": "10",
+      "reviewer": "WD-27",
+      "link": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73#issuecomment-7897836176",
+      "limit": "Practice passed. No original custody."
+    },
+    {
+      "row": "14",
+      "reviewer": "WD-27",
+      "link": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7899462794",
+      "limit": "Independent policy choice. Shared services. No independently synchronized source."
+    }
+  ]
+}

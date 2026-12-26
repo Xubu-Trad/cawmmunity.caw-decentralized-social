@@ -1,0 +1,138 @@
+{
+  "scope": "HYPOTHETICAL_READINGS_ONLY",
+  "wholeUnits": [
+    {
+      "action": "post",
+      "allocation": "appendix",
+      "charge": "5000",
+      "direct": "0",
+      "pool": "5000"
+    },
+    {
+      "action": "like",
+      "allocation": "appendix",
+      "charge": "2000",
+      "direct": "1600",
+      "pool": "400"
+    },
+    {
+      "action": "like",
+      "allocation": "direct",
+      "charge": "2000",
+      "direct": "2000",
+      "pool": "0"
+    },
+    {
+      "action": "reCAW",
+      "allocation": "appendix",
+      "charge": "4000",
+      "direct": "2000",
+      "pool": "2000"
+    },
+    {
+      "action": "reCAW",
+      "allocation": "direct",
+      "charge": "4000",
+      "direct": "4000",
+      "pool": "0"
+    },
+    {
+      "action": "follow",
+      "allocation": "appendix",
+      "charge": "30000",
+      "direct": "24000",
+      "pool": "6000"
+    }
+  ],
+  "postInBaseUnits": {
+    "floorByName": {
+      "settled": true,
+      "charged": "5000000000000000000000",
+      "id2": "1666666666666666666666",
+      "id3": "3333333333333333333333",
+      "unassigned": "1",
+      "nextNumerator": "0"
+    },
+    "carryByNameAtStableWeights": [
+      {
+        "settled": true,
+        "charged": "5000000000000000000000",
+        "id2": "1666666666666666666666",
+        "id3": "3333333333333333333334",
+        "unassigned": "0",
+        "nextNumerator": "2"
+      },
+      {
+        "settled": true,
+        "charged": "5000000000000000000000",
+        "id2": "1666666666666666666667",
+        "id3": "3333333333333333333333",
+        "unassigned": "0",
+        "nextNumerator": "1"
+      },
+      {
+        "settled": true,
+        "charged": "5000000000000000000000",
+        "id2": "1666666666666666666667",
+        "id3": "3333333333333333333333",
+        "unassigned": "0",
+        "nextNumerator": "0"
+      }
+    ],
+    "excludePayerAcrossNames": {
+      "settled": true,
+      "charged": "5000000000000000000000",
+      "id2": "0",
+      "id3": "5000000000000000000000",
+      "unassigned": "0",
+      "nextNumerator": "0"
+    },
+    "noOtherHolder": {
+      "settled": false,
+      "charged": "0",
+      "id2": "0",
+      "id3": "0",
+      "unassigned": "0",
+      "nextNumerator": "0"
+    }
+  },
+  "rawText": {
+    "precomposed": {
+      "scalars": 420,
+      "utf8Bytes": 840,
+      "afterNFC": 420,
+      "graphemes": 420,
+      "scalarLengthOnly": true
+    },
+    "combining": {
+      "scalars": 840,
+      "utf8Bytes": 1260,
+      "afterNFC": 420,
+      "graphemes": 420,
+      "scalarLengthOnly": false
+    },
+    "joined": {
+      "scalars": 423,
+      "utf8Bytes": 1551,
+      "afterNFC": 423,
+      "graphemes": 141,
+      "scalarLengthOnly": false
+    },
+    "astral": {
+      "scalars": 420,
+      "utf8Bytes": 1680,
+      "afterNFC": 420,
+      "graphemes": 420,
+      "scalarLengthOnly": true
+    },
+    "windowsLineBreak": {
+      "scalars": 421,
+      "utf8Bytes": 421,
+      "afterNFC": 421,
+      "graphemes": 420,
+      "scalarLengthOnly": false
+    }
+  },
+  "ruleAdopted": false,
+  "approvalEnabled": false
+}
