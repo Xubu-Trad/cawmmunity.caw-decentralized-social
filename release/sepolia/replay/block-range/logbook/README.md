@@ -1,5 +1,7 @@
 # Can an ordinary archive recover a funded username?
 
+[Recover a 14-block Journal without Go](PHOTOS.md). Compare two different encodings, a missing photo and a damaged first copy. A reserve restores one picture. The other stays unavailable. This is an invented offline practice run.
+
 [Lost the reader machine?](REPLACEMENT.md) An optional private check can rebuild both recorded results from the original responses and small separately held values. The ordinary solo reader remains available without a witness.
 
 [Recover privately without a live peer](custody-witness.md#one-surviving-reader) or [compare two holders across an observed outage](custody-witness.md#two-holders-and-a-separate-witness). Both require a separately obtained starting reference. The two original local trials remain under one operator.

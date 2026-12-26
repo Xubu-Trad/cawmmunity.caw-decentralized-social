@@ -51,7 +51,86 @@ export function paint(journalJPEG){
   }
   const labels=()=>({like:t('Like','いいね'),recaw:'reCAW',publish:t('Post','投稿'),
     follow:t('Follow','フォロー')});
+  // Files are browser-local and temporary. The inventory records no
+  // name, path, URL or bytes in storage. Recheck on every explicit view.
+  const photos=new Set(data.posts.map(p=>p.photo).filter(Boolean));
+  const copies=new Map();
+  let pending=0,preview=0;
+  async function jpeg(f){
+    if(!f.size||f.size>maxBytes||f.type&&f.type!=='image/jpeg')throw Error();
+    const raw=new Uint8Array(await f.arrayBuffer());
+    if(raw.byteLength!==f.size||!journalJPEG(raw))throw Error();
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),
+      n=>n.toString(16).padStart(2,'0')).join('');
+    if(!photos.has(hash))throw Error();
+    return {hash,raw};
+  }
+  function localCopies(){
+    pending++;
+    const box=byId('pictures');
+    box.hidden=tab!=='posts'||!photos.size;box.replaceChildren();
+    if(box.hidden)return;
+    const tools=el('div','copies'),details=el('details','source-photos');
+    const summary=el('summary');
+    const explain=el('span','muted',t(
+      'Pick up to 16 JPEGs per copy, 400 KiB each. Nothing leaves this page. A match checks the file now, not when it was saved.',
+      '各コピーのJPEGを16枚まで選択できます（1枚400 KiB以内）。送信はしません。現在のファイルを照合するだけで、保存時期は確認できません。'));
+    const status=el('span','muted');status.id='picture-result';status.setAttribute('role','status');
+    const epoch={first:0,reserve:0};
+    function counts(){
+      let first=0,reserve=0;
+      for(const h of photos){
+        if(copies.get('first')?.has(h))first++;
+        else if(copies.get('reserve')?.has(h))reserve++;
+      }
+      const left=photos.size-first-reserve;
+      summary.textContent=t('Local pictures · '+(first+reserve)+' of '+photos.size,
+        '手元の画像 · '+(first+reserve)+' / '+photos.size);
+      status.textContent=t(first+' on first copy · '+reserve+' on reserve only · '+left+' unavailable',
+        '最初のコピー '+first+'枚 · 予備のみ '+reserve+'枚 · 未確認 '+left+'枚');
+    }
+    const reset=button(t('Clear files','選択を解除'),()=>{
+      pending++;copies.clear();counts();results();
+    },'clear');
+    reset.id='clear-photos';
+    for(const key of ['first','reserve']){
+      const file=el('input');
+      file.type='file';file.accept='image/jpeg';file.multiple=true;file.id='photo-'+key;
+      const label=el('label','load',key==='first'?t('First copy','最初のコピー'):t('Reserve','予備'));
+      label.htmlFor=file.id;
+      file.addEventListener('change',async()=>{
+        const list=file.files;if(!list?.length)return;
+        const token=pending,round=++epoch[key];
+        // Each selection replaces its own side. Never keep an earlier
+        // success for a missing or unreadable replacement.
+        copies.delete(key);counts();results();
+        if(list.length>16){
+          file.value='';
+          status.textContent+=' · '+t('Select at most 16 files.','16枚以内で選んでください。');
+          return;
+        }
+        const selection=Array.from(list);file.value='';
+        const selected=new Map();
+        status.textContent=t('Checking locally…','照合中…');
+        for(const f of selection){
+          try{
+            const {hash}=await jpeg(f);
+            selected.set(hash,f);
+          }catch{ /* No unverified file reaches the decoder. */ }
+          if(token!==pending||epoch[key]!==round||!box.isConnected)return;
+        }
+        copies.set(key,selected);
+        counts();results();
+        const skipped=selection.length-selected.size;
+        if(skipped)status.textContent+=' · '+t(skipped+' skipped or repeated',skipped+'件を除外（重複など）');
+      });
+      tools.append(file,label);
+    }
+    counts();tools.append(reset);
+    details.append(summary,explain,tools,status);box.append(details);
+  }
   function clearMedia(){
+    preview++;
     for(const url of openImages.values())URL.revokeObjectURL(url);
     openImages.clear();
   }
@@ -77,30 +156,43 @@ export function paint(journalJPEG){
       status.textContent=t('Image detached.','画像を閉じました。');file.focus();
     },'load');
     drop.hidden=true;
-    file.addEventListener('change',async()=>{
-      const f=file.files?.[0];if(!f)return;
-      file.disabled=true;drop.hidden=true;release();
+    const saved=copies.get('first')?.get(row.photo)??copies.get('reserve')?.get(row.photo);
+    const main=copies.get('first')?.has(row.photo);
+    const show=button(main?t('View first copy','最初のコピーを表示'):t('View reserve','予備を表示'),
+      ()=>display(saved),'load');
+    show.id='open-local-'+row.sequence;
+    const second=main&&copies.get('reserve')?.get(row.photo);
+    const also=button(t('View reserve','予備を表示'),()=>display(second),'load');
+    also.id='open-reserve-'+row.sequence;
+    async function display(f){
+      if(!f||file.disabled)return;
+      const serial=preview;
+      file.disabled=true;show.disabled=also.disabled=true;drop.hidden=true;release();
       status.textContent=t('Checking locally…','照合中…');
       try{
-        if(!f.size||f.size>409600||f.type&&f.type!=='image/jpeg')throw Error();
-        const raw=new Uint8Array(await f.arrayBuffer());
-        const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),
-          n=>n.toString(16).padStart(2,'0')).join('');
-        if(hash!==row.photo||!journalJPEG(raw)||!box.isConnected)throw Error();
+        const {hash,raw}=await jpeg(f);
+        if(hash!==row.photo||!box.isConnected||serial!==preview)throw Error();
         const url=URL.createObjectURL(new Blob([raw],{type:'image/jpeg'}));
         openImages.set(file,url);
         const img=el('img');
         img.alt=t('Local attachment to post ','手元にある添付画像 ')+row.sequence;
         img.src=url;await img.decode();
-        if(!box.isConnected||openImages.get(file)!==url||
-          img.naturalWidth>1800||img.naturalHeight>1800)throw Error();
+        if(!box.isConnected||serial!==preview||openImages.get(file)!==url||
+          !img.naturalWidth||!img.naturalHeight||img.naturalWidth>1800||img.naturalHeight>1800)throw Error();
         box.append(img);drop.hidden=false;
         status.textContent=t('Image matches this post.','画像が投稿と一致しました。');
       }catch{
         release();status.textContent=t('Image refused. The post is unchanged.','画像を拒否しました。投稿は変わりません。');
-      }finally{file.value='';file.disabled=false}
-    });
-    box.append(status,file,label,drop,summary);return box;
+      }finally{file.value='';file.disabled=false;show.disabled=also.disabled=false}
+    }
+    file.addEventListener('change',()=>display(file.files?.[0]));
+    box.append(status,file,label);
+    if(saved){
+      status.textContent=t('Local file matched. Choose to view it.','手元のファイルが一致しました。表示できます。');
+      box.append(show);
+      if(second)box.append(also);
+    }
+    box.append(drop,summary);return box;
   }
   const byPost=new Map(data.posts.map(p=>[p.id,p]));
   function showPost(target){
@@ -258,10 +350,10 @@ export function paint(journalJPEG){
     const search=byId('find');search.hidden=tab!=='posts';search.value=query;
     search.placeholder=t('Search text or paste a saved reference','本文を検索、または保存した参照を入力');
     search.setAttribute('aria-label',search.placeholder);
-    results();
+    localCopies();results();
   }
   byId('find').addEventListener('input',e=>{chosen=null;query=e.target.value;results()});
   byId('locale').addEventListener('click',()=>{ja=!ja;render()});
-  window.addEventListener('pagehide',clearMedia);
+  window.addEventListener('pagehide',()=>{pending++;copies.clear();clearMedia();localCopies();results()});
   render();
 }

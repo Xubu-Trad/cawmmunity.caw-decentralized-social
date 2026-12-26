@@ -1,5 +1,7 @@
 # Read the recovered Journal offline
 
+[Recover a 14-block Journal without Go](PHOTOS.md). Compare two different encodings, a missing photo and a damaged first copy. A reserve restores one picture. The other stays unavailable. This is an invented offline practice run.
+
 [Lost the reader machine?](REPLACEMENT.md) An optional private check can rebuild both recorded results from the original responses and small separately held values. The ordinary solo reader remains available without a witness.
 
 **Missing recent records?** An [explicit earlier view](PAST.md) can read a complete older archive under a later observer record. It leaves current ownership and balance unknown and returns a distinct incomplete status. It never runs as a fallback.
