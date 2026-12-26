@@ -5,6 +5,12 @@ import {Interface,ZeroAddress,id,parseEther,toBeHex} from 'ethers';
 import {paymentInfo as actionInfo,prepareAction} from './funded-actions.mjs';
 import {copy,typedName,amountText,localeFor,splitText,reviewLines,explainError,authorLines} from './payment-terms.mjs';
 
+test('a reverted transaction can cost gas and is distinct from cancellation in Japanese',()=>{
+  assert.match(copy.ja.reverted,/失敗しました（リバート）。ガス代/);
+  assert.doesNotMatch(copy.ja.reverted,/取り消|キャンセル/);
+  assert.match(copy.ja.returned,/投稿時のウォレットに戻って.*代数/);
+});
+
 const address=n=>'0x'+String(n).repeat(40);
 const [sender,payee,registry,ledger,token]=[1,2,3,4,5].map(address);
 const config={registry,token,actions:{funded:ledger}};
