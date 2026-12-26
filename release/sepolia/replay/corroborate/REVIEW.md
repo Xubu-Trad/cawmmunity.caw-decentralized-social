@@ -44,7 +44,7 @@ unshare -rn node --test --test-concurrency=1 \
   origin/entry-proof.test.mjs origin/peer-continuity.test.mjs
 ~~~
 
-An additional five policy tests can run offline without executing Go. These include real historical execution proofs with simulated client labels. They never approve the two-operator path. Run them separately to avoid mistaking a partial count for the full suite.
+An additional eight [restart and continuity](origin/COLD-STARTS.md) policy tests can run offline without executing Go. These include real historical execution proofs with simulated client labels. They never approve the two-operator path. Run them separately to avoid mistaking a partial count for the full suite.
 
 ~~~bash
 unshare -rn node --test origin/separate-policy.test.mjs

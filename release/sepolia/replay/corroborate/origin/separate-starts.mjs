@@ -35,9 +35,9 @@ function inputs(args,count,error){
   });
   return {policy,rows,read};
 }
-async function stations(policy,rows,error,began,live){
-  retained(policy,rows,error,began,live);
-  const results=[];
+// Check the old bootstraps even before there is a new target to query.
+export function earlierStarts(policy,rows,error,began,live){
+  const priorLimit=retained(policy,rows,error,began,live);
   for(const c of rows){
     const {peer,prior}=c;
     const old=direct(peer,prior.bootstrap,prior.early,prior.transitions);
@@ -45,8 +45,15 @@ async function stations(policy,rows,error,began,live){
       old.height===peer.height&&old.hash===peer.hash&&
       stamp(old.signatureSlot)<=prior.early.at,'incorrect earlier start');
     second(peer,prior.bootstrap,prior.early,prior.transitions,old);
+  }
+  return priorLimit;
+}
+async function stations(policy,rows,error,began,live){
+  earlierStarts(policy,rows,error,began,live);
+  const results=[];
+  for(const c of rows){
     const point=await pair(c,began,live);
-    viaGeth(peer,c.left,c.right,point,true);
+    viaGeth(c.peer,c.left,c.right,point,true);
     results.push(point);
   }
   assert(clock()>=began,'clock regression');

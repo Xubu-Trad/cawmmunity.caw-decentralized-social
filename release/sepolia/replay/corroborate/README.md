@@ -1,5 +1,7 @@
 # Recent Sepolia checkpoint from a separately chosen ancestor
 
+[Reopen both starts after a restart](origin/COLD-STARTS.md) · Each holder checks both starting packets before and after a reboot. One missing confirmation stops the comparison. External custody remains open.
+
 [Two different starting records](origin/SEPARATE.md) · A stricter operator exercise with four local checks, a common reservation and two distinct finality updates. External run pending.
 
 [Setup and exact test counts](REVIEW.md) · Install dependencies in `integration/local-console` before opening the checkpoint tests. A missing Go reader leaves the comparison incomplete.

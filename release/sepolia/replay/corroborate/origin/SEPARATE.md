@@ -2,7 +2,9 @@
 
 **Open operator exercise.** Can two people who kept different Sepolia checkpoints before an outage independently rule out the wrong chain? This path lets either person veto a replacement history. It makes no automatic trust decision. It cannot establish the identity of a machine, custody, an outage, a clock or public release eligibility.
 
-[Prior custody](ADVANCE.md) · [Policy checks](separate-policy.mjs) · [Offline replay](separate-starts.mjs) · [Five tests](separate-policy.test.mjs) · [Older peer veto](HELD-CONTINUITY.md)
+[Prior custody](ADVANCE.md) · [Policy checks](separate-policy.mjs) · [Offline replay](separate-starts.mjs) · [Eight tests](separate-policy.test.mjs) · [Older peer veto](HELD-CONTINUITY.md)
+
+[Two independently restarted stations](COLD-STARTS.md) can also preserve their pre-cutoff records and withhold the older archive comparison until both confirm the same new target.
 
 ## What changes
 

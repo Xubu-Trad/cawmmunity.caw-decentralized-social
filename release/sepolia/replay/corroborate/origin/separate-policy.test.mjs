@@ -4,6 +4,7 @@ import {encode,hash,stamp} from './collect.mjs';
 import {pair} from './advance-held.mjs';
 import {simulated,historicalNow} from './advance-test-data.mjs';
 import {retained,reservation,packet,intersection} from './separate-policy.mjs';
+import {guest,origins,record,restarted,prepared,expectation,compared,finishCold} from './cold-origins.mjs';
 import {split,finish} from './peer-continuity.mjs';
 
 const id=x=>hash(encode(x));
@@ -163,4 +164,97 @@ test('peer replay requires the later of the two signatures before the earliest a
   assert.equal(split(args).data.length,24);
   assert.throws(()=>split(args.with(1,'local-pair')));
   assert.throws(()=>split(args.with(4,args[6])));
+});
+
+const machine=(p,i)=>guest(p,'ef140011-e58c-48a5-8a34-00000000000'+i+'\n');
+function stations(){
+  const {policy,rows,cut,at}=example(),result=checked();
+  const o=origins(policy,rows,e,t+970,true);
+  const boots=[1,2,3,4].map(i=>machine(o.roster,i));
+  const one=Array.from('ab',(side,i)=>record(o,side,boots[i],t-1330+10*i));
+  const two=Array.from('ab',(side,i)=>restarted(o,one,side,boots[i+2],t-1270+10*i));
+  const out={...read(result),cut,reserved:at};
+  const pins=[id(policy),...rows.flatMap(c=>[id(c.peer),id(c.prior),id(c.left),id(c.right)]),
+    id(result.lock),...result.packets.map(id)];
+  const expected={slot:target,root:out.tip.root};
+  return {o,boots,one,two,out,pins,expected};
+}
+const agreeAt=({o,one,two,out,pins,expected})=>expectation(o,one,two,out,pins,expected);
+const both=k=>Array.from('ab',(side,i)=>compared(k,side,k.again[i].boot,t+970+10*i));
+
+test('two station restart records and late replay retain the same expiration',()=>{
+  const x=stations(),k=agreeAt(x),c=both(k);
+  const f=finishCold(k,c,t+980,true);
+  assert.equal(f.slot,target);
+  assert.equal(f.ageAtLaterConfirmation,980);
+  assert.equal(f.expiresExclusive,t+1800-e);
+  assert.equal(f.scope,'TIMELY_RELATIVE_TO_TWO_RESTARTS');
+  for(const field of ['independentCustody','initialTrustEstablished','authenticatedClock',
+    'publicFinalityEstablished','operatorIdentityVerified','builderOutageProved','signingEnabled',
+    'archiveAccessAuthorized','release'])assert.equal(f[field],false);
+  const old=finishCold(k,c,t+90000,false);
+  assert.equal(old.scope,'HISTORICAL_ONLY');
+  assert.equal(old.confirmation,f.confirmation);
+  assert.equal(old.ageNow,null);
+  finishCold(k,c,k.expiry-1,true);
+  assert.throws(()=>finishCold(k,c,k.expiry,true));
+  assert.throws(()=>finishCold(k,c,t+979,false));
+  for(const bad of ['anything','00000000-0000-0000-0000-000000000000\n',
+    'ef140011-e58c-48a5-8a34-000000000001','ef140011-e58c-48a5-8a34-000000000001\n\n'])
+    assert.throws(()=>guest(x.o.roster,bad));
+  assert.notEqual(machine(id('another policy'),1),x.one[0].boot);
+});
+test('boot, station, order, time, chain of custody, signatures and expected target remain binding',()=>{
+  const original=stations(),k=agreeAt(original),c=both(k);
+  const {o,one,two}=original;
+  assert.throws(()=>record(o,'a',one[0].boot,o.earliest+2*e));
+  assert.throws(()=>restarted(o,one,'b',two[1].boot,one[1].at+2*e));
+  assert.throws(()=>prepared(o,one,two,two[1].at+2*e));
+  assert.throws(()=>restarted(o,one,'a',one[1].boot,t-1270));
+  assert.throws(()=>compared(k,'a',two[1].boot,t+970));
+  assert.throws(()=>compared(k,'a',two[0].boot,k.at+2*e));
+  assert.throws(()=>compared(k,'a',two[0].boot,k.expiry));
+  for(const change of [
+    x=>x.one.pop(),x=>x.two.reverse(),x=>x.one.reverse(),x=>x.one[0].boot=x.one[1].boot,
+    x=>x.two[0].boot=x.one[1].boot,x=>x.two[0].boot=x.two[1].boot,x=>x.one[0].at++,
+    x=>x.two[0].previous=id('made up'),x=>x.one[0].starts[0]=id('different'),
+    x=>x.out.cut=x.two[1].at+2*e,x=>x.out.point.expires++,x=>x.out.tip.stateRoot=fake(909),
+    x=>x.out.tip.height++,x=>x.out.tip.hash=fake(910),x=>x.out.paths.reverse(),
+    x=>x.out.paths[0].participants=341,x=>x.out.paths[1].rotations=1,
+    x=>x.out.paths[0].signatureSlot=x.out.paths[1].signatureSlot,x=>x.out.at++,
+    x=>x.out.reserved=x.out.at,x=>x.expected.root=fake(20),x=>x.expected.slot+=32,
+    x=>x.pins[2]=x.pins[6],x=>x.pins[5]=id('other side'),x=>x.pins.pop()
+  ]){const x=stations();change(x);assert.throws(()=>agreeAt(x))}
+  for(let i=0;i<12;i++){
+    const x=stations();x.pins[i]=id('alternate'+i);
+    assert.throws(()=>finishCold(agreeAt(x),c,t+1000,true));
+  }
+  for(const change of [v=>v.pop(),v=>v.reverse(),v=>v[1].side='a',v=>v[0].anchor=id('other'),
+    v=>v[0].boot=v[1].boot,v=>v[0].at=k.expiry,v=>v[0].extra=true]){
+    const copy=structuredClone(c);change(copy);assert.throws(()=>finishCold(k,copy,t+1000,false));
+  }
+});
+test('the archive must follow both offline confirmations at the stated uncertainty',()=>{
+  const x=stations(),k=agreeAt(x),c=both(k),{tip}=x.out;
+  const early={...x.out,mode:'cold-starts',at:c[1].at,returnedAt:x.out.at,
+    comparedAt:c.map(v=>v.at),confirmed:finishCold(k,c,t+990,true).confirmation};
+  const prior={signedSlot:target,signedRoot:tip.root,signatureSlot:target+85,
+    observedAt:t+990,signedAt:t+1030,closedAt:t+1040,
+    execution:tip.height,parentHash:tip.hash,stateRoot:tip.stateRoot,fingerprint:id('other archive')};
+  const latest={proofs:4,readersAgree:true,checkpoint:prior.fingerprint,slot:target,
+    header:tip.hash,stateRoot:tip.stateRoot,height:tip.height,observedAt:prior.closedAt};
+  const mark=(a={},b={})=>finish({...prior,...a},latest,{...early,...b},t+1050,t+1060,true,e,x.expected);
+  assert.equal(mark(),k.expiry);
+  assert.throws(()=>mark({observedAt:early.at+2*e}));
+  assert.throws(()=>mark({observedAt:t+975}));
+  assert.throws(()=>mark({},{at:early.returnedAt}));
+  assert.throws(()=>mark({},{confirmed:'success'}));
+  assert.throws(()=>mark({},{comparedAt:early.comparedAt.slice(1)}));
+  const data=Array.from({length:18},(_,i)=>['file'+i,id(i)]).flat();
+  const args=['current','cold-starts','3',...data,'earlier','peer',id('ref'),'1797824934',
+    'short',id('bundle'),'evidence',id('state'),'later','old',id('gap'),'gap',
+    'new',id('checkpoint'),id('storage'),'until',String(target),tip.root];
+  assert.equal(split(args).data.length,36);
+  assert.throws(()=>split(args.with(1,'two-starts')));
+  assert.throws(()=>split(args.with(4,args[36])));
 });
