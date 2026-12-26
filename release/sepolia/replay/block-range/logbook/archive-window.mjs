@@ -37,7 +37,9 @@ export function past({held,settings,round,reference},receipt,later){
       kind,height,index,post,actor,actorHolder,actorEpoch,recipient,recipientAtAction,
       recipientEpoch,recipientAtBlock:recipientNow,charge,direct,pool,network:null}));
     const changes=v.changes.map(({height,index,from,to,period})=>({height,index,from,to,period,network:null}));
+    const heights=new Set([end,...[...posts,...actions,...changes].map(row=>row.height)]);
     return {schema:'caw/past-reading/1',scope:report.scope,blocks:end,
+      blockTimes:[...heights].sort((a,b)=>a-b).map(n=>[n,archive.blockTimes[n-1]]),
       observedThrough:report.observedThrough,receipts:v.receipts,reverted:v.reverted,
       name:v.name,ownerAtBlock:v.owner,periodAtBlock:v.epoch,linked:false,practice:v.practice,
       posts,actions,changes};

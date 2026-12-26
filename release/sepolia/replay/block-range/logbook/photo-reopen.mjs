@@ -30,7 +30,7 @@ export function recoverSample([role,station,out,...extra]){
     need(bytes(encode(result.receipt))===id,'wrong original');
     return result;
   }
-  const {book}=full();
+  const {book,blockTimes}=full();
   const args=['compare','14',p('parent'),p('programs'),p('round'),p('reference'),ordinary,p('receipt')];
   const source=k=>[file(k+'-after'),file(k+'.json'),p(k)];
   const single=media([...args,join(out,'single.json'),...source('first')]);
@@ -49,7 +49,7 @@ export function recoverSample([role,station,out,...extra]){
     mist.owner===later.originalWriter&&mist.receipts===21&&
     fern.posts.some(x=>!x.replyTo&&x.reference==='unchecked'),'example roles');
   for(const [name,view] of [['mist',mist],['fern',fern]]){
-    const page=render(view);
+    const page=render(view,blockTimes);
     const path=join(out,name+'.html');
     put(path,page);need(page.equals(one(path,2<<20)),'example output');
   }

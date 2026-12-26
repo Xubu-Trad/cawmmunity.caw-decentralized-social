@@ -1,5 +1,7 @@
 # Recover a funded local name without prescribing when it changed hands
 
+[Independent Geth report and private comparison steps](RECOGNITION.md) · Local Geth 1.14.13 archive mode under Cancun worked for one reviewer. They reported repeated times and explicit zero storage entries with Anvil 1.5.1. Preserve refusals. Never alter a history to pass this profile.
+
 [Repair from two incomplete local disks](ROW-REPAIR.md) · Retain the private row order before a loss. Reassemble the original bytes offline and require the same receipt, then repeat the original reader checks.
 
 [Outside observers](WATCH.md) can now retain their own headers and four program proofs and check the next point without the old service. A [local observer can check the same planned listeners before and during both recoveries](RANGE-WINDOW.md).

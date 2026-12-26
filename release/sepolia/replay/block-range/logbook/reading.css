@@ -100,3 +100,21 @@ input:disabled+label,.media button:disabled{opacity:.68;cursor:wait}
 .history-point h3{font-size:.94rem;color:var(--mint);letter-spacing:.03em;margin:0}
 .history-point .mono{word-break:break-all;white-space:normal}
 .history-point dl{margin-block:.5rem}
+
+/* Private reading aids. Full hashes and addresses remain selectable. */
+.recognize{display:grid;gap:.52rem;border-block-start:1px solid var(--line);padding-top:1rem;margin-top:1rem;min-width:0}
+.recognize .foot{margin:0}
+.recognize .link{border:1px solid var(--faint);border-radius:.5rem;background:#061610;min-height:44px}
+.recognize .prompt,.alias,.stamp{color:var(--mint)}
+.recognize .prompt{font-weight:650}
+.spelling{font-size:1rem;border-color:var(--faint);background:#010805bb;cursor:text;width:100%;min-width:0}
+.match,.stamp,.wallet,.alias{overflow-wrap:anywhere;min-width:0;max-width:100%}
+.stamp,.match,.return,.alias{font-size:.92rem}
+.stamp{display:block;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.meta .stamp,.meta .return{flex-basis:100%}
+.return{color:#f9d5a1}
+.badge{display:block;font-weight:600;color:var(--pale);letter-spacing:.025em}
+.wallet{display:block}
+.wallet .mono{white-space:normal;word-break:break-all}
+.alias{font-weight:650}
+:where(.recognize,.meta) .link:hover{background:#113023}

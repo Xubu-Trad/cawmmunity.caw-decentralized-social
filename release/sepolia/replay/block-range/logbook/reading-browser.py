@@ -59,6 +59,35 @@ def check(width, browser, files, engine, output):
         return view
 
     view = open_page("mist")
+    assert view["blockTimes"][-1][0] == view["blocks"]
+    stamp = page.locator("time.stamp").first
+    assert stamp.get_attribute("datetime").endswith("Z")
+    original_clock = stamp.get_attribute("datetime")
+    page.locator("#zone").click()
+    assert "UTC" in page.locator("#zone").inner_text()
+    assert stamp.get_attribute("datetime") == original_clock
+    page.locator("#zone").click()
+    assert page.locator("#local-spelling").get_attribute("autocomplete") == "off"
+    page.locator("#local-spelling").fill("fern")
+    page.locator("#check-name").click()
+    assert "No match" in page.locator("#local-result").inner_text()
+    assert page.locator("#local-spelling").input_value() == ""
+    page.locator("#local-spelling").fill("mist")
+    page.locator("#local-spelling").press("Enter")
+    assert "@mist" in page.locator("#local-result").inner_text()
+    fits()
+    page.locator("#locale").click()
+    assert "このIDと一致" in page.locator("#local-result").inner_text()
+    fits()
+    page.locator("#forget-name").click()
+    assert "@mist" not in page.locator("body").inner_text()
+    page.locator("#local-spelling").fill("mist")
+    page.locator("#check-name").click()
+    page.evaluate("window.dispatchEvent(new Event('pagehide'))")
+    assert "@mist" not in page.locator("body").inner_text()
+    assert page.locator("#local-spelling").input_value() == ""
+    page.locator("#locale").click()
+    fits()
     assert page.locator("#list input[type=file]").count() == 2
     assert page.locator("#list img").count() == 0
     assert page.get_by_text("Image absent.", exact=False).count() == 2

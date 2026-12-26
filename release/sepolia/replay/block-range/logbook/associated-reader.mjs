@@ -104,12 +104,13 @@ export function associated(parts,options,round,outside,raw,inspector){
   const {report,full,select}=apply(old.book,entries);
   const receipt={schema:'caw/linked-range-receipt/1',reference:outside,
     five:bytes(encode(old.receipt)),body:bytes(raw),result:digest(['caw/linked-range/1',round,full])};
-  return {report,book:full,receipt,byName:s=>select(old.byName(s))};
+  return {report,book:full,receipt,blockTimes:old.blockTimes,byName:s=>select(old.byName(s))};
 }
 
 export function read([mode,n,parent,roles,round,outside,folder,receipt,...rest]){
   need(Object.values(networkInterfaces()).flat().every(i=>i.internal)&&
-    ['seal','check','all','one'].includes(mode)&&rest.length===(['all','one'].includes(mode)?1:0),'room');
+    ['seal','check','all','one'].includes(mode)&&
+    ((mode==='all'&&rest.length===2)||rest.length===(['all','one'].includes(mode)?1:0)),'room');
   const s=associated(openParts(folder),settings(n,parent,roles),pin(round),pin(outside),
     one('/bodies.rlp',8<<20),'/inspect');
   const expected=encode(s.receipt);
@@ -122,6 +123,7 @@ export function read([mode,n,parent,roles,round,outside,folder,receipt,...rest])
         c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
       need(Buffer.byteLength(rendered)<1<<20,'output bound');
       put(rest[0],Buffer.from(rendered+'\n'));
+      if(mode==='all'&&rest.length===2)put(rest[1],encode(s.blockTimes));
     }
   }
   return s.report;

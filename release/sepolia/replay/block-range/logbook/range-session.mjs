@@ -92,13 +92,15 @@ export function replacement(inputs,dir,mode){
     'receipt not retained before loss');
   confirm();
   const args=inputs.with(6,receipt);
-  const book=isolated('all',args,join(dir,'complete'),policy);
+  const book=isolated('time-all',args,join(dir,'complete'),policy);
   need(same(result,book.report)&&
     (policy.practice||result.scope!=='DERIVED_PRACTICE_ONLY'),'missing full book');
   confirm();
   const local=isolated('one',args,join(dir,'selected'),policy);
   confirm();
-  return {book,local};
+  const blockTimes=packet(one(join(dir,'complete','block-times.json'),128<<10),128<<10);
+  need(Array.isArray(blockTimes)&&blockTimes.length===book.report.blocks,'missing block times');
+  return {book,local,blockTimes};
 }
 function holder(op,mode,rev,who,dir,...args){
   privateDir(dir);

@@ -47,9 +47,9 @@ export function run([op,mode,revision,n,round,reference,...args]){
     checkSources(x,expected);
     const [parent,roles,archive,saved,dir,...extra]=args;
     const opts=settings(n,parent,roles);
-    const {book,local}=replacement([n,parent,roles,round,reference,archive,saved,...extra],dir,mode);
+    const {book,local,blockTimes}=replacement([n,parent,roles,round,reference,archive,saved,...extra],dir,mode);
     const view=restoredJournal(x,expected,book,local,opts.binding);
-    const html=render(view);
+    const html=render(view,blockTimes);
     check();
     need(same(values(match),expected)&&same(settings(n,parent,roles),opts),'inputs changed');
     put(join(dir,'private.html'),html);

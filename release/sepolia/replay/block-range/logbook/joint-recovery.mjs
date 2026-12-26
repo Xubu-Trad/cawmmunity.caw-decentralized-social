@@ -153,7 +153,7 @@ export function joint(plan,a,b){
   need(left.receipt.result===x.record.result,'whole history differs');
   const parts=intervals(plan,second);
   const other=compareAfterLoss(parts,plan.latest,b.original,b.receiptPin);
-  need(same(left.book,other.book)&&left.report.positiveFiveComponentTransfers>0,
+  need(same(left.blockTimes,other.blockTimes)&&same(left.book,other.book)&&left.report.positiveFiveComponentTransfers>0,
     'full result disagrees or no funded change');
   const counts={...report,scope:'LOCAL_JOINT_RECONSTRUCTION_ONLY',receipts:left.report.receiptCount,
     blocks:left.report.blocks,checks:y.record.stops.length,accountsCompared:true,
@@ -169,5 +169,5 @@ export function joint(plan,a,b){
     need(same(view,again),'different selected histories');
     return {...view,checkpoints,jointRecovery:true};
   }
-  return {counts,read};
+  return {counts,read,blockTimes:left.blockTimes};
 }

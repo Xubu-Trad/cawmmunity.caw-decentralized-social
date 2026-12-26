@@ -119,7 +119,7 @@ function reconstruct(lots,latest){
   }
   // No account or selection is returned by retainIntervals. These local
   // snapshots are available only after the complete inventory is reopened.
-  return {record,summary,book,page,byName:final.byName,snapshots};
+  return {record,summary,book,page,byName:final.byName,snapshots,blockTimes:final.blockTimes};
 }
 
 // Internal to joint-recovery. Recompute and compare the two *results*
@@ -129,11 +129,11 @@ export function compareAfterLoss(lots,latest,raw,pinBefore){
   validate(lots,latest);
   need(Buffer.isBuffer(raw)&&raw.length>0&&raw.length<=8192&&pin(pinBefore)&&
     bytes(raw)===pinBefore,'original interval receipt required');
-  const {record,book,page}=reconstruct(lots,latest);
+  const {record,book,page,blockTimes}=reconstruct(lots,latest);
   const initial=JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(raw));
   need(pin(initial.original)&&same(initial,{...record,original:initial.original})&&
     raw.equals(encode(initial)),'joint checkpoint history differs');
-  return {book,page};
+  return {book,page,blockTimes};
 }
 
 // Preparatory run releases only the private comparison record, never a

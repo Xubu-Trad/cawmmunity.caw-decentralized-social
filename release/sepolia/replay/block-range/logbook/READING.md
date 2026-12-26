@@ -1,5 +1,7 @@
 # Read the recovered Journal offline
 
+[Returning after an absence](RECOGNITION.md) · Compare trial block times, follow a returning address through separate holding periods and check a spelling locally. The browser steps below now also check those controls.
+
 [Check five storage points across disjoint archives](INTERVALS.md). Follow one post through two transfers, the reCAW that paid the second holder and the recovery by a third. No Go or wallet is needed for this invented offline example.
 
 [Recover a 14-block Journal without Go](PHOTOS.md). Compare two different encodings, a missing photo and a damaged first copy. A reserve restores one picture. The other stays unavailable. This is an invented offline practice run.

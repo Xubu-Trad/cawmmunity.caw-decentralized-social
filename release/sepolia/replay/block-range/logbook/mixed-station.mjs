@@ -126,7 +126,7 @@ export function station(args){
     const outside=()=>[group(log[0],stages),answers(log[1]),pin(log[2])];
     const values=outside();
     const journal=account.restore(...values,selection);
-    const html=render(journal);
+    const html=render(journal,account.blockTimes);
     unchanged();
     need(same(values,outside())&&one(record,8192).equals(originalReceipt),
       'recovery inputs changed');

@@ -85,14 +85,14 @@ export async function restore({legacy,linked,n,parent,programs,round,reference,f
       'selected history disagrees');
     return select({report:base,account,transfers,changes:changes.filter(m=>m.token===token),activity:t});
   };
-  return {book,report,receipt,byName,binding};
+  return {book,report,receipt,byName,binding,blockTimes:chain.headers.map(h=>BigInt(h[11]).toString())};
 }
 
 export async function read([mode,n,parent,programs,round,reference,folder,seal,...rest]){
   const m=/^(legacy|two)-(linked-)?(seal|check|all|one|page)$/.exec(mode);
   need(m&&Object.values(networkInterfaces()).flat().every(i=>i.internal),'isolated mode');
   const linked=!!m[2],job=m[3],legacy=m[1]==='legacy';
-  need(rest.length===Number(['all','one','page'].includes(job)),'output');
+  need((job==='all'&&rest.length===2)||rest.length===Number(['all','one','page'].includes(job)),'output');
   const fresh=await restore({linked,legacy,n,parent,programs,round:pin(round),reference:pin(reference),
     folder,...(linked?{raw:one('/bodies.rlp',8<<20),binary:'/inspect'}:{})});
   if(job==='seal')put(seal,encode(fresh.receipt));
@@ -103,12 +103,13 @@ export async function read([mode,n,parent,programs,round,reference,folder,seal,.
       if(job==='page'){
         const {project}=await import('./reading-model.mjs');
         const {render}=await import('./reading.mjs');
-        put(rest[0],render(project(fresh.book,data,fresh.binding)));
+        put(rest[0],render(project(fresh.book,data,fresh.binding),fresh.blockTimes));
       }else{
         const output=JSON.stringify(data).replace(/[\u007f-\u009f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,
           c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
         need(Buffer.byteLength(output)<1<<20,'output bound');
         put(rest[0],Buffer.from(output+'\n'));
+        if(job==='all'&&rest.length===2)put(rest[1],encode(fresh.blockTimes));
       }
     }
   }

@@ -126,5 +126,5 @@ export function mixed({mode,revision,who,points,latest,expected,ordinary,origina
     confirm(x,tickets,matched);
     return {...view,reopenedComparison:true,reopenedPractice:mode==='mixed-practice'};
   }
-  return {plan,seal,summary,hold,restore};
+  return {plan,seal,summary,hold,restore,blockTimes:result.blockTimes};
 }

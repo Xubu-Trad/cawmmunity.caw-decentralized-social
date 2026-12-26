@@ -71,6 +71,10 @@ def run(mode, height, parent, programs, round_file, outside, archive, receipt, o
         mode = mode[7:]
     # Recreate the old receipt only against its separately kept digest.
     # No free-standing five-file issuance option inside the room.
+    timed = mode == "time-all"
+    if timed:
+        command = command[:-len("time-all")] + "all"
+        mode = "all"
     restoring = mode == "restore"
     if restoring:
         command = command[:-7] + "seal"
@@ -165,6 +169,8 @@ def run(mode, height, parent, programs, round_file, outside, archive, receipt, o
         need(0 < len(request) < 67)
     if mode in ("one", "all"):
         opts.append("/result/private.json")
+        if timed:
+            opts.append("/result/block-times.json")
     elif mode == "page":
         if past:
             opts.extend(["/result/past-only.html", side[0], *refs[5:]])

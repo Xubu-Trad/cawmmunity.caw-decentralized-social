@@ -1,6 +1,7 @@
 // DOM model for offline tests. This does not exercise native browser layout.
 import assert from 'node:assert/strict';
 import {encode} from './range-reader.mjs';
+import {hash} from '../state/trie.mjs';
 import {paint} from './reading-client.mjs';
 import {journalJPEG} from '../../../../../integration/local-console/registration/post-media.mjs';
 
@@ -29,10 +30,11 @@ export function reader(view,fn){
   globalThis.document=documentValue;
   globalThis.window={addEventListener:(k,f)=>{listeners[k]=f}};
   try{
-    paint(journalJPEG);
+    paint(journalJPEG,h=>hash(Buffer.from(h.slice(2),'hex')));
     assert.equal(by('view'),undefined);
-    fn(by,s=>by(s).events.click(),key=>{by('find').value=key;by('find').events.input({target:by('find')})});
+    fn(by,s=>by(s).events.click(),key=>{by('find').value=key;by('find').events.input({target:by('find')})},listeners);
     listeners.pagehide();
+    assert.doesNotMatch(by('list').textContent,/Matches this ID · @/);
   }finally{
     delete globalThis.document;
     delete globalThis.window;

@@ -1,6 +1,6 @@
 // Only pure, reviewed code enters the page. Archive text is data and
 // remains inside text nodes. There is no server or connection to a wallet.
-export function paint(journalJPEG){
+export function paint(journalJPEG,keccak){
   'use strict';
   const el=(name,cls,txt)=>{
     const e=document.createElement(name);
@@ -33,18 +33,125 @@ export function paint(journalJPEG){
   function button(label,run,cls=''){
     const b=el('button',cls,label);b.type='button';b.addEventListener('click',run);return b;
   }
+  const times=new Map(data.blockTimes??[]);
+  let localTime=false,spelling='',problem=false;
+  const clocks=new Map();
+  const displayTime=height=>{
+    const raw=times.get(height);
+    if(!raw)return null;
+    if(!/^[1-9][0-9]{0,11}$/.test(raw)||Number(raw)>253402300799)
+      return el('small','stamp',t('Block seconds ','ブロック秒 ')+raw);
+    const date=new Date(Number(raw)*1000),iso=date.toISOString();
+    let value=iso.slice(0,10)+' · '+iso.slice(11,19)+' UTC';
+    try{
+      const key=Number(ja)*2+Number(localTime);
+      if(!clocks.has(key))clocks.set(key,new Intl.DateTimeFormat(ja?'ja-JP':'en-GB',{
+        year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',
+        second:'2-digit',hourCycle:'h23',timeZoneName:'short',...(localTime?{}:{timeZone:'UTC'})}));
+      value=clocks.get(key).format(date);
+    }catch{/* ISO in UTC if this reader does not have the locale. */}
+    const stamp=el('time','stamp',value);
+    stamp.dateTime=iso;stamp.title=iso+' · '+raw;
+    return stamp;
+  };
+  const stamp=(box,n)=>{
+    const time=displayTime(n);
+    if(time)box.append(time);
+  };
+  // Addresses are numbered for this page only. An address can recur in
+  // more than one period. It does not identify the person operating it.
+  const wallets=new Map(),arrivals=new Set(),returns=new Set();
+  function remember(a){
+    if(a&&!wallets.has(a))wallets.set(a,wallets.size+1);
+  }
+  for(const m of [...data.changes].reverse()){
+    remember(m.from);remember(m.to);
+    arrivals.add(m.from);
+    if(arrivals.has(m.to))returns.add(m.period);
+    arrivals.add(m.to);
+  }
+  remember(past?data.ownerAtBlock:data.owner);
+  for(const item of [...data.posts,...data.actions,...data.changes]){
+    for(const address of [item.originalWriter,item.currentHolder,item.ownerAtBlock,item.actorHolder,
+      item.recipientAtAction,item.recipientNow,item.recipientAtBlock,item.network?.networkPayer])remember(address);
+  }
+  function address(a){
+    remember(a);
+    const node=el('span','wallet');
+    node.append(el('small','badge',t('Address ','アドレス ')+wallets.get(a)),id(a));
+    return node;
+  }
+  const identify=(parent,name)=>{
+    if(spelling&&name===data.name)parent.append(el('bdi','alias','@'+spelling));
+  };
+  function recognition(box){
+    const fragment=el('section','recognize');
+    if(times.size){
+      stamp(fragment,data.blocks);
+      const toggle=button(localTime?t('Use UTC','UTCで表示'):t('Use device time','端末の時刻で表示'),()=>{
+        localTime=!localTime;render();byId('zone').focus();
+      },'link');
+      toggle.id='zone';
+      fragment.append(toggle,el('p','foot',t('Trial block times can differ from when you wrote a post.',
+        '試行チェーンのブロック時刻は実際の投稿時刻と異なる場合があります。')));
+    }
+    if(typeof keccak==='function'){
+      const question=el('label','prompt',t('Remember the username?','ユーザー名を覚えていますか？'));
+      question.htmlFor='local-spelling';
+      const input=el('input','spelling');
+      input.id='local-spelling';input.type='text';input.dir='ltr';input.maxLength=65;
+      input.autocomplete='off';input.autocapitalize='none';input.spellcheck=false;
+      input.setAttribute('autocorrect','off');
+      input.setAttribute('translate','no');
+      input.setAttribute('aria-describedby','local-result');
+      input.placeholder=t('Name without @','@ を除いた名前');
+      const feedback=el('div','match');
+      feedback.id='local-result';feedback.setAttribute('role','status');
+      const show=()=>{
+        feedback.className=problem?'warn match':'match';
+        feedback.textContent=problem?t('No match. Use 1–64 lowercase letters a–z or digits.',
+          '一致しません。半角英小文字または数字で1～64文字を入力してください。'):
+          spelling?t('Matches this ID · @','このIDと一致 · @')+spelling:
+          t('Checked only on this page.','このページ内でのみ照合します。');
+      };
+      const check=()=>{
+        const s=input.value;input.value='';
+        const match=/^[a-z0-9]{1,64}$/.test(s)&&
+          keccak('0x'+Array.from(s,c=>c.charCodeAt(0).toString(16)).join(''))===data.name;
+        spelling=match?s:'';
+        problem=!match;
+        if(match){render();byId('forget-name').focus()}else{show();input.focus()}
+      };
+      if(spelling){
+        const clear=button(t('Hide name','名前を隠す'),()=>{
+          spelling='';problem=false;render();byId('local-spelling').focus();
+        },'link');
+        clear.id='forget-name';fragment.append(feedback,clear);
+      }else{
+        const go=button(t('Check name','名前を照合'),check,'link');go.id='check-name';
+        input.addEventListener('keydown',e=>{
+          if(e.key==='Enter'&&!e.isComposing){e.preventDefault();check()}
+        });
+        fragment.append(question,input,go,feedback);
+      }
+      show();
+    }
+    fragment.append(el('p','foot',t('Address numbers apply to this page. A name or address can change hands.',
+      'アドレス番号はこのページ内のみ有効です。名前やアドレスを使う人は変わることがあります。')));
+    box.append(fragment);
+  }
   function line(parent,label,value){
     const r=el('div','row');
     const k=el('dt','',label),v=el('dd');
     v.append(value);r.append(k,v);parent.append(r);return v;
   }
   function origin(list,label,who,n){
-    const r=line(list,label,id(who));
+    const r=line(list,label,address(who));
     r.append(el('small','period',period(n)));
   }
   function terms(list,net){
     if(!net)return;
-    line(list,t('Network payer','ガスの支払元'),id(net.networkPayer));
+    line(list,t('Network payer','ガスの支払元'),address(net.networkPayer));
     line(list,t('Network cost','ガス代'),net.networkChargeWei+' wei');
     line(list,t('Gas × price','ガス量 × 単価'),net.gasUsed+' × '+net.priceWei+' wei');
     line(list,t('Transaction','取引'),id(net.hash));
@@ -204,7 +311,7 @@ export function paint(journalJPEG){
     const card=el('article','card');card.id='card-'+row.sequence;card.tabIndex=-1;
     const meta=el('header','meta');
     meta.append(el('h3','',t('Post ','投稿 ')+String(row.sequence).padStart(2,'0')),el('small','',point(row)));
-    card.append(meta);
+    identify(meta,row.name);stamp(meta,row.height);card.append(meta);
     if(row.reference==='linked')card.append(button(t('In reply to post ','返信先の投稿 ')+
       byPost.get(row.replyTo).sequence,()=>showPost(row.replyTo),'link'));
     if(row.reference==='unchecked'||row.reference==='missing'){
@@ -236,14 +343,14 @@ export function paint(journalJPEG){
   }
   function action(r){
     const card=el('article','card action'),meta=el('header','meta');
-    meta.append(el('h3','',labels()[r.kind]),el('small','',point(r)));card.append(meta);
+    meta.append(el('h3','',labels()[r.kind]),el('small','',point(r)));stamp(meta,r.height);card.append(meta);
     const list=el('dl','roles'),p=byPost.get(r.post);
     origin(list,t('Actor at action','実行時の保有者'),r.actorHolder,r.actorEpoch);
     if(p&&r.kind!=='publish')origin(list,t('Original writer','投稿時の執筆者'),p.originalWriter,p.writerPeriod);
     if(r.recipient){
       line(list,t('Name credited','入金先の名前 ID'),id(r.recipient));
       origin(list,t('Recipient at action','実行時の受取人'),r.recipientAtAction,r.recipientEpoch);
-      line(list,when(),id(past?r.recipientAtBlock:r.recipientNow));
+      line(list,when(),address(past?r.recipientAtBlock:r.recipientNow));
     }
     line(list,t('Trial charge','試行時の費用'),token(r.charge)+' CAW');
     line(list,t('Direct / staking pool','直接分 / プール分'),token(r.direct)+' / '+token(r.pool)+' CAW');
@@ -255,7 +362,11 @@ export function paint(journalJPEG){
     const card=el('article','card'),meta=el('header','meta');
     meta.append(el('h3','',t('Name transfer','名前の譲渡')),el('small','',point(r)));
     const list=el('dl','roles');
-    line(list,t('From','譲渡元'),id(r.from));origin(list,t('To','譲渡先'),r.to,r.period);
+    stamp(meta,r.height);
+    origin(list,t('From','譲渡元'),r.from,String(BigInt(r.period)-1n));
+    origin(list,t('To','譲渡先'),r.to,r.period);
+    if(returns.has(r.period))meta.append(el('small','return',
+      t('A previous address returns in a new period.','以前のアドレスに戻りました。新しい保有期です。')));
     if(!past){
       line(list,t('Credit carried','引継残高'),token(r.credit)+' CAW');
       line(list,t('Stake carried','引継ステーク'),token(r.stake)+' CAW');
@@ -267,11 +378,11 @@ export function paint(journalJPEG){
     if(past){
       side.replaceChildren(el('small','over',t('Current account','現在の口座')),
         el('h2','unknown',t('Holder and balance unknown','保有者と残高は不明')),
-        el('p','muted',when()+' · '+period(data.periodAtBlock)),id(data.ownerAtBlock),
+        el('p','muted',when()+' · '+period(data.periodAtBlock)),address(data.ownerAtBlock),
         el('p','muted',t('Name ID','名前 ID')),id(data.name),
         el('p','foot',t('Earlier receipts only. Network payer unknown.',
           '過去の取引結果のみ。ガスの支払元は不明です。')));
-      return;
+      recognition(side);return;
     }
     const totals=el('dl','');
     line(amounts,t('Credit','残高'),token(data.credit));
@@ -284,11 +395,12 @@ export function paint(journalJPEG){
       el('p','muted',t('Pending is included in credit. Never add lifetime earnings to the balance.',
         '未確定分は残高に含まれます。累計収益は残高に加算しません。')));
     side.replaceChildren(el('small','over',t('Name account','名前の口座')),el('h2','',t('Trial CAW','試行用 CAW')),
-      amounts,el('p','muted',t('Holder at recovery','復元時の保有者')+' · '+period(data.epoch)),id(data.owner),
+      amounts,el('p','muted',t('Holder at recovery','復元時の保有者')+' · '+period(data.epoch)),address(data.owner),
       item,el('p','foot',data.blocks+t(' blocks · ',' ブロック · ')+data.receipts+t(' receipts · ',' 件の取引 · ')+
       data.reverted+t(' reverted across this archive',' 件が失敗（全体）')),
       el('p','foot',data.linked?t('Signed blocks matched to receipts. No execution replay.','署名付きブロックと取引結果が一致。再実行は未実施。'):
       t('Receipt history only. Network payer unknown.','取引結果のみ。ガスの支払元は不明です。')));
+    recognition(side);
     if(data.checkpoints){
       const proof=el('details','info held-points');
       proof.append(el('summary','',t('Compare '+data.checkpoints.length+' storage checks',
@@ -298,6 +410,7 @@ export function paint(journalJPEG){
       for(const row of data.checkpoints){
         const h=el('section','history-point');
         h.append(el('h3','',t('Block ','ブロック ')+row.height));
+        stamp(h,row.height);
         if(row.present){
           const details=el('dl','');
           origin(details,t('Holder','保有者'),row.owner,row.epoch);
@@ -384,6 +497,11 @@ export function paint(journalJPEG){
   }
   byId('find').addEventListener('input',e=>{chosen=null;query=e.target.value;results()});
   byId('locale').addEventListener('click',()=>{ja=!ja;render()});
-  window.addEventListener('pagehide',()=>{pending++;copies.clear();clearMedia();localCopies();results()});
+  window.addEventListener('pagehide',()=>{
+    pending++;copies.clear();clearMedia();
+    const input=byId('local-spelling');
+    if(input)input.value='';
+    spelling='';problem=false;render();
+  });
   render();
 }

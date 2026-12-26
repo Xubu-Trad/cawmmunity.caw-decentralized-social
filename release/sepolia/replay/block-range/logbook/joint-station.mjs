@@ -84,7 +84,7 @@ export function station([task,levels,points,last,agreed,...tail]){
   }
   const recovery=joint(plan,a,b);
   unchanged();
-  const result=render(recovery.read(selection));
+  const result=render(recovery.read(selection),recovery.blockTimes);
   unchanged();
   save(out,result,2<<20);
   return {...recovery.counts,selectedNameRequested:true};

@@ -61,7 +61,7 @@ export function run([mode,levels,pins,last,store,record,...more]){
   }
   const [heldPin,out]=more;
   const result=reopenIntervals(lots,latest,one(record,8192),pin(heldPin));
-  if(mode==='page')write(out,render(result.page(selection())));
+  if(mode==='page')write(out,render(result.page(selection()),result.blockTimes));
   if(mode==='book'){
     const safe=JSON.stringify(result.book).replace(/[\u007f-\u009f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,
       c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));

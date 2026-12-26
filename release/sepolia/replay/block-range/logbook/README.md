@@ -1,5 +1,7 @@
 # Can an ordinary archive recover a funded username?
 
+[Recognize a recovered history](RECOGNITION.md) · Compare dates, recurring holders and a remembered name offline. Find the first incomplete step without selecting a username.
+
 [Two damaged copies](JOINT.md) can sometimes recover the same funded history together. In the local example one lost its terminal proofs and the other lost the block and receipts for the second transfer. **Keep the solo failures.** A combined result cannot qualify as independent custody.
 
 [Try restoring after losing both stations](MIXED-RETURN.md) using either store on its own, without the prior answers or log.
