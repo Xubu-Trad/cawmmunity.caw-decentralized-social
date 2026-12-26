@@ -1,6 +1,6 @@
 # Journal usability demo (optional)
 
-A tester's notes from using the public Journal, turned into eight small, separate changes. Each one is its own file in `items/` and its own commit, so you can take any of them, change them, or ignore them all.
+A tester's notes from using the public Journal, turned into ten small, separate changes. Each one is its own file in `items/` and its own commit, so you can take any of them, change them, or ignore them all.
 
 The edits are applied to an already built Reading 17.3 pair, because the release builder layers frozen inputs. If you adopt one, please port it to the reviewed source (`night-watch/desk.js`, `night-watch/journal.js`, `access/messages/*.json` and so on). These are demo patches, not a release.
 
@@ -13,6 +13,8 @@ The edits are applied to an already built Reading 17.3 pair, because the release
 | `single-quote` | Quoting a quote copied the inner quote, and a second press inserted it again | Quote the post's own words only, once per draft |
 | `photo-height` | A single photo filled most of the screen | Cap at min(360px, 45vh), the enlarge button still opens it |
 | `italic-japanese` | `テスト_斜体_` and `TES_斜体_` never became italic, because any letter before `_` was treated as snake_case | I inserts `*...*` and a single `*` pair is italic; `_` keeps the snake_case rule only after ASCII letters, digits and `_` |
+| `translate-panel` | The translation panel offered "Translate" on posts already in the reader's language, and "Translate" next to "Download language pack" when only the download could work | No panel for a same-language post (local script guess, no model); only Download when the pack is missing; no buttons when the chosen source equals the display language; label shortened to "Download" |
+| `preview-no-menu` | The post preview had a menu to switch to reCAW and notification looks, which read like real actions | The composer previews the post only |
 | `guest-actions` | Signed out, Like / reCAW looked like buttons but did nothing | Links to sign-in (or profile) with a short reason (en and ja only) |
 
 ## Try it
