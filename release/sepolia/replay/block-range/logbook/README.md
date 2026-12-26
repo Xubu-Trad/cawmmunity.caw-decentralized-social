@@ -1,5 +1,7 @@
 # Can an ordinary archive recover a funded username?
 
+[Collect one interval at a time](SOURCES.md) from local services with different histories. Replace a failed service without sending it a name or asking it to reproduce older heights. The isolated installer keeps scratch files out of the reader. [WD-27 independently passed 218/218](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8086128530) at `f25f6f3d` before this collector was added.
+
 [Check five storage points across disjoint archives](INTERVALS.md). Follow one post through two transfers, the reCAW that paid the second holder and the recovery by a third. No Go or wallet is needed for this invented offline example.
 
 [Repair from two incomplete local disks](ROW-REPAIR.md) · Retain the private row order before a loss. Reassemble the original bytes offline and require the same receipt, then repeat the original reader checks.

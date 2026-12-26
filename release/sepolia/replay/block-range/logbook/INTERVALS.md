@@ -2,7 +2,7 @@
 
 A post can have **three different people** in its history. Can you still tell them apart if several archives each kept only part of the chain, the builder is offline and neither photo is available?
 
-[Reader](segments.mjs) · [Offline files](segment-files.mjs) · [Losses](segment-loss.mjs) · [Review the UI](segment-view.test.mjs) · [Offer an independently held source](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103)
+[Collect disjoint intervals](SOURCES.md) · [Reader](segments.mjs) · [Offline files](segment-files.mjs) · [Losses](segment-loss.mjs) · [Review the UI](segment-view.test.mjs) · [Offer an independently held source](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103)
 
 ## What changed for a holder
 
@@ -92,3 +92,5 @@ The two original records must differ. Their comparison fields must match because
 The JavaScript adapter used simulated files, network isolation and independent program instances on one host. Both orderings produced the same book and reading page for Mist. The logic tests also compared the pages for Fern. Four groups included 56 expected refusals. An in-memory display exercise checked 37 expectations. A file-loss exercise omitted each of the 25 required response files in turn, tried two wrong digests and an overlapping path and rejected all 28 before reading a choice. No partial page was written. A separate intact but older comparison failed against the latest retained point. A conflicting extension with valid internally consistent proofs could be read under **its own** pins and failed under the originals.
 
 Linux kernel isolation, actual process restarts, rendering in the browser engines, independently supplied data, trust in the outside reference and a witnessed outage for this exercise remain **NOT RUN** here. The original control, new results, incomplete cases and any independent report must stay distinct.
+
+[WD-27's later report](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8086128530) at `f25f6f3d` includes these new interval tests within **218/218** Node passes in one fresh isolated run. This covers software behavior. The peer report did not include browser testing, Go execution or a new independently held history.

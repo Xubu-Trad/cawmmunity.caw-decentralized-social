@@ -10,17 +10,23 @@ import {privateDir,one,openParts,pin,put,encode,settings} from './range-reader.m
 import {retainIntervals,reopenIntervals} from './segments.mjs';
 import {render} from './reading.mjs';
 
-function exact(dir,files){
+export function exact(dir,files){
   privateDir(dir);
   need(JSON.stringify(readdirSync(dir).sort())===JSON.stringify([...files].sort()),'file inventory');
 }
-function different(paths){
+export function different(paths){
   for(const [i,p] of paths.entries()){
-    need(typeof p==='string'&&p.startsWith('/')&&p.length>1&&!p.endsWith('/')&&
+    need(typeof p==='string'&&p.startsWith('/')&&p.length>1&&p.length<1600&&!/[\x00-\x1f\x7f]/.test(p)&&!p.endsWith('/')&&
       !p.split('/').slice(1).some(s=>!s||s==='.'||s==='..'),'absolute local path');
     for(const q of paths.slice(0,i))
       need(p!==q&&!p.startsWith(q+'/')&&!q.startsWith(p+'/'),'separate objects');
   }
+}
+export function levelsOf(levels){
+  need(typeof levels==='string'&&/^[1-9][0-9]{0,3}(,[1-9][0-9]{0,3}){1,7}$/.test(levels),'heights');
+  const cuts=levels.split(',');
+  need(cuts.every((n,i)=>+n>=5&&+n<=4096&&(!i||+cuts[i-1]<+n)),'ordered heights');
+  return cuts;
 }
 function write(path,raw){
   need(raw.length>0&&raw.length<=2<<20,'private output budget');
@@ -33,9 +39,7 @@ export function run([mode,levels,pins,last,store,record,...more]){
     'isolated Linux reader');
   need((mode==='retain'&&!more.length)||(mode==='check'&&more.length===1)||
     (['book','page'].includes(mode)&&more.length===2),'explicit operation only');
-  need(typeof levels==='string'&&/^[1-9][0-9]{0,3}(,[1-9][0-9]{0,3}){1,7}$/.test(levels),'heights');
-  const cuts=levels.split(',');
-  need(cuts.every((n,i)=>+n>=5&&+n<=4096&&(!i||+cuts[i-1]<+n)),'ordered heights');
+  const cuts=levelsOf(levels);
   different([pins,last,store,record,...more]);
   exact(pins,['parent','roles.json',...cuts.flatMap(n=>[n+'.round',n+'.ref'])]);
   exact(store,cuts);
