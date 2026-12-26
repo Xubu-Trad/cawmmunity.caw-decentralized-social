@@ -1,6 +1,6 @@
 # Follow every occupied block across both retained starts
 
-[Two earlier records](SEPARATE.md) · [Restart procedure](COLD-STARTS.md) · [Older peer comparison](HELD-CONTINUITY.md) · [Code](parent-line.mjs) · [Controls](parent-line.test.mjs)
+[Also check every execution parent](PAYLOADS.md) · [Two earlier records](SEPARATE.md) · [Restart procedure](COLD-STARTS.md) · [Older peer comparison](HELD-CONTINUITY.md) · [Code](parent-line.mjs) · [Controls](parent-line.test.mjs)
 
 **Optional stricter exercise, external run open.** An independently selected recent Sepolia finalized root commits to earlier blocks through the parent field. Ask each operator to walk back from that root using their own consensus client. A and B must each see the starting and finalized root of **both** older observations and the new pair on one continuous lineage. A retained slot missing from either chain stops the comparison. Two copies of the same provider's output do not establish who held a root.
 

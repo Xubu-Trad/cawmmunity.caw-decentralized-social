@@ -264,9 +264,25 @@ test('the archive must follow both offline confirmations at the stated uncertain
   assert.throws(()=>split(args.with(1,'parent-starts')));
   assert.throws(()=>split(withLines.with(42,withLines[40])));
   assert.throws(()=>split(withLines.with(42,withLines[36])));
+  const full=withLines.with(1,'payload-starts').toSpliced(43,0,'el-a',id(52),'el-b',id(53));
+  assert.equal(split(full).data.length,44);
+  assert.equal(split(full.with(0,'historical')).live,false);
+  assert.throws(()=>split(full.with(1,'parent-starts')));
+  assert.throws(()=>split(withLines.with(1,'payload-starts')));
+  assert.throws(()=>split(full.with(46,full[44])));
+  assert.throws(()=>split(full.with(46,full[42])));
   const p={at:t+994,newest:target,oldest:target-384,headers:382,skipped:3,retainedPoints:6,
     boundaries:Math.floor(target/8192)-Math.floor((target-384)/8192),line:id('history')};
   const complete=(part={},observedAt=t+1008)=>mark({observedAt},{parentLine:{...p,...part}});
+  const q={at:t+996,high:tip.height,low:tip.height-301,blocks:302,
+    withoutPayload:4,retained:3,commitment:id('execution')};
+  const joined=(part={},observedAt=t+1008)=>mark({observedAt},{parentLine:p,executionLine:{...q,...part}});
+  assert.equal(joined(),k.expiry);
+  assert.throws(()=>joined({},q.at+2*e));
+  assert.throws(()=>mark({observedAt:t+1008},{executionLine:q}));
+  for(const part of [{at:early.at+2*e},{high:tip.height-1},{low:q.low+1},
+      {blocks:301},{retained:2},{commitment:'ok'},{withoutPayload:80},{withoutPayload:-1}])
+    assert.throws(()=>joined(part));
   assert.equal(complete(),k.expiry);
   assert.throws(()=>complete({},p.at+2*e));
   for(const part of [{at:early.at+2*e},{newest:target-1},{oldest:target-385},{retainedPoints:5},

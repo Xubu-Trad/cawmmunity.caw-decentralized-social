@@ -22,10 +22,10 @@ const word=p=>typeof p==='string'&&p.length>0&&p.length<4096&&p!=='-';
 export function split(args){
   const [scope,kind,margin,...all]=args;
   const live=scope==='current';
-  assert((live||scope==='historical')&&['two-clients','local-pair','two-starts','cold-starts','parent-starts','control','trace'].includes(kind)&&
-    (!live||kind==='two-clients'||kind==='local-pair'||kind==='two-starts'||kind==='cold-starts'||kind==='parent-starts')&&/^[1-9][0-9]?$/.test(margin)&&Number(margin)<=60,
+  assert((live||scope==='historical')&&['two-clients','local-pair','two-starts','cold-starts','parent-starts','payload-starts','control','trace'].includes(kind)&&
+    (!live||kind==='two-clients'||kind==='local-pair'||kind==='two-starts'||kind==='cold-starts'||kind==='parent-starts'||kind==='payload-starts')&&/^[1-9][0-9]?$/.test(margin)&&Number(margin)<=60,
     'current comparisons require two outside observations');
-  const count=kind==='trace'?0:kind==='two-clients'?16:kind==='parent-starts'?40:kind==='cold-starts'?36:kind==='two-starts'?24:10;
+  const count=kind==='trace'?0:kind==='two-clients'?16:kind==='payload-starts'?44:kind==='parent-starts'?40:kind==='cold-starts'?36:kind==='two-starts'?24:10;
   const data=all.splice(0,count);
   assert(data.length===count&&all.shift()==='earlier','outside arguments');
   const [peer,ps,time,short,ss,history,hs,marker,...steps]=all;
@@ -114,6 +114,14 @@ export function finish(prior,latest,early,begin,end,live,error,expected){
       assert(digest(confirmed)&&Array.isArray(comparedAt)&&comparedAt.length===2&&
         integer(returnedAt)&&stamp(tip.signatureSlot)<=returnedAt&&at===Math.max(...comparedAt)&&
         comparedAt.every(x=>integer(x)&&x-error>returnedAt+error),'two restarts before archive');
+      if(early.executionLine!==undefined){
+        const q=early.executionLine;
+        assert(early.parentLine&&q.retained===3&&q.high===tip.height&&integer(q.low)&&
+          q.blocks===q.high-q.low+1&&q.blocks>=3&&q.blocks<=705&&digest(q.commitment)&&
+          Number.isSafeInteger(q.withoutPayload)&&q.withoutPayload>=0&&
+          q.blocks+q.withoutPayload<early.parentLine.headers&&integer(q.at)&&
+          at+error<q.at-error&&q.at+error<prior.observedAt-error,'execution lines must predate archive');
+      }
       if(early.parentLine!==undefined){
         const p=early.parentLine;
         assert(p.retainedPoints===6&&integer(p.oldest)&&p.newest===tip.slot&&integer(p.headers)&&
@@ -136,7 +144,7 @@ export function finish(prior,latest,early,begin,end,live,error,expected){
 export async function run(args){
   const a=split(args),began=clock(),{error,live}=a;
   assert(Object.values(networkInterfaces()).flat().every(i=>i.internal),'offline only');
-  const early=a.mode==='trace'?null:a.mode==='parent-starts'?
+  const early=a.mode==='trace'?null:(a.mode==='parent-starts'||a.mode==='payload-starts')?
     await (await import('./parent-held.mjs')).withParents(a,began):
     a.mode==='cold-starts'?
     await (await import('./cold-starts.mjs')).beforeArchive(a,began):
@@ -144,7 +152,8 @@ export async function run(args){
     await (await import('./separate-starts.mjs')).outsideStarts(a.data,error,began,live):
     a.mode==='local-pair'?
     await (await import('./local-entry.mjs')).outsidePair(a.data,error,began,live):await shortPath(a,began);
-  if(a.mode==='parent-starts')assert(early?.mode==='cold-starts'&&early.parentLine&&
+  if(a.mode==='payload-starts')assert(early?.executionLine?.retained===3,'both execution walks required');
+  if(a.mode==='parent-starts'||a.mode==='payload-starts')assert(early?.mode==='cold-starts'&&early.parentLine&&
     early.parentLine.retainedPoints===6,'both parent lines required');
   if(early)assert(early.tip.slot===a.expected.slot&&early.tip.root===a.expected.root,
     'recent samples reject the target before archive access');
@@ -187,6 +196,7 @@ export async function run(args){
     finalized:prior.signedSlot,root:prior.signedRoot,height:latest.height,
     hash:latest.header,stateRoot:latest.stateRoot,
     recentStartingSlot:early?.point.slot??null,earlierSignature:early?.tip.signatureSlot??null,
+    ...(early?.executionLine?{executionLine:early.executionLine,executionReplayed:false}:{}),
     ...(early?.parentLine?{parentLine:early.parentLine}:{}),
     ...(early?.mode==='cold-starts'?{bothReopened:true,lastComparison:early.at}:{}),
     ...(a.mode==='two-starts'||early?.mode==='cold-starts'?{reportedCutoff:early.cut,retainedStarts:early.paths}:{}),
