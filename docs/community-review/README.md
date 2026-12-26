@@ -8,6 +8,8 @@ If you have time for one question, try this. A holder pays to post from their fi
 
 [Public readings and unresolved objections](READINGS.md) · [Check the record](readings.mjs) · [Compare the last indivisible units](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/3877b7d4a70962a50f4015aa79b3bbe9065389f2/release/sepolia/replay/block-range/logbook/CARRY-ORDER.md)
 
+[When a name comes back, can an old permission come back too?](AUTHORITY.md) Compare the existing demo’s answer with open questions about conversation history and migration. The comparison includes a transfer back to the original device and an example of how a copied balance could count twice.
+
 ## Six decisions that affect holders
 
 | Rows | What we know | What would change the rule |
