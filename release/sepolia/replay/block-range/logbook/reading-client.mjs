@@ -1,0 +1,233 @@
+// Only pure, reviewed code enters the page. Archive text is data and
+// remains inside text nodes. There is no server or connection to a wallet.
+export function paint(journalJPEG){
+  'use strict';
+  const el=(name,cls,txt)=>{
+    const e=document.createElement(name);
+    if(cls)e.className=cls;
+    if(txt!==undefined)e.textContent=txt;
+    return e;
+  };
+  const byId=id=>document.getElementById(id);
+  const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(
+    Uint8Array.from(atob(byId('view').content.textContent),c=>c.charCodeAt(0))));
+  byId('view').remove();
+  let ja=false,tab='posts',query='',chosen=null;
+  const openImages=new Map();
+  const t=(en,jp)=>ja?jp:en;
+  const id=(s,short=false)=>{
+    const v=el('bdi','mono',!short?s:s.slice(0,8)+'…'+s.slice(-6));
+    v.dir='ltr';
+    return v;
+  };
+  const token=n=>{
+    const x=BigInt(n).toString().padStart(19,'0');
+    const y=x.slice(-18).replace(/0+$/,'');
+    return BigInt(x.slice(0,-18)).toLocaleString(ja?'ja-JP':'en-US')+(y?'.'+y:'');
+  };
+  const point=a=>t('Block ','ブロック ')+a.height+' / '+t('index ','位置 ')+a.index;
+  function period(n){return t('Period ','保有期 ')+n}
+  function button(label,run,cls=''){
+    const b=el('button',cls,label);b.type='button';b.addEventListener('click',run);return b;
+  }
+  function line(parent,label,value){
+    const r=el('div','row');
+    const k=el('dt','',label),v=el('dd');
+    v.append(value);r.append(k,v);parent.append(r);return v;
+  }
+  function origin(list,label,who,n){
+    const r=line(list,label,id(who));
+    r.append(el('small','period',period(n)));
+  }
+  function terms(list,net){
+    if(!net)return;
+    line(list,t('Network payer','ガスの支払元'),id(net.networkPayer));
+    line(list,t('Network cost','ガス代'),net.networkChargeWei+' wei');
+    line(list,t('Gas × price','ガス量 × 単価'),net.gasUsed+' × '+net.priceWei+' wei');
+    line(list,t('Transaction','取引'),id(net.hash));
+  }
+  const labels=()=>({like:t('Like','いいね'),recaw:'reCAW',publish:t('Post','投稿'),
+    follow:t('Follow','フォロー')});
+  function clearMedia(){
+    for(const url of openImages.values())URL.revokeObjectURL(url);
+    openImages.clear();
+  }
+  // Only a manually chosen local image can enter the decoder. Never turn
+  // a link, a provider's content type or the original file name into a URL.
+  function image(row){
+    const box=el('div','media'),file=el('input');
+    file.type='file';file.accept='image/jpeg';file.id='jpeg-'+row.sequence;
+    const label=el('label','load',t('Check local JPEG','手元の画像を照合'));
+    label.htmlFor=file.id;
+    const status=el('span','muted',t('Image absent. Text recovered.','画像はありません。本文は復元済みです。'));
+    status.setAttribute('role','status');
+    const summary=el('details','checksum');
+    summary.append(el('summary','',t('Expected SHA-256','画像の SHA-256')),id(row.photo));
+    const release=()=>{
+      const url=openImages.get(file);
+      if(url)URL.revokeObjectURL(url);
+      openImages.delete(file);
+      box.querySelector('img')?.remove();
+    };
+    const drop=button(t('Detach','閉じる'),()=>{
+      release();drop.hidden=true;file.value='';
+      status.textContent=t('Image detached.','画像を閉じました。');file.focus();
+    },'load');
+    drop.hidden=true;
+    file.addEventListener('change',async()=>{
+      const f=file.files?.[0];if(!f)return;
+      file.disabled=true;drop.hidden=true;release();
+      status.textContent=t('Checking locally…','照合中…');
+      try{
+        if(!f.size||f.size>409600||f.type&&f.type!=='image/jpeg')throw Error();
+        const raw=new Uint8Array(await f.arrayBuffer());
+        const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),
+          n=>n.toString(16).padStart(2,'0')).join('');
+        if(hash!==row.photo||!journalJPEG(raw)||!box.isConnected)throw Error();
+        const url=URL.createObjectURL(new Blob([raw],{type:'image/jpeg'}));
+        openImages.set(file,url);
+        const img=el('img');
+        img.alt=t('Local attachment to post ','手元にある添付画像 ')+row.sequence;
+        img.src=url;await img.decode();
+        if(!box.isConnected||openImages.get(file)!==url||
+          img.naturalWidth>1800||img.naturalHeight>1800)throw Error();
+        box.append(img);drop.hidden=false;
+        status.textContent=t('Image matches this post.','画像が投稿と一致しました。');
+      }catch{
+        release();status.textContent=t('Image refused. The post is unchanged.','画像を拒否しました。投稿は変わりません。');
+      }finally{file.value='';file.disabled=false}
+    });
+    box.append(status,file,label,drop,summary);return box;
+  }
+  const byPost=new Map(data.posts.map(p=>[p.id,p]));
+  function showPost(target){
+    if(!byPost.has(target))return;
+    tab='posts';query='';chosen=target;render();
+    const e=byId('card-'+byPost.get(target).sequence);e.focus();
+  }
+  function post(row){
+    const card=el('article','card');card.id='card-'+row.sequence;card.tabIndex=-1;
+    const meta=el('header','meta');
+    meta.append(el('h3','',t('Post ','投稿 ')+String(row.sequence).padStart(2,'0')),el('small','',point(row)));
+    card.append(meta);
+    if(row.reference==='linked')card.append(button(t('In reply to post ','返信先の投稿 ')+
+      byPost.get(row.replyTo).sequence,()=>showPost(row.replyTo),'link'));
+    if(row.reference==='unchecked'||row.reference==='missing'){
+      card.append(el('p','warn',row.reference==='unchecked'?
+        t('Reply link unchecked. Signed blocks are absent.','返信先を未照合。署名付きのブロックがありません。'):
+        t('Earlier post unavailable. The reference is preserved.','返信元が見つかりません。参照は残っています。')));
+    }
+    if(row.body){
+      const body=el('p','body',row.body);
+      body.dir='auto';card.append(body);
+    }
+    if(row.photo)card.append(image(row));
+    const roles=el('dl','roles');
+    origin(roles,t('Original writer','投稿時の執筆者'),row.originalWriter,row.writerPeriod);
+    origin(roles,t('Holder at recovery','復元時の保有者'),row.currentHolder,row.currentPeriod);
+    card.append(roles);
+    const info=el('details','info');
+    const list=el('dl','');
+    line(list,t('Username ID','ユーザー名 ID'),id(row.name));
+    line(list,t('Exact reference','正確な参照'),id(row.bookmark));
+    info.append(el('summary','',t('View reference','参照を表示')),list);card.append(info);
+    if(row.reactions){
+      const actions=data.actions.filter(a=>a.post===row.id&&a.recipient!==null);
+      if(actions.length)card.append(button(t('Show related credits','入金の内訳を見る'),()=>{
+        tab='actions';chosen=row.id;query='';render();byId('heading').focus();
+      },'link'));
+    }
+    return card;
+  }
+  function action(r){
+    const card=el('article','card action'),meta=el('header','meta');
+    meta.append(el('h3','',labels()[r.kind]),el('small','',point(r)));card.append(meta);
+    const list=el('dl','roles'),p=byPost.get(r.post);
+    origin(list,t('Actor at action','実行時の保有者'),r.actorHolder,r.actorEpoch);
+    if(p&&r.kind!=='publish')origin(list,t('Original writer','投稿時の執筆者'),p.originalWriter,p.writerPeriod);
+    if(r.recipient){
+      line(list,t('Name credited','入金先の名前 ID'),id(r.recipient));
+      origin(list,t('Recipient at action','実行時の受取人'),r.recipientAtAction,r.recipientEpoch);
+      line(list,t('Holder at recovery','復元時の保有者'),id(r.recipientNow));
+    }
+    line(list,t('Trial charge','試行時の費用'),token(r.charge)+' CAW');
+    line(list,t('Direct / staking pool','直接分 / プール分'),token(r.direct)+' / '+token(r.pool)+' CAW');
+    terms(list,r.network);card.append(list);
+    if(p)card.append(button(t('Open post ','投稿を開く ')+p.sequence,()=>showPost(p.id),'link'));
+    return card;
+  }
+  function change(r){
+    const card=el('article','card'),meta=el('header','meta');
+    meta.append(el('h3','',t('Name transfer','名前の譲渡')),el('small','',point(r)));
+    const list=el('dl','roles');
+    line(list,t('From','譲渡元'),id(r.from));origin(list,t('To','譲渡先'),r.to,r.period);
+    line(list,t('Credit carried','引継残高'),token(r.credit)+' CAW');
+    line(list,t('Stake carried','引継ステーク'),token(r.stake)+' CAW');
+    terms(list,r.network);card.append(meta,list);return card;
+  }
+  function ledger(){
+    const side=byId('record'),amounts=el('dl','balances'),item=el('details','info');
+    const totals=el('dl','');
+    line(amounts,t('Credit','残高'),token(data.credit));
+    line(amounts,t('Staked','ステーク'),token(data.stake));
+    line(totals,t('Name ID','名前 ID'),id(data.name));
+    line(totals,t('Lifetime direct','累計直接分'),token(data.direct));
+    line(totals,t('Lifetime rewards','累計報酬'),token(data.rewards));
+    line(totals,t('Pending in credit','残高に含む未確定分'),token(data.pending));
+    item.append(el('summary','',t('Inspect totals','累計を確認')),totals,
+      el('p','muted',t('Pending is included in credit. Never add lifetime earnings to the balance.',
+        '未確定分は残高に含まれます。累計収益は残高に加算しません。')));
+    side.replaceChildren(el('small','over',t('Name account','名前の口座')),el('h2','',t('Trial CAW','試行用 CAW')),
+      amounts,el('p','muted',t('Holder at recovery','復元時の保有者')+' · '+period(data.epoch)),id(data.owner),
+      item,el('p','foot',data.blocks+t(' blocks · ',' ブロック · ')+data.receipts+t(' receipts · ',' 件の取引 · ')+
+      data.reverted+t(' reverted across this archive',' 件が失敗（全体）')),
+      el('p','foot',data.linked?t('Signed blocks matched to receipts. No execution replay.','署名付きブロックと取引結果が一致。再実行は未実施。'):
+      t('Receipt history only. Network payer unknown.','取引結果のみ。ガスの支払元は不明です。')));
+  }
+  function results(){
+    clearMedia();
+    const box=byId('list'),msg=byId('found');
+    box.replaceChildren();
+    const all=tab==='posts'?data.posts:tab==='actions'?data.actions:data.changes;
+    let list=all;
+    const term=query.trim().normalize('NFKC').toLowerCase();
+    const pointer=/^caw\d+\//i.test(query.trim());
+    if(tab==='posts'&&term){
+      list=all.filter(p=>pointer?p.bookmark===query.trim():
+        p.body.normalize('NFKC').toLowerCase().includes(term));
+    }else if(chosen){
+      list=all.filter(r=>tab==='actions'?r.post===chosen&&r.recipient!==null:r.id===chosen);
+    }
+    msg.textContent=list.length+' / '+all.length;
+    if(!list.length){
+      box.append(el('p','card muted',pointer?
+        t('Reference unavailable in this history. No other post was substituted.','この履歴には参照先がありません。別の投稿には置き換えません。'):
+        t('No matching entries in this view.','該当する記録はありません。')));
+    }
+    if(chosen)box.append(button(t('Show all','すべて表示'),()=>{chosen=null;results();byId('heading').focus()},'link'));
+    list.forEach(r=>box.append((tab==='posts'?post:tab==='actions'?action:change)(r)));
+  }
+  function render(){
+    document.documentElement.lang=ja?'ja':'en';
+    const lang=byId('locale');lang.textContent=ja?'English':'日本語';
+    byId('scope').textContent=t('Private file · local trial','手元のファイル · ローカル試行');
+    byId('heading').textContent=t('Recovered Journal','復元した記録');
+    byId('limit').textContent=(data.practice?t('Reconstructed practice history. ','再構成した練習用履歴です。 '):'')+
+      t('Read only. No public finality, recovered keys or spending. Keep this file private.',
+        '閲覧専用。公開網での確定や鍵の復元、送金はできません。ファイルは非公開で保管してください。翻訳は暫定版です。');
+    ledger();
+    const tabs=byId('tools');tabs.replaceChildren();
+    for(const [name,label] of [['posts',t('Posts','投稿')],['actions',t('Activity','活動')],['changes',t('Transfers','譲渡')]]){
+      const b=button(label,()=>{chosen=null;query='';tab=name;render();byId(name).focus()});
+      b.id=name;b.setAttribute('aria-pressed',String(tab===name));tabs.append(b);
+    }
+    const search=byId('find');search.hidden=tab!=='posts';search.value=query;
+    search.placeholder=t('Search text or paste a saved reference','本文を検索、または保存した参照を入力');
+    search.setAttribute('aria-label',search.placeholder);
+    results();
+  }
+  byId('find').addEventListener('input',e=>{chosen=null;query=e.target.value;results()});
+  byId('locale').addEventListener('click',()=>{ja=!ja;render()});
+  window.addEventListener('pagehide',clearMedia);
+  render();
+}

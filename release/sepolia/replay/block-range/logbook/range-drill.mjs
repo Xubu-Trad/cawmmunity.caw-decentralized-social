@@ -46,7 +46,7 @@ function privateStep(args,input='',refuse=false){
   return r;
 }
 
-export async function exercise(sample,go,observer,extraRead){
+export async function exercise(sample,go,observer,extraRead,readView){
   const mode=extraRead?'linked-practice':'practice';
   const temp=mkdtempDisposableSync(join(tmpdir(),'caw-two-stores-'));
   try{
@@ -133,7 +133,7 @@ export async function exercise(sample,go,observer,extraRead){
     assert.equal(report.privateCommitmentsMatched,2);
     assert.equal(receiptRows[0][0],receiptRows[1][0]);
     assert.equal(receiptRows[1][0],receiptRows[1][1]);
-    const checked=extraRead?await extraRead.after(h,inputs,more):{};
+    const checked=extraRead?await extraRead.after(h,inputs,more):readView?await readView(h,inputs):{};
     return {sample:sample.name,blocks:sample.end,receipts:receiptRows[1][0],...checked,
       blockReceiptReads:receiptRows[0][1],singleReceiptReads:receiptRows[1][1],
       holderDirectories:2,separateReplays:4,sameBootRefused:true,referenceReaders:2,sourceRunningAtLookup:false,

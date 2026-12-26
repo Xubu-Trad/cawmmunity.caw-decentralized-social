@@ -1,0 +1,130 @@
+"""Open the public invented offline reading, never a personal recovery file."""
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import sys
+
+from playwright.sync_api import sync_playwright
+
+SAMPLE = base64.b64decode("/9j/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAABAAIDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAn/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFAEBAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AJVAA//Z")
+HASH = hashlib.sha256(SAMPLE).hexdigest()
+MARK = "0xc25b1184fc3b83bc16430c881af8daf036bdd6d96840af4ad6323c27ccfc4829"
+
+
+def check(width, browser, files, engine, output):
+    ctx = browser.new_context(viewport={"width": width, "height": 870 if width < 600 else 950},
+                              reduced_motion="reduce", offline=engine != "webkit", service_workers="block")
+    # WebKit's simulated offline mode also blocks file: navigation.
+    # Launch inside an isolated namespace and block HTTP independently.
+    ctx.route(re.compile(r"(?i)^https?://"), lambda route: route.abort())
+    page = ctx.new_page()
+    blocked, errors = [], []
+    page.set_default_timeout(15000)
+    page.on("pageerror", lambda _: errors.append("script"))
+    page.on("console", lambda m: errors.append("console") if m.type == "error" else None)
+    page.on("request", lambda r: blocked.append("outbound")
+            if not r.url.startswith(("blob:", "file:")) else None)
+
+    def fits():
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+        assert not errors and not blocked, (errors, blocked)
+
+    def shoot(tag):
+        if output:
+            page.screenshot(path=output / f"{engine}-{width}-{tag}.png")
+
+    def open_page(name):
+        p = files / (name + ".html")
+        # A test operator must supply only the freshly produced invented controls.
+        src = p.read_text("utf-8")
+        token = re.search(r'<template id="view">([A-Za-z0-9+/=]+)</template>', src)[1]
+        view = json.loads(base64.b64decode(token, validate=True))
+        assert view["blocks"] == 14 and view["receipts"] == 21 and not view["linked"]
+        assert all(p["body"].startswith(("The light above", "↳ 0x", "The lantern has"))
+                   for p in view["posts"])
+        page.goto(p.resolve().as_uri())
+        page.locator("#posts").wait_for()
+        assert page.locator("#list article").count() == len(view["posts"])
+        assert "Network payer unknown" in page.locator("#record").inner_text()
+        fits()
+        return view
+
+    view = open_page("mist")
+    assert page.locator("#list input[type=file]").count() == 2
+    assert page.locator("#list img").count() == 0
+    assert page.get_by_text("Image absent.", exact=False).count() == 2
+    assert view["posts"][-1]["originalWriter"] != view["owner"]
+    assert page.locator("#card-1").get_by_text("Period 1").count() == 1
+    assert page.locator("#card-1").get_by_text("Period 2").count() == 1
+    shoot("posts")
+    page.locator("#find").fill("灯")
+    assert page.locator("#list article").count() == 2
+    ref = view["posts"][-1]["bookmark"]
+    page.locator("#find").fill(ref)
+    assert page.locator("#list article").count() == 1 and page.locator("#card-1").is_visible()
+    page.locator("#find").fill(ref.replace(ref.split("/")[2], MARK))
+    assert page.locator("#list article").count() == 0
+    assert "Reference unavailable" in page.locator("#list").inner_text()
+    page.locator("#find").fill("")
+    file = page.locator("#jpeg-1")
+
+    def load(raw, kind, success):
+        file.set_input_files({"name": "untrusted.jpg", "mimeType": kind, "buffer": raw})
+        text = "Image matches" if success else "Image refused"
+        page.locator("#card-1 .media [role=status]", has_text=text).wait_for()
+        assert page.locator("#card-1 img").count() == int(success)
+        assert "The light above" in page.locator("#card-1").inner_text()
+
+    load(SAMPLE, "image/jpeg", True)
+    assert view["posts"][-1]["photo"] == HASH
+    page.locator("#card-1 .media button").click()
+    assert not page.locator("#card-1 img").count()
+    load(SAMPLE+b"\x00", "image/jpeg", False)
+    load(b"<svg onload='throw 1'></svg>", "image/svg+xml", False)
+    load(bytes(409601), "image/jpeg", False)
+    page.locator("#actions").click()
+    assert page.locator("#list article").count() == len(view["actions"])
+    assert page.get_by_text("Recipient at action").count() == 1
+    assert "1,600 / 400 CAW" in page.locator("#list").inner_text()
+    assert page.get_by_text("Network cost", exact=True).count() == 0
+    assert page.evaluate("!document.querySelector('audio,video,iframe,form,a[href]')")
+    fits()
+    shoot("activity")
+    page.locator("#list .action .link").first.click()
+    assert page.locator("#card-3:focus,#card-1:focus").count() == 1
+    page.locator("#changes").click()
+    assert page.locator("#list article").count() == 1
+    page.locator("#locale").focus()
+    page.keyboard.press("Enter")
+    assert page.locator("html").get_attribute("lang") == "ja"
+    assert "譲渡先" in page.locator("#list").inner_text()
+    fits()
+    page.locator("#posts").click()
+    assert "本文は復元済み" in page.locator("#list").inner_text()
+    fits()
+    shoot("japanese")
+    other = open_page("fern")
+    assert page.locator(".warn").count() == 1
+    assert "↳ 0x" in page.locator("#list").inner_text()
+    assert other["posts"][0]["reference"] == "unchecked"
+    assert page.locator(".body[dir=auto]").count() == 2
+    page.set_viewport_size({"width": 844 if width == 390 else 390, "height": 560})
+    fits()
+    assert page.evaluate("!window.name")
+    ctx.close()
+    print("PASS", engine, browser.version, width, flush=True)
+
+
+if __name__ == "__main__":
+    folder = Path(sys.argv[1])
+    output = Path(sys.argv[2]) if len(sys.argv) == 3 else None
+    if output:
+        output.mkdir(mode=0o700, exist_ok=True)
+    with sync_playwright() as pl:
+        for engine in os.getenv("ENGINES", "chromium webkit").split():
+            for width in (390, 820, 1440):
+                with getattr(pl, engine).launch() as browser:
+                    check(width, browser, folder, engine, output)

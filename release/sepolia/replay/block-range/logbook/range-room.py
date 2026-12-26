@@ -61,7 +61,7 @@ def run(mode, height, parent, programs, round_file, outside, archive, receipt, o
     if linked:
         mode = mode[7:]
     need(len(side) == (3 if linked else 0))
-    need(sys.platform == "linux" and (mode in ("check", "all", "one") or (mode == "seal" and linked)))
+    need(sys.platform == "linux" and (mode in ("check", "all", "one", "page") or (mode == "seal" and linked)))
     os.umask(0o077)
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     box, node = shutil.which("bwrap"), shutil.which("node")
@@ -93,6 +93,16 @@ def run(mode, height, parent, programs, round_file, outside, archive, receipt, o
         reader = "associated-reader.mjs"
         modules[LOG] += " associated-reader"
         opts.extend(["--ro-bind", str(body), "/bodies.rlp", "--ro-bind", str(helper), "/inspect"])
+    if mode == "page":
+        reader = "reading.mjs"
+        modules[LOG] += " reading reading-model reading-client"
+        if not linked:
+            modules[LOG] += " associated-reader"
+        modules[Path("integration/local-console/registration")] = "threads post-media"
+        path = LOG / "reading.css"
+        style = ROOT / path
+        need(style.resolve(strict=True) == style and stat.S_ISREG(style.lstat().st_mode))
+        opts.extend(["--ro-bind", str(style), "/reader/" + str(path)])
     for directory, names in modules.items():
         for stem in names.split():
             path = directory / (stem + ".mjs")
@@ -105,15 +115,18 @@ def run(mode, height, parent, programs, round_file, outside, archive, receipt, o
         opts.extend(["--ro-bind", str(path), refs[-1]])
     opts.extend(["--ro-bind", str(source), "/archive", "--bind", str(out), "/result",
                  "--remount-ro", "/", "--chdir", "/result", "--", "/node",
-                 "/reader/" + str(LOG) + "/" + reader, mode, height,
+                 "/reader/" + str(LOG) + "/" + reader,
+                 "linked-page" if linked and mode == "page" else mode, height,
                  *refs[:4], "/archive", "/result/receipt" if mode == "seal" else refs[4]])
     request = b""
-    if mode == "one":
+    if mode in ("one", "page"):
         need(not sys.stdin.isatty())
         request = sys.stdin.buffer.read(67)
         need(0 < len(request) < 67)
     if mode in ("one", "all"):
         opts.append("/result/private.json")
+    elif mode == "page":
+        opts.append("/result/private.html")
     proc = subprocess.run(opts, input=request, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                           timeout=900, check=False, close_fds=True, env={"PATH": "/usr/bin:/bin"})
     need(proc.returncode == 0 and 0 < len(proc.stdout) <= 4096)

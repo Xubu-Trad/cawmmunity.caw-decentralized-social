@@ -4,6 +4,8 @@ The event answers who controlled the name, who wrote the post and who received t
 
 The new **linked** path takes the [five ordinary response files](range.md) plus a separately retained stream of complete, signed blocks. Both archives must cover the same height range. The header and program reference must come through the separate observation process. This path has its own receipt and comparison mode. An old five-file receipt, a hash list, a wallet label or a helper supplied by an archive will not do.
 
+[Read a recovered Journal offline](READING.md) after checking the whole account set. A missing image leaves the text visible. Missing history stops the read.
+
 ## What I observed on 26 December
 
 Two marked local reconstructions, each with a different 170-block history. One operator performed every role. For each history I stopped each holder's full-block source after the first eight heights, restarted the read on another process and recovered both complete copies. The source processes and proof helpers were gone before the local name lookup. Both private commitments matched in each run.
