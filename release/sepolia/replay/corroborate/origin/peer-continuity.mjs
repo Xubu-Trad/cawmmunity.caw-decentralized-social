@@ -151,7 +151,16 @@ export function finish(prior,latest,early,begin,end,live,error,expected){
   return limit;
 }
 
-export async function run(args){
+// Keep the existing CLI result unchanged. A returning holder can request
+// the intermediate bindings from this same verification pass. Never accept
+// a list of steps or a prior report supplied by a provider as a substitute.
+export function run(args){return verifyPath(args,null)}
+export async function withBindings(args){
+  const bindings=[];
+  const report=await verifyPath(args,bindings);
+  return {report,bindings};
+}
+async function verifyPath(args,bindings){
   const a=split(args),began=clock(),{error,live}=a;
   assert(Object.values(networkInterfaces()).flat().every(i=>i.internal),'offline only');
   const standing=a.mode==='standing-starts',external=standing||a.mode==='outside-starts',execution=external||a.mode==='payload-starts';
@@ -191,6 +200,10 @@ export async function run(args){
       latest=await provePair('verify',step.dir,[prior,item],route(2,2),step.proof);
       bindPair(prior,item,latest,step,error,began);
     }
+    bindings?.push({slot:item.signedSlot,root:item.signedRoot,signature:item.signatureSlot,
+      execution:item.execution,hash:item.parentHash,state:item.stateRoot,seen:item.observedAt,
+      closed:latest?.observedAt??null,paired:!step.gap,priorSlot:prior.signedSlot,
+      priorRoot:prior.signedRoot,rotations:item.rotations});
     path.push({slot:item.signedSlot,root:item.signedRoot,signatureSlot:item.signatureSlot,
       participants:item.participants,minimum:item.minimum,rotations:item.rotations,execution:item.execution,
       elapsedSlots:item.signedSlot-prior.signedSlot,headerCount:item.priorRoute.length,

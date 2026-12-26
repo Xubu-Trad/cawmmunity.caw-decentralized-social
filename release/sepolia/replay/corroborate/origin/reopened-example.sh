@@ -10,7 +10,8 @@ else
   [[ "$HISTORY" == /* && -d "$HISTORY" ]] || exit 2
 fi
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-[[ $# == 1 && ( "$1" == historical || "$1" == restart || "$1" == short ) ]] || exit 2
+[[ $# == 1 && ( "$1" == historical || "$1" == restart || "$1" == short || "$1" == rotation ) ]] || exit 2
+if [[ "$1" != short ]]; then node history-check.mjs "$HISTORY" >&2; fi
 export GOTOOLCHAIN=local GOWORK=off GOPROXY=off CGO_ENABLED=0
 
 p1=85001ce00abe3316653afd27116a5f0d54fe34e3a38c606b5d75513cf4c5b3d5
@@ -67,6 +68,11 @@ JS
     ;;
   restart)
     exec node resume-gap.mjs verify "${suffix[@]:0:5}" "${prefix[@]}"
+    ;;
+  rotation)
+    suffix+=("origin/rotation-five/seventeen" c58ff796261e06e405daad490ebab01d14bfac97e2d21126de2dd8aa5b89ba2f f0ac20507313d68f27ac390ca5cb3a4430ebbe78d07fc4f80c312808d0a3c3cc)
+    suffix+=("origin/rotation-five/eighteen" fdafeea9b3e5ae53874ebc9591c01133a781f3c801d5cbdffaa8fb3561be79a9 7b8e9a4aec7ec9eeb20b57cb4c64e47b480652be6989246542771d64b67e2abb)
+    exec node resume-gap.mjs verify "${suffix[@]}" "${prefix[@]}"
     ;;
   historical)
     exec node origin/aligned.mjs historical "${prior[@]}" "${suffix[@]}" "${prefix[@]}"
