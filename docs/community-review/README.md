@@ -1,10 +1,10 @@
 # Who decides what a name carries?
 
-**Open discussion · 21 December 2026 UTC.** The website is a hosted preview. All 14 choices below remain open for both trial and permanent use. The [16 source conflicts](../../sources/SPEC_CONFLICTS.md), [funded rules](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/dffd3e27045c9556afc1f007d270879b4be7a08e/release/sepolia/review/rules-v1.md), [manifesto](../../sources/primary/manifesto-pinned.md) and [recovered R2](../../sources/primary/r2-message.txt) are the starting points. A reviewer can agree with a measurement and disagree with the rule it implements.
+**Open discussion · 26 December 2026 UTC.** The website is a hosted preview. All 14 choices below remain open for both trial and permanent use. The [16 source conflicts](../../sources/SPEC_CONFLICTS.md), [funded rules](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/dffd3e27045c9556afc1f007d270879b4be7a08e/release/sepolia/review/rules-v1.md), [manifesto](../../sources/primary/manifesto-pinned.md) and [recovered R2](../../sources/primary/r2-message.txt) are the starting points. A reviewer can agree with a measurement and disagree with the rule it implements.
 
 If you have time for one question, try this. A holder pays to post from their first name. They stake under their second name. **Should they receive part of their own fee?** In the historical relay experiment the answer was yes. In the funded candidate the answer would be no. Say which interpretation you support, what would be unfair about it, and how someone else could check your answer. No account, asset or wallet is needed.
 
-[What the three-block staking test changes](TIMING.md) · [All 14 reviewer positions and open decisions](TIMING.md#fourteen-questions-still-open) · [The five setup steps in the burn experiment](C001.md)
+[What the three-block staking test changes](TIMING.md) · [All 14 reviewer positions and open decisions](TIMING.md#fourteen-questions-still-open) · [The five setup steps in the burn experiment](C001.md) · [What would a full return undo?](EMPTY.md) · [Can an empty pool wait?](DEFERRED.md)
 
 ## Six decisions that affect holders
 
