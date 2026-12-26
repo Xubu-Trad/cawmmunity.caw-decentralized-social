@@ -44,6 +44,10 @@ test('check time bounds, ancestry, rotation count and ordered evidence',()=>{
     {prior:{slot:prior.signedSlot,root:hash('a')}},{participants:513},{signatureSlot:slot},
     {fingerprint:pin('c')},{observedAt:t+1000},{checkpoint:slot-32}])assert.throws(()=>check(edits));
   assert.throws(()=>check({},{...prior,observedAt:item.observedAt-30}));
+  // A new round cannot start before both holders finish the prior proof.
+  assert.throws(()=>check({},{...prior,closedAt:item.observedAt-30}));
+  assert.throws(()=>check({},{...prior,closedAt:prior.observedAt-1}));
+  check({},{...prior,closedAt:item.observedAt-31});
   for(const changes of [{proofs:2},{stateRoot:hash('c')},{observedAt:t+1785},
     {header:hash('8')},{proofSha256:pin('7')},{earlierRoot:root},{observedAt:item.observedAt}])
     assert.throws(()=>bindPair(prior,item,{...proof,...changes},step,15,t+1850));

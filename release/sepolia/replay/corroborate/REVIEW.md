@@ -13,7 +13,8 @@ The unit is a registered Node test, including test cases that invoke Go. The fil
 | [80beac64](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/80beac64b0fd826e19c35e1dbc726bb0ecb8087f) | 28 | 157 | Local full set at that revision. It included Go calls. |
 | [84a35aaa](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/84a35aaacc7d0e50ff22c16487f0ca3360cff95f) | 29 | 162 | Added five peer continuity checks. All 28 earlier test files retained their Git blob IDs. |
 | [ba3be7fc](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/ba3be7fc5b2403f93465eb03e6de57ed8fdefa4d) | 30 | 168 | Added five entry proof checks and one peer continuity check. [WD-27](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8082650167) observed 157 pass, 11 fail, all 11 with missing Go. |
-| This change | 31 | 170 expected | Two new prerequisite tests and stricter refusal checks. Full rerun pending. |
+| [2a2b2f80](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/2a2b2f807d38b79a7808f68ec17c93c6f55ba119) | 31 | 170 expected | Two new prerequisite tests and stricter refusal checks. Full rerun pending. |
+| This change | 32 | 175 expected | Five new [two-start checks](origin/SEPARATE.md). Full rerun pending. |
 
 WD-27 also reported 11/12 for the short test list and 8/11 for the new pair. The actual short command could not run. Restart, historical, live two-client and separately operated recovery remain outside that report. The two occurrences of **157** refer to different runs. Do not subtract missing-program failures to infer a complete JS-only suite.
 
@@ -35,7 +36,7 @@ unshare -rn bash -ec '
 '
 ~~~
 
-For a contributor without Go, this **partial** check names exactly eight tests from the two newest files. It cannot confirm execution by both implementations. Report the eight names and any missing dependencies separately. Do not use a subset to waive a failure of the complete suite.
+For a contributor without Go, this **partial** check names exactly eight tests from the earlier pair of files. It cannot confirm execution by both implementations. Report the eight names and any missing dependencies separately. Do not use a subset to waive a failure of the complete suite.
 
 ~~~bash
 unshare -rn node --test --test-concurrency=1 \
@@ -43,4 +44,10 @@ unshare -rn node --test --test-concurrency=1 \
   origin/entry-proof.test.mjs origin/peer-continuity.test.mjs
 ~~~
 
-The two new helper tests ran in memory with stand-ins for process outcomes. No new Linux or Go result is claimed here. Report the exact revision, runtime versions, commands, totals including failures and skips, the first failing stage and whether a period archive was available. Keep addresses, local paths, client identities, pins, raw responses and selected names private. Historical replay cannot make a checkpoint recent or establish who controlled its source.
+An additional five policy tests can run offline without executing Go. These include real historical execution proofs with simulated client labels. They never approve the two-operator path. Run them separately to avoid mistaking a partial count for the full suite.
+
+~~~bash
+unshare -rn node --test origin/separate-policy.test.mjs
+~~~
+
+The two helper tests ran in memory with stand-ins for process outcomes. No new Linux or Go result is claimed here. Report the exact revision, runtime versions, commands, totals including failures and skips, the first failing stage and whether a period archive was available. Keep addresses, local paths, client identities, pins, raw responses and selected names private. Historical replay cannot make a checkpoint recent or establish who controlled its source.

@@ -22,10 +22,10 @@ const word=p=>typeof p==='string'&&p.length>0&&p.length<4096&&p!=='-';
 export function split(args){
   const [scope,kind,margin,...all]=args;
   const live=scope==='current';
-  assert((live||scope==='historical')&&['two-clients','local-pair','control','trace'].includes(kind)&&
-    (!live||kind==='two-clients'||kind==='local-pair')&&/^[1-9][0-9]?$/.test(margin)&&Number(margin)<=60,
+  assert((live||scope==='historical')&&['two-clients','local-pair','two-starts','control','trace'].includes(kind)&&
+    (!live||kind==='two-clients'||kind==='local-pair'||kind==='two-starts')&&/^[1-9][0-9]?$/.test(margin)&&Number(margin)<=60,
     'current comparisons require two outside observations');
-  const count=kind==='trace'?0:kind==='two-clients'?16:10;
+  const count=kind==='trace'?0:kind==='two-clients'?16:kind==='two-starts'?24:10;
   const data=all.splice(0,count);
   assert(data.length===count&&all.shift()==='earlier','outside arguments');
   const [peer,ps,time,short,ss,history,hs,marker,...steps]=all;
@@ -56,10 +56,11 @@ export function split(args){
 // not a substitute for a missing paired sample. The caller pins the plan.
 export function onward(prior,item,step,at,error){
   const older=prior.signedSlot,delta=item.signedSlot-older;
+  const closed=prior.closedAt??prior.observedAt;
   assert(integer(at)&&integer(error)&&error<=60&&
     [older,prior.signatureSlot,prior.observedAt,item.observedAt,item.signedAt,item.signedSlot,
       item.signatureSlot,item.execution,item.participants,item.minimum].every(integer)&&
-    prior.observedAt+error<item.observedAt-error&&item.observedAt<=item.signedAt&&item.signedAt<=at&&
+    integer(closed)&&closed>=prior.observedAt&&closed+error<item.observedAt-error&&item.observedAt<=item.signedAt&&item.signedAt<=at&&
     item.observedAt-error>=stamp(item.signedSlot)&&item.signedAt>=stamp(item.signatureSlot)&&
     item.signedAt+error<stamp(item.signedSlot)+3600&&item.signedAt-item.observedAt<=300,
     'sample clock or age');
@@ -96,17 +97,23 @@ export function finish(prior,latest,early,begin,end,live,error,expected){
   let limit=stamp(prior.signedSlot)+1800-error;
   if(early){
     const {point,tip,mode,at,first}=early;
-    assert(['two-clients','local-pair','control'].includes(mode)&&
-      (!live||mode==='two-clients'||mode==='local-pair')&&
+    assert(['two-clients','local-pair','two-starts','control'].includes(mode)&&
+      (!live||mode==='two-clients'||mode==='local-pair'||mode==='two-starts')&&
       point.slot+64===point.finalized&&point.finalized===tip.slot&&tip.slot===prior.signedSlot&&
       tip.root===prior.signedRoot&&tip.height===prior.execution&&tip.hash===prior.parentHash&&
       tip.stateRoot===prior.stateRoot&&tip.participants>=342&&tip.participants<=512,
       'earlier clients or later archive disagree');
-    assert(first-error>=stamp(tip.slot)&&first<=at&&at>=stamp(tip.signatureSlot)&&
+    assert(integer(prior.observedAt)&&prior.observedAt<=prior.signedAt&&prior.signedAt<=latest.observedAt&&
+      first-error>=stamp(tip.slot)&&first<=at&&at>=stamp(tip.signatureSlot)&&
       tip.signatureSlot>tip.slot&&tip.signatureSlot<prior.signatureSlot&&
       prior.signatureSlot-tip.signatureSlot<=64&&at+error<prior.observedAt-error,
       'ambiguous order or same signed update');
     limit=Math.min(limit,stamp(point.slot)+3600-error);
+    if(mode==='two-starts'){
+      assert(early.error===error&&integer(point.expires)&&point.expires<=limit,
+        'different clock margin or expiry');
+      limit=point.expires;
+    }
   }else assert(!live,'no current trace-only result');
   assert(latest.observedAt<limit&&(!live||end<limit),'stale comparison');
   return limit;
@@ -115,7 +122,9 @@ export function finish(prior,latest,early,begin,end,live,error,expected){
 export async function run(args){
   const a=split(args),began=clock(),{error,live}=a;
   assert(Object.values(networkInterfaces()).flat().every(i=>i.internal),'offline only');
-  const early=a.mode==='trace'?null:a.mode==='local-pair'?
+  const early=a.mode==='trace'?null:a.mode==='two-starts'?
+    await (await import('./separate-starts.mjs')).outsideStarts(a.data,error,began,live):
+    a.mode==='local-pair'?
     await (await import('./local-entry.mjs')).outsidePair(a.data,error,began,live):await shortPath(a,began);
   if(early)assert(early.tip.slot===a.expected.slot&&early.tip.root===a.expected.root,
     'recent samples reject the target before archive access');
@@ -143,7 +152,9 @@ export async function run(args){
       elapsedSlots:item.signedSlot-prior.signedSlot,headerCount:item.priorRoute.length,
       recordedAgeSeconds:item.signedAt-stamp(item.signedSlot),checkpoint:step.pin,storage:latest?.proofSha256??null});
     rotations+=item.rotations;
-    prior={...item,observedAt:latest?.observedAt??item.signedAt};
+    // Preserve the first outside observation for finish(). A subsequent
+    // storage proof cannot establish that the archive came second.
+    prior={...item,closedAt:latest?.observedAt??item.signedAt};
   }
   const end=clock();
   const limit=finish(prior,latest,early,began,end,live,error,a.expected);
@@ -156,6 +167,7 @@ export async function run(args){
     finalized:prior.signedSlot,root:prior.signedRoot,height:latest.height,
     hash:latest.header,stateRoot:latest.stateRoot,
     recentStartingSlot:early?.point.slot??null,earlierSignature:early?.tip.signatureSlot??null,
+    ...(a.mode==='two-starts'?{reportedCutoff:early.cut,retainedStarts:early.paths}:{}),
     recordedProofAgeSeconds:latest.observedAt-stamp(latest.slot),
     checkedAt:live?end:null,expiresExclusive:limit,archiveRequests:0,
     initialTrustEstablished:false,independentCustody:false,operatorIdentityVerified:false,

@@ -1,5 +1,7 @@
 # Recent Sepolia checkpoint from a separately chosen ancestor
 
+[Two different starting records](origin/SEPARATE.md) · A stricter operator exercise with four local checks, a common reservation and two distinct finality updates. External run pending.
+
 [Setup and exact test counts](REVIEW.md) · Install dependencies in `integration/local-console` before opening the checkpoint tests. A missing Go reader leaves the comparison incomplete.
 
 [Find a starting root outside the archive](origin/README.md). Two pinned execution endpoints and a separate canonical beacon header led to the same signed head as a nine-observation replay through 343 committee transitions. The saved sample is historical. Outside trust remains open.

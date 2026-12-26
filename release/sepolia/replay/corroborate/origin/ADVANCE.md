@@ -1,5 +1,7 @@
 # Carry a Sepolia checkpoint across a restart
 
+[Two different starting records](SEPARATE.md) · A stricter operator exercise with four local checks, a common reservation and two distinct finality updates. External run pending.
+
 **Can two holders choose the next starting point before they open a replacement proof?** There is now a working local path for this. An earlier root, two new client records and their times constrain the choice. A replacement source must prove the same history and finalized execution from both the old and new starting points. A public provider comparison cannot start or refresh the private record.
 
 [Previous comparison](HOLDER.md) · [Independent observers](OBSERVERS.md) · [Open operator question](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82)
