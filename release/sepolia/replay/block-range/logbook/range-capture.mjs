@@ -74,7 +74,7 @@ async function paths(history,work,url){
   throw Error('incomplete storage');
 }
 
-export async function capture(args){
+export async function capture(args,prior=null){
   const [mode,style,n,parent,programs,work,port]=args;
   need(args.length===7&&['start','resume'].includes(mode)&&['block','single'].includes(style)&&
     /^[1-9][0-9]{3,4}$/.test(port)&&+port>=1024&&+port<=65535,'explicit local source');
@@ -88,7 +88,8 @@ export async function capture(args){
   need(!present(join(work,'ordinary')),'already complete');
   const opts=settings(n,parent,programs);
   const url='http://127.0.0.1:'+port;
-  const rpc=reader((style==='block'?'':'tx+')+url);
+  const upstream=reader((style==='block'?'':'tx+')+url);
+  const rpc=prior?prior.route(upstream):upstream;
   async function head(){
     need(await rpc('eth_chainId',[])==='0xaa36a7','local network');
     const block=await rpc('eth_getBlockByNumber',[hex(opts.end),false]);
@@ -97,7 +98,9 @@ export async function capture(args){
     return block.hash;
   }
   const tip=await head(),options={...opts,tip};
-  const scope=Buffer.from(digest(['caw/range-source/1',options])+'\n');
+  if(prior)prior.confirm(options);
+  const scope=Buffer.from(digest(prior?
+    ['caw/range-extension/1',options,prior.id]:['caw/range-source/1',options])+'\n');
   storeLocation(work,scope,mode==='start');
   const cache=join(work,'received');
   await retainRange(cache,options,[rpc]);
@@ -108,7 +111,10 @@ export async function capture(args){
   const {raw,reads,reused,check}=await paths(h,work,url);
   need(await head()===tip&&digest(settings(n,parent,programs))===digest(opts)&&
     one(join(work,'.scope'),65).equals(scope),'changed source');
-  finish(work,[encode('0xaa36a7'),...files,raw]);
+  const parts=[encode('0xaa36a7'),...files,raw];
+  const joined=prior?prior.compare(parts,opts):null;
+  finish(work,parts);
+  if(joined)return joined;
   return {scope:'LOCAL_RANGE_CAPTURE_ONLY',blocks:opts.end,receipts:h.receipts,
     accounts:check.names,posts:check.posts,transfers:h.changes.length,storagePoint:opts.end,
     slots:check.checkedSlots,proofRequests:reads,reused,files:names.length,selectedNameRequested:false,
