@@ -1,0 +1,46 @@
+# Before reporting a checkpoint comparison
+
+**From the root of a fresh checkout, run `(cd integration/local-console && npm ci --ignore-scripts --no-audit --no-fund)`.** The [finality reader](../../observer/finality.mjs) resolves `@noble/curves/bls12-381` relative to `integration/local-console/package.json`. The existing lock there supplies curves 1.2.0. Installing the package in this folder or globally can leave the reader unable to start.
+
+Use a disposable checkout of a reviewed revision. Install trusted dependencies during preparation. If you already hold an audited npm cache, add `--offline` to npm ci. Do not install or run anything from an evidence directory. The Go paths use Linux, Go 1.27.5 and the two local modules under [geth](../geth/go.mod) and [onboard/chain](../onboard/chain/go.mod). Provision their pinned caches before isolation. Broader operator tasks have [additional prerequisites](../operator/README.md). No period archive is needed for the short example.
+
+## What was counted
+
+The unit is a registered Node test, including test cases that invoke Go. The file pattern is **both** `*.test.mjs` and `origin/*.test.mjs` under this directory, with loopback for local fixtures. Counts include parameterized tests.
+
+| Revision | Files | Tests | Evidence |
+| --- | ---: | ---: | --- |
+| [80beac64](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/80beac64b0fd826e19c35e1dbc726bb0ecb8087f) | 28 | 157 | Local full set at that revision. It included Go calls. |
+| [84a35aaa](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/84a35aaacc7d0e50ff22c16487f0ca3360cff95f) | 29 | 162 | Added five peer continuity checks. All 28 earlier test files retained their Git blob IDs. |
+| [ba3be7fc](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/ba3be7fc5b2403f93465eb03e6de57ed8fdefa4d) | 30 | 168 | Added five entry proof checks and one peer continuity check. [WD-27](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8082650167) observed 157 pass, 11 fail, all 11 with missing Go. |
+| This change | 31 | 170 expected | Two new prerequisite tests and stricter refusal checks. Full rerun pending. |
+
+WD-27 also reported 11/12 for the short test list and 8/11 for the new pair. The actual short command could not run. Restart, historical, live two-client and separately operated recovery remain outside that report. The two occurrences of **157** refer to different runs. Do not subtract missing-program failures to infer a complete JS-only suite.
+
+Some prior negative tests accepted any thrown error when invoking a second reader. An absent executable could satisfy such an assertion without checking the supplied proof. The direct refusal controls for held windows, changed proofs and committee packets now require the expected program diagnostic, no output, no signal or spawn error and exit status 1. Build errors and missing tools remain failures. A program diagnostic still cannot tell which internal condition stopped that reader. Keep the valid-packet controls and the independent JavaScript checks.
+
+## Reproduce
+
+Start at the repository root after provisioning. The first command inside the namespace checks the installed module and builds both Go targets offline. It has no proof inputs. A successful prerequisite check has **zero tests run**. The suite must still run.
+
+~~~bash
+set -euo pipefail
+cd release/sepolia/replay/corroborate
+unshare -rn bash -ec '
+  ip link set lo up
+  export GOTOOLCHAIN=local GOWORK=off GOPROXY=off CGO_ENABLED=0 GOFLAGS=""
+  node review-check.mjs
+  node --test --test-concurrency=1 *.test.mjs origin/*.test.mjs
+  bash origin/reopened-example.sh short
+'
+~~~
+
+For a contributor without Go, this **partial** check names exactly eight tests from the two newest files. It cannot confirm execution by both implementations. Report the eight names and any missing dependencies separately. Do not use a subset to waive a failure of the complete suite.
+
+~~~bash
+unshare -rn node --test --test-concurrency=1 \
+  --test-name-pattern='^(two private station shapes |do not promote a repeated witness|a faulty station|a warm copy|predeclare the endpoint|check time bounds|fresh proof alone|two local client pairs)' \
+  origin/entry-proof.test.mjs origin/peer-continuity.test.mjs
+~~~
+
+The two new helper tests ran in memory with stand-ins for process outcomes. No new Linux or Go result is claimed here. Report the exact revision, runtime versions, commands, totals including failures and skips, the first failing stage and whether a period archive was available. Keep addresses, local paths, client identities, pins, raw responses and selected names private. Historical replay cannot make a checkpoint recent or establish who controlled its source.

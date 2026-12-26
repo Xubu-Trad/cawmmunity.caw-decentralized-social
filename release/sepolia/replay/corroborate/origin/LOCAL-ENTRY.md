@@ -1,5 +1,7 @@
 # Start with two local Ethereum installations
 
+[Setup and exact test counts](../REVIEW.md) · Install dependencies in `integration/local-console` before opening the checkpoint tests. A missing Go reader leaves the comparison incomplete.
+
 A and B can each bring a synchronized Sepolia execution client and consensus client. On this path the first reference can be checked without consulting the builder, a hosted execution endpoint or the proposed replacement archive. Someone outside this software still has to authenticate both operators and establish the origin of their starting views. A file or GitHub comment cannot do that.
 
 [Local commands](local-entry.mjs) · [What must agree](entry-proof.mjs) · [Example and negative tests](entry-proof.test.mjs) · [Check the older history too](HELD-CONTINUITY.md)

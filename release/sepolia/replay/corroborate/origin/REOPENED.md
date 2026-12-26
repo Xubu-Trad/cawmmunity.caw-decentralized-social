@@ -1,5 +1,7 @@
 # A separately observed head after four committee changes
 
+[Setup and exact test counts](../REVIEW.md) · Install dependencies in `integration/local-console` before opening the checkpoint tests. A missing Go reader leaves the comparison incomplete.
+
 [Recheck the same endpoint from a previously reported root](HELD-CONTINUITY.md) without the 35 original period files. The earlier record is a consistency check only.
 
 Could a returning reader catch a replacement history that disagrees with a recent view they obtained elsewhere? This check makes the earlier view a veto. It still needs a trustworthy source for that view. **The public example is historical. Independent starting trust, independent custody and public activation remain open.**

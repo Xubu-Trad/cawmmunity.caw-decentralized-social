@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {refusedByCommittee} from '../reader-failure.mjs';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {readFileSync} from 'node:fs';
@@ -100,8 +101,7 @@ test('Go checks the raw committee packets and keeps the older single-transition 
     assert.ifError(p.error);
     assert(p.status!==null);
     if(p.status===0)return JSON.parse(p.stdout).Rotations;
-    assert.match(p.stderr.toString(),/Incomplete Sepolia committee chain/);
-    assert.equal(p.stdout.length,0);
+    assert(refusedByCommittee(p),'committee reader did not return its rejection');
     return false;
   }
   assert.equal(check(pieces),4);

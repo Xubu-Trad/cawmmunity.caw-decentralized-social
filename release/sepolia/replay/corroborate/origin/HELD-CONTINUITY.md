@@ -1,5 +1,7 @@
 # Can an old outside observation disqualify a replacement Sepolia history?
 
+[Setup and exact test counts](../REVIEW.md) · Install dependencies in `integration/local-console` before opening the checkpoint tests. A missing Go reader leaves the comparison incomplete.
+
 **Yes, in this bounded historical test.** The new reader starts with a root [WD-27 published on 21 December](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82#issuecomment-7900929267) and reaches the same December 26 state as the [long path](REOPENED.md) without asking for the original 35 period files. A valid prefix ending too early is also a failure. **Current trust and independent custody remain unproved.**
 
 [Reader](peer-continuity.mjs) · [Historical result](reopened/held-compare.json) · [Trace without a recent observation](reopened/held-trace.json) · [Tests](peer-continuity.test.mjs)
