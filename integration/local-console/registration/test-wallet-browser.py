@@ -112,7 +112,11 @@ with sync_playwright() as pw:
      saved_hash=page.locator('#action-history').input_value()
      nonce=rpc({'method':'eth_getTransactionCount','params':[account,'latest']})
      if timeout_case:
-      expect(page.locator('#status')).to_contain_text('Timed out',timeout=85000)
+      # The deposit already has a hash. Missing receipts are not proof of failure.
+      expect(page.locator('#status')).to_have_text(
+       'Receipt unavailable. Delivery is unconfirmed. Recheck the saved hash before retrying.',timeout=85000)
+      expect(page.locator('#action-history')).to_have_value(saved_hash)
+      assert rpc({'method':'eth_getTransactionCount','params':[account,'latest']})==nonce
       page.reload()
      else:
       page.wait_for_function('typeof window.releaseReceipt==="function"')
