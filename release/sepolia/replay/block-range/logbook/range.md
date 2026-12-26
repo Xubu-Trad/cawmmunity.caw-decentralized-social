@@ -1,5 +1,7 @@
 # Recover a funded local name without prescribing when it changed hands
 
+[Outside observers](WATCH.md) can now retain their own headers and four program proofs and check the next point without the old service.
+
 **Lost the original source?** [Extend a previously sealed local copy with just the missing range](EXTEND.md), or [join retained files offline](SPLICE.md).
 
 A holder can now start with ordinary responses from a compatible local archive, even if a transfer happened at a different height or the archive has only the final storage trie. The reader takes the **whole** receipt history, checks all terminal account paths and builds the book before the user picks a name. No name, search term, private receipt, outside reference or round goes to the source.
