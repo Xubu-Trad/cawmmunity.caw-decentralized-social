@@ -1,5 +1,7 @@
 # Did the post land?
 
+Lost the response before knowing which outcome occurred? [Start with the exact transaction and change status service](HANDOFF.md).
+
 The receipt that proves the post changed the local book may still leave a second payer waiting. The [offline review](inclusion-view.mjs) deliberately has two answers. It shows the post as soon as the ordered evidence supports it. The total gas bill stays unknown until every expected receipt in that trial has arrived.
 
 [Reader](inclusion.mjs) · [Four pinned inputs and an independent arithmetic check](inclusion-rows.mjs) · [Tests](inclusion.test.mjs) · [Carrier delivery](CARRIER.md) · [Two execution engines](WALLET-DELIVERY.md)
