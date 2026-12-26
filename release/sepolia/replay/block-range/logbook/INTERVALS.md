@@ -1,5 +1,7 @@
 # Who wrote it, who received the reCAW and who holds the name now?
 
+[Compare a full archive with several disjoint intervals](MIXED.md). Each holder can reopen their original responses and check both sides of a funded name transfer. Keep the reference list outside the archives.
+
 A post can have **three different people** in its history. Can you still tell them apart if several archives each kept only part of the chain, the builder is offline and neither photo is available?
 
 [Collect disjoint intervals](SOURCES.md) · [Reader](segments.mjs) · [Offline files](segment-files.mjs) · [Losses](segment-loss.mjs) · [Review the UI](segment-view.test.mjs) · [Offer an independently held source](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103)

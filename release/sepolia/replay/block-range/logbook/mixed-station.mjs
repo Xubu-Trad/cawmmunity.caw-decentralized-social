@@ -1,0 +1,134 @@
+// Offline mixed-format holder. The witness uses range-session.mjs
+// and range-window.mjs with the identical mixed-* mode and terminal point.
+import {randomBytes} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {networkInterfaces} from 'node:os';
+import {dirname,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {parseBoundedJson} from '../../../../../public/bounded-json.mjs';
+import {need} from '../state/trie.mjs';
+import {privateResult,selection} from '../state/state.mjs';
+import {settings,openParts,encode,pin,put,one,privateDir} from './range-reader.mjs';
+import {manifest,mixed} from './mixed-reader.mjs';
+import {levelsOf,different,exact} from './segment-files.mjs';
+import {bootDigest} from './range-session.mjs';
+import {attend,reopen,audit,mine,reveal,same,fields} from './range-pair.mjs';
+
+const random=()=>randomBytes(32).toString('hex');
+const boot=()=>bootDigest(readFileSync('/proc/sys/kernel/random/boot_id','utf8'));
+function isolate(){
+  need(process.platform==='linux'&&Object.values(networkInterfaces()).flat().every(x=>x.internal),
+    'disconnected Linux room');
+}
+function read(path){
+  const raw=one(path,16384);
+  const obj=parseBoundedJson(new TextDecoder('utf8',{fatal:true}).decode(raw),16384);
+  need(encode(obj).equals(raw),'packet bytes');
+  return obj;
+}
+function write(path,obj){
+  put(path,encode(obj));
+  need(same(read(path),obj),'private packet readback');
+}
+function route(levels,points){
+  const cuts=levelsOf(levels);
+  exact(points,['parent','roles.json',...cuts.flatMap(n=>[n+'.round',n+'.ref'])]);
+  return cuts.map(n=>({
+    settings:settings(n,join(points,'parent'),join(points,'roles.json')),
+    round:pin(join(points,n+'.round')),reference:pin(join(points,n+'.ref'))
+  }));
+}
+
+export function station(args){
+  process.umask(0o077);
+  isolate();
+  const [step,levels,points,last,...more]=args;
+  if(step==='itinerary'){
+    need(more.length===1,'observer path');
+    const [output]=more;
+    different([points,last,output]);
+    privateDir(dirname(output));
+    const list=route(levels,points);
+    const id=manifest(list,pin(last));
+    put(output,Buffer.from(id+'\n'));
+    need(pin(output)===id,'observer write failed');
+    return {scope:'LOCAL_STOP_LIST_ONLY',stops:list.length,authenticatedOrigin:false,release:false};
+  }
+  const [mode,revision,who,agreed,folder,record,retained,dir,...log]=more;
+  const started=['arrive','restart','hold','open','check'].indexOf(step);
+  need(started>=0&&log.length===(started>=2?2:0)&&['a','b'].includes(who),'holder operation');
+  different([points,last,agreed,folder,record,retained,dir,...log]);
+  const planFiles=['private.json','arrival.json','ready.json','commit.private.json',
+    'sealed.json','opening.json'];
+  const inventory=()=>exact(dir,planFiles.slice(0,[0,2,3,5,6][started]));
+  inventory();
+  const entries=route(levels,points);
+  const latest=pin(last),expected=pin(agreed),receiptPin=pin(retained);
+  need(manifest(entries,latest)===expected,'different independently held stops');
+  let ordinary;
+  if(who==='a')ordinary=openParts(folder);
+  else{
+    exact(folder,levelsOf(levels));
+    let size=0;
+    for(const item of entries){
+      item.held=openParts(join(folder,String(item.settings.end)));
+      for(const raw of item.held)size+=raw.length;
+      need(size<=64<<20,'interval budget');
+    }
+  }
+  const account=mixed({mode,revision,who,points:entries,latest,expected,
+    ordinary,original:one(record,8192),receiptPin});
+  const {plan,seal,summary}=account;
+  const now=boot(),path=k=>join(dir,k);
+  const unchanged=()=>{
+    isolate();inventory();
+    need(boot()===now&&receiptPin===pin(retained)&&pin(last)===latest&&
+      pin(agreed)===expected&&manifest(route(levels,points),latest)===expected,'station inputs changed');
+  };
+  const outcome={...summary,event:step};
+  if(step==='arrive'){
+    const secret=random(),arrival=attend(plan,who,seal,secret,now);
+    unchanged();
+    write(path('private.json'),{secret,boot:now,arrival});
+    write(path('arrival.json'),arrival);
+    return outcome;
+  }
+  const saved=read(path('private.json'));
+  fields(saved,'secret boot arrival');
+  const ready=reopen(plan,who,seal,saved.secret,saved.boot,now,mode.slice(6));
+  need(same(ready.arrival,saved.arrival)&&same(read(path('arrival.json')),saved.arrival),'arrival changed');
+  if(step==='restart'){
+    unchanged();write(path('ready.json'),ready);
+    return outcome;
+  }
+  need(same(ready,read(path('ready.json'))),'station changed after restart');
+  const outside=pin(log[1]);
+  const rows=audit(read(log[0]),plan,outside,['challenge','freeze','compare'][started-2]);
+  const index=mine(rows,ready);
+  const finish=()=>{
+    unchanged();
+    need(pin(log[1])===outside&&same(read(log[0]),rows),'witness changed');
+  };
+  if(step==='hold'){
+    const value=account.hold(rows,outside,ready,selection,random());
+    finish();
+    write(path('commit.private.json'),value);write(path('sealed.json'),value.held);
+    return {...outcome,selectedNameRequested:true};
+  }
+  const value=read(path('commit.private.json'));
+  need(same(read(path('sealed.json')),value.held),'local commitment changed');
+  const opening=reveal(rows.slice(0,5),ready,value);
+  finish();
+  if(step==='open')write(path('opening.json'),opening);
+  else need(same(opening,read(path('opening.json')))&&
+    same(rows[5].data[index],opening),'observed opening differs');
+  return {...outcome,compared:step==='check'};
+}
+
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+  try{privateResult(station(process.argv.slice(2)))}
+  catch{
+    console.error('INCOMPLETE. Keep the first failure and the original files. Check the outside points, backup, reboot and stage.');
+    process.exitCode=2;
+  }
+}

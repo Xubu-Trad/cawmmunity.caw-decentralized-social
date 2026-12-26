@@ -12,7 +12,7 @@ import {privateResult} from '../state/state.mjs';
 import {reader} from './acquire.mjs';
 import {saved} from './watch.mjs';
 import {one,pin,put,encode,digest,privateDir} from './range-reader.mjs';
-import {stages,same} from './range-pair.mjs';
+import {asymmetric,stages,same} from './range-pair.mjs';
 import {boundary,phases,seal,sample,check} from './range-window-core.mjs';
 
 const apart=(a,b)=>a!==b&&!a.startsWith(b+sep);
@@ -78,6 +78,7 @@ export async function windowCommand(args){
     const prior=points[1]?saved(parent,roles,points[1]):null;
     const witness=n?packet(join(log,stages[n-1]+'.json')):[];
     const x={watch,prior,revision,mode,station,roster,ports,error:+bound,
+      itinerary:asymmetric(mode)?readPin('itinerary'):undefined,
       statement:i>=2?readPin('cutoff'):null,witness,pins:stages.slice(0,n).map(readPin)};
     const history=phases.slice(0,count);
     const rows=history.map(p=>packet(join(room,p+'.json')));

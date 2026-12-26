@@ -117,7 +117,9 @@ function reconstruct(lots,latest){
     });
     return {...view,checkpoints};
   }
-  return {record,summary,book,page};
+  // No account or selection is returned by retainIntervals. These local
+  // snapshots are available only after the complete inventory is reopened.
+  return {record,summary,book,page,byName:final.byName,snapshots};
 }
 
 // Preparatory run releases only the private comparison record, never a

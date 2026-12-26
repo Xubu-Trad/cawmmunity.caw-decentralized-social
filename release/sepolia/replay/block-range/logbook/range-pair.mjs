@@ -22,12 +22,20 @@ export function profile(mode,height){
   if(paired)need((height===12&&practice&&!legacy||height===170)&&(!legacy||practice),'proof policy');
   return {linked,practice,paired,prefix:(legacy?'legacy-':paired?'two-':'')+(linked?'linked-':'')};
 }
-export function context(mode,revision,height,round,ref){
-  profile(mode,height);
+export const asymmetric=mode=>mode==='mixed-practice'||mode==='mixed-reopened';
+export function context(mode,revision,height,round,ref,itinerary){
+  // Mixed holders use their own verifier. Existing holder commands keep
+  // rejecting these modes. The witness commits the stop list at arrival.
+  if(asymmetric(mode))distinct([round,ref,itinerary]);
+  else{
+    profile(mode,height);
+    need(itinerary===undefined,'unexpected mixed policy');
+  }
   need(/^[a-f0-9]{40}$/.test(revision)&&
     !/^0+$/.test(revision)&&uint(height,5,4096),'software and height');
   distinct([round,ref]);
-  return hash('plan',mode,revision,height,round,ref);
+  return asymmetric(mode)?hash('mixed-plan',mode,revision,height,round,ref,itinerary):
+    hash('plan',mode,revision,height,round,ref);
 }
 
 // Keep the integral backup pin and the machine's boot identifier local.
@@ -83,6 +91,9 @@ export function disclosed(ready,order,result,mask){
   const opening={type:'private-opening',who,result,mask};
   return {held,opening};
 }
+// Issue a local category list only after BOTH openings match the
+// independently frozen commitments. Never emit masks, results or hashes.
+export class Difference extends Error {}
 function agree(rows,open){
   both(open);
   const [,ready,,challenge,freeze]=rows;
@@ -92,7 +103,8 @@ function agree(rows,open){
     need(same(r,opening)&&same(held,freeze.data[i]),'different answer after freeze');
   }
   distinct([open[0].mask,open[1].mask,challenge.data,...freeze.data.map(v=>v.seal)]);
-  need(same(open[0].result,open[1].result),'different independent answers');
+  const changed=['book','account','activity'].filter(k=>open[0].result[k]!==open[1].result[k]);
+  if(changed.length)throw new Difference('different independent answers ('+changed.join(', ')+')');
 }
 export const recordPin=r=>hash('record',r);
 export function stage(log,plan,at,error,data){

@@ -11,7 +11,7 @@ import {privateResult,selection} from '../state/state.mjs';
 import {need} from '../state/trie.mjs';
 import {one,pin,privateDir,put,bytes,encode} from './range-reader.mjs';
 import {digest} from './custody-visit.mjs';
-import {profile,context,same,fields,attend,reopen,stages as names,stage as append,recordPin,audit,mine,answer,reveal} from './range-pair.mjs';
+import {profile,context,asymmetric,Difference,same,fields,attend,reopen,stages as names,stage as append,recordPin,audit,mine,answer,reveal} from './range-pair.mjs';
 
 const room=fileURLToPath(new URL('range-room.py',import.meta.url));
 const random=()=>randomBytes(32).toString('hex');
@@ -36,7 +36,8 @@ function counter(n){
   return Number(n);
 }
 function observed(stage,mode,rev,dir,n,round,ref,bound,...args){
-  const plan=context(mode,rev,counter(n),pin(round),pin(ref));
+  const itinerary=asymmetric(mode)?pin(args.shift()):undefined;
+  const plan=context(mode,rev,counter(n),pin(round),pin(ref),itinerary);
   privateDir(dir);
   const idx=names.indexOf(stage);
   need(idx>=0&&args.length===[2,4,3,2,4,4][idx],'witness command');
@@ -168,8 +169,9 @@ export function ceremony([role,...args]){
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   try{privateResult(ceremony(process.argv.slice(2)))}
-  catch{
-    console.error('INCOMPLETE. Stop and check the ordered private records, reboot, time bounds and isolated replay.');
+  catch(err){
+    if(err instanceof Difference)console.error('INCOMPLETE. Keep both sealed records. '+err.message);
+    else console.error('INCOMPLETE. Stop and check the ordered private records, reboot, time bounds and isolated replay.');
     process.exitCode=2;
   }
 }

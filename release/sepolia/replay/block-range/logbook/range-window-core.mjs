@@ -28,7 +28,7 @@ function policy(x){
   need(Array.isArray(ports)&&safe(ports.length,1,2)&&ports.every(n=>safe(n,1024,65535))&&
     new Set(ports).size===ports.length,'one or two designated local sources');
   need(safe(error,1,60000),'clock uncertainty in milliseconds');
-  const plan=context(mode,revision,settings.end,round,reference);
+  const plan=context(mode,revision,settings.end,round,reference,x.itinerary);
   const route=digest(['caw/local-window/1',plan,station,roster,ports,error,tip,observation,prior?.seal??null]);
   return {plan,route};
 }

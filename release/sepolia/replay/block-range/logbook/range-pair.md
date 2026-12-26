@@ -1,5 +1,7 @@
 # Compare two offline recoveries without sharing the selected account
 
+[Compare a full archive with several disjoint intervals](MIXED.md). Each holder can reopen their original responses and check both sides of a funded name transfer. Keep the reference list outside the archives.
+
 [Lost the reader machine?](REPLACEMENT.md) An optional private check can rebuild both recorded results from the original responses and small separately held values. The ordinary solo reader remains available without a witness.
 
 **Before either holder arrives**, an observer with direct sight of the trial listeners can [bind the cutoff to five observations in the same network workspace](RANGE-WINDOW.md). Use its closed reading as the private cutoff digest. Keep the manual procedure and all human checks if those conditions are unavailable, and record the listener test as NOT RUN.

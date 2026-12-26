@@ -40,13 +40,13 @@ async function paired(){
 }
 const h=x=>x.toString(16).padStart(64,'0');
 const T=1800000000000;
-async function station(){
+async function station(itinerary){
   const {b,old,next}=await paired(),log=[],rows=[],held=[],calls=[];
-  const x={watch:next,prior:old,revision:'1'.repeat(40),mode:'practice',
+  const x={watch:next,prior:old,revision:'1'.repeat(40),mode:itinerary?'mixed-practice':'practice',itinerary,
     station:h(31),roster:h(32),ports:[32341,32342],error:30,witness:log,pins:[],statement:null};
-  const plan=context(x.mode,x.revision,12,next.round,next.reference);
+  const plan=context(x.mode,x.revision,12,next.round,next.reference,itinerary);
   const inputs=['a','b'].map((n,i)=>[plan,n,h(41+i),h(51+i),h(61+i)]);
-  const ready=inputs.map((v,i)=>reopen(...v,h(71+i),x.mode));
+  const ready=inputs.map((v,i)=>reopen(...v,h(71+i),itinerary?x.mode.slice(6):x.mode));
   const append=(data,s)=>{const r=stage(log,plan,T+s*1000,25,data);log.push(r);x.pins.push(recordPin(r))};
   const clock=s=>{let i=0;return ()=>{i+=2;return {begin:T+s*1000+i,tick:10000+s*1000+i}}};
   const read=(port,m,args)=>{calls.push([port,m,args]);return b.serve(m,args)};
@@ -185,4 +185,20 @@ test('exact clock edges and one millisecond beyond, without retrying a listener'
     assert.equal(calls,visits);assert.equal(samples,visits===0?1:2);
   }
   assert.equal(rows.length,2);
+});
+
+test('a mixed window binds the outside itinerary before any observation',async()=>{
+  const s=await station(h(801));
+  const {x,clock,read,refused,rows,held,calls}=s;
+  for(const override of [{itinerary:undefined},{itinerary:x.watch.reference},{mode:'practice'}])
+    await assert.rejects(sample({...x,...override},'start',rows,held,{clock:clock(0),read,refused}));
+  assert.equal(calls.length,0);
+  await s.live();
+  const baseline=calls.length;
+  await assert.rejects(sample({...x,itinerary:h(802)},'closed',rows,held,{clock:clock(4),read,refused}));
+  assert.equal(calls.length,baseline);
+  await finish(s);
+  assert.equal(check(x,'end',rows,held).mode,'mixed-practice');
+  for(const override of [{itinerary:h(802)},{mode:'practice',itinerary:undefined},{mode:'mixed-reopened'}])
+    assert.throws(()=>check({...x,...override},'end',rows,held));
 });
