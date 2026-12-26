@@ -1,14 +1,15 @@
 // The text preview left out attached images, and a reply preview was headed
 // "Public post". The preview now shows copies of the attached images under
-// the text (updated when images change) and a reply is headed "Public reply".
+// the text (updated when images change) and a reply is headed "Reply" (no "public", which made the tester wonder
+// whether a private reply exists; same string as 02-reply-label).
 export default {
   id: 'preview-photos',
-  title: 'Preview shows attached images; reply preview says Public reply',
+  title: 'Preview shows attached images; reply preview says Reply',
   edits: [
     {
       file: 'i-veil.js',
       find: "format.value==='notification'?'lf.alert':'lf.publicLabel');",
-      replace: "format.value==='notification'?'lf.alert':location.hash.startsWith('#journal/post/')?'lf.replyScope':'lf.publicLabel');",
+      replace: "format.value==='notification'?'lf.alert':location.hash.startsWith('#journal/post/')?'post.reply':'lf.publicLabel');",
     },
     {
       file: 'i-veil.js',
