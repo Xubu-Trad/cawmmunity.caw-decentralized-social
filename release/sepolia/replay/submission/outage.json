@@ -1,0 +1,765 @@
+{
+  "Scope": "LOCAL_FIXED_E01_COUNTERFACTUAL",
+  "Cases": [
+    {
+      "Mode": "offline",
+      "First": "STOPPED_BEFORE_REQUEST",
+      "Alternate": "REPLY_PENDING_CHECK",
+      "Reopened": "MATCHED_LOCAL_OBSERVATION",
+      "SecondAttempt": "BLOCKED"
+    },
+    {
+      "Mode": "refuse",
+      "First": "REFUSED_BEFORE_REQUEST",
+      "Alternate": "REPLY_PENDING_CHECK",
+      "Reopened": "MATCHED_LOCAL_OBSERVATION",
+      "SecondAttempt": "BLOCKED"
+    },
+    {
+      "Mode": "silent",
+      "First": "UNKNOWN",
+      "Alternate": "NONE",
+      "Reopened": "UNKNOWN",
+      "SecondAttempt": "BLOCKED"
+    },
+    {
+      "Mode": "timeout",
+      "First": "UNKNOWN",
+      "Alternate": "NONE",
+      "Reopened": "UNKNOWN",
+      "SecondAttempt": "BLOCKED"
+    },
+    {
+      "Mode": "lost",
+      "First": "UNKNOWN",
+      "Alternate": "NONE",
+      "Reopened": "MATCHED_LOCAL_OBSERVATION",
+      "SecondAttempt": "BLOCKED"
+    },
+    {
+      "Mode": "answer",
+      "First": "REPLY_PENDING_CHECK",
+      "Alternate": "NONE",
+      "Reopened": "MATCHED_LOCAL_OBSERVATION",
+      "SecondAttempt": "BLOCKED"
+    }
+  ],
+  "Paths": [
+    {
+      "Disclosure": {
+        "Scope": "LOCAL_FIXED_E01_COUNTERFACTUAL",
+        "Fixture": "216c5ffde44fc6bd07d6c7a61b949ba0999322d51b6a7a205257264f8fd5c939",
+        "Route": "relay",
+        "Target": "0x19A827174F66B3c66ad7063951D7b4F94f996e77",
+        "Chain": 31337,
+        "Decimals": 18,
+        "Estimate": {
+          "Native": {
+            "EnvelopeNonce": "4",
+            "PriceWei": "1139692725",
+            "Before": [
+              {
+                "Address": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+                "Nonce": "4",
+                "Wei": "999995151606548318844"
+              },
+              {
+                "Address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                "Nonce": "0",
+                "Wei": "1000000000000000000000"
+              }
+            ],
+            "After": [
+              {
+                "Address": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+                "Nonce": "5",
+                "Wei": "999994962329799629019"
+              },
+              {
+                "Address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                "Nonce": "0",
+                "Wei": "1000000000000000000000"
+              }
+            ]
+          },
+          "Label": "relay",
+          "Outcome": "SETTLED",
+          "Terms": {
+            "Action": "post from ID 1",
+            "OwnerEpoch": "0",
+            "ActionNonce": "0",
+            "Text": "Independent E01-04-relay",
+            "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+            "ValidAfter": 0,
+            "Deadline": 1800003601
+          },
+          "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+          "MaxNativeWei": "30000000000000000",
+          "InclusionTime": 1800000002,
+          "Block": 12,
+          "Position": 0,
+          "AttemptHash": "0x2a9f38f6ac21e004c2cd2dcbd1158a76878df32d5be6fec54bd639d3fa9a6f5b",
+          "CalldataHash": "0x1930e92fd41111d2f9332549e8ca9ce6d21aaa71a27ad6d94d6969e98b3f83ce",
+          "GasUsed": 166077,
+          "NativeWei": "189276748689825",
+          "TestCharge": "5000000000000000000000",
+          "ToID2": "1666666666666666666666",
+          "ToID3": "3333333333333333333333",
+          "Dust": "1",
+          "Before": {
+            "Credits": [
+              "100000000000000000000000",
+              "10",
+              "10"
+            ],
+            "Stakes": [
+              "0",
+              "1",
+              "2"
+            ],
+            "Nonces": [
+              "0",
+              "0",
+              "0"
+            ],
+            "Owners": [
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+            ],
+            "Epochs": [
+              "0",
+              "0",
+              "0"
+            ],
+            "Dust": "0",
+            "Messages": "0",
+            "Total": "100000000000000000000020"
+          },
+          "After": {
+            "Credits": [
+              "95000000000000000000000",
+              "1666666666666666666676",
+              "3333333333333333333343"
+            ],
+            "Stakes": [
+              "0",
+              "1",
+              "2"
+            ],
+            "Nonces": [
+              "1",
+              "0",
+              "0"
+            ],
+            "Owners": [
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+            ],
+            "Epochs": [
+              "0",
+              "0",
+              "0"
+            ],
+            "Dust": "1",
+            "Messages": "1",
+            "Total": "100000000000000000000019"
+          }
+        },
+        "NoLiveExecution": true
+      },
+      "Approval": "31ab8d1ccb1ed2b50f18348bad598e0603cf31885acac52a5e9057dcce9a4d09",
+      "Outcomes": [
+        {
+          "Native": {
+            "EnvelopeNonce": "4",
+            "PriceWei": "1139692725",
+            "Before": [
+              {
+                "Address": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+                "Nonce": "4",
+                "Wei": "999995151606548318844"
+              },
+              {
+                "Address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                "Nonce": "0",
+                "Wei": "1000000000000000000000"
+              }
+            ],
+            "After": [
+              {
+                "Address": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+                "Nonce": "5",
+                "Wei": "999994962329799629019"
+              },
+              {
+                "Address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                "Nonce": "0",
+                "Wei": "1000000000000000000000"
+              }
+            ]
+          },
+          "Label": "relay",
+          "Outcome": "SETTLED",
+          "Terms": {
+            "Action": "post from ID 1",
+            "OwnerEpoch": "0",
+            "ActionNonce": "0",
+            "Text": "Independent E01-04-relay",
+            "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+            "ValidAfter": 0,
+            "Deadline": 1800003601
+          },
+          "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+          "MaxNativeWei": "30000000000000000",
+          "InclusionTime": 1800000002,
+          "Block": 12,
+          "Position": 0,
+          "AttemptHash": "0x2a9f38f6ac21e004c2cd2dcbd1158a76878df32d5be6fec54bd639d3fa9a6f5b",
+          "CalldataHash": "0x1930e92fd41111d2f9332549e8ca9ce6d21aaa71a27ad6d94d6969e98b3f83ce",
+          "GasUsed": 166077,
+          "NativeWei": "189276748689825",
+          "TestCharge": "5000000000000000000000",
+          "ToID2": "1666666666666666666666",
+          "ToID3": "3333333333333333333333",
+          "Dust": "1",
+          "Before": {
+            "Credits": [
+              "100000000000000000000000",
+              "10",
+              "10"
+            ],
+            "Stakes": [
+              "0",
+              "1",
+              "2"
+            ],
+            "Nonces": [
+              "0",
+              "0",
+              "0"
+            ],
+            "Owners": [
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+            ],
+            "Epochs": [
+              "0",
+              "0",
+              "0"
+            ],
+            "Dust": "0",
+            "Messages": "0",
+            "Total": "100000000000000000000020"
+          },
+          "After": {
+            "Credits": [
+              "95000000000000000000000",
+              "1666666666666666666676",
+              "3333333333333333333343"
+            ],
+            "Stakes": [
+              "0",
+              "1",
+              "2"
+            ],
+            "Nonces": [
+              "1",
+              "0",
+              "0"
+            ],
+            "Owners": [
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+            ],
+            "Epochs": [
+              "0",
+              "0",
+              "0"
+            ],
+            "Dust": "1",
+            "Messages": "1",
+            "Total": "100000000000000000000019"
+          }
+        },
+        {
+          "Native": {
+            "EnvelopeNonce": "0",
+            "PriceWei": "1139692725",
+            "Before": [
+              {
+                "Address": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+                "Nonce": "5",
+                "Wei": "999994962329799629019"
+              },
+              {
+                "Address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                "Nonce": "0",
+                "Wei": "1000000000000000000000"
+              }
+            ],
+            "After": [
+              {
+                "Address": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+                "Nonce": "5",
+                "Wei": "999994962329799629019"
+              },
+              {
+                "Address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                "Nonce": "1",
+                "Wei": "999999933921755497225"
+              }
+            ]
+          },
+          "Label": "alternate",
+          "Outcome": "REVERTED",
+          "Terms": {
+            "Action": "post from ID 1",
+            "OwnerEpoch": "0",
+            "ActionNonce": "0",
+            "Text": "Independent E01-04-relay",
+            "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+            "ValidAfter": 0,
+            "Deadline": 1800003601
+          },
+          "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "MaxNativeWei": "30000000000000000",
+          "InclusionTime": 1800000002,
+          "Block": 12,
+          "Position": 1,
+          "AttemptHash": "0xa7ed2b80d93aa4c2111cdb6678782d8dc382ab87c4dd83cf36119029a609b269",
+          "CalldataHash": "0x1930e92fd41111d2f9332549e8ca9ce6d21aaa71a27ad6d94d6969e98b3f83ce",
+          "GasUsed": 57979,
+          "NativeWei": "66078244502775",
+          "TestCharge": "0",
+          "ToID2": "0",
+          "ToID3": "0",
+          "Dust": "0",
+          "Before": {
+            "Credits": [
+              "95000000000000000000000",
+              "1666666666666666666676",
+              "3333333333333333333343"
+            ],
+            "Stakes": [
+              "0",
+              "1",
+              "2"
+            ],
+            "Nonces": [
+              "1",
+              "0",
+              "0"
+            ],
+            "Owners": [
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+            ],
+            "Epochs": [
+              "0",
+              "0",
+              "0"
+            ],
+            "Dust": "1",
+            "Messages": "1",
+            "Total": "100000000000000000000019"
+          },
+          "After": {
+            "Credits": [
+              "95000000000000000000000",
+              "1666666666666666666676",
+              "3333333333333333333343"
+            ],
+            "Stakes": [
+              "0",
+              "1",
+              "2"
+            ],
+            "Nonces": [
+              "1",
+              "0",
+              "0"
+            ],
+            "Owners": [
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+            ],
+            "Epochs": [
+              "0",
+              "0",
+              "0"
+            ],
+            "Dust": "1",
+            "Messages": "1",
+            "Total": "100000000000000000000019"
+          }
+        }
+      ]
+    },
+    {
+      "Disclosure": {
+        "Scope": "LOCAL_FIXED_E01_COUNTERFACTUAL",
+        "Fixture": "216c5ffde44fc6bd07d6c7a61b949ba0999322d51b6a7a205257264f8fd5c939",
+        "Route": "alternate",
+        "Target": "0x19A827174F66B3c66ad7063951D7b4F94f996e77",
+        "Chain": 31337,
+        "Decimals": 18,
+        "Estimate": {
+          "Native": {
+            "EnvelopeNonce": "0",
+            "PriceWei": "1139692725",
+            "Before": [
+              {
+                "Address": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+                "Nonce": "4",
+                "Wei": "999995151606548318844"
+              },
+              {
+                "Address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                "Nonce": "0",
+                "Wei": "1000000000000000000000"
+              }
+            ],
+            "After": [
+              {
+                "Address": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+                "Nonce": "4",
+                "Wei": "999995151606548318844"
+              },
+              {
+                "Address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                "Nonce": "1",
+                "Wei": "999999810723251310175"
+              }
+            ]
+          },
+          "Label": "alternate",
+          "Outcome": "SETTLED",
+          "Terms": {
+            "Action": "post from ID 1",
+            "OwnerEpoch": "0",
+            "ActionNonce": "0",
+            "Text": "Independent E01-04-relay",
+            "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+            "ValidAfter": 0,
+            "Deadline": 1800003601
+          },
+          "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "MaxNativeWei": "30000000000000000",
+          "InclusionTime": 1800000002,
+          "Block": 12,
+          "Position": 0,
+          "AttemptHash": "0xa7ed2b80d93aa4c2111cdb6678782d8dc382ab87c4dd83cf36119029a609b269",
+          "CalldataHash": "0x1930e92fd41111d2f9332549e8ca9ce6d21aaa71a27ad6d94d6969e98b3f83ce",
+          "GasUsed": 166077,
+          "NativeWei": "189276748689825",
+          "TestCharge": "5000000000000000000000",
+          "ToID2": "1666666666666666666666",
+          "ToID3": "3333333333333333333333",
+          "Dust": "1",
+          "Before": {
+            "Credits": [
+              "100000000000000000000000",
+              "10",
+              "10"
+            ],
+            "Stakes": [
+              "0",
+              "1",
+              "2"
+            ],
+            "Nonces": [
+              "0",
+              "0",
+              "0"
+            ],
+            "Owners": [
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+            ],
+            "Epochs": [
+              "0",
+              "0",
+              "0"
+            ],
+            "Dust": "0",
+            "Messages": "0",
+            "Total": "100000000000000000000020"
+          },
+          "After": {
+            "Credits": [
+              "95000000000000000000000",
+              "1666666666666666666676",
+              "3333333333333333333343"
+            ],
+            "Stakes": [
+              "0",
+              "1",
+              "2"
+            ],
+            "Nonces": [
+              "1",
+              "0",
+              "0"
+            ],
+            "Owners": [
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+            ],
+            "Epochs": [
+              "0",
+              "0",
+              "0"
+            ],
+            "Dust": "1",
+            "Messages": "1",
+            "Total": "100000000000000000000019"
+          }
+        },
+        "NoLiveExecution": true
+      },
+      "Approval": "13c27dee4f0f69c413a1e5344ede3c85c0464c8434775bd4db165fad44fa1835",
+      "Outcomes": [
+        {
+          "Native": {
+            "EnvelopeNonce": "0",
+            "PriceWei": "1139692725",
+            "Before": [
+              {
+                "Address": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+                "Nonce": "4",
+                "Wei": "999995151606548318844"
+              },
+              {
+                "Address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                "Nonce": "0",
+                "Wei": "1000000000000000000000"
+              }
+            ],
+            "After": [
+              {
+                "Address": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+                "Nonce": "4",
+                "Wei": "999995151606548318844"
+              },
+              {
+                "Address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                "Nonce": "1",
+                "Wei": "999999810723251310175"
+              }
+            ]
+          },
+          "Label": "alternate",
+          "Outcome": "SETTLED",
+          "Terms": {
+            "Action": "post from ID 1",
+            "OwnerEpoch": "0",
+            "ActionNonce": "0",
+            "Text": "Independent E01-04-relay",
+            "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+            "ValidAfter": 0,
+            "Deadline": 1800003601
+          },
+          "NativePayer": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+          "MaxNativeWei": "30000000000000000",
+          "InclusionTime": 1800000002,
+          "Block": 12,
+          "Position": 0,
+          "AttemptHash": "0xa7ed2b80d93aa4c2111cdb6678782d8dc382ab87c4dd83cf36119029a609b269",
+          "CalldataHash": "0x1930e92fd41111d2f9332549e8ca9ce6d21aaa71a27ad6d94d6969e98b3f83ce",
+          "GasUsed": 166077,
+          "NativeWei": "189276748689825",
+          "TestCharge": "5000000000000000000000",
+          "ToID2": "1666666666666666666666",
+          "ToID3": "3333333333333333333333",
+          "Dust": "1",
+          "Before": {
+            "Credits": [
+              "100000000000000000000000",
+              "10",
+              "10"
+            ],
+            "Stakes": [
+              "0",
+              "1",
+              "2"
+            ],
+            "Nonces": [
+              "0",
+              "0",
+              "0"
+            ],
+            "Owners": [
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+            ],
+            "Epochs": [
+              "0",
+              "0",
+              "0"
+            ],
+            "Dust": "0",
+            "Messages": "0",
+            "Total": "100000000000000000000020"
+          },
+          "After": {
+            "Credits": [
+              "95000000000000000000000",
+              "1666666666666666666676",
+              "3333333333333333333343"
+            ],
+            "Stakes": [
+              "0",
+              "1",
+              "2"
+            ],
+            "Nonces": [
+              "1",
+              "0",
+              "0"
+            ],
+            "Owners": [
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+            ],
+            "Epochs": [
+              "0",
+              "0",
+              "0"
+            ],
+            "Dust": "1",
+            "Messages": "1",
+            "Total": "100000000000000000000019"
+          }
+        },
+        {
+          "Native": {
+            "EnvelopeNonce": "4",
+            "PriceWei": "1139692725",
+            "Before": [
+              {
+                "Address": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+                "Nonce": "4",
+                "Wei": "999995151606548318844"
+              },
+              {
+                "Address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                "Nonce": "1",
+                "Wei": "999999810723251310175"
+              }
+            ],
+            "After": [
+              {
+                "Address": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+                "Nonce": "5",
+                "Wei": "999995085528303816069"
+              },
+              {
+                "Address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+                "Nonce": "1",
+                "Wei": "999999810723251310175"
+              }
+            ]
+          },
+          "Label": "relay",
+          "Outcome": "REVERTED",
+          "Terms": {
+            "Action": "post from ID 1",
+            "OwnerEpoch": "0",
+            "ActionNonce": "0",
+            "Text": "Independent E01-04-relay",
+            "PoolCommitment": "0xe682b7c401097344fed1af3e3492f018caf2a2491b45159ba612453495164301",
+            "ValidAfter": 0,
+            "Deadline": 1800003601
+          },
+          "NativePayer": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+          "MaxNativeWei": "30000000000000000",
+          "InclusionTime": 1800000002,
+          "Block": 12,
+          "Position": 1,
+          "AttemptHash": "0x2a9f38f6ac21e004c2cd2dcbd1158a76878df32d5be6fec54bd639d3fa9a6f5b",
+          "CalldataHash": "0x1930e92fd41111d2f9332549e8ca9ce6d21aaa71a27ad6d94d6969e98b3f83ce",
+          "GasUsed": 57979,
+          "NativeWei": "66078244502775",
+          "TestCharge": "0",
+          "ToID2": "0",
+          "ToID3": "0",
+          "Dust": "0",
+          "Before": {
+            "Credits": [
+              "95000000000000000000000",
+              "1666666666666666666676",
+              "3333333333333333333343"
+            ],
+            "Stakes": [
+              "0",
+              "1",
+              "2"
+            ],
+            "Nonces": [
+              "1",
+              "0",
+              "0"
+            ],
+            "Owners": [
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+            ],
+            "Epochs": [
+              "0",
+              "0",
+              "0"
+            ],
+            "Dust": "1",
+            "Messages": "1",
+            "Total": "100000000000000000000019"
+          },
+          "After": {
+            "Credits": [
+              "95000000000000000000000",
+              "1666666666666666666676",
+              "3333333333333333333343"
+            ],
+            "Stakes": [
+              "0",
+              "1",
+              "2"
+            ],
+            "Nonces": [
+              "1",
+              "0",
+              "0"
+            ],
+            "Owners": [
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+              "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF"
+            ],
+            "Epochs": [
+              "0",
+              "0",
+              "0"
+            ],
+            "Dust": "1",
+            "Messages": "1",
+            "Total": "100000000000000000000019"
+          }
+        }
+      ]
+    }
+  ],
+  "PublicInclusionProved": false,
+  "OperatorIndependence": false,
+  "RealPayment": false,
+  "WalletUsed": false
+}

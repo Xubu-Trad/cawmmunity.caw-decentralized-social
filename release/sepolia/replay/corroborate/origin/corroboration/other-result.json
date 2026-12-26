@@ -1,0 +1,18 @@
+{
+  "scope": "PUBLIC_VALUES_ONLY",
+  "network": 11155111,
+  "slot": 11840320,
+  "signedSlot": 11840384,
+  "height": 12380003,
+  "matchedAncestor": true,
+  "matchedSignedRoot": true,
+  "matchedExecutionHash": true,
+  "sameCheckpointDigest": false,
+  "parentLinks": 88,
+  "remoteCheckpointReplayed": false,
+  "peerIdentityProved": false,
+  "initialTrustEstablished": false,
+  "signaturesRechecked": false,
+  "independentCustody": false,
+  "publicTransactions": false
+}

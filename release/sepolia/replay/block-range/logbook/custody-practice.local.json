@@ -1,0 +1,49 @@
+{
+  "scope": "INVENTED_MIXED_FORMAT_CONTROL",
+  "operatorCount": 1,
+  "sourceCount": 1,
+  "formats": [
+    "NDJSON",
+    "RETAINED_DIRECTORY"
+  ],
+  "peerAndOriginalReadDenied": true,
+  "results": [
+    {
+      "scope": "INVENTED_CONTROL",
+      "processes": 16,
+      "views": 8,
+      "names": 2,
+      "posts": 2,
+      "storageHeights": [],
+      "wrongSealRefused": true,
+      "reflectedAnswerRefused": true,
+      "reusedResponseRefused": true,
+      "missingReceiptRefused": true,
+      "reopenedAfterRepair": true,
+      "privateResultsIdentical": true,
+      "earlierWriterPreserved": true
+    },
+    {
+      "scope": "INVENTED_STORAGE_CONTROL",
+      "processes": 16,
+      "views": 8,
+      "names": 2,
+      "posts": 2,
+      "storageHeights": [
+        11,
+        12
+      ],
+      "wrongSealRefused": true,
+      "reflectedAnswerRefused": true,
+      "reusedResponseRefused": true,
+      "missingReceiptRefused": true,
+      "reopenedAfterRepair": true,
+      "privateResultsIdentical": true,
+      "earlierWriterPreserved": true
+    }
+  ],
+  "originalTrialReplayed": false,
+  "independentCustody": false,
+  "publicFinality": false,
+  "signingEnabled": false
+}

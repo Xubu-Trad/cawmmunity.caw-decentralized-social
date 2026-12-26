@@ -1,0 +1,13 @@
+{
+  "scope": "LOCAL_RECEIPT_FRESHNESS_CHECK",
+  "network": 11155111,
+  "mode": "sample current",
+  "checkedAt": 1797820663,
+  "expires": 1797820656,
+  "secondsAfter": 7,
+  "uncertaintySeconds": 15,
+  "status": 2,
+  "stdoutBytes": 0,
+  "independentCustody": false,
+  "publicTransactions": false
+}

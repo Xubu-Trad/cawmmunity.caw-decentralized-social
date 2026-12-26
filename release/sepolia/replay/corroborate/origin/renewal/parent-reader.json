@@ -1,0 +1,15 @@
+{
+  "scope": "PINNED_HISTORICAL_HEADERS_ONLY",
+  "headers": 93,
+  "links": 92,
+  "skippedSlots": [
+    11839629,
+    11839661,
+    11839704,
+    11839708
+  ],
+  "singleHeaderOmissionsRejected": 93,
+  "signaturesChecked": false,
+  "independentOriginProved": false,
+  "current": false
+}

@@ -1,0 +1,6 @@
+{
+  "schema": "caw/sepolia/header-source/1",
+  "network": 11155111,
+  "origin": "https://ethereum-sepolia-beacon-api.publicnode.com",
+  "spki": "a360235b352bfa335782cf6b1e12f4be5369fdf741828feb1f5c866af29db6d4"
+}

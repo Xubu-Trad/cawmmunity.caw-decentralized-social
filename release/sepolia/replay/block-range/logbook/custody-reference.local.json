@@ -1,0 +1,21 @@
+{
+  "scope": "LOCAL_REFERENCE_REHEARSAL",
+  "histories": 2,
+  "operators": 1,
+  "headersPerHistory": 170,
+  "accountPathsPerHistory": 4,
+  "processes": 12,
+  "matches": 4,
+  "otherHistoryRefusals": 2,
+  "otherRoundRefusals": 2,
+  "externalNetworkDisabled": true,
+  "peerAndOriginalDirectoriesDenied": true,
+  "receiptsSupplied": false,
+  "matchedPreviousTerminalHashes": true,
+  "pinsPublished": false,
+  "independentChannelProved": false,
+  "independentCustody": false,
+  "timeProved": false,
+  "publicFinality": false,
+  "signingEnabled": false
+}

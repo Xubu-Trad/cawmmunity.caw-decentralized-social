@@ -1,0 +1,174 @@
+[
+  {
+    "case": "first",
+    "scope": "LOCAL_RETAINED_ZERO_ONLY",
+    "operators": 1,
+    "blocks": 170,
+    "views": 166,
+    "receipts": 29,
+    "failedReceipts": 2,
+    "names": 2,
+    "posts": 3,
+    "restoredChanges": 12,
+    "storage": [
+      {
+        "point": 97,
+        "slots": 40,
+        "posts": 3,
+        "names": 2,
+        "legacyZeroRecords": 2
+      },
+      {
+        "point": 170,
+        "slots": 33,
+        "posts": 3,
+        "names": 2,
+        "legacyZeroRecords": 8
+      }
+    ],
+    "files": [
+      8,
+      209
+    ],
+    "interruptedCollectionsResumed": 2,
+    "wrongReferenceStoppedBeforeReceipts": 2,
+    "missingEvidenceRefused": 2,
+    "swappedCardsRefused": 2,
+    "reflectedAndStaleRepliesRefused": 2,
+    "strictPathRefusedOldTrial": true,
+    "nameChecksAfterDisconnect": 2,
+    "choiceSentToSource": false,
+    "restoredTransferMatches": true,
+    "originalAndPeerFilesUnavailable": true,
+    "isolatedOfflineReaders": true,
+    "separateOperator": false,
+    "publicFinality": false,
+    "signingEnabled": false,
+    "realOutageObserved": false,
+    "solo": {
+      "samePrivateBooks": true,
+      "selectedTransferMatches": true,
+      "wrongBackupRefused": true,
+      "notesAndOtherStoreUnavailable": true,
+      "livePeerNeeded": false
+    },
+    "drill": {
+      "witnessProcesses": 10,
+      "sourceReachableAfterArm": true,
+      "sourceRefusedBeforeChallenge": true,
+      "scope": "WITNESS_COMPARISON_ONLY",
+      "policy": "trial-legacy-zero",
+      "witnessesClaimed": false,
+      "practice": true,
+      "strictlyOrderedRanges": true,
+      "pairedReopensReported": true,
+      "reciprocalRepliesMatch": true,
+      "restoredOutputComparisonMatches": true,
+      "blocks": 170,
+      "views": 166,
+      "receipts": 29,
+      "failed": 2,
+      "names": 2,
+      "posts": 3,
+      "comparedStorageHeights": [
+        97,
+        170
+      ],
+      "changes": 12,
+      "independentCustody": false,
+      "identityProved": false,
+      "clockAuthenticated": false,
+      "restartProved": false,
+      "builderAbsenceProved": false,
+      "externalReviewRequired": true,
+      "publicFinality": false,
+      "signingEnabled": false
+    }
+  },
+  {
+    "case": "second",
+    "scope": "LOCAL_RETAINED_ZERO_ONLY",
+    "operators": 1,
+    "blocks": 170,
+    "views": 166,
+    "receipts": 29,
+    "failedReceipts": 2,
+    "names": 2,
+    "posts": 3,
+    "restoredChanges": 12,
+    "storage": [
+      {
+        "point": 97,
+        "slots": 40,
+        "posts": 3,
+        "names": 2,
+        "legacyZeroRecords": 2
+      },
+      {
+        "point": 170,
+        "slots": 33,
+        "posts": 3,
+        "names": 2,
+        "legacyZeroRecords": 8
+      }
+    ],
+    "files": [
+      8,
+      209
+    ],
+    "interruptedCollectionsResumed": 2,
+    "wrongReferenceStoppedBeforeReceipts": 2,
+    "missingEvidenceRefused": 2,
+    "swappedCardsRefused": 2,
+    "reflectedAndStaleRepliesRefused": 2,
+    "strictPathRefusedOldTrial": true,
+    "nameChecksAfterDisconnect": 2,
+    "choiceSentToSource": false,
+    "restoredTransferMatches": true,
+    "originalAndPeerFilesUnavailable": true,
+    "isolatedOfflineReaders": true,
+    "separateOperator": false,
+    "publicFinality": false,
+    "signingEnabled": false,
+    "realOutageObserved": false,
+    "solo": {
+      "samePrivateBooks": true,
+      "selectedTransferMatches": true,
+      "wrongBackupRefused": true,
+      "notesAndOtherStoreUnavailable": true,
+      "livePeerNeeded": false
+    },
+    "drill": {
+      "witnessProcesses": 10,
+      "sourceReachableAfterArm": true,
+      "sourceRefusedBeforeChallenge": true,
+      "scope": "WITNESS_COMPARISON_ONLY",
+      "policy": "trial-legacy-zero",
+      "witnessesClaimed": false,
+      "practice": true,
+      "strictlyOrderedRanges": true,
+      "pairedReopensReported": true,
+      "reciprocalRepliesMatch": true,
+      "restoredOutputComparisonMatches": true,
+      "blocks": 170,
+      "views": 166,
+      "receipts": 29,
+      "failed": 2,
+      "names": 2,
+      "posts": 3,
+      "comparedStorageHeights": [
+        97,
+        170
+      ],
+      "changes": 12,
+      "independentCustody": false,
+      "identityProved": false,
+      "clockAuthenticated": false,
+      "restartProved": false,
+      "builderAbsenceProved": false,
+      "externalReviewRequired": true,
+      "publicFinality": false,
+      "signingEnabled": false
+    }
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "network": 11155111,
+  "slot": 11840320,
+  "root": "0x199adaecfb34c93cdb2dd1be2f07166cdc7e1395be0b7df13a13212ea57a4ca1",
+  "finalized": 11840384,
+  "signedRoot": "0x64272bad7a53d0f4c8389cd60d1b95e52341de9f1fe4ca8b888b4f648bff5305",
+  "height": 12380003,
+  "hash": "0x6c132d9c5f347e911df11205c9f128a7b7db2f872ec0f878d4ee5e27fe82e7b7",
+  "checkpoint": "2db85ae9e740114b4dc766393dfdc69253868ee7d1e8b1a8b99cc1f039195817"
+}

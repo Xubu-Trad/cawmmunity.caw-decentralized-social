@@ -1,5 +1,13 @@
 # Can an ordinary archive recover a funded username?
 
+[Recover privately without a live peer](custody-witness.md#one-surviving-reader) or [compare two holders across an observed outage](custody-witness.md#two-holders-and-a-separate-witness). Both require a separately obtained starting reference. The two original local trials remain under one operator.
+
+[Recover from plain response files with networking off](custody-disk.md). A holder can ask for missing proof groups, finish either local format and reopen without a provider. The [six local comparisons](custody-disk.local.json) do not establish independent custody.
+
+[Collect your own copy before the cutoff](custody-intake.md) and re-open it from a separate machine. In the newest path each holder obtains ordinary RPC storage proofs alongside headers and receipts. A complete storage export or a previous builder balance sheet is no longer required. An independently controlled history and external witness are still needed.
+
+[Compare a held account across an outage](CUSTODY.md). Each retained trial now reconstructs 166 post-setup heights from ordinary responses. The offline reader refused a missing transfer and one from the other history. One operator held both histories. Independent custody remains open.
+
 **If both copies are missing the same transfer receipt**, [reconstruct just that receipt from transaction bodies](../eels/GAPS.md). The local example executes through block 20 and verifies the later header links through block 170. It needs the correct earlier transaction bodies, surviving headers and an independently authenticated ending hash.
 
 **If the height labels are gone**, [match the proofs to their blocks and ask only for missing changes](WINDOW.md). Withhold the transferred name’s owner across three blocks and test two forced stops with the producer files inaccessible. The local receiver needed one replacement path.

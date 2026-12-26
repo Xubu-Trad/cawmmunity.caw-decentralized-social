@@ -1,0 +1,10 @@
+{
+  "when": "2026-12-21T00:24:54.000Z",
+  "scope": "EXPIRED_INPUT_CONTROL",
+  "network": 11155111,
+  "start": 11839616,
+  "rootExpiredSeconds": 102,
+  "exitCode": 2,
+  "stdoutBytes": 0,
+  "reason": "outside the one-hour root window"
+}

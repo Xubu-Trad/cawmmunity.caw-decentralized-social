@@ -1,5 +1,7 @@
 # Recent Sepolia checkpoint from a separately chosen ancestor
 
+[Find a starting root outside the archive](origin/README.md). Two pinned execution endpoints and a separate canonical beacon header led to the same signed head as a nine-observation replay through 343 committee transitions. The saved sample is historical. Outside trust remains open.
+
 This read-only companion to [the archive operator](../operator/README.md) checks whether a new finalized execution parent descends from a root an operator chose independently. The normal archive reader still requires its own chain, checkpoint and target checks. There is no wallet, signing, contract, private messaging or testnet activation in this tool.
 
 [Follow an eighth observation across a committee change](CONTINUE.md), verify all 228 receipts and restore two historical pilot views from four separately held files. Follow the [missing evidence example](CONTINUE.md#missing-evidence) to request only the omitted proof.

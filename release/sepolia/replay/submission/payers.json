@@ -1,0 +1,77 @@
+{
+  "scope": "E01_FIXED_PAYER_CHECK",
+  "opening": [
+    {
+      "Address": "0x6813Eb9362372EEF6200f3b1dbC3f819671cBA69",
+      "Nonce": "4",
+      "Wei": "999995151606548318844"
+    },
+    {
+      "Address": "0x1efF47bc3a10a45D4B230B5d10E37751FE6AA718",
+      "Nonce": "0",
+      "Wei": "1000000000000000000000"
+    }
+  ],
+  "orders": [
+    [
+      {
+        "payer": "relay",
+        "counts": [
+          "5",
+          "0"
+        ],
+        "wei": [
+          "999994962329799629019",
+          "1000000000000000000000"
+        ],
+        "applicationNonce": "1",
+        "gasWei": "189276748689825"
+      },
+      {
+        "payer": "alternate",
+        "counts": [
+          "5",
+          "1"
+        ],
+        "wei": [
+          "999994962329799629019",
+          "999999933921755497225"
+        ],
+        "applicationNonce": "1",
+        "gasWei": "66078244502775"
+      }
+    ],
+    [
+      {
+        "payer": "alternate",
+        "counts": [
+          "4",
+          "1"
+        ],
+        "wei": [
+          "999995151606548318844",
+          "999999810723251310175"
+        ],
+        "applicationNonce": "1",
+        "gasWei": "189276748689825"
+      },
+      {
+        "payer": "relay",
+        "counts": [
+          "5",
+          "1"
+        ],
+        "wei": [
+          "999995085528303816069",
+          "999999810723251310175"
+        ],
+        "applicationNonce": "1",
+        "gasWei": "66078244502775"
+      }
+    ]
+  ],
+  "refused": 44,
+  "executionReperformed": false,
+  "authenticatedInclusion": false,
+  "operatorIndependence": false
+}

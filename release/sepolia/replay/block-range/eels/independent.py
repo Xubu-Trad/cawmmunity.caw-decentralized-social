@@ -350,13 +350,14 @@ class Journal:
                 if event.address == self.contracts[2] and event.topics[0] == keccak(b"Publish(bytes32,uint256,address,uint256,string)"):
                     self.add_post(height, event)
 
-    def snapshot(self, height, head, state, trace):
+    def snapshot(self, height, head, state, trace, *, before_registration=False, include_roots=True):
         def at(addr):
             return lambda key: int(state.get_storage(addr, key))
         token, registry, pool, wallet = (at(x) for x in self.contracts)
         rows = {}
         credit = staked = active = 0
-        need(self.names and self.owners.keys() == self.names.keys(), "all usernames")
+        need((self.names or (before_registration and height in (5, 6))) and
+             self.owners.keys() == self.names.keys(), "all usernames")
         for key, name in self.names.items():
             owner = self.owners[key]
             epoch = self.epochs[key]
@@ -381,8 +382,11 @@ class Journal:
         custody = token(mapping(word(number(self.contracts[2])), 0))
         need(custody >= credit + staked, "pool coverage")
         normal, local = {}, {}
-        for role, address in zip(ROLES, self.contracts, strict=True):
-            normal[role], local[role] = trace.hashes(state, address)
+        # The custody reader checks contract roots against four paths at
+        # the terminal height only. Earlier rows carry no state proof.
+        if include_roots:
+            for role, address in zip(ROLES, self.contracts, strict=True):
+                normal[role], local[role] = trace.hashes(state, address)
         return dict(height=height, head=as_hex(head), transactions=self.tx_count, reverted=self.failures,
                     gas=self.gas, names=rows, ownership=list(self.transitions), walletNonce=str(wallet(word(0))),
                     walletTokens=str(token(mapping(word(number(self.contracts[3])), 0))),
@@ -390,11 +394,17 @@ class Journal:
                     canonicalRoots=normal, contractRoots=local)
 
 
-def replay(raw, tip_nodes, lock_raw, height, tip, earlier, query=None, *, observe=None, project_block=None):
+def replay(raw, tip_nodes, lock_raw, height, tip, earlier, query=None, *, observe=None, project_block=None,
+           custody_profile=None):
     need(not sys.flags.optimize and digest(lock_raw) == LOCK, "build lock")
     lock = json.loads(lock_raw)
     need(earlier == sorted(set(earlier)) and len(earlier) <= 16 and
          all(4 < n < height for n in earlier), "earlier heights")
+    # Only this isolated 170-block acquisition checks all 166 post-creation
+    # snapshots. Existing callers keep their original cap and storage policy.
+    if custody_profile is not None:
+        need(custody_profile in ("canonical", "retained-zero") and height == 170
+             and earlier == [] and query is None and project_block is None, "custody profile")
     need(query is None or re.fullmatch("[a-z0-9]{1,64}", query), "requested name")
     blocks = decode_chain(raw, height, tip)
     state, addresses = empty_state(blocks, lock)
@@ -417,13 +427,19 @@ def replay(raw, tip_nodes, lock_raw, height, tip, earlier, query=None, *, observ
                 # its results until the final account checks below succeed.
                 project_block(block, identifier, execution)
             past.append(identifier)
-            if n in earlier or n == height:
-                view = book.snapshot(n, identifier, state, tracker)
+            if custody_profile is not None:
+                need(book.tx_count <= 29 and len(book.names) <= 2 and book.sequence <= 3 and
+                     len(book.transitions) <= 3, "outside two-name trial")
+            if n in earlier or n == height or (custody_profile is not None and n >= 5):
+                view = book.snapshot(n, identifier, state, tracker,
+                                     before_registration=custody_profile is not None,
+                                     include_roots=custody_profile is None or n == height)
                 need(query is None or query in view["names"], "name not present at selected height")
                 views.append(view)
                 if observe is not None:
                     observe(n, block.header, view, state, addresses, tracker)
-        proof.confirm(head, state, addresses, lock, views[-1]["contractRoots"])
+        roots = "canonicalRoots" if custody_profile == "canonical" else "contractRoots"
+        proof.confirm(head, state, addresses, lock, views[-1][roots])
     finally:
         set_evm_trace(prev_trace)
     return dict(scope="LOCAL_EELS_CANCUN_REPLAY", terminalAccountsProved=4,

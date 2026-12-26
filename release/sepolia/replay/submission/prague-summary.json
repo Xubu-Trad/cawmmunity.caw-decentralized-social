@@ -1,0 +1,114 @@
+{
+  "scope": "PRAGUE_E01_LOCAL_HISTORY_AND_COMPETITION",
+  "cases": [
+    {
+      "issue": 6,
+      "checkedReceiptMatches": 42,
+      "executed": 43,
+      "authorizations": 10,
+      "postsCompared": 14,
+      "posted": 6,
+      "failed": 8,
+      "queryTotals": {
+        "Calls": 752,
+        "ReadReverts": 8,
+        "CodeQueries": 84,
+        "NonceQueries": 80,
+        "NativeBalanceQueries": 0
+      }
+    },
+    {
+      "issue": 7,
+      "checkedReceiptMatches": 38,
+      "executed": 38,
+      "authorizations": 0,
+      "postsCompared": 23,
+      "posted": 14,
+      "failed": 9,
+      "queryTotals": {
+        "Calls": 1984,
+        "ReadReverts": 7,
+        "CodeQueries": 3,
+        "NonceQueries": 15,
+        "NativeBalanceQueries": 82
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "first": "relay",
+      "gasByPosition": [
+        166077,
+        57979
+      ],
+      "nativeWeiByPosition": [
+        "189276748689825",
+        "66078244502775"
+      ],
+      "chargeByPosition": [
+        "5000000000000000000000",
+        "0"
+      ],
+      "nonceByPosition": [
+        [
+          "5",
+          "0"
+        ],
+        [
+          "5",
+          "1"
+        ]
+      ]
+    },
+    {
+      "first": "alternate",
+      "gasByPosition": [
+        166077,
+        57979
+      ],
+      "nativeWeiByPosition": [
+        "189276748689825",
+        "66078244502775"
+      ],
+      "chargeByPosition": [
+        "5000000000000000000000",
+        "0"
+      ],
+      "nonceByPosition": [
+        [
+          "4",
+          "1"
+        ],
+        [
+          "5",
+          "1"
+        ]
+      ]
+    }
+  ],
+  "unresolved": {
+    "label": "PREREQUISITE-signed-type4",
+    "recorded": 36800,
+    "openingWei": [
+      0,
+      1,
+      2
+    ],
+    "computedGas": [
+      46000,
+      36800,
+      36800
+    ],
+    "prestateKnown": false
+  },
+  "exactAgreementWithCapture": false,
+  "publicRelayTested": false,
+  "independentCustody": false,
+  "publicRelease": false,
+  "files": {
+    "python": "6669f449378a3076b72377bf2f7ae1bc5fb07106159ffdc86c5f2a6fd8d6c864",
+    "geth": "15896c760730b0fcff5c038f42a58f95586f11075396e8859fbfee6d4892c9cd",
+    "alternatives": "d2a8e37a891200db83604d43ce5989dade149bb5d2d3feb8089a40dcc7fdfe61"
+  },
+  "rejectedChanges": 418
+}
