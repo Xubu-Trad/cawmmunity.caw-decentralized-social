@@ -37,7 +37,7 @@ function finish(work,parts){
   sync(work);
 }
 
-async function paths(history,work,url){
+export async function paths(history,work,url){
   const answers=[];
   let budget=0,reads=0,reused=0;
   for(let i=1;i<=3;i++){

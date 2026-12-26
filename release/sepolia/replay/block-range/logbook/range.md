@@ -1,5 +1,7 @@
 # Recover a funded local name without prescribing when it changed hands
 
+[Keep the state on both sides of each funded writer transfer](TRANSFER-BOUNDARIES.md) before a fresh source goes offline. The end of a range alone cannot show what moved.
+
 [Independent Geth report and private comparison steps](RECOGNITION.md) · Local Geth 1.14.13 archive mode under Cancun worked for one reviewer. They reported repeated times and explicit zero storage entries with Anvil 1.5.1. Preserve refusals. Never alter a history to pass this profile.
 
 [Repair from two incomplete local disks](ROW-REPAIR.md) · Retain the private row order before a loss. Reassemble the original bytes offline and require the same receipt, then repeat the original reader checks.
