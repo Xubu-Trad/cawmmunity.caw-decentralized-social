@@ -21,6 +21,8 @@ If you have time for one question, try this. A holder pays to post from their fi
 
 **Row 14** covers C-010, C-011, C-012 and C-015. Demonstrate replacement of the domain, frontend, writer, archive and builder. Document any moderation separately and inspect every dependency for powers that would prevent exit. The [public exercise](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/dffd3e27045c9556afc1f007d270879b4be7a08e/release/sepolia/review/acceptance.md) is unrun. No public pilot, real funds, official designation or deployment authority follows from this review.
 
+[Compare the 42 character examples](CHARACTERS.md). Try a post, hand the name to a different controller and read the original bytes from the restored book. The two whitespace disagreements, the counting unit and the resource bound remain open.
+
 ### Try two different readings
 
 The [executable comparison](choices.mjs) uses 18 decimal places and the two-leaf example in the [saved results](example.json). In a 5,000-unit post paid by ID 1, the other names have weights 1 and 2.
