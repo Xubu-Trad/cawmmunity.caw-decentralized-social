@@ -32,6 +32,8 @@ The edits are applied to an already built Reading 17.3 pair, because the release
 | `one-post-button` | Signed out, the list had both "Draft a post" and "Sign in to post +" | One "Post" button where the signed-in button is; it opens the draft panel with "Sign in to post" below. Signed-out Like / reCAW open that notice |
 | `guest-to-notice` | `guest-actions` sent Like / reCAW straight to sign-in, skipping the notice about what ChatGPT may share | They open that notice and move to it; if it is missing, they still go to sign-in |
 
+New strings exist in English and Japanese only; other languages show the English text for them (without that fallback the Journal did not load in those languages).
+
 Translation was checked for real by the tester in Chrome on Windows (an English post, Download, then translated). Edge was not checked.
 
 ## Try it
