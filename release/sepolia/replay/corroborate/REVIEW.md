@@ -16,6 +16,8 @@ The unit is a registered Node test, including test cases that invoke Go. The fil
 | [2a2b2f80](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/2a2b2f807d38b79a7808f68ec17c93c6f55ba119) | 31 | 170 expected | Two new prerequisite tests and stricter refusal checks. Full rerun pending. |
 | [7a0fc4d5](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/7a0fc4d57d5e58cd276125ddd5ba9b0a53c2199e) | 32 | 175 expected | Five new [two-start checks](origin/SEPARATE.md). Count by change, full rerun unreported. |
 | [aabaa71c](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/aabaa71cac155530bb890b423c44b07a2a1b7c63) | 32 | 178 | Three further [restart checks](origin/COLD-STARTS.md). [WD-27’s clean rerun](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8085042722) recorded **155 passed, 23 failed**. Each failure reported `spawnSync go ENOENT`. |
+| [1dbb9e5b](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/1dbb9e5b840b83a375f35362655a9bafebfe7947) | 33 | 182 expected | Four new [beacon lineage groups](origin/PARENTS.md). |
+| [1a1d1316](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/1a1d13169b31aa38618c522dbd788b58992de7b0) | 34 | 187 | [WD-27](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8086128820) reported **164 passed, 23 failed** after installing the locked JavaScript dependencies. The same 23 Go launches failed with `spawnSync go ENOENT`. The four beacon and five execution groups passed. |
 
 **Correction, 26 December.** Thank you to WD-27 for catching the stale count. The previous last row carried 175 forward after three tests were added to an existing file. At `aabaa71c` WD-27 used a clean Git archive on Linux/WSL with Node 24.20.0, network isolation, loopback enabled and test concurrency one. The prerequisite check located the JS library and exited 2 because Go was absent. The filtered group below passed 8/8 and the separate policy file passed 8/8. Both groups are already part of the 178. The additional failures are consistent with the stricter unavailable-reader checks. There is no independent Go result here. Short example, actual restart, historical exercise and live two-client observation were unrun.
 
@@ -26,6 +28,16 @@ WD-27 also reported 11/12 for the short test list and 8/11 for the new pair. The
 Some prior negative tests accepted any thrown error when invoking a second reader. An absent executable could satisfy such an assertion without checking the supplied proof. The direct refusal controls for held windows, changed proofs and committee packets now require the expected program diagnostic, no output, no signal or spawn error and exit status 1. Build errors and missing tools remain failures. A program diagnostic still cannot tell which internal condition stopped that reader. Keep the valid-packet controls and the independent JavaScript checks.
 
 The [two parent walks](origin/PARENTS.md) add one file with four registered tests after `aabaa71c`. The expected total for this addition alone is 182 across 33 files. The new CLI transport exercise is a separate command. There is no new full Linux count yet.
+
+### What a reviewer can check without Go
+
+[WD-27's 26 December report](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8086128820) used a clean archive and Node 24.20.0. Without the install above, 20 tests failed to locate the curves dependency. Count those as a separate setup attempt. The later 164 passes include the nine new groups. The additional assertions in the existing restart suite do not add new test cases. No independent full Go run, separately custodied origin or live rotation follows from this report.
+
+These nine groups use only built-ins, the ordinary checked-in header code and test data. Run from this directory. The optional local HTTP controls have their own commands in [the execution walk](origin/PAYLOADS.md) and [beacon walk](origin/PARENTS.md).
+
+~~~bash
+unshare -rn node --test --test-concurrency=1 origin/parent-line.test.mjs origin/payload-line.test.mjs
+~~~
 
 ## Reproduce
 
