@@ -1,6 +1,6 @@
 # Journal usability demo (optional)
 
-A tester's notes from using the public Journal, turned into sixteen small, separate changes. Each one is its own file in `items/` and its own commit, so you can take any of them, change them, or ignore them all.
+A tester's notes from using the public Journal, turned into seventeen small, separate changes. Each one is its own file in `items/` and its own commit, so you can take any of them, change them, or ignore them all.
 
 The edits are applied to an already built Reading 17.3 pair, because the release builder layers frozen inputs. If you adopt one, please port it to the reviewed source (`night-watch/desk.js`, `night-watch/journal.js`, `access/messages/*.json` and so on). These are demo patches, not a release.
 
@@ -21,6 +21,7 @@ The edits are applied to an already built Reading 17.3 pair, because the release
 | `journal-tabs` | "General" opened the board page without the Journal tabs, and "Samples" showed only its own sample tabs, so there was no tab back to Latest | The Journal tabs stay on General and above the sample tabs (Following / My profile are not shown on the sample pages) |
 | `steady-header` | Pressing "Simple" moved the header controls: the label changed width, a light/dark button appeared, and the site menu took `margin-inline-start:auto` | Light/dark keeps its slot (invisible until simple mode), the toggle always says "Simple" with a ring and `aria-pressed` when on, and the menu no longer pushes the controls |
 | `shade-in-theme` | With the light/dark slot kept, the illustrated header showed an empty gap that looked like a missing icon | Light/dark moves into the Theme dialog and shows only in the simple view; the header holds Language, Theme and Simple |
+| `preview-toggle` | "Back to editing" under the preview only closed it | Preview closes from the same button (ringed while open) or a small Close next to the preview heading, which stays reachable on a phone when a long post pushes the buttons off screen; the cursor returns to the text box |
 | `guest-actions` | Signed out, Like / reCAW looked like buttons but did nothing | Links to sign-in (or profile) with a short reason (en and ja only) |
 
 Translation was checked for real by the tester in Chrome on Windows (an English post, Download, then translated). Edge was not checked.
