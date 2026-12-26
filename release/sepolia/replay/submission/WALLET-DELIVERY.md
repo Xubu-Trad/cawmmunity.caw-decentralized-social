@@ -1,5 +1,7 @@
 # What changed before the replacement arrived?
 
+[Reopen the cost review after an interruption](INCLUSION.md). A visible post can still have an outstanding gas bill for a second payer.
+
 An address can stay the same while its permissions change. During E01-06a a delegated wallet moved to a second target with the **same runtime code**. The old post still succeeded. A person who reviewed the earlier target would have missed that change if the app checked just the name, the owner and the target code hash.
 
 [Reviewed fields](retry-guard.mjs) · [Geth observations](wallet_observe_test.go) · [Forced delivery](wallet_delivery_test.go) · [Python execution](wallet_observe.py) · [All costs and comparisons](wallet-delivery.local.json)
