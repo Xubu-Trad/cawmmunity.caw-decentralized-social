@@ -9,6 +9,25 @@ Follow-up to [ahdmesh's review](https://github.com/Xubu-Trad/cawmmunity.caw-dece
 - **80,000 total may mean 75,900 available plus 4,100 staked.** The [refusal rows](expected.json) record actual execution-time credit, stake, direct earnings, staking earnings, owner, epoch and approvals. The two delivery doubles report their own simulated ledger in raw units, with unavailable lifetime counters marked null. A direct token balance held separately by a person is never part of the name's funded account.
 - **After the permission checks**, the seller sent the name directly. In two isolated branches, the seller or recipient first cancelled. We confirmed the two retained approvals. We then deliberately enabled a standing operator permission in the test, cleared the name approval, cleared the standing permission, and finally cleared the payment allowance. Separate assertions protect each step. The name could still transfer with its linked account. These are test actions after the refusal, outside the 38-case report. No automatic revocation is implied.
 
+## Try the cancellation checklist
+
+[WD-27 asked what a participant would see after pressing Cancel](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/89#issuecomment-7936224646). Open the local checklist with either trial selected. **Two grants were still active in both records.** The seller had approved one name. The buyer had approved up to 700 trial CAW. The standing permission was **off** then. Select the later grant to see why clearing only the individual name can still leave the helper approved across the whole registry.
+
+Each **Preview revoke** button removes just one grant in memory. Watch who granted it, whether the helper retains any transfer permission and how much of the buyer's allowance remains. The agreement stays closed. Reset or change the case to begin again. The preview checks only these three grants for one helper. A grant is distinct from an executable agreement. The underlying helper must also satisfy its other conditions.
+
+From this directory with Node 24, on the trusted checkout, use a new local output path.
+
+~~~sh
+node --test approvals.test.mjs
+node checklist.mjs /tmp/permission-review.html
+# Optional, with Python Playwright and both engines installed
+python3 checklist.py /tmp/permission-review.html
+~~~
+
+Open the resulting HTML locally. The builder checks the digest of [expected.json](expected.json), reads both cancellation records and checks the matching cleanup observations. The file contains a fixed projection. It cannot read your wallet, reach a provider, save choices or revoke anything. No local server or browser extension is needed.
+
+I built two identical files. SHA-256 `ad8203a5055f23ab784d7580d90fb993d500f2e63abf8faf2e20a91df578e13d`. The offline tests covered both cancellations, all six removal orders for each later three-grant example, and missing or changed evidence. Only the original cleanup order was exercised on the local EVM. The others are interface simulations. Chromium and WebKit both passed at widths 390, 820 and 1440 in network isolation, including keyboard use and reset. Playwright's WebKit capture attempted to inject a stylesheet blocked by the page policy, so the optional screenshot output uses Chromium only. No real Safari device was tested.
+
 ## Two different Anvil files
 
 Both binaries are Linux x86-64, 34,276,528 bytes. The source digest is `b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2` in both verified GitHub Actions attestations. The issuer, signer workflow, workflow ref, repository and owner IDs, source commit, invocation, Rekor entry and artifact subject were checked. Each file **failed** verification against the other tag. Evidence identifies two builds. It does not prove a bit-for-bit reproducible binary or explain every byte difference. Both runners were self-hosted.

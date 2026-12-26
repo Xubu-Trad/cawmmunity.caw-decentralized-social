@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-@SCRIPT_HASH@'; style-src 'sha256-@STYLE_HASH@'">
+<title>After cancellation · Community.CAW</title>
+<style>@STYLE@</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 80 80" aria-hidden="true" width="59" height="59" fill="none" stroke="currentColor">
+<circle cx="40" cy="40" r="37"/><path d="M40 1v9m0 60v9M1 40h9m60 0h9M14 25l26-14 26 14-5 30-21 13-21-13Z"/>
+<path d="M24 33l8 6 8-19 8 19 8-6-7 20-9 7-9-7Z" fill="currentColor" fill-opacity=".09"/>
+<path d="M34 48l6-11 6 11-6 7Z" fill="currentColor"/></svg>
+<div><span>community.caw</span><strong>Permission review</strong></div>
+<b>Offline preview</b>
+</header>
+<div class="title">
+<p class="over">Agreement closed</p>
+<h1>What stayed open?</h1>
+<p>Cancellation closed the agreement. It left one name approval and a payment allowance in place. The seller and buyer have different permissions to check. A permission alone cannot reopen the agreement or make the helper settle it.</p>
+</div>
+<div class="bar">
+<label>Trial record
+<select id="sample">
+<option value="0">Sender cancelled</option>
+<option value="1">Recipient declined</option>
+</select>
+</label>
+<label class="toggle"><input type="checkbox" id="extra"> Include the later operator grant</label>
+<button id="reset">Reset preview</button>
+</div>
+<section aria-labelledby="heading">
+<div class="head"><h2 id="heading">Grants to the helper</h2><small id="total"></small></div>
+<p id="context"></p>
+<div id="rows"></div>
+</section>
+<footer>
+<p id="summary" role="status" aria-live="polite" aria-atomic="true"></p>
+<p>Practice only. No wallet is connected and no permission changes on a network. This preview covers three grants to one helper. It cannot check other approvals or confirm a transaction.</p>
+</footer>
+<noscript>This local review requires JavaScript.</noscript>
+</main>
+<script type="module">@SCRIPT@</script>
+</body>
+</html>
