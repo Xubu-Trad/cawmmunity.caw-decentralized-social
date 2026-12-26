@@ -1,5 +1,7 @@
 # Can an ordinary archive recover a funded username?
 
+[Do different people have the blocks, receipts and final proofs?](COLUMNS.md) Each source can leave before the next is available. Keep just the completed five files and separate inputs for the offline restore. This route checks terminal state only.
+
 [Collect one interval at a time](SOURCES.md) from local services with different histories. Replace a failed service without sending it a name or asking it to reproduce older heights. The isolated installer keeps scratch files out of the reader. [WD-27 independently passed 218/218](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8086128530) at `f25f6f3d` before this collector was added.
 
 [Check five storage points across disjoint archives](INTERVALS.md). Follow one post through two transfers, the reCAW that paid the second holder and the recovery by a third. No Go or wallet is needed for this invented offline example.

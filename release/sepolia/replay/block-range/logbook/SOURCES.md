@@ -6,6 +6,8 @@ A holder can now start with the first archive, leave its service behind, and col
 
 This is a way to collect material for **a new local exercise**. Leave both volunteers' practice copies and the original [six-file round](TWO-PROOFS.md) unchanged. A successful run with the supplied example cannot establish independent custody of the original funded trials, an actual outage, signature validity or public finality.
 
+If earlier storage is unavailable or the proof source has no receipts, consider [the separate terminal-only exercise](COLUMNS.md) before choosing a policy.
+
 ## What must already exist
 
 1. Agree the revision, local chain origin, four program identities, height boundaries, allowed age, uncertainty and stop conditions with the observers and independent holders. A range of 2 to 8 increasing end heights from 5 to 4096 is supported. If planning to check a transfer, retain the heights on both sides of it for the whole trial. Do not tell the providers which name you might choose.
