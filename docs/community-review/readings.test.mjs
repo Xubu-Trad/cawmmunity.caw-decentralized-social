@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {inventory,readings} from './readings.mjs';
+
+const previous={count:22,head:'c926ea6663e363c5cc615f4287b1f420f4bf2380781ab1f23c703ce3f9de3d9a'};
+test('retain the earlier order and every view without counting votes',()=>{
+  const result=inventory({previous});
+  assert(result.count>=22&&result.priorChecked);
+  assert.equal(result.questions,14);
+  assert.equal(result.conflictsOpen,16);
+  assert.equal(result.bodiesCompared,0);
+  for(const k of ['sourceIdentityAuthenticated','operatorIndependenceProved',
+    'trialAgreement','permanentAgreement','releaseAuthorized'])assert.equal(result[k],false);
+});
+test('an earlier understanding cannot be silently rewritten or promoted',()=>{
+  for(const change of [d=>d.events.reverse(),d=>d.events.splice(4,1),d=>d.events.pop(),
+    d=>d.events[0].by='other',d=>d.events[3].note+=' changed',d=>d.events[7].kind='support',
+    d=>d.events[0].earlier=d.events[2].id,d=>d.events[1].rows.push('15'),
+    d=>d.events[0].url=d.events[4].url,d=>d.events[4].url+='?vote=1',
+    d=>d.events.at(-1).trial=true,d=>d.scope='approved',d=>d.round='c'.repeat(64)]){
+    const data=structuredClone(readings);
+    change(data);assert.throws(()=>inventory({data,previous}));
+  }
+  assert.throws(()=>inventory({previous:{...previous,head:'f'.repeat(64)}}));
+});
+test('independent record exports must match every author, time, URL and exact body',()=>{
+  const data=structuredClone(readings),files=data.events.map((e,i)=>{
+    const text='test row '+i+'\n記録';
+    e.sha256=createHash('sha256').update(text).digest('hex');
+    return {html_url:e.url,user:{login:e.by},created_at:e.at,body:text.replace('\n','\r\n')};
+  });
+  assert.equal(inventory({data,files}).bodiesCompared,files.length);
+  for(const change of [f=>f.pop(),f=>f.reverse(),f=>f[0].body+=' ',f=>f[0].created_at=f[1].created_at,
+    f=>f[3].html_url=f[4].html_url,f=>f[0].user.login='other']){
+    const copy=structuredClone(files);change(copy);
+    assert.throws(()=>inventory({data,files:copy}));
+  }
+});

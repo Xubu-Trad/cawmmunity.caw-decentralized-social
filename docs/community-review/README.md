@@ -6,6 +6,8 @@ If you have time for one question, try this. A holder pays to post from their fi
 
 [What the three-block staking test changes](TIMING.md) · [All 14 reviewer positions and open decisions](TIMING.md#fourteen-questions-still-open) · [The five setup steps in the burn experiment](C001.md) · [What would a full return undo?](EMPTY.md) · [Can an empty pool wait?](DEFERRED.md)
 
+[Public readings and unresolved objections](READINGS.md) · [Check the record](readings.mjs) · [Compare the last indivisible units](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/3877b7d4a70962a50f4015aa79b3bbe9065389f2/release/sepolia/replay/block-range/logbook/CARRY-ORDER.md)
+
 ## Six decisions that affect holders
 
 | Rows | What we know | What would change the rule |
