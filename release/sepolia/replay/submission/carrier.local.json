@@ -1,0 +1,60 @@
+{
+  "scope": "OFFLINE_E01_TRANSPORT",
+  "operatorCount": 1,
+  "transportCases": 16,
+  "actualInclusion": false,
+  "signedNewData": false,
+  "publicRelease": false,
+  "comparison": [
+    {
+      "transaction": "0x2a9f38f6ac21e004c2cd2dcbd1158a76878df32d5be6fec54bd639d3fa9a6f5b",
+      "payer": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+      "seconds": [
+        {
+          "time": 1800003600,
+          "settled": true,
+          "gas": 166077,
+          "wei": "189276748689825"
+        },
+        {
+          "time": 1800003601,
+          "settled": false,
+          "gas": 58101,
+          "wei": "66217287015225"
+        },
+        {
+          "time": 1800003602,
+          "settled": false,
+          "gas": 58101,
+          "wei": "66217287015225"
+        }
+      ],
+      "duplicate": "REJECTED_OLD_NATIVE_NONCE"
+    },
+    {
+      "transaction": "0xa7ed2b80d93aa4c2111cdb6678782d8dc382ab87c4dd83cf36119029a609b269",
+      "payer": "0x1eff47bc3a10a45d4b230b5d10e37751fe6aa718",
+      "seconds": [
+        {
+          "time": 1800003600,
+          "settled": true,
+          "gas": 166077,
+          "wei": "189276748689825"
+        },
+        {
+          "time": 1800003601,
+          "settled": false,
+          "gas": 58101,
+          "wei": "66217287015225"
+        },
+        {
+          "time": 1800003602,
+          "settled": false,
+          "gas": 58101,
+          "wei": "66217287015225"
+        }
+      ],
+      "duplicate": "REJECTED_OLD_NATIVE_NONCE"
+    }
+  ]
+}

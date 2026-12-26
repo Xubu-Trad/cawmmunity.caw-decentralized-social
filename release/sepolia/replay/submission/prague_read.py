@@ -318,7 +318,8 @@ def orders(chain, rows):
     return simulations
 
 
-def run(issue, path):
+def run(issue, path, *, visit=None):
+    need(visit is None or issue == 6 and callable(visit), "wallet observation only")
     codes, saved, trace, submissions = load(issue, path)
     chain = Chain()
     txs = []
@@ -359,6 +360,8 @@ def run(issue, path):
             row = saved[index]
             index += 1
             need(row["hash"] == value and row["raw"] == args[0], "raw order")
+            if visit is not None and index > 17:
+                visit(index-1, chain.branch(), raw(codes["probe"]["address"]), decode(row)[1], row["label"])
             gate = row["label"] == GATE
             if gate:
                 prior = chain.branch()

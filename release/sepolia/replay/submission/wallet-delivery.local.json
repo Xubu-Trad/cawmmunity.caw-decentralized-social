@@ -1,0 +1,691 @@
+{
+  "scope": "PINNED_LOCAL_WALLET_CONTROLS",
+  "input": "a2d5cdc40f9f81aa0d379af46206c00090831792c02d11da0d3acbf558f46211",
+  "archive": "cca343fbef9277600215f910663b9bf367d5ed47303820a8c7039874187af7b4",
+  "receiptMatch": "42/43",
+  "uncertainty": "INITIAL_AUTHORITY_PRESTATE",
+  "executions": 56,
+  "repeatedEnvelopesRejected": 56,
+  "publicTransactions": false,
+  "signingEnabled": false,
+  "appliedColumns": [
+    "ID1 charge",
+    "ID2 credit",
+    "ID3 credit",
+    "remainder"
+  ],
+  "caseOrder": [
+    "original",
+    "deadline - 1",
+    "deadline",
+    "deadline + 1"
+  ],
+  "tests": [
+    {
+      "index": 17,
+      "case": "E01-01-valid",
+      "action": "post from ID 1",
+      "wallet": "external",
+      "call": "0x98b43c8bd70afaa56db11a24b23c9af2692a71c0a43ad2dde9ec55bfeb1b2181",
+      "payer": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+      "maxWei": "120000000000000000",
+      "creditBefore": "100000000000000000000000",
+      "creditAfter": "95000000000000000000000",
+      "applied": [
+        "5000000000000000000000",
+        "1666666666666666666666",
+        "3333333333333333333333",
+        "1"
+      ],
+      "cases": [
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "SETTLED",
+          "gas": 161892,
+          "wei": "179284801777524"
+        },
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "SETTLED",
+          "gas": 161892,
+          "wei": "179284801777524"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 57993,
+          "wei": "64223454583821"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 57993,
+          "wei": "64223454583821"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "case": "E01-01-wrong-signer",
+      "action": "post from ID 1",
+      "wallet": "external",
+      "call": "0x486d3251f5b14346acbc4c2aac0f777782273b4e7be892bd90f97ff8f488b933",
+      "payer": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+      "maxWei": "120000000000000000",
+      "creditBefore": "95000000000000000000000",
+      "creditAfter": "95000000000000000000000",
+      "applied": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "cases": [
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "REVERTED",
+          "gas": 87691,
+          "wei": "95947126328183"
+        },
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "REVERTED",
+          "gas": 87691,
+          "wei": "95947126328183"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58161,
+          "wei": "63636870538293"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58161,
+          "wei": "63636870538293"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "case": "E01-02-contract",
+      "action": "post from ID 1",
+      "wallet": "contract",
+      "call": "0x6f53769571727d4ffc366346ba0d06ceae64b034e88144664a37024fe35e50f2",
+      "payer": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+      "maxWei": "120000000000000000",
+      "creditBefore": "100000000000000000000000",
+      "creditAfter": "95000000000000000000000",
+      "applied": [
+        "5000000000000000000000",
+        "1666666666666666666666",
+        "3333333333333333333333",
+        "1"
+      ],
+      "cases": [
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "SETTLED",
+          "gas": 170788,
+          "wei": "183119171472076"
+        },
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "SETTLED",
+          "gas": 170788,
+          "wei": "183119171472076"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58137,
+          "wei": "62334585988899"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58137,
+          "wei": "62334585988899"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "case": "E01-03-delegated",
+      "action": "post from ID 1",
+      "wallet": "delegated",
+      "call": "0xfffeba16dca68f8b5f6faae1ff13f9d0f4e994971d86d19cfdc72e90ae23580d",
+      "payer": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+      "maxWei": "120000000000000000",
+      "creditBefore": "100000000000000000000000",
+      "creditAfter": "95000000000000000000000",
+      "applied": [
+        "5000000000000000000000",
+        "1666666666666666666666",
+        "3333333333333333333333",
+        "1"
+      ],
+      "cases": [
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "SETTLED",
+          "gas": 171504,
+          "wei": "181003382232768"
+        },
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "SETTLED",
+          "gas": 171504,
+          "wei": "181003382232768"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58065,
+          "wei": "61281144400980"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58065,
+          "wei": "61281144400980"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "case": "E01-03-replay",
+      "action": "post from ID 1",
+      "wallet": "delegated",
+      "call": "0xfffeba16dca68f8b5f6faae1ff13f9d0f4e994971d86d19cfdc72e90ae23580d",
+      "payer": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+      "maxWei": "120000000000000000",
+      "creditBefore": "95000000000000000000000",
+      "creditAfter": "95000000000000000000000",
+      "applied": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "cases": [
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 57943,
+          "wei": "60755800520724"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 57943,
+          "wei": "60755800520724"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 57943,
+          "wei": "60755800520724"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 57943,
+          "wei": "60755800520724"
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "case": "E01-04-non1271",
+      "action": "post from ID 1",
+      "wallet": "delegated",
+      "call": "0x755035f9261b8b24471a6681331439eb5953829fd5bf970e29930debd927fb6a",
+      "payer": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+      "maxWei": "120000000000000000",
+      "creditBefore": "100000000000000000000000",
+      "creditAfter": "100000000000000000000000",
+      "applied": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "cases": [
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "REVERTED",
+          "gas": 83601,
+          "wei": "86710978016649"
+        },
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "REVERTED",
+          "gas": 83601,
+          "wei": "86710978016649"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58041,
+          "wei": "60200139652209"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58041,
+          "wei": "60200139652209"
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "case": "E01-05-wrongmagic",
+      "action": "post from ID 1",
+      "wallet": "delegated",
+      "call": "0x872a1848dcdefdbb09ddc37cfe5dbff0128533ab8bc9c403c86cb2263fe2f534",
+      "payer": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+      "maxWei": "120000000000000000",
+      "creditBefore": "100000000000000000000000",
+      "creditAfter": "100000000000000000000000",
+      "applied": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "cases": [
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "REVERTED",
+          "gas": 85894,
+          "wei": "88343190878446"
+        },
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "REVERTED",
+          "gas": 85894,
+          "wei": "88343190878446"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58089,
+          "wei": "59745356077701"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58089,
+          "wei": "59745356077701"
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "case": "E01-06a-current-policy-accepts",
+      "action": "post from ID 1",
+      "wallet": "delegated",
+      "call": "0x2a3fa0e581fe15c46abe80c45620899ddc702fe08069b3404dd41b1a7f38adff",
+      "payer": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+      "maxWei": "120000000000000000",
+      "creditBefore": "100000000000000000000000",
+      "creditAfter": "95000000000000000000000",
+      "applied": [
+        "5000000000000000000000",
+        "1666666666666666666666",
+        "3333333333333333333333",
+        "1"
+      ],
+      "cases": [
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "SETTLED",
+          "gas": 177949,
+          "wei": "181353387873944"
+        },
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "SETTLED",
+          "gas": 177949,
+          "wei": "181353387873944"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58349,
+          "wei": "59465289656344"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58349,
+          "wei": "59465289656344"
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "case": "E01-06b-prior-signer-rejected",
+      "action": "post from ID 1",
+      "wallet": "delegated",
+      "call": "0x0bda48d10eb9a9ffc99e8bc941768d85d5791ba992bc8b76eb6876637b95b21b",
+      "payer": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+      "maxWei": "120000000000000000",
+      "creditBefore": "100000000000000000000000",
+      "creditAfter": "100000000000000000000000",
+      "applied": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "cases": [
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "REVERTED",
+          "gas": 98847,
+          "wei": "100116904114143"
+        },
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "REVERTED",
+          "gas": 98847,
+          "wei": "100116904114143"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58397,
+          "wei": "59147236128093"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58397,
+          "wei": "59147236128093"
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "case": "E01-06b-current-signer-accepted",
+      "action": "post from ID 1",
+      "wallet": "delegated",
+      "call": "0x97ae35cb06ca7eb59c1f65545aed5501c2592f2465373a1f3ccbfbe0ab66f458",
+      "payer": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+      "maxWei": "120000000000000000",
+      "creditBefore": "100000000000000000000000",
+      "creditAfter": "95000000000000000000000",
+      "applied": [
+        "5000000000000000000000",
+        "1666666666666666666666",
+        "3333333333333333333333",
+        "1"
+      ],
+      "cases": [
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "SETTLED",
+          "gas": 177496,
+          "wei": "179493159432576"
+        },
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "SETTLED",
+          "gas": 177496,
+          "wei": "179493159432576"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58349,
+          "wei": "59005534545744"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58349,
+          "wei": "59005534545744"
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "case": "E01-07-old-epoch",
+      "action": "post from ID 1",
+      "wallet": "external",
+      "call": "0x491143cc8d01caa40cc943f1a7f6d1bbd92d61aca183e793f7c0bbf1096ea89b",
+      "payer": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+      "maxWei": "120000000000000000",
+      "creditBefore": "100000000000000000000000",
+      "creditAfter": "100000000000000000000000",
+      "applied": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "cases": [
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 55707,
+          "wei": "56128088767344"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 55707,
+          "wei": "56128088767344"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 55707,
+          "wei": "56128088767344"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 55707,
+          "wei": "56128088767344"
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "case": "E01-07-current-epoch",
+      "action": "post from ID 1",
+      "wallet": "external",
+      "call": "0x95e80906e79d0e0a072a422f6923adafd2a464eac0aa30375200ba42650389a1",
+      "payer": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+      "maxWei": "120000000000000000",
+      "creditBefore": "100000000000000000000000",
+      "creditAfter": "95000000000000000000000",
+      "applied": [
+        "5000000000000000000000",
+        "1666666666666666666666",
+        "3333333333333333333333",
+        "1"
+      ],
+      "cases": [
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "SETTLED",
+          "gas": 164674,
+          "wei": "165763751273272"
+        },
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "SETTLED",
+          "gas": 164674,
+          "wei": "165763751273272"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58077,
+          "wei": "58461331981356"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58077,
+          "wei": "58461331981356"
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "case": "E01-08a-domain-rejected",
+      "action": "post from ID 1",
+      "wallet": "delegated",
+      "call": "0x14b5e640c57ef26144044f8ae5e324c62fda8a054aa14997e10a38c43384f564",
+      "payer": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+      "maxWei": "120000000000000000",
+      "creditBefore": "100000000000000000000000",
+      "creditAfter": "100000000000000000000000",
+      "applied": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "cases": [
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "REVERTED",
+          "gas": 89895,
+          "wei": "90351338213565"
+        },
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "REVERTED",
+          "gas": 89895,
+          "wei": "90351338213565"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58041,
+          "wei": "58335636256227"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58041,
+          "wei": "58335636256227"
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "case": "E01-08b-domain-rejected",
+      "action": "post from ID 1",
+      "wallet": "delegated",
+      "call": "0x2dfb52b725e590a6315e07ac6e6731cb52431b9890ba6fdd7698dfca77c60027",
+      "payer": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+      "maxWei": "120000000000000000",
+      "creditBefore": "100000000000000000000000",
+      "creditAfter": "100000000000000000000000",
+      "applied": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "cases": [
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "REVERTED",
+          "gas": 89895,
+          "wei": "90244805716650"
+        },
+        {
+          "decision": "REQUIRES_SIMULATION",
+          "outcome": "REVERTED",
+          "gas": 89895,
+          "wei": "90244805716650"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58041,
+          "wei": "58266853202070"
+        },
+        {
+          "decision": "REVIEW_AGAIN",
+          "outcome": "REVERTED",
+          "gas": 58041,
+          "wei": "58266853202070"
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "before": 19,
+      "after": 20,
+      "originalExecution": "SETTLED",
+      "sameOwner": false,
+      "sameTargetCode": null,
+      "reasons": [
+        "OWNER_OR_KIND",
+        "OWNERSHIP_PERIOD",
+        "AUTHORITY_NONCE",
+        "OWNER_CODE",
+        "ACCOUNT_OR_PAYEES"
+      ]
+    },
+    {
+      "before": 22,
+      "after": 23,
+      "originalExecution": "REVERTED",
+      "sameOwner": true,
+      "sameTargetCode": true,
+      "reasons": [
+        "ACTION_NONCE",
+        "ACCOUNT_OR_PAYEES"
+      ]
+    },
+    {
+      "before": 29,
+      "after": 30,
+      "originalExecution": "SETTLED",
+      "sameOwner": true,
+      "sameTargetCode": true,
+      "reasons": [
+        "AUTHORITY_NONCE",
+        "OWNER_CODE",
+        "DELEGATION_TARGET"
+      ]
+    },
+    {
+      "before": 32,
+      "after": 33,
+      "originalExecution": "REVERTED",
+      "sameOwner": true,
+      "sameTargetCode": false,
+      "reasons": [
+        "AUTHORITY_NONCE",
+        "OWNER_CODE",
+        "DELEGATION_TARGET",
+        "DELEGATION_CODE"
+      ]
+    },
+    {
+      "before": 35,
+      "after": 37,
+      "originalExecution": "REVERTED",
+      "sameOwner": true,
+      "sameTargetCode": null,
+      "reasons": [
+        "OWNERSHIP_PERIOD",
+        "AUTHORITY_NONCE",
+        "ACCOUNT_OR_PAYEES"
+      ]
+    }
+  ]
+}

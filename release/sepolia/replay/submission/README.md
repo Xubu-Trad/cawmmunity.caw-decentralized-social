@@ -1,5 +1,7 @@
 # A second execution of the two community E-01 packages
 
+[Lost replies, failed carriers and delayed inclusion](INTERRUPTION.md) · Reopen a static receipt and compare six outcomes for the same archived post. The two programs and direct route run on one host.
+
 **Strict comparison incomplete.** Geth reproduced the checked fields of 42 of the 43 wallet transaction receipts and all 38 mined relay and setup receipts. A 9,200 gas difference in a preliminary delegation transaction is preserved. No public transaction was sent.
 
 These are ahdmesh's [wallet experiment](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/6#issuecomment-6675991546) and [relay experiment](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/7#issuecomment-6676031726). WD-27 independently checked the published [wallet records](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/6#issuecomment-6789068363) and [relay records](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/7#issuecomment-6789676584). This additional run executes the existing test bytes in Go Ethereum's Prague VM. No input here comes from a live CAW deployment.

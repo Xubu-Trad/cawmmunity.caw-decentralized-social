@@ -1,0 +1,25 @@
+{
+  "scope": "MATCHED_LOCAL_INTERRUPTION_ROWS",
+  "cases": 168,
+  "settled": 24,
+  "reverted": 88,
+  "unknown": 56,
+  "lateOrExpired": 56,
+  "direct": 28,
+  "paired": 28,
+  "strictReviewAgain": 64,
+  "matchedRows": 168,
+  "walletKinds": [
+    "external",
+    "contract",
+    "delegated"
+  ],
+  "executionOriginResolved": false,
+  "actualRelayIndependence": false,
+  "finality": false,
+  "publicFunds": false,
+  "mayConnect": false,
+  "maySign": false,
+  "maySubmit": false,
+  "release": false
+}

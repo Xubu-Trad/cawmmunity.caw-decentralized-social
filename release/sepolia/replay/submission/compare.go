@@ -122,6 +122,13 @@ func artifacts(z packet, n int) map[string]program {
 var position string
 
 func replay(n int, p packet) totals {
+	return replayObserved(n, p, nil)
+}
+
+// A test observer can inspect an isolated copy immediately before each
+// existing wallet step. It cannot change the replay or feed a new envelope.
+func replayObserved(n int, p packet, visit func(int, *world, common.Address, common.Address, string)) totals {
+	must(visit == nil || n == 6, "only the fixed wallet probe")
 	transactionFile, logFile, pin, txCount := "TRANSACTIONS", "RPC_LOG", walletSHA, 43
 	var attempts []operation
 	if n == 7 {
@@ -190,6 +197,11 @@ func replay(n int, p packet) totals {
 			x := setup[head]
 			head++
 			must(x.tx.Hash() == parse[common.Hash](a) && bytes.Equal(parse[hexutil.Bytes](q[0]), value(x.tx.MarshalBinary())), "setup ordering")
+			if visit != nil && head > 17 {
+				observe := w
+				observe.st = w.st.Copy()
+				visit(head-1, &observe, probe, x.sender, x.label)
+			}
 			apply(x)
 		case "eth_getTransactionReceipt":
 			if n != 7 || string(a) == "null" || len(a) == 0 {
