@@ -9,6 +9,8 @@ test('a reverted transaction can cost gas and is distinct from cancellation in J
   assert.match(copy.ja.reverted,/失敗しました（リバート）。ガス代/);
   assert.doesNotMatch(copy.ja.reverted,/取り消|キャンセル/);
   assert.match(copy.ja.returned,/投稿時のウォレットに戻って.*代数/);
+  assert.match(copy.ja.back,/ほかの所有者を経て.*戻って.*所有者の代数は変わって.*出金/);
+  assert.match(copy.en.back,/returned.*later ownership period.*withdraw/);
 });
 
 const address=n=>'0x'+String(n).repeat(40);
@@ -214,6 +216,7 @@ test('compact consent identifies the withdrawer for every review and preserves t
       assert(view.details.includes(writer)&&view.details.includes(payee));
       assert.equal(view.state,state);
       assert.equal(view.who,label[state]);
+      assert.equal(/later ownership period|所有者の代数は変わって/.test(view.who),state==='back');
       assert.match(view.who,/withdraw|出金/);
       assert(view.from.includes('@first')&&view.from.includes('40,000'));
       assert(view.title.includes(quote.fee.toLocaleString('en-US')));
@@ -231,4 +234,25 @@ test('compact consent identifies the withdrawer for every review and preserves t
     }
   }
   assert.equal(reactionReview(copy.en,{payment:{kind:'follow'}}),null);
+});
+
+test('one change cannot return the name to its starting wallet',()=>{
+  const same='0x'+'aB'.repeat(20),prior=2n**230n;
+  for(const kind of ['like','recaw'])for(const label of Object.values(copy)){
+    const quote=actionInfo(kind);
+    const check=(writer,delta)=>{
+      const payment={kind,funded:true,name:'first',epoch:'1',recipient:same.toLowerCase(),payee:'second',
+        targetEpoch:String(prior+BigInt(delta)),amount:String(units(quote.fee)),credit:String(units(40000)),
+        reference:id('post'),sender,target:ledger,approval:false};
+      const original={name:'second',writer,epoch:String(prior)};
+      return reactionReview(label,{original,payment,needsApproval:false},quote,token);
+    };
+    assert.equal(check(same,0).state,'kept');
+    assert.throws(()=>check(address(7),0));
+    assert.throws(()=>check(same,1));
+    assert.equal(check(address(7),1).state,'moved');
+    assert.equal(check(same,2).state,'back');
+    assert.equal(check(address(7),2).state,'moved');
+    assert.throws(()=>check(same,-1));
+  }
 });

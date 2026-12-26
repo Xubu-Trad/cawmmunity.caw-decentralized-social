@@ -201,6 +201,8 @@ def check(browser, locale, width, capture=None):
             phrase={"kept":("変わっていません","stayed"),"back":("戻っています","returned"),
                     "moved":("所有者が変わりました","changed hands")}[state]
             assert phrase[0 if ja else 1] in visible
+            period_change = "所有者の代数は変わっています" if ja else "later ownership period"
+            assert (period_change in visible) == (state == "back")
             assert details.get_attribute("open") is None
             fit()
             if not wallet and op=="like":

@@ -12,7 +12,7 @@ export const copy={
     records:'Compare wallets and ownership periods',
     kept:'The name has stayed with the publishing wallet since this post. Its owner can withdraw the name’s share.',
     moved:'This name changed hands. The new holder can withdraw its share. The publishing wallet no longer controls the name.',
-    back:'The name has returned to the publishing wallet. Its holder can withdraw the name’s share again.',
+    back:'The name returned to the publishing wallet in a later ownership period. Its holder can withdraw the name’s share again.',
     returned:'The publishing wallet owns the name again in a later ownership period.',
     noPool:'No eligible stake remains after excluding the payer’s names. The entire action is blocked, including any direct share. No CAW has been charged.',
     activity:'Activity',savedAction:'Saved action or approval',recheck:'Recheck receipt',followingLink:'Following ↗',
@@ -55,7 +55,7 @@ export const copy={
     records:'ウォレットと所有者の代数を比較',
     kept:'投稿後、このユーザー名の所有者は変わっていません。投稿時のウォレットの所有者がユーザー名の取り分を出金できます。',
     moved:'投稿後、所有者が変わりました。ユーザー名の取り分を出金できるのは、投稿時のウォレットの所有者ではなく、現在の所有者です。',
-    back:'このユーザー名は投稿時のウォレットに戻っています。現在は、その所有者が再びユーザー名の取り分を出金できます。',
+    back:'このユーザー名は、ほかの所有者を経て投稿時のウォレットに戻っています（所有者の代数は変わっています）。現在は、その所有者が再びユーザー名の取り分を出金できます。',
     returned:'このユーザー名は投稿時のウォレットに戻っています（所有者の代数は変わっています）。',
     noPool:'支払者のユーザー名を除くと、対象となるステーキングがありません。直接の支払いを含め、操作全体を実行できません。CAW は引かれていません。',
     activity:'アクティビティ',savedAction:'保存済みの操作または承認',recheck:'取引結果を再確認',followingLink:'フォロー中 ↗',
@@ -122,7 +122,10 @@ export function authorLines(label,{original:o,payment:p}){
       !period(o.epoch)||!period(p.targetEpoch)||BigInt(o.epoch)>BigInt(p.targetEpoch))
     throw Error(label.changedReview);
   const moved=o.writer.toLowerCase()!==p.recipient.toLowerCase();
-  if(moved&&o.epoch===p.targetEpoch)throw Error(label.changedReview);
+  // CawUsernameRegistration._update increments only when from and to
+  // differ. One ownership change cannot end at the starting address.
+  const changes=BigInt(p.targetEpoch)-BigInt(o.epoch);
+  if(moved?changes===0n:changes===1n)throw Error(label.changedReview);
   const line=label.writer+' '+o.writer+' · '+label.epoch+' '+o.epoch;
   return o.epoch===p.targetEpoch?[line]:[line,moved?label.changed:label.returned];
 }
