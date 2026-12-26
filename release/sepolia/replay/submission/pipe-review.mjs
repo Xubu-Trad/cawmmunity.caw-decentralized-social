@@ -110,7 +110,7 @@ export function exercise(read,recent=null){
   }
   return {summary,scenarios,trials};
 }
-function localOutput(path){
+export function readLog(path,decode=decodeReport){
   const fd=openSync(path,constants.O_RDONLY|constants.O_NONBLOCK|constants.O_NOFOLLOW);
   try{
     const info=fstatSync(fd);
@@ -124,14 +124,14 @@ function localOutput(path){
     }
     const after=fstatSync(fd);
     assert(after.size===info.size&&after.mtimeMs===info.mtimeMs);
-    return decodeReport(bytes);
+    return decode(bytes);
   }finally{closeSync(fd)}
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   try{
     const [file,num,...extra]=process.argv.slice(2);
     assert(!extra.length);
-    const report=file&&file!=='-'?localOutput(file):null;
+    const report=file&&file!=='-'?readLog(file):null;
     const {summary,scenarios}=exercise(n=>readFileSync(new URL('./'+n,import.meta.url)),report);
     const rows=num?scenarios.filter(s=>String(s.i)===num):[];
     assert(!num||rows.length===8);
