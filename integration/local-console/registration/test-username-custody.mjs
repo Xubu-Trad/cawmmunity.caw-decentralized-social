@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createLocalRpc} from '../local-rpc.mjs';
-import {readUsernameCustody} from './read-username-custody.mjs';
+import {readUsernameCustody,usernameAction} from './read-username-custody.mjs';
 
 const rpc = createLocalRpc(process.argv[2]);
 const dir = new URL('./samples/signed-receiver-feed/',import.meta.url);
@@ -9,6 +9,15 @@ const trust = {file:new URL('checkpoint.json',dir).pathname,allowedSigners:new U
 const read = endpoint => readUsernameCustody(endpoint,'reader01','0x28',trust);
 const expected = JSON.parse(readFileSync(new URL('username-custody.json',dir)));
 assert.deepEqual(await read(rpc),expected);
+const mint = expected.history[0];
+assert.equal(mint.outerSigner,mint.to);
+assert.equal(mint.payment.caw,'1000000.0');
+const mintBytes = await rpc('eth_getRawTransactionByHash',[mint.tx]);
+const mintArgs = {from:mint.from,to:mint.to};
+const stripped = {txBytes:mintBytes,transactionHash:mint.tx,receiptLogs:[]};
+assert.throws(() => usernameAction(expected.name,stripped,mintArgs), /registration payment/);
+assert.throws(() => usernameAction(expected.name,stripped,{...mintArgs,to:expected.owner}), /recipient differs/);
+assert.throws(() => usernameAction(expected.name,{...stripped,transactionHash:expected.history[2].tx},mintArgs), /signed registry transaction/);
 const withdrawal = expected.history.at(-1);
 assert.equal(withdrawal.kind,'Withdrawn');
 assert.equal(withdrawal.amount,'900.0');

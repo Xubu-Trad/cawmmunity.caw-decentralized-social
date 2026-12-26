@@ -9,12 +9,36 @@ import {verifyRuntime} from './verify-runtime.mjs';
 import {createLocalRpc} from '../local-rpc.mjs';
 
 const {contracts} = JSON.parse(readFileSync(new URL('./disposable-runtime.json', import.meta.url)));
-const nft = new Interface(['event Transfer(address indexed from,address indexed to,uint256 indexed tokenId)']);
+const nft = new Interface(['event Transfer(address indexed from,address indexed to,uint256 indexed tokenId)','function register(string)','function transferFrom(address,address,uint256)']);
 const token = new Interface(['event Transfer(address indexed from,address indexed to,uint256 amount)']);
 const vault = new Interface([
   ...['Deposited','Withdrawn'].map(n => 'event '+n+'(uint256 indexed accountId,address indexed owner,uint256 amount,uint256 credit,uint256 epoch)'),
   'function deposit(uint256,uint256,uint256)', 'function withdraw(uint256,uint256,uint256)',
 ]);
+
+const registrationSink = '0xdEAD000000000000000042069420694206942069';
+
+export function usernameAction(name, log, args) {
+  const tx = Transaction.from(log.txBytes);
+  if (tx.chainId !== 1337n || tx.hash !== log.transactionHash || !tx.from)
+    throw Error('Invalid signed registry transaction.');
+  const evidence = {outerSigner:tx.from, action:'receipt-only'};
+  if (tx.to !== contracts.registry.address) return evidence;
+  if (args.from === ZeroAddress && tx.data === nft.encodeFunctionData('register',[name])) {
+    if (args.to !== tx.from) throw Error('Registration recipient differs from signer.');
+    const payments = log.receiptLogs
+      .filter(([address,topics]) => address === contracts.token.address.toLowerCase() &&
+        topics[0] === token.getEvent('Transfer').topicHash)
+      .map(([,topics,data]) => token.parseLog({topics,data}).args)
+      .filter(move => move.from === tx.from && move.to === registrationSink);
+    if (payments.length !== 1 || payments[0].amount <= 0n)
+      throw Error('Expected one registration payment from signer to candidate sink.');
+    return {...evidence,action:'register',payment:{from:tx.from,to:registrationSink,caw:formatEther(payments[0].amount)}};
+  }
+  if (tx.data === nft.encodeFunctionData('transferFrom',[args.from,args.to,args.tokenId]))
+    return {...evidence,action:'transferFrom'};
+  return evidence;
+}
 
 export async function readUsernameCustody(rpc, name, height, trust) {
   if (!/^[a-z0-9]+$/.test(name)) throw Error('Expected a registered username.');
@@ -27,7 +51,7 @@ export async function readUsernameCustody(rpc, name, height, trust) {
     const transfer = kind === 'Transfer';
     const abi = transfer ? nft : vault;
     const address = transfer ? contracts.registry.address : contracts.vault.address;
-    for await (const log of completeFeedLogs(rpc,head,address,abi.getEvent(kind).topicHash,kind,!transfer)) {
+    for await (const log of completeFeedLogs(rpc,head,address,abi.getEvent(kind).topicHash,kind,true)) {
       const args = abi.parseLog(log).args;
       if ((transfer ? args.tokenId : args.accountId) === account) records.push({kind,log,args});
     }
@@ -41,7 +65,7 @@ export async function readUsernameCustody(rpc, name, height, trust) {
       if (args.from !== owner) throw Error('NFT ownership history disagrees.');
       if (owner !== args.to) epoch++;
       owner = args.to;
-      history.push({...entry,from:args.from,to:owner,epoch:String(epoch)});
+      history.push({...entry,from:args.from,to:owner,epoch:String(epoch),...usernameAction(name,log,args)});
       continue;
     }
     const deposit = kind === 'Deposited';
