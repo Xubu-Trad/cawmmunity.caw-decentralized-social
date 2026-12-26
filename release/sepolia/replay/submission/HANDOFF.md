@@ -1,5 +1,7 @@
 # When the first service goes quiet
 
+[Reproduce the two-carrier wallet cases](WALLET-PIPES.md) · A separate cost and timing check covers 14 ordinary, contract and delegated attempts. The native exercise is pending.
+
 A person who lost a response knows which request they reviewed. They cannot yet know when a block included it or which payer won. The [new reader](handoff.mjs) starts from that exact transaction. The [earlier reader](INCLUSION.md) studies one already selected outcome.
 
 ## Try it without a node

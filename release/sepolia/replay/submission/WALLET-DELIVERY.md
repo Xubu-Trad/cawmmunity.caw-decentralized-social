@@ -20,7 +20,7 @@ An address can stay the same while its permissions change. During E01-06a a dele
 
 The E-01 program in this archive has an exclusive deadline. Other trials can use a different rule. Every first inclusion cost gas, even the failures. Every revert left the three application accounts unchanged. The 56 identical repeats all stopped at the native nonce check. Reissuing the same action from a different payer can still spend gas. See [the interruption test](CARRIER.md).
 
-Example at index 22, in local units. The three accounts started with a 1 to 2 split across the eligible stake. The sender of the post paid 5,000 trial CAW. IDs 2 and 3 gained 1,666,666,666,666,666,666,666 and 3,333,333,333,333,333,333,333 base units. One base unit remained. The transaction used 171,504 gas. The [table](wallet-delivery.local.json) separates this native charge and its cap from the CAW debit and gives the exact payer, before and after credit and the two recipients' amounts. These amounts describe a test fixture. The community has not approved this schedule.
+Example at index 22, in local units. The three accounts started with a 1 to 2 split across the eligible stake. Name 1 paid 5,000 trial CAW. The same address held name 2. A separate address paid network gas. [Compare the separate effects by address](WALLET-PIPES.md). IDs 2 and 3 gained 1,666,666,666,666,666,666,666 and 3,333,333,333,333,333,333,333 base units. One base unit remained. The transaction used 171,504 gas. The [table](wallet-delivery.local.json) separates this native charge and its cap from the CAW debit and gives the exact payer, before and after credit and the two recipients' amounts. These amounts describe a test fixture. The community has not approved this schedule.
 
 ## What a retry can tell the user
 
