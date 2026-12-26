@@ -8,6 +8,7 @@ import {reopenIntervals} from './segments.mjs';
 import {pin,distinct} from './custody-visit.mjs';
 import {context,audit,mine,restoredHashes,disclosed,recordPin,same} from './range-pair.mjs';
 import {project} from './reading-model.mjs';
+import {mixedReceipt,confirm} from './replacement-core.mjs';
 
 const label='caw/mixed-source/1';
 const fingerprint=(...v)=>digest([label,...v]);
@@ -100,17 +101,30 @@ export function mixed({mode,revision,who,points,latest,expected,ordinary,origina
     eligibleForWitness:false,publicFinality:false,transactionReplay:false,signingEnabled:false,release:false};
   // Selection is a callback. Even a mistimed challenge must fail before
   // reading a spelling. Only masked commitments leave this station at hold.
+  function reconstruct(challenge,select){
+    const one=byName(select());
+    need(one.changes.some(bracket),'selected name needs a funded handoff');
+    const view=project(book,one,binding);
+    const base=restoredHashes(challenge,book,one);
+    const matched={...base,activity:fingerprint('social',challenge,itinerary,check,base.activity,view)};
+    return {view,matched};
+  }
   function hold(rows,challenge,ready,select,mask){
     audit(rows,plan,challenge,'challenge');
     const position=mine(rows,ready);
     need(ready.arrival.who===who&&'ab'[position]===who,'wrong holder');
     distinct([challenge,ready.check,mask,seal]);
-    const one=byName(select());
-    need(one.changes.some(bracket),'selected name needs a funded handoff');
-    const view=project(book,one,binding);
-    const base=restoredHashes(recordPin(rows[3]),book,one);
-    const matched={...base,activity:fingerprint('social',challenge,itinerary,check,base.activity,view)};
-    return disclosed(ready,challenge,matched,mask);
+    return disclosed(ready,challenge,reconstruct(challenge,select).matched,mask);
   }
-  return {plan,seal,summary,hold};
+  // The replacement has ordinary files and independent private digests.
+  // No original machine, log, opening, answer or account JSON enters here.
+  function restore(pins,tickets,saved,select){
+    const x={mode,revision,height:end,round,reference:latest,itinerary,pins};
+    distinct([saved,receiptPin,expected,plan,seal]);
+    need(mixedReceipt(x,tickets)===saved,'changed retained comparison');
+    const {view,matched}=reconstruct(pins[3],select);
+    confirm(x,tickets,matched);
+    return {...view,reopenedComparison:true,reopenedPractice:mode==='mixed-practice'};
+  }
+  return {plan,seal,summary,hold,restore};
 }

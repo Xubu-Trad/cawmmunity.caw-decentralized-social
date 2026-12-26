@@ -12,7 +12,9 @@ import {settings,openParts,encode,pin,put,one,privateDir} from './range-reader.m
 import {manifest,mixed} from './mixed-reader.mjs';
 import {levelsOf,different,exact} from './segment-files.mjs';
 import {bootDigest} from './range-session.mjs';
-import {attend,reopen,audit,mine,reveal,same,fields} from './range-pair.mjs';
+import {attend,reopen,audit,mine,reveal,same,fields,stages,asymmetric} from './range-pair.mjs';
+import {issue,corroborate,mixedReceipt} from './replacement-core.mjs';
+import {render} from './reading.mjs';
 
 const random=()=>randomBytes(32).toString('hex');
 const boot=()=>bootDigest(readFileSync('/proc/sys/kernel/random/boot_id','utf8'));
@@ -39,6 +41,37 @@ function route(levels,points){
   }));
 }
 
+function group(folder,names){
+  exact(folder,names.map(k=>k+'.pin'));
+  return names.map(k=>pin(join(folder,k+'.pin')));
+}
+function answers(folder){
+  const [witness,a,b]=group(folder,['witness','a','b']);
+  return {witness,a,b};
+}
+// Prepare these private checks after comparison. Use a different copy
+// of the six pins and a separate source for each of the three tickets.
+function ticket(levels,points,last,mode,revision,role,agreed,six,...more){
+  need(asymmetric(mode)&&['a','b','witness','bundle'].includes(role)&&
+    more.length===('ab'.includes(role)?3:2),'ticket operation');
+  different([points,last,agreed,six,...more]);
+  const files=()=>{
+    const list=route(levels,points),reference=pin(last),itinerary=pin(agreed);
+    need(manifest(list,reference)===itinerary,'different comparison');
+    const {settings,round}=list.at(-1);
+    return {mode,revision,height:settings.end,round,reference,itinerary,pins:group(six,stages)};
+  };
+  const value=x=>role==='witness'?issue(x,read(more[0])):role==='bundle'?
+    mixedReceipt(x,answers(more[0])):corroborate(x,read(more[1]),role,read(more[0]));
+  const x=files(),saved=value(x),out=more.at(-1);
+  isolate();
+  need(same(x,files())&&saved===value(x),'ticket inputs changed');
+  put(out,Buffer.from(saved+'\n'));
+  need(pin(out)===saved,'ticket readback');
+  return {scope:'PRIVATE_MIXED_COMPARISON_ONLY',event:'ticket',role,
+    independentCustody:false,builderOutageProved:false,selectedNameRequested:false,release:false};
+}
+
 export function station(args){
   process.umask(0o077);
   isolate();
@@ -54,13 +87,15 @@ export function station(args){
     need(pin(output)===id,'observer write failed');
     return {scope:'LOCAL_STOP_LIST_ONLY',stops:list.length,authenticatedOrigin:false,release:false};
   }
+  if(step==='ticket')return ticket(levels,points,last,...more);
   const [mode,revision,who,agreed,folder,record,retained,dir,...log]=more;
   const started=['arrive','restart','hold','open','check'].indexOf(step);
-  need(started>=0&&log.length===(started>=2?2:0)&&['a','b'].includes(who),'holder operation');
+  const cold=step==='restore';
+  need((cold||started>=0)&&log.length===(cold?3:started>=2?2:0)&&['a','b'].includes(who),'holder operation');
   different([points,last,agreed,folder,record,retained,dir,...log]);
   const planFiles=['private.json','arrival.json','ready.json','commit.private.json',
     'sealed.json','opening.json'];
-  const inventory=()=>exact(dir,planFiles.slice(0,[0,2,3,5,6][started]));
+  const inventory=()=>exact(dir,planFiles.slice(0,cold?0:[0,2,3,5,6][started]));
   inventory();
   const entries=route(levels,points);
   const latest=pin(last),expected=pin(agreed),receiptPin=pin(retained);
@@ -76,8 +111,9 @@ export function station(args){
       need(size<=64<<20,'interval budget');
     }
   }
+  const originalReceipt=one(record,8192);
   const account=mixed({mode,revision,who,points:entries,latest,expected,
-    ordinary,original:one(record,8192),receiptPin});
+    ordinary,original:originalReceipt,receiptPin});
   const {plan,seal,summary}=account;
   const now=boot(),path=k=>join(dir,k);
   const unchanged=()=>{
@@ -86,6 +122,20 @@ export function station(args){
       pin(agreed)===expected&&manifest(route(levels,points),latest)===expected,'station inputs changed');
   };
   const outcome={...summary,event:step};
+  if(cold){
+    const outside=()=>[group(log[0],stages),answers(log[1]),pin(log[2])];
+    const values=outside();
+    const journal=account.restore(...values,selection);
+    const html=render(journal);
+    unchanged();
+    need(same(values,outside())&&one(record,8192).equals(originalReceipt),
+      'recovery inputs changed');
+    need(html.length<=2<<20,'output budget');
+    const page=path('private.html');
+    put(page,html);
+    need(one(page,2<<20).equals(html),'private reading readback');
+    return {...outcome,selectedNameRequested:true,compared:true,signingAuthorityRecovered:false};
+  }
   if(step==='arrive'){
     const secret=random(),arrival=attend(plan,who,seal,secret,now);
     unchanged();

@@ -1,5 +1,7 @@
 # A full copy and an interval copy in the same recovery
 
+[Try restoring after losing both stations](MIXED-RETURN.md) using either store on its own, without the prior answers or log.
+
 [Input for A](COLUMNS.md) · [Input for B](SOURCES.md) · [Reader](mixed-reader.mjs) · [Offline station](mixed-station.mjs) · [Witness](range-pair.md) · [Readiness](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103)
 
 **Additional private exercise. External run open.** Two holders may have different answers to “what did you keep before the outage?” A kept all the blocks and receipts with final storage. B has separate runs of blocks with storage proofs at each stop. Neither has to copy the other's archive. Both must reconstruct the same accounts, balances and public activity **at the agreed heights**, then recover the selected name. There is no remote name lookup. Use disposable local records only.

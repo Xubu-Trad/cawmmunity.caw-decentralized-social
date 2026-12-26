@@ -1,5 +1,7 @@
 # Can an ordinary archive recover a funded username?
 
+[Try restoring after losing both stations](MIXED-RETURN.md) using either store on its own, without the prior answers or log.
+
 [Compare a full archive with several disjoint intervals](MIXED.md). Each holder can reopen their original responses and check both sides of a funded name transfer. Keep the reference list outside the archives.
 
 [Do different people have the blocks, receipts and final proofs?](COLUMNS.md) Each source can leave before the next is available. Keep just the completed five files and separate inputs for the offline restore. This route checks terminal state only.

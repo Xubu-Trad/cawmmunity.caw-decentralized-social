@@ -8,9 +8,9 @@ import {project} from './reading-model.mjs';
 
 function planFor(x){
   const {mode,revision,height,round,reference,pins}=x;
-  const plan=context(mode,revision,height,round,reference);
+  const plan=context(mode,revision,height,round,reference,x.itinerary);
   need(Array.isArray(pins)&&pins.length===stages.length,'all six witness records');
-  distinct([plan,round,reference,...pins]);
+  distinct([plan,round,reference,...(x.itinerary?[x.itinerary]:[]),...pins]);
   return plan;
 }
 function ticket(x,result,side){
@@ -46,6 +46,20 @@ export function checkSources(x,expected){
   distinct([planFor(x),x.reference,x.round,...x.pins,...Object.values(expected)]);
 }
 
+// For unlike stores, preserve a digest of these nine independently
+// delivered values *before* decommissioning the stations. This is only
+// a consistency check. No ticket names a signer or gives access.
+export function mixedReceipt(x,expected){
+  need(x.mode==='mixed-practice'||x.mode==='mixed-reopened','mixed stations only');
+  checkSources(x,expected);
+  return digest('reopen-mixed/1',planFor(x),x.pins,expected);
+}
+
+export function confirm(x,expected,result){
+  checkSources(x,expected);
+  need(Object.entries(expected).every(([side,p])=>p===ticket(x,result,side)),'recovered comparison disagrees');
+}
+
 // These objects must come from a fresh full replay and a second
 // name-specific replay. Never consume old exported account or view JSON.
 export function restoredJournal(x,expected,book,local,binding){
@@ -62,7 +76,7 @@ export function restoredJournal(x,expected,book,local,binding){
       'missing either storage point');
   }else need(r.checkedStorageHeights===undefined,'additional storage claim');
   const result=restoredHashes(x.pins[3],book,local);
-  need(Object.entries(expected).every(([side,pin])=>pin===ticket(x,result,side)),'recovered comparison disagrees');
+  confirm(x,expected,result);
   const view=project(book,local,binding);
   return {...view,reopenedComparison:true,reopenedPractice:policy.practice};
 }

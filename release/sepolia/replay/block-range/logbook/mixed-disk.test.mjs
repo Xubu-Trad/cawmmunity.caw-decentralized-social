@@ -82,6 +82,37 @@ async function play(root){
   await witness('compare',...stage('freeze'),...entries('opening'));
   assert.ok(both('check',stage('compare')).every(x=>x.compared));
   run(cmd,['check',...args('b'),stage('compare')[0],stage('freeze')[1]],'',true);
+  // Each of the nine values is copied independently in the real procedure.
+  const six=dir('six'),cards=dir('three');
+  for(const step of ['arrive','ready','outage','challenge','freeze','compare'])
+    put(join(six,step+'.pin'),readFileSync(stage(step)[1]));
+  const ticket=(party,...paths)=>['ticket',levels,points,latest,mode,revision,party,agreed,six,...paths];
+  const opening=entries('opening'),frozen=stage('freeze')[0];
+  const final=stage('compare')[0],saved=path('closed.pin');
+  run(cmd,ticket('witness',frozen,path('no-early')),'',true);
+  run(cmd,ticket('b',frozen,opening[0],path('no-switch')),'',true);
+  run(cmd,ticket('witness',final,join(cards,'witness.pin')));
+  for(const [i,party] of ['a','b'].entries())
+    run(cmd,ticket(party,frozen,opening[i],join(cards,party+'.pin')));
+  run(cmd,ticket('bundle',cards,saved));
+  const opened=[];
+  for(const party of ['a','b']){
+    // No credentials, earlier station, witness history or opening.
+    const fresh=dir('empty-'+party);
+    const cold=['restore',...args(party).with(10,fresh),six,cards,saved];
+    const file=join(fresh,'private.html');
+    run(cmd,cold.with(-1,stop),request,true);
+    run(cmd,cold,'fern\n',true);
+    assert.ok(!existsSync(file));
+    const result=run(cmd,cold,request);
+    assert.ok(result.compared&&result.selectedNameRequested&&!result.signingAuthorityRecovered);
+    const page=readFileSync(file,'utf8');
+    assert.match(page,/Recovered Journal/);
+    opened.push(page);
+    run(cmd,cold,request,true);
+    assert.equal(readFileSync(file,'utf8'),page);
+  }
+  assert.equal(opened[0],opened[1]);
   for(const f of ['arrival','ready','sealed','opening'])
     for(const p of entries(f))assert.doesNotMatch(readFileSync(p,'utf8'),/mist|fern|0x|posts|image:|rewards/i);
 }

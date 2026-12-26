@@ -8,6 +8,8 @@ import {retainIntervals,reopenIntervals} from './segments.mjs';
 import {bytes,encode,rebuild} from './range-reader.mjs';
 import {mixed,manifest} from './mixed-reader.mjs';
 import {project} from './reading-model.mjs';
+import {issue,corroborate,mixedReceipt} from './replacement-core.mjs';
+import {render} from './reading.mjs';
 import {attend,reopen,stage,reveal,profile,audit,context,recordPin,Difference,disclosed} from './range-pair.mjs';
 
 const h=i=>i.toString(16).padStart(64,'0');
@@ -168,4 +170,82 @@ test('only two valid frozen openings can produce a private mismatch category',()
     }
     assert.equal(list.length,5);
   }
+});
+
+function retain(){
+  const {log,list,ready,answer}=room(stores);
+  const locked=[0,1].map(i=>answer(i,()=>'mist'));
+  log(locked.map(v=>v.held));
+  const openings=locked.map((v,i)=>reveal(list,ready[i],v));
+  const frozen=list.slice();
+  log(openings);
+  const pins=list.map(recordPin);
+  const x={mode:a.mode,revision,height:17,round:a.points.at(-1).round,
+    reference:a.latest,itinerary:a.expected,pins};
+  const tickets={witness:issue(x,list),a:corroborate(x,openings[0],'a',frozen),
+    b:corroborate(x,openings[1],'b',frozen)};
+  return {x,tickets,saved:mixedReceipt(x,tickets),list,openings};
+}
+
+test('fresh readers match the three earlier records without a directory, old opening or converted archive',()=>{
+  const {x:{pins},tickets,saved}=retain();
+  let selections=0;
+  const pages=configure().map(cfg=>mixed(cfg).restore(pins,tickets,saved,()=>{
+    selections++;
+    return 'mist';
+  }));
+  assert.equal(selections,2);
+  assert.deepEqual(pages[0],pages[1]);
+  const page=pages[0],e=page.actions.find(s=>s.kind==='recaw'),row=page.posts.find(r=>r.id===e.post);
+  assert.equal(page.reopenedComparison,true);
+  assert.equal(page.reopenedPractice,true);
+  assert.equal(page.linked,false);
+  assert.equal(row.currentHolder,page.owner);
+  assert.equal(e.recipientNow,page.owner);
+  assert.equal(new Set([row.originalWriter,e.recipientAtAction,page.owner]).size,3);
+  assert.ok(row.body.length&&row.photo);
+  assert.equal(e.charge,(4000n*10n**18n).toString());
+  assert.equal(e.direct,e.pool);
+  const html=render(page).toString('utf8');
+  assert.match(html,/connect-src 'none'/);
+  const encoded=html.match(/<template id="view">([A-Za-z0-9+/=]+)<\/template>/)[1];
+  assert.deepEqual(JSON.parse(Buffer.from(encoded,'base64').toString('utf8')),page);
+  for(const value of [...pins,...Object.values(tickets),saved]){
+    assert.ok(!html.includes(value)&&!JSON.stringify(page).includes(value));
+  }
+});
+
+test('every private ticket, every external event and the retained bundle are required before a name',()=>{
+  const {x,tickets,saved,list,openings}=retain();
+  let reads=0;
+  const spy=()=>{reads++;return 'mist'};
+  for(const {restore} of stores){
+    for(let i=0;i<6;i++){
+      const pins=x.pins.with(i,h(1000+i));
+      assert.throws(()=>issue({...x,pins},list));
+      assert.throws(()=>restore(pins,tickets,saved,spy));
+    }
+    for(const role of Object.keys(tickets)){
+      const altered={...tickets,[role]:h(4001)};
+      assert.throws(()=>restore(x.pins,altered,saved,spy));
+      delete altered[role];
+      assert.throws(()=>restore(x.pins,altered,saved,spy));
+    }
+    assert.throws(()=>restore(x.pins,tickets,h(2026),spy));
+    assert.throws(()=>restore(x.pins.slice(0,5),tickets,saved,spy));
+    assert.throws(()=>restore(x.pins,{...tickets,a:tickets.b,b:tickets.a},saved,spy));
+  }
+  assert.equal(reads,0);
+  const frozen=list.slice(0,5);
+  assert.throws(()=>issue(x,frozen));
+  assert.throws(()=>corroborate(x,openings[1],'a',frozen));
+  assert.throws(()=>corroborate(x,openings[0],'a',list));
+  assert.throws(()=>mixedReceipt({...x,mode:'practice'},tickets));
+  // A consistently re-written checksum is not an answer to a replay.
+  for(const role of Object.keys(tickets)){
+    const altered={...tickets,[role]:h(6001)};
+    assert.throws(()=>stores[0].restore(x.pins,altered,mixedReceipt(x,altered),spy),/disagrees/);
+  }
+  assert.equal(reads,3);
+  assert.throws(()=>stores[1].restore(x.pins,tickets,saved,()=>'fern'),/funded handoff/);
 });
