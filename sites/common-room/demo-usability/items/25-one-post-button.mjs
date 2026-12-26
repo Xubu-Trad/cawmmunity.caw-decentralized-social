@@ -31,6 +31,6 @@ export default {
   ],
   append: [{
     file: 'reading.css',
-    text: '#main .live-grid:has(.compose-slot .lf-pen) .reading-column > .guest > details.lf-sign,#main .live-grid:has(.compose-slot .lf-pen) .reading-column details.lf-sign:not(dialog details){display:none!important}',
+    text: '#main .live-grid:has(.compose-slot .lf-pen) .reading-column > .guest > details.lf-sign,#main .live-grid:has(.compose-slot .lf-pen) .reading-column details.lf-sign:not(dialog details){display:none!important}\n#main .reader .reading-column > .leaf-search{margin-block-end:.8rem!important}',
   }],
 };
