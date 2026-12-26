@@ -32,7 +32,7 @@ function write(path,obj){
   put(path,encode(obj));
   need(same(read(path),obj),'private packet readback');
 }
-function route(levels,points){
+export function route(levels,points){
   const cuts=levelsOf(levels);
   exact(points,['parent','roles.json',...cuts.flatMap(n=>[n+'.round',n+'.ref'])]);
   return cuts.map(n=>({

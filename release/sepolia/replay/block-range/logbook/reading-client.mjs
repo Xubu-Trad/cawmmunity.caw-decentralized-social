@@ -354,6 +354,12 @@ export function paint(journalJPEG){
     byId('limit').textContent=(data.practice?t('Reconstructed practice history. ','再構成した練習用履歴です。 '):'')+
       t('Read only. No public finality, recovered keys or spending. Keep this file private.',
         '閲覧専用。公開網での確定や鍵の復元、送金はできません。ファイルは非公開で保管してください。翻訳は暫定版です。');
+    if(data.jointRecovery===true&&!past){
+      byId('heading').textContent=t('Joint reconstruction','共同で復元した記録');
+      byId('gap').textContent=t('Two damaged copies were needed. Neither copy established the full result separately.',
+        '破損した2つの資料を組み合わせて復元しました。片方だけではすべてを確認できません。');
+      byId('gap').hidden=false;
+    }
     if(data.reopenedComparison===true&&!past){
       byId('limit').textContent+=' '+(data.reopenedPractice?t('Practice comparison. ','練習用の照合です。 '):'')+
         t('Matches both recorded answers. Separate custody remains unverified.',

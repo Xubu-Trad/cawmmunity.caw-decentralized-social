@@ -5,43 +5,7 @@ import assert from 'node:assert/strict';
 import {pieces} from './segment-control.mjs';
 import {encode,bytes} from './range-reader.mjs';
 import {retainIntervals,reopenIntervals} from './segments.mjs';
-import {paint} from './reading-client.mjs';
-import {journalJPEG} from '../../../../../integration/local-console/registration/post-media.mjs';
-
-function reader(view,fn){
-  const nodes=new Map(),listeners={};
-  class Element {
-    children=[];attrs={};events={};value='';
-    constructor(tag){this.tag=tag}
-    set id(key){this.key=key;nodes.set(key,this)}
-    set textContent(text){this.children=[String(text)]}
-    get textContent(){return this.children.map(e=>typeof e==='string'?e:e.textContent).join(' ')}
-    append(...entries){this.children.push(...entries)}
-    replaceChildren(...entries){this.children=entries}
-    setAttribute(k,v){this.attrs[k]=v}
-    addEventListener(k,f){this.events[k]=f}
-    remove(){nodes.delete(this.key)}
-    focus(){this.focused=true}
-  }
-  const by=key=>nodes.get(key);
-  for(const k of ['scope','heading','locale','limit','view','record','pictures','list','found','tools','find'])
-    new Element('div').id=k;
-  by('view').content={textContent:encode(view).toString('base64')};
-  const documentValue={documentElement:{},getElementById:by,createElement:k=>new Element(k)};
-  assert.equal(typeof globalThis.document,'undefined');
-  assert.equal(typeof globalThis.window,'undefined');
-  globalThis.document=documentValue;
-  globalThis.window={addEventListener:(k,f)=>{listeners[k]=f}};
-  try{
-    paint(journalJPEG);
-    assert.equal(by('view'),undefined);
-    fn(by,s=>by(s).events.click(),key=>{by('find').value=key;by('find').events.input({target:by('find')})});
-    listeners.pagehide();
-  }finally{
-    delete globalThis.document;
-    delete globalThis.window;
-  }
-}
+import {reader} from './reading-control.mjs';
 
 test('two local views, three parties, exact charges and no fallback to a different post',()=>{
   const lots=pieces(),latest=lots.at(-1).reference;

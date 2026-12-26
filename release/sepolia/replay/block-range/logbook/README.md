@@ -1,5 +1,7 @@
 # Can an ordinary archive recover a funded username?
 
+[Two damaged copies](JOINT.md) can sometimes recover the same funded history together. In the local example one lost its terminal proofs and the other lost the block and receipts for the second transfer. **Keep the solo failures.** A combined result cannot qualify as independent custody.
+
 [Try restoring after losing both stations](MIXED-RETURN.md) using either store on its own, without the prior answers or log.
 
 [Compare a full archive with several disjoint intervals](MIXED.md). Each holder can reopen their original responses and check both sides of a funded name transfer. Keep the reference list outside the archives.

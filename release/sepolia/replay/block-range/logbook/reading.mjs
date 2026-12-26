@@ -16,6 +16,9 @@ const digest=s=>"'sha256-"+createHash('sha256').update(s).digest('base64')+"'";
 export function render(view){
   const past=view.schema==='caw/past-reading/1';
   need(past?view.scope==='PAST_ONLY_INCOMPLETE':view.schema==='caw/private-reading/1','private page type');
+  const joint=view.jointRecovery===true;
+  need(!joint||(!past&&!view.reopenedComparison&&!view.linked),'different evidence classes');
+  const label=past?'Incomplete history':joint?'Joint reconstruction':'Recovered Journal';
   const script='const maxBytes='+maxBytes+';('+paint.toString()+')('+journalJPEG.toString()+');';
   const css=readFileSync(new URL('./reading.css',import.meta.url),'utf8');
   need(!/<\/script/i.test(script)&&!/<\/style/i.test(css),'reviewed static code');
@@ -28,7 +31,7 @@ export function render(view){
 <meta http-equiv="Content-Security-Policy" content="${policy}">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${past?'Incomplete history':'Recovered Journal'} · Community.CAW</title><style>${css}</style></head>
+<title>${label} · Community.CAW</title><style>${css}</style></head>
 <body><div class="shell">
 <div class="top"><div class="brand">
 <svg viewBox="0 0 100 100" aria-hidden="true" fill="currentColor">
@@ -37,9 +40,9 @@ export function render(view){
 <use href="#bird" transform="rotate(120 50 50)"/><use href="#bird" transform="rotate(240 50 50)"/></svg>
 cawmmunity.caw</div><button id="locale" type="button">日本語</button></div>
 <div class="title"><span id="scope" class="over"></span>
-<h1 id="heading" tabindex="-1">${past?'Incomplete history':'Recovered Journal'}</h1><p id="limit" class="muted"></p></div>
+<h1 id="heading" tabindex="-1">${label}</h1><p id="limit" class="muted"></p></div>
 <noscript>Open offline with scripts enabled to read the private copy.</noscript>
-<p class="gap" id="gap" role="note"${past?'':' hidden'}>${past?'Earlier posts only. Current holder and balance unknown. / 過去の投稿のみ。現在の保有者と残高は不明です。':''}</p>
+<p class="gap" id="gap" role="note"${past||joint?'':' hidden'}>${joint?'Two damaged copies were needed. / 2つの資料を組み合わせて復元しました。':past?'Earlier posts only. Current holder and balance unknown. / 過去の投稿のみ。現在の保有者と残高は不明です。':''}</p>
 <main><aside id="record"></aside><section>
 <div class="bar"><nav id="tools"></nav><span id="found" role="status"></span></div>
 <input type="search" id="find" maxlength="512" autocomplete="off" spellcheck="false" autocapitalize="none">
