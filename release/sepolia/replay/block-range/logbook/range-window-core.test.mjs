@@ -162,3 +162,27 @@ test('a chain number, reported hash or concurrent service is insufficient',async
   }
   assert.equal(rows.length,0);
 });
+
+test('exact clock edges and one millisecond beyond, without retrying a listener',async()=>{
+  // One independent simulated observation per case. Never write or reuse an attempt.
+  const s=await station();await s.live();
+  const {x,rows,held,read}=s,prior=rows.at(-1),tolerance=2*x.error;
+  for(const [gap,offset,internal,allowed,visits] of [
+    [tolerance,0,0,false,0],[tolerance+1,0,0,true,2],
+    [150,tolerance,0,true,2],[150,tolerance+1,0,false,2],
+    [150,-tolerance,0,true,2],[150,-tolerance-1,0,false,2],
+    [150,0,tolerance,true,2],[150,0,tolerance+1,false,2],
+    [150,0,-tolerance,true,2],[150,0,-tolerance-1,false,2],
+  ]){
+    let samples=0,calls=0;
+    const clock=()=>{
+      const d=samples++===0?0:100;
+      return {begin:prior.end+gap+d,tick:prior.tock+gap+d+offset+(d?internal:0)};
+    };
+    const op=sample(x,'closed',rows,held,{clock,read,refused:()=>{calls++;return 'ECONNREFUSED'}});
+    if(allowed)assert.equal((await op).row.phase,'closed');
+    else await assert.rejects(op,/wait for local uncertainty|overlap, pause or clock jump|unstable clock/);
+    assert.equal(calls,visits);assert.equal(samples,visits===0?1:2);
+  }
+  assert.equal(rows.length,2);
+});
