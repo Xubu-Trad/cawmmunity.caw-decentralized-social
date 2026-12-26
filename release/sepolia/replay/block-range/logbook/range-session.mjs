@@ -70,10 +70,34 @@ function isolated(mode,args,dir,policy){
       report.storagePolicy===(prefix.startsWith('legacy-')?'legacy-zero':'paths')&&
       report.originalComparisonViews===n-4&&report.scope!=='DERIVED_PRACTICE_ONLY','both heights');
   }
-  if(mode==='check')return report;
+  if(mode==='check'||mode==='restore')return report;
   const value=packet(one(join(dir,'private.json'),1<<20),1<<20);
   need(same(value.report,report),'inconsistent private report');
   return value;
+}
+// A replacement machine has none of the prior room's private outputs.
+// First compare a regenerated receipt against the independently kept hash.
+// Only after the full book is checked may the selector read local stdin.
+export function replacement(inputs,dir,mode){
+  need(process.platform==='linux'&&Object.values(networkInterfaces()).flat().every(i=>i.internal),
+    'isolated replacement only');
+  const policy=profile(mode,counter(inputs[0]));
+  need(inputs.length===(policy.linked?10:7),'ordinary inputs');
+  privateDir(dir);
+  need(!readdirSync(dir).length,'fresh replacement directory');
+  const prior=pin(inputs[6]),receipt=join(dir,'recheck','receipt');
+  const result=isolated('restore',inputs,join(dir,'recheck'),policy);
+  const confirm=()=>need(bytes(one(receipt,1024))===prior&&pin(inputs[6])===prior,
+    'receipt not retained before loss');
+  confirm();
+  const args=inputs.with(6,receipt);
+  const book=isolated('all',args,join(dir,'complete'),policy);
+  need(same(result,book.report)&&
+    (policy.practice||result.scope!=='DERIVED_PRACTICE_ONLY'),'missing full book');
+  confirm();
+  const local=isolated('one',args,join(dir,'selected'),policy);
+  confirm();
+  return {book,local};
 }
 function holder(op,mode,rev,who,dir,...args){
   privateDir(dir);

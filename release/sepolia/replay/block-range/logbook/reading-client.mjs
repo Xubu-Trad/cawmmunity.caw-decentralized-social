@@ -238,6 +238,11 @@ export function paint(journalJPEG){
     byId('limit').textContent=(data.practice?t('Reconstructed practice history. ','再構成した練習用履歴です。 '):'')+
       t('Read only. No public finality, recovered keys or spending. Keep this file private.',
         '閲覧専用。公開網での確定や鍵の復元、送金はできません。ファイルは非公開で保管してください。翻訳は暫定版です。');
+    if(data.reopenedComparison===true&&!past){
+      byId('limit').textContent+=' '+(data.reopenedPractice?t('Practice comparison. ','練習用の照合です。 '):'')+
+        t('Matches both recorded answers. Separate custody remains unverified.',
+          '保存された双方の回答と一致しています。独立した保管の確認は済んでいません。');
+    }
     if(data.checked){
       const [a,b]=data.checked;
       byId('limit').textContent+=' '+t('Account proofs at blocks '+a+' and '+b+'.',

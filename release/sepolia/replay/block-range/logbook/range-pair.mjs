@@ -131,6 +131,12 @@ export function answer(rows,ready,book,one,mask){
   need(rows.length===4,'issued challenge required');
   mine(rows,ready);
   const order=recordPin(rows[3]);
+  return disclosed(ready,order,restoredHashes(order,book,one),mask);
+}
+// Same bytes for the first comparison and a clean recovery. The latter
+// has no station secrets, previous opening or first machine's output.
+export function restoredHashes(order,book,one){
+  need(pin(order),'private challenge');
   const a=one.account,t=one.activity;
   const changes=book.changes.filter(c=>c.token===a.tokenId);
   const writers=changes.filter(c=>c.funded&&c.writerAtPriorEpoch&&
@@ -143,10 +149,10 @@ export function answer(rows,ready,book,one,mask){
     t.holderAtView===a.owner&&t.token===a.tokenId&&t.credit===a.Credit&&
     t.stake===a.Stake&&t.earnedDirect===a.Direct&&t.rewards===a.Rewards&&t.pending===a.Pending,
     'account, transfer, original post and balance must agree');
-  return disclosed(ready,order,{
+  return {
     book:hash('full',order,book),account:hash('one',order,one),
     activity:hash('activity',order,t,writers)
-  },mask);
+  };
 }
 export function reveal(rows,ready,local){
   const pos=mine(rows,ready);

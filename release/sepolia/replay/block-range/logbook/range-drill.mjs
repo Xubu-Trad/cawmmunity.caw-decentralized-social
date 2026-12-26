@@ -46,7 +46,7 @@ export function privateStep(args,input='',refuse=false){
   return r;
 }
 
-export async function exercise(sample,go,observer,extraRead,readView){
+export async function exercise(sample,go,observer,extraRead,readView,beforeArrival){
   const mode=extraRead?'linked-practice':'practice';
   const temp=mkdtempDisposableSync(join(tmpdir(),'caw-two-stores-'));
   try{
@@ -96,6 +96,7 @@ export async function exercise(sample,go,observer,extraRead,readView){
           lastStage='separate block capture '+d;
           more[d]=await extraRead.before(h,d,inputs(d));
         }else run(['seal',...inputs(d),h(d,'receipt')]);
+        if(beforeArrival)await beforeArrival(h,d);
         privateStep(holder('arrive',d));
       }
       // A genuine reboot is mandatory in reopened mode. An extra station

@@ -69,11 +69,17 @@ def run(mode, height, parent, programs, round_file, outside, archive, receipt, o
     linked = mode.startswith("linked-")
     if linked:
         mode = mode[7:]
+    # Recreate the old receipt only against its separately kept digest.
+    # No free-standing five-file issuance option inside the room.
+    restoring = mode == "restore"
+    if restoring:
+        command = command[:-7] + "seal"
+        mode = "seal"
     past = mode == "past-page" and not linked and not two
     if past:
         mode = "page"
     need(len(side) == (7 if past else 3 if linked else 0))
-    need(sys.platform == "linux" and (mode in ("check", "all", "one", "page") or (mode == "seal" and (two or linked))))
+    need(sys.platform == "linux" and (mode in ("check", "all", "one", "page") or (mode == "seal" and (two or linked or restoring))))
     os.umask(0o077)
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     box, node = shutil.which("bwrap"), shutil.which("node")
@@ -84,7 +90,17 @@ def run(mode, height, parent, programs, round_file, outside, archive, receipt, o
     for item in parts:
         private(str(source / item))
     inputs = [private(p) for p in (parent, programs, round_file, outside)]
-    if mode == "seal":
+    if restoring:
+        held_pin = private(receipt)
+        need(held_pin not in inputs and source not in held_pin.parents and held_pin.stat().st_size <= 66)
+        expected = held_pin.read_bytes()
+        if expected.endswith(b"\r\n"):
+            expected = expected[:-2]
+        elif expected.endswith(b"\n"):
+            expected = expected[:-1]
+        need(len(expected) == 64 and expected != b"0" * 64 and
+             all(c in b"0123456789abcdef" for c in expected))
+    elif mode == "seal":
         need(receipt == "-")
     else:
         inputs.append(private(receipt))
@@ -157,6 +173,10 @@ def run(mode, height, parent, programs, round_file, outside, archive, receipt, o
     proc = subprocess.run(opts, input=request, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                           timeout=900, check=False, close_fds=True, env={"PATH": "/usr/bin:/bin"})
     need(proc.returncode == (3 if past else 0) and 0 < len(proc.stdout) <= 4096)
+    if restoring:
+        record = private(str(out / "receipt"))
+        need(record.stat().st_size <= 1024)
+        need(hashlib.sha256(record.read_bytes()).hexdigest().encode("ascii") == expected)
     sys.stdout.buffer.write(proc.stdout)
     if past:
         sys.exit(3)

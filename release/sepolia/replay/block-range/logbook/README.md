@@ -1,5 +1,7 @@
 # Can an ordinary archive recover a funded username?
 
+[Lost the reader machine?](REPLACEMENT.md) An optional private check can rebuild both recorded results from the original responses and small separately held values. The ordinary solo reader remains available without a witness.
+
 [Recover privately without a live peer](custody-witness.md#one-surviving-reader) or [compare two holders across an observed outage](custody-witness.md#two-holders-and-a-separate-witness). Both require a separately obtained starting reference. The two original local trials remain under one operator.
 
 [Recover from plain response files with networking off](custody-disk.md). A holder can ask for missing proof groups, finish either local format and reopen without a provider. The [six local comparisons](custody-disk.local.json) do not establish independent custody.

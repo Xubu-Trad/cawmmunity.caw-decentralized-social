@@ -1,5 +1,7 @@
 # Read the recovered Journal offline
 
+[Lost the reader machine?](REPLACEMENT.md) An optional private check can rebuild both recorded results from the original responses and small separately held values. The ordinary solo reader remains available without a witness.
+
 **Missing recent records?** An [explicit earlier view](PAST.md) can read a complete older archive under a later observer record. It leaves current ownership and balance unknown and returns a distinct incomplete status. It never runs as a fallback.
 
 [Recover from the original six files](TWO-PROOFS.md) if both heights were retained. A terminal-only seal cannot replace either storage proof.
