@@ -95,6 +95,12 @@ export function timing(first,later,announced,e){
   assert(first.end+e<announced-e&&announced+e<later.began-e,'announcement time overlaps a collection');
   assert(announced+e<stamp(a.slot)+1800,'announcement was late');
   assert(announced+e<stamp(b.sig),'later signature slot already started at announcement');
+  // A sync committee signs the attested header. signature_slot selects the
+  // signing period but is not itself the signed message. Require the earlier
+  // commitment to precede the attested slot, even within one period.
+  const attested=Number(later.update.data.attested_header.beacon.slot);
+  assert(integer(attested)&&attested>=b.slot&&attested<b.sig&&announced+e<stamp(attested),
+    'attested slot already started or inconsistent');
   assert(b.slot>a.slot&&b.sig>a.sig,'no new signed checkpoint');
   const until=Math.min(stamp(a.slot)+3600,stamp(b.slot)+1800)-e;
   assert(later.end<until,'comparison window closed');

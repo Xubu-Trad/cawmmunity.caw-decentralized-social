@@ -160,3 +160,11 @@ test('two public endpoints cannot substitute a missing or a repeated response',a
   assert.throws(()=>timing(first,later,lateAnnouncement,15),/already started/);
   assert.throws(()=>readPoint(new URL('./outside-return/',import.meta.url)),/bounded regular file/);
 });
+
+test('the announcement must precede the signed attestation, even if the stated signing slot is later',()=>{
+  const at=1655733600+12*Number(later.update.data.attested_header.beacon.slot);
+  assert.equal(at-sample.announced-15,103);
+  assert.doesNotThrow(()=>timing(first,later,at-16,15));
+  assert.throws(()=>timing(first,later,at-15,15),/attested slot/);
+  assert.throws(()=>timing(first,later,at-14,15),/attested slot/);
+});
