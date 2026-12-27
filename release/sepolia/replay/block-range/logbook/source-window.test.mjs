@@ -10,7 +10,7 @@ import {collectRange} from './acquire.mjs';
 import {recoverRange} from './recover.mjs';
 import {anchor,bytes,encode,rebuild,digest,walk} from './range-reader.mjs';
 import {observation,prepare} from './transfer-boundaries.mjs';
-import {prepareWindow} from './source-window.mjs';
+import {checkOrigin,prepareWindow} from './source-window.mjs';
 import {project} from './reading-model.mjs';
 
 const lines=x=>x.toString().trim().split('\n').map(s=>JSON.parse(s));
@@ -303,4 +303,18 @@ test('a failed preflight identifies the stopping stage without copying private d
     assert.ok(steps.every(s=>/^[A-Z_]{5,26}$/.test(s)));
     assert.ok(!steps.includes('LOCAL_ONLY'));
   }
+});
+
+test('self-run practice cannot be the source and synthetic sessions require explicit agreement',async()=>{
+  const tag=t=>({extraData:'0x'+Buffer.from(t).toString('hex')});
+  for(const label of ['CAW/DERIVED-PRACTICE/1','CAW-PRACTICE-UNSIGNED-1']){
+    for(const paired of [true,false])assert.throws(()=>checkOrigin(tag(label),paired));
+  }
+  const session=tag('CAW/OFFLINE-UNSIGNED/1');
+  assert.throws(()=>checkOrigin(session,false));
+  assert.throws(()=>checkOrigin(blocks[0],true));
+  checkOrigin(session,true);
+  checkOrigin(blocks[0],false);
+  await assert.rejects(prepareWindow({...config,paired:true},serve),/paired trial stops/);
+  await assert.rejects(prepareWindow({...config,paired:'false'},serve),/paired trial stops/);
 });

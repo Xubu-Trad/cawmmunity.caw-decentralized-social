@@ -56,8 +56,21 @@ function freezeTable(map,info){
     builderOutageProved:false,eligibleForWitness:false,signingEnabled:false,release:false})});
 }
 
-export async function prepareWindow({parent,roles,first,earlier,end,tip},rpc,phase=()=>{}){
+// A marked developer practice must never be offered to a holder. Reject
+// the two known markers even when they appear only in an earlier block.
+// The new unsigned rehearsal needs an explicit opt-in, for the whole range.
+const marker=s=>'0x'+Buffer.from(s).toString('hex');
+const practices=new Set(['CAW/DERIVED-PRACTICE/1','CAW-PRACTICE-UNSIGNED-1'].map(marker));
+const local=marker('CAW/OFFLINE-UNSIGNED/1');
+export function checkOrigin(block,paired){
+  const value=block?.extraData;
+  need(typeof value==='string'&&!practices.has(value)&&
+    (value===local)===paired,'wrong source profile');
+}
+
+export async function prepareWindow({parent,roles,first,earlier,end,tip,paired=false},rpc,phase=()=>{}){
   phase('LOCAL_INPUTS');
+  need(typeof paired==='boolean'&&(!paired||first===20&&end===30),'paired trial stops');
   const opts=limits(String(end),parent,roles);
   need(Number.isSafeInteger(first)&&first>=5&&Number.isSafeInteger(end)&&first<end&&
     hash(earlier)&&hash(tip)&&earlier!==tip&&BigInt(earlier)&&BigInt(tip),'source stops');
@@ -71,6 +84,7 @@ export async function prepareWindow({parent,roles,first,earlier,end,tip},rpc,pha
   }
   const source=async(method,params)=>{
     const value=await rpc(method,params);
+    if(method===blockMethod)checkOrigin(value,paired);
     return method===proofMethod?cleanProof(value,params[0],params[1]):value;
   };
   phase('RECEIPTS_AND_HEADERS');
@@ -125,5 +139,6 @@ export async function prepareWindow({parent,roles,first,earlier,end,tip},rpc,pha
     checkedHeader(header,expected,h,1n<<64n,opts.origin);
   }
   phase('LOCAL_ONLY');
-  return freezeTable(map,{blocks:end,proofHeights:heights.length,transfers:changes.length});
+  return freezeTable(map,{blocks:end,proofHeights:heights.length,transfers:changes.length,
+    unsignedRehearsal:paired,signedTransactionHistoryProved:false});
 }

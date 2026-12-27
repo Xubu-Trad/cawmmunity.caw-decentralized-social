@@ -96,7 +96,8 @@ function empty(dir){
   need(readdirSync(dir).length===0,'empty private directory');
 }
 async function run(args,phase){
-  const saved=args[0]==='saved-check'||args[0]==='saved-serve';
+  const paired=args[0]==='trial-check'||args[0]==='trial-serve';
+  const saved=paired||args[0]==='saved-check'||args[0]==='saved-serve';
   const mode=saved?args[0].slice(6):args[0];
   const [parent,roles,a,prior,b,tip,dir]=args.slice(saved?3:2);
   need(process.platform==='linux'&&process.getuid()>0&&process.getuid()===process.geteuid()&&
@@ -105,7 +106,7 @@ async function run(args,phase){
   for(const f of [parent,roles,prior,tip])privateDir(dirname(f));
   if(dir!==undefined)empty(dir);
   const opts=settings(b,parent,roles);
-  const config={parent:opts.origin.slice(2),roles:opts.roles,
+  const config={parent:opts.origin.slice(2),roles:opts.roles,paired,
     first:Number(a),earlier:'0x'+pin(prior),end:opts.end,tip:'0x'+pin(tip)};
   // With saved responses there is no port or provider and no online fallback.
   const view=saved?await (await import('./stored-source.mjs')).storedFiles(config,args[1],args[2],phase):
