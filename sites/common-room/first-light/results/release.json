@@ -1,0 +1,497 @@
+{
+  "source": "8504cbfca8695bc3a5b8391503c22c3917ed0129",
+  "reading": "Reading 17.4.1 · First Light · 8504cbfca8 · 2026-12-27",
+  "date": "2026-12-27",
+  "scope": "Hosted websites only. No blockchain deployment. Public reads only during verification.",
+  "publicAccess": "public",
+  "sites": [
+    {
+      "domain": "https://cawmmunity.codes/",
+      "version": 45,
+      "published": "2026-12-27T22:51:46.856169+00:00",
+      "hostSource": "b35f7452acc484a6dc98d6005193500e461a52b7",
+      "bundleSha256": "981a11256797c15ce46fd22129b7cec65ec1d3b9cb663f33964fed0fa3e0a813",
+      "prior": {
+        "version": 44,
+        "hostSource": "98584a9c16fdd38a6e94e43c51c6ab24107676b9",
+        "published": "2026-12-27T22:33:25.345450+00:00",
+        "git": "d8e1620d84055bf64cfcfdc19b9c3db3e7871afc"
+      },
+      "rollback": 44,
+      "unchangedArtFiles": 829,
+      "guestAt": "2026-12-27T22:51:53.912Z",
+      "page": {
+        "path": "/",
+        "reading": "Reading 17.4.1 · First Light · 8504cbfca8 · 2026-12-27",
+        "samePageBytes": false,
+        "inlineAdded": 1,
+        "challengeMarkers": 1,
+        "providerPaths": 0,
+        "sameScriptSources": true,
+        "samePagePolicy": true,
+        "hsts": "max-age=86400"
+      },
+      "redirect": {
+        "path": "/tech.html",
+        "status": 308,
+        "to": "https://cawmmunity.tech/",
+        "hsts": "max-age=86400"
+      },
+      "https": [
+        [
+          "/",
+          200,
+          86400
+        ],
+        [
+          "/reading.js",
+          200,
+          86400
+        ],
+        [
+          "/reading.css",
+          200,
+          86400
+        ],
+        [
+          "/wallet.js",
+          200,
+          86400
+        ],
+        [
+          "/codes-king.webp",
+          200,
+          86400
+        ],
+        [
+          "www redirect",
+          308,
+          86400
+        ],
+        [
+          "/tech",
+          308,
+          86400
+        ]
+      ],
+      "gzipBytes": {
+        "before": 554838,
+        "beforeMeasured": "2026-12-27T22:13:28.321Z",
+        "beforeSha256": "ded6ba227b57f34f1eeb3ad8443e2ab3578854d7e740410d954a131f0e974c87",
+        "after": 50695,
+        "japaneseExtra": 14342,
+        "afterMeasured": "2026-12-27T22:52:04.104Z"
+      }
+    },
+    {
+      "domain": "https://cawmmunity.tech/",
+      "version": 42,
+      "published": "2026-12-27T22:53:26.601857+00:00",
+      "hostSource": "d92ed54ab3006329e18d421922f82c3fc5a7071f",
+      "bundleSha256": "a9289f0bc8f96dc9dc68c1e0ba869d95410d9fd36b2ebb83b539f3a64f11a95b",
+      "prior": {
+        "version": 41,
+        "hostSource": "b30fef3a5e4423f0f6d470360df985bcc56ccc1f",
+        "published": "2026-12-27T22:36:59.866402+00:00",
+        "git": "d8e1620d84055bf64cfcfdc19b9c3db3e7871afc"
+      },
+      "rollback": 41,
+      "unchangedArtFiles": 829,
+      "guestAt": "2026-12-27T22:53:33.203Z",
+      "page": {
+        "path": "/",
+        "reading": "Reading 17.4.1 · First Light · 8504cbfca8 · 2026-12-27",
+        "samePageBytes": false,
+        "inlineAdded": 1,
+        "challengeMarkers": 1,
+        "providerPaths": 0,
+        "sameScriptSources": true,
+        "samePagePolicy": true,
+        "hsts": "max-age=86400"
+      },
+      "redirect": {
+        "path": "/codes.html",
+        "status": 308,
+        "to": "https://cawmmunity.codes/",
+        "hsts": "max-age=86400"
+      },
+      "https": [
+        [
+          "/",
+          200,
+          86400
+        ],
+        [
+          "/reading.js",
+          200,
+          86400
+        ],
+        [
+          "/reading.css",
+          200,
+          86400
+        ],
+        [
+          "/wallet.js",
+          200,
+          86400
+        ],
+        [
+          "/tech-king.webp",
+          200,
+          86400
+        ],
+        [
+          "www redirect",
+          308,
+          86400
+        ],
+        [
+          "/codes",
+          308,
+          86400
+        ],
+        [
+          "/api/flock",
+          200,
+          86400
+        ]
+      ],
+      "gzipBytes": {
+        "before": 554689,
+        "beforeMeasured": "2026-12-27T22:13:34.002Z",
+        "beforeSha256": "ded6ba227b57f34f1eeb3ad8443e2ab3578854d7e740410d954a131f0e974c87",
+        "after": 50695,
+        "japaneseExtra": 14342,
+        "afterMeasured": "2026-12-27T22:53:43.913Z"
+      }
+    }
+  ],
+  "tests": {
+    "local": {
+      "catalogueAndNoticeTests": 14,
+      "isolatedJournalTests": 9,
+      "workerChecks": 29,
+      "users": "Two invented local profiles plus an independent guest tab",
+      "originalFailure": "The Persian confirmation arrived after decoding and before the first repaint. The earlier code requested the same file twice. The deterministic test now sees one request."
+    },
+    "public": {
+      "at": "2026-12-27T22:53:45.478Z",
+      "httpsResponses": 15,
+      "issues": 0,
+      "minimumHstsSeconds": 86400,
+      "thirdPartyLogin": false,
+      "postWrites": 0,
+      "physicalDevices": false
+    },
+    "sizes": [
+      [
+        390,
+        844,
+        "en"
+      ],
+      [
+        1440,
+        900,
+        "en"
+      ],
+      [
+        820,
+        1180,
+        "ja"
+      ],
+      [
+        360,
+        780,
+        "fa"
+      ]
+    ],
+    "landscape": [
+      [
+        844,
+        390,
+        "en"
+      ],
+      [
+        1180,
+        820,
+        "ja"
+      ]
+    ],
+    "browsers": [
+      {
+        "mode": "local",
+        "engine": "chromium",
+        "device": "159.0.4402.78",
+        "records": 12,
+        "frameChecks": 16,
+        "signInPrompts": 4,
+        "inlinePolicyReports": 0,
+        "network": "loopback fixtures",
+        "sha256": "c911be4d3bd56afabe54bbb730a9f6acb1bceb4cf06fe5285caef7912c6e8c16"
+      },
+      {
+        "mode": "local",
+        "engine": "webkit",
+        "device": "26.0",
+        "records": 16,
+        "frameChecks": 12,
+        "signInPrompts": 4,
+        "inlinePolicyReports": 0,
+        "network": "loopback fixtures",
+        "sha256": "95e58726983c57d00793285bda921d68bf92feac9f2f33b60887b9df90a726c8"
+      },
+      {
+        "mode": "local",
+        "engine": "firefox",
+        "device": "146.0.1",
+        "records": 12,
+        "frameChecks": 16,
+        "signInPrompts": 4,
+        "inlinePolicyReports": 0,
+        "network": "loopback fixtures",
+        "sha256": "7ba08095d527cfa3756a8f4119bc24ae4ba4b8812cc065a9bebe404b4748dc9d"
+      },
+      {
+        "mode": "codes",
+        "engine": "chromium",
+        "device": "159.0.4402.78",
+        "records": 4,
+        "frameChecks": 8,
+        "signInPrompts": 0,
+        "inlinePolicyReports": 16,
+        "network": "signed-out GET only",
+        "sha256": "a7e6658b7dea36c612310ab6754f9c0573b60e3e97cd0b5bd2b9118ec424188c"
+      },
+      {
+        "mode": "codes",
+        "engine": "webkit",
+        "device": "26.0",
+        "records": 6,
+        "frameChecks": 6,
+        "signInPrompts": 0,
+        "inlinePolicyReports": 20,
+        "network": "signed-out GET only",
+        "sha256": "2c8dddb4482ab495c0fabcceb7fb8ab231631b54c73327e02a20473059de8368"
+      },
+      {
+        "mode": "codes",
+        "engine": "firefox",
+        "device": "146.0.1",
+        "records": 4,
+        "frameChecks": 8,
+        "signInPrompts": 0,
+        "inlinePolicyReports": 16,
+        "network": "signed-out GET only",
+        "sha256": "0fbb11695b4a0a18e73b7c6014a53d6570db60c610f42c405bf55c8de19a5daf"
+      },
+      {
+        "mode": "tech",
+        "engine": "chromium",
+        "device": "159.0.4402.78",
+        "records": 4,
+        "frameChecks": 8,
+        "signInPrompts": 4,
+        "inlinePolicyReports": 16,
+        "network": "signed-out GET only",
+        "sha256": "df75f9eadf729056c232fc5655006d95d4049c46ce4cae7226c5c0265991dafa"
+      },
+      {
+        "mode": "tech",
+        "engine": "webkit",
+        "device": "26.0",
+        "records": 6,
+        "frameChecks": 6,
+        "signInPrompts": 4,
+        "inlinePolicyReports": 20,
+        "network": "signed-out GET only",
+        "sha256": "860f4d831bca008e2741b6b69d275d7bbdc40ab689f5d6d81e79fb2608be5432"
+      },
+      {
+        "mode": "tech",
+        "engine": "firefox",
+        "device": "146.0.1",
+        "records": 4,
+        "frameChecks": 8,
+        "signInPrompts": 4,
+        "inlinePolicyReports": 16,
+        "network": "signed-out GET only",
+        "sha256": "80de048e3db0734c106ae85db2fa9960d79802dbbec0295dd720e4178bc6aee9"
+      }
+    ],
+    "orientation": "Edge (chromium) and Firefox resized each 390 and 820 tab and restored it. WebKit GTK used fresh landscape contexts. Emulated viewports only. Firefox has touch events but no mobile viewport emulation.",
+    "reports": "Inline policy reports count browser events over multiple navigations. Each canonical HTML comparison saw one added inline element with Cloudflare challenge markers. Those markers identify a pattern, not an authenticated source. The site policy still refuses inline scripts."
+  },
+  "changedFilesOnEach": [
+    [
+      "i18n.js",
+      124046,
+      "ec67a9f6739a45f62c9ec3b84831f8c8aeb3a54abb719ab515ff74e429a66009"
+    ],
+    [
+      "first-light.css",
+      6112,
+      "4ac971bd7d0bdc552f56c8a5ec97c7803a11613e0bf873b36378ce177be6cb47"
+    ],
+    [
+      "room.js",
+      25096,
+      "9d9e350f7887846fecbaf7c7708463479d6433dae43f79e1cff3c6055c1175d7"
+    ],
+    [
+      "i-journal.js",
+      16278,
+      "14374b7ebd231981dfb0be80a8a4a39d7ec81ae637bfa94a9e37029ff701b093"
+    ],
+    [
+      "i-social.js",
+      87462,
+      "a99f124418c9111a3116050547e962d75b3a104d6152bd27deb3c0deb7a1fccc"
+    ],
+    [
+      "edition.js",
+      6963,
+      "bdf9af2061d71f73b48cfed2514cf4032ed4a70627dba91f22d46c0d1f29678a"
+    ],
+    [
+      "words-ar-a018e9b4ebcdf1c2.json",
+      54506,
+      "a018e9b4ebcdf1c2da1c1cae34ef8d666e815d6433c2458b7cd08d407030d3bf"
+    ],
+    [
+      "words-bn-593721100a1963ec.json",
+      88869,
+      "593721100a1963ec9b7e488ceef85d94e668d2a85e9d56a679c55250924dc32b"
+    ],
+    [
+      "words-de-756b13b73ad1b949.json",
+      42714,
+      "756b13b73ad1b949b17382bede67386d76c82896ccd4dcbbdd9b01610885c520"
+    ],
+    [
+      "words-el-a708c12a4e1658cc.json",
+      75112,
+      "a708c12a4e1658ccbdd502923f3afa3b4dc902fa96d8b8cc01143147a886d043"
+    ],
+    [
+      "words-es-dcf444835f9a3b16.json",
+      41946,
+      "dcf444835f9a3b166b6f50e17fbc915c89593afb4f91b81be2d5749b69aa57e1"
+    ],
+    [
+      "words-fa-65fdcf9cdf15707b.json",
+      62134,
+      "65fdcf9cdf15707b7c1faea02afa26fb392a24b693e4b999d708e13166eac242"
+    ],
+    [
+      "words-fil-442c6f762c549412.json",
+      42534,
+      "442c6f762c5494126cda3b49d66d154da9d0731559bdc81cfcfd30ce82434b3a"
+    ],
+    [
+      "words-fr-49312c28a391878b.json",
+      44383,
+      "49312c28a391878b264787eaa2907b3833b5b4cb723fb6fb825e0aeadbdafc47"
+    ],
+    [
+      "words-he-05950e4ce991ae3f.json",
+      52254,
+      "05950e4ce991ae3ffc96c27b92c50baef0cabe771612b32295ae33b7c99fd323"
+    ],
+    [
+      "words-hi-4a681f89b5f13110.json",
+      88188,
+      "4a681f89b5f13110eb75025a9954e5735ba43b648615a383a95c18754b609f8e"
+    ],
+    [
+      "words-id-259be532fd061254.json",
+      37295,
+      "259be532fd0612543efb380b1636d8a65836b9fc5c29482bd9c39b32764c16e9"
+    ],
+    [
+      "words-it-3057ab44400aaaf9.json",
+      40954,
+      "3057ab44400aaaf913f1c594c0fb149e348ab8166be82b0343b51c5537fdc22d"
+    ],
+    [
+      "words-ja-cf17dde5df970c61.json",
+      48962,
+      "cf17dde5df970c6187a84982bde493fa4df4dc9a2752b26e97dd20442d73094d"
+    ],
+    [
+      "words-ko-77f3dff4750637e2.json",
+      44387,
+      "77f3dff4750637e2d0cc62990e2005c5f0bba5430cfd5e0c9858d91f9d477eb5"
+    ],
+    [
+      "words-ms-4e0db173eb0859cc.json",
+      38797,
+      "4e0db173eb0859cc80bae1f1cdb94276a2810377029684e37393ec5ce687ff56"
+    ],
+    [
+      "words-nl-c9368b706c7fb0fe.json",
+      40934,
+      "c9368b706c7fb0fe877dc9e02bcc68d196dec2a90040f342c521f5a671571742"
+    ],
+    [
+      "words-pl-6044d06ee4ce8e61.json",
+      39942,
+      "6044d06ee4ce8e6120baef783109f87cad5f65430d266b43d94dc9180804e32e"
+    ],
+    [
+      "words-pt-aadbf0b08c5077d8.json",
+      40953,
+      "aadbf0b08c5077d86c0effa4b0f60d8a5ff1f09d56c21e70122f2cab1bee31a2"
+    ],
+    [
+      "words-ro-31b02372c9aefb93.json",
+      42120,
+      "31b02372c9aefb932cdf12e340e3f58d38195740a1b1ea3a834c64adcc46cfba"
+    ],
+    [
+      "words-ru-9d0faff748cac222.json",
+      68783,
+      "9d0faff748cac222d70f71adbb48fc383de81d6d60ed899f9b03f3a1137eb93e"
+    ],
+    [
+      "words-sw-e1bc50bb45bc511f.json",
+      39854,
+      "e1bc50bb45bc511fe256ca8535be931a107aef12c416d5185fef37906a15be45"
+    ],
+    [
+      "words-th-db10ca088b218f02.json",
+      86658,
+      "db10ca088b218f020126d1e8450856ec03904989306554b8fe52c638082dd4d9"
+    ],
+    [
+      "words-tr-14a1d02756e05bac.json",
+      40796,
+      "14a1d02756e05bace87eb11c5bd3a46b1488a1d2ae264fb8b11dcde469cd9ccb"
+    ],
+    [
+      "words-uk-5757b176daaf7d81.json",
+      67801,
+      "5757b176daaf7d81d48b2854a63faf9dfca36ee08f47ff60363b0aec9b22454f"
+    ],
+    [
+      "words-ur-cbb0c090bd733a29.json",
+      61251,
+      "cbb0c090bd733a293223c9aa27054ec7012821f94986f1a4677021378f167b04"
+    ],
+    [
+      "words-vi-cdc4394ba4314b4d.json",
+      47272,
+      "cdc4394ba4314b4d54ba5b1e44dfa0ae5ef5ff8e3eac237fa7238841e1493a41"
+    ],
+    [
+      "words-zh-hans-3fe9530ed7336ad4.json",
+      33468,
+      "3fe9530ed7336ad4056121ef4aaee6ae3a8068b224a47101500b8c8bb1f83329"
+    ],
+    [
+      "words-zh-hant-49f3fdb9a9f33b2d.json",
+      34250,
+      "49f3fdb9a9f33b2ddb88fdff7e8fb8bd9c4f96e11798c774c79d84ecc7e53523"
+    ]
+  ]
+}
