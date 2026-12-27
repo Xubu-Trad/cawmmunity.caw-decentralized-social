@@ -1,0 +1,102 @@
+/* First Light · use the reader's existing pigments, fonts and focus surfaces. */
+#main .door-paths,
+#main .door-practice {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.2rem 1.2rem;
+  max-inline-size:100%; min-inline-size:0;
+}
+#main .door-paths a,
+#main .door-practice a {
+  display:inline-flex; align-items:center; min-block-size:44px;
+  line-height:1.36; text-underline-offset:.26em; overflow-wrap:anywhere;
+}
+#main #shortcuts .door-practice {
+  align-items:baseline; column-gap:.7rem; row-gap:0; padding-inline:.15rem;
+}
+#main .door-practice a {font-weight:650}
+#main .door-practice small {
+  max-inline-size:37ch; font-size:.9rem; line-height:1.4; opacity:.86;
+}
+#main .reader a[data-topic] .door-topic {
+  display:block; min-inline-size:0; line-height:1.36; white-space:normal;
+  text-align:start; letter-spacing:normal; overflow-wrap:anywhere;
+}
+#main .reader a[data-topic] .door-topic small {
+  display:block; color:var(--lf-muted,#c1d3cc); font:400 .9rem/1.4 var(--veil-font,system-ui,sans-serif);
+  font-variant:normal; text-transform:none; text-wrap:pretty; letter-spacing:normal;
+  margin-block-start:.16rem; overflow-wrap:anywhere; white-space:normal;
+}
+#main .reader a[data-topic]:is(:hover,:focus-visible) .door-topic small {
+  color:var(--lf-light,#bbffe0);
+}
+#main .reader .door-bar.session-member {
+  color:var(--lf-muted,#d4dfdc); padding-block:.32rem; gap:.3rem .75rem;
+  font-size:.96rem; line-height:1.32; margin-block:-.24rem .82rem;
+  border-block-end:1px solid var(--lf-edge);
+}
+#main .reader .door-bar > :first-child {
+  display:inline-flex; align-items:center; gap:.55rem; min-inline-size:0;
+  max-inline-size:100%; overflow-wrap:anywhere;
+}
+#main .reader .door-bar > :first-child::before {
+  content:''; inline-size:.47rem; block-size:.47rem; border-radius:50%;
+  box-shadow:0 0 0 1px currentColor; flex:none;
+}
+#main .reader .door-bar:not([data-member=guest]) > :first-child::before {
+  background:var(--lf-light); color:var(--lf-light);
+}
+#main .reader .door-bar bdi {overflow-wrap:anywhere}
+#main .reader :is(.door-bar.session-member,.door-next) a.primary {
+  padding:.54rem .94rem; font-size:.95rem; text-decoration:none; clip-path:none;
+  background:var(--lf-light,#acf3c4); border:1px solid transparent; color:#091610;
+  font-weight:660; border-radius:7px; min-block-size:44px; max-inline-size:100%;
+  min-inline-size:0; overflow-wrap:anywhere; display:inline-flex; align-items:center;
+  justify-content:center; line-height:1.38; text-align:center;
+}
+#main .reader .door-react[aria-expanded=true]{
+  border-color:var(--lf-light); color:var(--lf-light);
+}
+#main .reader .door-next:not([hidden]) {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.55rem 1rem;
+  margin-block-start:.72rem; border-block-start:1px solid var(--lf-edge);
+  padding-block-start:.75rem; font-size:.95rem; line-height:1.5;
+}
+#main .reader .door-next[hidden]{display:none}
+#main .reader .door-next > div {flex:1 1 19ch; overflow-wrap:anywhere}
+#main .reader .door-picker,
+#main .reader .door-limit {display:block; margin-block:.46rem; font:inherit; overflow-wrap:anywhere}
+#main .reader .door-limit {font-size:.91rem; line-height:1.47; color:var(--lf-muted)}
+#main .reader .door-picker {border-inline-start:2px solid var(--lf-edge); padding-inline-start:.72rem}
+#main .reader .note .ink-numbers > span::before{content:none}
+#main .reader :is(.door-bar,.door-next) a:focus-visible,
+#main .reader .note .door-react:focus-visible {
+  outline:2px solid var(--lf-light); outline-offset:3px;
+}
+html[data-reading] #main .reader :is(.door-bar,.door-next) a.primary {
+  color:var(--quiet-card); background:var(--quiet-ink); border-color:var(--quiet-ink);
+}
+html[data-reading] #main .reader :is(.door-bar.session-member,.door-limit,a[data-topic] .door-topic small){
+  color:var(--snow);
+}
+html[data-reading] #main .reader a[data-topic]:is(:hover,:focus-visible) .door-topic small,
+html[data-reading] #main .reader .note .door-react[aria-expanded=true]{color:var(--quiet-ink)}
+html body .door-hint{
+  font-size:.95rem; padding:.6rem .9rem; border-radius:6px; margin-block:.52rem;
+  line-height:1.45; text-transform:none; max-inline-size:100%; overflow-wrap:anywhere;
+  border:1px solid var(--language-edge,var(--seam)); color:var(--language-ink,var(--snow));
+  background:var(--language-bg,var(--night)); text-align:start;
+}
+html body>.door-hint {
+  position:fixed; inset-inline-start:max(env(safe-area-inset-left),1.2rem);
+  inset-block-end:max(env(safe-area-inset-bottom),1rem); z-index:80;
+  max-inline-size:min(calc(100vw - 3rem),40ch); pointer-events:none;
+}
+@media(max-width:540px){
+  #main #shortcuts .door-practice {display:grid; gap:0}
+  #main #shortcuts .door-practice small {margin-block-start:-.2rem}
+  #main .reader .door-bar.session-member {font-size:.9rem; gap:.22rem .53rem}
+  #main .reader .door-bar.session-member a.primary {font-size:.9rem;padding-inline:.72rem}
+  #main .reader a[data-topic] .door-topic small {font-size:.88rem}
+}
+@media(forced-colors:active){
+  #main .reader :is(.door-bar,.door-next) a.primary {border:1px solid LinkText}
+}

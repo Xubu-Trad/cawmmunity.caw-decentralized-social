@@ -1,0 +1,204 @@
+// node --test sites/common-room/first-light/languages.test.mjs
+// No network, storage or account. Supply a built pair for extra byte checks.
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {runInNewContext,Script} from 'node:vm';
+import {lightReader,firstChoice} from './languages.mjs';
+import {edition,boardGuide} from './pages.mjs';
+import {updateSocial} from './social.mjs';
+import {updateJournal} from './journal.mjs';
+
+const here=import.meta.dirname;
+const read=path=>readFileSync(join(here,path),'utf8');
+const json=path=>JSON.parse(read(path));
+const source=file=>read('../inputs/reading-163/shared/public/'+file+'.txt');
+const catalogs=json('./labels.json');
+const guides=json('./boards.json');
+const loader=read('./choice.js');
+const labels=['automatic','fallback','device','ready','unsupported','preparing'];
+const names=json('../../reading/languages.json').map(([id])=>id);
+const strings=Object.fromEntries([...names].sort().map(id=>[id,json('../languages/'+id+'.json')]));
+const topics=JSON.parse(/const boards=(.+);/.exec(read('../build.mjs'))[1]);
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const pins=json('../lanterns/results/build.json').builds;
+function once(source,before,after) {
+  assert.equal(source.split(before).length,2,before.slice(0,64));
+  return source.replace(before,()=>after);
+}
+// Recreate the original catalog from public inputs. This checks the actual
+// reader source used in the paired build without needing the entire art tree.
+function initial() {
+  let extra=read('../catalog.js')
+    .replace('/* LANGUAGES */',()=>JSON.stringify(strings))
+    .replace('/* TOPICS */',()=>JSON.stringify(topics))
+    .replace('/* LEXICON */',()=>JSON.stringify(json('../lexicon.json')));
+  extra=once(extra,'      phrases[lang]=Object.freeze([...words.map(k=>strings[k]),...pack.phrases]);',[
+    '      const added='+JSON.stringify(json('../reading/languages.json'))+'[lang];',
+    '      for (const [i,label] of '+JSON.stringify(labels)+'.entries())all["r."+label]=added[i];',
+    '      phrases[lang]=Object.freeze([...words.map(k=>strings[k]),...pack.phrases,...'+JSON.stringify(json('../reading/phrases.json'))+'[lang]]);'
+  ].join('\n'));
+  const spot='  window.cawLanguage = startLanguage(messages);';
+  const raw=once(source('i18n.js'),spot,extra+spot);
+  assert.equal(sha(raw),pins.tech.files['i18n.js']);
+  return raw;
+}
+const input=initial();
+const made=lightReader(input,catalogs,guides,loader);
+const en=JSON.parse(made.runtime.match(/^const messages = (.*);$/m)[1]).en;
+const bytes=s=>Buffer.byteLength(s);
+const files=Object.values(made.index).filter(Boolean);
+function readWords(k){
+  if(k==='en')return en;
+  const values=JSON.parse(made.assets[made.index[k].file])[1];
+  return Object.fromEntries(Object.keys(en).map((key,i)=>[key,values[i]]));
+}
+test('same 29 choices, all original labels and descriptions, all board filters still searchable',()=>{
+  const original=JSON.parse(input.match(/^const messages = (.*);$/m)[1]).en;
+  const baseline=Object.keys(original);
+  new Script(made.runtime);
+  new Script(firstChoice(read('../room.js')));
+  assert.deepEqual(Object.keys(made.index),names);
+  assert.equal(files.length,28);
+  assert.equal(new Set(files.map(x=>x.file)).size,28);
+  assert(bytes(made.runtime)<bytes(input)*.12);
+  for(const id of names) {
+    const dict=readWords(id);
+    assert(baseline.every(k=>Object.hasOwn(dict,k)),id);
+    assert.equal(new Set(guides[id]).size,29);
+    if(id!=='en'){
+      const spec=made.index[id],buf=Buffer.from(made.assets[spec.file]);
+      assert.equal(JSON.parse(buf.toString())[0],id);
+      assert.equal(spec.size,buf.length);
+      assert.equal('sha256-'+createHash('sha256').update(buf).digest('base64'),spec.integrity);
+      assert(bytes(made.runtime)+buf.length<bytes(input)*.16);
+      assert(!made.runtime.includes(guides[id][0]));
+    }
+    for (const [n,key] of topics.entries()) {
+      assert.equal(dict['board.'+key],strings[id].topics[n]);
+      assert.equal(dict['door.topic.'+key],guides[id][n]);
+      assert(made.boardTerms['board.'+key].includes(strings[id].topics[n]));
+    }
+    assert(dict['door.picker'].includes('chatgpt_account_missing'));
+  }
+});
+test('incomplete or unsafe translation inputs are rejected during the build',()=>{
+  const missing=structuredClone(guides);
+  missing.ja.pop();
+  assert.throws(()=>lightReader(input,catalogs,missing,loader));
+  const bad=structuredClone(catalogs);
+  bad.fa[0]='<i>markup</i>';
+  assert.throws(()=>lightReader(input,bad,guides,loader));
+});
+
+function harness() {
+  const calls=[],updates=[],hints=[],stores=[];
+  const document={
+    body:{append:n=>hints.push(n)},
+    querySelector:()=>null,
+    createElement:()=>({setAttribute(){},remove(){this.hidden=true},append(...parts){this.parts=parts}})
+  };
+  const context={document,languageNames:names.map(id=>[id,id]),catalogs:{en},catalogIndex:made.index,
+    AbortController,TextDecoder,message:key=>key,setTimeout:()=>1,clearTimeout(){},
+    fetch(url,opts) {
+      return new Promise((accept,reject)=>{
+        const spec=files.find(f=>'./'+f.file===url);
+        const finish=(why='ok')=>{
+          if(why==='network')return reject(Error('offline'));
+          const file=made.assets[spec.file];
+          let payload=Buffer.from(file);
+          if(why==='short')payload=payload.subarray(1);
+          if(why==='bad')payload.fill(32);
+          if(why==='wrong')payload=Buffer.from(file.replace('"ja",','"de",'));
+          if(why==='shape')payload=Buffer.from('[]'.padEnd(spec.size,' '));
+          accept({ok:why!=='missing',headers:new Headers({'Content-Type':why==='mime'?'text/html':'application/json; charset=utf-8'}),
+            arrayBuffer:async()=>payload});
+        };
+        calls.push({opts,spec,finish});
+      });
+    },
+    applyLanguage(next,remember){updates.push(next);if(remember)stores.push(next);context.language=next},
+    language:'en'
+  };
+  // Exercise the exact local loader source with a fake transport. Integrity is
+  // checked independently on built bytes above. Use the browser exercise for the real fetch.
+  const ui=runInNewContext(loader+'\n;({switchTo,cancelChoice})',context);
+  return {calls,updates,hints,stores,ui,context};
+}
+test('fetch only a valid selection without sending credentials, URLs or drafts',async()=>{
+  const {calls,ui,context}=harness();
+  for(const value of ['__proto__','constructor','../draft','en?t','/api/flock','en#','x','ja ',null,0,{}])
+    assert.equal(await ui.switchTo(value,true),false);
+  assert(await ui.switchTo('en'));
+  assert.equal(calls.length,0);
+  for (const name of names.slice(1)) {
+    const p=ui.switchTo(name,true);
+    const {opts,spec,finish}=calls.at(-1);
+    assert.equal(spec,made.index[name]);
+    assert.equal(opts.mode,'same-origin');
+    assert.equal(opts.redirect,'error');
+    assert.equal(opts.credentials,'omit');
+    assert.equal(opts.referrerPolicy,'no-referrer');
+    assert.equal(opts.integrity,spec.integrity);
+    finish();
+    assert(await p);
+    assert.equal(context.language,name);
+    assert.equal(Object.keys(context.catalogs).length,2);
+    assert.deepEqual(JSON.parse(JSON.stringify(context.catalogs[name])),readWords(name));
+    assert(await ui.switchTo(name,true));
+  }
+  assert.equal(calls.length,28);
+});
+test('a late response cannot override the last choice, a dismissal or English',async()=>{
+  const {calls,ui,stores,updates}=harness();
+  const first=ui.switchTo('fa',true), next=ui.switchTo('ja',true);
+  assert(calls[0].opts.signal.aborted);
+  calls[1].finish();
+  assert(await next);
+  calls[0].finish();
+  assert.equal(await first,false);
+  const cancel=ui.switchTo('de',true);
+  ui.cancelChoice();
+  calls[2].finish();
+  assert.equal(await cancel,false);
+  const dropped=ui.switchTo('ar',true);
+  assert(await ui.switchTo('en',true));
+  calls[3].finish();
+  assert.equal(await dropped,false);
+  assert.deepEqual(stores,['ja','en']);
+  assert.deepEqual(updates,stores);
+});
+test('one load for preview plus confirmation. Retry after missing, changed, invalid or incomplete language',async()=>{
+  const {calls,ui,stores,hints}=harness();
+  for(const variant of ['network','missing','mime','short','wrong','shape','bad']){
+    const load=ui.switchTo('ja',true);
+    calls.at(-1).finish(variant);
+    assert.equal(await load,false);
+    assert.equal(hints.at(-1).parts.at(-1),'door.failed');
+    assert.equal(stores.length,0);
+  }
+  const n=calls.length,preview=ui.switchTo('ja'),accept=ui.switchTo('ja',true);
+  assert.equal(calls.length,n+1);
+  calls.at(-1).finish();
+  assert.equal(await preview,false);
+  assert(await accept);
+  assert.deepEqual(stores,['ja']);
+});
+test('apply the real Journal patch without altering sign-in or profile context',()=>{
+  const sets=json('../changes.json');
+  const apply=(file,code)=>sets[file].reduce((s,[a,b])=>once(s,a,b),code);
+  const old=apply('flock-api.mjs',read('../inputs/reading-163/tech/flock-api.mjs.txt'));
+  const client=apply('i-social.js',source('i-social.js'));
+  assert.equal(sha(old),pins.tech.journal);
+  assert.equal(sha(client),pins.tech.files['i-social.js']);
+  const api=updateJournal(old), page=updateSocial(client);
+  new Script(api.replace('export async function flockAPI','async function flockAPI'));
+  for (const script of [page,edition(source('edition.js')),boardGuide(apply('i-journal.js',source('i-journal.js')))]) new Script(script);
+  const span=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
+  assert.equal(span(api,'    // A default read',"    if (action === 'publish')"),span(old,'    // A default read',"    if (action === 'publish')"));
+  assert.equal(span(page,'  const intentKey','  function openJournal'),span(client,'  const intentKey','  function openJournal'));
+  assert.throws(()=>updateJournal(api));
+  assert.throws(()=>updateSocial(page));
+});
