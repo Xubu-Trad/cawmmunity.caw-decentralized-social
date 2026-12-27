@@ -1,0 +1,147 @@
+{
+  "en": [
+    "New artwork is on hold. First we need two people to recover a funded test username and its history from separate copies with the builder offline. No one has witnessed that recovery yet. Public testing on Sepolia remains on hold.",
+    "Volunteer or review the recovery test",
+    "Roadmap"
+  ],
+  "ja": [
+    "新しいイラストの追加は見合わせています。まず、開発者がオフラインの状態で、テスト用の残高があるユーザー名とその履歴を、2人がそれぞれ手元のコピーから復元できるかを確かめます。第三者の立ち会いによる確認はまだです。Sepolia の公開テストは引き続き保留中です。",
+    "復元テストに参加する・手順を確認する",
+    "ロードマップ"
+  ],
+  "es": [
+    "Hemos pausado las nuevas ilustraciones. Primero, dos personas deben recuperar un nombre de usuario con saldo de prueba y su historial desde copias separadas, con el desarrollador desconectado. Falta comprobarlo ante un testigo independiente. La prueba pública en Sepolia sigue en pausa.",
+    "Participar o revisar la prueba de recuperación",
+    "Hoja de ruta"
+  ],
+  "fa": [
+    "افزودن تصاویر تازه متوقف شده است. ابتدا باید دو نفر در غیاب سازنده، هر یک از روی نسخهٔ خود، یک نام کاربری با موجودی آزمایشی و سابقهٔ آن را بازیابی کنند. این کار هنوز با حضور شاهد مستقل انجام نشده است. آزمایش عمومی در سپولیا فعلاً متوقف است.",
+    "همکاری در آزمایش بازیابی یا بررسی آن",
+    "نقشهٔ راه"
+  ],
+  "ar": [
+    "أوقفنا إضافة الرسوم الجديدة مؤقتًا. أولًا، على شخصين استعادة اسم مستخدم برصيد تجريبي وسجلّه من نسختين منفصلتين بينما يكون المطوّر غير متصل. لم يشهد طرف مستقل هذه الاستعادة بعد. لا يزال الاختبار العام على سيبوليا معلّقًا.",
+    "شارك في اختبار الاستعادة أو راجعه",
+    "خريطة الطريق"
+  ],
+  "zh-Hans": [
+    "新插画暂缓发布。我们要先验证，在开发者离线时，两个人能否分别从各自保存的副本中恢复带有测试余额的用户名及其历史记录。这项恢复尚未有独立见证人现场确认。Sepolia 公开测试仍暂缓进行。",
+    "参与或查看恢复测试",
+    "路线图"
+  ],
+  "zh-Hant": [
+    "新插畫暫緩推出。我們要先確認，在開發者離線時，兩人能否各自從手邊的副本還原有測試餘額的使用者名稱及其歷史紀錄。這項還原尚未有獨立見證人在場確認。Sepolia 公開測試仍暫緩進行。",
+    "參加或查看還原測試",
+    "路線圖"
+  ],
+  "ko": [
+    "새 삽화 작업은 잠시 보류합니다. 먼저 개발자가 오프라인일 때 두 사람이 각자 보관한 사본으로 테스트 잔액이 있는 사용자 이름과 기록을 복구할 수 있어야 합니다. 독립적인 참관인이 입회한 복구는 아직 이루어지지 않았습니다. Sepolia 공개 테스트는 계속 보류 중입니다.",
+    "복구 테스트에 참여하거나 검토하기",
+    "로드맵"
+  ],
+  "ru": [
+    "Новые иллюстрации отложены. Сначала два человека должны независимо восстановить имя пользователя с тестовым балансом и его историю из собственных копий, пока разработчик вне сети. Такого восстановления при независимом наблюдателе ещё не было. Открытое тестирование в Sepolia пока отложено.",
+    "Участвовать в проверке восстановления или изучить её",
+    "План работ"
+  ],
+  "tr": [
+    "Yeni çizimleri erteledik. Önce iki kişi, geliştirici çevrimdışıyken ayrı kopyalardan bir kullanıcı adını, test bakiyesini ve geçmişini geri yüklemeli. Bu işlem henüz bağımsız bir gözlemci önünde yapılmadı. Sepolia'da herkese açık test beklemede.",
+    "Kurtarma testine katıl veya testi incele",
+    "Yol haritası"
+  ],
+  "pt": [
+    "Adiamos as novas ilustrações. Primeiro, duas pessoas precisam recuperar um nome de usuário com saldo de teste e seu histórico a partir de cópias separadas, com o desenvolvedor offline. Essa recuperação ainda não teve uma testemunha independente. O teste público na Sepolia continua suspenso.",
+    "Participar ou analisar o teste de recuperação",
+    "Roteiro"
+  ],
+  "fr": [
+    "Les nouvelles illustrations attendront. Deux personnes doivent d’abord restaurer un nom d’utilisateur, son solde de test et son historique depuis leurs propres copies, avec le développeur hors ligne. Aucun témoin indépendant n’a encore assisté à cette restauration. Le test public sur Sepolia reste en attente.",
+    "Participer au test de restauration ou l’examiner",
+    "Feuille de route"
+  ],
+  "de": [
+    "Neue Illustrationen warten. Zuerst sollen zwei Personen einen Benutzernamen mit Testguthaben und Verlauf aus getrennten Kopien wiederherstellen, während der Entwickler offline ist. Dafür fehlt noch die unabhängige Beobachtung. Der öffentliche Test auf Sepolia bleibt ausgesetzt.",
+    "Beim Wiederherstellungstest mitmachen oder ihn prüfen",
+    "Projektplan"
+  ],
+  "it": [
+    "Abbiamo rimandato le nuove illustrazioni. Prima due persone devono recuperare un nome utente con saldo di prova e la sua cronologia da copie separate, con lo sviluppatore offline. Il recupero non è ancora avvenuto davanti a un osservatore indipendente. Il test pubblico su Sepolia resta in sospeso.",
+    "Partecipa al test di recupero o esaminalo",
+    "Piano di lavoro"
+  ],
+  "hi": [
+    "नई तस्वीरों का काम फ़िलहाल रुका है। पहले दो लोगों को अपनी अलग-अलग प्रतियों से एक उपयोगकर्ता नाम, उसका परीक्षण बैलेंस और इतिहास वापस पाना होगा, जबकि डेवलपर ऑफ़लाइन हो। अभी किसी स्वतंत्र गवाह की मौजूदगी में यह जाँच नहीं हुई है। Sepolia पर सार्वजनिक परीक्षण अभी रुका है।",
+    "रिकवरी जाँच में भाग लें या उसकी समीक्षा करें",
+    "कार्ययोजना"
+  ],
+  "ur": [
+    "نئی تصاویر کا کام فی الحال روک دیا گیا ہے۔ پہلے دو افراد کو ڈویلپر کے آف لائن ہوتے ہوئے اپنی الگ الگ نقول سے صارف نام، آزمائشی بیلنس اور اس کی تاریخ بحال کرنا ہوگی۔ کسی آزاد گواہ کی موجودگی میں یہ عمل ابھی نہیں ہوا۔ سیپولیا پر عوامی آزمائش ابھی ملتوی ہے۔",
+    "بحالی کی آزمائش میں حصہ لیں یا جائزہ لیں",
+    "منصوبہ"
+  ],
+  "bn": [
+    "নতুন ছবি যোগ করা আপাতত বন্ধ। আগে নির্মাতা অফলাইনে থাকা অবস্থায় দুজনকে নিজেদের আলাদা কপি থেকে একটি ব্যবহারকারীর নাম, পরীক্ষামূলক ব্যালেন্স ও ইতিহাস পুনরুদ্ধার করতে হবে। স্বাধীন সাক্ষীর উপস্থিতিতে এ কাজ এখনও হয়নি। Sepolia-তে প্রকাশ্য পরীক্ষা স্থগিত আছে।",
+    "পুনরুদ্ধারের পরীক্ষায় অংশ নিন বা পর্যালোচনা করুন",
+    "কর্মপরিকল্পনা"
+  ],
+  "id": [
+    "Ilustrasi baru ditunda. Dua orang harus lebih dulu memulihkan nama pengguna dengan saldo uji dan riwayatnya dari salinan masing-masing saat pengembang luring. Belum ada saksi independen yang menyaksikan pemulihan ini. Uji publik di Sepolia masih ditunda.",
+    "Ikuti atau tinjau uji pemulihan",
+    "Peta jalan"
+  ],
+  "vi": [
+    "Chúng tôi tạm hoãn hình minh họa mới. Trước tiên, hai người cần khôi phục tên người dùng có số dư thử nghiệm và lịch sử từ hai bản sao riêng khi nhà phát triển ngoại tuyến. Chưa có người độc lập chứng kiến lần khôi phục này. Đợt thử nghiệm công khai trên Sepolia vẫn tạm hoãn.",
+    "Tham gia hoặc xem xét thử nghiệm khôi phục",
+    "Lộ trình"
+  ],
+  "th": [
+    "เราพักการเพิ่มภาพใหม่ไว้ก่อน ขั้นแรกต้องให้คนสองคนกู้คืนชื่อผู้ใช้ที่มียอดคงเหลือทดลองและประวัติจากสำเนาที่แต่ละคนเก็บไว้ ขณะที่ผู้พัฒนาออฟไลน์ ยังไม่มีผู้สังเกตการณ์อิสระร่วมเป็นพยาน การทดสอบสาธารณะบน Sepolia ยังอยู่ระหว่างพัก",
+    "ร่วมทดสอบหรือตรวจสอบการกู้คืน",
+    "แผนงาน"
+  ],
+  "fil": [
+    "Ipinagpaliban muna ang mga bagong larawan. Kailangang maibalik ng dalawang tao ang isang username, pansubok na balanse at kasaysayan mula sa magkahiwalay na kopya habang offline ang gumawa. Wala pang malayang saksi sa pagsubok na ito. Nakabinbin pa rin ang pampublikong pagsubok sa Sepolia.",
+    "Sumali o suriin ang pagsubok sa pagbawi",
+    "Plano"
+  ],
+  "uk": [
+    "Нові ілюстрації відклали. Спершу двоє людей мають відновити ім’я користувача, тестовий баланс та історію з окремих копій, поки розробник поза мережею. Незалежний спостерігач ще не був присутній під час такого відновлення. Публічне тестування в Sepolia поки відкладено.",
+    "Долучитися до перевірки відновлення або переглянути її",
+    "План робіт"
+  ],
+  "nl": [
+    "Nieuwe illustraties wachten. Eerst moeten twee mensen een gebruikersnaam met testsaldo en geschiedenis herstellen uit afzonderlijke kopieën terwijl de ontwikkelaar offline is. Daar is nog geen onafhankelijke getuige bij geweest. De openbare test op Sepolia is nog uitgesteld.",
+    "Meedoen aan de hersteltest of deze beoordelen",
+    "Routekaart"
+  ],
+  "pl": [
+    "Nowe ilustracje odkładamy na później. Najpierw dwie osoby mają odtworzyć nazwę użytkownika z saldem testowym i historią z osobnych kopii, gdy twórca jest offline. Tego procesu nie obserwował jeszcze niezależny świadek. Publiczny test w Sepolii pozostaje wstrzymany.",
+    "Dołącz do próby odzyskania danych lub ją oceń",
+    "Plan prac"
+  ],
+  "el": [
+    "Οι νέες εικόνες περιμένουν. Πρώτα, δύο άτομα πρέπει να ανακτήσουν όνομα χρήστη, δοκιμαστικό υπόλοιπο και ιστορικό από χωριστά αντίγραφα με τον δημιουργό εκτός σύνδεσης. Δεν έχει γίνει ακόμη ανάκτηση με ανεξάρτητο παρατηρητή. Η δημόσια δοκιμή στο Sepolia παραμένει σε αναμονή.",
+    "Συμμετοχή ή έλεγχος της δοκιμής ανάκτησης",
+    "Σχέδιο εργασιών"
+  ],
+  "he": [
+    "הוספת איורים חדשים נדחתה. תחילה שני אנשים צריכים לשחזר שם משתמש עם יתרת בדיקה והיסטוריה מעותקים נפרדים בזמן שהמפתח אינו מחובר. עדיין לא נערך שחזור כזה בנוכחות עד בלתי תלוי. הבדיקה הציבורית ברשת Sepolia עדיין בהמתנה.",
+    "הצטרפות לניסוי השחזור או עיון בו",
+    "מפת דרכים"
+  ],
+  "ro": [
+    "Am amânat ilustrațiile noi. Mai întâi, două persoane trebuie să recupereze numele de utilizator, soldul de test și istoricul din copii separate, cu dezvoltatorul deconectat. Recuperarea nu a avut încă un martor independent. Testul public pe Sepolia rămâne în așteptare.",
+    "Participă la testul de recuperare sau examinează-l",
+    "Plan de lucru"
+  ],
+  "ms": [
+    "Ilustrasi baharu ditangguhkan. Dua orang perlu memulihkan nama pengguna, baki ujian dan sejarahnya daripada salinan masing-masing semasa pembangun di luar talian. Pemulihan ini belum disaksikan pemerhati bebas. Ujian awam di Sepolia masih ditangguhkan.",
+    "Sertai atau semak ujian pemulihan",
+    "Pelan hala tuju"
+  ],
+  "sw": [
+    "Tumeahirisha michoro mipya. Kwanza watu wawili wanahitaji kurejesha jina la mtumiaji, salio la majaribio na historia yake kutoka nakala tofauti wakati msanidi hayupo mtandaoni. Bado hakuna shahidi huru aliyeshuhudia zoezi hilo. Jaribio la umma kwenye Sepolia bado limesitishwa.",
+    "Shiriki au kagua jaribio la kurejesha data",
+    "Mpango wa kazi"
+  ]
+}

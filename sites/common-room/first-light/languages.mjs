@@ -145,7 +145,10 @@ export function lightReader(source,strings,descriptions,loader) {
 }
 
 export function firstChoice(source) {
-  return one(source,
+  const safe=one(source,
+    '  dialog.oncancel=e=>{e.preventDefault();accept()};',
+    '  dialog.oncancel=e=>{e.preventDefault();ui.cancelChoice();sel.value=ui.language;accept()};');
+  return one(safe,
     '  function accept(){\n    if(!dialog.open)return;\n    ui.switchTo(sel.value,true);',
     '  async function accept(){\n    if(!dialog.open || !await ui.switchTo(sel.value,true) || !dialog.open)return;');
 }

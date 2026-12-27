@@ -1,0 +1,138 @@
+// Node 24. Read a paired 17.3 public tree and produce two fresh offline projects.
+// Never copy provider credentials, Git checkouts or database contents to the pair.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,realpathSync,readdirSync,mkdirSync,lstatSync,existsSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {join,resolve} from 'node:path';
+import {gunzipSync} from 'node:zlib';
+import {Script} from 'node:vm';
+import {hash,withNotice} from './notice.mjs';
+import {lightReader,firstChoice} from './languages.mjs';
+import {page,edition,boardGuide} from './pages.mjs';
+import {updateSocial} from './social.mjs';
+import {updateJournal} from './journal.mjs';
+
+const [src,dst,rev,date]=process.argv.slice(2);
+assert(process.argv.length===6 && src && dst && /^(preview|[a-f0-9]{40})$/.test(rev),
+ 'node build.mjs INPUT_PAIR NEW_DIRECTORY preview|SOURCE_REVISION YYYY-MM-DD');
+const here=import.meta.dirname,source=realpathSync(src),target=resolve(dst);
+const dir=p=>{assert(lstatSync(p).isDirectory(),p);return p};
+const make=p=>{mkdirSync(p,{mode:0o700});return dir(p)};
+const read=p=>{assert(lstatSync(p).isFile(),p);return readFileSync(p)};
+const data=name=>read(join(here,name)).toString();
+const json=name=>JSON.parse(data(name));
+const put=(file,b)=>writeFileSync(file,b,{flag:'wx',mode:0o600});
+const pins=json('../lanterns/results/build.json');
+const result={before:pins.after,after:'Reading 17.4 · First Light · '+rev.slice(0,10)+' · '+date,
+  revision:rev,translations:'draft',builds:{}};
+const keys=['codes','tech'];
+assert.equal(pins.revision,'54cef3a836741f0147a3e4913348fc06e13038d3');
+assert(!existsSync(target),'Output must be new');
+make(target);
+
+function packed(file,pub){
+  const code=read(file);
+  assert(code.length<32*1024*1024,'Worker exceeds the hosting budget');
+  const text=code.toString(),marker='const files = new Map(';
+  assert.equal(text.split(marker).length,2);
+  const start=text.indexOf(marker)+marker.length,end=text.indexOf(');\nexport default',start);
+  assert(end>start);
+  const entries=JSON.parse(text.slice(start,end)),lookup=new Map(entries);
+  assert.equal(entries.length,lookup.size);
+  const files=readdirSync(pub).sort();
+  assert.deepEqual([...lookup.keys()].sort(),files.map(f=>'/'+f));
+  const manifest={};
+  for(const name of files){
+    const [type,value,gz]=lookup.get('/'+name),raw=Buffer.from(value,'base64');
+    const bytes=gz?gunzipSync(raw):raw;
+    assert(bytes.equals(read(join(pub,name))),name);
+    if(name.endsWith('.json'))assert(type.startsWith('application/json'));
+    if(name.endsWith('.webp'))assert.equal(type,'image/webp');
+    manifest[name]=hash(bytes);
+  }
+  return {size:code.length,worker:hash(code),files:manifest};
+}
+
+const script={ 'room.js':firstChoice, 'i-social.js':updateSocial,'i-journal.js':boardGuide,'edition.js':edition };
+for(const key of keys){
+  const host='cawmmunity.'+key,baseline=pins.builds[key];
+  const old=dir(existsSync(join(source,host))?join(source,host):join(dir(join(source,key)),'.sites-checkout'));
+  const inputs=dir(join(old,'public')),root=make(join(target,host));
+  const pub=make(join(root,'public'));
+  const builder=read(join(old,'build-worker.mjs'));
+  assert.equal(hash(builder),baseline.builder);
+  put(join(root,'build-worker.mjs'),builder);
+  // A local placeholder is never suitable for a saved Site.
+  const meta={project_id:'local-public-preview',...(key==='tech'?{d1:'DB'}:{})};
+  put(join(make(join(root,'.openai')),'hosting.json'),JSON.stringify(meta)+'\n');
+  const names=readdirSync(inputs).sort();
+  assert.deepEqual(names,Object.keys(baseline.files).sort());
+  const previous={};
+  for(const file of names){
+    const b=read(join(inputs,file));
+    previous[file]=withNotice(key,file,b,baseline.files[file]);
+  }
+  const generated=lightReader(previous['i18n.js'].toString(),json('labels.json'),json('boards.json'),data('choice.js'));
+  const home=['index.html',key==='codes'?'tech.html':'codes.html'];
+  const next={...previous,'i18n.js':generated.runtime,'first-light.css':data('first-light.css'),...generated.assets};
+  for(const file of home){
+    const old=previous[file].toString();
+    next[file]=page(old,rev,date);
+    const policy=s=>s.match(/<meta http-equiv="Content-Security-Policy" content="[^"]+">/)[0];
+    const rule=policy(old),guide=old.includes('data-entrance="codes"');
+    const expected=guide?rule.replace("connect-src https:","connect-src 'self' https:"):rule;
+    assert.equal(policy(next[file]),expected);
+    assert(/; connect-src 'self'[ ;]/.test(expected),'same-origin language reads');
+    assert.equal(next[file].split(result.after).length,4);
+    for(const key of ['gate.recovery27','gate.exercise27','gate.roadmap27','door.news','door.checks'])
+      assert.equal(next[file].split('data-msg="'+key+'"').length,2);
+  }
+  for(const [name,operation] of Object.entries(script))next[name]=operation(previous[name].toString());
+  const art=new Set();
+  for(const [name,value] of Object.entries(next)){
+    if(name.endsWith('.js'))new Script(value.toString(),{filename:name});
+    if(name.endsWith('.webp')){
+      assert.equal(hash(value),baseline.files[name]);
+      art.add(hash(value));
+    }
+    put(join(pub,name),value);
+  }
+  assert.equal(Object.keys(generated.assets).length,28);
+  assert(art.size>=816);
+  assert.equal(names.filter(n=>n.endsWith('.webp')).length,829);
+  const mark={previous:baseline.worker,builder:hash(builder),banners:baseline.banners,protectedImages:829,
+    readerBytes:Buffer.byteLength(generated.runtime),largestLanguage:Math.max(...Object.values(generated.index).map(x=>x?.size||0))};
+  if(key==='tech'){
+    const migrations={
+      '0000_flock.sql':'fcf7f9898aa39d15987d0b7a5b01be2adb213c0b12f1706db0edd51aa36313dd',
+      '0001_note_photos.sql':'cf31439f76a722e3faf82c0ed74e2fe297791ce38b743c9632d743e568f9d4c5'
+    };
+    const schema=dir(join(old,'drizzle'));
+    const out=make(join(root,'drizzle'));
+    assert.deepEqual(readdirSync(schema).sort(),Object.keys(migrations));
+    for(const [file,pin] of Object.entries(migrations)){
+      const b=read(join(schema,file));
+      assert.equal(hash(b),pin);
+      put(join(out,file),b);
+    }
+    const worker=read(join(old,'flock-api.mjs'));
+    assert.equal(hash(worker),baseline.journal);
+    const api=updateJournal(worker.toString());
+    put(join(root,'flock-api.mjs'),api);
+    mark.journal=hash(api);
+  }
+  execFileSync(process.execPath,['build-worker.mjs',host],{cwd:root,stdio:'inherit'});
+  const verified=packed(join(root,'dist/server/index.js'),pub);
+  for(const name of names)if(!home.includes(name)&&name!=='i18n.js'&&!Object.hasOwn(script,name))
+    assert.equal(verified.files[name],baseline.files[name],name);
+  result.builds[key]={...mark,...verified};
+  console.log(host,'reader',mark.readerBytes,'largest additional language',mark.largestLanguage,'bytes');
+}
+const {tech,codes}=result.builds;
+for(const name of Object.keys(tech.files))if(name.startsWith('words-')||
+  ['first-light.css','i18n.js',...Object.keys(script)].includes(name))
+  assert.equal(codes.files[name],tech.files[name],name);
+put(join(target,'build.json'),JSON.stringify(result,null,2)+'\n');
+execFileSync(process.execPath,[join(here,'../transport/check.mjs'),'local',
+  ...keys.map(k=>join(target,'cawmmunity.'+k)),'86400',join(target,'local-transport.json')],{stdio:'inherit'});
+console.log(result.after);

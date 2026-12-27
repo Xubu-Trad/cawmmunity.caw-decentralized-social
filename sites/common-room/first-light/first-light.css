@@ -10,11 +10,26 @@
   line-height:1.36; text-underline-offset:.26em; overflow-wrap:anywhere;
 }
 #main #shortcuts .door-practice {
-  align-items:baseline; column-gap:.7rem; row-gap:0; padding-inline:.15rem;
+  align-items:center; justify-content:flex-end; column-gap:.88rem; row-gap:.15rem;
+  padding:.3rem 0; margin-inline-start:auto; flex:0 1 auto;
 }
-#main .door-practice a {font-weight:650}
+#main #shortcuts .door-practice a {
+  display:inline-flex; justify-content:center; align-items:center; gap:.46rem;
+  padding:.35rem .9rem; margin:0; border:1px solid var(--rim,var(--seam));
+  background:linear-gradient(110deg,var(--tint,#ebd9a713),transparent);
+  color:var(--pearl,var(--snow)); font:600 1rem/1.36 Cinzel,Georgia,serif;
+  border-radius:3px; width:auto; min-inline-size:0; max-inline-size:100%;
+  text-align:center; text-decoration:none; text-wrap:balance;
+}
+#main #shortcuts .door-practice a:is(:hover,:focus-visible){
+  background:var(--tint); border-color:var(--brass);
+}
+html[data-reading] #main #shortcuts .door-practice a {
+  background:var(--quiet-card); color:var(--quiet-ink);
+  border-color:currentColor; font-family:var(--quiet-type);
+}
 #main .door-practice small {
-  max-inline-size:37ch; font-size:.9rem; line-height:1.4; opacity:.86;
+  max-inline-size:24ch; font-size:.92rem; line-height:1.38; color:var(--snow); text-wrap:pretty;
 }
 #main .reader a[data-topic] .door-topic {
   display:block; min-inline-size:0; line-height:1.36; white-space:normal;
@@ -91,8 +106,9 @@ html body>.door-hint {
   max-inline-size:min(calc(100vw - 3rem),40ch); pointer-events:none;
 }
 @media(max-width:540px){
-  #main #shortcuts .door-practice {display:grid; gap:0}
-  #main #shortcuts .door-practice small {margin-block-start:-.2rem}
+  #main #shortcuts .door-practice {flex:1 1 100%;justify-content:center;padding-block:.25rem .78rem;gap:.42rem .75rem}
+  #main #shortcuts .door-practice a {flex:1 1 9rem;font-size:.92rem;padding:.36rem .55rem}
+  #main #shortcuts .door-practice small {flex:1 1 8.75rem;max-inline-size:none;font-size:.88rem;line-height:1.35;text-wrap:balance}
   #main .reader .door-bar.session-member {font-size:.9rem; gap:.22rem .53rem}
   #main .reader .door-bar.session-member a.primary {font-size:.9rem;padding-inline:.72rem}
   #main .reader a[data-topic] .door-topic small {font-size:.88rem}

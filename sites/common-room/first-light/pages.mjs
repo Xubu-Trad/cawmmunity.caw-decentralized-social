@@ -17,6 +17,7 @@ export function edition(s) {
   s=replace(s,'  shortcuts.append(trail,mode);',[
     "  const practice=anchor('r.sim',docs?'tech.html?practice=1#explore':'#wallet');",
     "  if(docs)practice.dataset.cross='';",
+    "  practice.className='door-wallet';practice.dataset.sigil='fees';",
     "  const training=tag('div','door-practice');",
     "  training.append(practice,tag('small','','r.fake'));",
     "  shortcuts.append(trail,training);"
@@ -42,6 +43,10 @@ export function page(s,revision,date) {
   const version='Reading 17.4 · First Light · '+revision.slice(0,10)+' · '+date;
   assert.equal(s.split(oldStamp).length,4);
   s=s.replaceAll(oldStamp,version);
+  // Only the guide front page needs same-origin reads for its language files.
+  // No third-party, script, media, framing or form destination is added.
+  if(s.includes('data-entrance="codes"'))
+    s=replace(s,'connect-src https://lodestar-sepolia.chainsafe.io',"connect-src 'self' https://lodestar-sepolia.chainsafe.io");
   s=replace(s,'</head>','  <link rel="stylesheet" href="first-light.css">\n</head>');
   s=replace(s,'<p data-msg="gate.recovery27">',[
     '<p data-msg="door.news">Languages load as you choose them. Each board has a short guide. The Journal shows when you’re signed out and explains its media limit.</p>',

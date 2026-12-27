@@ -37,6 +37,10 @@
           throw Error('No catalog');
         const bytes=await response.arrayBuffer();
         if (bytes.byteLength!==size) throw Error('Incomplete catalog');
+        // Check again before parsing, including on clients that ignore fetch integrity.
+        const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+        if (controller.signal.aborted || 'sha256-'+btoa(String.fromCharCode(...digest))!==integrity)
+          throw Error('Unexpected catalog');
         const pack=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
         const keys=Object.keys(catalogs.en);
         if (!Array.isArray(pack) || pack.length!==2 || pack[0]!==id || !Array.isArray(pack[1]) ||

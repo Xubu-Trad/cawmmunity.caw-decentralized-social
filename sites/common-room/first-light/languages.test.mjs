@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {createHash} from 'node:crypto';
+import {createHash,webcrypto} from 'node:crypto';
 import {runInNewContext,Script} from 'node:vm';
 import {lightReader,firstChoice} from './languages.mjs';
 import {edition,boardGuide} from './pages.mjs';
@@ -101,7 +101,7 @@ function harness() {
     createElement:()=>({setAttribute(){},remove(){this.hidden=true},append(...parts){this.parts=parts}})
   };
   const context={document,languageNames:names.map(id=>[id,id]),catalogs:{en},catalogIndex:made.index,
-    AbortController,TextDecoder,message:key=>key,setTimeout:()=>1,clearTimeout(){},
+    AbortController,TextDecoder,btoa,crypto:webcrypto,message:key=>key,setTimeout:()=>1,clearTimeout(){},
     fetch(url,opts) {
       return new Promise((accept,reject)=>{
         const spec=files.find(f=>'./'+f.file===url);
@@ -111,6 +111,13 @@ function harness() {
           let payload=Buffer.from(file);
           if(why==='short')payload=payload.subarray(1);
           if(why==='bad')payload.fill(32);
+          if(why==='changed'){
+            const edited=file.replace('CAW','CAB');
+            assert.notEqual(file,edited);
+            assert.equal(bytes(edited),spec.size);
+            assert.equal(JSON.parse(edited)[0],'ja');
+            payload=Buffer.from(edited);
+          }
           if(why==='wrong')payload=Buffer.from(file.replace('"ja",','"de",'));
           if(why==='shape')payload=Buffer.from('[]'.padEnd(spec.size,' '));
           accept({ok:why!=='missing',headers:new Headers({'Content-Type':why==='mime'?'text/html':'application/json; charset=utf-8'}),
@@ -122,8 +129,7 @@ function harness() {
     applyLanguage(next,remember){updates.push(next);if(remember)stores.push(next);context.language=next},
     language:'en'
   };
-  // Exercise the exact local loader source with a fake transport. Integrity is
-  // checked independently on built bytes above. Use the browser exercise for the real fetch.
+  // This transport deliberately ignores fetch integrity. The second digest check must still hold.
   const ui=runInNewContext(loader+'\n;({switchTo,cancelChoice})',context);
   return {calls,updates,hints,stores,ui,context};
 }
@@ -172,7 +178,7 @@ test('a late response cannot override the last choice, a dismissal or English',a
 });
 test('one load for preview plus confirmation. Retry after missing, changed, invalid or incomplete language',async()=>{
   const {calls,ui,stores,hints}=harness();
-  for(const variant of ['network','missing','mime','short','wrong','shape','bad']){
+  for(const variant of ['network','missing','mime','short','wrong','shape','bad','changed']){
     const load=ui.switchTo('ja',true);
     calls.at(-1).finish(variant);
     assert.equal(await load,false);

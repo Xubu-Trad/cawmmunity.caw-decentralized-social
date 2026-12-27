@@ -13,6 +13,13 @@ export function updateSocial(source) {
     if (text==='Profile media budget exceeded.') return 'door.full';
     if (text==='Post changed. Refresh and try again.') return 'door.retry';
     if (text==='You cannot react to your own post.') return 'door.own';`);
+  once('      if (!state.signedIn) return guest();',`      if (!state.signedIn) {
+        // The profile route has no feed action bar. Name its guest state here
+        // and keep a single explicit sign-in action above the explanation.
+        return '<div class="guest"><div class="session-member door-bar" data-member="guest">'+
+          L('door.out')+signIn+'</div><p>'+L('feed.intro')+' '+L('feed.provider')+
+          ' <a href="#privacy" data-msg="feed.data"></a> <span class="door-picker" data-msg="door.picker"></span></p></div>';
+      }`);
   once('    const mediaByID=new Map();',`    // Guest buttons disclose the next step. Only the existing trusted sign-in
     // link enters the provider flow. No action is saved, queued or replayed.
     function reactions(p) {
