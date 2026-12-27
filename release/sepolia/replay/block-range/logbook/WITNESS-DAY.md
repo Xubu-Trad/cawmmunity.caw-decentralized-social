@@ -10,7 +10,7 @@ The witness answers three questions. Did both people have the complete records b
 | --- | --- | --- |
 | S · source | [Zinsanjp](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103#issuecomment-8121123453) | Reproduced the one-person check separately. [Asked to confirm](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103#issuecomment-8121971595) a fresh run on an isolated machine with persistent storage. Leave the VPS and existing nodes alone. |
 | W · witness and independent observer | [tentencaw](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103#issuecomment-8121674472) | Offered from around mid-January 2027. Review this procedure and identify gaps before proposing UTC windows. |
-| A · first holder | [WD-27](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8112632655) | Offered the original role. Confirm this unsigned profile, route and new timing. |
+| A · first holder | [WD-27](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8125073494) | Willing to do the separately labelled rehearsal. Confirm delivery, isolation with W and new timing. The node archive offer stands. |
 | B · second holder | [ahdmesh](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8121716160) | Willing to do the separately labelled rehearsal. Confirm the route and new timing. |
 
 The builder supplies no records, observations, calls, relay, witness service or repairs. S, W, A and B each control a separate machine, persistent private disk and operator account. Disclose overlapping hosts, contacts, execution software and delivery services. **Stop before booking** if any role is unconfirmed, a common operator controls two stations, the participants cannot authenticate one another privately, or a required view cannot be shown safely. The 28 and 29 December windows remain on hold.
@@ -34,11 +34,23 @@ Open only the command panels for your role. W takes the private notes and can ca
 | Before selecting a name · steps 10–11 | A2 and B2 sealed separately, outside review and audit agree. S stays offline. |
 | At the end · step 12 | Each person records their own scope, failure or disagreement, with no private evidence in public. |
 
+## Agree before booking
+
+[Holder A raised five questions](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8125073494). These are proposed conditions for the unsigned rehearsal. W must be satisfied with the actual setup. Each person may decline. **No collection on a conditional yes.**
+
+1. **Agree on delivery.** The proposed method is [Signal file attachments](https://support.signal.org/hc/en-us/articles/360007060212-Send-a-message) using **existing**, individually addressed, end-to-end encrypted chats on separate delivery devices. Both parties confirm the person through an already known second route and check [the safety number](https://support.signal.org/hc/en-us/articles/360007060632-What-is-a-safety-number-and-why-do-I-see-that-it-changed). A matching number alone cannot identify the operator. Normal app encryption is fine. No participant creates, handles or exchanges a recipient key for this trial. No wallet, signing, new account or contact broker. If a pair has no established private route, a verification changes or someone objects, pause. Agree an equivalent existing method privately before rebooking. The delivery service must never become a source of trust for the history.
+2. **Separate movement of records from the call.** S sends the same eleven ordinary files to A and B separately. Test any proposed file route first with harmless, unrelated bytes and compare them privately. No compression, conversion or renaming. Import only the named files using detachable media. Keep trial records out of host downloads, linked desktop clients, shares and cloud sync. Isolate the source delivery devices, copies and removable media from the stations before restart and keep them unavailable through comparison. Plan a different path for W’s later messages that cannot redeliver S’s records. Use a separate live camera or call with no archive access. Stop if this separation cannot be maintained.
+3. **Choose the cold-start boundary.** Prefer a dedicated VM with its own power control and detached network. A dedicated WSL 2 utility VM is acceptable for this rehearsal only if W agrees in advance to observe the **entire VM** stop and return, and no unrelated distribution, service, container or person will be affected. [Microsoft describes the difference between stopping one distribution and shutting down the VM](https://learn.microsoft.com/en-us/windows/wsl/basic-commands#shutdown). Never shut down a shared workstation for this test. If full control or safe visibility is missing, use a separately controlled guest or defer.
+4. **Check the whole station.** The [network namespace](https://man7.org/linux/man-pages/man7/network_namespaces.7.html) around a command is an extra check. By itself it cannot qualify the holder. W must see that the guest has no usable external adapter or alternative route before import, on each return and at cutoff. On supported dedicated WSL 2 hosts, a working [disconnected network mode](https://learn.microsoft.com/en-us/windows/wsl/wsl-config) (`networkingMode=none`) can serve as the virtual equivalent of an unplugged adapter if W sees the effective isolation. Use a separate device for the call. An intended setting, an idle adapter or a namespace-only result cannot stand in for the observation.
+5. **Declare the limit.** Both holders rely on one producer and check against W’s separately calculated reference. Each must report separate possession and the common origin. If a participant requires separate acquisition directly from nodes, keep that objection and stop this route.
+
+Before agreeing on dates, each person confirms locally that the proposed equipment, private paths, timing and live views work. Publish only a role, availability and the first outstanding limitation. Do not publish contacts, device details or private checks.
+
 ## Time and private setup
 
 Allow **60–120 minutes of preparation** for W and S on a first build, less with verified tools already cached. Allow 20–40 minutes for each holder. These are estimates. W and S can prepare the two stops together in advance, allowing 20–30 minutes. Reserve up to **two hours together** for collection, restarts, source loss, comparison and a margin for delays. Timing never overrides a stop.
 
-- Use dedicated offline Linux guests, a separate authenticated private call on the hosts, and individually addressed encrypted file delivery agreed by the four participants. Confirm each identity using an already known second route. No public links, addresses or endpoints. No sharing credentials, no new keys, no wallet, no signing, no remote control and no public service changes. If a channel has not been arranged, no exercise starts.
+- Use dedicated offline Linux guests, a separate authenticated private call off the trial stations, and individually addressed encrypted file delivery agreed by the four participants. Confirm each identity using an already known second route. No public links, addresses or endpoints. No sharing credentials, no manual key setup, no wallet, no signing, no remote control and no public service changes. If a channel has not been arranged, no exercise starts.
 - **File route for review.** S supplies each holder with exactly eleven response files before loss. Each holder seals their own copy. Nobody gives a holder a finished receipt, page, supplement digest, verification executable or another holder’s files. This tests separate possession from a common producer. It cannot demonstrate live network availability or separate producers. If a reviewer requires independent RPC acquisition instead, record the objection and pause. Never silently switch routes.
 - Transfer named data only via controlled offline import to the relevant station. No archives to extract, links, scripts, attached disks left mounted, shared clipboard, public file host, live sync or recovery copies held by the builder. Detach each import device after copying. If the original responses remain accessible from a host inbox or shared folder after cutoff, the cutoff fails. Separate subsequent witness messages from source data.
 - W watches a **live, limited** view of the relevant guest or machine controls and terminal status. Use a call independent of the tested guests. Confirm liveness with a fresh phrase and an unscripted view change. Never expose unrelated screens, account information, files, paths, raw boot IDs, digests or private choices. No recording required. Keep a private UTC note per event with who observed it, time uncertainty, what was visible and any interruption.
@@ -64,6 +76,8 @@ Use Bash. Run each step individually and wait for its condition. **Any failed co
 ## One ordered checklist
 
 ### 0 · All · verify the stations
+
+**Outside the command namespace**, privately check the guest’s actual interfaces, routes, mounts, host integration, proxies and service sockets. On Linux, `ip -brief link`, `ip route show table all`, `ip -6 route show table all` and `findmnt -rn -o TARGET,FSTYPE` are useful local checks when available. Check the host controls too. Never publish the output. Show only the limited evidence W needs. Do not run these checks inside `off`. If effective isolation is unclear, stop before handling records. Repeat after every restart and at step 9.
 
 Use these definitions in every new shell, including after each reboot. Keep the variables at the same paths. Use the exact two commits below even if this checklist is updated. Do not use this documentation commit for either executable checkout.
 
@@ -353,7 +367,7 @@ cmp -s "$D/ack-b" "$D/both.pin"
 
 ### 8 · W watches A then B · about 30 minutes
 
-One at a time, each holder shows the pre-stop checks, detaches any import path and guest NIC, fully powers off and then cold starts under continuous observation. Keep the source available. After each boot use the original variables, repeat **step 0 and the holder setup in step 6**, then run the following on the returning holder. Do not recollect or issue a new before receipt. W receives `arrival` from A as `A1` and from B as `B1`.
+One at a time, each holder shows the pre-stop checks, removes any import path, demonstrates the agreed network isolation, fully powers off and then cold starts under continuous observation. Keep the source available. After each boot use the original variables, repeat **step 0 and the holder setup in step 6**, then run the following on the returning holder. Do not recollect or issue a new before receipt. W receives `arrival` from A as `A1` and from B as `B1`.
 
 <details>
 <summary>A and B · confirm the cold return</summary>
@@ -364,6 +378,8 @@ visit arrive "${holder[@]}" "$D/before" "$D/keep" "$D/arrival"
 ~~~
 
 </details>
+
+**For WSL 2 only**, W watches the guest running, full utility VM shutdown, an observable stopped interval and a fresh boot from the same private virtual disk. `wsl --list --running` with no distribution running is a supporting check. W also needs continuous observation of the VM stop and start and the changed boot evidence. Closing a terminal, terminating a distribution, relaunching a namespace or showing a screenshot is insufficient. If W cannot tell whether the whole VM stopped, record an unobserved restart and end the run.
 
 **W** rechecks the original commitment pair, checks that the two returns were seen and locks the evidence. Observed mode rejects repeated boot markers or any changed pre-restart record. Independently keep each stage pin before continuing. If the witness clock bound has become uncertain, stop.
 
@@ -380,6 +396,8 @@ visit lock "$LOG" - "$ERR" "$RUN" "$REV" "$D/session" "$D/card.pin" \
 </details>
 
 ### 9 · W and S · bracket actual loss · about 15 minutes
+
+**Count host drive mounts as shares.** Check both directions. Include Windows drives mounted under `/mnt` or elsewhere, manual and startup mounts, Windows interop, host access to guest files, shared folders, forwarded sockets, sync clients, inboxes, linked devices, removable media and backups reachable during the test. [Disabling automatic drive mounting](https://learn.microsoft.com/en-us/windows/wsl/wsl-config#automount-settings) does not remove manual mounts or other paths. A deleted host file is insufficient evidence. If a holder can still obtain the history from outside the copy they sealed, stop before arming. After shutdown, any live fallback also ends the run. After source shutdown recheck the same list before recording the stop and keep those paths closed through the private comparison.
 
 **Before stopping anything**, W verifies both earlier receipts and successful returns, checks the agreed cut list and obtains each operator’s express agreement. The source is still reachable to its operator. W records that both holders have local copies, no guest connection to the builder, and no shared storage or fallback. Wait past the previous time interval before each step.
 
@@ -475,7 +493,11 @@ A and B compare privately the author at publication, holder and credited name at
 
 ### 12 · Each participant reports separately
 
-Post in [#103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) only after the call. Use **unsigned custody rehearsal** and identify practice or observed mode, role, revisions, rough UTC intervals and uncertainty, shared dependencies, reference method, counts, observable cold returns, unavailable services, first missing or disputed item and aggregate agreement. Distinguish what you saw from what you were told. A partial or refused run is useful. State which condition failed and what would make a retry meaningful.
+Begin **every** report, including a failure, with the following scope statement. State the actual stage reached separately. Do not imply both copies succeeded.
+
+> Unsigned local exercise · custody rehearsal. The design gives A and B the same eleven response files from one producer and uses W’s independently computed reference. This tests separate possession. It cannot establish independent acquisition from different nodes. S and W use the same execution software. The node archive requirement remains open.
+
+Post in [#103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) only after the call. Identify practice or observed mode, role, revisions, rough UTC intervals and uncertainty, shared dependencies, reference method, counts, observable cold returns, unavailable services, first missing or disputed item and aggregate agreement. Distinguish what you saw from what you were told. A partial or refused run is useful. State which condition failed and what would make a retry meaningful.
 
 Never post digests of private records, contact details, paths, boot IDs, addresses, account names, values, selectors, credentials, screenshots or raw data. An observer cannot prove no hidden copy exists, an operator’s identity, global absence of the builder or correct clock time. The software records consistent inputs. The independent reports and objections determine what the community can credit.
 
