@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Following · CAW A Hunter’s Dream</title>
+  <title data-word="title">Following · CAW A Hunter’s Dream</title>
   <link rel="stylesheet" href="/checkpoint/community.css">
   <link rel="stylesheet" href="/checkpoint/feed.css">
   <script type="module" src="/checkpoint/following.mjs"></script>
@@ -14,41 +14,47 @@
 <body class="portal feed">
   <header class="topbar">
     <a class="brand" href="/checkpoint"><span translate="no">CAW</span> A Hunter’s Dream</a>
-    <a id="wallet" href="/" hidden>Wallet</a>
-    <a id="back-boards" href="/#/boards" hidden>Boards</a>
-    <span class="badge">Local test network</span>
+    <a id="wallet" href="/" hidden data-word="wallet">Wallet</a>
+    <a id="back-boards" href="/#/boards" hidden data-word="boards">Boards</a>
+    <span class="badge" data-word="network">Local test network</span>
   </header>
   <main class="shell">
     <section class="hero landscape" data-scene="watch">
-      <p class="eyebrow">Followed posts</p>
-      <h1>The Watchtower</h1>
-      <p>Read posts and reCAWs from people you follow and check each payout.</p>
+      <p class="eyebrow" data-word="eyebrow">Followed posts</p>
+      <h1 data-word="watchtower">The Watchtower</h1>
+      <p data-word="subtitle">Read posts and reCAWs from people you follow and check each payout.</p>
     </section>
     <div class="grid">
       <section class="card feed-controls">
-        <h2>Watch a feed</h2>
+        <h2 data-word="watch">Watch a feed</h2>
+        <label><span data-word="language">Language</span>
+          <select id="watch-language" autocomplete="off">
+            <option lang="en" value="en">English</option>
+            <option lang="ja" value="ja">日本語（翻訳案）</option>
+          </select>
+        </label>
         <form>
-          <label>Your registered username
+          <label><span data-word="username">Your registered username</span>
             <input id="name" required pattern="[a-z0-9]+" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="reader01" title="Use lowercase letters and numbers">
           </label>
           <details>
-            <summary>Use a specific checkpoint</summary>
-            <p>Enter both values from a trusted operator. Otherwise the receiver uses its signed checkpoint if configured, or the latest local block.</p>
-            <label>Checkpoint height (hex)
+            <summary data-word="choose">Use a specific checkpoint</summary>
+            <p data-word="source">Enter both values from a trusted operator. Otherwise the receiver uses its signed checkpoint if configured, or the latest local block.</p>
+            <label><span data-word="height">Checkpoint height (hex)</span>
               <input id="height" placeholder="0x25" autocapitalize="none" spellcheck="false">
             </label>
-            <label>Checkpoint hash
+            <label><span data-word="hash">Checkpoint hash</span>
               <input id="hash" placeholder="0x…" autocapitalize="none" spellcheck="false">
             </label>
           </details>
           <div class="actions">
-            <button class="primary" type="submit">Watch feed</button>
-            <button class="secondary" type="button" id="stop" hidden>Stop</button>
+            <button class="primary" type="submit" data-word="start">Watch feed</button>
+            <button class="secondary" type="button" id="stop" hidden data-word="stop">Stop</button>
           </div>
         </form>
         <div class="watch-note">
-          Checks every five seconds while watching. No wallet or signature required.
-          <a href="/checkpoint">Verify an archived post</a>
+          <span data-word="note">Checks every five seconds while watching. No wallet or signature required.</span>
+          <a href="/checkpoint" data-word="verify">Verify an archived post</a>
         </div>
       </section>
       <section class="stream" aria-labelledby="stream-title">
@@ -57,10 +63,10 @@
           <span id="state">Ready</span>
         </div>
         <div id="status" class="status" role="status"></div>
-        <div class="filter" role="group" aria-label="Show activity" hidden>
-          <button type="button" aria-pressed="true" data-type="all">All</button>
-          <button type="button" aria-pressed="false" data-type="post">Posts</button>
-          <button type="button" aria-pressed="false" data-type="recaw">reCAWs</button>
+        <div class="filter" role="group" aria-label="Show activity" data-word-label="show" hidden>
+          <button type="button" aria-pressed="true" data-type="all" data-word="all">All</button>
+          <button type="button" aria-pressed="false" data-type="post" data-word="posts">Posts</button>
+          <button type="button" aria-pressed="false" data-type="recaw" data-word="recaws">reCAWs</button>
         </div>
         <div id="items"></div>
         <div id="empty" class="card">

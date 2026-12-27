@@ -124,3 +124,14 @@
   .feed .topbar { flex-wrap: wrap }
   .feed #empty { padding: 1.5rem 1rem }
 }
+
+.feed .byline small,.feed #status .checkpoint,.feed #items article details p,
+.feed #items article details code,.feed .watch-note { color:var(--sub,#36554a) }
+.feed .watch-note a { color:var(--green,#175b47) }
+.feed .feed-controls #watch-language { width:100%; min-width:0; min-height:44px }
+.feed .filter button,.feed #items article .actions a,
+.feed #items article summary { min-height:44px }
+.feed #items article .actions a { display:inline-flex; align-items:center }
+.feed #items article summary { line-height:1.6; padding-block:.7rem }
+.feed .stream:has(article.unresolved) #state::before { background:#ffc438 }
+.feed article.unresolved { border-color:#e4bb60 }

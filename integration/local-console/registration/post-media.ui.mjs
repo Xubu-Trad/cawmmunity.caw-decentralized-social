@@ -1,16 +1,16 @@
 import {decodePhoto,digestPhoto,journalJPEG,maxBytes,photoTag} from './post-media.mjs';
 
-export function photoCard(body,escape) {
+export function photoCard(body,escape,say) {
   const {text,hash}=decodePhoto(body);
-  return (text?'<p class="post-text" dir="auto">'+escape(text)+'</p>':'')+
-    (hash?'<div class="post-art" data-media="'+hash+'">Loading local image…</div>':'');
+  return (text?'<p class="post-text" dir="auto" lang="" translate="no">'+escape(text)+'</p>':'')+
+    (hash?'<div class="post-art" data-media="'+hash+'">'+escape(say('imageLoading'))+'</div>':'');
 }
 
-async function prepare(file){
+async function prepare(file,say){
   if(!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size>10*1024*1024)
-    throw Error('Choose a JPG, PNG or WebP up to 10 MB.');
+    throw Error(say('imageFile'));
   const image=await createImageBitmap(file).catch(()=>null);
-  if(!image)throw Error('Unreadable image. Pick another JPG, PNG or WebP.');
+  if(!image)throw Error(say('imageUnreadable'));
   try{
     const canvas=document.createElement('canvas'),g=canvas.getContext('2d',{alpha:false});
     const longest=Math.max(image.width,image.height);
@@ -25,11 +25,11 @@ async function prepare(file){
         const file=await new Promise(done=>canvas.toBlob(done,'image/jpeg',quality));
         if(!file || file.size>maxBytes)continue;
         const bytes=journalJPEG(new Uint8Array(await file.arrayBuffer()),true);
-        if(!bytes)throw Error('This browser could not prepare a compatible JPEG.');
+        if(!bytes)throw Error(say('imageFormat'));
         return {bytes,hash:await digestPhoto(bytes)};
       }
     }
-    throw Error('Choose a smaller image.');
+    throw Error(say('imageSize'));
   }finally{image.close();}
 }
 function imageURL(bytes){return URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'}));}
@@ -64,7 +64,7 @@ function imageReader(){
   };
 }
 
-export function mountPhotos(root,update,readOnly) {
+export function mountPhotos(root,update,readOnly,say) {
   const css=document.createElement('link');
   css.rel='stylesheet';css.href='/post-media.css';
   document.head.append(css);
@@ -74,12 +74,20 @@ export function mountPhotos(root,update,readOnly) {
   $('composer').querySelector('.write').insertAdjacentHTML('afterend',
     '<div class="photo-tools"><input id="post-file" hidden type="file" accept="image/jpeg,image/png,image/webp">'+
     '<button id="choose-photo" type="button" class="tap"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">'+
-    '<rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg> Add image</button>'+
-    '<img id="draft-photo" hidden alt="Attached image preview"><button type="button" hidden id="remove-photo" class="tap">Remove image</button>'+
+    '<rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg> <span data-word="imageAdd">Add image</span></button>'+
+    '<img id="draft-photo" hidden alt="Attached image preview"><button type="button" hidden id="remove-photo" data-word="imageRemove" class="tap">Remove image</button>'+
     '<span class="helper" role="status" id="photo-status"></span></div>');
   const tools=$('choose-photo').parentNode;
   tools.hidden=readOnly;
   const status=$('photo-status'),file=$('post-file'),preview=$('draft-photo');
+  tools.translate=false;
+  function languageChanged(){
+    preview.alt=say('imageAlt');
+    const item=drafts.get(key);
+    if(busy)status.textContent=say('imagePreparing');
+    else if(item)status.textContent=say('imagePublic',{count:photoTag(item.hash).length});
+  }
+  languageChanged();
   function sync(){
     if(previewURL){URL.revokeObjectURL(previewURL);previewURL=null;}
     const item=drafts.get(key);
@@ -88,7 +96,7 @@ export function mountPhotos(root,update,readOnly) {
     if(item){
       previewURL=imageURL(item.bytes);
       preview.src=previewURL;
-      status.textContent='Public image on this local node. Its signed reference uses '+photoTag(item.hash).length+' characters.';
+      status.textContent=say('imagePublic',{count:photoTag(item.hash).length});
     }else{
       preview.removeAttribute('src');
       status.textContent='';
@@ -101,10 +109,10 @@ export function mountPhotos(root,update,readOnly) {
     if(!selected)return;
     const n=++request;
     busy=true;
-    status.textContent='Preparing image…';
+    status.textContent=say('imagePreparing');
     update();
     try{
-      const item=await prepare(selected);
+      const item=await prepare(selected,say);
       if(n!==request)return;
       drafts.set(key,item);
       sync();
@@ -123,7 +131,7 @@ export function mountPhotos(root,update,readOnly) {
       const bytes=await readImage(el.dataset.media);
       if(!el.isConnected)return;
       const image=new Image(),full=document.createElement('a');
-      image.alt='Image accompanying this public post';
+      image.alt=say('imageBody');
       image.src=imageURL(bytes);
       urls.add(image.src);
       await image.decode();
@@ -131,14 +139,15 @@ export function mountPhotos(root,update,readOnly) {
       full.href=image.src;
       full.target='_blank';
       full.rel='noopener noreferrer';
-      full.title='View full image';
+      full.title=say('imageFull');
       full.append(image);
       el.replaceChildren(full);
     }catch{
-      el.textContent='Local image unavailable or different from the signed reference. Refresh to retry.';
+      el.textContent=say('imageUnavailable');
     }
   }
   return {
+    languageChanged,
     get busy(){return busy;},
     suffix(){const item=drafts.get(key);return item?photoTag(item.hash):'';},
     select(hash){key=hash;request++;busy=false;sync();},
@@ -149,9 +158,9 @@ export function mountPhotos(root,update,readOnly) {
     review(element){
       if(!previewURL)return;
       const shot=new Image(),notice=document.createElement('p');
-      shot.src=previewURL;shot.alt='Image to publish';shot.className='photo-check';
+      shot.src=previewURL;shot.alt=say('imagePreview');shot.className='photo-check';
       notice.className='note';
-      notice.textContent='Confirming saves a public JPEG on this local node before the wallet prompt. It may remain here even if signing is cancelled. Only the image fingerprint and text go on chain.';
+      notice.textContent=say('imageWarning');
       element.querySelector('blockquote').after(shot,notice);
     },
     async store(){
@@ -159,7 +168,7 @@ export function mountPhotos(root,update,readOnly) {
       if(!item)return;
       const result=await fetch(path(item.hash),{method:'PUT',body:item.bytes,headers:{'Content-Type':'image/jpeg'},
         redirect:'error',signal:AbortSignal.timeout(15000)});
-      if(!result.ok)throw Error(result.status===507?'This node’s image store is full.':'Unable to store this image. No payment sent.');
+      if(!result.ok)throw Error(result.status===507?say('imageFullStore'):say('imageSaveFailed'));
       await readImage(item.hash);
     }
   };

@@ -1,4 +1,5 @@
 import {copy,typedName,splitText,amountText,reactionReview} from './payment-terms.mjs';
+import {displayUnits, message, labelPortal} from './portal-messages.mjs';
 import {threadIndex,replyPrefix,encodeReply} from '/threads.mjs';
 import {mountFlight} from '/flight.mjs';
 import {mountDirectory,boardTarget} from './board-routes.mjs';
@@ -12,44 +13,45 @@ import {themeMenu,mountTheme} from '/dream.mjs';
 
 const $=id=>document.getElementById(id);
 const escapeText=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const countLabel=(n,label,plural=label+'s')=>n+' '+(n===1?label:plural);
 const qty=n=>n.toLocaleString('en-US');
 const names={feed:'Journal',threads:'Threads',messages:'Messages',profile:'Profile',wallet:'Wallet'};
-const links=Object.entries(names).map(([id,title])=>'<a href="#'+id+'" data-tab="'+id+'">'+icon(id)+'<span>'+title+'</span></a>').join('');
+const links=Object.entries(names).map(([id,title])=>'<a href="#'+id+'" data-tab="'+id+'">'+icon(id)+'<span data-word="'+id+'">'+title+'</span></a>').join('');
 function person(name){
-  return '<a class="person" href="#profile/'+name+'">'+avatar(name)+'<span>@'+name+'</span></a>';
+  return '<a class="person" translate="no" href="#profile/'+name+'">'+avatar(name)+'<span>@'+name+'</span></a>';
 }
 const actionButton=(op,text,value='',extra='')=>'<button type="button" class="tap '+extra+'" data-op="'+op+'" data-value="'+value+'">'+icon(op)+'<span>'+text+'</span></button>';
 const layout=
 '<div class="crest" aria-hidden="true"></div>'+
 '<header class="mast"><a href="#feed" class="brand" aria-label="CAW A Hunter’s Dream"><strong translate="no">CAW</strong> <span>A Hunter’s Dream</span></a>'+
 '<div class="controls">'+
-'<div class="chain-mark"><i></i> Local EVM <b>1337</b></div>'+
-'<a class="boards-jump" href="#/boards" aria-label="Hunter’s Boards"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5l7-2 2 2 2-2 7 2v15l-7-2-2 2-2-2-7 2zM12 5v15M6 9l3-1m6 0 3 1M6 13l3-1m6 0 3 1"/></svg>Boards</a>'+
+'<div class="chain-mark" translate="no"><i></i> <span data-word="localEVM">Local EVM</span> <b>1337</b></div>'+
+'<a class="boards-jump" href="#/boards" data-word-label="boardTitle" aria-label="Hunter’s Boards"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5l7-2 2 2 2-2 7 2v15l-7-2-2 2-2-2-7 2zM12 5v15M6 9l3-1m6 0 3 1M6 13l3-1m6 0 3 1"/></svg><span data-word="boards">Boards</span></a>'+
 themeMenu+
-'<a class="wallet-jump" href="#wallet">'+icon('wallet')+'<span id="wallet-caption">Connect wallet</span></a></div></header>'+
+'<a class="wallet-jump" href="#wallet">'+icon('wallet')+'<span id="wallet-caption" translate="no">Connect wallet</span></a></div></header>'+
 '<main id="boards" hidden></main>'+
-'<div class="columns"><aside class="rail"><div class="perch" aria-hidden="true">'+circuitCrow()+'</div><nav aria-label="Social navigation">'+links+'</nav>'+
-'<button id="new-post" class="primary">'+icon('plus')+'New CAW</button>'+
+'<div class="columns"><aside class="rail"><div class="perch" aria-hidden="true">'+circuitCrow()+'</div><nav data-word-label="socialNav" aria-label="Social navigation">'+links+'</nav>'+
+'<button id="new-post" class="primary">'+icon('plus')+'<span data-word="newPost">New CAW</span></button>'+
 '<div id="active-user"></div><a class="text-link" href="/checkpoint/following?from=wallet">Check a feed receipt ↗</a></aside>'+
 '<main class="stream" id="central">'+
 '<div class="page-head"><div><p class="tag" id="kicker">Public posts</p><h1 id="page-title">Hunter’s Journal</h1></div>'+
 '<div class="mobile-crow" aria-hidden="true">'+circuitCrow()+'</div>'+
-'<button class="tap square" id="reload-social" aria-label="Refresh feed">'+icon('refresh')+'</button></div>'+
+'<button class="tap square" id="reload-social" data-word-label="reload" aria-label="Refresh feed">'+icon('refresh')+'</button></div>'+
 '<p role="status" id="sync-state">Reading local receipts…</p>'+
+'<label id="feed-locale" class="local-language" hidden translate="no"><span data-word="language">Language</span>'+
+'<select id="feed-language" autocomplete="off"><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語（翻訳案）</option></select></label>'+
 '<section id="topic"></section>'+
-'<section class="glass composer" id="composer" aria-label="New public post">'+
-'<div id="reply-banner" hidden><span id="reply-to"></span><button class="tap" id="cancel-reply" aria-label="Cancel reply">'+icon('close')+'</button></div>'+
-'<div class="write"><span id="author-mark"></span><textarea id="body" rows="2" placeholder="What’s on your mind?" aria-label="Public post"></textarea></div>'+
+'<section class="glass composer" id="composer" data-word-label="newPublic" aria-label="New public post">'+
+'<div id="reply-banner" hidden><span id="reply-to"></span><button class="tap" id="cancel-reply" data-word-label="cancelReply" aria-label="Cancel reply">'+icon('close')+'</button></div>'+
+'<div class="write"><span id="author-mark"></span><textarea id="body" dir="auto" translate="no" rows="2" placeholder="What’s on your mind?" aria-label="Public post"></textarea></div>'+
 '<div class="compose-foot"><span id="cost"></span><span id="count"></span><button class="primary" id="publish">Review '+icon('send')+'</button></div>'+
 '<div id="compose-error" role="status"></div></section>'+
-'<div id="feedback" role="status"></div><div id="timeline"></div><div id="direct" hidden></div>'+
-'</main><aside class="panel" id="discover"><section class="glass directory"><h2>Find hunters</h2>'+
-'<label class="search-box">'+icon('search')+'<input id="find-name" type="search" aria-label="Search usernames" placeholder="Search usernames" autocomplete="off"></label>'+
+'<div id="feedback" role="status"></div><div id="timeline"></div><div id="direct" lang="en" hidden></div>'+
+'</main><aside class="panel" id="discover"><section class="glass directory"><h2 data-word="find">Find hunters</h2>'+
+'<label class="search-box">'+icon('search')+'<input id="find-name" data-word-label="findName" data-word-hint="findName" type="search" aria-label="Search usernames" placeholder="Search usernames" autocomplete="off"></label>'+
 '<div id="members"></div></section>'+
 '<section class="glass rates"><p class="tag">Local test network</p><h2>Action fees</h2><div id="fees"></div><p>Test CAW only. The wallet also pays local gas. Review every payment before signing.</p></section>'+
 '</aside></div>'+
-'<dialog id="confirm" aria-labelledby="confirm-title"><div class="section-head"><p class="tag">Local wallet · 1337</p><button class="tap" id="dismiss" aria-label="Close review">'+icon('close')+'</button></div>'+
+'<dialog id="confirm" aria-labelledby="confirm-title"><div class="section-head"><p class="tag" data-word="localWallet">Local wallet · 1337</p><button class="tap" id="dismiss" aria-label="Close review">'+icon('close')+'</button></div>'+
 '<h2 id="confirm-title">Review</h2><div id="review-data"></div><div id="review-error" role="status"></div><div class="actions">'+
 '<button class="primary" id="confirm-send" disabled>Reviewing…</button><a href="#wallet" id="go-wallet">Open wallet</a></div></dialog>';
 
@@ -59,12 +61,22 @@ export function mountSocial(api){
   const funded=Boolean(api.config.actions.funded);
   const language=()=>funded?api.language():'en';
   const t=()=>copy[language()];
-  const amount=value=>{
-    const [integer,fraction]=String(value).split('.');
-    return BigInt(integer).toLocaleString('en-US')+(fraction && fraction!=='0'?'.'+fraction:'');
-  };
+  const say=(key,fields)=>message('social',language(),key,fields);
+  const walletText=key=>message('wallet',language(),key);
+  const html=(key,fields)=>escapeText(say(key,fields));
+  const countLabel=(n,key,plural=key+'s')=>n+' '+html(n===1?key:plural);
+  function actionCost(kind){
+    if(!funded)return '';
+    return '<small class="exact-cost">'+qty(quote(kind).fee)+' CAW</small>';
+  }
+  const amount=value=>amountText(displayUnits(value));
   if(funded){
-    root.querySelector('.rail .text-link').textContent='Legacy receipt viewer ↗';
+    root.querySelector('.rail .text-link').dataset.word='legacy';
+    $('feed-locale').hidden=false;
+    $('feed-language').onchange=()=>{
+      if(!signing&&!modal.open)api.chooseLanguage($('feed-language').value);
+      $('feed-language').value=language();
+    };
   }
   mountTheme(root);
   const flight=mountFlight(root.querySelector('.mast'));
@@ -75,7 +87,7 @@ export function mountSocial(api){
   let data=null,groups=threadIndex([]),page='',which='',reply=null,reviewed=null,request=0;
   let reading=false,retry=false,signing=false,lastIdentity='';
   const drafts=new Map();
-  const photos=mountPhotos(root,counter,api.config.readOnly);
+  const photos=mountPhotos(root,counter,api.config.readOnly,say);
   function publication(){
     const body=box.value+photos.suffix();
     return reply?encodeReply(reply,body):body;
@@ -84,10 +96,23 @@ export function mountSocial(api){
   const owned=()=>data?.profiles.filter(p=>p.owner===api.getAccount())||[];
   const active=()=>owned().find(p=>p.name===api.getName())||owned()[0];
   const quote=kind=>api.actionInfo(kind);
-  const errorText=e=>e?.shortMessage||e?.message||'Unable to complete this request.';
+  const errorText=e=>e?.shortMessage||e?.message||say('failed');
   const feedLink='/checkpoint/following?from=wallet';
   function labelActions(){
     const label=t(),rates=root.querySelector('.rates');
+    if(funded){
+      labelPortal(root,'social',language());
+      $('feed-language').value=language();
+      for(const area of ['#central','.rail','#discover']){
+        const el=root.querySelector(area);
+        el.lang=language();
+      }
+      for(const id of ['active-user','topic','timeline','feedback','sync-state','reply-to','members','author-mark','compose-error']){
+        $(id).translate=false;
+      }
+      $('feedback').lang='en';
+      if(!data&&!reading)$('sync-state').textContent=say('reading');
+    }
     for(const el of [rates,modal,$('cost'),$('publish')]){
       el.lang=language();el.translate=false;
     }
@@ -112,13 +137,13 @@ export function mountSocial(api){
       if(!signing && modal.open)modal.close();
     }
     lastIdentity=identity;
-    $('wallet-caption').textContent=address?api.getBalance()+' CAW':'Connect wallet';
-    const account=user?person(user.name):'<a class="text-link" href="#wallet">'+(address?'Register a name':'Set up your wallet')+' ↗</a>';
-    $('active-user').innerHTML='<p class="tag">My identity</p>'+account+
-      (owned().length>1?'<label>Posting as<select id="identity-select">'+owned().map(p=>'<option '+(p.name===user.name?'selected':'')+'>'+p.name+'</option>').join('')+'</select></label>':'');
+    $('wallet-caption').textContent=address?api.getBalance()+' CAW':walletText('connect');
+    const account=user?person(user.name):'<a class="text-link" href="#wallet">'+html(address?'registerName':'setup')+' ↗</a>';
+    $('active-user').innerHTML='<p class="tag">'+html('myIdentity')+'</p>'+account+
+      (owned().length>1?'<label>'+html('posting')+'<select id="identity-select">'+owned().map(p=>'<option '+(p.name===user.name?'selected':'')+'>'+p.name+'</option>').join('')+'</select></label>':'');
     if($('identity-select'))$('identity-select').onchange=e=>{api.setName(e.target.value);updateIdentity();render();};
     $('author-mark').innerHTML=user?avatar(user.name):icon('profile');
-    $('author-mark').title=user?'Posting as @'+user.name:'Choose an identity in Wallet';
+    $('author-mark').title=user?say('posting')+' @'+user.name:say('chooseIdentity');
     root.querySelector('.rail .text-link[href^="/checkpoint"]').href=feedLink+(user?'#name='+user.name:'');
   }
   const postsBy=name=>data.items.filter(i=>i.post.name===name && i.post.kind==='post').length;
@@ -126,7 +151,7 @@ export function mountSocial(api){
     const query=$('find-name').value.trim().toLowerCase().replace(/^@/,'');
     const users=(data?.profiles||[]).filter(p=>p.name.includes(query));
     $('members').innerHTML=users.map(p=>'<div>'+person(p.name)+'<small>'+countLabel(postsBy(p.name),'post')+'</small></div>').join('')||
-      '<p class="helper">'+(data?'No matching names.':'No current profiles.')+'</p>';
+      '<p class="helper">'+html(data?'noMatches':'noProfiles')+'</p>';
   }
   $('find-name').oninput=directory;
   function counter(){
@@ -137,9 +162,9 @@ export function mountSocial(api){
     $('publish').disabled=!data||photos.busy||(!box.value.trim()&&!photos.suffix())||n>max;
     $('reply-banner').hidden=!reply;
     const target=groups.byHash.get(reply);
-    if(target)$('reply-to').textContent='Reply to @'+target.item.post.name+' · 69 characters reserved for the link';
-    box.placeholder=target?'Write a public reply…':'What’s on your mind?';
-    box.setAttribute('aria-label',target?'Public reply':'Public post');
+    if(target)$('reply-to').textContent=say('toAuthor',{name:target.item.post.name})+' · '+say('replyLimit',{count:Array.from(replyPrefix(reply)).length});
+    box.placeholder=say(target?'replyPrompt':'prompt');
+    box.setAttribute('aria-label',say(target?'publicReply':'publicPost'));
   }
   function setReply(hash,focus=false){
     if(reply!==hash){
@@ -168,22 +193,37 @@ export function mountSocial(api){
     const shared=me&&echoes.some(i=>i.post.name===me.name);
     const time=new Date(p.timestamp*1000).toISOString();
     const paid=quote(repost?'recaw':'post').fee;
-    return '<article class="glass post'+(thread?' bubble':'')+(thread&&me?.name===author?' mine':'')+'" data-hash="'+p.hash+'">'+
-      (repost?'<a class="via" href="#profile/'+p.name+'">'+icon('recaw')+' @'+p.name+' reCAWed</a>':'')+
-      '<div class="by">'+person(author)+'<time datetime="'+time+'" title="'+time+'">'+time.slice(11,16)+' UTC · #'+height+'</time></div>'+
-      (parent?'<a class="via" href="#thread/'+entry.root+'">Reply to @'+parent.item.post.name+'</a>':'')+
-      photoCard(entry?.text??p.body,escapeText)+
+    const holder=funded?profile(author):null;
+    const originalAbsent=Boolean(repost&&!entry);
+    const unlinked=entry&&!entry.parent&&/^↳ 0x[0-9a-f]{64}\n/.test(entry.text);
+    // Keep the writer, current holder and actual payee separate. A later transfer
+    // can change the second. A missing receipt field cannot be inferred from either.
+    const source=funded?'<p class="mono" data-writer>'+html('writer')+' · '+escapeText(p.author)+'</p>'+
+      '<p class="mono" data-owner>'+(holder?.owner?html('holder',{name:author})+' · '+escapeText(holder.owner):html('noHolder'))+'</p>':'';
+    const credit=!repost?'':funded
+      ? '<p data-recipient>'+html('paidName')+' · '+escapeText(p.authorCredit)+' CAW · '+
+        (p.recipientName?'@'+escapeText(p.recipientName):html('paidUnknown'))+'</p>'
+      : '<p>'+html('author')+' · '+escapeText(p.authorCredit)+' CAW · '+escapeText(p.author)+'</p>';
+    const controls=originalAbsent?'<p class="helper" data-unlinked>'+html('missingOriginal')+'</p>':
       '<div class="tools" lang="'+language()+'" translate="no">'+actionButton('reply',t().reply+(replies?' '+replies:''),hash)+
-      (own||shared?'<span class="muted">'+icon('recaw')+' reCAW '+echoes.length+'</span>':actionButton('recaw','reCAW'+(echoes.length?' '+echoes.length:''),hash))+
-      (own||likedByMe?'<span class="muted">'+icon('like')+' '+(likedByMe?t().liked:t().like)+' '+liked.length+'</span>':actionButton('like',t().like+(liked.length?' '+liked.length:''),hash))+
-      (!thread?'<a aria-label="Open thread" href="#thread/'+(entry?.root||hash)+'">'+icon('threads')+'</a>':'')+'</div>'+
-      '<details><summary>'+icon('receipt')+qty(paid)+' CAW · payment receipt</summary>'+
-      '<p class="mono">'+p.hash+'</p><p class="mono">Block '+p.blockHash+'</p>'+
-      (decodePhoto(entry?.text??p.body).hash?'<p class="mono">Image SHA-256 · '+decodePhoto(entry?.text??p.body).hash+'</p>':'')+
-      (funded?'<p class="mono">Original writer · '+p.author+'</p>':'')+
-      (repost?'<p>Author · '+p.authorCredit+' CAW · '+(funded?'@'+author:p.author)+'</p>':'')+
-      p.credits.map(c=>'<p>Staker · '+escapeText(c.amount)+' CAW · '+c.staker+'</p>').join('')+
-      (entry?.parent?'<p>Parent post · '+entry.parent+'</p>':'')+'</details></article>';
+      (own||shared?'<span class="muted">'+icon('recaw')+' reCAW '+echoes.length+'</span>':
+        actionButton('recaw','reCAW'+(echoes.length?' '+echoes.length:'')+actionCost('recaw'),hash))+
+      (own||likedByMe?'<span class="muted">'+icon('like')+' '+(likedByMe?t().liked:t().like)+' '+liked.length+'</span>':
+        actionButton('like',t().like+(liked.length?' '+liked.length:'')+actionCost('like'),hash))+
+      (!thread?'<a aria-label="'+html('threadLink')+'" href="#thread/'+(entry?.root||hash)+'">'+icon('threads')+'</a>':'')+'</div>';
+    return '<article class="glass post'+(thread?' bubble':'')+(thread&&me?.name===author?' mine':'')+'" data-hash="'+escapeText(p.hash)+'">'+
+      (repost?'<a class="via" href="#profile/'+escapeText(p.name)+'">'+icon('recaw')+' @'+escapeText(p.name)+' '+html('recawed')+'</a>':'')+
+      '<div class="by">'+person(author)+'<time datetime="'+time+'" title="'+time+'">'+time.slice(11,16)+' UTC · #'+height+'</time></div>'+
+      (parent?'<a class="via" href="#thread/'+entry.root+'">'+html('toAuthor',{name:parent.item.post.name})+'</a>':'')+
+      (unlinked?'<p class="helper" data-unlinked>'+html('noReference')+'</p>':'')+
+      photoCard(entry?.text??p.body,escapeText,say)+controls+
+      '<details translate="no"><summary>'+icon('receipt')+qty(paid)+' CAW · '+html('receipt')+'</summary>'+
+      '<p class="mono">'+escapeText(p.hash)+'</p><p class="mono">'+html('block')+' '+escapeText(p.blockHash)+'</p>'+
+      (repost?'<p class="mono">'+html('originalHash')+' · '+escapeText(p.originalHash)+'</p>':'')+
+      (decodePhoto(entry?.text??p.body).hash?'<p class="mono">'+html('imageDigest')+' · '+decodePhoto(entry?.text??p.body).hash+'</p>':'')+
+      source+credit+
+      p.credits.map(c=>'<p>'+html('staker')+' · '+escapeText(c.amount)+' CAW · '+escapeText(c.staker)+'</p>').join('')+
+      (entry?.parent?'<p class="mono">'+html('parent')+' · '+entry.parent+'</p>':'')+'</details></article>';
   }
   function profilePanel(user){
     const mine=user.owner===api.getAccount(),followed=active()?.following.includes(user.name);
@@ -191,16 +231,19 @@ export function mountSocial(api){
     const group=(people,label)=>people.length?'<details><summary>'+label+'</summary><div class="people">'+people.map(person).join('')+'</div></details>':'<span>'+label+'</span>';
     return '<section class="glass bio">'+person(user.name)+
       '<div class="metrics"><span>'+countLabel(postsBy(user.name),'post')+'</span>'+
-      group(fans,countLabel(fans.length,'follower'))+group(user.following,user.following.length+' following')+'</div>'+
-      (funded?'<dl class="name-funds">'+[['Available CAW',user.credit],['Staked CAW',user.stake],
-        ['Direct earnings',user.directEarned],['Staking rewards',user.stakingEarned]]
-        .map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+amount(value)+'</dd></div>').join('')+
-        '</dl><p class="helper">Earnings are lifetime totals in CAW. Rewards go to the name, including payments on earlier posts.</p>':'')+
-      '<details><summary>Username NFT · owner and balance</summary><p class="mono">Owner '+user.owner+'</p>'+
-      '<p class="mono">Token '+user.tokenId+'</p><p>Ownership epoch '+user.epoch+' · NFT balance '+user.credit+' CAW</p></details>'+
-      '<div class="actions">'+(mine?'<a class="text-link" href="#wallet" data-manage="'+user.name+'">Manage wallet ↗</a>':
+      group(fans,countLabel(fans.length,'follower'))+group(user.following,user.following.length+' '+html('followingCount'))+'</div>'+
+      (funded?'<dl class="name-funds">'+[[t().available+' CAW',user.credit],[t().staked,user.stake],
+        [t().direct,user.directEarned],[t().rewards,user.stakingEarned]]
+        .map(([label,value])=>{
+          const formatted=amount(value);
+          return '<div'+(formatted.length>10?' class="precise"':'')+'><dt>'+escapeText(label)+'</dt><dd>'+formatted+'</dd></div>';
+        }).join('')+
+        '</dl><p class="helper">'+html('income')+'</p>':'')+
+      '<details translate="no"><summary>'+html('ownership')+'</summary><p class="mono">'+html('owner')+' '+escapeText(user.owner)+'</p>'+
+      '<p class="mono">'+html('tokenId')+' '+escapeText(user.tokenId)+'</p><p>'+html('period')+' '+escapeText(user.epoch)+' · '+html('nftCredit')+' '+amount(user.credit)+' CAW</p></details>'+
+      '<div class="actions">'+(mine?'<a class="text-link" href="#wallet" data-manage="'+user.name+'">'+html('manageWallet')+'</a>':
       (followed?'<span class="tag" translate="no">'+t().following+'</span>':'<button class="primary" translate="no" lang="'+language()+'" data-op="follow" data-value="'+user.name+'">'+t().follow+' · '+qty(quote('follow').fee)+' CAW</button>')+
-      '<a class="text-link" href="#messages/'+user.name+'">'+icon('messages')+' Message</a>')+'</div></section>';
+      '<a class="text-link" href="#messages/'+user.name+'">'+icon('messages')+' '+html('message')+'</a>')+'</div></section>';
   }
   function render(){
     if(page==='wallet'||page==='boards')return;
@@ -209,36 +252,36 @@ export function mountSocial(api){
       if(first)which=first.root;
     }
     const me=active(),title=$('page-title'),topic=$('topic'),timeline=$('timeline');
-    $('kicker').textContent=({feed:'Public posts',following:'Following',profile:'Profile',threads:'Conversations',thread:'Thread',messages:'Private messages'})[page];
-    title.textContent=({feed:'Hunter’s Journal',following:'Hunter’s Journal',profile:'Hunter’s Record',threads:'By the Lamplight',thread:'A Hunter’s Note',messages:'Whispers'})[page];
+    $('kicker').textContent=say(({feed:'publicPosts',following:'following',profile:'profile',threads:'conversations',thread:'thread',messages:'localMessages'})[page]);
+    title.textContent=say(({feed:'journal',following:'journal',profile:'record',threads:'lamplight',thread:'note',messages:'whispers'})[page]);
     photos.unload();
     topic.replaceChildren();timeline.replaceChildren();
-    if(location.hash==='#compose'||directoryView.topic()==='compose')title.textContent='The Writing Desk';
+    if(location.hash==='#compose'||directoryView.topic()==='compose')title.textContent=say('desk');
     $('direct').hidden=page!=='messages';
     composer.hidden=!['feed','following','thread'].includes(page);
     if(page==='messages'){
       if(!me){
         const selected=profile(api.getName());
         topic.innerHTML=api.getAccount() && selected && selected.owner!==api.getAccount()?
-          empty('History locked','This wallet does not own @'+selected.name+'. Only the current owner can open this inbox. <a href="#wallet">Choose a wallet</a>.'):
-          empty('Choose an identity','<a href="#wallet">Connect a username wallet</a> to start a chat.');
+          empty(html('locked'),html('noAccess',{name:selected.name})+' <a href="#wallet">'+html('chooseWallet')+'</a>'):
+          empty(html('pick'),'<a href="#wallet">'+html('connectName')+'</a> '+html('toStart'));
       }
       $('direct').hidden=!me;
-      if(which && !profile(which) && data)topic.innerHTML=empty('Unknown username','Check the current username before signing.');
+      if(which && !profile(which) && data)topic.innerHTML=empty(html('unknown'),html('confirmName'));
       return;
     }
     if(!data){counter();return;}
     let items=data.items;
     if(page==='feed'||page==='following'){
-      topic.innerHTML='<div class="switch"><a href="#feed" aria-current="'+(page==='feed')+'">Latest</a><a href="#following" aria-current="'+(page==='following')+'">Following</a></div>'+
-        (funded && me?'<div class="funded-strip"><span>@'+me.name+' · '+amount(me.credit)+' CAW available · '+amount(me.stake)+' staked</span>'+
-          '<a href="#wallet" data-manage="'+me.name+'">'+(Number(me.credit)<5000?'Deposit CAW':'Manage funds')+' ↗</a></div>':'');
+      topic.innerHTML='<div class="switch"><a href="#feed" aria-current="'+(page==='feed')+'">'+html('latest')+'</a><a href="#following" aria-current="'+(page==='following')+'">'+html('following')+'</a></div>'+
+        (funded && me?'<div class="funded-strip"><span>@'+me.name+' · '+html('availableAmount',{amount:amount(me.credit)})+' · '+html('stakeAmount',{amount:amount(me.stake)})+'</span>'+
+          '<a href="#wallet" data-manage="'+me.name+'">'+html(displayUnits(me.credit)<BigInt(quote('post').fee)*10n**18n?'deposit':'manage')+' ↗</a></div>':'');
       if(page==='following')items=items.filter(i=>me?.following.includes(i.post.name));
     }else if(page==='profile'){
       const user=which?profile(which):me;
       if(!user){
-        title.textContent=which?'Unknown profile':'People';
-        topic.innerHTML=empty(which?'Name unavailable':'Your identity travels with your NFT','<a href="#wallet">Choose a username in Wallet</a> or explore a profile here.')+
+        title.textContent=say(which?'unknownProfile':'people');
+        topic.innerHTML=empty(html(which?'missing':'identityMoves'),'<a href="#wallet">'+html('chooseInWallet')+'</a> '+html('exploreProfile'))+
           '<div class="glass people">'+data.profiles.map(p=>person(p.name)).join('')+'</div>';
         return;
       }
@@ -249,20 +292,20 @@ export function mountSocial(api){
       timeline.innerHTML=list.map(group=>{
         const first=group[0],last=group.at(-1);
         return '<a class="glass preview" href="#thread/'+first.root+'">'+avatar(first.item.post.name)+
-          '<div><b>@'+first.item.post.name+'</b><p>'+escapeText(decodePhoto(first.text).text||'Image')+'</p><small>'+ countLabel(group.length-1,'reply','replies')+' · latest from @'+last.item.post.name+'</small></div></a>';
-      }).join('')||empty('No public threads yet','Use Reply on a post to begin. For one-to-one chats, open <a href="#messages">Messages</a>.');
+          '<div><b>@'+first.item.post.name+'</b><p>'+escapeText(decodePhoto(first.text).text||say('picture'))+'</p><small>'+ countLabel(group.length-1,'reply','replies')+' · '+html('latestFrom')+' @'+last.item.post.name+'</small></div></a>';
+      }).join('')||empty(html('noThreads'),html('startThread')+' <a href="#messages">'+html('messages')+'</a>');
       return;
     }else if(page==='thread'){
       const first=groups.byHash.get(which);
-      topic.innerHTML='<a class="text-link" href="#feed">'+icon('back')+' Back to feed</a>';
+      topic.innerHTML='<a class="text-link" href="#feed">'+icon('back')+' '+html('back')+'</a>';
       const chain=groups.threads.find(t=>t[0].root===first?.root);
-      if(!chain){composer.hidden=true;timeline.innerHTML=empty('Post unavailable','This post is absent from the selected branch.');return;}
+      if(!chain){composer.hidden=true;timeline.innerHTML=empty(html('missingPost'),html('notHere'));return;}
       if(!reply || groups.byHash.get(reply)?.root!==first.root)setReply(which);
       timeline.innerHTML=chain.map(entry=>card(entry.item,true)).join('');
       photos.load();
       counter();return;
     }
-    timeline.innerHTML=items.map(i=>card(i)).join('')||empty('No posts here yet',page==='following'?'Open a profile to follow a username.':'Publish a CAW to start this feed.');
+    timeline.innerHTML=items.map(i=>card(i)).join('')||empty(html('noPosts'),html(page==='following'?'followHelp':'publishHelp'));
     photos.load();
     counter();
   }
@@ -270,6 +313,9 @@ export function mountSocial(api){
     const r=await fetch(path,{cache:'no-store'});
     if(!r.ok)throw Error((await r.text()).slice(0,190)||'Local node unavailable.');
     return r.json();
+  }
+  function syncLabel(result){
+    return say(result.signed?'pinned':'local')+' '+Number(result.height)+' · '+countLabel(result.items.length,'entry','entries');
   }
   async function refresh(force=false){
     if(reading){retry=true;return;}
@@ -280,23 +326,23 @@ export function mountSocial(api){
         const h=await read('/checkpoint/head');
         if(h.head===data.head && h.signed===data.signed)return;
       }
-      $('sync-state').textContent='Checking ownership and receipts…';
+      $('sync-state').textContent=say('sync');
       const next=await read('/social');
-      if(funded && next.funded?.address!==api.config.actions.funded)throw Error('Funded deployment mismatch.');
+      if(funded && next.funded?.address!==api.config.actions.funded)throw Error(say('different'));
       const updated=threadIndex(next.items);
       if(api.getAccount())await api.refreshBalance();
       data=next;groups=updated;
       if(reply && !groups.byHash.has(reply)){
-        $('compose-error').textContent='The original post is no longer available. Cancel this reply or refresh.';
+        $('compose-error').textContent=say('lostReply');
       }
       if(page==='wallet')return;
-      $('sync-state').textContent=(next.signed?'Pinned':'Local')+' block '+Number(next.height)+' · '+countLabel(next.items.length,'verified entry','verified entries');
+      $('sync-state').textContent=syncLabel(next);
       updateIdentity();directory();render();
       if(location.hash==='#compose')box.focus();
     }catch(error){
       direct.reset();
       data=null;groups=threadIndex([]);
-      $('sync-state').textContent='Feed paused. '+errorText(error);
+      $('sync-state').textContent=say('paused')+' '+errorText(error);
       if(!signing && modal.open)modal.close();
       $('feedback').textContent='';
       $('active-user').replaceChildren();
@@ -377,15 +423,15 @@ export function mountSocial(api){
     }
     submit.hidden=false;
     try{
-      if(kind==='post' && reply && !groups.byHash.has(reply))throw Error('This reply target is no longer available.');
+      if(kind==='post' && reply && !groups.byHash.has(reply))throw Error(say('lostTarget'));
       const r=await api.review(kind,value,me.name);
       if(ticket!==request || !modal.open)return;
-      if(afterApproval && r.needsApproval)throw Error('Allowance is still pending. Recheck your activity before retrying.');
+      if(afterApproval && r.needsApproval)throw Error(say('pending'));
       const price=quote(kind),{terms,fee}=price,p=r.payment;
       const context=r.original?'@'+r.original.name+'\n'+r.original.body:kind==='follow'?'@'+value:value;
       const cost=qty(fee);
       if(funded&&(!p.funded||p.kind!==kind||p.name!==me.name||amountText(p.amount)!==cost||
-         !!p.payee!==!!price.direct||p.approval!==r.needsApproval))throw Error('Review the payment again.');
+         !!p.payee!==!!price.direct||p.approval!==r.needsApproval))throw Error(say('reviewAgain'));
       const reaction=funded&&reactionReview(label,r,price,api.config.token);
       if(reaction){
         // Insert only escaped strings, including the original public post.
@@ -408,12 +454,12 @@ export function mountSocial(api){
           (recipient?'<p class="mono">'+escapeText(recipient)+'</p>':'')+
           (funded?'<p class="note">'+escapeText(label.pending)+'</p>':'')+
           '<p class="review-cost">'+(funded?label.distribution+' ':'')+label.gas+'</p>'+
-          '<p class="note">'+(r.needsApproval?label.first:(afterApproval?'Approval verified. ':'')+label.final)+'</p>'+
+          '<p class="note">'+(r.needsApproval?label.first:(afterApproval?say('approvalOk')+' ':'')+label.final)+'</p>'+
           '<details><summary>'+label.details+'</summary><pre lang="en">'+escapeText(r.summary+(r.original?'\nOriginal '+value:''))+'</pre></details>';
       }
       if(kind==='post')photos.review(body);
       reviewed={r,kind,value,name:me.name,parent:reply};
-      submit.textContent=r.needsApproval?'Approve '+cost+' CAW':kind==='post'?label.write:label.pay;
+      submit.textContent=r.needsApproval?say('approval',{amount:cost}):kind==='post'?label.write:label.pay;
       submit.disabled=false;
     }catch(error){
       if(ticket===request){$('review-error').textContent=errorText(error);submit.hidden=true;$('go-wallet').hidden=false;}
@@ -426,14 +472,14 @@ export function mountSocial(api){
     $('dismiss').disabled=true;
     submit.textContent=t().waiting;
     try{
-      if(active()?.name!==name || (kind==='post' && (parent!==reply || value!==publication())))throw Error('Draft changed. Review it again.');
+      if(active()?.name!==name || (kind==='post' && (parent!==reply || value!==publication())))throw Error(say('draftChanged'));
       if(parent && kind==='post'){
         const current=await read('/social');
-        if(!current.items.some(i=>i.post.hash===parent))throw Error('The parent post is no longer on this branch.');
+        if(!current.items.some(i=>i.post.hash===parent))throw Error(say('missingParent'));
       }
       if(kind==='post' && !r.needsApproval && photos.suffix()){
         await photos.store();
-        if(active()?.name!==name || parent!==reply || value!==publication())throw Error('Draft changed. Review it again.');
+        if(active()?.name!==name || parent!==reply || value!==publication())throw Error(say('draftChanged'));
       }
       const receipt=await api.sign(r);
       if(receipt.approval){
@@ -442,7 +488,7 @@ export function mountSocial(api){
       }
       modal.close();
       if(kind==='post'){box.value='';drafts.delete(parent);photos.clear();setReply(null);}
-      $('feedback').textContent=receipt.evidence.replace(/^\d+/,amount=>qty(Number(amount)))+' · block '+receipt.block;
+      $('feedback').textContent=receipt.evidence.replace(/^\d+/,amount=>qty(BigInt(amount)))+' · block '+receipt.block;
       if(kind==='post' && !parent && page!=='feed')location.hash='feed';
       await refresh(true);
     }catch(error){
@@ -475,7 +521,15 @@ export function mountSocial(api){
   if(api.getName() && ['like','recaw'].includes($('operation').value) && $('argument').value)history.replaceState(null,'','#wallet');
   route();
   return {
-    languageChanged(){labelActions();counter();if(page!=='wallet')render();},
+    languageChanged(){
+      labelActions();
+      photos.languageChanged();
+      counter();
+      updateIdentity();
+      directory();
+      if(data&&!reading)$('sync-state').textContent=syncLabel(data);
+      if(page!=='wallet')render();
+    },
     connected(){handoff.reset();},
     reset(){handoff.reset();direct.reset();if(modal.open)modal.close();box.value='';drafts.clear();photos.reset();reply=null;data=null;groups=threadIndex([]);$('feedback').textContent='';if(page!=='wallet')route();},
     nameChanged(){direct.reset();}

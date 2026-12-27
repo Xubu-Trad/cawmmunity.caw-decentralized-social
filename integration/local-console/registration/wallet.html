@@ -18,24 +18,24 @@
   <div id="social" hidden></div>
   <div id="wallet-page" hidden>
   <header class="topbar">
-    <a class="brand" href="/">CAW A Hunter’s Dream</a>
-    <nav class="nav" aria-label="Main">
-      <a href="#feed" data-runtime hidden>Journal</a>
-      <a href="#/boards" data-runtime hidden>Boards</a>
-      <a href="#wallet" aria-current="page">Wallet</a>
-      <a href="#compose" data-runtime hidden>Compose</a>
-      <a href="/checkpoint/following?from=wallet" data-runtime hidden>Following</a>
-      <a href="/quantum-transfer" aria-label="Review and sign a test CAW transfer">Transfer</a>
+    <a class="brand" translate="no" href="/">CAW A Hunter’s Dream</a>
+    <nav class="nav" data-word-label="main" aria-label="Main">
+      <a href="#feed" data-runtime hidden data-word="feed">Journal</a>
+      <a href="#/boards" data-runtime hidden data-word="boards">Boards</a>
+      <a href="#wallet" aria-current="page" data-word="wallet">Wallet</a>
+      <a href="#compose" data-runtime hidden data-word="compose">Compose</a>
+      <a href="/checkpoint/following?from=wallet" data-runtime hidden data-word="following">Following</a>
+      <a href="/quantum-transfer" data-word-label="transferLabel" aria-label="Review and sign a test CAW transfer" data-word="transfer">Transfer</a>
     </nav>
     <span class="badge">Local chain 1337</span>
   </header>
   <main class="shell">
     <section class="hero landscape" data-scene="wallet">
-      <span class="eyebrow">Wallet &amp; identity</span>
-      <h1>The Workshop</h1>
+      <span class="eyebrow" data-word="identity">Wallet &amp; identity</span>
+      <h1 data-word="workshop">The Workshop</h1>
       <label class="terms-options" id="terms-options" translate="no" hidden>
-        Review language / 確認画面の言語
-        <select id="terms-language">
+        <span lang="en">Language</span> / <span lang="ja">表示言語</span>
+        <select id="terms-language" aria-describedby="terms-scope" autocomplete="off">
           <option value="en" lang="en">English</option>
           <option value="ja" lang="ja">日本語（翻訳案）</option>
         </select>
@@ -46,37 +46,37 @@
     <div class="grid account-grid">
       <section class="card funds" aria-labelledby="balance-title">
         <div class="section-head">
-          <h2 class="eyebrow" id="balance-title">Wallet balance</h2>
+          <h2 class="eyebrow" id="balance-title" data-word="walletBalance">Wallet balance</h2>
           <span class="pill" id="connection">Disconnected</span>
         </div>
-        <div class="amount-line"><span id="balance">—</span> <small translate="no">CAW</small></div>
+        <div class="amount-line" translate="no"><span id="balance">—</span> <small translate="no">CAW</small></div>
         <p class="gas" id="gas">Connect to see your test funds.</p>
-        <p class="mono" id="account"></p>
-        <label for="wallet-choice">Signing wallet</label>
-        <select id="wallet-choice" disabled></select>
-        <p class="helper" id="no-wallet" hidden>Enable a browser wallet for this site, then reload.</p>
+        <p class="mono" id="account" dir="ltr" translate="no"></p>
+        <label for="wallet-choice" data-word="signingWallet">Signing wallet</label>
+        <select id="wallet-choice" translate="no" disabled></select>
+        <p class="helper" id="no-wallet" hidden data-word="walletHint">Enable a browser wallet for this site, then reload.</p>
         <div class="actions">
           <button id="connect" class="primary" disabled>Connect wallet</button>
-          <button id="fund" class="secondary" disabled>Get test funds</button>
+          <button id="fund" class="secondary" disabled data-word="fund">Get test funds</button>
         </div>
-        <div id="operator" hidden>Funding is disabled in operator mode.</div>
+        <div id="operator" hidden data-word="operator">Funding is disabled in operator mode.</div>
         <details>
-          <summary>Network &amp; contracts</summary>
-          <dl class="facts mono" id="network"></dl>
+          <summary data-word="contracts">Network &amp; contracts</summary>
+          <dl class="facts mono" id="network" translate="no"></dl>
         </details>
       </section>
       <section class="card identity" aria-labelledby="identity-title">
         <div class="section-head">
-          <h2 id="identity-title">Your username</h2>
-          <span class="pill" id="identity-state">Username NFT</span>
+          <h2 id="identity-title" data-word="yourName">Your username</h2>
+          <span class="pill" id="identity-state" data-word="nft">Username NFT</span>
         </div>
-        <p>Check a name for free. Registration mints your username NFT and pays the local test sink. Token supply stays unchanged.</p>
-        <label for="name">Username</label>
+        <p data-word="registration">Check a name for free. Registration mints your username NFT and pays the local test sink. Token supply stays unchanged.</p>
+        <label for="name" data-word="username">Username</label>
         <div class="search">
-          <div class="prefix"><span aria-hidden="true">@</span><input id="name" placeholder="newhunter" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="name-help"></div>
-          <button class="secondary" id="check-name" disabled>Check name</button>
+          <div class="prefix"><span aria-hidden="true">@</span><input translate="no" dir="ltr" id="name" placeholder="newhunter" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="name-help"></div>
+          <button class="secondary" id="check-name" disabled data-word="check">Check name</button>
         </div>
-        <p class="helper" id="name-help">Lowercase letters and digits only. Longer names cost less.</p>
+        <p class="helper" id="name-help" data-word="nameHelp">Lowercase letters and digits only. Longer names cost less.</p>
         <div class="note" role="status" id="offer"></div>
         <p class="carry-warning" id="registration-warning" hidden></p>
         <div class="note" id="quote"></div>
@@ -86,15 +86,15 @@
           <button id="register" class="primary" disabled>3. Register</button>
         </div>
         <p id="status" class="status" role="status">Loading local network…</p>
-        <pre id="receipt" class="evidence"></pre>
-        <a id="enter-feed" href="#feed" hidden>Return to your feed ↗</a>
-        <div class="actions" id="recheck-wrap" hidden><button id="recheck" class="secondary">Recheck mined registration</button></div>
+        <pre translate="no" lang="en" id="receipt" class="evidence"></pre>
+        <a id="enter-feed" href="#feed" hidden data-word="returnFeed">Return to your feed ↗</a>
+        <div class="actions" id="recheck-wrap" hidden><button id="recheck" class="secondary" data-word="recheck">Recheck mined registration</button></div>
         <p id="legacy-post" hidden><a href="http://127.0.0.1:34738/">Publish or check a post ↗</a></p>
       </section>
     </div>
     <section id="funded" class="card" aria-labelledby="funded-title" hidden>
-      <div class="section-head"><h2 id="funded-title">Username account</h2>
-        <button type="button" id="funded-refresh" class="secondary">Refresh</button></div>
+      <div class="section-head"><h2 id="funded-title" data-word="account">Username account</h2>
+        <button type="button" id="funded-refresh" class="secondary" data-word="refresh">Refresh</button></div>
       <p id="funded-owner" role="status"></p>
       <dl class="name-funds" id="funded-amounts">
         <div><dt>Available CAW</dt><dd id="funded-credit">—</dd></div>
@@ -102,7 +102,7 @@
         <div><dt>Direct earnings</dt><dd id="funded-direct">—</dd></div>
         <div><dt>Staking rewards</dt><dd id="funded-rewards">—</dd></div>
       </dl>
-      <p class="helper">Deposit test CAW to post, reply or react. Earnings are lifetime totals already credited to the name. Available CAW, stake and future earnings travel with the NFT. Your wallet pays gas.</p>
+      <p class="helper" data-word="fundsNote">Deposit test CAW to post, reply or react. Earnings are lifetime totals already credited to the name. Available CAW, stake and future earnings travel with the NFT. Your wallet pays gas.</p>
       <div class="actions" id="funded-controls" hidden>
         <button class="primary" data-money="deposit">Deposit</button>
         <button class="secondary" data-money="stake">Stake</button>
@@ -110,7 +110,7 @@
         <button class="secondary" data-money="withdraw">Withdraw</button>
       </div>
     </section>
-    <section id="succession" class="card" aria-labelledby="handoff-title" hidden></section>
+    <section lang="en" id="succession" class="card" aria-labelledby="handoff-title" hidden></section>
     <section id="runtime" class="grid activity-grid" hidden>
       <div class="card">
         <div class="section-head">
@@ -137,10 +137,10 @@
           <label id="argument-label" for="argument">Post text</label>
           <span id="counter" class="helper"></span>
         </div>
-        <textarea id="argument" rows="3" aria-describedby="counter distribution" autocapitalize="off"></textarea>
+        <textarea id="argument" translate="no" dir="auto" rows="3" aria-describedby="counter distribution" autocapitalize="off"></textarea>
         <div id="original" hidden>
           <h3 id="original-author"></h3>
-          <blockquote id="original-body" dir="auto"></blockquote>
+          <blockquote lang="" id="original-body" translate="no" dir="auto"></blockquote>
         </div>
         <p id="terms" class="note" aria-live="polite"></p>
         <details id="payment-record" hidden translate="no"><summary></summary><pre class="wallet-record" hidden></pre><pre lang="en"></pre></details>
@@ -159,7 +159,7 @@
         <div class="actions" id="recover-wrap">
           <button id="recover-action" class="secondary" disabled>Recheck receipt</button>
         </div>
-        <pre id="action-receipt" class="evidence" aria-live="polite"></pre>
+        <pre translate="no" lang="en" id="action-receipt" class="evidence" aria-live="polite"></pre>
       </div>
     </section>
     <noscript>This portal requires JavaScript to read your local network.</noscript>

@@ -106,6 +106,7 @@ files.set('/quantum-transfer',['text/html','./quantum/transfer.html']);
 files.set('/portal.css',['text/css','./portal.css']);
 files.set('/payment-evidence.mjs',['text/javascript','./payment-evidence.mjs']);
 files.set('/payment-terms.mjs',['text/javascript','./payment-terms.mjs']);
+files.set('/portal-messages.mjs',['text/javascript','./portal-messages.mjs']);
 files.set('/funded-actions.mjs',['text/javascript','./funded-actions.mjs']);
 files.set('/mined-receipt.mjs',['text/javascript','./mined-receipt.mjs']);
 files.set('/funded.css',['text/css','./funded.css']);

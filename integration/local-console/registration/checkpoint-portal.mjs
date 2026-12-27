@@ -20,6 +20,7 @@ const assets=new Map([
   ['/checkpoint/night.css',['night.css','text/css']],
   ['/checkpoint/community.css',['portal.css','text/css']], ['/checkpoint/feed.css',['following-watch.css','text/css']],
   ['/caw-symbol.png',['../../../public/caw-symbol.png','image/png']],
+  ['/checkpoint/portal-messages.mjs',['portal-messages.mjs','text/javascript']],
   ['/checkpoint/following',['following-watch.html','text/html']], ['/checkpoint/following.mjs',['following-watch.mjs','text/javascript']],
   ['/checkpoint',['checkpoint.html','text/html']], ['/checkpoint/ui.mjs',['checkpoint-ui.mjs','text/javascript']],
   ['/checkpoint/style.css',['../../../public/styles.css','text/css']], ['/checkpoint/portal.css',['../../../public/website.css','text/css']]

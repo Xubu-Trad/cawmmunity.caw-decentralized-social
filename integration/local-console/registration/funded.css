@@ -70,3 +70,58 @@
   border-inline-start:4px double currentColor;
 }
 #payment-record pre,#review-data details pre { max-width:100%; font-size:.84rem; line-height:1.55 }
+
+/* The compact action label remains usable when the desktop fee table is hidden. */
+#social .local-language:not([hidden]) {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end;
+  gap:.6rem; margin:0 0 .85rem; color:var(--fog,#cbd8d1); font-size:.85rem;
+}
+#social #feed-language {
+  min-width:0; width:auto; max-width:100%; min-height:44px;
+  padding:.35rem .65rem; line-height:1.35; background:#0b1618;
+  color:#f4f1e8; border:1px solid var(--line,#41635c); border-radius:.5rem;
+}
+#social .tools .tap { min-height:44px }
+#social .tools .tap span { text-align:start }
+#social .exact-cost {
+  display:block; margin-top:2px; color:var(--shine,#bcffdf);
+  font:500 .74rem/1.2 var(--mono,monospace); font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+#social .post [data-unlinked] {
+  margin:.7rem 0; padding:.35rem .65rem; color:#ffe6ba;
+  border-inline-start:2px solid #e8c990;
+}
+#social .post-text,#social .post details p,#social .bio p,#social .preview p,
+#social #review-data blockquote,#wallet-page #original-body,#wallet-page #offer {
+  overflow-wrap:anywhere;
+}
+#social .post-text,#social #review-data blockquote,#wallet-page #original-body {
+  unicode-bidi:plaintext;
+}
+#social [lang=ja] :is(.tag,.primary,h1,h2,button,.tap),#wallet-page:lang(ja) :is(.tag,.primary,h1,h2,button,.eyebrow) {
+  letter-spacing:.025em; line-height:1.55;
+}
+#social [lang=ja] .compose-foot,#social .bio .actions { flex-wrap:wrap }
+#social [lang=ja] .bio .actions > * { max-width:100%; white-space:normal }
+#social .exact-cost:lang(ja) { letter-spacing:normal }
+@media(max-width:640px){
+  #social .local-language:not([hidden]) { justify-content:space-between }
+  #wallet-page:lang(ja) .section-head { flex-wrap:wrap }
+  #wallet-page:lang(ja) .steps { gap:.45rem }
+  #wallet-page:lang(ja) .steps .primary { min-height:46px; white-space:normal }
+  #social #wallet-caption:lang(ja) { white-space:normal; line-height:1.35 }
+}
+
+/* Keep high-precision amounts together. Never round for display. */
+.name-funds .precise { grid-column:1 / -1 }
+.name-funds .precise dd {
+  font:500 clamp(.89rem,3.65vw,1.1rem)/1.45 ui-monospace,monospace;
+  font-variant-numeric:tabular-nums;
+}
+
+/* A long value and its neighbour occupy complete rows together. Keep
+   reading order intact even when only one of the four amounts is long. */
+.name-funds:has(.precise) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.name-funds > :nth-child(odd):has(+ .precise),
+.name-funds > .precise:nth-child(odd) + div { grid-column:1 / -1 }
