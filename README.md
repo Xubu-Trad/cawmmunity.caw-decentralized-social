@@ -37,7 +37,7 @@ The destination is a system others can reproduce and operate without Xubu's acco
 
 ## Where the build stands
 
-**27 December 2026 UTC · Reading 17.3 live · Funded accounts local · Public Sepolia blocked**
+**27 December 2026 UTC · Reading 17.4.1 live · Funded accounts local · Public Sepolia blocked**
 
 **The next release gate is independent recovery.** Can two holders restore the same funded trial name and its history when the original builder and source are offline? The name must stay on each offline reader. **No witnessed result yet.**
 
@@ -49,7 +49,7 @@ The destination is a system others can reproduce and operate without Xubu's acco
 
 [WD-27 reported 307 recovery checks and 266 checkpoint checks](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8125073494). Those are software results. The [Sepolia comparison](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/3a0e9a96b69c37c79f1b5e7ef91a865392b232cd/release/sepolia/replay/corroborate/origin/CROSSING.md) followed six committee changes to the same state and refused the original files after expiry. A recent starting point under independent control remains open.
 
-**Website alpha.** [Reading 17.3](docs/ROADMAP.md#website-release) is live. The [guide v43](https://cawmmunity.codes/#changes) and [Journal v40](https://cawmmunity.tech/#changes) now explain the recovery gate. Practice balances stay local. Presentation work is deferred.
+**Website alpha.** [Reading 17.4.1](docs/ROADMAP.md#website-release) is live on the [guide v45](https://cawmmunity.codes/#changes) and [Journal v42](https://cawmmunity.tech/#changes). The reader loads the chosen translation, explains the Boards and shows when a reaction needs sign-in. The practice wallet uses fictional balances. [Website checks](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/93f82697d41f9d748b4807fa88be3a6e681779ab/sites/common-room/first-light/README.md) run separately from the archive exercise.
 
 **What to report next.** Use [#116](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116) for the ordinary archive and [#103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) for the unsigned rehearsal. Tell us what survived, what was missing and where the two readers disagreed. Keep names, private records and their fingerprints off GitHub. The rules and any release need separate community review and explicit agreement. Public signing, protocol payments, deployment and private messaging stay disabled.
 
