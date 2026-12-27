@@ -96,15 +96,20 @@ function empty(dir){
   need(readdirSync(dir).length===0,'empty private directory');
 }
 async function run(args,phase){
-  const [mode,port,parent,roles,a,prior,b,tip,dir]=args;
+  const saved=args[0]==='saved-check'||args[0]==='saved-serve';
+  const mode=saved?args[0].slice(6):args[0];
+  const [parent,roles,a,prior,b,tip,dir]=args.slice(saved?3:2);
   need(process.platform==='linux'&&process.getuid()>0&&process.getuid()===process.geteuid()&&
-    (mode==='check'&&args.length===8||mode==='serve'&&args.length===9),'Linux and unprivileged owner required');
+    (mode==='check'&&args.length===(saved?9:8)||mode==='serve'&&args.length===(saved?10:9)),'Linux and unprivileged owner required');
   need(/^[1-9]\d{0,3}$/.test(a)&&new Set([parent,roles,prior,tip]).size===4,'source stops');
   for(const f of [parent,roles,prior,tip])privateDir(dirname(f));
   if(dir!==undefined)empty(dir);
   const opts=settings(b,parent,roles);
-  const view=await prepareWindow({parent:opts.origin.slice(2),roles:opts.roles,
-    first:Number(a),earlier:'0x'+pin(prior),end:opts.end,tip:'0x'+pin(tip)},sourceReader(port),phase);
+  const config={parent:opts.origin.slice(2),roles:opts.roles,
+    first:Number(a),earlier:'0x'+pin(prior),end:opts.end,tip:'0x'+pin(tip)};
+  // With saved responses there is no port or provider and no online fallback.
+  const view=saved?await (await import('./stored-source.mjs')).storedFiles(config,args[1],args[2],phase):
+    await prepareWindow(config,sourceReader(args[1]),phase);
   if(mode==='check'){privateResult(view.summary);return}
   // AF_UNIX only, private parent and fresh pathname. Never remove a stale
   // socket or replace a previous station. There is no numeric listen mode.
