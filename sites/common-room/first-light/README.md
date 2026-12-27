@@ -26,7 +26,7 @@ All 14 notice and language tests, 9 disposable database tests and 29 local respo
 ## What to check
 
 * [Journal storage and reactions, #114](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/114). The website limit is **16 MiB per profile**, measured in bytes of active attachment and description JSON across all posts and replies. That includes base64, metadata and encoding overhead. A portrait has its own smaller, replaceable slot. The existing per-request and posting-rate limits still apply. Profiles above the limit retain their posts and can still publish text. Removing a post releases its media and clears its reactions. This bounds one profile, not the combined size of the database.
-* The database tests use invented users and temporary, in-memory data. Try a pair of concurrent uploads with space for only one, a retry of the same request, a changed draft using the same ticket, and a reply to a removed parent. A profile cannot add a reaction to its own post. No historical posts or reactions are bulk edited.
+* The database tests use invented users. The original nine cases run in memory. The [two-writer checks](JOURNAL-WRITERS.md) use fresh, temporary SQLite files, one connection per writer. Try a pair of concurrent uploads with space for only one, a retry of the same request, a changed draft using the same ticket, and a reply to a removed parent. A profile cannot add a reaction to its own post. No historical posts or reactions are bulk edited.
 * Photo revalidation is private. Each conditional request must find a live row before it can return 304. Removing a post must give 404 even with the old tag. Session and account responses remain uncached. A visitor can always retain a copy of public material.
 * [First visit, #107](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107). Check signed-out and signed-in states, the explicit second click to sign in, no replay of an action after sign-in, and a visible path to the practice wallet. Retry guidance for the account picker is a suggestion. Only the identity provider can determine eligibility.
 * The main reader carries English and board search terms. A non-English choice loads one pinned same-origin translation. A missing file or a later choice must not overwrite the current selection. The board guides and interface translations are drafts. The test covers interface strings, not automatic translation of people's posts.
@@ -54,7 +54,7 @@ export CAW_BEFORE="$w/night"
 node --test "$f/languages.test.mjs" "$f/notice.test.mjs"
 node "$f/build.mjs" "$CAW_BEFORE" "$w/first" "$revision" 2026-12-27
 export CAW_TECH="$w/first/cawmmunity.tech"
-node --test "$f/journal.test.mjs"
+node --test --test-concurrency=1 "$f/journal.test.mjs" "$f/journal-isolates.test.mjs"
 for engine in chromium webkit firefox; do
   node "$f/journey.mjs" local "$w/first" "$w/$engine" "$engine"
 done

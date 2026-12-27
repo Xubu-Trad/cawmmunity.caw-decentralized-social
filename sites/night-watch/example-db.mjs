@@ -12,7 +12,13 @@ export function exampleDB(root,site='tech') {
     assert(/^\d+_[a-z_]+\.sql$/.test(name));
     conn.exec(readFileSync(join(root,'drizzle',name),'utf8'));
   }
-  const DB={
+  return {conn,DB:exampleBinding(conn)};
+}
+
+// Also used with new disposable SQLite connections in the Journal race tests.
+// Opening and closing a database remains the caller's responsibility.
+export function exampleBinding(conn) {
+  return {
     prepare(sql) {
       // node:sqlite handles numbered placeholders differently from D1.
       let last=0;
@@ -44,5 +50,4 @@ export function exampleDB(root,site='tech') {
       } catch (e) {conn.exec('ROLLBACK');throw e;}
     }
   };
-  return {conn,DB};
 }
