@@ -1,5 +1,7 @@
 # Two holders, a restart and a late challenge
 
+> **For the proposed unsigned January exercise** use [the witness’s ordered checklist](WITNESS-DAY.md). It covers both reference calculations, private file collection, what to observe remotely, cold starts and stop conditions. No dates are agreed. The exercise uses the [frozen holder reader](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/8a90899caae23809bcbf53d13bddfd853a092549) and a separate preparation checkout. This general procedure remains available for a node-produced history.
+
 Can each holder reopen the same funded history after the builder disappears? This is a **new** exercise. The [36-block single-operator run](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8092416884), [earlier practice](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/73) and local controls below cannot supply missing records retroactively. No outage is scheduled.
 
 Use [#103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) to offer one role. The local test source, holder A, holder B and outside witness should be separately controlled. Disclose any overlap in operators, upstreams, machines or reference sources. Do not arrange a shutdown of a public service. Only an agreed disposable local test source is in scope. The original builder should have no part in supplying references, running the stations, observing, repairing or choosing the answer.
