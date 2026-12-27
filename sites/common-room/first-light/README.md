@@ -43,4 +43,11 @@ Use a new output directory each time. The build reads the pinned 17.3 files, res
 
 When the same version is actually public, replace `local` with `codes` or `tech` and use a new output folder to compare each public site with the candidate. The public check blocks non-GET traffic, sign-in, and requests outside that site. Captures of Journal conversations are limited to local fixtures. Browser sizes and engines are recorded separately from tests on real devices.
 
+
+The test measures the four frame insets, the Explore control relative to its own illustration, the screen width and the default placement. Chromium and Firefox resize an open viewport and restore it. The Linux WebKit run opens separate portrait and landscape touch contexts. In GTK WebKit 26 mobile emulation, resizing an open window left even a blank page's CSS viewport one orientation behind. Its screenshot API also inserted an inline style, so that run checks the page without taking screenshots or broadening the policy. Physical Safari still needs its own check.
+
+The switch test changes one word in a language asset without changing its shape or length. An expected WebKit network rejection is accepted only for the exact modified loopback URL during this one test. A page error, unhandled rejection or policy violation fails the check. A later missing translation leaves the previously confirmed choice in place. Repeated Persian reloads exercise the transition between the two writing directions.
+
+After deployment, `node "$f/public-files.mjs" codes "$w/first" "$w/codes-live.json"` checks both page entry points and the 34 changed scripts, stylesheet and translation files on the guide. Repeat with `tech` and a fresh report filename. It records changes made in transit to the HTML separately from the file digest checks. Never use the live sites as a write-test target.
+
 The storage and reaction rules are reversible website alpha choices. They do not settle any of the [open protocol decisions](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/main/docs/ROADMAP.md). If your results differ, include the source revision, site, browser and the first failing step. Please leave out account details and private logs.

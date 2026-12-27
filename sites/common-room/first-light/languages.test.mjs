@@ -101,7 +101,7 @@ function harness() {
     createElement:()=>({setAttribute(){},remove(){this.hidden=true},append(...parts){this.parts=parts}})
   };
   const context={document,languageNames:names.map(id=>[id,id]),catalogs:{en},catalogIndex:made.index,
-    AbortController,TextDecoder,btoa,crypto:webcrypto,message:key=>key,setTimeout:()=>1,clearTimeout(){},
+    AbortController,TextDecoder,btoa,crypto:webcrypto,requestAnimationFrame:fn=>queueMicrotask(fn),message:key=>key,setTimeout:()=>1,clearTimeout(){},
     fetch(url,opts) {
       return new Promise((accept,reject)=>{
         const spec=files.find(f=>'./'+f.file===url);
@@ -175,6 +175,27 @@ test('a late response cannot override the last choice, a dismissal or English',a
   assert.equal(await dropped,false);
   assert.deepEqual(stores,['ja','en']);
   assert.deepEqual(updates,stores);
+});
+test('the visible page applies a returned language on a fresh frame and honours cancellation in between',async()=>{
+  const {calls,ui,stores,updates,context}=harness();
+  let ready;
+  const queued=new Promise(done=>{ready=done});
+  context.requestAnimationFrame=resume=>ready(resume);
+  const first=ui.switchTo('fa',true);
+  calls.at(-1).finish();
+  const draw=await queued;
+  assert.deepEqual(updates,[]);
+  assert.deepEqual(stores,[]);
+  ui.cancelChoice();
+  draw();
+  assert.equal(await first,false);
+  assert.deepEqual(stores,[]);
+  context.document.hidden=true;
+  context.requestAnimationFrame=()=>assert.fail('Hidden tabs do not always paint');
+  const later=ui.switchTo('fa',true);
+  calls.at(-1).finish();
+  assert(await later);
+  assert.deepEqual(stores,['fa']);
 });
 test('one load for preview plus confirmation. Retry after missing, changed, invalid or incomplete language',async()=>{
   const {calls,ui,stores,hints}=harness();

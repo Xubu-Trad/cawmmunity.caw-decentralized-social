@@ -19,7 +19,7 @@ const browser=await api[engine].launch({
   ...(engine==='chromium'?{args:['--no-first-run','--disable-background-networking']}:{})
 });
 const device=browser.version();
-const result={mode:version,engine,device,stamp:built.after,revision:built.revision,rows:[]};
+const result={mode:version,engine,device,captures:engine!=='webkit',stamp:built.after,revision:built.revision,rows:[]};
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const captions=JSON.parse(readFileSync(join(here,'boards.json')));
 const actions=JSON.parse(readFileSync(join(here,'labels.json')));
@@ -28,8 +28,11 @@ const note=JSON.parse(readFileSync(join(here,'december27.json')));
 const dims=[[390,844,'en'],[1440,900,'en'],[820,1180,'ja'],[360,780,'fa']];
 const record=()=>writeFileSync(join(out,'browser.json'),JSON.stringify(result,null,2)+'\n');
 const snap=async(page,name)=>{
+  // Playwright's Linux WebKit capture injects a temporary <style>body {}</style>.
+  // Run the full interaction and policy checks without injecting CSS in this engine.
+  if(engine==='webkit')return;
   await page.evaluate(()=>document.fonts.ready);
-  await page.screenshot({path:join(out,name+'.png'),animations:'disabled',timeout:25000});
+  await page.screenshot({path:join(out,name+'.png'),animations:'allow',caret:'initial',timeout:25000});
 };
 const locate=async(page,selector)=>{
   const item=page.locator(selector).first();
@@ -54,9 +57,8 @@ async function launched(site,run){
     }
   }
 }
-async function visit(origin,w,h,lang,allowLogin=false){
+async function visit(origin,w,h,lang,allowLogin=false,mobile=w<1024){
   assert(!allowLogin||local);
-  const mobile=w<1024;
   const ctx=await browser.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,locale:lang,
     isMobile:mobile&&engine!=='firefox',hasTouch:mobile,serviceWorkers:'block',reducedMotion:'reduce',acceptDownloads:false});
   assert.equal((await ctx.cookies()).length,0);
@@ -65,7 +67,10 @@ async function visit(origin,w,h,lang,allowLogin=false){
   p.setDefaultNavigationTimeout(42000);
   const failures=[],languages=[];
   let writes=0;
-  p.on('pageerror',err=>failures.push('script '+err.name));
+  p.on('pageerror',err=>{
+    if(local) console.log('local browser event',err.name,err.message.slice(0,170),err.stack?.split('\n')[1]?.slice(0,134));
+    failures.push('script '+err.name);
+  });
   await ctx.route('**/*',async r=>{
     const q=r.request(),url=new URL(q.url());
     if(['data:','blob:'].includes(url.protocol))return r.continue();
@@ -116,6 +121,61 @@ async function room(p){
   assert(over<=1,'Page exceeded its viewport by '+over);
 }
 
+// GTK WebKit 26's mobile emulation reports the new innerWidth while leaving
+// clientWidth, orientation media queries and visualViewport at the prior size.
+// The same mismatch occurs on a blank page. Use independent touch contexts
+// for both orientations here. Chromium and Firefox also resize an open tab.
+async function wideTouch(site,origin,w,h,lang){
+  const {ctx,p,failures,writes}=await visit(origin,w,h,lang,false,true);
+  try{
+    await first(p,origin,'',lang);
+    if(await p.locator('#caw-intro[open]').count())await p.click('#skip-intro');
+    const frame=await frameAndMenu(p,w,h);
+    assert.equal(await p.evaluate(()=>matchMedia('(orientation: landscape)').matches),true);
+    assert.deepEqual(failures,[]);
+    const reports=await p.evaluate(()=>window.__testPolicy);
+    assert.deepEqual(reports.filter(([k,v])=>local||k!=='script-src-elem'||v!=='inline'),[]);
+    assert.equal(writes(),0);
+    result.rows.push({site,w,h,lang,frame,standaloneLandscape:true,writes:0,providerInline:reports.length});
+    record();
+    console.log('landscape',site,w,h,lang,'OK');
+  }finally{await ctx.close()}
+}
+async function frameAndMenu(p,w,h){
+  const values=await p.evaluate(async()=>{
+    await document.fonts.ready;
+    for(let i=0;i<4;i++)await new Promise(requestAnimationFrame);
+    const viewport=[innerWidth,innerHeight];
+    const frame=document.getElementById('folio-frame'),frameBox=frame.getBoundingClientRect();
+    const menu=document.querySelector('#seal'),summary=menu.querySelector('summary');
+    const art=document.querySelector('#main .hero .scene,#main .mast .scene');
+    const button=summary.getBoundingClientRect(),scene=art.getBoundingClientRect();
+    return {
+      viewport,placement:menu.dataset.placeMode,position:getComputedStyle(frame).position,
+      edges:[frameBox.left,frameBox.top,innerWidth-frameBox.right,innerHeight-frameBox.bottom].map(Math.round),
+      size:[button.width,button.height].map(Math.round),
+      gap:[Math.min(innerWidth,scene.right)-button.right,scene.bottom-button.bottom].map(Math.round),
+      inside:button.left>=scene.left-1&&button.top>=scene.top-1,
+      overflow:document.documentElement.scrollWidth-innerWidth
+    };
+  });
+  assert.deepEqual(values.viewport,[w,h]);
+  assert.equal(values.position,'fixed');
+  assert.equal(values.placement,'art');
+  assert(values.edges.every(n=>Math.abs(n)<=12),JSON.stringify(values));
+  assert(values.gap.every(n=>n>=0&&n<=85),JSON.stringify(values));
+  assert(values.inside&&values.size.every(n=>n>=42)&&values.overflow<=1,JSON.stringify(values));
+  return values;
+}
+async function turnDevice(p,w,h){
+  const upright=await frameAndMenu(p,w,h);
+  await p.setViewportSize({width:h,height:w});
+  const sideways=await frameAndMenu(p,h,w);
+  await p.setViewportSize({width:w,height:h});
+  const returned=await frameAndMenu(p,w,h);
+  assert.deepEqual(returned.edges,upright.edges);
+  return {upright,sideways,returned};
+}
 async function readOnly(site,origin,w,h,lang){
   const {ctx,p,failures,languages,writes}=await visit(origin,w,h,lang);
   const name=site+'-'+w+'-'+lang;
@@ -126,6 +186,7 @@ async function readOnly(site,origin,w,h,lang){
     if(await p.locator('#caw-intro[open]').count())await p.click('#skip-intro');
     await p.evaluate(()=>document.fonts.ready);
     await room(p);
+    checks.frame=engine!=='webkit'&&(w===390||w===820) ? await turnDevice(p,w,h):await frameAndMenu(p,w,h);
     assert.equal(await p.locator('#quick-mode').count(),0);
     assert.equal(await p.locator('#reading-mode').count(),1);
     const a=p.locator('#shortcuts .door-wallet');
@@ -175,6 +236,16 @@ async function readOnly(site,origin,w,h,lang){
     await p.waitForFunction(lang=>document.documentElement.lang===lang,lang);
     assert.equal(await p.locator('#preferred').count(),0);
     checks.reloaded=true;
+    if(local && lang==='fa'){
+      // A restored RTL layout can change measured height as fonts settle.
+      for(let i=0;i<4;i++){
+        await p.reload({waitUntil:'domcontentloaded'});
+        await p.waitForFunction(()=>document.documentElement.lang==='fa');
+        await frameAndMenu(p,w,h);
+        policy.push(...await p.evaluate(()=>window.__testPolicy));
+      }
+      checks.additionalRtlReloads=4;
+    }
     if(site==='tech'){
       await p.evaluate(()=>location.hash='#boards');
       await p.locator('#board-search').waitFor();
@@ -209,6 +280,12 @@ async function readOnly(site,origin,w,h,lang){
         assert(await buttons.first().evaluate(el=>el===document.activeElement));
         checks.invite=true;
       }else if(local)assert.fail('Expected fixture posts');
+      await p.evaluate(()=>location.hash='#journal/profile');
+      await p.locator('.door-bar[data-member="guest"]').waitFor();
+      await room(p);
+      assert.equal(await p.locator('.commons a[href^="/signin-"]').count(),1);
+      assert.equal(await p.locator('.commons a[href^="/signout-"], .commons [data-act=erase], .commons [data-act=publish]').count(),0);
+      checks.guestProfile=true;
       checks.guest=true;
     }
     policy.push(...await p.evaluate(()=>window.__testPolicy));
@@ -358,7 +435,21 @@ async function languageFailure(site,origin){
   assert(local&&origin.startsWith('http://127.0.0.1:'));
   const {ctx,p,failures,writes}=await visit(origin,390,844,'en');
   try{
-    const pattern='**/words-ja-*.json';
+    // WebKit reports the deliberately rejected SRI response to its automation
+    // channel as a load failure. Require the exact altered URL. Real document
+    // errors, unhandled rejections and policy failures must still be zero.
+    const blocked=[];
+    const edited=Object.keys(built.builds[site].files).find(n=>/^words-ja-[a-f0-9]{16}\.json$/.test(n));
+    assert(edited);
+    const pattern=origin+'/'+edited;
+    await p.addInitScript(()=>{
+      window.__errors=[];
+      for(const event of ['error','unhandledrejection'])window.addEventListener(event,()=>window.__errors.push(event));
+    });
+    p.on('pageerror',e=>{
+      if(engine==='webkit' && e.name==='Fetch API cannot load http' &&
+         e.message===pattern.slice('http:/'.length)+' due to access control checks.')blocked.push(edited);
+    });
     let count=0;
     await p.route(pattern,async route=>{
       count++;
@@ -397,8 +488,10 @@ async function languageFailure(site,origin){
     assert.equal(await p.evaluate(()=>cawLanguage.language),'ja');
     assert.equal(await p.evaluate(()=>localStorage.getItem('caw.language.v1')),'ja');
     assert.equal(writes(),0);
-    assert.deepEqual(failures,[]);
-    result.rows.push({site,refusedChangedTranslation:true,failedChoiceKeptLanguage:true,firstEscape:true,retry:true});
+    assert.deepEqual(await p.evaluate(()=>[window.__errors,window.__testPolicy]),[[],[]]);
+    assert(blocked.length<=1);
+    assert.deepEqual(failures,blocked.map(()=>'script Fetch API cannot load http'));
+    result.rows.push({site,refusedChangedTranslation:true,reportedRejection:blocked.length,failedChoiceKeptLanguage:true,firstEscape:true,retry:true});
     record();
     console.log(site,'changed and missing translations refused, retry OK');
   }finally{await ctx.close()}
@@ -408,6 +501,7 @@ try{
   for(const site of local?['codes','tech']:[version]){
     await launched(site,async origin=>{
       for(const [w,h,l] of dims)await readOnly(site,origin,w,h,l);
+      if(engine==='webkit')for(const [w,h,lang] of [[844,390,'en'],[1180,820,'ja']])await wideTouch(site,origin,w,h,lang);
       if(local)await languageFailure(site,origin);
     });
   }

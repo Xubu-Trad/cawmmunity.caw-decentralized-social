@@ -62,6 +62,12 @@
       try {
         const data=await getLanguage(next);
         if (mine!==turn) return false;
+        // Apply translated text together, outside an in-progress layout delivery.
+        // An earlier download can also be superseded while waiting for that frame.
+        if (!document.hidden) {
+          await new Promise(done=>requestAnimationFrame(done));
+          if (mine!==turn) return false;
+        }
         catalogs[next]=data;
       } catch {
         if (mine===turn) feedback('door.failed',next);
