@@ -1,10 +1,31 @@
 # Which Community.CAW review needs help?
 
-**26 December 2026 UTC** · [Work order](../ROADMAP.md#current-priorities) · [Open decisions](README.md#living-decision-map) · [Offer one role](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103)
+**27 December 2026 UTC** · [Work order](../ROADMAP.md#current-priorities) · [Open decisions](README.md#living-decision-map) · [Offer one role](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103)
 
 Start with [#116](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116). Can two people reopen their own archives, reconstruct a funded test name with the builder out of reach and report where their histories differ? No independent result yet. The next review is the starting checkpoint in [#115](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115).
 
+## Current queue
+
+**Six reviews remain from the original 90.** Seventeen merged, 49 closed as superseded and another 18 closed on 27 December without merging. No branches were deleted. [#118](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/118) came later and [merged separately](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/ffa26db5b72d80994ec49ca6cca49037619bd717). These counts describe the original cohort only.
+
+| Order | Threads | What would change the result |
+| --- | --- | --- |
+| 1 | [#116](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116) with [#103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) | [WD-27 can hold A](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8112632655). [ahdmesh offered B](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8107790614). Check source and witness independence, both commitments, restarts and cutoff. Publish the first mismatch or missing item alongside each result. |
+| 2 | [#115](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115) | The [timed comparison](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/977be3a46b39ba515b4db6bc646a1748c8c9b362/release/sepolia/replay/corroborate/origin/OUTSIDE-RETURN.md) expired. Reproduce from a separately authenticated recent checkpoint and disclose common sources. |
+| Shared prerequisite | [#112](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/112) | Check that neither return can depend on seeing the other reader’s answer first. |
+| Experimental evidence | [#82](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82), [#88](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/88), [#96](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/96) | Preserve the original outside observation, absence tests and missing-reference refusals. Carry forward the disagreements before considering integration. |
+
+**Closed without adoption on 27 December**
+
+- [#18](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/18), [#19](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/19), [#23](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/23), [#38](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/38), [#83](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/83), [#87](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/87), [#89](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/89), [#90](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/90), [#92](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/92) — Contract, payment and registration work with unresolved choices or integration holds.
+- [#55](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/55), [#85](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/85), [#86](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/86), [#113](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/113) — Earlier origin, replay, decision and delivery work with narrower evidence.
+- [#99](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/99), [#102](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/102), [#110](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/110), [#111](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/111), [#117](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/117) — Website or portal comparisons, including WD-27’s terminology and Journal proposals.
+
+The review threads and original revisions remain available. The [website status](../ROADMAP.md#website-release) supersedes the older delivery notes. Keep WD-27’s [language concern](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/105), [first visit report](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107) and [transfer concerns](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/108) open. Closing those proposals did not fix or reject the underlying reports.
+
 ## How we reduced the queue
+
+**Historical snapshot from 26 December.** The following rows preserve the original revisions and dispositions at that date. Use the table above for current work.
 
 The original **90** reviews comprise **24 retained**, **49 closed as superseded**, **16 merges with bounded evidence** and **one documentation review** for this register. The retained set has three active reviews, sixteen experiments and five deferred interface or website proposals. This is a dated inventory. Later changes belong to the individual threads.
 
