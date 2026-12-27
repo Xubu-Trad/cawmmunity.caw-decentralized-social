@@ -48,7 +48,6 @@
         return Object.freeze(Object.fromEntries(keys.map((k,i)=>[k,pack[1][i]])));
       } finally {
         clearTimeout(timer);
-        if (pending?.controller===controller) pending=null;
       }
     })();
     pending={id,result,controller};
@@ -72,6 +71,11 @@
       } catch {
         if (mine===turn) feedback('door.failed',next);
         return false;
+      } finally {
+        // A first-visit preview and its confirmation can share the verified
+        // bytes even between decoding and paint. Only the last caller owns
+        // this slot. A cancelled or superseded choice cannot clear a newer one.
+        if (mine===turn) pending=null;
       }
     } else {
       pending?.controller.abort();

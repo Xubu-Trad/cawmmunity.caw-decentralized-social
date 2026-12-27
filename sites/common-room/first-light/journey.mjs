@@ -187,6 +187,15 @@ async function readOnly(site,origin,w,h,lang){
     await p.evaluate(()=>document.fonts.ready);
     await room(p);
     checks.frame=engine!=='webkit'&&(w===390||w===820) ? await turnDevice(p,w,h):await frameAndMenu(p,w,h);
+    // Capture the illuminated page itself before scrolling to the shortcuts.
+    // The public run only visits general sections and never photographs a thread.
+    await p.evaluate(async()=>{
+      scrollTo({top:0,behavior:'instant'});
+      await Promise.all([...document.querySelectorAll('#main .scene img')].filter(
+        img=>img.getBoundingClientRect().width>0).map(img=>img.decode()));
+      await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+    });
+    await snap(p,name+'-cover');
     assert.equal(await p.locator('#quick-mode').count(),0);
     assert.equal(await p.locator('#reading-mode').count(),1);
     const a=p.locator('#shortcuts .door-wallet');

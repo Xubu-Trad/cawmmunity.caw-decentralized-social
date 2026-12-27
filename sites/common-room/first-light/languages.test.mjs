@@ -197,6 +197,26 @@ test('the visible page applies a returned language on a fresh frame and honours 
   assert(await later);
   assert.deepEqual(stores,['fa']);
 });
+test('a first-visit confirmation between download and paint reuses the verified bytes',async()=>{
+  const {calls,ui,stores,updates,context}=harness();
+  const frames=[];
+  let ready;
+  const queued=new Promise(done=>{ready=done});
+  context.requestAnimationFrame=resume=>{frames.push(resume);ready()};
+  const preview=ui.switchTo('fa');
+  calls[0].finish();
+  await queued;
+  const confirm=ui.switchTo('fa',true);
+  assert.equal(calls.length,1,'the confirmed preview was fetched twice');
+  await new Promise(resolve=>setImmediate(resolve));
+  for(const draw of frames.splice(0))draw();
+  assert.equal(await preview,false);
+  assert(await confirm);
+  assert.deepEqual(updates,['fa']);
+  assert.deepEqual(stores,['fa']);
+  assert.equal(context.language,'fa');
+  assert.equal(calls.length,1);
+});
 test('one load for preview plus confirmation. Retry after missing, changed, invalid or incomplete language',async()=>{
   const {calls,ui,stores,hints}=harness();
   for(const variant of ['network','missing','mime','short','wrong','shape','bad','changed']){
