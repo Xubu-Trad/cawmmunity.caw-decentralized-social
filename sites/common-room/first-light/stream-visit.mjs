@@ -73,7 +73,18 @@ export async function visitStreams({origin,viewport,visit,first,choose,room,snap
       ctx.on('requestfailed',r=>{if(files.has(new URL(r.url()).pathname))console.log('pack failed', files.get(new URL(r.url()).pathname).size, r.failure()?.errorText?.slice(0,80))});
       ctx.on('response',r=>{if(files.has(new URL(r.url()).pathname))console.log('pack response',r.status(),files.get(new URL(r.url()).pathname).size)});
     }
-    p.on('console',m=>{if(m.type()==='error')log.push(m.text().slice(0,106))});
+    proof.blockedFixtureIcons=0;
+    p.on('console',m=>{
+      if(m.type()!=='error')return;
+      // The separate fictional login chooser has default-src 'none' and
+      // deliberately no icon. Count Firefox's own request for that exact
+      // loopback fallback. Keep every application error and CSP assertion.
+      if(engine==='firefox'&&m.location().url==='resource:///modules/FaviconLoader.sys.mjs'&&
+         m.text().includes('(img-src) at '+origin+'/favicon.ico ')&&m.text().includes("default-src 'none'")){
+        proof.blockedFixtureIcons++;return;
+      }
+      log.push(m.text().slice(0,106));
+    });
     const message='青い傘を駅に忘れました。明日の午後に取りに行きます。\n\nログイン時にエラーが表示されます。もう一度試しました。\n\n**返事をありがとうございます。** #Evening @nightferry https://example.invalid/notes';
     other=await visit(origin,w,h,'ja',true);
     await arrive(other,origin,first,'paperlantern','ja');
