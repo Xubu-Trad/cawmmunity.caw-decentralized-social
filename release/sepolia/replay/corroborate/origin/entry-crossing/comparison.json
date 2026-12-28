@@ -1,0 +1,267 @@
+{
+  "schema": "caw/sepolia/crossing/1",
+  "network": 11155111,
+  "scope": "TIMELY_RELATIVE_CHECK_ONLY",
+  "checkedAt": 1798472127,
+  "latestUseExclusive": 1798472673,
+  "deadlineMargin": 546,
+  "announcementMarginToFinalizedSlot": 747,
+  "priorStateRoot": "0x7517774307fabcb67652d12cda91830a6586c457c59aa7e1b2dabac1e02caa9c",
+  "priorVotes": 485,
+  "retained": {
+    "schema": "caw/sepolia/outside-return/1",
+    "scope": "TIMELY_RELATIVE_CHECK_ONLY",
+    "network": 11155111,
+    "uncertaintySeconds": 15,
+    "previous": {
+      "slot": 11887936,
+      "root": "0x603c9be0fabd4b4561e0a1c7e95fc55f7cd5a33f9cc2bbbe3a32b01075acf154",
+      "hash": "0xa1bc815af3ad62ec131736d17eacd603952974426e56af92eedab9df23f1940e",
+      "height": 12424282
+    },
+    "first": {
+      "root": "0xf9021c6fc7670ae1b26eee9e2a9e5957fe28c5bef43d0c9eac51b40a53e55ad0",
+      "slot": 11894624,
+      "signature": 11894689,
+      "ageAtCapture": 1079,
+      "participants": 485,
+      "height": 12430530,
+      "hash": "0x4e77ca2d78263561e1394a771578491184f14fc8ae0971343e23c6471ee6fafe",
+      "stateRoot": "0x91f13660026b1108699eeeb69fe0ab0da47f8c9ec90d56c47c8bd3cd5968ecb3"
+    },
+    "later": {
+      "root": "0x73e512af1a4c2d914a122540fedaf45c41a7faf2013407329dcfdeb8e7853e90",
+      "slot": 11894784,
+      "signature": 11894849,
+      "ageAtCapture": 864,
+      "participants": 480,
+      "height": 12430684,
+      "hash": "0x3f0266df204a15588ae093bcce517bf3dbf8e9f9e3832c8015e83235debf87da",
+      "stateRoot": "0x1182eda7e158bc7f10eb6d724fe7fad3459b0de5af2a6928a6f8ca2a8ab35c2b"
+    },
+    "firstDigest": "02de8243585648219fb840763375dfe5ddcc2d99a65e8aa35f102c51d03d24ac",
+    "firstEnded": 1798470167,
+    "announcement": 1798470246,
+    "laterBegan": 1798471869,
+    "laterEnded": 1798471872,
+    "secondsBeforeNextSignature": 1527,
+    "latestUseExclusive": 1798472673,
+    "checkedAt": 1798472056,
+    "rotations": [
+      {
+        "from": 1451,
+        "to": 1452,
+        "signatureSlot": 11886657,
+        "participants": 485,
+        "finalizedSlot": 11886592,
+        "finalizedRoot": "0x3df26074b531ee86c51669061b09acb2615fa4dee082bf504eccf4630f30eee6"
+      }
+    ],
+    "reusedProvedPeriodStart": {
+      "slot": 11886592,
+      "root": "0x3df26074b531ee86c51669061b09acb2615fa4dee082bf504eccf4630f30eee6",
+      "execution": 12423025,
+      "executionHash": "0x44b1379bbcb05dab0386044362592fd38c00bd4e429690de1c887ce23778142a",
+      "rotation": {
+        "from": 1451,
+        "to": 1452,
+        "signatureSlot": 11886657,
+        "participants": 485,
+        "finalizedSlot": 11886592,
+        "finalizedRoot": "0x3df26074b531ee86c51669061b09acb2615fa4dee082bf504eccf4630f30eee6"
+      },
+      "bothHistoryContractsChecked": true
+    },
+    "reopenedAgainstPriorAndFirst": false,
+    "historyContractsVerifiedAtBothStops": true,
+    "additionalIndependentConfirmations": 0,
+    "initialTrustEstablished": false,
+    "independentCustody": false,
+    "timestampAuthenticated": false,
+    "offlineProofOfTLS": false,
+    "releaseEnabled": false
+  },
+  "downloads": {
+    "schema": "caw/sepolia/public-committee-comparison/1",
+    "network": 11155111,
+    "scope": "TIMELY_RELATIVE_CHECK_ONLY",
+    "outside": {
+      "error": 15,
+      "first": 11840320,
+      "firstRoot": "0x199adaecfb34c93cdb2dd1be2f07166cdc7e1395be0b7df13a13212ea57a4ca1",
+      "second": 11840384,
+      "secondRoot": "0x64272bad7a53d0f4c8389cd60d1b95e52341de9f1fe4ca8b888b4f648bff5305",
+      "blockHash": "0x6c132d9c5f347e911df11205c9f128a7b7db2f872ec0f878d4ee5e27fe82e7b7",
+      "known": 1797824934,
+      "target": 11894784,
+      "targetRoot": "0x73e512af1a4c2d914a122540fedaf45c41a7faf2013407329dcfdeb8e7853e90",
+      "seen": 1798471830,
+      "count": 7,
+      "until": 1798472793
+    },
+    "olderAgeAtPublication": 7494,
+    "targetAgeAtSelection": 822,
+    "method": "period",
+    "selection": "ddd820e0bcab96b79d67238612a3cbcc788319e38b0387a19984fed5d1aae7aa",
+    "corroboratedNext": "0x2daff0047820321bc6dd7a6add351289dea8e760d0f29edae3bbe9422b5c338c",
+    "earlierRoster": "0x31f3edf4e7bec99fb53a81cc4b2c9d039de1caac4b5de15d732046ce230bd6bb",
+    "agreedRotations": [
+      {
+        "from": 1445,
+        "to": 1446,
+        "finalizedSlot": 11837440,
+        "finalizedRoot": "0x3cb04f02fea95b78d639290adef4cac0e648447d436b0b030286aff6714d864a",
+        "nextRoot": "0x12885db0b83755b738ce945800ced0acd9f82ecbcebba4b67f879f57030fa653"
+      },
+      {
+        "from": 1446,
+        "to": 1447,
+        "finalizedSlot": 11845632,
+        "finalizedRoot": "0x4e16b15bb3edb9ac4efb92a9c2de9e863358d890adc5ba08eff627f1c07714e0",
+        "nextRoot": "0x5a98a51f55d28f9819b28a0f117a9bf2023c586482fa916bc739256e8e2845f8"
+      },
+      {
+        "from": 1447,
+        "to": 1448,
+        "finalizedSlot": 11854400,
+        "finalizedRoot": "0xfd65da14c96a20f3f94aba254d180160d4f99f6bf91882a5c6b1c095c16edc28",
+        "nextRoot": "0xae35e5f16907b8742e97552ff832275354785b581e99f7181f177a0cc47e48cb"
+      },
+      {
+        "from": 1448,
+        "to": 1449,
+        "finalizedSlot": 11862016,
+        "finalizedRoot": "0x23978475fc67e5d89d479366fc350dbd4bbb268ba268b35bf3d5a41bd19803d5",
+        "nextRoot": "0xd5570cecac7d6d442072aabd0f4d070eaee5cb5c694616421ba889e0bf7d7724"
+      },
+      {
+        "from": 1449,
+        "to": 1450,
+        "finalizedSlot": 11870208,
+        "finalizedRoot": "0xdef9e519e13e1d8f33de32fbf2bff4b5da0e6accc018bda448c42ed8928c8ad0",
+        "nextRoot": "0x6632bf1f54e17da2adf9ba31dce8691475d982e07ae53c619f1b38bb6dc391c0"
+      },
+      {
+        "from": 1450,
+        "to": 1451,
+        "finalizedSlot": 11878400,
+        "finalizedRoot": "0xa19bbdd9a2918b8143dc2271ddff91a79bd304cc06588bf98385c01160a51cb7",
+        "nextRoot": "0x278f14f27687394a90dd154649b374074937afde138d8fb59da3aedffa39661d"
+      },
+      {
+        "from": 1451,
+        "to": 1452,
+        "finalizedSlot": 11886592,
+        "finalizedRoot": "0x3df26074b531ee86c51669061b09acb2615fa4dee082bf504eccf4630f30eee6",
+        "nextRoot": "0x4b6a0b5fa1f2e014423fb17114a1e8c71bc323b22945e70314dc8c392b529eac"
+      }
+    ],
+    "end": {
+      "slot": 11894784,
+      "root": "0x73e512af1a4c2d914a122540fedaf45c41a7faf2013407329dcfdeb8e7853e90",
+      "height": 12430684,
+      "hash": "0x3f0266df204a15588ae093bcce517bf3dbf8e9f9e3832c8015e83235debf87da",
+      "stateRoot": "0x1182eda7e158bc7f10eb6d724fe7fad3459b0de5af2a6928a6f8ca2a8ab35c2b"
+    },
+    "observations": [
+      {
+        "route": "publicnode",
+        "digest": "9ed43d2a77eaaa856f473a8d3cdda102866f3feaacb31d56e8f0ef1fae7e4f74",
+        "began": 1798471884,
+        "observed": 1798471884,
+        "end": 1798471885,
+        "age": 877,
+        "signature": 11894849,
+        "voters": 480,
+        "signatureMargin": 81,
+        "updates": [
+          [
+            11837505,
+            485
+          ],
+          [
+            11845697,
+            478
+          ],
+          [
+            11854466,
+            478
+          ],
+          [
+            11862085,
+            480
+          ],
+          [
+            11870273,
+            481
+          ],
+          [
+            11878467,
+            487
+          ],
+          [
+            11886657,
+            485
+          ]
+        ]
+      },
+      {
+        "route": "lodestar",
+        "digest": "f35c1ecf64944996e3cec435892b86b19ad77eab7c0fe7f3f646c0dad4fffa55",
+        "began": 1798471884,
+        "observed": 1798471885,
+        "end": 1798471888,
+        "age": 880,
+        "signature": 11894849,
+        "voters": 480,
+        "signatureMargin": 82,
+        "updates": [
+          [
+            11837505,
+            485
+          ],
+          [
+            11845697,
+            478
+          ],
+          [
+            11854466,
+            478
+          ],
+          [
+            11862085,
+            480
+          ],
+          [
+            11870273,
+            481
+          ],
+          [
+            11878467,
+            487
+          ],
+          [
+            11886657,
+            485
+          ]
+        ]
+      }
+    ],
+    "checkedAt": 1798472127,
+    "priorBuilderPacketsRequired": 0,
+    "provesContinuousBlockHistory": false,
+    "sourceIndependenceEstablished": false,
+    "initialTrustEstablished": false,
+    "timestampAuthenticated": false,
+    "offlineProofOfTLS": false,
+    "independentCustody": false,
+    "releaseEnabled": false
+  },
+  "additionalIndependentConfirmations": 0,
+  "sourceIndependenceEstablished": false,
+  "initialTrustEstablished": false,
+  "timestampAuthenticated": false,
+  "independentCustody": false,
+  "provesContinuousBlockHistory": false,
+  "releaseEnabled": false
+}

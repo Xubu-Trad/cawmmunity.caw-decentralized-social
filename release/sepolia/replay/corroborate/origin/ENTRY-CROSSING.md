@@ -4,6 +4,24 @@
 
 **The starting point still needs outside authentication.** Two operators can now check whether a replacement archive agrees with records they kept before the archive comparison. They can carry that decision past a change of sync committee and reject a conflicting return. The reader cannot identify an operator, prove a timestamp or tell who actually controlled a node. Even a timely result supplies zero additional independent confirmations. Keep deployment blocked.
 
+## 28 December · return through a second change
+
+The [extended offline example](entry-crossing/continued.mjs) retains the first result and checks the next leg without switching its starting history. At slot 11,887,936 the reader already holds a root and a bootstrap for the same execution block. It must validate that link before advancing. The return crosses into period 1452, from slot 11,894,624 to **11,894,784**. The retained path and both downloaded histories agree on execution block **12,430,684**, the block hash and the state root. The latter two histories traverse seven committee changes in total. The return update has 480 participants.
+
+The [file commitment](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8154489853) preceded the boundary. The [return report](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8155391564) appeared before expiry. The [public record check](entry-crossing/public-order.md) explains what can be reproduced and why GitHub time, the clock allowance and a fictional two-station example do not authenticate a fresh starting point.
+
+| UTC on 28 December | Observed result on this machine |
+|---|---|
+| 15:35:27 | The [recorded comparison](entry-crossing/comparison.json) passed with 546 seconds remaining under the stricter deadline. |
+| 15:44:38–39 | The retained and combined commands both exited 2 after their 15:44:33 cutoff. The later downloads alone would have had until 15:46:33. |
+| 15:46:40–41 | All three current-use commands exited 2. Historical replay reproduced the same root and execution result without a current-use claim. |
+
+The times above report the original run. Run the offline example with the actual clock. Do not turn it back to reproduce a successful current-use result. An offline reader can compare all the retained bytes, commitments, expiry arithmetic and refusal cases. The reader cannot prove when this machine ran.
+
+The [packet reconstruction](entry-crossing/retained-change.mjs) reuses unchanged steps. The two providers returned the same execution fields in different JSON orders. Preserve both encodings and check each reconstructed download against its own published SHA-256. Treat an ordering change as a byte mismatch even when the fields still agree.
+
+The complete comparison suite passed **289 tests in 51 files** on Node 24.20.0 with only loopback available. A first run from a partial checkout failed to load dependencies and historical input files. The repeat used the pinned files, lockfile-matched JavaScript packages and offline Go dependencies. From `release/sepolia/replay/corroborate`, run `node --test --test-concurrency=1 *.test.mjs origin/*.test.mjs origin/entry-crossing/*.test.mjs`. These checks repeat public history. They add zero independent observations.
+
 ## What the example demonstrates
 
 The example reads original public Sepolia proofs. It invents two operator records, their control labels and the time a witness received a checksum. Both labels reuse one execution proof. The example uses no funded account, name or wallet.
@@ -29,17 +47,13 @@ unshare -rn bash -ec '
   ip link set lo up
   export GOTOOLCHAIN=local GOWORK=off GOPROXY=off CGO_ENABLED=0 GOFLAGS=""
   node origin/entry-crossing.example.mjs
-  node --test --test-concurrency=1 origin/entry-proof.test.mjs origin/crossing.test.mjs origin/entry-crossing.test.mjs
+  node origin/entry-crossing/continued.mjs
+  node origin/entry-crossing/order.mjs
+  node --test --test-concurrency=1 origin/entry-proof.test.mjs origin/crossing.test.mjs origin/entry-crossing.test.mjs origin/entry-crossing/*.test.mjs
 '
 ~~~
 
 The [new tests](entry-crossing.test.mjs) compare the recomputed report to the [retained result](entry-crossing/retained.json). The verifier itself uses only the original records and separate inputs. The three files together ran 30 checks. The complete set under `../*.test.mjs` and `*.test.mjs` ran 273 checks, including these 30. The [earlier 266 checks reproduced by WD-27](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8125073494) cover `3a0e9a96`, before the seven new cases. Independent reproduction of this change is still open. Count these as software checks only.
-
-### Reproduction record · 28 December 2026 UTC
-
-On Linux, I first ran the suite against an incomplete working copy. The result was 248 passes and 10 failures. Missing Sepolia examples, the period list and an unresolved `ethers` import prevented several files from registering their tests. I restored the missing files against the Git objects at `3a0e9a96` and resolved the existing dependencies from the matching lock. The candidate reader and test cases were unchanged. The complete run used Node 24.20.0 and Go 1.27.5 in a private network namespace with only loopback. All 273 tests across 48 files passed with none skipped or cancelled. Running the example separately reproduced the saved JSON including its final newline, SHA-256 `a4f4661993b3ac0400b18d6dae16773fbd9c918d3989794db0745ebcf92b6c27`.
-
-A test count is not a second operator. Repeating the example from another checkout can reveal a software difference. A separately chosen and dated starting point still has to come from someone who controlled it before comparison.
 
 ## What each person holds before a real comparison
 
