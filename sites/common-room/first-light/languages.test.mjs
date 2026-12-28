@@ -53,7 +53,13 @@ const files=Object.values(made.index).filter(Boolean);
 function readWords(k){
   if(k==='en')return en;
   const values=JSON.parse(made.assets[made.index[k].file])[1];
-  return Object.fromEntries(Object.keys(en).map((key,i)=>[key,values[i]]));
+  const keys=Object.keys(en).filter(k=>k!=='door.confirm'&&k!=='door.earlier');
+  assert.equal(keys.length,values.length);
+  const dict=Object.fromEntries(keys.map((key,i)=>[key,values[i]]));
+  [dict['door.confirm'],dict['door.earlier']]=made.index[k].hints;
+  assert.equal(dict['door.news'],catalogs[k][11]);
+  dict['door.news']=json('./place-note.json')[k];
+  return dict;
 }
 test('same 29 choices, all original labels and descriptions, all board filters still searchable',()=>{
   const original=JSON.parse(input.match(/^const messages = (.*);$/m)[1]).en;
@@ -66,6 +72,10 @@ test('same 29 choices, all original labels and descriptions, all board filters s
   assert(bytes(made.runtime)<bytes(input)*.12);
   for(const id of names) {
     const dict=readWords(id);
+    const update=json('./place-note.json')[id];
+    assert.equal(dict['door.news'],update);
+    assert.deepEqual([dict['door.confirm'],dict['door.earlier']],json('./place-hints.json')[id]);
+    assert(update.includes('reCAW')&&!/[<>{}]/.test(update));
     assert(baseline.every(k=>Object.hasOwn(dict,k)),id);
     assert.equal(new Set(guides[id]).size,29);
     if(id!=='en'){

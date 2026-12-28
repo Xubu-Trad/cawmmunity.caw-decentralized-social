@@ -39,6 +39,15 @@ if (site==='tech') {
     [1,'feed',11,'That’s how I remember the old road, too.'],
     [3,'feed',null,'Night watch · An invitation\n\nLeave one line here for the next person who finds this place. I’ll start.\n\n**No single keeper holds every key.** #NightWatch'],
   ];
+  // Only selected by loopback paging tests. Preserve the IDs used by the
+  // short visit and make three pages of replies, one board and the Journal.
+  if (process.argv[5]==='long') {
+    for (let row=1;row<=55;row++) samples.push([2,'feed',1,
+      'Lantern '+row+' · I left a mark beside the river, just below the stone bridge. Follow the chimes through the trees.'+
+      (row===55?' I remember the night we counted every bell at the watchtower. Under each was a different name, and next to it a little fold of paper. Mine held a map of the path the river had taken before the flood.':'')]);
+    for (let row=1;row<=55;row++) samples.push([3,'workshop',null,
+      'Field note '+row+' · A small feather in the ink. The woodblock is almost ready for its first print.']);
+  }
   samples.forEach(([author,board,parent,body],i)=>
     conn.prepare('INSERT INTO notes(author,board,parent,body,request,stamp) VALUES(?,?,?,?,?,?)')
       .run(author,board,parent,body,randomUUID(),Date.now()-(samples.length-i)*168000));

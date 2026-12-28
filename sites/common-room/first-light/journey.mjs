@@ -11,6 +11,8 @@ import {join,resolve} from 'node:path';
 const [version,pair,out,engine='chromium']=process.argv.slice(2);
 assert(['local','codes','tech'].includes(version)&&pair&&out&&['chromium','firefox','webkit'].includes(engine));
 const local=version==='local';
+const long=process.argv[6]==='long';
+if(long) assert(local,'The longer conversation is a loopback fixture only');
 const here=import.meta.dirname;
 const built=JSON.parse(readFileSync(join(pair,'build.json'),'utf8'));
 const api=createRequire(import.meta.url)(process.env.CAW_PLAYWRIGHT||'playwright');
@@ -21,8 +23,15 @@ const browser=await api[engine].launch({
 const device=browser.version();
 const result={mode:version,engine,device,captures:engine!=='webkit',stamp:built.after,revision:built.revision,rows:[]};
 const sha=b=>createHash('sha256').update(b).digest('hex');
+if(long) {
+  result.case='older-posts';
+  result.worker=sha(readFileSync(join(pair,'cawmmunity.tech/dist/server/index.js')));
+  assert.equal(result.worker,built.builds.tech.worker);
+}
 const captions=JSON.parse(readFileSync(join(here,'boards.json')));
 const actions=JSON.parse(readFileSync(join(here,'labels.json')));
+const news=JSON.parse(readFileSync(join(here,'place-note.json')));
+const changes=JSON.parse(readFileSync(join(here,'place-hints.json')));
 const all=Object.keys(captions);
 const note=JSON.parse(readFileSync(join(here,'december27.json')));
 const dims=[[390,844,'en'],[1440,900,'en'],[820,1180,'ja'],[360,780,'fa']];
@@ -42,7 +51,7 @@ const locate=async(page,selector)=>{
 };
 async function launched(site,run){
   if(!local)return run('https://cawmmunity.'+site);
-  const server=spawn(process.execPath,[join(here,'../../clear-light/preview.mjs'),resolve(pair),'0',site],
+  const server=spawn(process.execPath,[join(here,'../../clear-light/preview.mjs'),resolve(pair),'0',site,...(long?['long']:[])],
     {stdio:['ignore','pipe','inherit'],windowsHide:true});
   try{
     const [chunk]=await Promise.race([once(server.stdout,'data'),once(server,'exit').then(()=>{throw Error('Preview stopped')})]);
@@ -215,7 +224,7 @@ async function readOnly(site,origin,w,h,lang){
     const links=await p.locator('.door-paths a').evaluateAll(rows=>rows.map(a=>a.getAttribute('href')));
     assert.deepEqual(links,['decisions.html#q01','https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/36013d476b06f4034c89247b177dc887d4b6a246/release/sepolia/review/acceptance.md#public-checklist']);
     assert.equal(await p.locator('#changes [data-msg="gate.recovery27"]').textContent(),note[lang][0]);
-    assert.equal(await p.locator('#changes [data-msg="door.news"]').textContent(),actions[lang][11]);
+    assert.equal(await p.locator('#changes [data-msg="door.news"]').textContent(),news[lang]);
     await locate(p,'#shortcuts');
     await snap(p,name+'-practice');
     await locate(p,'.door-paths');
@@ -234,8 +243,9 @@ async function readOnly(site,origin,w,h,lang){
             first.textContent,ui.message('door.topic.feed'),
             document.documentElement.scrollWidth-innerWidth];
         },id);
-        assert.deepEqual(ok.slice(0,6),[true,id,id,['ar','fa','ur','he'].includes(id)?'rtl':'ltr',actions[id][11],captions[id][0]]);
+        assert.deepEqual(ok.slice(0,6),[true,id,id,['ar','fa','ur','he'].includes(id)?'rtl':'ltr',news[id],captions[id][0]]);
         assert(ok[6]<=1,id+' overflow');
+        assert.deepEqual(await p.evaluate(()=>['door.confirm','door.earlier'].map(k=>window.cawLanguage.message(k))),changes[id]);
       }
       checks.allLanguages=all.length;
       assert(await p.evaluate(id=>window.cawLanguage.switchTo(id,true),lang));
@@ -507,14 +517,24 @@ async function languageFailure(site,origin){
 }
 try{
   mkdirSync(out,{mode:0o700});
-  for(const site of local?['codes','tech']:[version]){
+  if(long){
+    const {checkPages}=await import('./long-pages.mjs');
+    // Start with a fresh independent in-memory site for each viewport.
+    const screens=[[390,844,'en'],[820,1180,'ja'],[1440,900,'en'],[360,780,'fa']];
+    const selected=process.argv[7];
+    if (selected) assert(screens.some(([w])=>String(w)===selected),'Unknown viewport');
+    for (const viewport of screens){
+      if (selected && String(viewport[0])!==selected)continue;
+      await launched('tech',origin=>checkPages({origin,viewport,visit,first,snap,room,engine,record,result}));
+    }
+  }else for(const site of local?['codes','tech']:[version]){
     await launched(site,async origin=>{
       for(const [w,h,l] of dims)await readOnly(site,origin,w,h,l);
       if(engine==='webkit')for(const [w,h,lang] of [[844,390,'en'],[1180,820,'ja']])await wideTouch(site,origin,w,h,lang);
       if(local)await languageFailure(site,origin);
     });
   }
-  if(local){
+  if(local&&!long){
     for(const [w,h,lang] of [[390,844,'en'],[1440,900,'ja']]){
       await launched('tech',origin=>conversations(origin,w,h,lang));
     }

@@ -1,6 +1,8 @@
 // Split the pinned flagship reader. Auxiliary tools have separate catalogs.
 // Parse data literals as JSON. The release builder never evaluates source code.
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+export const placeNote=Object.freeze(JSON.parse(readFileSync(new URL('./place-note.json',import.meta.url))));
 import assert from 'node:assert/strict';
 
 const serialize=o=>JSON.stringify(o).replaceAll('<','\\u003c').replaceAll('>','\\u003e');
@@ -66,6 +68,16 @@ export function lightReader(source,strings,descriptions,loader) {
       assert(items.every(closed),id);
     }
   }
+  // Split the release notice from the frozen language pack. An already
+  // open 17.4.1 page must be able to fetch an as-yet unused language
+  // by its original filename, size, key order and integrity check.
+  assert.deepEqual(Object.keys(placeNote).sort(),names.slice().sort());
+  assert(Object.values(placeNote).every(line=>closed(line)&&line.includes('reCAW')));
+  const hints=JSON.parse(readFileSync(new URL('./place-hints.json',import.meta.url)));
+  assert.deepEqual(Object.keys(hints).sort(),names.slice().sort());
+  for (const messages of Object.values(hints)) {
+    assert(Array.isArray(messages) && messages.length===2 && messages.every(closed));
+  }
   const sections={};
   for(const id of names){
     const dict=labels[id];
@@ -97,8 +109,10 @@ export function lightReader(source,strings,descriptions,loader) {
     const body=JSON.stringify([id,rows])+'\n', hash=createHash('sha256').update(body).digest();
     const file='words-'+id.toLowerCase()+'-'+hash.toString('hex').slice(0,16)+'.json';
     assets[file]=body;
-    index[id]={file,integrity:'sha256-'+hash.toString('base64'),size:Buffer.byteLength(body)};
+    index[id]={file,news:placeNote[id],hints:hints[id],integrity:'sha256-'+hash.toString('base64'),size:Buffer.byteLength(body)};
   }
+  sections.en['door.news']=placeNote.en;
+  [sections.en['door.confirm'],sections.en['door.earlier']]=hints.en;
   let runtime=source;
   function patch(a,b) {runtime=one(runtime,a,b)}
   const region=(a,b,replacement)=>{

@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 // Add the reader-facing cues without changing the login handler or its return token.
 export function updateSocial(source) {
   const once=(old,replacement)=>{
@@ -73,5 +74,41 @@ export function updateSocial(source) {
           });
         }
         const marker=row.querySelector('.ink-seen');`);
+  // Use exactly the same note bindings for a first visit and the next page.
+  const start="      for (const row of root.querySelectorAll('.note[data-note]')) {";
+  const stop="      const pen=root.querySelector('#ink');";
+  const i=source.indexOf(start),j=source.indexOf(stop,i);
+  if(i<0 || j<=i)throw Error('Missing Journal card renderer');
+  const wire="    function bindRows(rows,me,focus,canWrite) {\n      for (const row of rows) {"+
+    source.slice(i+start.length,j)+"    }\n";
+  once(source.slice(i,j),"      bindRows(root.querySelectorAll('.note[data-note]'),me,focus,canWrite);\n");
+  once('    function render() {',wire+'    function render() {');
+  once('      if (!Array.isArray(result.posts) || (selected &&',
+    '      if (!validPage(result,older) || (selected &&');
+  once('      if (older) result.posts = state.posts.concat(result.posts);',
+    '      if (older) return result.focus?.removed && !state.focus?.removed ? load() : appendPage(result);');
+  const place=readFileSync(new URL('./reading-place.js',import.meta.url),'utf8');
+  once('    async function load(older = false) {',place+'    async function load(older = false) {');
+  once('      busy=true;\n      button.disabled=true;',`      busy=true;
+      const mark=markKinds.has(action);
+      if (mark || action==='older') {
+        if (mark && button.parentElement?.querySelector('.place-check')) { busy=false; return; }
+        button.setAttribute('aria-busy','true');
+      } else button.disabled=true;`);
+  once('        if (data) await api(params,data);',`        if (mark) {
+          const ack=await api(params,data);
+          if (!current()) return;
+          if (ack?.ok!==true) throw Error('Unknown selection.');
+          await readMark(data);
+          return;
+        }
+        if (data) await api(params,data);`);
+  once('      } catch(error) { message(issue(error.message)); }\n      finally {\n        button.disabled=false;',`      } catch(error) {
+        if (mark) showMarkFailure(button,data);
+        else if (action==='older') showEarlierFailure(button);
+        else if (current()) message(issue(error.message));
+      } finally {
+        button.removeAttribute('aria-busy');
+        button.disabled=false;`);
   return source;
 }

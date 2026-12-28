@@ -1,0 +1,118 @@
+{
+  "en": [
+    "Couldn’t confirm the change. Refresh checks again without sending it twice.",
+    "Older posts couldn’t load. You’re still in the same place. Try again."
+  ],
+  "ja": [
+    "変更を確認できませんでした。「更新」で再送せずに確認できます。",
+    "以前の投稿を読み込めませんでした。今の位置のまま、もう一度お試しください。"
+  ],
+  "es": [
+    "No se pudo confirmar el cambio. Actualizar comprueba el resultado sin repetir la acción.",
+    "No se pudieron cargar las publicaciones anteriores. Sigues en el mismo lugar. Inténtalo de nuevo."
+  ],
+  "fa": [
+    "تغییر تأیید نشد. با تازه‌سازی، نتیجه بدون ارسال دوباره بررسی می‌شود.",
+    "نوشته‌های قدیمی‌تر بارگیری نشدند. جای شما تغییر نکرده است. دوباره تلاش کنید."
+  ],
+  "ar": [
+    "تعذّر تأكيد التغيير. يمكنك التحقق مجددًا بالتحديث دون تكرار الإرسال.",
+    "تعذّر تحميل المنشورات الأقدم. لم يتغير موضع القراءة. حاول مجددًا."
+  ],
+  "zh-Hans": [
+    "无法确认更改。刷新只会再次检查，不会重复发送。",
+    "无法加载更早的帖子。阅读位置未变，请重试。"
+  ],
+  "zh-Hant": [
+    "無法確認變更。重新整理只會再次檢查，不會重複送出。",
+    "無法載入較早的貼文。閱讀位置未變，請再試一次。"
+  ],
+  "ko": [
+    "변경 사항을 확인하지 못했습니다. 새로 고침으로 다시 보내지 않고 확인할 수 있습니다.",
+    "이전 게시물을 불러오지 못했습니다. 읽던 위치는 그대로입니다. 다시 시도하세요."
+  ],
+  "ru": [
+    "Не удалось подтвердить изменение. Нажмите «Обновить», чтобы проверить результат без повторной отправки.",
+    "Не удалось загрузить предыдущие записи. Место чтения не изменилось. Попробуйте снова."
+  ],
+  "tr": [
+    "Değişiklik doğrulanamadı. Yenile düğmesi yeniden göndermeden kontrol eder.",
+    "Eski gönderiler yüklenemedi. Okuduğunuz yer değişmedi. Tekrar deneyin."
+  ],
+  "pt": [
+    "Não foi possível confirmar a alteração. Atualizar verifica o resultado sem repetir o envio.",
+    "Não foi possível carregar as publicações anteriores. Você continua no mesmo lugar. Tente de novo."
+  ],
+  "fr": [
+    "La modification n’a pas pu être confirmée. Actualiser vérifie le résultat sans répéter l’envoi.",
+    "Impossible de charger les publications précédentes. Votre position n’a pas changé. Réessayez."
+  ],
+  "de": [
+    "Die Änderung ließ sich nicht bestätigen. „Aktualisieren“ prüft erneut, ohne sie noch einmal zu senden.",
+    "Ältere Beiträge konnten nicht geladen werden. Die Leseposition bleibt erhalten. Bitte erneut versuchen."
+  ],
+  "it": [
+    "Impossibile confermare la modifica. Aggiorna verifica il risultato senza ripetere l’invio.",
+    "Impossibile caricare i post precedenti. La posizione di lettura è invariata. Riprova."
+  ],
+  "uk": [
+    "Не вдалося підтвердити зміну. Кнопка оновлення перевіряє результат без повторного надсилання.",
+    "Не вдалося завантажити попередні дописи. Місце читання не змінилося. Спробуйте ще раз."
+  ],
+  "nl": [
+    "De wijziging kon niet worden bevestigd. Vernieuwen controleert het resultaat zonder opnieuw te verzenden.",
+    "Oudere berichten konden niet worden geladen. Je bent nog op dezelfde plek. Probeer het opnieuw."
+  ],
+  "pl": [
+    "Nie udało się potwierdzić zmiany. Odśwież sprawdza wynik bez ponownego wysyłania.",
+    "Nie udało się wczytać starszych wpisów. Miejsce czytania nie zmieniło się. Spróbuj ponownie."
+  ],
+  "hi": [
+    "बदलाव की पुष्टि नहीं हो सकी। रीफ़्रेश करने पर दोबारा भेजे बिना जाँच होगी।",
+    "पुरानी पोस्ट लोड नहीं हुईं। आप वहीं हैं जहाँ पढ़ रहे थे। फिर कोशिश करें।"
+  ],
+  "ur": [
+    "تبدیلی کی تصدیق نہیں ہو سکی۔ ریفریش کرنے سے دوبارہ بھیجے بغیر نتیجہ جانچا جائے گا۔",
+    "پرانی پوسٹس لوڈ نہیں ہو سکیں۔ آپ اسی جگہ ہیں۔ دوبارہ کوشش کریں۔"
+  ],
+  "bn": [
+    "পরিবর্তনটি নিশ্চিত করা যায়নি। রিফ্রেশ করলে আবার না পাঠিয়েই ফল যাচাই হবে।",
+    "পুরোনো পোস্ট লোড হয়নি। আপনি পড়ার একই জায়গায় আছেন। আবার চেষ্টা করুন।"
+  ],
+  "id": [
+    "Perubahan belum dapat dikonfirmasi. Muat ulang untuk memeriksa tanpa mengirim lagi.",
+    "Postingan lama tidak dapat dimuat. Posisi baca tetap sama. Coba lagi."
+  ],
+  "vi": [
+    "Chưa thể xác nhận thay đổi. Làm mới để kiểm tra lại mà không gửi lần nữa.",
+    "Không thể tải các bài cũ. Vị trí đọc vẫn như cũ. Hãy thử lại."
+  ],
+  "th": [
+    "ยืนยันการเปลี่ยนแปลงไม่ได้ กดรีเฟรชเพื่อตรวจสอบอีกครั้งโดยไม่ส่งซ้ำ",
+    "โหลดโพสต์เก่าไม่ได้ ตำแหน่งที่อ่านยังเหมือนเดิม โปรดลองอีกครั้ง"
+  ],
+  "fil": [
+    "Hindi makumpirma ang pagbabago. Pindutin ang I-refresh para tingnan muli nang hindi inuulit ang pagpapadala.",
+    "Hindi ma-load ang mga lumang post. Nasa parehong bahagi ka pa rin. Subukan muli."
+  ],
+  "el": [
+    "Η αλλαγή δεν επιβεβαιώθηκε. Η ανανέωση ελέγχει ξανά το αποτέλεσμα χωρίς νέα αποστολή.",
+    "Δεν ήταν δυνατή η φόρτωση παλιότερων αναρτήσεων. Η θέση ανάγνωσης δεν άλλαξε. Δοκιμάστε ξανά."
+  ],
+  "he": [
+    "לא ניתן לאשר את השינוי. רענון יבדוק שוב בלי לשלוח פעם נוספת.",
+    "לא ניתן לטעון פוסטים ישנים יותר. מיקום הקריאה לא השתנה. נסו שוב."
+  ],
+  "ro": [
+    "Schimbarea nu a putut fi confirmată. Actualizarea verifică din nou fără a retrimite.",
+    "Postările mai vechi nu au putut fi încărcate. Poziția de citire a rămas aceeași. Încearcă din nou."
+  ],
+  "ms": [
+    "Perubahan tidak dapat disahkan. Muat semula untuk menyemak tanpa menghantar sekali lagi.",
+    "Siaran lama tidak dapat dimuatkan. Kedudukan bacaan tidak berubah. Cuba lagi."
+  ],
+  "sw": [
+    "Badiliko halikuweza kuthibitishwa. Onyesha upya ili kukagua tena bila kutuma mara ya pili.",
+    "Machapisho ya zamani hayakuweza kupakiwa. Bado uko ulipokuwa unasoma. Jaribu tena."
+  ]
+}

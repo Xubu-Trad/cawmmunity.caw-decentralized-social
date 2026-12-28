@@ -116,3 +116,14 @@ html body>.door-hint {
 @media(forced-colors:active){
   #main .reader :is(.door-bar,.door-next) a.primary {border:1px solid LinkText}
 }
+
+/* The readback can be retried without re-sending a Like or reCAW. */
+#main .reader button[data-act][aria-busy="true"] {cursor:progress;opacity:.84}
+#main .reader button[data-act][aria-disabled="true"] {cursor:default;opacity:.76}
+#main .reader .place-check {display:flex;align-items:center;flex:1 1 100%;gap:.5rem 1rem;
+  flex-wrap:wrap;padding:.65rem;border:1px solid currentColor;border-radius:.35rem;
+  color:inherit;font:inherit;line-height:1.45;overflow-wrap:anywhere;white-space:normal}
+#main .reader .place-check span {flex:1 1 12rem;min-inline-size:0}
+#main .reader .place-check button {min-block-size:2.75rem}
+#main .reader .place-earlier {margin:1rem 0 .65rem;padding-inline-start:.85rem;line-height:1.5;
+  color:inherit;border-inline-start:2px solid currentColor;max-inline-size:52ch;overflow-wrap:anywhere}

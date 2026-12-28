@@ -42,10 +42,15 @@
         if (controller.signal.aborted || 'sha256-'+btoa(String.fromCharCode(...digest))!==integrity)
           throw Error('Unexpected catalog');
         const pack=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
-        const keys=Object.keys(catalogs.en);
+        // These short, new notices ship in the index. Preserve all older
+        // catalog filenames, integrity pins and positions for tabs still open.
+        const keys=Object.keys(catalogs.en).filter(k=>k!=='door.confirm'&&k!=='door.earlier');
         if (!Array.isArray(pack) || pack.length!==2 || pack[0]!==id || !Array.isArray(pack[1]) ||
             pack[1].length!==keys.length || pack[1].some(v=>typeof v!=='string'||!v.trim())) throw Error('Wrong catalog');
-        return Object.freeze(Object.fromEntries(keys.map((k,i)=>[k,pack[1][i]])));
+        const dict=Object.fromEntries(keys.map((k,i)=>[k,pack[1][i]]));
+        dict['door.news']=catalogIndex[id].news;
+        [dict['door.confirm'],dict['door.earlier']]=catalogIndex[id].hints;
+        return Object.freeze(dict);
       } finally {
         clearTimeout(timer);
       }
