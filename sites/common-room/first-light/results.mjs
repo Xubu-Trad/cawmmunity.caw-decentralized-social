@@ -70,6 +70,10 @@ for(const output of runs){
       const r=take();
       assert.equal(r.site,site);
       assert(r.refusedChangedTranslation&&r.failedChoiceKeptLanguage&&r.firstEscape&&r.retry);
+      const held=take();
+      const [w,h,id,cancelled]=site==='codes'?[820,1180,'ja','es']:[360,780,'fa','ja'];
+      assert.deepEqual(held,{site,w,h,lang:id,stablePress:true,dragPreservedPreview:cancelled,
+        confirmed:id,reads:2,writes:0});
     }
   }
   if(local)for(const [w,h,l] of [[390,844,'en'],[1440,900,'ja']]){

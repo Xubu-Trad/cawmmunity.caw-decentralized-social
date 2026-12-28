@@ -127,3 +127,12 @@ html body>.door-hint {
 #main .reader .place-check button {min-block-size:2.75rem}
 #main .reader .place-earlier {margin:1rem 0 .65rem;padding-inline-start:.85rem;line-height:1.5;
   color:inherit;border-inline-start:2px solid currentColor;max-inline-size:52ch;overflow-wrap:anywhere}
+
+/* Loading uses the crest's line. Avoid raising the confirmation button as
+   soon as the request finishes. An error keeps its full, wrapping space. */
+html body #first-language .lang-crest:has(+ .door-hint[role=status]){display:none}
+html body #first-language .lang-crest + .door-hint[role=status]{
+  box-sizing:border-box; padding:0; border:0; margin:0 0 .9rem; background:none;
+  color:var(--c); font:400 .9rem/1.35 system-ui,sans-serif; text-align:center;
+  overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+}

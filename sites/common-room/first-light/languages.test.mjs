@@ -259,3 +259,78 @@ test('apply the real Journal patch without altering sign-in or profile context',
   assert.throws(()=>updateJournal(api));
   assert.throws(()=>updateSocial(page));
 });
+
+function contact(){
+  const ctx=harness(),button=new EventTarget(),host=new EventTarget(),timers=new Map();
+  const after=()=>{};
+  let n=0;
+  ctx.context.setTimeout=(fn,delay)=>{timers.set(++n,{fn,delay});return n};
+  ctx.context.clearTimeout=id=>timers.delete(id);
+  const target={id:'first-language',ownerDocument:{defaultView:host},
+    querySelector:s=>s==='.coin-primary'?button:{after}};
+  ctx.context.document.querySelector=()=>target;
+  const send=(type,id=1)=> (type==='pointerdown'?button:host).dispatchEvent(
+    Object.assign(new Event(type),{button:0,pointerId:id,isPrimary:true}));
+  let drawn;
+  const wait=new Promise(resolve=>drawn=resolve);
+  ctx.context.requestAnimationFrame=fn=>{fn();queueMicrotask(drawn)};
+  const tick=delay=>{
+    const row=[...timers.values()].find(x=>x.delay===delay);
+    assert(row);row.fn();
+  };
+  return {...ctx,send,tick,wait,timers};
+}
+test('a download that finishes during contact stays pending until the native click',async()=>{
+  const {calls,ui,updates,stores,send,wait,timers}=contact();
+  const first=ui.switchTo('ja');
+  send('pointerdown');
+  calls[0].finish();
+  await wait;
+  send('pointerup',2);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(updates,[]);
+  send('pointerup');
+  const clicked=ui.switchTo('ja',true);
+  assert.equal(await first,false);
+  assert.equal(await clicked,true);
+  assert.deepEqual(updates,['ja']);
+  assert.deepEqual(stores,['ja']);
+  assert.equal(calls.length,1);
+  assert.equal(timers.size,0);
+});
+test('drag, cancel, lost focus and missing release never save the preview',async()=>{
+  for(const name of ['pointerup','pointercancel','blur','lost']){
+    const {ui,calls,updates,stores,send,wait,tick,timers}=contact();
+    const first=ui.switchTo('fa');
+    send('pointerdown');
+    calls[0].finish();
+    await wait;
+    assert.deepEqual(updates,[]);
+    if(name==='lost')tick(8000);
+    else send(name);
+    if(name==='pointerup')tick(360);
+    assert.equal(await first,true);
+    assert.deepEqual(updates,['fa']);
+    assert.deepEqual(stores,[]);
+    assert.equal(timers.size,0);
+  }
+});
+test('dismissal and replacement release a held preview without losing the new choice',async()=>{
+  for(const next of [null,'en','es']){
+    const {ui,calls,updates,stores,send,wait,timers}=contact();
+    const first=ui.switchTo('ja');
+    send('pointerdown');
+    calls[0].finish();
+    await wait;
+    if(!next)ui.cancelChoice();
+    else {
+      const replacement=ui.switchTo(next,true);
+      if(next!=='en')calls[1].finish();
+      assert.equal(await replacement,true);
+    }
+    assert.equal(await first,false);
+    assert.deepEqual(updates,next?[next]:[]);
+    assert.deepEqual(stores,updates);
+    assert.equal(timers.size,0);
+  }
+});

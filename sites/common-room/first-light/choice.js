@@ -1,7 +1,46 @@
   // Keep the English source and at most one extra catalog. The file, length
   // and integrity pin come from this build. Never send a page, name or cookie.
   let turn=0, pending, hint, hideHint;
+  // A catalog can arrive between contact and release. Leave the native
+  // button where the reader pressed it. Never synthesize a click or capture
+  // a pointer released outside the control.
+  let press;
+  function watchConfirmation(dialog) {
+    const button=dialog.querySelector('.coin-primary');
+    const host=dialog.ownerDocument.defaultView;
+    const events=new AbortController();
+    const options={capture:true,signal:events.signal};
+    let id,done,timer;
+    const watch={stop(){events.abort();release()}};
+    function release(){
+      clearTimeout(timer);
+      id=undefined;
+      watch.wait=null;
+      done?.();
+      done=null;
+    }
+    button.addEventListener('pointerdown',e=>{
+      if(!e.isPrimary || e.button!==0) return;
+      release();
+      id=e.pointerId;
+      watch.wait=new Promise(resolve=>{done=resolve});
+      // A release outside the window can be lost.
+      timer=setTimeout(release,8000);
+    },options);
+    host.addEventListener('pointerup',e=>{
+      if (id!==e.pointerId) return;
+      clearTimeout(timer);
+      // Let a native click (including a delayed touch click) confirm first.
+      // A cancelled or dragged press only resumes the uncommitted preview.
+      timer=setTimeout(release,360);
+    },options);
+    host.addEventListener('pointercancel',e=>{if(e.pointerId===id)release()},options);
+    host.addEventListener('blur',release,{signal:events.signal});
+    return watch;
+  }
   function feedback(key,lang) {
+    press?.stop();
+    press=null;
     clearTimeout(hideHint);
     hint?.remove();
     if (!key) return;
@@ -13,7 +52,10 @@
     id.lang=lang;
     id.textContent=languageNames.find(row=>row[0]===lang)[1];
     n.append(id,' · ',message(key));
-    if (target) (target.querySelector('#preferred,.language-heading')||target.lastElementChild).after(n);
+    if (target?.id==='first-language' && key==='door.loading') {
+      target.querySelector('.lang-crest').after(n);
+      press=watchConfirmation(target);
+    } else if (target) (target.querySelector('#preferred,.language-heading')||target.lastElementChild).after(n);
     else document.body.append(n);
     if (key==='door.failed') hideHint=setTimeout(()=>n.remove(),8500);
   }
@@ -72,6 +114,8 @@
           await new Promise(done=>requestAnimationFrame(done));
           if (mine!==turn) return false;
         }
+        while (press?.wait && mine===turn) await press.wait;
+        if (mine!==turn) return false;
         catalogs[next]=data;
       } catch {
         if (mine===turn) feedback('door.failed',next);

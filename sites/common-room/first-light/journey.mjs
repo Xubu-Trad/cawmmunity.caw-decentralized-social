@@ -531,7 +531,11 @@ try{
     await launched(site,async origin=>{
       for(const [w,h,l] of dims)await readOnly(site,origin,w,h,l);
       if(engine==='webkit')for(const [w,h,lang] of [[844,390,'en'],[1180,820,'ja']])await wideTouch(site,origin,w,h,lang);
-      if(local)await languageFailure(site,origin);
+      if(local){
+        await languageFailure(site,origin);
+        const {firstPress}=await import('./first-press.mjs');
+        await firstPress({site,origin,visit,result,record});
+      }
     });
   }
   if(local&&!long){

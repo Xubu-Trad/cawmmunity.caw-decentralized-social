@@ -11,6 +11,12 @@ On Reading 17.4.1, a Like on reply 30 succeeded. The reader closed, the second p
 - Removing a share from your profile or unfollowing in Following can change which rows belong in that view. Those actions refresh the filter. The same applies to a removed post. Other people's edits are visible on a fresh read. The reader does not subscribe to their live changes.
 - The two status messages and release note are available in 29 choices. Translations are preliminary. Already open pages still use their original 28 integrity-checked language files. Neither the database nor the sign-in checks change.
 
+## A first visit in progress
+
+On 28 December WebKit received Japanese with HTTP 200 but the first-language dialog on the guide remained open. That run did not log pointer positions. A separate local test delivered a translation during a press. On 17.4.2, the loading line disappeared and the confirmation moved by up to 31 CSS pixels. The press missed on Persian at 360 and Spanish at 1440 in Edge. That reproduces one way to miss a press. The original timeout remains unattributed.
+
+[The first-visit checks](first-press.mjs) delay the unmodified response on loopback until contact. They require a stable button, a native drag that leaves the preview unsaved, then a single release on the button that saves the next selection. The other tests still reject missing or altered words. No account is needed.
+
 ## Repeat offline
 
 Use LF endings, Node 24, the [published input requirements](../inputs/README.md) and Playwright with the three installed engines. For an external Playwright package set `CAW_PLAYWRIGHT` to its absolute directory. Choose the source commit recorded in the release, then run from the checkout root. Use fresh output directories. A later documentation commit will stamp a different revision into a new build.
