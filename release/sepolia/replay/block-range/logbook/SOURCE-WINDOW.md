@@ -18,7 +18,7 @@ node --test --test-isolation=none --test-reporter=spec source-window.test.mjs
 
 The first expanded test run passed 11 of 12. Our assertion called an unavailable reply target missing. A receipt-only source cannot prove the link to the parent transaction. We corrected the assertion to require the original text and an **unchecked** reference with no invented link. The reader was unchanged. The thirteenth check covers the first stopping stage. Image references survived without fetching images. Original writer, payment recipient at action time and later holder were checked separately.
 
-**Unverified here.** The Linux socket lifecycle, private channel and an independent operator's own node still need direct checks. The local comparison establishes neither custody nor an outage. There is no signed-transaction association, chain selection, wallet use, payment or release decision.
+**28 December follow-up.** [The Linux command check](return-lab/README.md) opened and closed the saved-response socket, exercised collection and resumed after two planned interruptions on one machine. A live operator node, the real private channel, custody and an observed outage still need independent checks. The saved-source check cannot establish signed-transaction association or select a chain. It involves no wallets, payments or release decision.
 
 ## Operator check before offering a route
 

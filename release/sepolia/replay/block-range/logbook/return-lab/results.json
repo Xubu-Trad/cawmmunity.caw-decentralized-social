@@ -1,0 +1,115 @@
+{
+  "observedUTC": "2026-12-28",
+  "scope": "AUTHOR_SOFTWARE_ONLY",
+  "sourceInputs": "0baa88e5425406fcd684da9ffe588e8e45fe74e9",
+  "samePhysicalHost": true,
+  "ordinaryNodeCustody": false,
+  "producerCount": 1,
+  "separatelyWitnessed": false,
+  "referenceBasis": "Derived from the same invented example. Separate files do not establish an independent origin.",
+  "portable": [
+    {
+      "system": "Windows",
+      "node": "24.22.3",
+      "output": "Software only · invented records · source 14/14 · stored 18/18 · transfer 5/5 · total 37/37 · checks passed · no custody or outage claim",
+      "summaryCasesPassed": 14
+    },
+    {
+      "system": "Linux guest",
+      "node": "24.20.0",
+      "output": "Software only · invented records · source 14/14 · stored 18/18 · transfer 5/5 · total 37/37 · checks passed · no custody or outage claim",
+      "summaryCasesPassed": 14
+    }
+  ],
+  "firstProblems": [
+    "The initial partial checkout lacked example files. Restored the checked example before counting results.",
+    "The local test expected the spelling of the name on the page and then in the page model. The reader uses a token identifier. Corrected the test to check that identifier, the selected holder and complete page bytes. The reader stayed unchanged."
+  ],
+  "linux": {
+    "mode": "Private local Linux network namespace with loopback only, two directories on one host, Node 24.20.0",
+    "runs": [
+      {
+        "scope": "INVENTED_COMMAND_LINE_CHECK_ONLY",
+        "interrupted": false,
+        "stations": [
+          {
+            "calls": 72,
+            "distinct": 68,
+            "reusedProofGroups": 0
+          },
+          {
+            "calls": 72,
+            "distinct": 68,
+            "reusedProofGroups": 0
+          }
+        ],
+        "history": {
+          "blocks": 17,
+          "names": 2,
+          "posts": 3,
+          "receipts": 24,
+          "positiveFiveComponentTransfers": 2,
+          "heights": [
+            11,
+            12,
+            15,
+            16,
+            17
+          ]
+        },
+        "sameLocalAnswer": true,
+        "wrongSourceEndRefused": true,
+        "differentReferenceRefused": true,
+        "missingProofStoppedOnlyOne": true,
+        "providerAskedForName": false,
+        "independentCustody": false,
+        "observedOutage": false,
+        "initialTrust": false,
+        "signingEnabled": false,
+        "release": false
+      },
+      {
+        "scope": "INVENTED_COMMAND_LINE_CHECK_ONLY",
+        "interrupted": true,
+        "stations": [
+          {
+            "calls": 76,
+            "distinct": 68,
+            "reusedProofGroups": 0
+          },
+          {
+            "calls": 73,
+            "distinct": 68,
+            "reusedProofGroups": 6
+          }
+        ],
+        "history": {
+          "blocks": 17,
+          "names": 2,
+          "posts": 3,
+          "receipts": 24,
+          "positiveFiveComponentTransfers": 2,
+          "heights": [
+            11,
+            12,
+            15,
+            16,
+            17
+          ]
+        },
+        "sameLocalAnswer": true,
+        "wrongSourceEndRefused": true,
+        "differentReferenceRefused": true,
+        "missingProofStoppedOnlyOne": true,
+        "providerAskedForName": false,
+        "independentCustody": false,
+        "observedOutage": false,
+        "initialTrust": false,
+        "signingEnabled": false,
+        "release": false
+      }
+    ]
+  },
+  "conflictingFinalViewsObserved": false,
+  "externalReproductionsOfThisRunnerAtRecording": 0
+}

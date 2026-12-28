@@ -11,7 +11,7 @@ The witness answers three questions. Did both people have the complete records b
 | S · source | [Zinsanjp](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103#issuecomment-8121123453) | [Offered in principle for mid-January](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103#issuecomment-8133112379) after a separate one-person check. Confirm the private route and continuous view of a fresh disposable guest. Leave the VPS and existing nodes alone. |
 | W · witness and independent observer | [tentencaw](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103#issuecomment-8121674472) | Offered from around mid-January 2027. Review this procedure and identify gaps before proposing UTC windows. |
 | A · first holder | [WD-27](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8125073494) | Willing to do the separately labelled rehearsal. Confirm delivery, isolation with W and new timing. The node archive offer stands. |
-| B · second holder | [ahdmesh](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8136145161) | Willing in principle. Review the text option, private file route, limited live view and timing before agreeing. |
+| B · second holder | [ahdmesh](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8137169024) | Written coordination and a limited live view work in principle. An independently verified private end-to-end encrypted delivery route with S is still missing. Confirm the route and timing before booking. |
 
 The builder supplies no records, observations, calls, relay, witness service or repairs. S, W, A and B each control a separate machine, persistent private disk and operator account. Disclose overlapping hosts, contacts, execution software and delivery services. **Stop before booking** if any role is unconfirmed, a common operator controls two stations, the participants cannot authenticate one another privately, or a required view cannot be shown safely. The 28 and 29 December windows remain on hold.
 
@@ -35,6 +35,8 @@ Open only the command panels for your role. W takes the private notes. Anyone ca
 | At the end · step 12 | Each person records their own scope, failure or disagreement, with no private evidence in public. |
 
 ## Quiet participation
+
+[Check the reader on your own time](return-lab/README.md) if a live window is difficult. That uses invented records only. Leave real files in place. An asynchronous report can reveal an error in the reader. It cannot establish who already had the data when the source went away.
 
 **No speech, particular chat app or new account required.** [Holder B asked which parts need everyone together](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8136145161). Use written conversation, with the [optional offline cue card](text-room/README.md) on a separate device. Example `B 08B WAIT` means B needs more time on their own restart. Read back the person and step in writing. No cue starts work or grants permission. Even `DONE` is a personal update. W checks each condition directly.
 
