@@ -2,6 +2,10 @@
 
 On Reading 17.4.1, a Like on reply 30 succeeded. The reader closed, the second page of replies disappeared, and closing the post could no longer return focus to its opener. Loading older entries also collapsed text that the reader had expanded on page one. Both failures were reproduced in a local browser with fictional people.
 
+## First visit
+
+The content behind a language choice may arrive between pressing and releasing the confirmation button. The local test holds the actual language file until contact, checks the button position, drags away without confirming, then completes a different choice. A Firefox touch-capable browser context sent a mouse press with no pointer event. That reproduced early preview in the Guide and a moving button in the Journal. The same test covers both sites, with the regular keyboard and pointer paths left in place. The fallback waits only for a primary press. It never generates a click, captures input or saves a cancelled preview.
+
 ## What changes
 
 - A Like, reCAW or follow gets one write. A separate read checks the resulting counts and state. It uses the existing post or profile lookup with `before=1`. All note IDs are positive, so the server returns the selected row or profile without an unrelated page of entries.

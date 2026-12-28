@@ -269,8 +269,9 @@ function contact(){
   const target={id:'first-language',ownerDocument:{defaultView:host},
     querySelector:s=>s==='.coin-primary'?button:{after}};
   ctx.context.document.querySelector=()=>target;
-  const send=(type,id=1)=> (type==='pointerdown'?button:host).dispatchEvent(
-    Object.assign(new Event(type),{button:0,pointerId:id,isPrimary:true}));
+  const send=(type,id=1,buttonIndex=0)=> (['pointerdown','mousedown','touchstart'].includes(type)?button:host)
+    .dispatchEvent(Object.assign(new Event(type),{button:buttonIndex,pointerId:id,isPrimary:true,
+      touches:type==='touchstart'?[{}]:[]}));
   let drawn;
   const wait=new Promise(resolve=>drawn=resolve);
   ctx.context.requestAnimationFrame=fn=>{fn();queueMicrotask(drawn)};
@@ -333,4 +334,49 @@ test('dismissal and replacement release a held preview without losing the new ch
     assert.deepEqual(stores,updates);
     assert.equal(timers.size,0);
   }
+});
+
+test('mouse-only and touch-only paths keep the translation out of an active press',async()=>{
+  for(const [down,up] of [['mousedown','mouseup'],['touchstart','touchend'],['touchstart','touchcancel']]){
+    const {ui,calls,updates,stores,send,wait,tick,timers}=contact();
+    const preview=ui.switchTo('ja');
+    send(down);
+    calls[0].finish();
+    await wait;
+    assert.deepEqual(updates,[]);
+    send(up);
+    if(up!=='touchcancel')tick(360);
+    assert.equal(await preview,true);
+    assert.deepEqual(updates,['ja']);
+    assert.deepEqual(stores,[]);
+    assert.equal(timers.size,0);
+  }
+});
+test('compatibility mouse events cannot finish the pointer wait or create a second one',async()=>{
+  const {ui,calls,updates,stores,send,wait,timers}=contact();
+  const preview=ui.switchTo('es');
+  send('pointerdown',42);
+  send('mousedown');
+  send('mouseup');
+  calls[0].finish();
+  await wait;
+  assert.deepEqual([...timers.values()].map(t=>t.delay),[8000]);
+  assert.deepEqual(updates,[]);
+  send('pointerup',42);
+  assert.deepEqual([...timers.values()].map(t=>t.delay),[360]);
+  const clicked=ui.switchTo('es',true);
+  assert.equal(await preview,false);
+  assert.equal(await clicked,true);
+  assert.deepEqual(stores,['es']);
+  assert.equal(timers.size,0);
+});
+test('a secondary mouse button does not hold the preview',async()=>{
+  const {ui,calls,updates,stores,send,timers}=contact();
+  const preview=ui.switchTo('ja');
+  send('mousedown',1,2);
+  calls[0].finish();
+  assert.equal(await preview,true);
+  assert.deepEqual(updates,['ja']);
+  assert.deepEqual(stores,[]);
+  assert.equal(timers.size,0);
 });

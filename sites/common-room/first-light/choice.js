@@ -19,22 +19,37 @@
       done?.();
       done=null;
     }
-    button.addEventListener('pointerdown',e=>{
-      if(!e.isPrimary || e.button!==0) return;
+    function begin(key){
       release();
-      id=e.pointerId;
+      id=key;
       watch.wait=new Promise(resolve=>{done=resolve});
       // A release outside the window can be lost.
       timer=setTimeout(release,8000);
-    },options);
-    host.addEventListener('pointerup',e=>{
-      if (id!==e.pointerId) return;
+    }
+    function end(key){
+      if (id!==key) return;
       clearTimeout(timer);
       // Let a native click (including a delayed touch click) confirm first.
       // A cancelled or dragged press only resumes the uncommitted preview.
       timer=setTimeout(release,360);
+    }
+    button.addEventListener('pointerdown',e=>{
+      if(e.isPrimary && e.button===0) begin(e.pointerId);
     },options);
+    host.addEventListener('pointerup',e=>end(e.pointerId),options);
     host.addEventListener('pointercancel',e=>{if(e.pointerId===id)release()},options);
+    // Some input paths deliver only mouse or touch events. A compatibility
+    // event following a real pointer must not start a second wait.
+    button.addEventListener('mousedown',e=>{
+      if(e.button===0 && id===undefined) begin('mouse');
+    },options);
+    host.addEventListener('mouseup',e=>{if(e.button===0)end('mouse')},options);
+    const passive={...options,passive:true};
+    button.addEventListener('touchstart',e=>{
+      if(id===undefined && e.touches.length===1) begin('touch');
+    },passive);
+    host.addEventListener('touchend',e=>{if(!e.touches.length)end('touch')},passive);
+    host.addEventListener('touchcancel',()=>{if(id==='touch')release()},passive);
     host.addEventListener('blur',release,{signal:events.signal});
     return watch;
   }
