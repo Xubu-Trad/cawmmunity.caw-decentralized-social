@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 export async function firstPress({site,origin,visit,result,record}){
   assert(/^http:\/\/127\.0\.0\.1:\d+$/.test(origin));
   const [w,h,lang,other]=site==='codes'?[820,1180,'ja','es']:[360,780,'fa','ja'];
-  const {p,ctx,languages,writes,failures}=await visit(origin,w,h,lang);
+  let delay;
+  const {p,ctx,languages,writes,failures}=await visit(origin,w,h,lang,false,true,
+    path=>path.startsWith('/words-'+delay?.id+'-')?delay.hold:undefined);
   try{
     await p.goto(origin+'/',{waitUntil:'domcontentloaded'});
     const dialog=p.locator('#first-language');
@@ -14,8 +16,7 @@ export async function firstPress({site,origin,visit,result,record}){
     async function test(id,drag){
       let release;
       const hold=new Promise(done=>release=done);
-      const pattern=origin+'/words-'+id+'-*.json';
-      await p.route(pattern,async route=>{await hold;return route.fallback()},{times:1});
+      delay={id,hold};
       await p.selectOption('#preferred',id);
       try {
         await dialog.locator('.door-hint[role=status]').waitFor();
@@ -25,7 +26,7 @@ export async function firstPress({site,origin,visit,result,record}){
         const x=box.x+box.width/2, y=box.y+box.height*.78;
         await p.mouse.move(x,y);
         await p.mouse.down();
-        const returned=p.waitForResponse(pattern);
+        const returned=p.waitForResponse(r=>r.url().startsWith(origin+'/words-'+id+'-'));
         release();
         const response=await returned;
         assert.equal(response.status(),200);
@@ -48,7 +49,7 @@ export async function firstPress({site,origin,visit,result,record}){
           await dialog.waitFor({state:'hidden'});
           assert.equal(await p.evaluate(()=>localStorage.getItem('caw.language.v1')),id);
         }
-      } finally {release()}
+      } finally {delay=undefined;release()}
     }
     await test(other,true);
     await test(lang,false);

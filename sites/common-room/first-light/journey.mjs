@@ -66,7 +66,8 @@ async function launched(site,run){
     }
   }
 }
-async function visit(origin,w,h,lang,allowLogin=false,mobile=w<1024){
+async function visit(origin,w,h,lang,allowLogin=false,mobile=w<1024,beforeWords){
+  assert(!beforeWords||local);
   assert(!allowLogin||local);
   const ctx=await browser.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,locale:lang,
     isMobile:mobile&&engine!=='firefox',hasTouch:mobile,serviceWorkers:'block',reducedMotion:'reduce',acceptDownloads:false});
@@ -92,6 +93,7 @@ async function visit(origin,w,h,lang,allowLogin=false,mobile=w<1024){
     if(url.pathname.startsWith('/words-')){
       const h=await q.allHeaders();
       if(h.cookie||h.authorization||h.referer||url.search||url.hash) failures.push('choice privacy');
+      if(beforeWords)await beforeWords(url.pathname);
     }
     return r.continue();
   });
