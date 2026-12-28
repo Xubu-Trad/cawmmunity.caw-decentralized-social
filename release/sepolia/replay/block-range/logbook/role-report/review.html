@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; script-src 'sha256-JKD53owgYz38Uaa4S+WVEpYose26EkucxtBNq8QvFBw='; style-src 'sha256-50wwS1Jl3/tVzrgMWn4S+89Cjn7ztAZcaPxO8h/sZ0M='">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAW · Private review</title>
+<style>:root{color-scheme:dark;--ink:#f4f6f0;--light:#b9c8c1;--mist:#82fbb2;--edge:#34594d;--deep:#0b1918}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 18% 0,#122720,transparent 34rem),#070d10;color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+main{width:min(100% - 32px,960px);margin:0 auto;padding:32px 0 80px}
+header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+header{padding-bottom:12px;border-bottom:1px solid var(--edge)}
+.crest,small{color:var(--mist);font-size:.78rem;font-weight:650;letter-spacing:.12em}
+.crest{display:inline-flex;align-items:center;gap:12px;text-transform:uppercase}
+.crest::before{content:'';width:14px;height:14px;transform:rotate(45deg);border:1px solid var(--mist);box-shadow:inset 0 0 0 4px #102921,0 0 14px #4aff8545;background:var(--mist)}
+h1,h2,p{margin:0}
+h1{font:normal clamp(2rem,6vw,3.5rem)/1.14 Georgia,serif;letter-spacing:-.025em;margin:1.2rem 0 .65rem}
+h2{font:normal 1.6rem/1.25 Georgia,serif;margin:8px 0}
+h3{font-size:1rem;line-height:1.4;margin:0 0 4px}
+p,footer{color:var(--light);max-width:75ch}
+p+p{margin-top:8px}
+strong{color:var(--ink)}
+section{margin-top:24px}
+.warn{color:#fee1aa}
+.interact{border:1px solid #367758;padding:clamp(14px,3vw,24px);border-radius:10px;background:#081410f5}
+button{position:relative;background:#10211f;border:1px solid #46665b;cursor:pointer;color:var(--ink);padding:10px 13px;min-height:46px;min-width:44px;border-radius:6px;font:inherit;line-height:1.35;text-align:center;touch-action:manipulation}
+button:disabled{color:#95a69e;cursor:default;background:#0b1314;border-color:#263936}
+button:hover:enabled{border-color:var(--mist);background:#153829}
+button[aria-pressed=true]{background:#14432e;border-color:var(--mist);color:var(--mist);box-shadow:inset 0 -3px var(--mist)}
+button[aria-pressed=true]::before{content:'✓ ';font-weight:bold}
+button[data-mark=d][aria-pressed=true]{box-shadow:inset 0 -3px #ffcb86;color:#ffcb86;background:#422c19;border-color:#ffcb86}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.switches,.marks{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.switches{margin-top:15px}
+.rail{border-top:1px solid var(--edge);margin:16px 0}
+.row{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(380px,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--edge)}
+.row p,footer{font-size:.9rem}
+.marks{grid-template-columns:repeat(4,minmax(0,1fr));font-size:.89rem}
+.marks button{padding:9px 3px}
+#clear{background:transparent;font-size:.9rem}
+#read{background:var(--mist);color:#052419;font-weight:700;border-color:var(--mist)}
+#summary{margin:18px 0;border:1px solid var(--edge);background:#0c211b;border-radius:8px;padding:16px;color:var(--ink);line-height:1.7}
+#private,#ready{color:var(--mist)}
+#review .switches button{text-align:left}
+#status{min-height:3rem;margin-top:13px}
+footer{margin-top:32px}
+@media(max-width:840px){.row{grid-template-columns:1fr;gap:10px}}
+@media(max-width:550px){main{width:calc(100% - 26px);padding-top:18px}header{gap:8px}.switches{grid-template-columns:1fr}.interact{padding:13px}.marks{gap:6px}h1{font-size:2.15rem}}
+@media(max-width:475px){.marks{grid-template-columns:repeat(2,1fr)}}
+@media(forced-colors:active){button[aria-pressed=true]{border:3px solid Highlight}}
+@media print{#desk{display:none!important}#locked{display:block!important}}
+</style>
+</head><body><main>
+<header><span class="crest">CAW · Field notes</span><small>OFFLINE ONLY</small></header>
+<h1 id="title" tabindex="-1">What can we share?</h1>
+<p>Keep each person's observations separate and private. Use this optional sheet on a separate device after the exercise. Leave names, times, logs and files out.</p>
+<section class="interact" id="locked"><h2>Use a local copy</h2>
+<p>The worksheet needs the reviewed file opened directly, in its own window with scripts enabled. Nothing here needs a web service.</p>
+<p>If you prefer paper, compare the eight checks in the guide. Keep objections and unknowns. Share nothing about the group without everyone's agreement on the exact words.</p></section>
+<div id="desk" hidden>
+<section class="interact"><div class="line"><h2>Choose the exercise</h2>
+<button type="button" id="clear">Clear all</button></div>
+<p>Choose the agreed exercise. Report a solo practice or an automated test as a software check separately. Use Clear all or Escape to start over.</p>
+<div class="switches" role="group" aria-label="Exercise">
+<button type="button" data-scope="shared">Unsigned · one source</button>
+<button type="button" data-scope="ordinary">Ordinary archive</button></div></section>
+<section id="phases" hidden>
+<h2>Compare the private notes</h2>
+<p><strong>Seen</strong> means everyone responsible independently saw and confirmed that step. A missed observation is a <strong>gap</strong>. Use <strong>disputed</strong> for any objection. It stays marked until you clear this sheet. An unanswered check stays <strong>unknown</strong>.</p>
+<div class="rail"><div class="row" data-phase="0">
+<div><h3 id="h0">1. Separate control</h3><p id="d0">Different people controlled the stations. Shared services and dependencies were accounted for.</p></div>
+<div class="marks" role="group" aria-labelledby="h0" aria-describedby="d0"><button type="button" data-mark="s" aria-pressed="false">Seen</button><button type="button" data-mark="g" aria-pressed="false">Gap</button><button type="button" data-mark="d" aria-pressed="false">Disputed</button><button type="button" data-mark="0" aria-pressed="false">Unknown</button></div></div>
+<div class="row" data-phase="1">
+<div><h3 id="h1">2. Reference before collection</h3><p id="d1">The observer checked the origin and both stops separately from the copies.</p></div>
+<div class="marks" role="group" aria-labelledby="h1" aria-describedby="d1"><button type="button" data-mark="s" aria-pressed="false">Seen</button><button type="button" data-mark="g" aria-pressed="false">Gap</button><button type="button" data-mark="d" aria-pressed="false">Disputed</button><button type="button" data-mark="0" aria-pressed="false">Unknown</button></div></div>
+<div class="row" data-phase="2">
+<div><h3 id="h2">3. Copies held before loss</h3><p id="d2">Both holders fixed their records and acknowledged the same pair before either restart.</p></div>
+<div class="marks" role="group" aria-labelledby="h2" aria-describedby="d2"><button type="button" data-mark="s" aria-pressed="false">Seen</button><button type="button" data-mark="g" aria-pressed="false">Gap</button><button type="button" data-mark="d" aria-pressed="false">Disputed</button><button type="button" data-mark="0" aria-pressed="false">Unknown</button></div></div>
+<div class="row" data-phase="3">
+<div><h3 id="h3">4. Two cold returns</h3><p id="d3">Each restart and reopen was observed continuously, without getting the files again.</p></div>
+<div class="marks" role="group" aria-labelledby="h3" aria-describedby="d3"><button type="button" data-mark="s" aria-pressed="false">Seen</button><button type="button" data-mark="g" aria-pressed="false">Gap</button><button type="button" data-mark="d" aria-pressed="false">Disputed</button><button type="button" data-mark="0" aria-pressed="false">Unknown</button></div></div>
+<div class="row" data-phase="4">
+<div><h3 id="h4">5. Source and fallback routes</h3><p id="d4">The agreed isolation was seen. Both returns came before the cutoff. The builder could not supply a repair.</p></div>
+<div class="marks" role="group" aria-labelledby="h4" aria-describedby="d4"><button type="button" data-mark="s" aria-pressed="false">Seen</button><button type="button" data-mark="g" aria-pressed="false">Gap</button><button type="button" data-mark="d" aria-pressed="false">Disputed</button><button type="button" data-mark="0" aria-pressed="false">Unknown</button></div></div>
+<div class="row" data-phase="5">
+<div><h3 id="h5">6. Challenge after the cutoff</h3><p id="d5">Clock bounds and order were checked. The fresh challenge and both independent answers agreed.</p></div>
+<div class="marks" role="group" aria-labelledby="h5" aria-describedby="d5"><button type="button" data-mark="s" aria-pressed="false">Seen</button><button type="button" data-mark="g" aria-pressed="false">Gap</button><button type="button" data-mark="d" aria-pressed="false">Disputed</button><button type="button" data-mark="0" aria-pressed="false">Unknown</button></div></div>
+<div class="row" data-phase="6">
+<div><h3 id="h6">7. Account and history</h3><p id="d6">Both holders checked the selected account privately. Ownership, writing, payments, earnings and post history agreed.</p></div>
+<div class="marks" role="group" aria-labelledby="h6" aria-describedby="d6"><button type="button" data-mark="s" aria-pressed="false">Seen</button><button type="button" data-mark="g" aria-pressed="false">Gap</button><button type="button" data-mark="d" aria-pressed="false">Disputed</button><button type="button" data-mark="0" aria-pressed="false">Unknown</button></div></div>
+<div class="row" data-phase="7">
+<div><h3 id="h7">8. Media and links</h3><p id="d7">Expected pictures and references were available and checked. Count missing media as a gap even if the balances match.</p></div>
+<div class="marks" role="group" aria-labelledby="h7" aria-describedby="d7"><button type="button" data-mark="s" aria-pressed="false">Seen</button><button type="button" data-mark="g" aria-pressed="false">Gap</button><button type="button" data-mark="d" aria-pressed="false">Disputed</button><button type="button" data-mark="0" aria-pressed="false">Unknown</button></div></div></div>
+<div class="line"><button type="button" id="read">Review wording</button><span id="private">Private by default</span></div>
+</section>
+<section class="interact" id="review" hidden>
+<small>PRIVATE DRAFT</small>
+<h2 id="result-title" tabindex="-1">Review together</h2>
+<p>Keep this on the private route. Even a short account may identify a small group. Leave it private if anyone is unsure.</p>
+<p id="summary"></p>
+<p>Check both statements privately. Any change to an answer or leaving this tab clears these choices.</p>
+<div class="switches" role="group" aria-label="Optional sharing checks">
+<button type="button" id="permission">Everyone agreed to these exact words</button>
+<button type="button" id="risk">We checked the posting time, public profile and risk of identifying someone</button>
+</div>
+<div id="status" role="status"><p class="warn" id="limited">Keep this draft private. No group report agreed.</p>
+<p id="ready" hidden>Both checks marked locally. If still agreed, share only the paragraph later. Nothing was sent or verified by this sheet.</p></div>
+</section></div>
+<footer>No sign-in, submission or automatic saving. Close the tab when finished. This sheet cannot verify the people, the observation or consent.</footer>
+</main><script>'use strict';
+// This is a worksheet for an agreed public sentence. It accepts no files,
+// identities, timing, data rows or authority attestations. Keep the evidence
+// separately. A declaration from this page cannot pass a recovery gate.
+function statement(scope, marks) {
+  if (!['shared', 'ordinary'].includes(scope) || typeof marks !== 'string' ||
+      marks.length !== 8 || /[^0sgd]/.test(marks)) return '';
+  const phase = [
+    'control of separate stations',
+    'the starting reference',
+    'custody before the interruption',
+    'reopening after cold restarts',
+    'loss of access to the source and fallback copies',
+    'the fresh challenge and both answers',
+    'the local account and history comparison',
+    'media and linked records'
+  ];
+  const start = scope === 'shared'
+    ? 'Unsigned exercise with one source. Both holders rely on the same producer.'
+    : 'Review of ordinary archive recovery. Separate acquisition still needs independent review.';
+  // No majority logic. Always preserve objections, even if the earlier
+  // obstacle was an omission. No observation and no answer are both gaps.
+  const issue = marks.search(/[^s]/);
+  const finding = issue < 0
+    ? 'The group reported agreement on the checklist.'
+    : 'The first outstanding check concerns ' + phase[issue] + '.';
+  return [
+    'Manual group summary.', start, finding,
+    /[0g]/.test(marks) ? 'Some evidence is missing.' : '',
+    marks.includes('d') ? 'There is an unresolved disagreement.' : '',
+    'This summary cannot prove separate custody or an outage and gives no release approval.'
+  ].filter(Boolean).join(' ');
+}
+
+// No names, data, timing or per-person votes in this state. Any revision or
+// exit voids the two optional manual declarations. These are not signatures.
+function sheet() {
+  let mode = '', marks = '00000000', review = false, permission = false, risk = false;
+  function revoke() { review = permission = risk = false; }
+  function clear() { mode = ''; marks = '00000000'; revoke(); }
+  function view() {
+    const draft = review ? statement(mode, marks) : '';
+    return {mode, marks, draft, permission, risk,
+      words: permission === true && risk === true ? draft : ''};
+  }
+  function choose(choice) {
+    if (choice !== mode) clear();
+    revoke();
+    if (choice === 'shared' || choice === 'ordinary') mode = choice;
+    else clear();
+    return view();
+  }
+  function mark(index, value) {
+    revoke();
+    if (mode && Number.isInteger(index) && index >= 0 && index < 8 &&
+        ['s','g','d','0'].includes(value)) {
+      // Keep an objection visible. A different round must start empty.
+      if (marks[index] !== 'd') marks = marks.slice(0,index) + value + marks.slice(index+1);
+    } else clear();
+    return view();
+  }
+  function read() {
+    revoke();
+    review = !!mode;
+    return view();
+  }
+  function confirm(which, checked) {
+    if (!review || checked !== true || (which !== 'permission' && which !== 'risk')) {
+      permission = risk = false;
+    } else if (which === 'permission') permission = true;
+    else risk = true;
+    return view();
+  }
+  return {view, choose, mark, read, confirm, clear, revoke};
+}
+
+// The packaged sheet is a local aid for a separate device. It never reads a
+// terminal, a file, a person, a browser identity or a URL parameter.
+function openSheet(create) {
+  const byId = id => document.getElementById(id);
+  const desk = byId('desk');
+  const active = () => window.top === window && window.opener === null &&
+    location.protocol === 'file:' && !location.search && !location.hash;
+  if (!active()) return;
+  const page = create();
+  const all = key => document.querySelectorAll('button[' + key + ']');
+  const paint = () => {
+    const row = page.view();
+    for (const el of all('data-scope')) el.setAttribute('aria-pressed', String(el.dataset.scope === row.mode));
+    for (const el of all('data-mark')) {
+      const key = Number(el.closest('[data-phase]').dataset.phase);
+      el.setAttribute('aria-pressed', String(row.marks[key] === el.dataset.mark));
+      el.disabled = row.marks[key] === 'd' && el.dataset.mark !== 'd';
+    }
+    byId('phases').hidden = !row.mode;
+    byId('review').hidden = !row.draft;
+    byId('summary').textContent = row.draft;
+    byId('permission').setAttribute('aria-pressed', String(row.permission));
+    byId('risk').setAttribute('aria-pressed', String(row.risk));
+    byId('limited').hidden = !!row.words;
+    byId('ready').hidden = !row.words;
+    byId('private').hidden = !!row.draft;
+  };
+  const reset = () => {
+    page.clear();
+    if (document.getSelection) document.getSelection()?.removeAllRanges();
+    desk.hidden = !active();
+    byId('locked').hidden = !desk.hidden;
+    paint();
+  };
+  for (const el of all('data-scope')) el.addEventListener('click', () => {
+    if (!page.view().mode) page.choose(el.dataset.scope);
+    else if (page.view().mode !== el.dataset.scope) return;
+    for (const other of all('data-scope')) other.disabled = other !== el;
+    paint();
+  });
+  for (const el of all('data-mark')) el.addEventListener('click', () => {
+    page.mark(Number(el.closest('[data-phase]').dataset.phase), el.dataset.mark);
+    paint();
+  });
+  const clear = () => {
+    reset();
+    for (const el of all('data-scope')) el.disabled = false;
+  };
+  byId('clear').addEventListener('click', () => { clear(); byId('title').focus(); });
+  byId('read').addEventListener('click', () => {
+    page.read(); paint(); byId('result-title').focus();
+  });
+  for (const key of ['permission', 'risk']) {
+    byId(key).addEventListener('click', () => {
+      page.confirm(key, !page.view()[key]);
+      paint();
+    });
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { clear(); byId('title').focus(); }
+  });
+  for (const event of ['pagehide','pageshow','hashchange','popstate']) window.addEventListener(event, clear);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { page.revoke(); paint(); }
+  });
+  clear();
+}
+
+openSheet(sheet);
+</script></body></html>

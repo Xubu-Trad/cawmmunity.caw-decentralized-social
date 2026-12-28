@@ -1,0 +1,134 @@
+{
+  "scope": "SOFTWARE_AND_INVENTED_CHECKLIST_ONLY",
+  "dateUTC": "2026-12-28",
+  "sameMachine": true,
+  "previous": "b51a2c8912ed297acfe07b723c875fc4c980cc13",
+  "regressions": [
+    {
+      "environment": "Windows",
+      "node": "24.22.3",
+      "passed": 12
+    },
+    {
+      "environment": "Linux guest",
+      "node": "24.20.0",
+      "passed": 12
+    }
+  ],
+  "readerRevision": "8a90899caae23809bcbf53d13bddfd853a092549",
+  "sourceRevision": "e92a512f62a2a572d3fb16399045eb15d1544a24",
+  "commandsPreserved": 24,
+  "readerFilesPreserved": 7,
+  "worksheetCombinations": 131072,
+  "outputLimitPerMode": 24,
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "159.0.4402.78",
+      "widths": [
+        [
+          320,
+          710
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          820,
+          1180
+        ],
+        [
+          1440,
+          900
+        ],
+        [
+          844,
+          390
+        ]
+      ],
+      "steps": 107,
+      "minimum": 46,
+      "overflow": 0,
+      "connections": 0,
+      "errors": 0,
+      "scriptlessFallback": true,
+      "clearOnReload": true,
+      "simulatedHiddenReset": true
+    },
+    {
+      "engine": "firefox",
+      "version": "146.0.1",
+      "widths": [
+        [
+          320,
+          710
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          820,
+          1180
+        ],
+        [
+          1440,
+          900
+        ],
+        [
+          844,
+          390
+        ]
+      ],
+      "steps": 107,
+      "minimum": 46,
+      "overflow": 0,
+      "connections": 0,
+      "errors": 0,
+      "scriptlessFallback": true,
+      "clearOnReload": true,
+      "simulatedHiddenReset": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "widths": [
+        [
+          320,
+          710
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          820,
+          1180
+        ],
+        [
+          1440,
+          900
+        ],
+        [
+          844,
+          390
+        ]
+      ],
+      "steps": 107,
+      "minimum": 46,
+      "overflow": 0,
+      "connections": 0,
+      "errors": 0,
+      "scriptlessFallback": true,
+      "clearOnReload": true,
+      "simulatedHiddenReset": true
+    }
+  ],
+  "firstLimit": "The first invitation check misread a negative sentence as a public role request. The text now states directly that assignments and availability stay private. The guard stayed in place.",
+  "limits": [
+    "Browser sizes are emulated. Visibility change is simulated. No claims about a physical device, browser extensions or conferencing tools.",
+    "No volunteer or real station, no service opened, no evidence uploaded, no report posted by the worksheet.",
+    "A private agreement cannot be inferred from a worksheet or repository state. Separate custody, observation and community acceptance remain open."
+  ]
+}

@@ -53,9 +53,9 @@ unshare -rn node "$CHECK" check "$LABEL"
 
 Success says **11/11 names and contents match**. A refusal exits with code 2. An unexpected failure, missing output or interrupted check counts as incomplete. Use a fresh folder for any retry. Never reuse these folders for a rehearsal.
 
-## Report only what happened
+## Compare privately
 
-Each participant can report their role, whether the proposed route was tried, how many files arrived, whether all eleven matched and any failure class or disagreement. For example, “holder A · practice only · eleven arrived · one renamed · stopped.” Keep each holder's report separate. Do not report a pass on the basis of the other holder's result.
+Each person independently keeps whether the route was tried, how many files arrived, whether all eleven matched and any failure class or disagreement. Never infer one holder’s result from the other. Keep roles and route details private. No public reply is required. See the [participant guide](../role-report/README.md).
 
 A pass covers a 12-byte example and ten UTF-8 text files of 90830–91070 bytes. It cannot establish transport capacity for larger records, prove which route was used, prove all spare copies are unreachable, or replace the separate checks at [witness day](../WITNESS-DAY.md). Get everyone’s agreement on identity, observation, isolation and timing before collecting anything for the trial.
 

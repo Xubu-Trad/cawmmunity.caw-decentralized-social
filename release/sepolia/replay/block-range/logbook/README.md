@@ -1,5 +1,7 @@
 # Can an ordinary archive recover a funded username?
 
+[Current rehearsal notice](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) · [Protect your identity](role-report/README.md) · [Ordered checklist](WITNESS-DAY.md)
+
 [Try the one-command check](return-lab/README.md) on your own time. Compare 37 software checks or stop a local collection partway through. The test uses invented records and needs no volunteer files.
 
 [Recognize a recovered history](RECOGNITION.md) · Compare dates, recurring holders and a remembered name offline. Find the first incomplete step without selecting a username.

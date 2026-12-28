@@ -1,6 +1,6 @@
 # Take part by text
 
-[Return to the witness procedure](../WITNESS-DAY.md#quiet-participation) · [Card source](quiet.html) · [Why B asked for this](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8136145161)
+[Return to the witness procedure](../WITNESS-DAY.md#quiet-participation) · [Card source](quiet.html) · [Participate privately](../role-report/README.md)
 
 Nobody has to speak or open a new account. Choose a private text route the participants already know how to authenticate. Agree on the limited live view and test the separate encrypted file delivery with harmless files. If the arrangements do not work for someone, stop before collecting.
 

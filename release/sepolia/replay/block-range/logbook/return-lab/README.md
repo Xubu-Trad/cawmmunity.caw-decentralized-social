@@ -1,6 +1,6 @@
 # Check a recovery on your own time
 
-You can help [without joining the live rehearsal](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8137169024). Can two folders still open the same history after the local source stops? Can you tell which folder lost a proof?
+You can help [without joining the live rehearsal](../role-report/README.md). Can two folders still open the same history after the local source stops? Can you tell which folder lost a proof?
 
 Use a reviewed, disposable copy of this revision. All records and reference values here are invented. **Keep real archives, names, private delivery routes, keys and witness files away from this check.** No chain, account, wallet, deposit, package installation or meeting is needed. Stop if the tools or isolation are unavailable.
 
@@ -52,8 +52,8 @@ See [the original measurements and first problems](results.json). In both cases 
 
 ## Leave one small report
 
-Comment on [#116](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116). Include the public commit from `git rev-parse HEAD`, OS family, Node version, which check you ran, and the fixed summary or first incomplete step. Say whether you used the published example, another implementation or a shared setup. Record the first disagreement even if a second attempt passes. Keep paths, account details, times that identify you, raw logs, screens and contact information private. You can report that you could not run it.
+Keep exact results privately. If you want to help publicly, use [#116](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116). The public revision and first incomplete check or outcome are sufficient. Share broad platform details only if useful and safe. A combination of machine, runtime and time can single someone out. You do not have to link a public account to a rehearsal role. Keep paths, account details, timestamps, logs, screens and contacts private. Preserve disagreements and the first failure even after a retry.
 
-> Software check only · revision … · OS … · Node … · published example · first result … · changed on retry … · shared dependencies …
+> Software only · public revision … · published example or other reader … · result or gap … · shared dependency or unresolved difference …
 
 Two runs with the same reader and input can catch a difference between environments. They share the same assumptions. Only [the witness procedure](../WITNESS-DAY.md) can address who held which copy before the loss, cold restarts, separate observation, the actual cutoff and a fresh challenge in that rehearsal. Independent custody of ordinary node history remains open.
