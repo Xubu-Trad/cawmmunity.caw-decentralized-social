@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-28T05:19:18.061Z",
+  "rows": [
+    {
+      "host": "www.cawmmunity.codes",
+      "path": "/",
+      "status": 308,
+      "tls": true,
+      "version": "TLSv1.3",
+      "location": "https://cawmmunity.codes/",
+      "hsts": "max-age=86400"
+    },
+    {
+      "host": "cawmmunity.codes",
+      "path": "/",
+      "status": 200,
+      "tls": true,
+      "version": "TLSv1.3",
+      "location": null,
+      "hsts": "max-age=86400"
+    },
+    {
+      "host": "www.cawmmunity.codes",
+      "path": "/?theme=vale",
+      "status": 308,
+      "tls": true,
+      "version": "TLSv1.3",
+      "location": "https://cawmmunity.codes/?theme=vale",
+      "hsts": "max-age=86400"
+    },
+    {
+      "host": "cawmmunity.codes",
+      "path": "/?theme=vale",
+      "status": 200,
+      "tls": true,
+      "version": "TLSv1.3",
+      "location": null,
+      "hsts": "max-age=86400"
+    },
+    {
+      "host": "www.cawmmunity.tech",
+      "path": "/",
+      "status": 308,
+      "tls": true,
+      "version": "TLSv1.3",
+      "location": "https://cawmmunity.tech/",
+      "hsts": "max-age=86400"
+    },
+    {
+      "host": "cawmmunity.tech",
+      "path": "/",
+      "status": 200,
+      "tls": true,
+      "version": "TLSv1.3",
+      "location": null,
+      "hsts": "max-age=86400"
+    },
+    {
+      "host": "www.cawmmunity.tech",
+      "path": "/?theme=vale",
+      "status": 308,
+      "tls": true,
+      "version": "TLSv1.3",
+      "location": "https://cawmmunity.tech/?theme=vale",
+      "hsts": "max-age=86400"
+    },
+    {
+      "host": "cawmmunity.tech",
+      "path": "/?theme=vale",
+      "status": 200,
+      "tls": true,
+      "version": "TLSv1.3",
+      "location": null,
+      "hsts": "max-age=86400"
+    }
+  ]
+}

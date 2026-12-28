@@ -80,6 +80,17 @@ export async function journalRoutes({p,room,snap,name,local,checks,help}){
     const samples=route==='#journal/samples';
     assert.equal(await p.locator('.reader-tabs[data-access="feed.samples"]:visible').count(),Number(samples));
     if(!samples) {
+      // The rail is painted before the feed returns. A guest can read the
+      // tabs while the page still shows feed.loading. Never retry a completed
+      // render with a missing link or accept an offline or personal view.
+      const loading=p.locator('[role="status"][data-msg="feed.loading"]');
+      const pending=await loading.isVisible();
+      if(pending) {
+        console.log('waiting for Journal guest view',name,route);
+        await loading.waitFor({state:'hidden',timeout:15000});
+      }
+      assert.equal(await p.locator('.door-bar[data-member="guest"]').count(),1);
+      assert.equal(await p.locator('.door-bar:not([data-member="guest"]),.door-bar a[href^="/signout-"],.commons [data-act=erase],.commons [data-act=publish]').count(),0);
       assert.equal(await sign.count(),1);
       const url=new URL(await sign.getAttribute('href'),'https://cawmmunity.tech');
       assert.equal(url.searchParams.get('return_to'),'/'+route);

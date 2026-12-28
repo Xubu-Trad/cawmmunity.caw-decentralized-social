@@ -1,4 +1,25 @@
-# First Light · Reading 17.4.3
+# First Light · Reading 17.4.4
+
+[General](https://cawmmunity.tech/#journal/general) · [Samples](https://cawmmunity.tech/#journal/samples) · [Guide](https://cawmmunity.codes/#changes) · [Source](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/69fa59b491cf501174cd34b87a7d353e3e41c4af/sites/common-room/first-light) · [Repeat the checks](CONTROLS.md) · [Release record](results/reading-controls.json) · [Domain checks](CONTROLS.md#domain-checks)
+
+**28 December 2026 UTC.** A [visitor testing Japanese](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107#issuecomment-8137288527) had to hunt for a way back from General and Samples. The same four Journal links now stay above both views. The board link is separate. **Plain** stays in the same place when you press it. Choose the paper shade under **Theme** and use Plain again to restore the artwork.
+
+| Public site | Version | UTC | Hosted source | Previous |
+| --- | --- | --- | --- | --- |
+| [cawmmunity.codes](https://cawmmunity.codes/#changes) | v48 | 05:13:25 | `8f3379a5fd42aab74813731749454dad53bd5b17` | v47 |
+| [cawmmunity.tech](https://cawmmunity.tech/#changes) | v44 | 05:19:05 | `23b6a0149cc67bdeab5ec0d3744e60577b87c177` | v43 |
+
+**Account picker.** General has a usable return link before a click. The help explains how to retry if the provider reports `chatgpt_account_missing`. A saved picker entry is separate from the account itself. We have no confirmed diagnosis for the provider error. Sign-in and account permissions are unchanged.
+
+**How we checked.** [Signed-out browsers](results/navigation-browsers.json) recorded 28 public views and 44 frame checks in Edge, Firefox and Linux WebKit. The checks used read requests only. Each site returned the expected 39 static files. [Six homepage checks](CONTROLS.md#document-delivery) verified the served markup separately. All six responses included the previously observed inline loader. Its origin remains unverified. Testers still need to check physical devices and live account selection.
+
+The [first live Edge check](CONTROLS.md#a-slow-feed-and-a-missing-link) found no sign-in link before the test had confirmed the feed was ready. We reproduced the timing on a local copy and kept both the failure and the corrected runs. [The 35 images in the Japanese Boards directory](results/boards.json) matched the compiled files.
+
+The local checks exercised 696 combinations of site, language, browser and width. The smallest control measured 44 CSS pixels. The largest movement of the Plain control measured 0 CSS pixels. In all six two-profile cases a copied, expired or duplicated return stayed signed out in another tab. [Long discussions](results/navigation-threads.json) retained the draft across 12 local cases. Both systems passed 43 tests on disposable copies, including competing image uploads. These results do not demonstrate concurrent production writes or language approval.
+
+**Scope.** This release changes reading and navigation only. It leaves the [archive exercise](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103), frozen tools and evidence requirements unchanged. The practice wallet uses fictional balances. Public signing, payments and private messaging stay off.
+
+## Earlier release · Reading 17.4.3 · 28 December
 
 [Journal](https://cawmmunity.tech/#journal) · [Guide](https://cawmmunity.codes/#changes) · [Exact source](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/12d3c84c7956496b0806fa1eec9916318c928200/sites/common-room/first-light) · [Repeat the checks](PLACE-TEST.md) · [Release record](results/reading-place.json)
 

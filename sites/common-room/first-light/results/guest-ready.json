@@ -1,0 +1,191 @@
+{
+  "scope": "Journal guest navigation, 17.4.4",
+  "revision": "69fa59b491cf501174cd34b87a7d353e3e41c4af",
+  "first": {
+    "browser": "Edge",
+    "locale": "en",
+    "width": 390,
+    "script": "wayfinding.mjs",
+    "line": 83,
+    "expected": 1,
+    "seen": 0,
+    "retained": true,
+    "limitation": "No loading-state observation in that first test. The later reproduction demonstrates an explanation, not a record of the first network timing."
+  },
+  "change": "Observe the visible feed.loading indicator, wait only while it remains, then strongly require one guest bar and one sign-in link and zero personal controls. Same published website.",
+  "public": [
+    {
+      "engine": "chromium",
+      "screenWidths": [
+        390,
+        820,
+        1440
+      ],
+      "whenLoadingWasVisible": 16,
+      "views": 4,
+      "routeChanges": 28
+    },
+    {
+      "engine": "firefox",
+      "screenWidths": [
+        390,
+        820,
+        1440
+      ],
+      "whenLoadingWasVisible": 16,
+      "views": 4,
+      "routeChanges": 28
+    },
+    {
+      "engine": "webkit",
+      "screenWidths": [
+        390,
+        820,
+        1440
+      ],
+      "whenLoadingWasVisible": 14,
+      "views": 4,
+      "routeChanges": 28
+    }
+  ],
+  "local": [
+    {
+      "revision": "69fa59b491cf501174cd34b87a7d353e3e41c4af",
+      "engine": "chromium",
+      "version": "159.0.4402.78",
+      "cases": [
+        {
+          "width": 390,
+          "height": 844,
+          "locale": "en",
+          "heldGet": true,
+          "linksAtFirstPaint": 0,
+          "linksAfterCompletion": 1,
+          "routes": 7,
+          "offlineRejected": true,
+          "missingLinkRejected": true,
+          "writes": 0,
+          "outside": 0
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "locale": "ja",
+          "heldGet": true,
+          "linksAtFirstPaint": 0,
+          "linksAfterCompletion": 1,
+          "routes": 7,
+          "offlineRejected": true,
+          "missingLinkRejected": true,
+          "writes": 0,
+          "outside": 0
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "locale": "en",
+          "heldGet": true,
+          "linksAtFirstPaint": 0,
+          "linksAfterCompletion": 1,
+          "routes": 7,
+          "offlineRejected": true,
+          "missingLinkRejected": true,
+          "writes": 0,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "revision": "69fa59b491cf501174cd34b87a7d353e3e41c4af",
+      "engine": "firefox",
+      "version": "146.0.1",
+      "cases": [
+        {
+          "width": 390,
+          "height": 844,
+          "locale": "en",
+          "heldGet": true,
+          "linksAtFirstPaint": 0,
+          "linksAfterCompletion": 1,
+          "routes": 7,
+          "offlineRejected": true,
+          "missingLinkRejected": true,
+          "writes": 0,
+          "outside": 0
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "locale": "ja",
+          "heldGet": true,
+          "linksAtFirstPaint": 0,
+          "linksAfterCompletion": 1,
+          "routes": 7,
+          "offlineRejected": true,
+          "missingLinkRejected": true,
+          "writes": 0,
+          "outside": 0
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "locale": "en",
+          "heldGet": true,
+          "linksAtFirstPaint": 0,
+          "linksAfterCompletion": 1,
+          "routes": 7,
+          "offlineRejected": true,
+          "missingLinkRejected": true,
+          "writes": 0,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "revision": "69fa59b491cf501174cd34b87a7d353e3e41c4af",
+      "engine": "webkit",
+      "version": "26.0",
+      "cases": [
+        {
+          "width": 390,
+          "height": 844,
+          "locale": "en",
+          "heldGet": true,
+          "linksAtFirstPaint": 0,
+          "linksAfterCompletion": 1,
+          "routes": 7,
+          "offlineRejected": true,
+          "missingLinkRejected": true,
+          "writes": 0,
+          "outside": 0
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "locale": "ja",
+          "heldGet": true,
+          "linksAtFirstPaint": 0,
+          "linksAfterCompletion": 1,
+          "routes": 7,
+          "offlineRejected": true,
+          "missingLinkRejected": true,
+          "writes": 0,
+          "outside": 0
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "locale": "en",
+          "heldGet": true,
+          "linksAtFirstPaint": 0,
+          "linksAfterCompletion": 1,
+          "routes": 7,
+          "offlineRejected": true,
+          "missingLinkRejected": true,
+          "writes": 0,
+          "outside": 0
+        }
+      ]
+    }
+  ]
+}

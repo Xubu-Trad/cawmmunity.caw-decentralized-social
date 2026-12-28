@@ -1,0 +1,117 @@
+{
+  "started": "2026-12-28T05:21:48+00:00",
+  "validator": "delv 9.18.39-0ubuntu0.22.04.8-Ubuntu",
+  "observations": [
+    {
+      "name": "cawmmunity.codes.",
+      "resolver": "1.1.1.1",
+      "validated": {
+        "DS": [
+          "61088 13 2 C74BB842D2CFFB71AB7EB1984D560B676479B4EC3FCCD09E8649EC2E6FA1AD78"
+        ],
+        "A": [
+          "162.159.143.30",
+          "172.66.3.26"
+        ],
+        "CNAME": [
+          "custom-domains.chatgpt.site."
+        ]
+      },
+      "wwwAddressAD": false,
+      "providerAddress": "unsigned answer"
+    },
+    {
+      "name": "cawmmunity.codes.",
+      "resolver": "8.8.8.8",
+      "validated": {
+        "DS": [
+          "61088 13 2 C74BB842D2CFFB71AB7EB1984D560B676479B4EC3FCCD09E8649EC2E6FA1AD78"
+        ],
+        "A": [
+          "162.159.143.30",
+          "172.66.3.26"
+        ],
+        "CNAME": [
+          "custom-domains.chatgpt.site."
+        ]
+      },
+      "wwwAddressAD": false,
+      "providerAddress": "unsigned answer"
+    },
+    {
+      "name": "cawmmunity.codes.",
+      "resolver": "9.9.9.9",
+      "validated": {
+        "DS": [
+          "61088 13 2 C74BB842D2CFFB71AB7EB1984D560B676479B4EC3FCCD09E8649EC2E6FA1AD78"
+        ],
+        "A": [
+          "162.159.143.30",
+          "172.66.3.26"
+        ],
+        "CNAME": [
+          "custom-domains.chatgpt.site."
+        ]
+      },
+      "wwwAddressAD": false,
+      "providerAddress": "unsigned answer"
+    },
+    {
+      "name": "cawmmunity.tech.",
+      "resolver": "1.1.1.1",
+      "validated": {
+        "DS": [
+          "40589 13 2 A6F9B378C86F6095B44776C648558F5EF8DE446DF89954F74D89CED4205DCE03"
+        ],
+        "A": [
+          "162.159.143.30",
+          "172.66.3.26"
+        ],
+        "CNAME": [
+          "custom-domains.chatgpt.site."
+        ]
+      },
+      "wwwAddressAD": false,
+      "providerAddress": "unsigned answer"
+    },
+    {
+      "name": "cawmmunity.tech.",
+      "resolver": "8.8.8.8",
+      "validated": {
+        "DS": [
+          "40589 13 2 A6F9B378C86F6095B44776C648558F5EF8DE446DF89954F74D89CED4205DCE03"
+        ],
+        "A": [
+          "162.159.143.30",
+          "172.66.3.26"
+        ],
+        "CNAME": [
+          "custom-domains.chatgpt.site."
+        ]
+      },
+      "wwwAddressAD": false,
+      "providerAddress": "unsigned answer"
+    },
+    {
+      "name": "cawmmunity.tech.",
+      "resolver": "9.9.9.9",
+      "validated": {
+        "DS": [
+          "40589 13 2 A6F9B378C86F6095B44776C648558F5EF8DE446DF89954F74D89CED4205DCE03"
+        ],
+        "A": [
+          "162.159.143.30",
+          "172.66.3.26"
+        ],
+        "CNAME": [
+          "custom-domains.chatgpt.site."
+        ]
+      },
+      "wwwAddressAD": false,
+      "providerAddress": "unsigned answer"
+    }
+  ],
+  "ended": "2026-12-28T05:22:05+00:00",
+  "directValidated": 18,
+  "complete": true
+}

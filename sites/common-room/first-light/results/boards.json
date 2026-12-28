@@ -1,0 +1,223 @@
+{
+  "checked": "2026-12-28T05:25:35.586Z",
+  "revision": "69fa59b491cf501174cd34b87a7d353e3e41c4af",
+  "edition": "Reading 17.4.4 · First Light · 69fa59b491 · 2026-12-28",
+  "browser": "159.0.4402.78",
+  "language": "ja",
+  "page": "boards",
+  "topics": 29,
+  "chapters": 5,
+  "banner": 1,
+  "art": [
+    {
+      "name": "scene-vale10.webp",
+      "width": 1254,
+      "height": 402,
+      "sha256": "f5e1a644c3d5b663266887752cad8a494921b0ecdc92e338922bb249dc9d7418"
+    },
+    {
+      "name": "plate-vale-30.webp",
+      "width": 506,
+      "height": 156,
+      "sha256": "8ce0cc3e6adccca907b9144c9501f3c1bb2a7310236574fd8d031d16c3f14dab"
+    },
+    {
+      "name": "plate-vale-01.webp",
+      "width": 504,
+      "height": 162,
+      "sha256": "d1e38fc8c0c0351f37f502f32b6028b0e014916d58cb4cd2c74b63b24d85c51e"
+    },
+    {
+      "name": "plate-vale-02.webp",
+      "width": 498,
+      "height": 162,
+      "sha256": "a4a3f01f48922c83b77906b3173c42340681c166f5d59092ca260ad1294c07f0"
+    },
+    {
+      "name": "plate-vale-03.webp",
+      "width": 506,
+      "height": 162,
+      "sha256": "b115678769c9a5c28446630594353dfd089a7b96ff80986ce7021cac8b944e36"
+    },
+    {
+      "name": "plate-vale-04.webp",
+      "width": 504,
+      "height": 158,
+      "sha256": "953a0384cbae0e587a7739441645a3f00ce08812514040a387c8646aae373da4"
+    },
+    {
+      "name": "plate-vale-05.webp",
+      "width": 498,
+      "height": 158,
+      "sha256": "a140b6fc8b4a8635bc6fc51e129f8ca63093c4dacfef7925882f1705492c6b93"
+    },
+    {
+      "name": "plate-vale-06.webp",
+      "width": 506,
+      "height": 158,
+      "sha256": "9c43097837a3212e19a5acea0d52c53f869a4d219b826b599e5c6ad441366eb1"
+    },
+    {
+      "name": "plate-vale-31.webp",
+      "width": 504,
+      "height": 156,
+      "sha256": "0f0ff0692cd3e278593587039a8c32c73a7487f7a0b1f69f54531e4bb4f27d07"
+    },
+    {
+      "name": "plate-vale-07.webp",
+      "width": 504,
+      "height": 158,
+      "sha256": "3a86c4747d8fa32e2d18e0677bfc28de0042bda42bb07bbe0c50cea3eb34383e"
+    },
+    {
+      "name": "plate-vale-08.webp",
+      "width": 498,
+      "height": 158,
+      "sha256": "f014b6e759869c01b63db597568a4fc94585db6ac4912acd60c689d63941d57f"
+    },
+    {
+      "name": "plate-vale-09.webp",
+      "width": 506,
+      "height": 158,
+      "sha256": "a90fb11651d283bf843b67a4223a4d52bc3fd035b9a7db4446c4bd928507b4c8"
+    },
+    {
+      "name": "plate-vale-10.webp",
+      "width": 504,
+      "height": 156,
+      "sha256": "a5f3b9dc987ec0f62dee9037d5b00aeedcda26179ac6b7562695ee36768dcf35"
+    },
+    {
+      "name": "plate-vale-11.webp",
+      "width": 498,
+      "height": 156,
+      "sha256": "a8bcf71d342416f884a0992fdac9374439f8b462f11077c9d0098305c4f3dbfe"
+    },
+    {
+      "name": "plate-vale-32.webp",
+      "width": 498,
+      "height": 156,
+      "sha256": "506b36b1d6b93c3a6db05e039d4f31bdf33e242aa8bb908fe23b38ed8eabc46c"
+    },
+    {
+      "name": "plate-vale-12.webp",
+      "width": 506,
+      "height": 156,
+      "sha256": "3c44d8fed23423d4202179a134cfea121e3b88c35bccd1aa3ea3437455aaac19"
+    },
+    {
+      "name": "plate-vale-13.webp",
+      "width": 504,
+      "height": 158,
+      "sha256": "d0bc17a4da601ec534d49c78113d8f5fc2c0520a351fbab002aa583cab8dfdb1"
+    },
+    {
+      "name": "plate-vale-14.webp",
+      "width": 498,
+      "height": 158,
+      "sha256": "e01dc7657e8be24c65b9984d73e6c66a0c0d9542c965a87d61076157d0b31173"
+    },
+    {
+      "name": "plate-vale-15.webp",
+      "width": 506,
+      "height": 158,
+      "sha256": "5099538b4f488af9bcb4761897e18911c162a79b14959141d5e0bf7ecb15e5fc"
+    },
+    {
+      "name": "plate-vale-16.webp",
+      "width": 504,
+      "height": 166,
+      "sha256": "881041712ecffdbb3155a0faca7dc6891cbad29e6ebfbaf3b10c763cfd23c669"
+    },
+    {
+      "name": "plate-vale-17.webp",
+      "width": 498,
+      "height": 166,
+      "sha256": "89e2c0dd6c6735c247d128771caec4f44ae980bf3177f981f6e530c181498927"
+    },
+    {
+      "name": "plate-vale-18.webp",
+      "width": 506,
+      "height": 166,
+      "sha256": "0faf2bcf0da979f7e14ac004375a70a01e55feeb595120b30cfebc2c1d5f4d34"
+    },
+    {
+      "name": "plate-vale-33.webp",
+      "width": 506,
+      "height": 156,
+      "sha256": "f0936ef906997e3c3589a6c811a5d167c726b42f8381a06aaacccaefaec02d3a"
+    },
+    {
+      "name": "plate-vale-19.webp",
+      "width": 504,
+      "height": 162,
+      "sha256": "b80a1cd1ef32eddc49e443bce1c09a179e1ed6cc2f3162dd1426d8c196002ce0"
+    },
+    {
+      "name": "plate-vale-20.webp",
+      "width": 498,
+      "height": 162,
+      "sha256": "0ce993f6028fdc3fc47eafd64c0aebaf662417bbf1c7416c53eb4e6f18afc4ed"
+    },
+    {
+      "name": "plate-vale-21.webp",
+      "width": 506,
+      "height": 162,
+      "sha256": "ac4b3b0cd309f8bfc5e23f591e20426169fcc4d98656ecb328cc6349506c2257"
+    },
+    {
+      "name": "plate-vale-22.webp",
+      "width": 504,
+      "height": 158,
+      "sha256": "12a269d9d1b5ec21f8069a3412d8b380cf9af6df8612ff71c810c7521b7e2727"
+    },
+    {
+      "name": "plate-vale-23.webp",
+      "width": 498,
+      "height": 158,
+      "sha256": "5c76b79a78695fb13cdf7ce7ac465eeaffaae49224d5e3ccbd05e11f3f3f171d"
+    },
+    {
+      "name": "plate-vale-24.webp",
+      "width": 506,
+      "height": 158,
+      "sha256": "4e6392f2c21799528839f9c2cd5e0f226644d0950561bae5984f7e41f57b0f8f"
+    },
+    {
+      "name": "plate-vale-25.webp",
+      "width": 504,
+      "height": 158,
+      "sha256": "3ca39b573b2128424cbcb4851efc85301d4d723e6918a78e54acf51857e3c3c9"
+    },
+    {
+      "name": "plate-vale-34.webp",
+      "width": 504,
+      "height": 166,
+      "sha256": "2fd47f4ad06ad7635b7ce14af0d409ffedcc798546bd43dd58a84f7a6e1230dc"
+    },
+    {
+      "name": "plate-vale-26.webp",
+      "width": 498,
+      "height": 158,
+      "sha256": "5ed7aaba1c433906eb20315f509407ec1ef805a037a6538e6f043f5cfb8c19bb"
+    },
+    {
+      "name": "plate-vale-27.webp",
+      "width": 506,
+      "height": 158,
+      "sha256": "62065415c9de11c6d0dd46facdf740597a343ecb801fb2fe44481d42d584f4c6"
+    },
+    {
+      "name": "plate-vale-28.webp",
+      "width": 504,
+      "height": 156,
+      "sha256": "2c0ef7d5d728200b81fd6bb70888594d0547456c1dac841225a6d4e42a026c1d"
+    },
+    {
+      "name": "plate-vale-29.webp",
+      "width": 498,
+      "height": 156,
+      "sha256": "8ec35d1128ea823fdc9c1f21d90a20226dc8d927edeb6a8d53ac2956b291a7c9"
+    }
+  ]
+}
