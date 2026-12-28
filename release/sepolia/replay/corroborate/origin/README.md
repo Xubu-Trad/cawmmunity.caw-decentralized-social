@@ -1,5 +1,7 @@
 # A second way to find the starting checkpoint
 
+[Check your retained starting point through a committee change](ENTRY-CROSSING.md). The offline example compares the original inputs with two full public responses. The example operator records are fictional. Outside authentication and separately held archives remain open.
+
 [Reopen the observer's original bootstrap before the archive](STANDING.md). Three signed observations and two later historical state proofs are required in this stricter mode. The operator test and current starting trust remain open.
 
 [Compare a separately retained outside history](OUTSIDE.md). Check both block and state roots from before the cutoff through the new reservation. Every extra observation can stop the comparison. External capture is open.
