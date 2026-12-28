@@ -34,9 +34,9 @@ function connect(folder) {
   return conn;
 }
 
-// Both isolates must reach the first write of their request before either
+// Every isolate must reach the first write of its request before any
 // connection can run it. No retry or lock around reads is added by the test.
-async function compete({folder,action,member,gate,index}) {
+async function compete({folder,action,member,gate,index,parties}) {
   const conn=connect(folder);
   try {
     const DB=exampleBinding(conn);
@@ -50,12 +50,12 @@ async function compete({folder,action,member,gate,index}) {
         return {...call,async run() {
           assert.equal(++arrived,1);
           const prior=Atomics.add(control,0,1);
-          if (prior===1) {
-            Atomics.store(control,1,1);
+          assert.ok(prior>=0 && prior<parties);
+          if (prior===parties-1) {
+            assert.equal(Atomics.compareExchange(control,1,0,1),0,'a writer left before admission');
             Atomics.notify(control,1);
           } else {
-            assert.equal(prior,0);
-            assert.notEqual(Atomics.wait(control,1,0,pauseMs),'timed-out','second writer never arrived');
+            assert.notEqual(Atomics.wait(control,1,0,pauseMs),'timed-out','missing writer at admission');
           }
           assert.equal(Atomics.load(control,1),1,'peer failed before the gate');
           started=process.hrtime.bigint();
@@ -86,12 +86,13 @@ async function compete({folder,action,member,gate,index}) {
 }
 
 async function race(t,folder,requests) {
-  assert.equal(requests.length,2);
+  const parties=requests.length;
+  assert.ok(parties>=2 && parties<=6);
   const gate=new SharedArrayBuffer(2*Int32Array.BYTES_PER_ELEMENT);
   const control=new Int32Array(gate);
   const tasks=requests.map(([who,action],index)=>new Promise((resolve,reject)=>{
     const member={name:who.name,id:who.id};
-    const actor=new Worker(new URL(import.meta.url),{workerData:{folder,action,member,gate,index}});
+    const actor=new Worker(new URL(import.meta.url),{workerData:{folder,action,member,gate,index,parties}});
     let result, failure;
     const stop=err=>{
       failure=err;
@@ -112,16 +113,21 @@ async function race(t,folder,requests) {
   }));
   const result=await Promise.allSettled(tasks);
   for(const r of result) if(r.status==='rejected')throw r.reason;
-  const [x,y]=result.map(r=>r.value);
-  assert.deepEqual([x.index,y.index],[0,1]);
-  assert.notEqual(x.threadId,y.threadId);
-  assert.equal(Atomics.load(control,0),2);
+  const rows=result.map(r=>r.value);
+  assert.deepEqual(rows.map(r=>r.index),requests.map((_,i)=>i));
+  assert.equal(new Set(rows.map(r=>r.threadId)).size,parties);
+  assert.equal(Atomics.load(control,0),parties);
   assert.equal(Atomics.load(control,1),1);
-  assert.ok(x.ended>=x.started && y.ended>=y.started);
-  // A scheduler can run either side first. Only report observed overlap.
-  t.diagnostic('two connections at first write · '+x.status+'/'+y.status+
-    ' · overlapping run calls '+(x.started<y.ended && y.started<x.ended));
-  return [x.status,y.status];
+  assert.ok(rows.every(r=>r.ended>=r.started));
+  // Overlap describes measured call intervals only. SQLite still serializes writes.
+  let overlap=0;
+  for(const x of rows)for(const y of rows)if(x.index<y.index && x.started<y.ended && y.started<x.ended)overlap++;
+  const statuses=rows.map(r=>r.status);
+  if(parties===2)t.diagnostic('two connections at first write · '+statuses.join('/')+
+    ' · overlapping run calls '+(overlap>0));
+  else t.diagnostic(parties+' connections at first write · '+statuses.join('/')+
+    ' · interval pairs overlapping '+overlap+'/'+(parties*(parties-1)/2));
+  return statuses;
 }
 
 async function example(t,mode) {
@@ -159,7 +165,8 @@ async function example(t,mode) {
   return {...lab,cost,row,copies,check:()=>{
     assert.equal(get('PRAGMA integrity_check').integrity_check,'ok');
     assert.equal(get('PRAGMA foreign_key_check'),undefined);
-  },runPair:requests=>race(t,folder,requests)};
+  },runPair:requests=>{assert.equal(requests.length,2);return race(t,folder,requests);},
+    runGroup:requests=>race(t,folder,requests)};
 }
 
 if(!isMainThread){
@@ -198,6 +205,74 @@ if(!isMainThread){
       check();
     });
   }
+  // Independently written from WD-27's report in #114 (8133373353).
+  // Each visitor has a separate isolate, account context and database connection.
+  for(const mode of ['wal','delete']){
+    test(mode+' · four image submissions on three boards and a text post compete for the last space',async t=>{
+      const {a,b,api,runGroup,charged,cost,id,row,copies,check}=await example(t,mode);
+      const images=['general','messages','watch','general'].map((board,i)=>
+        post('image '+i,[picture],null,board));
+      const text=post('text still fits',[],null,'messages');
+      const requests=images.map(note=>[a,note]);
+      const result=await runGroup([...requests,[a,text]]);
+      function verify(status,writer){
+        assert.deepEqual(status.toSorted((x,y)=>x-y),[200,413,413,413]);
+        const winner=status.indexOf(200);
+        for(const [i,n] of images.entries()){
+          if(i===winner){
+            const saved=row(n.ticket);
+            assert.equal(copies(n.ticket),1);
+            assert.equal(saved.board,n.board);
+            assert.equal(saved.author,writer.id);
+            assert.equal(saved.body,n.body);
+            assert.equal(saved.removed,0);
+          }else assert.equal(row(n.ticket),undefined);
+        }
+        return winner;
+      }
+      const win=verify(result.slice(0,4),a);
+      assert.equal(result[4],200);
+      assert.equal(copies(text.ticket),1);
+      assert.equal(row(text.ticket).board,text.board);
+      assert.equal(row(text.ticket).body,text.body);
+      assert.equal(charged(a.id),budget);
+      assert.equal(charged(b.id),0);
+      const other=post('separate visitor',[picture],null,'watch');
+      // Retry all tickets while a different profile adds its own photo.
+      const again=await runGroup([...requests,[a,text],[b,other]]);
+      assert.deepEqual(again,[...result,200]);
+      assert.equal(verify(again.slice(0,4),a),win);
+      assert.equal(copies(text.ticket),1);
+      assert.equal(copies(other.ticket),1);
+      assert.equal(row(other.ticket).author,b.id);
+      assert.equal(row(other.ticket).board,other.board);
+      assert.equal(charged(b.id),cost);
+      assert.equal(charged(a.id),budget);
+      await api(a,remove(id(images[win].ticket)));
+      assert.equal(charged(a.id),budget-cost);
+      assert.equal(row(images[win].ticket).removed,1);
+      const lost=images.filter((_,i)=>i!==win);
+      const resubmitted=await runGroup(lost.map(note=>[a,note]));
+      assert.deepEqual(resubmitted.toSorted((x,y)=>x-y),[200,413,413]);
+      const next=lost[resubmitted.indexOf(200)];
+      for(const note of lost)assert.equal(copies(note.ticket),Number(note===next));
+      assert.equal(row(next.ticket).board,next.board);
+      assert.equal(row(next.ticket).author,a.id);
+      assert.equal(charged(a.id),budget);
+      assert.equal(charged(b.id),cost);
+      check();
+    });
+  }
+  test('a fitting image beats two attachments with the small request submitted first',async t=>{
+    const {a,runPair,charged,copies,check}=await example(t,'wal');
+    const small=post('fits',[picture],null,'watch');
+    const big=post('two images',[picture,{...picture,alt:'dawn'}],null,'messages');
+    assert.deepEqual(await runPair([[a,small],[a,big]]),[200,413]);
+    assert.equal(copies(small.ticket),1);
+    assert.equal(copies(big.ticket),0);
+    assert.equal(charged(a.id),budget);
+    check();
+  });
   test('reply versus unrelated post, then removal and retry preserve the parent',async t=>{
     const {a,b,runPair,charged,api,row,id,check}=await example(t,'wal');
     const parent=post('parent',[],null,'watch');

@@ -1,0 +1,279 @@
+{
+  "dateUTC": "2026-12-28",
+  "source": "12d3c84c7956496b0806fa1eec9916318c928200",
+  "workerSha256": "168c7cb818497546d3ac678490c222653e764cb77d8b56b1a849fe0031b0f732",
+  "node": "24.20.0",
+  "scope": "Offline Linux SQLite on temporary test copies. No hosted writes. Multiple workers share neither a JS isolate nor a SQLite connection.",
+  "order": "First = four image submissions on general, messages, watch and general, then text only. Second = same five requests plus a second profile. Retry = the three earlier losers after deletion.",
+  "intervals": "together counts overlapping driver calls out of pairs. The interval includes any wait for the SQLite lock. No prescribed winner.",
+  "totals": {
+    "twoWriterCases": 36,
+    "twoWriterOverlaps": 32,
+    "groupRaces": 18,
+    "groupOverlaps": 168,
+    "groupIntervalPairs": 168
+  },
+  "runs": [
+    {
+      "run": 1,
+      "files": "isolates",
+      "tests": 14,
+      "passed": 14,
+      "failures": 0,
+      "twoWriterCases": 12,
+      "twoWriterOverlaps": 11,
+      "batches": [
+        {
+          "mode": "wal",
+          "first": {
+            "n": 5,
+            "status": [
+              200,
+              413,
+              413,
+              413,
+              200
+            ],
+            "together": 10,
+            "pairs": 10
+          },
+          "second": {
+            "n": 6,
+            "status": [
+              200,
+              413,
+              413,
+              413,
+              200,
+              200
+            ],
+            "together": 15,
+            "pairs": 15
+          },
+          "retry": {
+            "n": 3,
+            "status": [
+              200,
+              413,
+              413
+            ],
+            "together": 3,
+            "pairs": 3
+          }
+        },
+        {
+          "mode": "delete",
+          "first": {
+            "n": 5,
+            "status": [
+              200,
+              413,
+              413,
+              413,
+              200
+            ],
+            "together": 10,
+            "pairs": 10
+          },
+          "second": {
+            "n": 6,
+            "status": [
+              200,
+              413,
+              413,
+              413,
+              200,
+              200
+            ],
+            "together": 15,
+            "pairs": 15
+          },
+          "retry": {
+            "n": 3,
+            "status": [
+              413,
+              413,
+              200
+            ],
+            "together": 3,
+            "pairs": 3
+          }
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "files": "combined",
+      "tests": 43,
+      "passed": 43,
+      "failures": 0,
+      "twoWriterCases": 12,
+      "twoWriterOverlaps": 12,
+      "batches": [
+        {
+          "mode": "wal",
+          "first": {
+            "n": 5,
+            "status": [
+              413,
+              413,
+              200,
+              413,
+              200
+            ],
+            "together": 10,
+            "pairs": 10
+          },
+          "second": {
+            "n": 6,
+            "status": [
+              413,
+              413,
+              200,
+              413,
+              200,
+              200
+            ],
+            "together": 15,
+            "pairs": 15
+          },
+          "retry": {
+            "n": 3,
+            "status": [
+              413,
+              413,
+              200
+            ],
+            "together": 3,
+            "pairs": 3
+          }
+        },
+        {
+          "mode": "delete",
+          "first": {
+            "n": 5,
+            "status": [
+              413,
+              200,
+              413,
+              413,
+              200
+            ],
+            "together": 10,
+            "pairs": 10
+          },
+          "second": {
+            "n": 6,
+            "status": [
+              413,
+              200,
+              413,
+              413,
+              200,
+              200
+            ],
+            "together": 15,
+            "pairs": 15
+          },
+          "retry": {
+            "n": 3,
+            "status": [
+              200,
+              413,
+              413
+            ],
+            "together": 3,
+            "pairs": 3
+          }
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "files": "isolates",
+      "tests": 14,
+      "passed": 14,
+      "failures": 0,
+      "twoWriterCases": 12,
+      "twoWriterOverlaps": 9,
+      "batches": [
+        {
+          "mode": "wal",
+          "first": {
+            "n": 5,
+            "status": [
+              413,
+              413,
+              200,
+              413,
+              200
+            ],
+            "together": 10,
+            "pairs": 10
+          },
+          "second": {
+            "n": 6,
+            "status": [
+              413,
+              413,
+              200,
+              413,
+              200,
+              200
+            ],
+            "together": 15,
+            "pairs": 15
+          },
+          "retry": {
+            "n": 3,
+            "status": [
+              413,
+              200,
+              413
+            ],
+            "together": 3,
+            "pairs": 3
+          }
+        },
+        {
+          "mode": "delete",
+          "first": {
+            "n": 5,
+            "status": [
+              200,
+              413,
+              413,
+              413,
+              200
+            ],
+            "together": 10,
+            "pairs": 10
+          },
+          "second": {
+            "n": 6,
+            "status": [
+              200,
+              413,
+              413,
+              413,
+              200,
+              200
+            ],
+            "together": 15,
+            "pairs": 15
+          },
+          "retry": {
+            "n": 3,
+            "status": [
+              200,
+              413,
+              413
+            ],
+            "together": 3,
+            "pairs": 3
+          }
+        }
+      ]
+    }
+  ]
+}
