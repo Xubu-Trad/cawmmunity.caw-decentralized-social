@@ -196,6 +196,12 @@ html body[data-entrance] #gate.wrap .preferences #plain-toggle[aria-pressed=true
     inset-inline-start:26px;top:8px;width:8px;height:4px;
   }
 }
+/* Cinzel draws its lowercase letters as capitals. Keep the original
+   mixed-case typeface for the lowercase public wordmark in both views. */
+html body[data-entrance=tech] header#gate.wrap a.brand[href],
+html body[data-entrance=tech] header#gate.wrap a.brand[href] span{
+  font-family:Lora,Georgia,serif;font-variant:normal;text-transform:none;
+}
 @media (max-width:390px){
   html[data-reading] body[data-entrance] #gate.wrap{column-gap:3px}
 }

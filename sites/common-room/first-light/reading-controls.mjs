@@ -1,8 +1,13 @@
 // Check the real language names on both sides of the Plain switch.
 // This uses the local pair only. Results contain geometry and language codes.
 import assert from 'node:assert/strict';
+import {checkWordmark} from './wayfinding.mjs';
 
-const controls=async p=>p.evaluate(async()=>{
+const controls=async p=>{
+  await checkWordmark(p);
+  return measure(p);
+};
+const measure=p=>p.evaluate(async()=>{
   await document.fonts.ready;
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   const boxes=[];

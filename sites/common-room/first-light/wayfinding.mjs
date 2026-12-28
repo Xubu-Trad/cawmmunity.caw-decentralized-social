@@ -7,6 +7,22 @@ const settle=p=>p.evaluate(async()=>{
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
 });
 
+// The text alone is insufficient. An all-capitals face can render it
+// incorrectly while the DOM text, tap target and header layout still pass.
+export async function checkWordmark(p){
+  const label=await p.evaluate(()=>{
+    if(document.body.dataset.entrance!=='tech')return null;
+    const a=document.querySelector('#gate .brand');
+    const faces=[a,a.querySelector('span')].map(node=>{
+      const s=getComputedStyle(node);
+      return [s.fontFamily.split(',')[0].replace(/["']/g,'').trim(),s.fontVariantCaps,s.textTransform];
+    });
+    return {name:a.textContent.trim(),faces};
+  });
+  if(label)assert.deepEqual(label,{name:'cawmmunity.tech',
+    faces:[['Lora','normal','none'],['Lora','normal','none']]},'Keep the lowercase public wordmark');
+}
+
 export async function readingControl({p,room,snap,name,checks}) {
   const plain=p.locator('#plain-toggle');
   const look=await p.evaluate(()=>cawLanguage.message('seal.plain'));
@@ -14,6 +30,7 @@ export async function readingControl({p,room,snap,name,checks}) {
     await p.waitForFunction(v=>(document.documentElement.dataset.reading||'art')===v,value);
     await settle(p);
     await room(p);
+    await checkWordmark(p);
     assert.equal(await plain.getAttribute('aria-pressed'),String(value!=='art'));
     assert.equal(await plain.textContent(),look);
     assert.equal(await p.locator('.theme-picker #paper-mode').inputValue(),value);
