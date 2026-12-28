@@ -45,3 +45,30 @@ node visit-results.mjs "$PAIR" return-chromium return-webkit return-firefox
 ```
 
 For a single screen the optional final width argument selects 390, 820, 1440 or 360. Give the collector the corresponding directories exactly once. The fixture uses invented identities, an in-memory database, and a simulated translator with a denied first request. Only the local composer test makes two posts per screen. Public checks use signed-out GETs. Physical devices, actual account changes, successful native model downloads and the original provider failure require separate evidence.
+
+## Release check · 28 December 2026 UTC
+
+Website source [165e6efe43](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/165e6efe43d56bc93b6ae840499bee4947b3dd2c). Reading 17.4.6. Both projects retained their public audience, hosted identity configuration and data bindings. The guide was checked before the Journal. To roll back, use the previous version for that project. Leave Journal data intact.
+
+| Project | Live version | Deployment UTC | Sites source | Previous |
+|---|---:|---|---|---:|
+| [cawmmunity.codes](https://cawmmunity.codes/#changes) | 50 | 2026-12-28T15:26:26.523956+00:00 | `847850741e4d6f3d7a8137fd373cd9ae75884e1a` | 49 |
+| [cawmmunity.tech](https://cawmmunity.tech/#changes) | 46 | 2026-12-28T15:40:03.504395+00:00 | `f3678c6cb07a317afb3306d79245ed75fa96aaa6` | 45 |
+
+During rollout the guide first returned three files whose hashes did not match. The Journal briefly continued to identify itself as Reading 17.4.5, including in a new browser. We repeated the public reads without a cache-busting URL. The Journal returned 17.4.6 by 15:40:59 UTC. The tests below used the corrected responses.
+
+Each site returned the expected edition and all 39 tested public assets, including 28 language files. The public browser runs used fresh signed-out profiles and GET requests.
+
+| Browser engine | Version | Views per site | Frame checks per site |
+|---|---|---:|---:|
+| chromium | 159.0.4402.78 | 4 | 8 |
+| firefox | 146.0.1 | 4 | 8 |
+| webkit | 26.0 | 6 | 6 |
+
+**Public Japanese feedback.** In Edge 159.0.4402.78 the previous release displayed Japanese at both 390 and 1440 pixels even with English selected, automatic translation enabled, and a browser translation API present. After deployment, each of the three engines displayed the English title and all five body sections on both sizes. The original, Japanese → English switching, manual translation with the preference left off, and the support link were checked separately. This uses local text handling. These six reads provide no evidence of a native translation model download or general coverage of Japanese.
+
+**Local tests.** 57 tests passed. With 12 browser and viewport combinations the private session suite checked two fictional accounts, a separate guest, a changed provider and on-device translation. The three narrow runs also checked cancellation, sign-out, an expired hint, an invalid or absent response, and a normal navigation. The 24 simulated posts existed only in temporary local databases. A repeated run in place of a different browser was rejected. The long-thread suite covered 12 layouts. The largest recorded scroll change was 0 px.
+
+The Linux browser checks first hit host memory limits and timeouts. We tried a longer wait to diagnose a second browser stall, then reran the checks within the original timeouts and a separate memory limit for the browser processes. The five-minute return window and the release files were unchanged. Phone widths and WebKit GTK do not verify physical iOS, Safari, real security keys or the hosted login failure. No production member operation was exercised. A help reference still belongs with the provider in private.
+
+This website check adds no independent custody, public signing, funding, or testnet deployment. The [single recovery thread](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) remains the reference for that work.
