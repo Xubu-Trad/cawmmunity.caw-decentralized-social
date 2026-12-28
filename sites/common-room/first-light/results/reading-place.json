@@ -1,0 +1,524 @@
+{
+  "reading": "Reading 17.4.3 · First Light · 12d3c84c79 · 2026-12-28",
+  "revision": "12d3c84c7956496b0806fa1eec9916318c928200",
+  "deployments": [
+    {
+      "domain": "cawmmunity.codes",
+      "version": 47,
+      "hosted": "0fc7d199f09c22109731dda8165b86959745b2e8",
+      "previous": 46,
+      "previousSource": "b73d40bbc927d4220d0e77588c12d516f90fe34b",
+      "published": "2026-12-28T02:01:56.059681+00:00",
+      "deployment": "succeeded",
+      "access": "public",
+      "verified": true,
+      "assets": 34,
+      "html": [
+        {
+          "path": "/",
+          "reading": "Reading 17.4.3 · First Light · 12d3c84c79 · 2026-12-28",
+          "samePageBytes": false,
+          "inlineAdded": 1,
+          "challengeMarkers": 1,
+          "providerPaths": 0,
+          "sameScriptSources": true,
+          "samePagePolicy": true,
+          "hsts": "max-age=86400"
+        }
+      ],
+      "worker": "a748b91e8f1b8540ab618f39cfc30458f12030f5709eae428b66d4e2a40cd224",
+      "workerBytes": 33235406,
+      "publicFiles": 924,
+      "changed": [
+        "first-light.css",
+        "i18n.js",
+        "index.html",
+        "tech.html"
+      ],
+      "illustrations": 829,
+      "hostingConfigurationUnchanged": true,
+      "externalResources": [
+        {
+          "name": "i18n.js",
+          "media": "text/javascript",
+          "bytes": 140812,
+          "sha256": "8bc4b919718f24ecd5feac857430350b06626c3757a743dfbb01c4d23933b01d"
+        },
+        {
+          "name": "first-light.css",
+          "media": "text/css",
+          "bytes": 7459,
+          "sha256": "ff2a5c94c416018d860009dd87f805fe856cd22f6c4124214ef71c0fda9ec99f"
+        },
+        {
+          "name": "room.js",
+          "media": "text/javascript",
+          "bytes": 25096,
+          "sha256": "9d9e350f7887846fecbaf7c7708463479d6433dae43f79e1cff3c6055c1175d7"
+        },
+        {
+          "name": "i-journal.js",
+          "media": "text/javascript",
+          "bytes": 16278,
+          "sha256": "14374b7ebd231981dfb0be80a8a4a39d7ec81ae637bfa94a9e37029ff701b093"
+        },
+        {
+          "name": "i-social.js",
+          "media": "text/javascript",
+          "bytes": 96408,
+          "sha256": "d8ca8f51e15d1e487f388f7adf33bee163481c12f9a3deb36836237e0467041b"
+        },
+        {
+          "name": "edition.js",
+          "media": "text/javascript",
+          "bytes": 6963,
+          "sha256": "bdf9af2061d71f73b48cfed2514cf4032ed4a70627dba91f22d46c0d1f29678a"
+        },
+        {
+          "name": "words-ar-a018e9b4ebcdf1c2.json",
+          "media": "application/json",
+          "bytes": 54506,
+          "sha256": "a018e9b4ebcdf1c2da1c1cae34ef8d666e815d6433c2458b7cd08d407030d3bf"
+        },
+        {
+          "name": "words-bn-593721100a1963ec.json",
+          "media": "application/json",
+          "bytes": 88869,
+          "sha256": "593721100a1963ec9b7e488ceef85d94e668d2a85e9d56a679c55250924dc32b"
+        },
+        {
+          "name": "words-de-756b13b73ad1b949.json",
+          "media": "application/json",
+          "bytes": 42714,
+          "sha256": "756b13b73ad1b949b17382bede67386d76c82896ccd4dcbbdd9b01610885c520"
+        },
+        {
+          "name": "words-el-a708c12a4e1658cc.json",
+          "media": "application/json",
+          "bytes": 75112,
+          "sha256": "a708c12a4e1658ccbdd502923f3afa3b4dc902fa96d8b8cc01143147a886d043"
+        },
+        {
+          "name": "words-es-dcf444835f9a3b16.json",
+          "media": "application/json",
+          "bytes": 41946,
+          "sha256": "dcf444835f9a3b166b6f50e17fbc915c89593afb4f91b81be2d5749b69aa57e1"
+        },
+        {
+          "name": "words-fa-65fdcf9cdf15707b.json",
+          "media": "application/json",
+          "bytes": 62134,
+          "sha256": "65fdcf9cdf15707b7c1faea02afa26fb392a24b693e4b999d708e13166eac242"
+        },
+        {
+          "name": "words-fil-442c6f762c549412.json",
+          "media": "application/json",
+          "bytes": 42534,
+          "sha256": "442c6f762c5494126cda3b49d66d154da9d0731559bdc81cfcfd30ce82434b3a"
+        },
+        {
+          "name": "words-fr-49312c28a391878b.json",
+          "media": "application/json",
+          "bytes": 44383,
+          "sha256": "49312c28a391878b264787eaa2907b3833b5b4cb723fb6fb825e0aeadbdafc47"
+        },
+        {
+          "name": "words-he-05950e4ce991ae3f.json",
+          "media": "application/json",
+          "bytes": 52254,
+          "sha256": "05950e4ce991ae3ffc96c27b92c50baef0cabe771612b32295ae33b7c99fd323"
+        },
+        {
+          "name": "words-hi-4a681f89b5f13110.json",
+          "media": "application/json",
+          "bytes": 88188,
+          "sha256": "4a681f89b5f13110eb75025a9954e5735ba43b648615a383a95c18754b609f8e"
+        },
+        {
+          "name": "words-id-259be532fd061254.json",
+          "media": "application/json",
+          "bytes": 37295,
+          "sha256": "259be532fd0612543efb380b1636d8a65836b9fc5c29482bd9c39b32764c16e9"
+        },
+        {
+          "name": "words-it-3057ab44400aaaf9.json",
+          "media": "application/json",
+          "bytes": 40954,
+          "sha256": "3057ab44400aaaf913f1c594c0fb149e348ab8166be82b0343b51c5537fdc22d"
+        },
+        {
+          "name": "words-ja-cf17dde5df970c61.json",
+          "media": "application/json",
+          "bytes": 48962,
+          "sha256": "cf17dde5df970c6187a84982bde493fa4df4dc9a2752b26e97dd20442d73094d"
+        },
+        {
+          "name": "words-ko-77f3dff4750637e2.json",
+          "media": "application/json",
+          "bytes": 44387,
+          "sha256": "77f3dff4750637e2d0cc62990e2005c5f0bba5430cfd5e0c9858d91f9d477eb5"
+        },
+        {
+          "name": "words-ms-4e0db173eb0859cc.json",
+          "media": "application/json",
+          "bytes": 38797,
+          "sha256": "4e0db173eb0859cc80bae1f1cdb94276a2810377029684e37393ec5ce687ff56"
+        },
+        {
+          "name": "words-nl-c9368b706c7fb0fe.json",
+          "media": "application/json",
+          "bytes": 40934,
+          "sha256": "c9368b706c7fb0fe877dc9e02bcc68d196dec2a90040f342c521f5a671571742"
+        },
+        {
+          "name": "words-pl-6044d06ee4ce8e61.json",
+          "media": "application/json",
+          "bytes": 39942,
+          "sha256": "6044d06ee4ce8e6120baef783109f87cad5f65430d266b43d94dc9180804e32e"
+        },
+        {
+          "name": "words-pt-aadbf0b08c5077d8.json",
+          "media": "application/json",
+          "bytes": 40953,
+          "sha256": "aadbf0b08c5077d86c0effa4b0f60d8a5ff1f09d56c21e70122f2cab1bee31a2"
+        },
+        {
+          "name": "words-ro-31b02372c9aefb93.json",
+          "media": "application/json",
+          "bytes": 42120,
+          "sha256": "31b02372c9aefb932cdf12e340e3f58d38195740a1b1ea3a834c64adcc46cfba"
+        },
+        {
+          "name": "words-ru-9d0faff748cac222.json",
+          "media": "application/json",
+          "bytes": 68783,
+          "sha256": "9d0faff748cac222d70f71adbb48fc383de81d6d60ed899f9b03f3a1137eb93e"
+        },
+        {
+          "name": "words-sw-e1bc50bb45bc511f.json",
+          "media": "application/json",
+          "bytes": 39854,
+          "sha256": "e1bc50bb45bc511fe256ca8535be931a107aef12c416d5185fef37906a15be45"
+        },
+        {
+          "name": "words-th-db10ca088b218f02.json",
+          "media": "application/json",
+          "bytes": 86658,
+          "sha256": "db10ca088b218f020126d1e8450856ec03904989306554b8fe52c638082dd4d9"
+        },
+        {
+          "name": "words-tr-14a1d02756e05bac.json",
+          "media": "application/json",
+          "bytes": 40796,
+          "sha256": "14a1d02756e05bace87eb11c5bd3a46b1488a1d2ae264fb8b11dcde469cd9ccb"
+        },
+        {
+          "name": "words-uk-5757b176daaf7d81.json",
+          "media": "application/json",
+          "bytes": 67801,
+          "sha256": "5757b176daaf7d81d48b2854a63faf9dfca36ee08f47ff60363b0aec9b22454f"
+        },
+        {
+          "name": "words-ur-cbb0c090bd733a29.json",
+          "media": "application/json",
+          "bytes": 61251,
+          "sha256": "cbb0c090bd733a293223c9aa27054ec7012821f94986f1a4677021378f167b04"
+        },
+        {
+          "name": "words-vi-cdc4394ba4314b4d.json",
+          "media": "application/json",
+          "bytes": 47272,
+          "sha256": "cdc4394ba4314b4d54ba5b1e44dfa0ae5ef5ff8e3eac237fa7238841e1493a41"
+        },
+        {
+          "name": "words-zh-hans-3fe9530ed7336ad4.json",
+          "media": "application/json",
+          "bytes": 33468,
+          "sha256": "3fe9530ed7336ad4056121ef4aaee6ae3a8068b224a47101500b8c8bb1f83329"
+        },
+        {
+          "name": "words-zh-hant-49f3fdb9a9f33b2d.json",
+          "media": "application/json",
+          "bytes": 34250,
+          "sha256": "49f3fdb9a9f33b2ddb88fdff7e8fb8bd9c4f96e11798c774c79d84ecc7e53523"
+        }
+      ]
+    },
+    {
+      "domain": "cawmmunity.tech",
+      "version": 43,
+      "hosted": "017bbfbe9a13df1d303b76b8a898afccc6810484",
+      "previous": 42,
+      "previousSource": "d92ed54ab3006329e18d421922f82c3fc5a7071f",
+      "published": "2026-12-28T02:09:45.736037+00:00",
+      "deployment": "succeeded",
+      "access": "public",
+      "verified": true,
+      "assets": 34,
+      "html": [
+        {
+          "path": "/",
+          "reading": "Reading 17.4.3 · First Light · 12d3c84c79 · 2026-12-28",
+          "samePageBytes": false,
+          "inlineAdded": 1,
+          "challengeMarkers": 1,
+          "providerPaths": 0,
+          "sameScriptSources": true,
+          "samePagePolicy": true,
+          "hsts": "max-age=86400"
+        }
+      ],
+      "worker": "168c7cb818497546d3ac678490c222653e764cb77d8b56b1a849fe0031b0f732",
+      "workerBytes": 33180925,
+      "publicFiles": 924,
+      "changed": [
+        "codes.html",
+        "first-light.css",
+        "i-social.js",
+        "i18n.js",
+        "index.html"
+      ],
+      "illustrations": 829,
+      "hostingConfigurationUnchanged": true,
+      "externalResources": [
+        {
+          "name": "i18n.js",
+          "media": "text/javascript",
+          "bytes": 140812,
+          "sha256": "8bc4b919718f24ecd5feac857430350b06626c3757a743dfbb01c4d23933b01d"
+        },
+        {
+          "name": "first-light.css",
+          "media": "text/css",
+          "bytes": 7459,
+          "sha256": "ff2a5c94c416018d860009dd87f805fe856cd22f6c4124214ef71c0fda9ec99f"
+        },
+        {
+          "name": "room.js",
+          "media": "text/javascript",
+          "bytes": 25096,
+          "sha256": "9d9e350f7887846fecbaf7c7708463479d6433dae43f79e1cff3c6055c1175d7"
+        },
+        {
+          "name": "i-journal.js",
+          "media": "text/javascript",
+          "bytes": 16278,
+          "sha256": "14374b7ebd231981dfb0be80a8a4a39d7ec81ae637bfa94a9e37029ff701b093"
+        },
+        {
+          "name": "i-social.js",
+          "media": "text/javascript",
+          "bytes": 96408,
+          "sha256": "d8ca8f51e15d1e487f388f7adf33bee163481c12f9a3deb36836237e0467041b"
+        },
+        {
+          "name": "edition.js",
+          "media": "text/javascript",
+          "bytes": 6963,
+          "sha256": "bdf9af2061d71f73b48cfed2514cf4032ed4a70627dba91f22d46c0d1f29678a"
+        },
+        {
+          "name": "words-ar-a018e9b4ebcdf1c2.json",
+          "media": "application/json",
+          "bytes": 54506,
+          "sha256": "a018e9b4ebcdf1c2da1c1cae34ef8d666e815d6433c2458b7cd08d407030d3bf"
+        },
+        {
+          "name": "words-bn-593721100a1963ec.json",
+          "media": "application/json",
+          "bytes": 88869,
+          "sha256": "593721100a1963ec9b7e488ceef85d94e668d2a85e9d56a679c55250924dc32b"
+        },
+        {
+          "name": "words-de-756b13b73ad1b949.json",
+          "media": "application/json",
+          "bytes": 42714,
+          "sha256": "756b13b73ad1b949b17382bede67386d76c82896ccd4dcbbdd9b01610885c520"
+        },
+        {
+          "name": "words-el-a708c12a4e1658cc.json",
+          "media": "application/json",
+          "bytes": 75112,
+          "sha256": "a708c12a4e1658ccbdd502923f3afa3b4dc902fa96d8b8cc01143147a886d043"
+        },
+        {
+          "name": "words-es-dcf444835f9a3b16.json",
+          "media": "application/json",
+          "bytes": 41946,
+          "sha256": "dcf444835f9a3b166b6f50e17fbc915c89593afb4f91b81be2d5749b69aa57e1"
+        },
+        {
+          "name": "words-fa-65fdcf9cdf15707b.json",
+          "media": "application/json",
+          "bytes": 62134,
+          "sha256": "65fdcf9cdf15707b7c1faea02afa26fb392a24b693e4b999d708e13166eac242"
+        },
+        {
+          "name": "words-fil-442c6f762c549412.json",
+          "media": "application/json",
+          "bytes": 42534,
+          "sha256": "442c6f762c5494126cda3b49d66d154da9d0731559bdc81cfcfd30ce82434b3a"
+        },
+        {
+          "name": "words-fr-49312c28a391878b.json",
+          "media": "application/json",
+          "bytes": 44383,
+          "sha256": "49312c28a391878b264787eaa2907b3833b5b4cb723fb6fb825e0aeadbdafc47"
+        },
+        {
+          "name": "words-he-05950e4ce991ae3f.json",
+          "media": "application/json",
+          "bytes": 52254,
+          "sha256": "05950e4ce991ae3ffc96c27b92c50baef0cabe771612b32295ae33b7c99fd323"
+        },
+        {
+          "name": "words-hi-4a681f89b5f13110.json",
+          "media": "application/json",
+          "bytes": 88188,
+          "sha256": "4a681f89b5f13110eb75025a9954e5735ba43b648615a383a95c18754b609f8e"
+        },
+        {
+          "name": "words-id-259be532fd061254.json",
+          "media": "application/json",
+          "bytes": 37295,
+          "sha256": "259be532fd0612543efb380b1636d8a65836b9fc5c29482bd9c39b32764c16e9"
+        },
+        {
+          "name": "words-it-3057ab44400aaaf9.json",
+          "media": "application/json",
+          "bytes": 40954,
+          "sha256": "3057ab44400aaaf913f1c594c0fb149e348ab8166be82b0343b51c5537fdc22d"
+        },
+        {
+          "name": "words-ja-cf17dde5df970c61.json",
+          "media": "application/json",
+          "bytes": 48962,
+          "sha256": "cf17dde5df970c6187a84982bde493fa4df4dc9a2752b26e97dd20442d73094d"
+        },
+        {
+          "name": "words-ko-77f3dff4750637e2.json",
+          "media": "application/json",
+          "bytes": 44387,
+          "sha256": "77f3dff4750637e2d0cc62990e2005c5f0bba5430cfd5e0c9858d91f9d477eb5"
+        },
+        {
+          "name": "words-ms-4e0db173eb0859cc.json",
+          "media": "application/json",
+          "bytes": 38797,
+          "sha256": "4e0db173eb0859cc80bae1f1cdb94276a2810377029684e37393ec5ce687ff56"
+        },
+        {
+          "name": "words-nl-c9368b706c7fb0fe.json",
+          "media": "application/json",
+          "bytes": 40934,
+          "sha256": "c9368b706c7fb0fe877dc9e02bcc68d196dec2a90040f342c521f5a671571742"
+        },
+        {
+          "name": "words-pl-6044d06ee4ce8e61.json",
+          "media": "application/json",
+          "bytes": 39942,
+          "sha256": "6044d06ee4ce8e6120baef783109f87cad5f65430d266b43d94dc9180804e32e"
+        },
+        {
+          "name": "words-pt-aadbf0b08c5077d8.json",
+          "media": "application/json",
+          "bytes": 40953,
+          "sha256": "aadbf0b08c5077d86c0effa4b0f60d8a5ff1f09d56c21e70122f2cab1bee31a2"
+        },
+        {
+          "name": "words-ro-31b02372c9aefb93.json",
+          "media": "application/json",
+          "bytes": 42120,
+          "sha256": "31b02372c9aefb932cdf12e340e3f58d38195740a1b1ea3a834c64adcc46cfba"
+        },
+        {
+          "name": "words-ru-9d0faff748cac222.json",
+          "media": "application/json",
+          "bytes": 68783,
+          "sha256": "9d0faff748cac222d70f71adbb48fc383de81d6d60ed899f9b03f3a1137eb93e"
+        },
+        {
+          "name": "words-sw-e1bc50bb45bc511f.json",
+          "media": "application/json",
+          "bytes": 39854,
+          "sha256": "e1bc50bb45bc511fe256ca8535be931a107aef12c416d5185fef37906a15be45"
+        },
+        {
+          "name": "words-th-db10ca088b218f02.json",
+          "media": "application/json",
+          "bytes": 86658,
+          "sha256": "db10ca088b218f020126d1e8450856ec03904989306554b8fe52c638082dd4d9"
+        },
+        {
+          "name": "words-tr-14a1d02756e05bac.json",
+          "media": "application/json",
+          "bytes": 40796,
+          "sha256": "14a1d02756e05bace87eb11c5bd3a46b1488a1d2ae264fb8b11dcde469cd9ccb"
+        },
+        {
+          "name": "words-uk-5757b176daaf7d81.json",
+          "media": "application/json",
+          "bytes": 67801,
+          "sha256": "5757b176daaf7d81d48b2854a63faf9dfca36ee08f47ff60363b0aec9b22454f"
+        },
+        {
+          "name": "words-ur-cbb0c090bd733a29.json",
+          "media": "application/json",
+          "bytes": 61251,
+          "sha256": "cbb0c090bd733a293223c9aa27054ec7012821f94986f1a4677021378f167b04"
+        },
+        {
+          "name": "words-vi-cdc4394ba4314b4d.json",
+          "media": "application/json",
+          "bytes": 47272,
+          "sha256": "cdc4394ba4314b4d54ba5b1e44dfa0ae5ef5ff8e3eac237fa7238841e1493a41"
+        },
+        {
+          "name": "words-zh-hans-3fe9530ed7336ad4.json",
+          "media": "application/json",
+          "bytes": 33468,
+          "sha256": "3fe9530ed7336ad4056121ef4aaee6ae3a8068b224a47101500b8c8bb1f83329"
+        },
+        {
+          "name": "words-zh-hant-49f3fdb9a9f33b2d.json",
+          "media": "application/json",
+          "bytes": 34250,
+          "sha256": "49f3fdb9a9f33b2ddb88fdff7e8fb8bd9c4f96e11798c774c79d84ecc7e53523"
+        }
+      ]
+    }
+  ],
+  "observed": {
+    "publicWrites": 0,
+    "signedOutProfileInvites": 12,
+    "localRows": 46,
+    "publicRows": 28,
+    "frames": 44,
+    "providerNote": "The delivered HTML included a script with Cloudflare challenge markers. All three browsers reported blocked inline code. External script lists and page policy matched. The markers alone cannot establish its origin.",
+    "databaseAndLanguageTests": 40,
+    "twoConnections": {
+      "pairs": 11,
+      "intervalsOverlapping": 10,
+      "environment": "Separate SQLite connections, disposable local copies. Overlap describes run intervals, not transactions executing at the same instant or remote D1."
+    },
+    "long": {
+      "screens": 12,
+      "maxScrollDrift": 0,
+      "writes": 156,
+      "confirmationsAttempted": 180,
+      "guestWrites": 0,
+      "fixtureOnly": true
+    }
+  },
+  "previousTrials": {
+    "mixedRelease": "The Guide only first reached Reading 17.4.2. On WebKit GTK the Japanese file loaded at 820 but the dialog stayed open. The Journal remained on 17.4.1 through verification of the replacement Guide.",
+    "mouseRepro": "In the modified 4473fd candidate, Firefox testing sent mousedown without pointerdown. Pressing before the delayed file arrived twice in each of two local pages reproduced an early preview or movement. All four delayed drag-away and confirmation pairs passed on the corrected local preview. This is one demonstrated route, not proof of the cause on the previous hosted Guide.",
+    "source": "4473fde7d5a41d87cd52aeae2fb17ab9f020bde9",
+    "timingTest": "bb58ada47e002795ff10c71dd0e9423780b1e8ee"
+  },
+  "limits": [
+    "No live account or post changes",
+    "No physical Safari or Android session",
+    "No independent custody, public protocol, signing or funds"
+  ]
+}

@@ -1,17 +1,42 @@
-# First Light · Reading 17.4.1
+# First Light · Reading 17.4.3
+
+[Journal](https://cawmmunity.tech/#journal) · [Guide](https://cawmmunity.codes/#changes) · [Exact source](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/12d3c84c7956496b0806fa1eec9916318c928200/sites/common-room/first-light) · [Repeat the checks](PLACE-TEST.md) · [Release record](results/reading-place.json)
+
+**28 December 2026 UTC.** In our test, liking reply 30 closed the reader and dropped replies 26–50 from view. Now the action checks the result in place. Loading an older page also leaves text you expanded on the first page open.
+
+| Public site | Version | UTC | Hosted source | Previous |
+| --- | --- | --- | --- | --- |
+| [cawmmunity.codes](https://cawmmunity.codes/#changes) | v47 | 02:01:56 | `0fc7d199f09c22109731dda8165b86959745b2e8` | v46 |
+| [cawmmunity.tech](https://cawmmunity.tech/#changes) | v43 | 02:09:45 | `017bbfbe9a13df1d303b76b8a898afccc6810484` | v42 |
+
+**First visit.** A language file can finish loading while someone holds the confirmation button. The label and page now wait for release so the button stays under the reader’s finger. Dragging away keeps the preview open without saving. [Repeat the delayed file check](first-press.mjs).
+
+The Guide reached v46, Reading 17.4.2, before the Journal. A signed-out Japanese test at tablet size in WebKit GTK left its language dialog open after the file arrived. The Journal stayed at v42. Local timing tests separately reproduced a moving button. The [first adjustment](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/4473fde7d5a41d87cd52aeae2fb17ab9f020bde9) caught pointer events. After [fixing the test’s route](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/bb58ada47e002795ff10c71dd0e9423780b1e8ee), Firefox sent a mouse press without a pointer event. The current source handles that case too. These cases explain why we changed the controls. We could not establish the exact cause of the earlier hosted timeout. The previous fully paired versions were Guide v45 and Journal v42, both 17.4.1.
+
+A failed confirmation offers a **Refresh** read without sending the action again. A different viewer or an unrelated board cannot confirm a change. If you remove a share from your profile or unfollow someone on Following, the filter still refreshes. The [reader code](reading-place.js) and [long conversation test](long-pages.mjs) show those boundaries.
+
+- **Local tests.** Three engines checked English at 390 and 1440, Japanese at 820 and Persian at 360 CSS pixels. The [12 long discussions](results/long-discussions.json) used 123 fictional entries per screen, including 56 replies and 50 board posts. They made 156 fictional writes and attempted 180 reads of individual results. The maximum measured scroll change was 0 CSS pixels. Signed-out writes were zero. All 40 offline tests passed. The 11 paired writes used two independent connections to a temporary SQLite database. The measured intervals overlapped in 10 cases. The ordinary local browser checks included returning to a draft, posting a captioned image, adding a reply, changing profiles, and rejecting missing or altered translations.
+- **Signed-out HTTPS.** [Browser results](results/reading-browsers.json) distinguish local writes from public reads. All 28 public browser cases used read-only requests. All 12 Journal profile checks invited the visitor to sign in. Each domain served all 28 expected language files plus the six other checked resources. 44 frame checks covered both sites. WebKit GTK used separate landscape and portrait views. Edge and Firefox resized during the visit. The delivered HTML included a script with Cloudflare challenge markers. All three browsers reported blocked inline code. External script lists and page policy matched. The markers alone cannot establish its origin.
+- **Limits.** These are browser checks at device sizes. We still need physical Safari and Android, separate real accounts and production concurrency evidence. No public posts, live identity checks, protocol activation, wallet requests or transfers were performed. Neither a website release nor the [separate local database tests](JOURNAL-WRITERS.md) can establish [independent recovery](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103).
+
+For a repeatable build, start from the [exact commit](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/12d3c84c7956496b0806fa1eec9916318c928200) and follow [PLACE-TEST.md](PLACE-TEST.md). Keep the original dates with any results. A repeat of the browser checks covers the pages served at the time of your visit.
+
+---
+
+## Earlier release · Reading 17.4.1 · 27 December
 
 [Developer guide](https://cawmmunity.codes/#changes) and [Journal](https://cawmmunity.tech/#changes) · [Source](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/8504cbfca8695bc3a5b8391503c22c3917ed0129/sites/common-room/first-light) · [Measurements](results/release.json) · [Night Gallery](../lanterns/README.md)
 
 Both sites served the patched version on 27 December 2026. The first [release](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/d8e1620d84055bf64cfcfdc19b9c3db3e7871afc) went live as guide v44 and Journal v41. A WebKit visitor who confirmed Persian after decoding but before the next repaint could fetch the same translation twice. The [deterministic test](languages.test.mjs) reproduced two requests with the earlier reader and one after the fix. The patch changed the reader, version stamps and their generated bundles. It kept all 829 WebP files on each domain, the two Journal migrations and existing access settings.
 
-| Public site | Live version | UTC | Hosted source | Rollback |
+| Public site | Version then | UTC | Hosted source | Rollback |
 | --- | --- | --- | --- | --- |
 | cawmmunity.codes | v45 | 22:51 | `b35f7452acc484a6dc98d6005193500e461a52b7` | v44 |
 | cawmmunity.tech | v42 | 22:53 | `d92ed54ab3006329e18d421922f82c3fc5a7071f` | v41 |
 
 These are hosted website changes. No protocol rules changed. The [archive exercise](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) still needs independently obtained ordinary history and a witnessed recovery. Public Sepolia remains blocked. Practice balances are fictional. The website has no wallet connection or signing.
 
-## Measurements
+### Measurements
 
 | Download with gzip | Guide | Journal |
 | --- | ---: | ---: |
@@ -23,7 +48,7 @@ These are observed response-body sizes for language files alone. Compression can
 
 All 14 notice and language tests, 9 disposable database tests and 29 local response checks passed. Edge 159, Firefox 146 and Linux WebKit 26 each ran the local scenarios and visited both public domains signed out. English used 390 and 1440 pixel widths, draft Japanese 820, and draft Persian 360. On both sites the first download test required zero extra catalogs for English and exactly one for each other selection. WebKit used separate landscape contexts. A simulated screen cannot confirm a physical keyboard, a particular phone's browser controls or sign-in with a real provider account.
 
-## What to check
+### What to check
 
 * [Journal storage and reactions, #114](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/114). The website limit is **16 MiB per profile**, measured in bytes of active attachment and description JSON across all posts and replies. That includes base64, metadata and encoding overhead. A portrait has its own smaller, replaceable slot. The existing per-request and posting-rate limits still apply. Profiles above the limit retain their posts and can still publish text. Removing a post releases its media and clears its reactions. This bounds one profile, not the combined size of the database.
 * The database tests use invented users. The original nine cases run in memory. The [two-writer checks](JOURNAL-WRITERS.md) use fresh, temporary SQLite files, one connection per writer. Try a pair of concurrent uploads with space for only one, a retry of the same request, a changed draft using the same ticket, and a reply to a removed parent. A profile cannot add a reaction to its own post. No historical posts or reactions are bulk edited.
@@ -31,15 +56,15 @@ All 14 notice and language tests, 9 disposable database tests and 29 local respo
 * [First visit, #107](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107). Check signed-out and signed-in states, the explicit second click to sign in, no replay of an action after sign-in, and a visible path to the practice wallet. Retry guidance for the account picker is a suggestion. Only the identity provider can determine eligibility.
 * The main reader carries English and board search terms. A non-English choice loads one pinned same-origin translation. A missing file or a later choice must not overwrite the current selection. The board guides and interface translations are drafts. The test covers interface strings, not automatic translation of people's posts.
 
-## A small first download
+### A small first download
 
 The default reader keeps the English messages and multilingual board search terms. Choosing another language requests a versioned JSON file on the current site. The request omits credentials and the referring URL. A server can still see a request for that language. No post, name or draft goes into it. The reader checks the file size, type, digest and structure before applying it. Each file is a complete set of interface messages. A failed switch leaves the previous choice in place. Press Escape to dismiss the picker.
 
 The guide now allows same-origin language requests in its connection policy, including the copy of the guide on the Journal site. The prior destinations and script restrictions stay in force. The build checks this change, the 829 existing images per site, the worker contents, the pinned Journal source and both unchanged migrations. No account history, authentication tokens, database records or hosting credentials belong in this build.
 
-## Reproduce
+### Reproduce
 
-Use the checkout containing this file and the published results, with LF endings, Node 24 and the [earlier public build requirements](../inputs/README.md). The browser exercise needs the Playwright JS package and the installed browser engines. To use an existing installation, set `CAW_PLAYWRIGHT` to the absolute path to its package directory. Leave `CAW_BROWSER` unset unless testing a particular executable of the selected engine. For the byte-for-byte release use its source commit, even after later evidence updates.
+Check out the earlier release source at `8504cbfca8695bc3a5b8391503c22c3917ed0129` to reproduce the 27 December code, with LF endings, Node 24 and the [earlier public build requirements](../inputs/README.md). The browser exercise needs the Playwright JS package and the installed browser engines. To use an existing installation, set `CAW_PLAYWRIGHT` to the absolute path to its package directory. Leave `CAW_BROWSER` unset unless testing a particular executable of the selected engine. For the byte-for-byte release use its source commit, even after later evidence updates.
 
 ```sh
 set -eu

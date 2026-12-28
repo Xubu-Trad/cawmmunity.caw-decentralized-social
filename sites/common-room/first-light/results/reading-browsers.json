@@ -1,0 +1,105 @@
+{
+  "revision": "12d3c84c7956496b0806fa1eec9916318c928200",
+  "reading": "Reading 17.4.3 · First Light · 12d3c84c79 · 2026-12-28",
+  "results": [
+    {
+      "mode": "local",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "records": 14,
+      "frameChecks": 16,
+      "signInPrompts": 4,
+      "inlinePolicyReports": 0,
+      "network": "loopback fixtures",
+      "sha256": "97ec177acf555510ae07f0b20d90fdb5659ac85a1160e2f02003d587e4220125"
+    },
+    {
+      "mode": "local",
+      "engine": "firefox",
+      "device": "146.0.1",
+      "records": 14,
+      "frameChecks": 16,
+      "signInPrompts": 4,
+      "inlinePolicyReports": 0,
+      "network": "loopback fixtures",
+      "sha256": "e65c85ab2f029299217dfcf0025fe5d0158662ce15837a0dd61552e5c73d7a2b"
+    },
+    {
+      "mode": "local",
+      "engine": "webkit",
+      "device": "26.0",
+      "records": 18,
+      "frameChecks": 12,
+      "signInPrompts": 4,
+      "inlinePolicyReports": 0,
+      "network": "loopback fixtures",
+      "sha256": "1af7103a14bf3ba997e5a93ce726e767e1afd772e77f2e5dd60bf16482e1f046"
+    },
+    {
+      "mode": "codes",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "records": 4,
+      "frameChecks": 8,
+      "signInPrompts": 0,
+      "inlinePolicyReports": 16,
+      "network": "signed-out GET only",
+      "sha256": "54f92756e192bc6aef6c4e6f3c940f8b9be5abcea2cc38ff6acf8d0762c4aa61"
+    },
+    {
+      "mode": "codes",
+      "engine": "firefox",
+      "device": "146.0.1",
+      "records": 4,
+      "frameChecks": 8,
+      "signInPrompts": 0,
+      "inlinePolicyReports": 16,
+      "network": "signed-out GET only",
+      "sha256": "ac490ba89a67c87ac4eb6dd025d0256dde4131a0342d3d9c38fccdb911715d04"
+    },
+    {
+      "mode": "codes",
+      "engine": "webkit",
+      "device": "26.0",
+      "records": 6,
+      "frameChecks": 6,
+      "signInPrompts": 0,
+      "inlinePolicyReports": 20,
+      "network": "signed-out GET only",
+      "sha256": "b484fede9208288d4537d5d35c2100a9eda07ee3329ca7e33cc2afc30974f1dc"
+    },
+    {
+      "mode": "tech",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "records": 4,
+      "frameChecks": 8,
+      "signInPrompts": 4,
+      "inlinePolicyReports": 16,
+      "network": "signed-out GET only",
+      "sha256": "4eb8e07691108a2ae31c414f6928199f32f6cae035c60b0e3a9a5e37758e4be0"
+    },
+    {
+      "mode": "tech",
+      "engine": "firefox",
+      "device": "146.0.1",
+      "records": 4,
+      "frameChecks": 8,
+      "signInPrompts": 4,
+      "inlinePolicyReports": 16,
+      "network": "signed-out GET only",
+      "sha256": "88bf5f5e8e1acfc97622829340aa4fdfcb7ca16a337f142479f4ff09098c0374"
+    },
+    {
+      "mode": "tech",
+      "engine": "webkit",
+      "device": "26.0",
+      "records": 6,
+      "frameChecks": 6,
+      "signInPrompts": 4,
+      "inlinePolicyReports": 20,
+      "network": "signed-out GET only",
+      "sha256": "eb8113d3adf589d69bcf78db8873e553b9d6d2dc1062d82f8c2e4fcde65d13bc"
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "after": "Reading 17.4.3 · First Light · 12d3c84c79 · 2026-12-28",
+  "revision": "12d3c84c7956496b0806fa1eec9916318c928200",
+  "network": "Loopback only, fictional data",
+  "worker": "168c7cb818497546d3ac678490c222653e764cb77d8b56b1a849fe0031b0f732",
+  "screens": 12,
+  "maxScrollDrift": 0,
+  "sources": [
+    {
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "widths": [
+        390,
+        820,
+        1440,
+        360
+      ],
+      "sha256": "92b23663dd171b5bfe802e7f9e740c8044fc577f4fcd9429fc0a2e525229d263"
+    },
+    {
+      "engine": "firefox",
+      "device": "146.0.1",
+      "widths": [
+        390
+      ],
+      "sha256": "b379055a78cbfcaaaf1297da2fc5f14274876021a58ddd4f5b0ce4c5535b7f05"
+    },
+    {
+      "engine": "webkit",
+      "device": "26.0",
+      "widths": [
+        390
+      ],
+      "sha256": "6b6d8d5e93e8f1fcad08ea8b7acac3cdcd8b20d563df8bae4fb514cd73ed504b"
+    },
+    {
+      "engine": "firefox",
+      "device": "146.0.1",
+      "widths": [
+        820
+      ],
+      "sha256": "02871ef91a0bca8987f159b25c11080ab6b477104be846de4d30e05314825d87"
+    },
+    {
+      "engine": "webkit",
+      "device": "26.0",
+      "widths": [
+        820
+      ],
+      "sha256": "9eb7803cdd74ed6e993725e256dc50d2bb064fa0507c364a7909d04162b403f8"
+    },
+    {
+      "engine": "firefox",
+      "device": "146.0.1",
+      "widths": [
+        1440
+      ],
+      "sha256": "dd479ce4f3f652e44b8382d642e4d378ed46226179e86ef016dc2ba50e51ace6"
+    },
+    {
+      "engine": "webkit",
+      "device": "26.0",
+      "widths": [
+        1440
+      ],
+      "sha256": "f125169874d16c99ab84d204c4efe1af5aab2aef3b3ee003a742fa5265eb871a"
+    },
+    {
+      "engine": "firefox",
+      "device": "146.0.1",
+      "widths": [
+        360
+      ],
+      "sha256": "4c5781fb767281d6c36cec1e87681f7a0451d3506f9eb20996f069b2ff2d16f2"
+    },
+    {
+      "engine": "webkit",
+      "device": "26.0",
+      "widths": [
+        360
+      ],
+      "sha256": "1762b9fa5e406a76c1e13f25fbf0da6846d524098c0a88e5866a2269237a0058"
+    }
+  ],
+  "rows": [
+    {
+      "engine": "chromium",
+      "w": 390,
+      "h": 844,
+      "lang": "en",
+      "writes": 13,
+      "checks": 15,
+      "drift": 0,
+      "expanded": 50,
+      "threadReplies": 56,
+      "board": 50,
+      "draft": true,
+      "retries": 2,
+      "viewerRefused": true,
+      "duplicateRefused": true,
+      "guestPrompt": true,
+      "guestWrites": 0,
+      "olderKeptCards": true,
+      "filtersUpdated": true
+    },
+    {
+      "engine": "chromium",
+      "w": 820,
+      "h": 1180,
+      "lang": "ja",
+      "writes": 13,
+      "checks": 15,
+      "drift": 0,
+      "expanded": 50,
+      "threadReplies": 56,
+      "board": 50,
+      "draft": true,
+      "retries": 2,
+      "viewerRefused": true,
+      "duplicateRefused": true,
+      "guestPrompt": true,
+      "guestWrites": 0,
+      "olderKeptCards": true,
+      "filtersUpdated": true
+    },
+    {
+      "engine": "chromium",
+      "w": 1440,
+      "h": 900,
+      "lang": "en",
+      "writes": 13,
+      "checks": 15,
+      "drift": 0,
+      "expanded": 50,
+      "threadReplies": 56,
+      "board": 50,
+      "draft": true,
+      "retries": 2,
+      "viewerRefused": true,
+      "duplicateRefused": true,
+      "guestPrompt": true,
+      "guestWrites": 0,
+      "olderKeptCards": true,
+      "filtersUpdated": true
+    },
+    {
+      "engine": "chromium",
+      "w": 360,
+      "h": 780,
+      "lang": "fa",
+      "writes": 13,
+      "checks": 15,
+      "drift": 0,
+      "expanded": 50,
+      "threadReplies": 56,
+      "board": 50,
+      "draft": true,
+      "retries": 2,
+      "viewerRefused": true,
+      "duplicateRefused": true,
+      "guestPrompt": true,
+      "guestWrites": 0,
+      "olderKeptCards": true,
+      "filtersUpdated": true
+    },
+    {
+      "engine": "firefox",
+      "w": 390,
+      "h": 844,
+      "lang": "en",
+      "writes": 13,
+      "checks": 15,
+      "drift": 0,
+      "expanded": 50,
+      "threadReplies": 56,
+      "board": 50,
+      "draft": true,
+      "retries": 2,
+      "viewerRefused": true,
+      "duplicateRefused": true,
+      "guestPrompt": true,
+      "guestWrites": 0,
+      "olderKeptCards": true,
+      "filtersUpdated": true
+    },
+    {
+      "engine": "firefox",
+      "w": 820,
+      "h": 1180,
+      "lang": "ja",
+      "writes": 13,
+      "checks": 15,
+      "drift": 0,
+      "expanded": 50,
+      "threadReplies": 56,
+      "board": 50,
+      "draft": true,
+      "retries": 2,
+      "viewerRefused": true,
+      "duplicateRefused": true,
+      "guestPrompt": true,
+      "guestWrites": 0,
+      "olderKeptCards": true,
+      "filtersUpdated": true
+    },
+    {
+      "engine": "firefox",
+      "w": 1440,
+      "h": 900,
+      "lang": "en",
+      "writes": 13,
+      "checks": 15,
+      "drift": 0,
+      "expanded": 50,
+      "threadReplies": 56,
+      "board": 50,
+      "draft": true,
+      "retries": 2,
+      "viewerRefused": true,
+      "duplicateRefused": true,
+      "guestPrompt": true,
+      "guestWrites": 0,
+      "olderKeptCards": true,
+      "filtersUpdated": true
+    },
+    {
+      "engine": "firefox",
+      "w": 360,
+      "h": 780,
+      "lang": "fa",
+      "writes": 13,
+      "checks": 15,
+      "drift": 0,
+      "expanded": 50,
+      "threadReplies": 56,
+      "board": 50,
+      "draft": true,
+      "retries": 2,
+      "viewerRefused": true,
+      "duplicateRefused": true,
+      "guestPrompt": true,
+      "guestWrites": 0,
+      "olderKeptCards": true,
+      "filtersUpdated": true
+    },
+    {
+      "engine": "webkit",
+      "w": 390,
+      "h": 844,
+      "lang": "en",
+      "writes": 13,
+      "checks": 15,
+      "drift": 0,
+      "expanded": 50,
+      "threadReplies": 56,
+      "board": 50,
+      "draft": true,
+      "retries": 2,
+      "viewerRefused": true,
+      "duplicateRefused": true,
+      "guestPrompt": true,
+      "guestWrites": 0,
+      "olderKeptCards": true,
+      "filtersUpdated": true
+    },
+    {
+      "engine": "webkit",
+      "w": 820,
+      "h": 1180,
+      "lang": "ja",
+      "writes": 13,
+      "checks": 15,
+      "drift": 0,
+      "expanded": 50,
+      "threadReplies": 56,
+      "board": 50,
+      "draft": true,
+      "retries": 2,
+      "viewerRefused": true,
+      "duplicateRefused": true,
+      "guestPrompt": true,
+      "guestWrites": 0,
+      "olderKeptCards": true,
+      "filtersUpdated": true
+    },
+    {
+      "engine": "webkit",
+      "w": 1440,
+      "h": 900,
+      "lang": "en",
+      "writes": 13,
+      "checks": 15,
+      "drift": 0,
+      "expanded": 50,
+      "threadReplies": 56,
+      "board": 50,
+      "draft": true,
+      "retries": 2,
+      "viewerRefused": true,
+      "duplicateRefused": true,
+      "guestPrompt": true,
+      "guestWrites": 0,
+      "olderKeptCards": true,
+      "filtersUpdated": true
+    },
+    {
+      "engine": "webkit",
+      "w": 360,
+      "h": 780,
+      "lang": "fa",
+      "writes": 13,
+      "checks": 15,
+      "drift": 0,
+      "expanded": 50,
+      "threadReplies": 56,
+      "board": 50,
+      "draft": true,
+      "retries": 2,
+      "viewerRefused": true,
+      "duplicateRefused": true,
+      "guestPrompt": true,
+      "guestWrites": 0,
+      "olderKeptCards": true,
+      "filtersUpdated": true
+    }
+  ]
+}
