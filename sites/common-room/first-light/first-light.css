@@ -216,3 +216,90 @@ html body[data-entrance=tech] header#gate.wrap a.brand[href] span{
 @media (forced-colors:active){
   #gate #plain-toggle[aria-pressed=true]{outline:2px solid ButtonText;outline-offset:-4px}
 }
+
+/* Reading 17.4.5. Credit belongs above the original writer. Preserve the
+   Lantern palette, writing direction and type of the surrounding reader. */
+#main .reader .note .folio-reshare{
+  display:flex;align-items:center;gap:.55rem;max-width:100%;min-width:0;
+  margin-block:0 .8rem;padding-block:0 .58rem;border-block-end:1px solid var(--lf-edge);
+  color:var(--lf-light);font:550 .94rem/1.5 var(--lf-sans,system-ui,sans-serif);
+  overflow-wrap:anywhere;
+}
+#main .reader .note .folio-reshare [aria-hidden]{
+  display:inline-grid;place-items:center;flex:none;font-size:1.24rem;line-height:1.1;
+}
+#main .reader .person .by .folio-edit{
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-inline-start:auto;min-height:44px;max-inline-size:100%;padding:.5rem .85rem;
+  border:1px solid var(--lf-edge,var(--seam));border-radius:.44rem;
+  background:color-mix(in srgb,var(--lf-accent,var(--shine)) 7%,transparent);
+  color:var(--lf-light,var(--shine));font-size:1rem;line-height:1.35;text-align:center;
+}
+#main .reader .person .by .folio-edit:hover{border-color:currentColor}
+#main .reader .person h2{max-inline-size:100%;overflow-wrap:anywhere}
+#main .reader .note-copy .folio-origin{
+  display:inline-grid;vertical-align:top;grid-template-columns:minmax(0,1fr);
+  inline-size:100%;box-sizing:border-box;white-space:normal;
+  margin-block:.15rem .25rem;isolation:isolate;
+  background:color-mix(in srgb,var(--lf-ink,currentColor) 3%,transparent);
+  border:1px solid var(--lf-edge,currentColor);
+  border-inline-start:3px solid var(--lf-accent,currentColor);border-radius:.42rem;
+}
+#main .reader .note-copy a.folio-card{
+  display:grid;min-inline-size:0;grid-template-columns:minmax(0,1fr);
+  min-block-size:48px;padding:clamp(.72rem,2.1vw,1rem);gap:.34rem .9rem;
+  align-items:center;color:var(--lf-ink,currentColor);text-decoration:none;
+  white-space:normal;overflow-wrap:anywhere;line-height:1.53;
+}
+#main .reader .note-copy a.folio-card.has-still{grid-template-columns:minmax(0,1fr) min(32%,8rem)}
+#main .reader .note-copy .folio-citation{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .62rem;
+  align-self:end;grid-column:1;min-inline-size:0;
+  font:620 .98rem/1.5 var(--lf-sans,system-ui,sans-serif);color:var(--lf-light,currentColor);
+}
+#main .reader .note-copy .folio-citation bdi{min-inline-size:0;overflow-wrap:anywhere}
+#main .reader .note-copy .folio-citation bdi+bdi{
+  font:500 .86rem/1.4 var(--mono,monospace);color:var(--lf-muted,currentColor);
+}
+#main .reader .note-copy .folio-words{
+  grid-column:1;align-self:start;min-inline-size:0;font:inherit;font-size:1rem;
+  white-space:normal;unicode-bidi:isolate;
+}
+#main .reader .note-copy .folio-still{
+  display:block;grid-column:2;grid-row:1/3;align-self:center;
+  inline-size:100%;aspect-ratio:4/3;block-size:auto;max-block-size:8.5rem;object-fit:contain;
+  border:1px solid var(--lf-edge);border-radius:.3rem;background:color-mix(in srgb,currentColor 4%,transparent);
+}
+#main .reader .note-copy .folio-card:hover .folio-citation bdi:first-child{
+  text-decoration:underline;text-underline-offset:.23em;
+}
+#main .reader .note-copy .folio-verbatim{
+  display:block;min-inline-size:0;padding-inline:clamp(.7rem,2vw,1rem);
+  border-block-start:1px solid var(--lf-edge);color:var(--lf-muted,currentColor);
+}
+#main .reader .note-copy button.folio-show-source{
+  font:500 .9rem/1.45 var(--lf-sans,system-ui,sans-serif);min-block-size:44px;min-inline-size:44px;
+  display:inline-flex;align-items:center;padding:.4rem 0;gap:.55rem;max-inline-size:100%;
+  color:inherit;text-align:start;letter-spacing:normal;clip-path:none;
+  background:none;border:none;border-radius:.22rem;
+}
+#main .reader .note-copy .folio-show-source::before{content:'+';color:var(--lf-light)}
+#main .reader .note-copy .folio-show-source[aria-expanded=true]::before{content:'−'}
+#main .reader .note-copy .folio-excerpt:not([hidden]){
+  display:block;padding-block:.25rem .9rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem;
+}
+#main .reader :is(.folio-card,.folio-show-source,.folio-edit):focus-visible{
+  outline:2px solid currentColor;outline-offset:2px;
+}
+html[data-reading] #main .reader .person .by .folio-edit{color:var(--quiet-ink);border-color:currentColor}
+@media(max-width:470px){
+  #main .reader .note-copy a.folio-card.has-still{grid-template-columns:minmax(0,1fr);gap:.48rem}
+  #main .reader .note-copy .folio-still{
+    grid-column:1;grid-row:auto;aspect-ratio:16/9;max-block-size:12rem;
+  }
+  #main .reader .person .by .folio-edit{margin-inline-start:0}
+}
+@media(forced-colors:active){
+  #main .reader .note-copy .folio-origin{border-color:CanvasText}
+  #main .reader .note-copy .folio-citation bdi{text-decoration:underline}
+}

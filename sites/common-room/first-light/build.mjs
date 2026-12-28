@@ -11,6 +11,7 @@ import {lightReader,firstChoice} from './languages.mjs';
 import {page,edition,boardGuide,stableReading,keepShade} from './pages.mjs';
 import {updateSocial} from './social.mjs';
 import {updateJournal} from './journal.mjs';
+import {profileReads,profileReader,translateProse} from './folios.mjs';
 
 const [src,dst,rev,date]=process.argv.slice(2);
 assert(process.argv.length===6 && src && dst && /^(preview|[a-f0-9]{40})$/.test(rev),
@@ -23,7 +24,7 @@ const data=name=>read(join(here,name)).toString();
 const json=name=>JSON.parse(data(name));
 const put=(file,b)=>writeFileSync(file,b,{flag:'wx',mode:0o600});
 const pins=json('../lanterns/results/build.json');
-const result={before:pins.after,after:'Reading 17.4.4 · First Light · '+rev.slice(0,10)+' · '+date,
+const result={before:pins.after,after:'Reading 17.4.5 · First Light · '+rev.slice(0,10)+' · '+date,
   revision:rev,translations:'draft',builds:{}};
 const keys=['codes','tech'];
 assert.equal(pins.revision,'54cef3a836741f0147a3e4913348fc06e13038d3');
@@ -53,7 +54,7 @@ function packed(file,pub){
   return {size:code.length,worker:hash(code),files:manifest};
 }
 
-const script={ 'room.js':s=>keepShade(firstChoice(s)), 'reading.js':stableReading, 'i-social.js':updateSocial,'i-journal.js':boardGuide,'edition.js':edition };
+const script={ 'room.js':s=>translateProse(keepShade(firstChoice(s))), 'reading.js':stableReading, 'i-social.js':s=>profileReader(updateSocial(s)),'i-journal.js':boardGuide,'edition.js':edition };
 for(const key of keys){
   const host='cawmmunity.'+key,baseline=pins.builds[key];
   const old=dir(existsSync(join(source,host))?join(source,host):join(dir(join(source,key)),'.sites-checkout'));
@@ -117,7 +118,13 @@ for(const key of keys){
     }
     const worker=read(join(old,'flock-api.mjs'));
     assert.equal(hash(worker),baseline.journal);
-    const api=updateJournal(worker.toString());
+    const oldApi=updateJournal(worker.toString());
+    const api=profileReads(oldApi);
+    const start="      const q = url.searchParams, board = q.get('board')";
+    const stop="    if (request.method !== 'POST')";
+    const stable=text=>[text.slice(0,text.indexOf(start)),text.slice(text.indexOf(stop))];
+    assert(api.includes(start)&&api.includes(stop));
+    assert.deepEqual(stable(api),stable(oldApi),'Only change the public read projection');
     put(join(root,'flock-api.mjs'),api);
     mark.journal=hash(api);
   }

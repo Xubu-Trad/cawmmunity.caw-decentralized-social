@@ -14,6 +14,8 @@ assert(['local','codes','tech'].includes(version)&&pair&&out&&['chromium','firef
 const local=version==='local';
 const long=process.argv[6]==='long';
 const widths=process.argv[6]==='widths';
+const folios=process.argv[6]==='folios';
+if(folios)assert(local,'All write checks are loopback only.');
 if(widths) assert(local,'Use the language matrix on the private pair only');
 if(long) assert(local,'The longer conversation is a loopback fixture only');
 const here=import.meta.dirname;
@@ -543,7 +545,17 @@ async function languageFailure(site,origin){
 }
 try{
   mkdirSync(out,{mode:0o700});
-  if(widths){
+  if(folios){
+    const {visitFolios}=await import('./profile-visit.mjs');
+    result.case='profile-citations';
+    const screens=[[390,844,'ja'],[820,1180,'ja'],[1440,900,'en'],[360,780,'fa']];
+    const selected=process.argv[7];
+    if(selected)assert(screens.some(([w])=>String(w)===selected));
+    for(const viewport of screens){
+      if(selected&&String(viewport[0])!==selected)continue;
+      await launched('tech',origin=>visitFolios({origin,viewport,visit,first,choose,room,snap,engine,record,result}));
+    }
+  }else if(widths){
     result.case='reading-controls';
     result.captures=false;
     const {checkHeader}=await import('./reading-controls.mjs');
@@ -569,7 +581,7 @@ try{
       }
     });
   }
-  if(local&&!long&&!widths){
+  if(local&&!long&&!widths&&!folios){
     for(const [w,h,lang] of [[390,844,'en'],[1440,900,'ja']]){
       await launched('tech',origin=>conversations(origin,w,h,lang));
     }

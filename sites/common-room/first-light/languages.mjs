@@ -81,6 +81,14 @@ export function lightReader(source,strings,descriptions,loader) {
   const picker=JSON.parse(readFileSync(new URL('./picker-help.json',import.meta.url)));
   assert.deepEqual(Object.keys(picker).sort(),names.slice().sort());
   for(const line of Object.values(picker))assert(closed(line)&&line.includes('chatgpt_account_missing')&&line.includes('×'));
+  const saved=JSON.parse(readFileSync(new URL('./saved-excerpt.json',import.meta.url)));
+  assert.deepEqual(Object.keys(saved).sort(),names.slice().sort());
+  assert(Object.values(saved).every(closed));
+  const reshared=JSON.parse(readFileSync(new URL('./reshared.json',import.meta.url)));
+  assert.deepEqual(Object.keys(reshared).sort(),names.slice().sort());
+  for(const line of Object.values(reshared)) {
+    assert(typeof line==='string' && line.includes('reCAW') && line.includes('{name}') && closed(line.replace('{name}','')));
+  }
   const sections={};
   for(const id of names){
     const dict=labels[id];
@@ -112,9 +120,11 @@ export function lightReader(source,strings,descriptions,loader) {
     const body=JSON.stringify([id,rows])+'\n', hash=createHash('sha256').update(body).digest();
     const file='words-'+id.toLowerCase()+'-'+hash.toString('hex').slice(0,16)+'.json';
     assets[file]=body;
-    index[id]={file,news:placeNote[id],picker:picker[id],hints:hints[id],integrity:'sha256-'+hash.toString('base64'),size:Buffer.byteLength(body)};
+    index[id]={file,news:placeNote[id],reshared:reshared[id],saved:saved[id],picker:picker[id],hints:hints[id],integrity:'sha256-'+hash.toString('base64'),size:Buffer.byteLength(body)};
   }
   sections.en['door.news']=placeNote.en;
+  sections.en['folio.reshared']=reshared.en;
+  sections.en['folio.saved']=saved.en;
   sections.en['door.picker']=picker.en;
   [sections.en['door.confirm'],sections.en['door.earlier']]=hints.en;
   let runtime=source;
@@ -139,6 +149,7 @@ export function lightReader(source,strings,descriptions,loader) {
     '    cawCarriedLanguage:{value:Boolean(here)}',
     '  });',''
   ].join('\n'));
+  patch('if (msg && /^(review|wallet|balance)', 'if (msg && /^(review|wallet|balance|folio)');
   patch('function startLanguage(catalogs) {','function startLanguage(catalogs,carried) {');
   patch('  let language = selectLanguage(choice, catalogs);',"  let language = 'en';");
   patch('  function switchTo(next, remember = false) {',loader+'\n  function applyLanguage(next, remember = false) {');

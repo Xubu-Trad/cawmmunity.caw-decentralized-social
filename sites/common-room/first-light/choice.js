@@ -101,11 +101,13 @@
         const pack=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
         // These short, new notices ship in the index. Preserve all older
         // catalog filenames, integrity pins and positions for tabs still open.
-        const keys=Object.keys(catalogs.en).filter(k=>k!=='door.confirm'&&k!=='door.earlier');
+        const keys=Object.keys(catalogs.en).filter(k=>k!=='door.confirm'&&k!=='door.earlier'&&k!=='folio.reshared'&&k!=='folio.saved');
         if (!Array.isArray(pack) || pack.length!==2 || pack[0]!==id || !Array.isArray(pack[1]) ||
             pack[1].length!==keys.length || pack[1].some(v=>typeof v!=='string'||!v.trim())) throw Error('Wrong catalog');
         const dict=Object.fromEntries(keys.map((k,i)=>[k,pack[1][i]]));
         dict['door.news']=catalogIndex[id].news;
+        dict['folio.reshared']=catalogIndex[id].reshared;
+        dict['folio.saved']=catalogIndex[id].saved;
         dict['door.picker']=catalogIndex[id].picker;
         if(id==='ja')dict['seal.plain']='簡易表示';
         [dict['door.confirm'],dict['door.earlier']]=catalogIndex[id].hints;
