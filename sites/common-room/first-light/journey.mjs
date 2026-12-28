@@ -13,6 +13,8 @@ const [version,pair,out,engine='chromium']=process.argv.slice(2);
 assert(['local','codes','tech'].includes(version)&&pair&&out&&['chromium','firefox','webkit'].includes(engine));
 const local=version==='local';
 const long=process.argv[6]==='long';
+const widths=process.argv[6]==='widths';
+if(widths) assert(local,'Use the language matrix on the private pair only');
 if(long) assert(local,'The longer conversation is a loopback fixture only');
 const here=import.meta.dirname;
 const built=JSON.parse(readFileSync(join(pair,'build.json'),'utf8'));
@@ -541,7 +543,12 @@ async function languageFailure(site,origin){
 }
 try{
   mkdirSync(out,{mode:0o700});
-  if(long){
+  if(widths){
+    result.case='reading-controls';
+    result.captures=false;
+    const {checkHeader}=await import('./reading-controls.mjs');
+    await checkHeader({all,launched,visit,first,choose,result,record,width:process.argv[7]});
+  }else if(long){
     const {checkPages}=await import('./long-pages.mjs');
     // Start with a fresh independent in-memory site for each viewport.
     const screens=[[390,844,'en'],[820,1180,'ja'],[1440,900,'en'],[360,780,'fa']];
@@ -562,7 +569,7 @@ try{
       }
     });
   }
-  if(local&&!long){
+  if(local&&!long&&!widths){
     for(const [w,h,lang] of [[390,844,'en'],[1440,900,'ja']]){
       await launched('tech',origin=>conversations(origin,w,h,lang));
     }

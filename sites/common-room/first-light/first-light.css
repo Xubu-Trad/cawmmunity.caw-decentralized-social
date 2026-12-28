@@ -178,6 +178,13 @@ html body[data-entrance] #gate.wrap .preferences #plain-toggle[aria-pressed=true
   html[data-reading] body[data-entrance] #gate.wrap{
     padding-inline:max(min(1.1rem,4.4vw),env(safe-area-inset-left)) max(min(1.1rem,4.4vw),env(safe-area-inset-right));
     padding-block:calc(1.1rem + env(safe-area-inset-top)) .45rem;
+    row-gap:.35rem;column-gap:clamp(4px,1.6vw,1.3rem);
+  }
+  /* The controls may move to a second row when the language has a
+     long name. Keep the wordmark's touch area and metrics in both modes. */
+  html body[data-entrance] header#gate.wrap a.brand[href]{
+    min-block-size:44px;
+    font:500 clamp(.8rem,3.45vw,1.03rem)/1.22 Cinzel,Georgia,serif;letter-spacing:0;
   }
   html body[data-entrance] #gate.wrap .preferences #plain-toggle:not([hidden]){
     width:44px;gap:0;padding:0;font-size:0;
@@ -187,6 +194,17 @@ html body[data-entrance] #gate.wrap .preferences #plain-toggle[aria-pressed=true
   }
   html body[data-entrance] #gate.wrap .preferences #plain-toggle[aria-pressed=true]::after{
     inset-inline-start:26px;top:8px;width:8px;height:4px;
+  }
+}
+@media (max-width:390px){
+  html[data-reading] body[data-entrance] #gate.wrap{column-gap:3px}
+}
+/* A 3.35rem limit from the older text reader split names like Português
+   only in Plain. Both modes can wrap within the same language button. */
+@media (max-width:430px){
+  html[data-reading] body[data-entrance] #gate.wrap .preferences .language-holder button.choose-language .language-copy bdi,
+  body:has(#main.reading) #gate.wrap .preferences .language-holder button.choose-language .language-copy bdi{
+    max-inline-size:100%;max-width:100%;
   }
 }
 @media (forced-colors:active){
