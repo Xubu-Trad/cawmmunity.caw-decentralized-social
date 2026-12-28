@@ -142,6 +142,10 @@ def check(browser, locale, width, capture=None):
         expect(by("#quote")).to_contain_text("1,000")
         expect(by("#quote")).to_contain_text(SINK)
         by("#name").fill("first")
+        # The balance row and ownership controls arrive asynchronously. Wait for
+        # this name before clicking a target displaced by the new row.
+        expect(by("#funded-controls")).to_be_visible()
+        expect(by("#funded-credit")).to_have_text("42,000")
         by("#operation").select_option("deposit")
         by("#argument").fill("0.000000000000000001")
         by("#inspect-action").click()

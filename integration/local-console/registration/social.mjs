@@ -1,5 +1,5 @@
 import {copy,typedName,splitText,amountText,reactionReview} from './payment-terms.mjs';
-import {displayUnits, message, labelPortal} from './portal-messages.mjs';
+import {displayUnits, message, labelPortal, receiptWallets} from './portal-messages.mjs';
 import {threadIndex,replyPrefix,encodeReply} from '/threads.mjs';
 import {mountFlight} from '/flight.mjs';
 import {mountDirectory,boardTarget} from './board-routes.mjs';
@@ -198,11 +198,14 @@ export function mountSocial(api){
     const unlinked=entry&&!entry.parent&&/^↳ 0x[0-9a-f]{64}\n/.test(entry.text);
     // Keep the writer, current holder and actual payee separate. A later transfer
     // can change the second. A missing receipt field cannot be inferred from either.
-    const source=funded?'<p class="mono" data-writer>'+html('writer')+' · '+escapeText(p.author)+'</p>'+
-      '<p class="mono" data-owner>'+(holder?.owner?html('holder',{name:author})+' · '+escapeText(holder.owner):html('noHolder'))+'</p>':'';
+    const wallets=funded?receiptWallets(p.author,holder?.owner):null;
+    const source=funded?'<p class="mono" data-writer>'+(wallets.writer?html('writer')+' · '+escapeText(wallets.writer):html('noWriter'))+'</p>'+
+      '<p class="mono" data-owner>'+(wallets.holder?html('holder',{name:author})+' · '+escapeText(wallets.holder):html('noHolder'))+'</p>'+
+      (wallets.changed?'<p class="helper" data-owner-changed>'+html('ownerChanged',{name:author})+'</p>':''):'';
     const credit=!repost?'':funded
-      ? '<p data-recipient>'+html('paidName')+' · '+escapeText(p.authorCredit)+' CAW · '+
-        (p.recipientName?'@'+escapeText(p.recipientName):html('paidUnknown'))+'</p>'
+      ? '<p data-recipient>'+html('paidName')+' · '+
+        (typeof p.recipientName==='string' && p.recipientName.trim()?'@'+escapeText(p.recipientName):html('paidUnknown'))+
+        ' · '+escapeText(p.authorCredit)+' CAW</p>'
       : '<p>'+html('author')+' · '+escapeText(p.authorCredit)+' CAW · '+escapeText(p.author)+'</p>';
     const controls=originalAbsent?'<p class="helper" data-unlinked>'+html('missingOriginal')+'</p>':
       '<div class="tools" lang="'+language()+'" translate="no">'+actionButton('reply',t().reply+(replies?' '+replies:''),hash)+

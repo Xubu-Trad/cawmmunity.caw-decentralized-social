@@ -4,7 +4,7 @@
 
 ## Please check the wording
 
-Compare the matching English and draft Japanese entries in [portal-messages.mjs](portal-messages.mjs). The wallet has 97 messages, the social view has 136 and the older Following receipt reader has 65. [payment-terms.mjs](payment-terms.mjs) still supplies the separate payment review. The first choice respects a saved English or Japanese preference, then a Japanese browser locale, otherwise English. An unavailable preference store does not prevent a manual switch.
+Compare the matching English and draft Japanese entries in [portal-messages.mjs](portal-messages.mjs). The wallet has 97 messages, the social view has 138 and the older Following receipt reader has 65. [payment-terms.mjs](payment-terms.mjs) still supplies the separate payment review. The first choice respects a saved English or Japanese preference, then a Japanese browser locale, otherwise English. An unavailable preference store does not prevent a manual switch.
 
 A useful report gives the section, key, current wording, the wording you would use and what a reader might misunderstand. Particularly useful checks include these.
 
@@ -21,6 +21,14 @@ A useful report gives the section, key, current wording, the wording you would u
 The local funded wallet, Journal composer, replies, profiles and Following view use a choice in the page. A language change leaves public text and typed drafts alone. The label catalog only accepts plain text with matching value placeholders. Exact amounts and product labels request that the browser skip automatic translation. That browser hint cannot guarantee how a particular translation extension behaves.
 
 Some older tools, operating instructions, board art, provider errors and technical evidence stay in English. This work does not alter the website, authority, fee schedule, signature rules or the read verifier. It does not change the older package's pinned source manifest. Keep the previous package separate and never override its mismatch check.
+
+## Reading a reCAW after a transfer
+
+[The follow-up wording review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/105#issuecomment-8137650932) separated the writer’s wallet at publication from the current owner's wallet. The [local reader](lifecycle/reader.mjs) checks publication against the owner's authority at the event. It keeps the original wallet on a reCAW and reads the credited username from the recipient account after checking the payment event. A reCAW sender is a separate role.
+
+The note appears only when both wallet addresses are present, nonzero and different, ignoring case. It says nothing about how many transfers occurred. Matching wallets can hide a transfer out and back. The credit row puts the name before the exact amount. An omitted field means the name is unknown here. It cannot prove there was no payment or identify a wallet as the payee.
+
+The browser fixtures include artificially incomplete display records to exercise the fallback. They do not change what the verifier accepts. Language and display checks can run separately from the recovery rehearsal.
 
 ## Reproduce without an account
 

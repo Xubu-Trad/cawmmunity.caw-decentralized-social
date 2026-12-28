@@ -2,7 +2,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {displayUnits,messages,message,labelPortal,preferredLanguage} from './portal-messages.mjs';
+import {displayUnits,messages,message,labelPortal,preferredLanguage,receiptWallets} from './portal-messages.mjs';
 import {copy} from './payment-terms.mjs';
 import {threadIndex} from './threads.mjs';
 import {photoCard} from './post-media.ui.mjs';
@@ -135,4 +135,14 @@ test('sub-unit gaps, long balances and invalid display values are distinct',()=>
   assert.equal(displayUnits(decimal(max)),max);
   for(const bad of [null,0,1n,{},[],['5'],'01',' 4','+1','-1','3,999','1e5','3.','1.2.3',
     '2.0000000000000000001','1.<b>4</b>',decimal(max+1n)])assert.throws(()=>displayUnits(bad));
+});
+
+test('the receipt compares two known owner wallets without guessing from casing, an epoch or a missing value',()=>{
+  const a='0x'+'aB'.repeat(20), b='0x'+'c'.repeat(40);
+  assert.deepEqual(receiptWallets(a,b),{writer:a,holder:b,changed:true});
+  assert.deepEqual(receiptWallets(a,a.toLowerCase()),{writer:a,holder:a.toLowerCase(),changed:false});
+  for(const missing of [undefined,null,'',123,{},'0x'+'0'.repeat(40),a.slice(0,-1),a+'0','<b>fake</b>']){
+    assert.deepEqual(receiptWallets(a,missing),{writer:a,holder:null,changed:false});
+    assert.deepEqual(receiptWallets(missing,b),{writer:null,holder:b,changed:false});
+  }
 });

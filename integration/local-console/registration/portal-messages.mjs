@@ -246,7 +246,9 @@ export const messages = {
       "receipt": "payment receipt",
       "block": "Block",
       "imageDigest": "Image SHA-256",
-      "writer": "Original writer",
+      "writer": "Original writer (wallet at publication)",
+      "noWriter": "Original writer’s wallet unavailable",
+      "ownerChanged": "@{name} has a different owner wallet now than when this post was published.",
       "author": "Author",
       "staker": "Staker",
       "parent": "Parent post",
@@ -315,9 +317,9 @@ export const messages = {
       "missingParent": "The parent post is no longer on this branch.",
       "noReference": "The earlier post could not be linked in this history. Its reference is shown as written.",
       "missingOriginal": "Original post unavailable. Check the reference in the record.",
-      "paidName": "Username credited",
-      "paidUnknown": "No recipient recorded here",
-      "holder": "Current owner of @{name}",
+      "paidName": "Username that received the reward",
+      "paidUnknown": "This record omits the username. Don’t assume the current owner received the reward.",
+      "holder": "Current owner of @{name} (wallet)",
       "noHolder": "Current owner unavailable",
       "originalHash": "Original transaction",
       "imageLoading": "Loading local image…",
@@ -384,7 +386,9 @@ export const messages = {
       "receipt": "支払記録",
       "block": "ブロック",
       "imageDigest": "画像の SHA-256",
-      "writer": "元の投稿時のウォレット",
+      "writer": "元の投稿者（投稿時のウォレット）",
+      "noWriter": "元の投稿者のウォレットを取得できません",
+      "ownerChanged": "投稿時と今で @{name} の所有者のウォレットが異なります。",
       "author": "投稿者",
       "staker": "ステーキング参加者",
       "parent": "返信先の投稿",
@@ -453,9 +457,9 @@ export const messages = {
       "missingParent": "この履歴に返信先の投稿がありません。",
       "noReference": "この履歴では元の投稿に結び付けられません。参照先は原文のまま表示しています。",
       "missingOriginal": "元の投稿を取得できません。記録の参照先を確認してください。",
-      "paidName": "加算先のユーザー名",
-      "paidUnknown": "ここには受取先の記録がありません",
-      "holder": "@{name} の現在の所有者",
+      "paidName": "報酬を受け取ったユーザー名",
+      "paidUnknown": "受け取ったユーザー名はこの記録にありません（今の所有者とは限りません）",
+      "holder": "@{name} の今の所有者（ウォレット）",
       "noHolder": "現在の所有者を取得できません",
       "originalHash": "元の投稿の取引",
       "imageLoading": "ローカルの画像を読み込み中…",
@@ -664,4 +668,13 @@ export function displayUnits(value) {
   const units = BigInt(match[1]) * 10n**18n + BigInt((match[2] || '').padEnd(18, '0'));
   if (units >= 2n**256n) throw Error('Invalid balance.');
   return units;
+}
+
+// Compare the two observed wallets only. Matching endpoints say nothing
+// about intervening transfers. Never infer a recipient from either wallet.
+export function receiptWallets(atPublication, currentOwner) {
+  const wallet = s => typeof s === 'string' && /^0x(?!0{40}$)[a-f0-9]{40}$/i.test(s) ? s : null;
+  const writer = wallet(atPublication);
+  const holder = wallet(currentOwner);
+  return {writer, holder, changed: Boolean(writer && holder && writer.toLowerCase() !== holder.toLowerCase())};
 }
