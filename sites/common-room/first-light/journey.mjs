@@ -15,6 +15,8 @@ const local=version==='local';
 const long=process.argv[6]==='long';
 const widths=process.argv[6]==='widths';
 const folios=process.argv[6]==='folios';
+const streams=process.argv[6]==='streams';
+if(streams)assert(local,'New writing and downloads are loopback fixtures only.');
 const returns=process.argv[6]==='visit';
 if(returns)assert(local,'Session and model fixtures are loopback only.');
 if(folios)assert(local,'All write checks are loopback only.');
@@ -30,7 +32,7 @@ const browser=await api[engine].launch({
 const device=browser.version();
 const result={mode:version,engine,device,captures:engine!=='webkit',stamp:built.after,revision:built.revision,rows:[]};
 const sha=b=>createHash('sha256').update(b).digest('hex');
-if(long||returns) {
+if(long||returns||streams||folios) {
   result.case=long?'older-posts':'refresh-and-translate';
   result.worker=sha(readFileSync(join(pair,'cawmmunity.tech/dist/server/index.js')));
   assert.equal(result.worker,built.builds.tech.worker);
@@ -59,8 +61,9 @@ const locate=async(page,selector)=>{
 };
 async function launched(site,run){
   if(!local)return run('https://cawmmunity.'+site);
-  const server=spawn(process.execPath,[join(here,'../../clear-light/preview.mjs'),resolve(pair),'0',site,...(long?['long']:[])],
-    {stdio:['ignore','pipe','inherit'],windowsHide:true});
+  const server=spawn(process.execPath,['--import',new URL('./local-reader/fixture-files.mjs',import.meta.url).href,join(here,'../../clear-light/preview.mjs'),resolve(pair),'0',site,...(long?['long']:[])],
+    {stdio:['ignore','pipe','inherit'],windowsHide:true,
+     env:{...process.env,CAW_PACK_CDN:streams&&process.env.CAW_PACK_CDN==='1'?'1':'0'}});
   try{
     const [chunk]=await Promise.race([once(server.stdout,'data'),once(server,'exit').then(()=>{throw Error('Preview stopped')})]);
     const url=String(chunk).trim();
@@ -547,7 +550,23 @@ async function languageFailure(site,origin){
 }
 try{
   mkdirSync(out,{mode:0o700});
-  if(returns){
+  if(process.argv[6]==='read-reply'){
+    assert.equal(version,'tech');
+    result.case='public-translation';
+    const {readReply}=await import('./read-reply.mjs');
+    const viewport=dims.find(([w])=>String(w)===process.argv[7]);assert(viewport);
+    await readReply({visit,first,room,result,record,viewport,parent:Number(process.argv[8]),reply:Number(process.argv[9])});
+  }else if(streams){
+    const {visitStreams}=await import('./stream-visit.mjs');
+    result.case='latest-and-on-device-languages';
+    const screens=[[390,844,'en'],[820,1180,'ja'],[1440,900,'en'],[360,780,'fa']];
+    const selected=process.argv[7];
+    if(selected)assert(screens.some(([w])=>String(w)===selected));
+    for(const viewport of screens){
+      if(selected&&String(viewport[0])!==selected)continue;
+      await launched('tech',origin=>visitStreams({origin,viewport,visit,first,choose,room,snap,engine,record,result}));
+    }
+  }else if(returns){
     const {visitReading}=await import('./visit-browser.mjs');
     const screens=[[390,844,'en'],[820,1180,'ja'],[1440,900,'en'],[360,780,'fa']];
     const selected=process.argv[7];
@@ -592,7 +611,7 @@ try{
       }
     });
   }
-  if(local&&!long&&!widths&&!folios&&!returns){
+  if(local&&!long&&!widths&&!folios&&!returns&&!streams){
     for(const [w,h,lang] of [[390,844,'en'],[1440,900,'ja']]){
       await launched('tech',origin=>conversations(origin,w,h,lang));
     }

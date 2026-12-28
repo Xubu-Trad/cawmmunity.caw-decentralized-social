@@ -91,11 +91,18 @@ export function lightReader(source,strings,descriptions,loader) {
   }
   const visits=JSON.parse(readFileSync(new URL('./visit.json',import.meta.url)));
   assert.deepEqual(Object.keys(visits).sort(),names.slice().sort());
+  const social=JSON.parse(readFileSync(new URL('./journal-labels.json',import.meta.url)));
+  assert.deepEqual(Object.keys(social).sort(),names.slice().sort());
+  const socialKeys=['load','storage','retry','none','reader','activity','posts','all','inbox','personal'];
   const visit=id=>{
     const row=visits[id];
     assert(row.length===8&&row.every(closed));
-    return Object.fromEntries(['guest','allow','resume','same','failed','support','select','selection']
-      .map((key,i)=>['visit.'+key,row[i]]));
+    assert(social[id].length===socialKeys.length&&social[id].every(closed),id);
+    const keys=['guest','allow','resume','same','failed','support','select','selection',...socialKeys];
+    const values=[...row,...social[id]];
+    const stats=id==='en'?'Followers {followers} · Following {following}':labels[id]['profile.summary'].replace(/(?: · |・)[^·・]*$/u,'');
+    assert(stats.includes('{followers}')&&stats.includes('{following}'),id);
+    return {...Object.fromEntries(keys.map((key,i)=>['visit.'+key,values[i]])),'visit.stats':stats};
   };
   const sections={};
   for(const id of names){

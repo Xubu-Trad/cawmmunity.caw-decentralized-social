@@ -38,56 +38,79 @@ export function readingCopy(text) {
 }
 
 export function originalWords(text) {
+  // Quote from the visible prose. A nested citation or media reference
+  // cannot supply text or a link to another card.
   const words=text.split(/\r?\n/).filter(line=>!line.trimStart().startsWith('>'))
     .map(line=>readableLine(line,true).replace(/(?:https?:\/\/|ipfs:\/\/|#journal\/post\/)\S+/gu,' ')
-      .replace(/\s+/gu,' ').trim()).find(Boolean)||'';
-  // Leave links on the source. A reference inside the source cannot
-  // expand, pull in its gallery, or turn into a partially clickable URL.
+      .replace(/\s+/gu,' ').trim()).filter(Boolean).join(' ');
   if([...words].length<=142)return words;
   const lead=[...words].slice(0,141).join('');
   const breakAt=lead.lastIndexOf(' ');
-  return (breakAt>=90?lead.slice(0,breakAt):lead).trimEnd()+'…';
+  let end=breakAt>=90?breakAt:lead.length;
+  // Preserve a whole grapheme if the runtime can segment the text.
+  if(typeof Intl.Segmenter==='function'){
+    const next=new Intl.Segmenter('und',{granularity:'grapheme'}).segment(words).containing(end);
+    if(next)end=next.index;
+  }
+  return words.slice(0,end).trimEnd()+'…';
 }
 
 export async function showOrigins(entries,sql) {
+  if(!Array.isArray(entries)||entries.length>26)return;
   const need=new Map(),seen=new Set();
   for(const p of entries){
-    if(!p||p.removed||!p.body||!p.body.includes(' · #journal/post/'))continue;
-    const lines=p.body.split('\n');
-    for(const [i,line] of lines.entries()){
-      const ref=quotedLine(line);
-      if(!ref||ref.id>=p.id)continue;
-      const list=need.get(p)||[];
-      if(list.length>=3)break;
-      list.push({i,...ref,next:lines[i+1]});
-      need.set(p,list);
-      seen.add(ref.id);
+    if(!p||p.removed||!Number.isSafeInteger(p.id)||p.id<1)continue;
+    const list=[];
+    // Only the recorded parent can supply the reply card. Neither
+    // typed text nor a quotation makes a post into a reply.
+    if(Number.isSafeInteger(p.parent)&&p.parent>0&&p.parent<p.id){
+      list.push({parent:true,id:p.parent});
+      seen.add(p.parent);
     }
+    if(typeof p.body==='string'&&p.body.includes(' · #journal/post/')){
+      let citations=0;
+      const lines=p.body.split('\n');
+      for(const [i,line] of lines.entries()){
+        const ref=quotedLine(line);
+        if(!ref||ref.id>=p.id)continue;
+        list.push({i,...ref,next:lines[i+1]});
+        seen.add(ref.id);
+        if(++citations===3)break;
+      }
+    }
+    if(list.length)need.set(p,list);
   }
   if(!seen.size)return;
-  // At most 26 notes, 3 direct references each, 78 bound IDs, one read.
-  // Never select image bytes, profile details, reactions or viewer identity.
-  const ids=[...seen];
-  if(ids.length>78)return;
-  let originals;
-  try{
-    const found=await sql('SELECT n.id,n.body,n.board,n.photo_labels,h.name FROM notes n '+
-      'JOIN hunters h ON h.id=n.author WHERE n.removed=0 AND n.id IN ('+
-      ids.map(()=>'?').join(',')+')',...ids).all();
-    originals=new Map(found.results.map(p=>[p.id,p]));
-  }catch{
-    // Optional cards must not make ordinary posts unavailable. The response
-    // still carries the original plain-text links, never an inferred card.
-    return;
+  // At most 26 notes, 3 quotations and their parent each. Use the
+  // existing 78-parameter ceiling per read. Deduplicate shared sources.
+  const ids=[...seen],originals=new Map();
+  if(ids.length>104)return;
+  for(let i=0;i<ids.length;i+=78){
+    const batch=ids.slice(i,i+78);
+    try{
+      const found=await sql('SELECT n.id,n.body,n.board,n.photo_labels,h.name FROM notes n '+
+        'JOIN hunters h ON h.id=n.author WHERE n.removed=0 AND n.id IN ('+
+        batch.map(()=>'?').join(',')+')',...batch).all();
+      for(const p of found.results){
+        if(p&&!p.removed&&batch.includes(p.id)&&typeof p.name==='string'&&/^[a-z0-9]{2,24}$/.test(p.name)&&
+           typeof p.body==='string'&&typeof p.board==='string')originals.set(p.id,p);
+      }
+    }catch{
+      // Keep verified cards from any other batch. Plain number links
+      // still work, and no stale preview is substituted.
+    }
   }
   for(const [p,list] of need){
-    for(const {i,id,who,next} of list){
+    for(const {i,id,who,next,parent} of list){
       const origin=originals.get(id);
-      if(!origin||origin.name!==who||origin.board!==p.board)continue;
-      const preview={line:i,id,name:who,words:originalWords(origin.body)};
-      if(next&&next===readingCopy(origin.body))preview.legacy=true;
+      if(!origin||(!parent&&origin.name!==who)||origin.board!==p.board)continue;
+      const preview={id,name:origin.name,words:originalWords(origin.body)};
+      if(!parent){
+        preview.line=i;
+        if(next&&next===readingCopy(origin.body))preview.legacy=true;
+      }
       let images;
-      try{images=JSON.parse(origin.photo_labels);}catch{/* text-only fallback */}
+      try{images=JSON.parse(origin.photo_labels);}catch{/* text only */}
       if(Array.isArray(images)&&images.length<=4){
         const slot=images.findIndex(m=>typeof m==='string'||(m?.version===1&&m.kind==='jpg'&&typeof m.alt==='string'));
         if(slot!==-1){
@@ -95,7 +118,8 @@ export async function showOrigins(entries,sql) {
           preview.photo={slot,alt:typeof item==='string'?item:item.alt};
         }
       }
-      (p.origins??=[]).push(preview);
+      if(parent)p.inReplyTo=preview;
+      else (p.origins??=[]).push(preview);
     }
   }
 }
@@ -143,15 +167,77 @@ export function cite(input,article) {
   input.focus({preventScroll:true});
 }
 
-function originCard(info,copy) {
+function replyContext(){
+  // Keep only the displayed root's public reference and original words.
+  // When the root leaves the page no editor can retrieve its context.
+  const active=new WeakMap();
+  const valid=id=>Number.isSafeInteger(id)&&id>0;
+  const named=s=>typeof s==='string'&&/^[a-z0-9]{2,24}$/.test(s);
+  function attachThread(row,post,focus){
+    if(post.removed||!valid(post.id)||row.dataset.note!==String(post.id))return;
+    if(focus&&focus.id===post.id&&!focus.removed&&named(post.name)&&typeof post.body==='string'){
+      const slot=Array.isArray(post.photos)?post.photos.findIndex((alt,i)=>
+        i<4&&typeof alt==='string'&&(!post.media?.[i]||post.media[i].kind==='jpg')):-1;
+      active.set(row,{id:post.id,name:post.name,words:post.body,
+        photo:slot<0?null:{slot,alt:post.photos[slot]}});
+    }
+    const info=post.inReplyTo;
+    const source=row.querySelector('.note-source');
+    if(!source||!valid(post.parent)||post.parent>=post.id||!info||info.id!==post.parent||
+       !named(info.name)||typeof info.words!=='string'||row.dataset.parent!==String(info.id))return;
+    const link=source.querySelector('a[href="#journal/post/'+post.parent+'"]');
+    if(!link)return;
+    // If the writer quoted their own reply target, its card already
+    // exists in the body. Keep an attribution but avoid a second preview.
+    const duplicate=Array.from(row.querySelectorAll('.note-copy a.folio-card')).some(a=>
+      a.getAttribute('href')==='#journal/post/'+post.parent);
+    const context=originCard(duplicate?{id:info.id,name:info.name}:info,'','reply');
+    if(duplicate){
+      const label=context.querySelector('.folio-citation');
+      link.replaceChildren(...label.childNodes);
+      link.classList.add('thread-credit');
+    }else{
+      source.after(context);
+      link.remove();
+    }
+  }
+  function explain(input){
+    const found=/^#journal\/post\/([1-9]\d{0,14})$/.exec(location.hash);
+    if(!found||!input.matches('#ink,#lf-draft')||input.parentElement?.querySelector('.thread-target'))return;
+    const row=document.querySelector('.commons .reading-column>article.note[data-note="'+found[1]+'"]');
+    const info=row&&active.get(row);
+    if(!info||String(info.id)!==found[1])return;
+    const card=originCard(info,'','editor');
+    card.id=input.id+'-context';
+    card.tabIndex=0;
+    card.setAttribute('aria-label',say('post.to',{name:info.name}));
+    input.setAttribute('data-hint','lf.respond');
+    input.placeholder=say('lf.respond');
+    const described=input.getAttribute('aria-describedby');
+    input.setAttribute('aria-describedby',card.id+(described?' '+described:''));
+    input.before(card);
+  }
+  return {attachThread,explain};
+}
+
+function originCard(info,copy,mode='quote') {
   const group=element('span','folio-origin');
-  const card=element('a','folio-card'),head=element('span','folio-citation');
+  const card=element(mode==='editor'?'span':'a','folio-card'),head=element('span','folio-citation');
   const who=element('bdi'),number=element('bdi');
   who.textContent='@'+info.name;
   number.textContent='#'+info.id;
   who.dir=number.dir='ltr';
+  if(mode!=='quote'){
+    group.classList.add('thread-piece',mode==='editor'?'thread-target':'thread-origin');
+    group.translate=false;
+    const arrow=element('span','thread-arrow');
+    arrow.textContent='↩';
+    arrow.setAttribute('aria-hidden','true');
+    head.append(arrow,element('span','thread-count-label','feed.older'));
+    if(mode==='editor')group.setAttribute('role','group');
+  }
   head.append(who,number);
-  card.href='#journal/post/'+info.id;
+  if(mode!=='editor')card.href='#journal/post/'+info.id;
   card.append(head);
   if(typeof info.words==='string'&&info.words.trim()){
     const words=element('span','folio-words');
@@ -258,6 +344,22 @@ export function profileReader(source){
   patch('          deskTools.rich(source,whole);','          deskTools.rich(source,whole,false,mediaByID.get(row.dataset.note));');
   patch("          if ([...whole].length>=218 || whole.split('\\n').length>=7) {",
     "          if (!source.querySelector('.folio-origin') && ([...whole].length>=218 || whole.split('\\n').length>=7)) {");
+  // A reply link opens a list. The separate composer control writes a reply.
+  patch('<a href="'+'$'+'{link}" class="reply-link">'+'$'+"{L('feed.reply')} ",
+    '<a href="'+'$'+'{link}" class="reply-link"><span class="thread-count-label" data-msg="feed.replies"></span> ');
+  patch('data-hint="post.prompt" dir="auto">','data-hint="'+'$'+"{state.focus?'lf.respond':'post.prompt'}"+'" dir="auto">');
+  patch("      if (p.media?.some(Boolean)||p.origins?.length)mediaByID.set(String(p.id),p);",
+    "      if (!p.removed)mediaByID.set(String(p.id),p);");
+  patch('  return {attachment,rich,toolbar,player,trayPhotos,cite,size,stopAll};',
+    '  return {attachment,rich,toolbar,player,trayPhotos,cite,size,stopAll,attachThread};');
+  patch('        const record=mediaByID.get(row.dataset.note);',
+    '        const record=mediaByID.get(row.dataset.note);\n        if(record)deskTools.attachThread(row,record,focus);');
+  patch('  function toolbar(input){',
+    replyContext.toString()+'\n  const {attachThread,explain}=replyContext();\n  function toolbar(input){\n    explain(input);');
+  patch("      const quote=line.startsWith('> '),first=i===0&&!quote&&line.length>0&&line.length<=82&&sections.length>1&&sections.slice(1).join('').trim();",
+    "      const quote=line.startsWith('> ');");
+  patch("      const lineBody=first?element('strong','ink-title'):quote?element('span','folio-quote'):target;",
+    "      const lineBody=quote?element('span','folio-quote'):target;");
   return source;
 }
 

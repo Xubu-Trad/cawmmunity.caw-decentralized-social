@@ -30,6 +30,10 @@ async function get(name,alias=false){
     return {path:'/'+name,status:r.status,to:peer,hsts:r.headers.get('strict-transport-security')};
   }
   assert.equal(r.status,200,'HTTP '+r.status);
+  if(name==='local-reader.js'){
+    assert.equal(r.headers.get('content-security-policy'),"default-src 'none'; script-src 'wasm-unsafe-eval'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
+    assert.equal(r.headers.get('cross-origin-resource-policy'),'same-origin');
+  }
   const value=Buffer.from(await r.arrayBuffer());
   assert(value.length>0&&value.length<700000);
   return {value,media:r.headers.get('content-type')?.split(';')[0]?.trim(),ttl:r.headers.get('strict-transport-security')};
@@ -58,7 +62,7 @@ report.redirect=await get(zone==='codes'?'tech.html':'codes.html',true);
     inlineAdded:extra.length,challengeMarkers:challenge,providerPaths:sources(html).filter(src=>src.startsWith('/cdn-cgi/')).length,
     sameScriptSources:true,samePagePolicy:true,hsts:ttl});
 }
-for(const name of ['i18n.js','first-light.css','room.js','i-journal.js','i-social.js','edition.js','reading.js','i-tools.js','reading.css','room.css','journal.css',...words]){
+for(const name of ['i18n.js','first-light.css','room.js','i-journal.js','i-social.js','edition.js','reading.js','i-tools.js','reading.css','room.css','journal.css',...(zone==='tech'?['local-reader.js']:[]),...words]){
   try{
     const {value,media}=await get(name);
     assert.equal(hash(value),files[name],'file digest');

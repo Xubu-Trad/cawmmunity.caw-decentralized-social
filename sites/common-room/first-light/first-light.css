@@ -346,3 +346,172 @@ html[data-reading=light] dialog[data-local-choice][aria-labelledby="recheck-titl
   background:#115839; border-color:#115839; color:#fff;
 }
 dialog[data-local-choice] button:hover {box-shadow:0 0 0 1px currentColor}
+
+/* Thread references live outside post text and never become editor values. */
+.thread-count-label {
+  position:absolute!important; inline-size:1px!important; block-size:1px!important;
+  clip-path:inset(50%); overflow:hidden; white-space:nowrap; padding:0!important;
+  border:0!important; margin:0!important;
+}
+#main .reader .note-actions a.reply-link {
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:.24em; min-inline-size:3.25rem; min-block-size:44px; font-variant-numeric:tabular-nums;
+}
+:is(.thread-piece,.thread-credit) .thread-arrow {
+  font:600 1.18em/1 system-ui,sans-serif; color:var(--lf-light,currentColor)
+}
+html[dir=rtl] .thread-arrow{display:inline-block;transform:scaleX(-1)}
+#main .reader .note-source .thread-credit {
+  display:inline-flex; flex-wrap:wrap; align-items:center; gap:.45rem; min-inline-size:0;
+}
+.thread-piece {
+  display:block; min-inline-size:0; max-inline-size:100%; margin-block:.55rem .85rem;
+  border:1px solid color-mix(in srgb,var(--lf-light,#39ff77) 34%,transparent);
+  border-inline-start:2px solid var(--lf-light,#39ff77);
+  border-radius:.46rem; color:var(--lf-ink,inherit);
+  background:linear-gradient(100deg,color-mix(in srgb,var(--lf-light,#39ff77) 6%,transparent),transparent);
+}
+.thread-piece .folio-card {
+  box-sizing:border-box; display:grid; grid-template-columns:minmax(0,1fr);
+  gap:.32rem .8rem; align-items:center; min-block-size:44px; padding:.75rem .9rem;
+  min-inline-size:0; color:inherit; text-decoration:none; overflow-wrap:anywhere;
+  font:450 1rem/1.54 var(--lf-sans,system-ui,sans-serif);
+}
+.thread-piece .folio-card.has-still {grid-template-columns:minmax(0,1fr) min(26%,5rem)}
+.thread-piece .folio-citation {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.26em .58em;
+  color:var(--lf-light,inherit); font-weight:650; line-height:1.45;
+}
+.thread-piece .folio-citation,.thread-piece .folio-words {grid-column:1; min-inline-size:0}
+.thread-piece .folio-citation bdi {min-inline-size:0; overflow-wrap:anywhere}
+.thread-piece .folio-citation bdi+bdi {
+  color:var(--lf-muted,inherit); font:500 .85rem/1.45 var(--mono,monospace);
+}
+.thread-piece .folio-words {unicode-bidi:isolate; white-space:normal}
+.thread-piece .folio-card img.folio-still {
+  display:block; grid-column:2; grid-row:1/span 2; align-self:start; justify-self:center;
+  object-fit:contain; inline-size:100%; max-block-size:5rem; block-size:auto;
+  border-radius:.3rem;
+}
+.thread-piece a.folio-card:hover .folio-citation bdi:first-of-type {text-decoration:underline}
+.thread-piece a.folio-card:focus-visible {outline:2px solid currentColor; outline-offset:3px}
+.thread-piece.thread-target {max-block-size:clamp(6rem,24dvh,14rem);overflow:auto;scrollbar-width:thin}
+.thread-target .folio-words {white-space:pre-wrap}
+.thread-piece.thread-target:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+html[data-reading] .thread-piece,html[data-reading] .thread-piece :is(.folio-card,.folio-citation,.folio-words,.thread-arrow,bdi) {
+  color:inherit; border-color:currentColor;
+}
+@media(max-width:430px){
+  .thread-piece .folio-card {gap:.25rem .48rem; padding:.66rem; font-size:.95rem}
+  .thread-piece .folio-card.has-still {grid-template-columns:minmax(0,1fr) min(24%,4rem)}
+}
+@media(forced-colors:active){.thread-piece{border-color:CanvasText}}
+
+/* Reading 17.4.7. A member's Journal and the public stream. */
+#main .reader .reading-column .by-author,
+#main .reader .editor-user {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.38rem .7rem;
+  margin-block:.4rem 1rem; min-inline-size:0;
+}
+#main .reader .editor-user {justify-content:space-between}
+#main .reader .editor-user h2 {margin:0; overflow-wrap:anywhere}
+#main .reader .by-author a,
+#main .reader :is(.session-member,.editor-user) a[href^="/signout-with-chatgpt"] {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-block-size:44px; min-inline-size:44px; line-height:1.35; text-decoration:none;
+  padding:.45rem .85rem; border-radius:.45rem; border:1px solid var(--lf-edge,currentColor);
+  font:600 .95rem/1.38 var(--lf-sans,system-ui,sans-serif);
+  text-align:center; color:var(--lf-light,#a1ffcb); overflow-wrap:anywhere;
+}
+#main .reader .by-author a[aria-current],
+#main .reader .by-author a:hover,
+#main .reader :is(.session-member,.editor-user) a[href^="/signout-with-chatgpt"]:is(:hover,:focus-visible){
+  background:color-mix(in srgb,currentColor 10%,transparent); border-color:currentColor;
+}
+#main .reader .by-author a[aria-current] {box-shadow:inset 0 -2px currentColor}
+#main .reader :is(.session-member,.editor-user) a[href^="/signout-with-chatgpt"] {
+  margin-inline-start:auto; gap:.5rem; border-color:currentColor;
+}
+#main .reader :is(.session-member,.editor-user) a[href^="/signout-with-chatgpt"]::before {
+  content:""; display:inline-block; inline-size:1em; block-size:1em; flex-shrink:0;
+  background:currentColor;
+  clip-path:polygon(0 0,54% 0,54% 10%,11% 10%,11% 90%,54% 90%,54% 100%,0 100%,0 0,
+    30% 44%,78% 44%,62% 28%,70% 20%,100% 50%,70% 80%,62% 72%,78% 56%,30% 56%,30% 44%,0 0);
+}
+html[dir=rtl] a[href^="/signout-with-chatgpt"]::before {transform:scaleX(-1)}
+@media(min-height:490px) {
+  #main .reader .reading-column > .door-bar:not([data-member=guest]) {
+    position:sticky; inset-block-start:env(safe-area-inset-top,0px); z-index:4;
+    border-block-start:1px solid var(--lf-edge,currentColor);
+    background:var(--quiet-card,#080f11); padding-inline:.45rem;
+    box-shadow:0 .3rem .8rem #0002;
+  }
+  #main .reader .reading-column :is(.note,button,a,input,textarea,summary) {
+    scroll-margin-block-start:9.5rem;
+  }
+}
+#main .reader .activity-key {
+  margin:.6rem 0 1rem; font:400 .95rem/1.53 var(--lf-sans,system-ui,sans-serif);
+  color:var(--lf-muted,#c1d3cc); max-inline-size:64ch;
+}
+#main .reader .note .your-reply {color:var(--lf-light); font-weight:650; margin-block-end:.6em}
+#main .reader .note .note-source {
+  display:flex; align-items:center; flex-wrap:wrap; column-gap:.65rem; row-gap:.3rem;
+}
+#main .reader .note .note-source .post-room {
+  display:inline-flex; align-items:center; max-inline-size:100%; min-inline-size:0;
+  font:650 .91rem/1.35 var(--lf-sans,system-ui,sans-serif); overflow-wrap:anywhere;
+  min-block-size:2.25rem; padding:.28rem .68rem; border:1px solid var(--lf-edge,currentColor);
+  border-radius:.4rem; color:var(--lf-light,#a1ffcb); text-decoration:none;
+  background:color-mix(in srgb,currentColor 5%,transparent);
+}
+#main .reader .note .note-source .post-room:hover {border-color:currentColor}
+/* The language binder inserts a span. It used to inherit the muted byline
+   rule on iOS even on a bright pressed control. Pin both ink properties. */
+:is(#main,.reader,dialog,body) button[data-act=follow][aria-pressed=true] {
+  background:#91ffb6 !important;
+  background:color-mix(in srgb,var(--lf-light,#39ff77) 54%,white) !important;
+  border:1px solid transparent !important; text-shadow:none !important; opacity:1 !important;
+}
+:is(#main,.reader,dialog,body) button[data-act=follow][aria-pressed=true],
+:is(#main,.reader,dialog,body) button[data-act=follow][aria-pressed=true] :is(span,bdi) {
+  color:#04110c !important; -webkit-text-fill-color:#04110c !important;
+  font-weight:700 !important; opacity:1 !important;
+}
+#main .reader button[data-act=follow] {min-block-size:44px; max-inline-size:100%; overflow-wrap:anywhere}
+#main .reader .public-reader:has(.passage-controls){min-inline-size:0; display:block}
+#main .reader .passage-controls :is([hidden],.r-limits[hidden]){display:none !important}
+#main .reader .passage-controls :is(label,select,details,button){max-inline-size:100%;min-inline-size:0}
+#main .reader .passage-controls .r-translator label{
+  display:grid; grid-template-columns:minmax(0,1fr); gap:.35em; margin-block:.45rem;
+}
+#main .reader .passage-controls select {min-block-size:44px; inline-size:100%; font-size:1rem}
+#main .reader .passage-controls .pocket-mode {
+  display:flex; flex-flow:row wrap; flex:1 1 100%; align-items:center;
+  gap:.24rem .8rem; margin-block:.33rem; min-inline-size:0;
+}
+#main .reader .passage-controls .pocket-mode:has(> button[hidden]):has(> .r-reason[hidden]){display:none}
+#main .reader .pocket-mode .pocket-label {display:block; font-size:.95rem; font-weight:650; overflow-wrap:anywhere}
+#main .reader .pocket-mode :is(.r-limits,.r-reason) {flex:1 1 100%; margin:0; overflow-wrap:anywhere}
+#main .reader .pocket-mode [data-local-pair] {border-color:currentColor; padding:.52rem .76rem}
+#main .reader .pocket-quiet:not([open]) summary {font-size:.9em; color:var(--lf-muted,currentColor)}
+html[data-reading] #main .reader :is(.session-member,.editor-user) a[href^="/signout-with-chatgpt"],
+html[data-reading] #main .reader :is(.activity-key,.your-reply,.by-author a,.note-source .post-room,.pocket-quiet:not([open]) summary){
+  color:var(--quiet-ink); border-color:currentColor;
+}
+@media(forced-colors:active){
+  :is(#main,dialog,body) button[data-act=follow][aria-pressed=true] {
+    border:2px solid ButtonText !important; background:Highlight !important;
+  }
+  :is(#main,dialog,body) button[data-act=follow][aria-pressed=true],
+  :is(#main,dialog,body) button[data-act=follow][aria-pressed=true] span{
+    color:HighlightText !important; -webkit-text-fill-color:currentColor !important;
+  }
+}
+
+#gate #seal .destinations a[data-member-exit]{
+  grid-column:1/-1; min-block-size:44px; justify-content:center;
+  border-block-start:1px solid currentColor; color:var(--lf-light,var(--shine,currentColor));
+  text-align:center; font-weight:650;
+}
+html[data-reading] #gate #seal .destinations a[data-member-exit]{color:var(--quiet-ink)}

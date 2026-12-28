@@ -82,7 +82,10 @@ test('same 29 choices, all original labels and descriptions, all board filters s
     assert.equal(dict['door.news'],update);
     assert.equal(dict['folio.reshared'],json('./reshared.json')[id]);
     assert.equal(dict['folio.reshared'].split('{name}').length,2);
-    assert.deepEqual(Object.entries(dict).filter(([k])=>k.startsWith('visit.')).map(([,v])=>v),json('./visit.json')[id]);
+    const visit=Object.entries(dict).filter(([k])=>k.startsWith('visit.')&&k!=='visit.stats').map(([,v])=>v);
+    assert.deepEqual(visit,[...json('./visit.json')[id],...json('./journal-labels.json')[id]]);
+    assert.equal(dict['visit.stats'],id==='en'?'Followers {followers} · Following {following}':dict['profile.summary'].replace(/(?: · |・)[^·・]*$/u,''));
+    assert.match(dict['visit.stats'],/\{followers\}.*\{following\}/u);
     assert.equal(dict['folio.saved'],json('./saved-excerpt.json')[id]);
     assert.deepEqual([dict['door.confirm'],dict['door.earlier']],json('./place-hints.json')[id]);
     assert(update.includes('reCAW')&&!/[<>{}]/.test(update));

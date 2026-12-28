@@ -89,7 +89,7 @@ test('Only the cited author and direct source can supply a photo or words. Remov
   const id=await send(v,a,body);
   const row=await get(v,id);
   assert.equal(row.body,body);
-  assert.deepEqual(row.origins,[{line:0,id:middle,name:b.name,words:'My new words',photo:{slot:0,alt:picture.alt}}]);
+  assert.deepEqual(row.origins,[{line:0,id:middle,name:b.name,words:'My new words Second sentence',photo:{slot:0,alt:picture.alt}}]);
   assert(!JSON.stringify(row.origins).includes('old line'));
   assert(!JSON.stringify(row.origins).includes(picture.data));
   const r=await v.call(null,null,'/api/photo/'+middle+'/0');
@@ -183,4 +183,83 @@ test('Absent optional lookup leaves the original, while a missing photo does not
   const fallback={id:5,name:'moss',board:'general',body:'My lantern',photo_labels:'[]'};
   await showOrigins([row],()=>({async all(){return {results:[fallback]}}}));
   assert.deepEqual(row.origins,[{id:5,line:0,name:'moss',words:'My lantern'}]);
+});
+
+test('a line break keeps the second thought, clipping is explicit and nested cards stay out',()=>{
+  assert.equal(originalWords('一行目\n\n 二行目\n三行目'),'一行目 二行目 三行目');
+  assert.equal(originalWords('A\n> @moss · #journal/post/1\n> private words in an old quote\nB'),'A B');
+  assert.equal(originalWords('一'.repeat(142)),'一'.repeat(142));
+  assert.equal(originalWords('一'.repeat(143)),'一'.repeat(141)+'…');
+  assert.equal(originalWords('砂'.repeat(140)+'🦅\u200d🔥が飛ぶ'),'砂'.repeat(140)+'…');
+  assert.equal(originalWords('> no prose\nhttps://example.test/link\nipfs://test'),'');
+});
+test('a visible reply names the actual parent, keeps the author and drops context after removal',async t=>{
+  const lab=await setup(t);
+  const {api,a,b}=lab;
+  const base=await send(lab,a,'Lanterns\nby the water',[picture]);
+  const next=await send(lab,b,'ありがとう\n明日も来ます',[],base);
+  for(const header of [guest,{'X-CAW-View':'public','X-CAW-Request':randomUUID()}]){
+    const page=await api(null,null,200,'/api/flock?post='+next,header);
+    assert.equal(page.focus.name,b.name);
+    assert.deepEqual(page.focus.inReplyTo,{id:base,name:a.name,words:'Lanterns by the water',photo:{slot:0,alt:picture.alt}});
+    assert.equal(page.focus.parent,base);
+    assert.equal(page.focus.body,'ありがとう\n明日も来ます');
+  }
+  const mine=await api(b,null,200,'/api/flock?mine=1');
+  assert.equal(mine.posts.find(p=>p.id===next).inReplyTo.name,a.name);
+  const regular=await api(null,null,200,'/api/flock?post='+next);
+  assert.equal(regular.focus.inReplyTo,undefined);
+  const older=await api(null,null,200,'/api/flock?post='+base,guest);
+  assert.equal(older.posts.find(p=>p.id===next).inReplyTo.id,base);
+  await api(a,remove(base));
+  const kept=await get(lab,next);
+  assert.equal(kept.parent,base);
+  assert.equal(kept.inReplyTo,undefined);
+  assert.equal(kept.body,'ありがとう\n明日も来ます');
+  assert(!JSON.stringify(kept).includes('by the water'));
+});
+test('same-board parents only, no inference from mentions or text if provenance is missing',async()=>{
+  const entries=[
+    {id:105,parent:1,board:'messages',body:'@other'},
+    {id:106,parent:2,board:'messages',body:''},
+    {id:107,parent:3,board:'messages',body:'ok'},
+    {id:108,parent:4,board:'messages',body:'ok'},
+    {id:109,parent:5,board:'messages',body:'ok'},
+    {id:110,parent:110,board:'messages',body:'ok'},
+    {id:111,parent:112,board:'messages',body:'ok'},
+    {id:112,parent:1,removed:true,board:'messages',body:'ok'}
+  ];
+  const source={name:'verified',board:'messages',body:'author text',photo_labels:'[]'};
+  const results=[{...source,id:1},{...source,id:2},{...source,id:3,removed:true},
+    {...source,id:4,board:'workshop'},{...source,id:5,name:'<img>'}];
+  await showOrigins(entries,(q,...ids)=>{
+    assert(q.includes('n.removed=0'));
+    assert.deepEqual(ids,[1,2,3,4,5]);
+    return {all:async()=>({results})};
+  });
+  assert.deepEqual(entries.map(p=>p.inReplyTo?.name||''),['verified','verified','','','','','','']);
+  assert(!JSON.stringify(entries).includes('<img>'));
+  assert.equal(entries[1].inReplyTo.photo,undefined);
+});
+test('full page of replies and quotes stays bounded and repeated parents share a read',async()=>{
+  const rows=Array.from({length:26},(_,i)=>({id:301+i,parent:201+i,board:'general',
+    body:[1,2,3].map(n=>ref({name:'pupil'},n+3*i)).join('\n')}));
+  const calls=[];
+  const sql=(_, ...ids)=>{
+    calls.push(ids.length);
+    return {all:async()=>({results:ids.map(id=>({id,board:'general',body:'text',name:'pupil',photo_labels:'[]'}))})};
+  };
+  await showOrigins(rows,sql);
+  assert.deepEqual(calls,[78,26]);
+  for(const r of rows){
+    assert.equal(r.inReplyTo.id,r.parent);
+    assert.equal(r.origins.length,3);
+  }
+  const shared=rows.map((r,i)=>({id:r.id,body:'hello '+i,parent:1,board:'general'}));
+  await showOrigins(shared,sql);
+  assert.deepEqual(calls,[78,26,1]);
+  const missing=[{id:23,parent:1,body:'hello',board:'general'}];
+  await showOrigins(missing,()=>({all:async()=>{throw Error('offline')}}));
+  assert.equal(missing[0].inReplyTo,undefined);
+  assert.equal(missing[0].parent,1);
 });

@@ -12,6 +12,10 @@ import {page,edition,boardGuide,stableReading,keepShade} from './pages.mjs';
 import {updateSocial} from './social.mjs';
 import {updateJournal} from './journal.mjs';
 import {quickReading,refreshControls,refreshReader} from './visit.mjs';
+import {activityReads,activityNav,activityClient,activityMenu} from './streams.mjs';
+import {installLibrary} from './local-reader/library.mjs';
+import {makeReader,catalog} from './local-reader/assemble.mjs';
+import {readingTools} from './local-reader/card.mjs';
 import {profileReads,profileReader,translateProse} from './folios.mjs';
 
 const [src,dst,rev,date]=process.argv.slice(2);
@@ -25,7 +29,7 @@ const data=name=>read(join(here,name)).toString();
 const json=name=>JSON.parse(data(name));
 const put=(file,b)=>writeFileSync(file,b,{flag:'wx',mode:0o600});
 const pins=json('../lanterns/results/build.json');
-const result={before:pins.after,after:'Reading 17.4.6 · First Light · '+rev.slice(0,10)+' · '+date,
+const result={before:pins.after,after:'Reading 17.4.7 · First Light · '+rev.slice(0,10)+' · '+date,
   revision:rev,translations:'draft',builds:{}};
 const keys=['codes','tech'];
 assert.equal(pins.revision,'54cef3a836741f0147a3e4913348fc06e13038d3');
@@ -55,14 +59,34 @@ function packed(file,pub){
   return {size:code.length,worker:hash(code),files:manifest};
 }
 
-const script={ 'room.js':s=>quickReading(translateProse(keepShade(firstChoice(s)))), 'reading.js':stableReading, 'i-social.js':s=>refreshControls(profileReader(updateSocial(s))),'i-journal.js':boardGuide,'edition.js':edition };
+// Only the separate, same-origin language worker may run a pinned WASM file.
+// Its connection policy, like the page, is limited to the site itself.
+function readerPolicy(input){
+  const source=installLibrary(input.toString(),catalog);
+  const at="    if(type.startsWith('text/html'))headers['Content-Security-Policy']=policy[doc];";
+  const rule="default-src 'none'; script-src 'wasm-unsafe-eval'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'";
+  assert.equal(source.split(at).length,2);
+  return Buffer.from(source.replace(at,()=>at+
+    "\n    if(doc==='/local-reader.js')headers['Content-Security-Policy']="+JSON.stringify(rule)+";"));
+}
+assert.equal(catalog.engine[1],4960506);
+const sizes=Object.fromEntries(Object.entries(catalog.packs)
+  .map(([leg,[,files]])=>[leg,files.reduce((n,p)=>n+p[2],0)]));
+const script={
+  'room.js':s=>readingTools(quickReading(translateProse(keepShade(firstChoice(s)))),sizes),
+  'reading.js':s=>activityMenu(stableReading(s)),
+  'i-social.js':s=>activityClient(refreshControls(profileReader(updateSocial(s)))),
+  'i-journal.js':s=>activityNav(boardGuide(s)),
+  'edition.js':edition
+};
 for(const key of keys){
   const host='cawmmunity.'+key,baseline=pins.builds[key];
   const old=dir(existsSync(join(source,host))?join(source,host):join(dir(join(source,key)),'.sites-checkout'));
   const inputs=dir(join(old,'public')),root=make(join(target,host));
   const pub=make(join(root,'public'));
-  const builder=read(join(old,'build-worker.mjs'));
-  assert.equal(hash(builder),baseline.builder);
+  const initial=read(join(old,'build-worker.mjs'));
+  assert.equal(hash(initial),baseline.builder);
+  const builder=key==='tech'?readerPolicy(initial):initial;
   put(join(root,'build-worker.mjs'),builder);
   // A local placeholder is never suitable for a saved Site.
   const meta={project_id:'local-public-preview',...(key==='tech'?{d1:'DB'}:{})};
@@ -77,6 +101,7 @@ for(const key of keys){
   const generated=lightReader(previous['i18n.js'].toString(),json('labels.json'),json('boards.json'),data('choice.js'));
   const home=['index.html',key==='codes'?'tech.html':'codes.html'];
   const next={...previous,'i18n.js':generated.runtime,'first-light.css':data('first-light.css'),...generated.assets};
+  if(key==='tech')next['local-reader.js']=makeReader();
   for(const file of home){
     const old=previous[file].toString();
     next[file]=page(old,rev,date);
@@ -120,7 +145,7 @@ for(const key of keys){
     const worker=read(join(old,'flock-api.mjs'));
     assert.equal(hash(worker),baseline.journal);
     const oldApi=updateJournal(worker.toString());
-    const api=profileReads(oldApi);
+    const api=activityReads(profileReads(oldApi));
     const start="      const q = url.searchParams, board = q.get('board')";
     const stop="    if (request.method !== 'POST')";
     const stable=text=>[text.slice(0,text.indexOf(start)),text.slice(text.indexOf(stop))];
