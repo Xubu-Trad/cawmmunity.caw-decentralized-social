@@ -30,6 +30,15 @@ export function edition(s) {
 }
 
 export function boardGuide(s) {
+  // Keep the public Journal within reach even inside a static sample.
+  // No profile check or live feed request is made for the sample pages.
+  const strip='<nav class="reader-tabs door-journal" data-access="nav.journal">'+
+    '<a href="#journal" data-msg="feed.today"></a>'+
+    '<a href="#journal/general" data-msg="nav.general"></a>'+
+    '<a href="#journal/threads" data-msg="feed.threads"></a>'+
+    '<a href="#journal/samples" aria-current="page" data-msg="feed.samples"></a></nav>';
+  const sample='<nav class="reader-tabs" data-access="feed.samples">';
+  s=replace(s,sample,strip+'\n      '+sample);
   return replace(s, "$"+"{L('board.'+id)}</a>",
     '<span class="door-topic">$'+"{L('board.'+id)}"+'<small data-msg="door.topic.$'+'{id}"></small></span></a>');
 }
@@ -41,7 +50,7 @@ const review='https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/i
 export function page(s,revision,date) {
   assert(/^(?:preview|[0-9a-f]{40})$/.test(revision));
   assert(/^\d{4}-\d\d-\d\d$/.test(date) && date>='2026-12-27' && new Date(date).toISOString().slice(0,10)===date);
-  const version='Reading 17.4.3 · First Light · '+revision.slice(0,10)+' · '+date;
+  const version='Reading 17.4.4 · First Light · '+revision.slice(0,10)+' · '+date;
   assert.equal(s.split(oldStamp).length,4);
   s=s.replaceAll(oldStamp,version);
   // Only the guide front page needs same-origin reads for its language files.
@@ -69,4 +78,53 @@ export function page(s,revision,date) {
       '$1Read the public Journal, join a board or try the practice wallet. The balance is imaginary and stays in this browser.');
   }
   return s;
+}
+
+// The header keeps the same action at the same position. Both ways to
+// select a paper dispatch through the existing reader, including its storage.
+export function stableReading(s) {
+  const a=s.indexOf("  const shade=document.createElement('button');");
+  const b=s.indexOf("  // The frame is a screen-edge ornament.",a);
+  assert(a>0 && b>a && b-a<1650);
+  return replace(s,s.slice(a,b),`  if (view && plain) {
+    const modal=document.querySelector('.theme-picker');
+    const caption=ui.bind(document.createElement('label'),'home.look');
+    const paper=view.cloneNode(true);
+    caption.htmlFor=paper.id='paper-mode';
+    const group=document.createElement('div');
+    group.className='door-paper';
+    group.append(caption,paper);
+    modal?.querySelector('#preset-heading')?.before(group);
+    let last='dark';
+    function updateView(){
+      const mode=root.dataset.reading;
+      if (mode==='light'||mode==='dark') last=mode;
+      paper.value=mode||'art';
+      plain.setAttribute('aria-pressed',String(!!mode));
+      plain.title=ui.message('seal.plain');
+      // Do not exchange the control or its name on a change of state.
+      ui.bind(plain,'seal.plain');
+    }
+    function setView(value) {
+      view.value=value;
+      view.dispatchEvent(new Event('change',{bubbles:true}));
+      updateView();
+    }
+    plain.hidden=false;
+    plain.addEventListener('click',()=>setView(root.hasAttribute('data-reading')?'art':last));
+    paper.addEventListener('change',()=>setView(paper.value));
+    new MutationObserver(updateView).observe(root,{attributes:true,attributeFilter:['data-reading']});
+    document.addEventListener('caw:language',updateView);
+    updateView();
+  }
+  document.addEventListener('caw:language',label);
+
+`);
+}
+
+export function keepShade(s) {
+  return replace(s,"swap.onclick=()=>document.querySelector('#paper-mode')?.click();",`swap.onclick=()=>{
+  view.value=root.dataset.reading==='light'?'dark':'light';
+  view.dispatchEvent(new Event('change',{bubbles:true}));
+};`);
 }

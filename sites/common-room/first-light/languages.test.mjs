@@ -59,6 +59,9 @@ function readWords(k){
   [dict['door.confirm'],dict['door.earlier']]=made.index[k].hints;
   assert.equal(dict['door.news'],catalogs[k][11]);
   dict['door.news']=json('./place-note.json')[k];
+  assert.equal(dict['door.picker'],catalogs[k][3]);
+  dict['door.picker']=made.index[k].picker;
+  if(k==='ja')dict['seal.plain']='簡易表示';
   return dict;
 }
 test('same 29 choices, all original labels and descriptions, all board filters still searchable',()=>{
@@ -91,7 +94,8 @@ test('same 29 choices, all original labels and descriptions, all board filters s
       assert.equal(dict['door.topic.'+key],guides[id][n]);
       assert(made.boardTerms['board.'+key].includes(strings[id].topics[n]));
     }
-    assert(dict['door.picker'].includes('chatgpt_account_missing'));
+    assert.equal(dict['door.picker'],json('./picker-help.json')[id]);
+    assert(dict['door.picker'].includes('chatgpt_account_missing') && dict['door.picker'].includes('×'));
   }
 });
 test('incomplete or unsafe translation inputs are rejected during the build',()=>{

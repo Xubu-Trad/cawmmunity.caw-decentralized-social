@@ -8,7 +8,7 @@ import {gunzipSync} from 'node:zlib';
 import {Script} from 'node:vm';
 import {hash,withNotice} from './notice.mjs';
 import {lightReader,firstChoice} from './languages.mjs';
-import {page,edition,boardGuide} from './pages.mjs';
+import {page,edition,boardGuide,stableReading,keepShade} from './pages.mjs';
 import {updateSocial} from './social.mjs';
 import {updateJournal} from './journal.mjs';
 
@@ -23,7 +23,7 @@ const data=name=>read(join(here,name)).toString();
 const json=name=>JSON.parse(data(name));
 const put=(file,b)=>writeFileSync(file,b,{flag:'wx',mode:0o600});
 const pins=json('../lanterns/results/build.json');
-const result={before:pins.after,after:'Reading 17.4.3 · First Light · '+rev.slice(0,10)+' · '+date,
+const result={before:pins.after,after:'Reading 17.4.4 · First Light · '+rev.slice(0,10)+' · '+date,
   revision:rev,translations:'draft',builds:{}};
 const keys=['codes','tech'];
 assert.equal(pins.revision,'54cef3a836741f0147a3e4913348fc06e13038d3');
@@ -53,7 +53,7 @@ function packed(file,pub){
   return {size:code.length,worker:hash(code),files:manifest};
 }
 
-const script={ 'room.js':firstChoice, 'i-social.js':updateSocial,'i-journal.js':boardGuide,'edition.js':edition };
+const script={ 'room.js':s=>keepShade(firstChoice(s)), 'reading.js':stableReading, 'i-social.js':updateSocial,'i-journal.js':boardGuide,'edition.js':edition };
 for(const key of keys){
   const host='cawmmunity.'+key,baseline=pins.builds[key];
   const old=dir(existsSync(join(source,host))?join(source,host):join(dir(join(source,key)),'.sites-checkout'));

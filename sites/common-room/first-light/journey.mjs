@@ -1,6 +1,7 @@
 // Public mode is GET-only and never enters a provider. Local mode uses a
 // loopback-only server, an in-memory SQLite database and fictional visitors.
 import assert from 'node:assert/strict';
+import {readingControl,journalRoutes,checkGuestLinks} from './wayfinding.mjs';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';
@@ -32,6 +33,7 @@ const captions=JSON.parse(readFileSync(join(here,'boards.json')));
 const actions=JSON.parse(readFileSync(join(here,'labels.json')));
 const news=JSON.parse(readFileSync(join(here,'place-note.json')));
 const changes=JSON.parse(readFileSync(join(here,'place-hints.json')));
+const picker=JSON.parse(readFileSync(join(here,'picker-help.json')));
 const all=Object.keys(captions);
 const note=JSON.parse(readFileSync(join(here,'december27.json')));
 const dims=[[390,844,'en'],[1440,900,'en'],[820,1180,'ja'],[360,780,'fa']];
@@ -101,7 +103,7 @@ async function visit(origin,w,h,lang,allowLogin=false,mobile=w<1024,beforeWords)
     const u=new URL(r.url());
     if(u.pathname.startsWith('/words-'))languages.push([u.pathname.slice(1),r.status()]);
   });
-  await p.addInitScript(()=>{
+  await ctx.addInitScript(()=>{
     window.__testPolicy=[];
     document.addEventListener('securitypolicyviolation',e=>window.__testPolicy.push([e.effectiveDirective,e.blockedURI==='inline'?'inline':'source']));
   });
@@ -207,6 +209,7 @@ async function readOnly(site,origin,w,h,lang){
       await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
     });
     await snap(p,name+'-cover');
+    await readingControl({p,room,snap,name,checks});
     assert.equal(await p.locator('#quick-mode').count(),0);
     assert.equal(await p.locator('#reading-mode').count(),1);
     const a=p.locator('#shortcuts .door-wallet');
@@ -247,6 +250,7 @@ async function readOnly(site,origin,w,h,lang){
         },id);
         assert.deepEqual(ok.slice(0,6),[true,id,id,['ar','fa','ur','he'].includes(id)?'rtl':'ltr',news[id],captions[id][0]]);
         assert(ok[6]<=1,id+' overflow');
+        assert.equal(await p.evaluate(()=>window.cawLanguage.message('door.picker')),picker[id]);
         assert.deepEqual(await p.evaluate(()=>['door.confirm','door.earlier'].map(k=>window.cawLanguage.message(k))),changes[id]);
       }
       checks.allLanguages=all.length;
@@ -288,6 +292,7 @@ async function readOnly(site,origin,w,h,lang){
       assert.equal(await p.locator('.door-bar').first().getAttribute('data-member'),'guest');
       // Only fixture content may appear in saved captures of the Journal.
       if(local)await snap(p,name+'-account');
+      await journalRoutes({p,room,snap,name,local,checks,help:picker[lang]});
       const buttons=p.locator('.commons .door-react');
       if(await buttons.count()){
         await buttons.first().click();
@@ -351,7 +356,7 @@ async function conversations(origin,w,h,lang){
     await first(p,origin,'#journal',lang);
     await p.locator(guest).waitFor();
     await p.locator('details.lf-sign summary').click();
-    assert((await p.locator('.door-picker').textContent()).includes('chatgpt_account_missing'));
+    assert.equal(await p.locator('.door-picker').textContent(),picker[lang]);
     await p.locator('details.lf-sign summary').click();
     await p.locator('[data-note="13"] .door-react').first().click();
     assert.equal(one.writes(),0);
@@ -361,10 +366,27 @@ async function conversations(origin,w,h,lang){
     assert.equal(await p.locator(reaction(4,'like')+','+reaction(4,'recaw')).count(),0);
     assert.equal(await p.locator('[data-note="4"] .ink-numbers').count(),1);
     const popup=await ctx.newPage();
+    popup.setDefaultTimeout(12000);
+    popup.on('pageerror',err=>one.failures.push('extra tab '+err.name));
+    let publicReads=0;
+    await popup.route('**/api/flock?*',async route=>{
+      const request=route.request();
+      const headers=await request.allHeaders();
+      if(request.method()!=='GET'||headers['x-caw-view']!=='public'||headers['x-caw-context']||
+          headers.cookie||headers.authorization){
+        one.failures.push('guest must not use the account cookie or context');
+        return route.abort();
+      }
+      publicReads++;
+      return route.fallback();
+    });
     try{
       await popup.goto(origin+'/#journal',{waitUntil:'domcontentloaded'});
       await popup.locator(guest).waitFor();
       assert.equal(await popup.locator(who).count(),0,'New tab must not borrow the first one');
+      await checkGuestLinks(popup,origin);
+      assert(publicReads>=4,'Expected guest requests on all four loads');
+      assert.equal(one.writes(),0);
     }finally{await popup.close()}
     await p.bringToFront();
     await first(two.p,origin,'#journal/profile',lang);
@@ -441,7 +463,7 @@ async function conversations(origin,w,h,lang){
     await two.p.reload({waitUntil:'domcontentloaded'});
     await two.p.locator(guest).waitFor();
     assert.deepEqual([...one.failures,...two.failures],[]);
-    const row={w,h,lang,profiles:2,extraTab:'guest',writes:one.writes(),loginReplay:0,ownReactions:0,
+    const row={w,h,lang,profiles:2,extraTab:'guest',copied:'guest',expired:'guest',duplicate:'guest',writes:one.writes(),loginReplay:0,ownReactions:0,
       draftKept:true,topicIsolation:true,photo:true,reply:true,otherBrowserUnchanged:true,refresh:'guest'};
     result.rows.push(row);record();console.log('two profiles',w,lang,'OK');
   }catch(e){

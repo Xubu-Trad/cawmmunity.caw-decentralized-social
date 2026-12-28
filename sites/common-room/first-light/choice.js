@@ -106,6 +106,8 @@
             pack[1].length!==keys.length || pack[1].some(v=>typeof v!=='string'||!v.trim())) throw Error('Wrong catalog');
         const dict=Object.fromEntries(keys.map((k,i)=>[k,pack[1][i]]));
         dict['door.news']=catalogIndex[id].news;
+        dict['door.picker']=catalogIndex[id].picker;
+        if(id==='ja')dict['seal.plain']='簡易表示';
         [dict['door.confirm'],dict['door.earlier']]=catalogIndex[id].hints;
         return Object.freeze(dict);
       } finally {

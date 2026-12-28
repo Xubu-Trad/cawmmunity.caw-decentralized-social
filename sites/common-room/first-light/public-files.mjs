@@ -58,7 +58,7 @@ report.redirect=await get(zone==='codes'?'tech.html':'codes.html',true);
     inlineAdded:extra.length,challengeMarkers:challenge,providerPaths:sources(html).filter(src=>src.startsWith('/cdn-cgi/')).length,
     sameScriptSources:true,samePagePolicy:true,hsts:ttl});
 }
-for(const name of ['i18n.js','first-light.css','room.js','i-journal.js','i-social.js','edition.js',...words]){
+for(const name of ['i18n.js','first-light.css','room.js','i-journal.js','i-social.js','edition.js','reading.js','i-tools.js','reading.css','room.css','journal.css',...words]){
   try{
     const {value,media}=await get(name);
     assert.equal(hash(value),files[name],'file digest');

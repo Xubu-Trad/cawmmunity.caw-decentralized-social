@@ -10,6 +10,12 @@ export function updateSocial(source) {
     if (i<0||j<=i)throw Error('Missing '+a);
     once(source.slice(i,j),next);
   };
+  // Set a static, public fallback for a copied link or a new tab. Only the
+  // existing trusted click handler can add a fresh, one-use return marker.
+  once('    const returnTo = destination();',`    const publicTab=['journal','journal/general','journal/threads','journal/profile','journal/following'].includes(path);
+    const returnTo=encodeURIComponent('/#'+(publicTab?path:'journal'));`);
+  once("${board?'<a class=\"return-to-boards\" href=\"#boards\" data-msg=\"feed.boardLink\"></a>':tabs()}",
+       "${!board || path==='journal/general'?tabs():''}\n        ${board?'<a class=\"return-to-boards\" href=\"#boards\" data-msg=\"feed.boardLink\"></a>':''}");
   once('  function issue(text) {',`  function issue(text) {
     if (text==='Profile media budget exceeded.') return 'door.full';
     if (text==='Post changed. Refresh and try again.') return 'door.retry';

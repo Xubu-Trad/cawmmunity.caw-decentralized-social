@@ -136,3 +136,59 @@ html body #first-language .lang-crest + .door-hint[role=status]{
   color:var(--c); font:400 .9rem/1.35 system-ui,sans-serif; text-align:center;
   overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
 }
+
+/* Keep the same reader switch throughout a visit. Its inset tick and
+   underlined label also distinguish Plain with color turned off. */
+html body[data-entrance] #gate.wrap .preferences #plain-toggle:not([hidden]){
+  position:relative;font:500 clamp(.925rem,1vw,1rem)/1.26 Cinzel,Georgia,serif;
+  letter-spacing:.025em;min-block-size:44px;flex:none;
+}
+html body[data-entrance] #gate.wrap .preferences #plain-toggle[aria-pressed=true]{
+  color:var(--shine);text-decoration:underline;text-underline-offset:.32em;
+}
+html body[data-entrance] #gate.wrap .preferences #plain-toggle[aria-pressed=true]::after{
+  content:"";position:absolute;inset-inline-start:1.04em;top:calc(50% - 1.02em);
+  width:.57em;height:.28em;border-inline-start:2px solid currentColor;
+  border-bottom:2px solid currentColor;transform:rotate(-45deg);
+}
+#main .reader nav.reader-tabs[data-access="nav.journal"] a{
+  min-block-size:44px;display:inline-flex;align-items:center;
+}
+#main .reader nav.reader-tabs[data-access="nav.journal"] a[aria-current=page]{
+  border-block-end:2px solid currentColor;color:var(--lf-accent);font-weight:650;
+}
+#main .reader .door-journal{gap:0 clamp(.72rem,2.2vw,1.28rem);margin-block-end:.34rem}
+#main .reader .door-journal + nav.reader-tabs{margin-block-start:.14rem}
+#main .reader .door-journal + nav.reader-tabs a{font-size:.93em;min-block-size:44px}
+.theme-picker .door-paper{
+  display:flex;gap:.4rem 1.2rem;align-items:center;flex-wrap:wrap;
+  margin-block:.9rem 1.15rem;padding-block:.65rem;border-block:1px solid var(--seam);
+}
+.theme-picker .door-paper label{color:var(--shine);line-height:1.35}
+.theme-picker .door-paper select{
+  min-inline-size:0;max-inline-size:100%;min-block-size:44px;flex:1 1 14rem;
+  padding:.4rem .7rem;font:inherit;color:var(--snow);background:var(--night);
+  border:1px solid var(--seam);border-radius:.32rem;
+}
+.theme-picker .door-paper select:focus-visible{outline:2px solid var(--shine);outline-offset:3px}
+@media (max-width:1040px){
+  html body[data-entrance] #gate.wrap .preferences #plain-toggle:not([hidden]){font-size:.9rem}
+}
+@media (max-width:650px){
+  html[data-reading] body[data-entrance] #gate.wrap{
+    padding-inline:max(min(1.1rem,4.4vw),env(safe-area-inset-left)) max(min(1.1rem,4.4vw),env(safe-area-inset-right));
+    padding-block:calc(1.1rem + env(safe-area-inset-top)) .45rem;
+  }
+  html body[data-entrance] #gate.wrap .preferences #plain-toggle:not([hidden]){
+    width:44px;gap:0;padding:0;font-size:0;
+  }
+  html body[data-entrance] #gate.wrap .preferences #plain-toggle[aria-pressed=true]{
+    box-shadow:inset 0 0 0 1px currentColor;border-radius:50%;
+  }
+  html body[data-entrance] #gate.wrap .preferences #plain-toggle[aria-pressed=true]::after{
+    inset-inline-start:26px;top:8px;width:8px;height:4px;
+  }
+}
+@media (forced-colors:active){
+  #gate #plain-toggle[aria-pressed=true]{outline:2px solid ButtonText;outline-offset:-4px}
+}

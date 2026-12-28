@@ -45,11 +45,14 @@ for(const output of runs){
       const r=take();
       read(r,site,w,h,l);
       assert(r.picker&&r.reloaded);
+      assert(r.plain?.pressed&&r.plain.themeControls&&r.plain.lastPaper);
+      assert(Number.isInteger(r.plain.drift)&&r.plain.drift>=0&&r.plain.drift<=2);
       assert.equal(r.languageFilesAtEntry,l==='en'?0:1);
       if(local&&w===390)assert.equal(r.allLanguages,29);
       if(local&&l==='fa')assert.equal(r.additionalRtlReloads,4);
       if(site==='tech'){
         assert(r.guest&&r.guestProfile&&r.boards===29);
+        assert.deepEqual(r.tabs,{visits:7,returnLink:true,samplesSeparate:true,accountHint:true});
         if(r.invite)authPrompts++;
         if(local)assert(r.invite);
       }
@@ -79,6 +82,7 @@ for(const output of runs){
   if(local)for(const [w,h,l] of [[390,844,'en'],[1440,900,'ja']]){
     const r=take();
     assert.deepEqual([r.w,r.h,r.lang,r.profiles,r.extraTab,r.refresh],[w,h,l,2,'guest','guest']);
+    assert.deepEqual([r.copied,r.expired,r.duplicate],['guest','guest','guest']);
     assert(r.loginReplay===0&&r.ownReactions===0&&r.writes>0);
     assert(r.draftKept&&r.topicIsolation&&r.photo&&r.reply&&r.otherBrowserUnchanged);
   }
