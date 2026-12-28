@@ -79,6 +79,8 @@ Use Bash. Run each step individually and wait for its condition. **Any failed co
 
 **Outside the command namespace**, privately check the guest’s actual interfaces, routes, mounts, host integration, proxies and service sockets. On Linux, `ip -brief link`, `ip route show table all`, `ip -6 route show table all` and `findmnt -rn -o TARGET,FSTYPE` are useful local checks when available. Check the host controls too. Never publish the output. Show only the limited evidence W needs. Do not run these checks inside `off`. If effective isolation is unclear, stop before handling records. Repeat after every restart and at step 9.
 
+For a privacy check before showing anything, the [optional read-only station check](station-check/README.md) compares the shell and visible guest views of interfaces and mounts. It displays warning categories only. Run it in the regular guest shell, outside `off`. Stop on a warning and investigate privately with W. Even a clear screen still needs independent observation of the host, guest and alternate routes. This check cannot authorize a restart or outage.
+
 Use these definitions in every new shell, including after each reboot. Keep the variables at the same paths. Use the exact two commits below even if this checklist is updated. Do not use this documentation commit for either executable checkout.
 
 <details>
