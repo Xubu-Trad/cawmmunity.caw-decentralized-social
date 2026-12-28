@@ -11,6 +11,7 @@ import {lightReader,firstChoice} from './languages.mjs';
 import {page,edition,boardGuide,stableReading,keepShade} from './pages.mjs';
 import {updateSocial} from './social.mjs';
 import {updateJournal} from './journal.mjs';
+import {quickReading,refreshControls,refreshReader} from './visit.mjs';
 import {profileReads,profileReader,translateProse} from './folios.mjs';
 
 const [src,dst,rev,date]=process.argv.slice(2);
@@ -24,7 +25,7 @@ const data=name=>read(join(here,name)).toString();
 const json=name=>JSON.parse(data(name));
 const put=(file,b)=>writeFileSync(file,b,{flag:'wx',mode:0o600});
 const pins=json('../lanterns/results/build.json');
-const result={before:pins.after,after:'Reading 17.4.5 · First Light · '+rev.slice(0,10)+' · '+date,
+const result={before:pins.after,after:'Reading 17.4.6 · First Light · '+rev.slice(0,10)+' · '+date,
   revision:rev,translations:'draft',builds:{}};
 const keys=['codes','tech'];
 assert.equal(pins.revision,'54cef3a836741f0147a3e4913348fc06e13038d3');
@@ -54,7 +55,7 @@ function packed(file,pub){
   return {size:code.length,worker:hash(code),files:manifest};
 }
 
-const script={ 'room.js':s=>translateProse(keepShade(firstChoice(s))), 'reading.js':stableReading, 'i-social.js':s=>profileReader(updateSocial(s)),'i-journal.js':boardGuide,'edition.js':edition };
+const script={ 'room.js':s=>quickReading(translateProse(keepShade(firstChoice(s)))), 'reading.js':stableReading, 'i-social.js':s=>refreshControls(profileReader(updateSocial(s))),'i-journal.js':boardGuide,'edition.js':edition };
 for(const key of keys){
   const host='cawmmunity.'+key,baseline=pins.builds[key];
   const old=dir(existsSync(join(source,host))?join(source,host):join(dir(join(source,key)),'.sites-checkout'));
@@ -125,8 +126,10 @@ for(const key of keys){
     const stable=text=>[text.slice(0,text.indexOf(start)),text.slice(text.indexOf(stop))];
     assert(api.includes(start)&&api.includes(stop));
     assert.deepEqual(stable(api),stable(oldApi),'Only change the public read projection');
-    put(join(root,'flock-api.mjs'),api);
-    mark.journal=hash(api);
+    const extra=refreshReader(api);
+    assert.equal(extra.slice(extra.indexOf(stop)),oldApi.slice(oldApi.indexOf(stop)));
+    put(join(root,'flock-api.mjs'),extra);
+    mark.journal=hash(extra);
   }
   execFileSync(process.execPath,['build-worker.mjs',host],{cwd:root,stdio:'inherit'});
   const verified=packed(join(root,'dist/server/index.js'),pub);

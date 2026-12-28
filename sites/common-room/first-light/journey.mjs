@@ -15,6 +15,8 @@ const local=version==='local';
 const long=process.argv[6]==='long';
 const widths=process.argv[6]==='widths';
 const folios=process.argv[6]==='folios';
+const returns=process.argv[6]==='visit';
+if(returns)assert(local,'Session and model fixtures are loopback only.');
 if(folios)assert(local,'All write checks are loopback only.');
 if(widths) assert(local,'Use the language matrix on the private pair only');
 if(long) assert(local,'The longer conversation is a loopback fixture only');
@@ -28,8 +30,8 @@ const browser=await api[engine].launch({
 const device=browser.version();
 const result={mode:version,engine,device,captures:engine!=='webkit',stamp:built.after,revision:built.revision,rows:[]};
 const sha=b=>createHash('sha256').update(b).digest('hex');
-if(long) {
-  result.case='older-posts';
+if(long||returns) {
+  result.case=long?'older-posts':'refresh-and-translate';
   result.worker=sha(readFileSync(join(pair,'cawmmunity.tech/dist/server/index.js')));
   assert.equal(result.worker,built.builds.tech.worker);
 }
@@ -545,7 +547,16 @@ async function languageFailure(site,origin){
 }
 try{
   mkdirSync(out,{mode:0o700});
-  if(folios){
+  if(returns){
+    const {visitReading}=await import('./visit-browser.mjs');
+    const screens=[[390,844,'en'],[820,1180,'ja'],[1440,900,'en'],[360,780,'fa']];
+    const selected=process.argv[7];
+    if(selected)assert(screens.some(([w])=>String(w)===selected));
+    for(const viewport of screens){
+      if(selected&&String(viewport[0])!==selected)continue;
+      await launched('tech',origin=>visitReading({origin,viewport,visit,first,choose,room,snap,engine,record,result}));
+    }
+  }else if(folios){
     const {visitFolios}=await import('./profile-visit.mjs');
     result.case='profile-citations';
     const screens=[[390,844,'ja'],[820,1180,'ja'],[1440,900,'en'],[360,780,'fa']];
@@ -581,7 +592,7 @@ try{
       }
     });
   }
-  if(local&&!long&&!widths&&!folios){
+  if(local&&!long&&!widths&&!folios&&!returns){
     for(const [w,h,lang] of [[390,844,'en'],[1440,900,'ja']]){
       await launched('tech',origin=>conversations(origin,w,h,lang));
     }

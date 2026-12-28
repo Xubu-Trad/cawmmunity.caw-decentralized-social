@@ -1,0 +1,292 @@
+{
+  "en": [
+    "Guest in this tab",
+    "Let me confirm again within 5 minutes of reloading this tab. Keep a one-use check here until then.",
+    "Resume here",
+    "Check that this browser is still signed in to the same account? Nothing will be posted.",
+    "We couldn’t confirm the same account. You’re still a guest. Sign in to continue.",
+    "If you see a support number after signing in, share it privately with OpenAI Support only. Keep your security key enabled.",
+    "Select text",
+    "Use Translate on the selection if your device offers it, or copy it into a translator you trust."
+  ],
+  "ja": [
+    "このタブではゲストです",
+    "このタブを再読み込みした後、5分以内に同じアカウントか確認できるよう、使い切りの照合情報を一時保存する",
+    "このタブで再開",
+    "このブラウザで同じアカウントにログイン中か確認しますか？ 投稿は行いません。",
+    "同じアカウントか確認できませんでした。現在はゲストです。続けるにはログインしてください。",
+    "認証後に問い合わせ用のエラー番号が表示された場合は、公開せずにOpenAIサポートにだけお伝えください。セキュリティキーは有効なままにしてください。",
+    "テキストを選択",
+    "端末に「翻訳」があれば選択した文を翻訳してください。なければ信頼できる翻訳ツールにコピーできます。"
+  ],
+  "es": [
+    "Invitado en esta pestaña",
+    "Guardar una comprobación de un solo uso durante 5 minutos tras recargar esta pestaña.",
+    "Continuar aquí",
+    "¿Comprobar si sigue abierta la misma cuenta en este navegador? No se publicará nada.",
+    "No pudimos confirmar la misma cuenta. Sigues como invitado. Inicia sesión para continuar.",
+    "Si aparece un número de asistencia tras iniciar sesión, compártelo en privado solo con el soporte de OpenAI. Mantén activa tu llave de seguridad.",
+    "Seleccionar texto",
+    "Usa Traducir en la selección si está disponible o cópiala en un traductor de confianza."
+  ],
+  "fa": [
+    "مهمان در این برگه",
+    "پس از بارگذاری دوبارهٔ این برگه، امکان بررسی یک‌باره را ۵ دقیقه نگه دار.",
+    "ادامه در اینجا",
+    "بررسی کنیم که همین حساب هنوز در این مرورگر فعال است؟ چیزی منتشر نمی‌شود.",
+    "همان حساب تأیید نشد. هنوز مهمان هستید. برای ادامه وارد شوید.",
+    "اگر پس از ورود شمارهٔ پیگیری دیدید، فقط در پیام خصوصی به پشتیبانی OpenAI بدهید. کلید امنیتی را فعال نگه دارید.",
+    "انتخاب متن",
+    "از گزینهٔ ترجمهٔ متن انتخاب‌شده در دستگاه استفاده کنید یا آن را در مترجمی مطمئن کپی کنید."
+  ],
+  "ar": [
+    "ضيف في علامة التبويب هذه",
+    "احفظ إمكانية التحقق لمرة واحدة لمدة 5 دقائق بعد إعادة تحميل علامة التبويب هذه.",
+    "متابعة هنا",
+    "هل نتحقق من بقاء الحساب نفسه متصلاً بهذا المتصفح؟ لن يُنشر شيء.",
+    "لم نتمكن من تأكيد الحساب نفسه. ما زلت ضيفًا. سجّل الدخول للمتابعة.",
+    "إذا ظهر رقم دعم بعد تسجيل الدخول فشارك الرقم بشكل خاص مع دعم OpenAI فقط. أبقِ مفتاح الأمان مفعّلًا.",
+    "تحديد النص",
+    "استخدم خيار الترجمة للنص المحدد إن توفر أو انسخه إلى مترجم تثق به."
+  ],
+  "zh-Hans": [
+    "此标签页为访客模式",
+    "重新加载此标签页后，保留一次性核对信息 5 分钟。",
+    "在此继续",
+    "检查这个浏览器是否仍登录同一账号？不会发布任何内容。",
+    "无法确认是同一账号。你仍是访客，请登录后继续。",
+    "如果登录后出现支持编号，请仅私下提供给 OpenAI 支持团队。请勿停用安全密钥。",
+    "选择文字",
+    "如有系统翻译功能，请翻译选中文字，或将其复制到可信的翻译工具中。"
+  ],
+  "zh-Hant": [
+    "此分頁為訪客模式",
+    "重新載入此分頁後，保留一次性核對資訊 5 分鐘。",
+    "在此繼續",
+    "檢查這個瀏覽器是否仍登入同一帳號？不會發佈任何內容。",
+    "無法確認是同一帳號。你仍是訪客，請登入後繼續。",
+    "如果登入後出現支援編號，請僅私下提供給 OpenAI 支援團隊。請勿停用安全金鑰。",
+    "選取文字",
+    "如有系統翻譯功能，請翻譯選取的文字，或複製到可信任的翻譯工具。"
+  ],
+  "ko": [
+    "이 탭에서는 게스트입니다",
+    "탭을 새로고침한 후 5분 동안 한 번만 쓸 확인 정보를 보관합니다.",
+    "여기서 계속",
+    "이 브라우저에서 같은 계정으로 로그인 중인지 확인할까요? 게시되는 내용은 없습니다.",
+    "같은 계정인지 확인하지 못했습니다. 게스트 상태입니다. 계속하려면 로그인하세요.",
+    "로그인 후 지원 번호가 표시되면 OpenAI 지원팀에만 비공개로 알려 주세요. 보안 키는 계속 활성화해 두세요.",
+    "텍스트 선택",
+    "기기의 번역 기능을 사용하거나 선택한 내용을 신뢰할 수 있는 번역기에 복사하세요."
+  ],
+  "ru": [
+    "Гость в этой вкладке",
+    "Сохранить разовую проверку на 5 минут после перезагрузки этой вкладки.",
+    "Продолжить здесь",
+    "Проверить, открыт ли в этом браузере тот же аккаунт? Ничего не будет опубликовано.",
+    "Не удалось подтвердить тот же аккаунт. Вы по-прежнему гость. Войдите для продолжения.",
+    "Если после входа появился номер обращения, сообщите его только поддержке OpenAI в личном сообщении. Не отключайте ключ безопасности.",
+    "Выделить текст",
+    "Выберите перевод выделенного текста на устройстве или скопируйте его в переводчик, которому доверяете."
+  ],
+  "tr": [
+    "Bu sekmede misafir",
+    "Sekmeyi yeniledikten sonra tek kullanımlık kontrolü 5 dakika sakla.",
+    "Buradan devam et",
+    "Bu tarayıcıda aynı hesabın açık olduğunu kontrol edelim mi? Hiçbir şey yayınlanmaz.",
+    "Aynı hesap doğrulanamadı. Hâlâ misafirsiniz. Devam etmek için giriş yapın.",
+    "Girişten sonra destek numarası görürseniz yalnızca OpenAI desteğine özel olarak iletin. Güvenlik anahtarınızı açık tutun.",
+    "Metni seç",
+    "Varsa cihazınızın çeviri seçeneğini kullanın veya seçimi güvendiğiniz bir çevirmene kopyalayın."
+  ],
+  "pt": [
+    "Visitante nesta aba",
+    "Guardar uma verificação de uso único por 5 minutos após recarregar esta aba.",
+    "Continuar aqui",
+    "Verificar se a mesma conta continua conectada neste navegador? Nada será publicado.",
+    "Não foi possível confirmar a mesma conta. Você continua como visitante. Entre para continuar.",
+    "Se aparecer um número de suporte após entrar, envie-o em privado apenas ao suporte da OpenAI. Mantenha sua chave de segurança ativa.",
+    "Selecionar texto",
+    "Use a tradução do dispositivo na seleção ou copie o texto para um tradutor de confiança."
+  ],
+  "fr": [
+    "Visiteur dans cet onglet",
+    "Conserver une vérification à usage unique 5 minutes après le rechargement de cet onglet.",
+    "Reprendre ici",
+    "Vérifier que le même compte est toujours connecté dans ce navigateur ? Rien ne sera publié.",
+    "Impossible de confirmer le même compte. Vous restez en mode visiteur. Connectez-vous pour continuer.",
+    "Si un numéro d’assistance apparaît après la connexion, transmettez-le uniquement en privé au support OpenAI. Gardez votre clé de sécurité activée.",
+    "Sélectionner le texte",
+    "Utilisez la traduction de votre appareil sur la sélection ou copiez-la dans un traducteur de confiance."
+  ],
+  "de": [
+    "Gast in diesem Tab",
+    "Einmaligen Abgleich für 5 Minuten nach dem Neuladen dieses Tabs speichern.",
+    "Hier fortfahren",
+    "Prüfen, ob in diesem Browser noch dasselbe Konto angemeldet ist? Es wird nichts veröffentlicht.",
+    "Das Konto konnte nicht bestätigt werden. Du bist weiterhin Gast. Melde dich an, um fortzufahren.",
+    "Eine Supportnummer nach der Anmeldung nur privat an den OpenAI-Support weitergeben. Lass deinen Sicherheitsschlüssel aktiviert.",
+    "Text auswählen",
+    "Nutze die Übersetzungsfunktion deines Geräts oder kopiere die Auswahl in einen vertrauenswürdigen Übersetzer."
+  ],
+  "it": [
+    "Ospite in questa scheda",
+    "Conserva una verifica monouso per 5 minuti dopo aver ricaricato la scheda.",
+    "Riprendi qui",
+    "Controllare se in questo browser è ancora connesso lo stesso account? Non verrà pubblicato nulla.",
+    "Impossibile confermare lo stesso account. Sei ancora ospite. Accedi per continuare.",
+    "Se dopo l’accesso appare un numero di assistenza, invialo in privato solo al supporto OpenAI. Mantieni attiva la chiave di sicurezza.",
+    "Seleziona testo",
+    "Usa la traduzione del dispositivo sulla selezione o copiala in un traduttore affidabile."
+  ],
+  "hi": [
+    "इस टैब में अतिथि",
+    "टैब फिर लोड करने के बाद एक बार की जाँच 5 मिनट तक रखें।",
+    "यहीं जारी रखें",
+    "जाँचें कि इस ब्राउज़र में वही खाता खुला है? कुछ भी पोस्ट नहीं होगा।",
+    "उसी खाते की पुष्टि नहीं हुई। आप अभी अतिथि हैं। आगे बढ़ने के लिए साइन इन करें।",
+    "साइन इन के बाद सहायता नंबर दिखे तो उसे केवल OpenAI सहायता टीम के साथ निजी तौर पर साझा करें। सुरक्षा कुंजी चालू रखें।",
+    "टेक्स्ट चुनें",
+    "उपलब्ध हो तो चुने हुए टेक्स्ट का डिवाइस पर अनुवाद करें या किसी भरोसेमंद अनुवादक में कॉपी करें।"
+  ],
+  "ur": [
+    "اس ٹیب میں مہمان",
+    "ٹیب دوبارہ لوڈ کرنے کے بعد ایک بار کی جانچ 5 منٹ تک رکھیں۔",
+    "یہیں جاری رکھیں",
+    "دیکھیں کہ اس براؤزر میں وہی اکاؤنٹ کھلا ہے؟ کچھ پوسٹ نہیں ہوگا۔",
+    "اسی اکاؤنٹ کی تصدیق نہیں ہوئی۔ آپ ابھی مہمان ہیں۔ جاری رکھنے کے لیے سائن ان کریں۔",
+    "سائن ان کے بعد مدد کا نمبر نظر آئے تو صرف OpenAI کی معاونت کو نجی طور پر بتائیں۔ سیکیورٹی کی فعال رکھیں۔",
+    "متن منتخب کریں",
+    "اگر دستیاب ہو تو آلے پر منتخب متن کا ترجمہ کریں یا کسی معتبر مترجم میں نقل کریں۔"
+  ],
+  "bn": [
+    "এই ট্যাবে অতিথি",
+    "ট্যাবটি আবার লোড করার পর ৫ মিনিটের জন্য একবার যাচাইয়ের সুযোগ রাখুন।",
+    "এখানে চালিয়ে যান",
+    "এই ব্রাউজারে একই অ্যাকাউন্টে সাইন ইন করা আছে কি না দেখবেন? কিছু পোস্ট করা হবে না।",
+    "একই অ্যাকাউন্ট নিশ্চিত করা যায়নি। আপনি এখনও অতিথি। চালিয়ে যেতে সাইন ইন করুন।",
+    "সাইন ইনের পর সহায়তা নম্বর পেলে শুধু OpenAI সহায়তা দলকে ব্যক্তিগতভাবে দিন। নিরাপত্তা কী চালু রাখুন।",
+    "লেখা নির্বাচন",
+    "ডিভাইসে অনুবাদের সুযোগ থাকলে তা ব্যবহার করুন বা বিশ্বস্ত কোনো অনুবাদক টুলে লেখাটি কপি করুন।"
+  ],
+  "id": [
+    "Tamu di tab ini",
+    "Simpan pemeriksaan sekali pakai selama 5 menit setelah memuat ulang tab ini.",
+    "Lanjutkan di sini",
+    "Periksa apakah akun yang sama masih masuk di peramban ini? Tidak ada yang akan diposting.",
+    "Akun yang sama tidak dapat dikonfirmasi. Anda masih tamu. Masuk untuk melanjutkan.",
+    "Jika nomor bantuan muncul setelah masuk, berikan hanya kepada dukungan OpenAI secara pribadi. Biarkan kunci keamanan tetap aktif.",
+    "Pilih teks",
+    "Gunakan fitur Terjemahkan pada teks pilihan atau salin ke penerjemah tepercaya."
+  ],
+  "vi": [
+    "Khách trong thẻ này",
+    "Lưu một lần kiểm tra trong 5 phút sau khi tải lại thẻ này.",
+    "Tiếp tục tại đây",
+    "Kiểm tra xem trình duyệt này còn đăng nhập cùng tài khoản không? Không nội dung nào được đăng.",
+    "Không xác nhận được cùng tài khoản. Bạn vẫn là khách. Hãy đăng nhập để tiếp tục.",
+    "Nếu có mã hỗ trợ sau khi đăng nhập, chỉ gửi riêng cho bộ phận hỗ trợ OpenAI. Giữ khóa bảo mật hoạt động.",
+    "Chọn văn bản",
+    "Dùng tính năng dịch của thiết bị cho phần đã chọn hoặc sao chép vào công cụ dịch đáng tin cậy."
+  ],
+  "th": [
+    "ผู้เยี่ยมชมในแท็บนี้",
+    "เก็บข้อมูลตรวจสอบครั้งเดียวไว้ 5 นาทีหลังโหลดแท็บนี้ใหม่",
+    "ดำเนินการต่อที่นี่",
+    "ตรวจสอบว่าเบราว์เซอร์นี้ยังลงชื่อเข้าใช้บัญชีเดิมอยู่ไหม จะไม่มีการโพสต์ใด ๆ",
+    "ยืนยันบัญชีเดิมไม่ได้ คุณยังเป็นผู้เยี่ยมชม โปรดลงชื่อเข้าใช้เพื่อดำเนินการต่อ",
+    "หากมีหมายเลขติดต่อฝ่ายสนับสนุนหลังลงชื่อเข้าใช้ โปรดแจ้งให้ฝ่ายสนับสนุน OpenAI ทราบเป็นการส่วนตัวเท่านั้น อย่าปิดคีย์ความปลอดภัย",
+    "เลือกข้อความ",
+    "ใช้ตัวเลือกแปลของอุปกรณ์กับข้อความที่เลือก หรือคัดลอกไปยังเครื่องมือแปลที่คุณไว้ใจ"
+  ],
+  "fil": [
+    "Bisita sa tab na ito",
+    "Itago ang isang beses na pagsusuri nang 5 minuto matapos i-reload ang tab na ito.",
+    "Magpatuloy dito",
+    "Tingnan kung naka-sign in pa rin ang parehong account sa browser na ito? Walang ipo-post.",
+    "Hindi nakumpirma ang parehong account. Bisita ka pa rin. Mag-sign in para magpatuloy.",
+    "Kung may support number pagkatapos mag-sign in, ibigay ito nang pribado sa OpenAI Support lang. Panatilihing aktibo ang security key.",
+    "Piliin ang teksto",
+    "Gamitin ang pagsasalin sa device kung mayroon o kopyahin ang pinili sa pinagkakatiwalaang tagasalin."
+  ],
+  "uk": [
+    "Гість у цій вкладці",
+    "Зберегти одноразову перевірку на 5 хвилин після перезавантаження цієї вкладки.",
+    "Продовжити тут",
+    "Перевірити, чи у браузері досі відкрито той самий обліковий запис? Нічого не буде опубліковано.",
+    "Не вдалося підтвердити цей обліковий запис. Ви й далі гість. Увійдіть, щоб продовжити.",
+    "Якщо після входу з’явиться номер звернення, повідомте його лише підтримці OpenAI приватно. Не вимикайте ключ безпеки.",
+    "Виділити текст",
+    "Скористайтеся перекладом на пристрої або скопіюйте виділене в надійний перекладач."
+  ],
+  "nl": [
+    "Gast op dit tabblad",
+    "Bewaar een eenmalige controle tot 5 minuten na het vernieuwen van dit tabblad.",
+    "Hier doorgaan",
+    "Controleren of hetzelfde account nog is aangemeld in deze browser? Er wordt niets geplaatst.",
+    "We konden hetzelfde account niet bevestigen. Je bent nog gast. Meld je aan om door te gaan.",
+    "Zie je na het aanmelden een supportnummer? Deel het alleen privé met OpenAI Support. Laat je beveiligingssleutel ingeschakeld.",
+    "Tekst selecteren",
+    "Vertaal de selectie met je apparaat als dat kan of kopieer die naar een vertrouwde vertaler."
+  ],
+  "pl": [
+    "Gość w tej karcie",
+    "Zachowaj jednorazowe sprawdzenie przez 5 minut po odświeżeniu karty.",
+    "Kontynuuj tutaj",
+    "Sprawdzić, czy w tej przeglądarce jest nadal otwarte to samo konto? Nic nie zostanie opublikowane.",
+    "Nie udało się potwierdzić tego samego konta. Nadal jesteś gościem. Zaloguj się, aby kontynuować.",
+    "Jeśli po zalogowaniu pojawi się numer zgłoszenia, podaj go prywatnie tylko pomocy OpenAI. Nie wyłączaj klucza bezpieczeństwa.",
+    "Zaznacz tekst",
+    "Użyj tłumaczenia zaznaczonego tekstu na urządzeniu lub skopiuj go do zaufanego tłumacza."
+  ],
+  "el": [
+    "Επισκέπτης σε αυτή την καρτέλα",
+    "Διατήρηση ελέγχου μίας χρήσης για 5 λεπτά μετά την ανανέωση της καρτέλας.",
+    "Συνέχεια εδώ",
+    "Έλεγχος αν παραμένει συνδεδεμένος ο ίδιος λογαριασμός σε αυτό το πρόγραμμα περιήγησης; Δεν θα δημοσιευτεί τίποτα.",
+    "Δεν επιβεβαιώθηκε ο ίδιος λογαριασμός. Παραμένετε επισκέπτης. Συνδεθείτε για να συνεχίσετε.",
+    "Αν εμφανιστεί αριθμός υποστήριξης μετά τη σύνδεση, στείλτε τον ιδιωτικά μόνο στην υποστήριξη OpenAI. Κρατήστε ενεργό το κλειδί ασφαλείας.",
+    "Επιλογή κειμένου",
+    "Χρησιμοποιήστε τη μετάφραση της συσκευής για την επιλογή ή αντιγράψτε τη σε έμπιστο μεταφραστή."
+  ],
+  "he": [
+    "אורח בכרטיסייה זו",
+    "לשמור אפשרות לבדיקה חד־פעמית למשך 5 דקות אחרי רענון הכרטיסייה.",
+    "להמשיך כאן",
+    "לבדוק אם אותו חשבון עדיין מחובר בדפדפן הזה? לא יפורסם דבר.",
+    "לא ניתן היה לאמת את אותו חשבון. מצב אורח נשמר. יש להתחבר כדי להמשיך.",
+    "אם מופיע מספר פנייה אחרי ההתחברות, יש למסור אותו באופן פרטי רק לתמיכה של OpenAI. יש להשאיר את מפתח האבטחה פעיל.",
+    "בחירת טקסט",
+    "אפשר לתרגם את הקטע שנבחר במכשיר, אם האפשרות קיימת, או להעתיק לשירות תרגום מהימן."
+  ],
+  "ro": [
+    "Vizitator în această filă",
+    "Păstrează o verificare unică timp de 5 minute după reîncărcarea filei.",
+    "Continuă aici",
+    "Verificăm dacă același cont e încă deschis în acest browser? Nu se va publica nimic.",
+    "Nu am putut confirma același cont. Ești în continuare vizitator. Conectează-te pentru a continua.",
+    "Dacă apare un număr de asistență după conectare, trimite-l în privat doar echipei OpenAI. Păstrează cheia de securitate activă.",
+    "Selectează textul",
+    "Folosește traducerea dispozitivului pentru selecție sau copiază textul într-un traducător de încredere."
+  ],
+  "ms": [
+    "Tetamu dalam tab ini",
+    "Simpan semakan sekali guna selama 5 minit selepas tab ini dimuat semula.",
+    "Teruskan di sini",
+    "Semak sama ada akaun yang sama masih dilog masuk dalam pelayar ini? Tiada apa-apa akan disiarkan.",
+    "Akaun yang sama tidak dapat disahkan. Anda masih tetamu. Log masuk untuk teruskan.",
+    "Jika nombor sokongan muncul selepas log masuk, berikan secara peribadi kepada sokongan OpenAI sahaja. Pastikan kunci keselamatan aktif.",
+    "Pilih teks",
+    "Gunakan ciri terjemahan peranti pada pilihan atau salin ke penterjemah yang dipercayai."
+  ],
+  "sw": [
+    "Mgeni katika kichupo hiki",
+    "Hifadhi ukaguzi wa mara moja kwa dakika 5 baada ya kupakia kichupo hiki upya.",
+    "Endelea hapa",
+    "Tukague ikiwa akaunti ileile bado imeingia katika kivinjari hiki? Hakuna kitakachochapishwa.",
+    "Hatukuweza kuthibitisha akaunti ileile. Bado wewe ni mgeni. Ingia ili uendelee.",
+    "Ukiona nambari ya usaidizi baada ya kuingia, mpe mhudumu wa OpenAI pekee kwa faragha. Acha ufunguo wako wa usalama ukiwa umewashwa.",
+    "Chagua maandishi",
+    "Tumia tafsiri ya kifaa kwa maandishi yaliyochaguliwa au yanakili katika mtafsiri unayemwamini."
+  ]
+}

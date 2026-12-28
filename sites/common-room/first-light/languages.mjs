@@ -89,6 +89,14 @@ export function lightReader(source,strings,descriptions,loader) {
   for(const line of Object.values(reshared)) {
     assert(typeof line==='string' && line.includes('reCAW') && line.includes('{name}') && closed(line.replace('{name}','')));
   }
+  const visits=JSON.parse(readFileSync(new URL('./visit.json',import.meta.url)));
+  assert.deepEqual(Object.keys(visits).sort(),names.slice().sort());
+  const visit=id=>{
+    const row=visits[id];
+    assert(row.length===8&&row.every(closed));
+    return Object.fromEntries(['guest','allow','resume','same','failed','support','select','selection']
+      .map((key,i)=>['visit.'+key,row[i]]));
+  };
   const sections={};
   for(const id of names){
     const dict=labels[id];
@@ -120,8 +128,9 @@ export function lightReader(source,strings,descriptions,loader) {
     const body=JSON.stringify([id,rows])+'\n', hash=createHash('sha256').update(body).digest();
     const file='words-'+id.toLowerCase()+'-'+hash.toString('hex').slice(0,16)+'.json';
     assets[file]=body;
-    index[id]={file,news:placeNote[id],reshared:reshared[id],saved:saved[id],picker:picker[id],hints:hints[id],integrity:'sha256-'+hash.toString('base64'),size:Buffer.byteLength(body)};
+    index[id]={file,news:placeNote[id],reshared:reshared[id],saved:saved[id],picker:picker[id],visit:visit(id),hints:hints[id],integrity:'sha256-'+hash.toString('base64'),size:Buffer.byteLength(body)};
   }
+  Object.assign(sections.en,visit('en'));
   sections.en['door.news']=placeNote.en;
   sections.en['folio.reshared']=reshared.en;
   sections.en['folio.saved']=saved.en;

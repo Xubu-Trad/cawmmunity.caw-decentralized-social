@@ -95,7 +95,7 @@ const server=createServer(async (req,res)=>{
     const name=mock(req,res,url,local);
     if (name===null) return;
     const headers=new Headers();
-    for (const key of ['content-type','content-length','sec-fetch-site','x-caw-view','x-caw-request','x-caw-page','x-caw-context','range'])
+    for (const key of ['content-type','content-length','sec-fetch-site','x-caw-view','x-caw-request','x-caw-page','x-caw-context','x-caw-recheck','range'])
       if (req.headers[key]) headers.set(key,req.headers[key]);
     if (req.headers.origin===local) headers.set('origin',origin);
     if (name) headers.set('oai-authenticated-user-id',visitor(name));

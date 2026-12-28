@@ -53,7 +53,7 @@ const files=Object.values(made.index).filter(Boolean);
 function readWords(k){
   if(k==='en')return en;
   const values=JSON.parse(made.assets[made.index[k].file])[1];
-  const keys=Object.keys(en).filter(k=>k!=='door.confirm'&&k!=='door.earlier'&&k!=='folio.reshared'&&k!=='folio.saved');
+  const keys=Object.keys(en).filter(k=>k!=='door.confirm'&&k!=='door.earlier'&&k!=='folio.reshared'&&k!=='folio.saved'&&!k.startsWith('visit.'));
   assert.equal(keys.length,values.length);
   const dict=Object.fromEntries(keys.map((key,i)=>[key,values[i]]));
   [dict['door.confirm'],dict['door.earlier']]=made.index[k].hints;
@@ -63,6 +63,7 @@ function readWords(k){
   dict['folio.saved']=made.index[k].saved;
   assert.equal(dict['door.picker'],catalogs[k][3]);
   dict['door.picker']=made.index[k].picker;
+  Object.assign(dict,made.index[k].visit);
   if(k==='ja')dict['seal.plain']='簡易表示';
   return dict;
 }
@@ -81,6 +82,7 @@ test('same 29 choices, all original labels and descriptions, all board filters s
     assert.equal(dict['door.news'],update);
     assert.equal(dict['folio.reshared'],json('./reshared.json')[id]);
     assert.equal(dict['folio.reshared'].split('{name}').length,2);
+    assert.deepEqual(Object.entries(dict).filter(([k])=>k.startsWith('visit.')).map(([,v])=>v),json('./visit.json')[id]);
     assert.equal(dict['folio.saved'],json('./saved-excerpt.json')[id]);
     assert.deepEqual([dict['door.confirm'],dict['door.earlier']],json('./place-hints.json')[id]);
     assert(update.includes('reCAW')&&!/[<>{}]/.test(update));

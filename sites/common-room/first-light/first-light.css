@@ -303,3 +303,46 @@ html[data-reading] #main .reader .person .by .folio-edit{color:var(--quiet-ink);
   #main .reader .note-copy .folio-origin{border-color:CanvasText}
   #main .reader .note-copy .folio-citation bdi{text-decoration:underline}
 }
+
+/* A direct action stays above the language options. Keep the same lamp,
+   ink, safe area and plain-theme contrast as the rest of the Journal. */
+#main .reader .passage-controls {display:flex; flex-flow:row wrap; align-items:center;
+  gap:.2rem .74rem; width:100%; min-width:0; max-width:100%}
+#main .reader .passage-controls details {max-width:100%; min-width:0; flex:1 1 11rem}
+#main .reader .passage-controls details[open] {flex-basis:100%}
+#main .reader .passage-controls summary {min-height:44px; display:flex; align-items:center;
+  overflow-wrap:anywhere; font-size:.88rem; line-height:1.45}
+#main .reader :is([data-recheck-slot] button,.passage-action) {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:44px; min-width:44px; max-width:100%; padding:.5rem .84rem;
+  color:var(--lf-light,#a1ffcb); background:color-mix(in srgb,currentColor 5%,transparent);
+  border:1px solid var(--lf-edge,currentColor); border-radius:.4rem; line-height:1.4;
+  font:inherit; font-weight:600; white-space:normal; overflow-wrap:anywhere; cursor:pointer;
+}
+#main .reader :is([data-recheck-slot] button,.passage-action):is(:hover,:focus-visible) {border-color:currentColor}
+#main .reader .passage-controls .r-limits {display:block;margin:.35rem 0;
+  color:var(--lf-muted,inherit); font-size:.9rem; line-height:1.5; overflow-wrap:anywhere}
+#main .reader .passage-load {max-inline-size:100%;block-size:.45rem; accent-color:var(--lf-light,#39ff77)}
+#main .reader [data-recheck-slot] {padding:.55rem 0; font-size:.96rem; color:var(--lf-muted,inherit); overflow-wrap:anywhere}
+#main .reader .support-route {margin-block:.6rem; display:block; color:var(--lf-muted,inherit); overflow-wrap:anywhere}
+#main .reader .support-route a {display:inline-block; line-height:1.55; text-decoration:underline; text-underline-offset:.2em}
+dialog[data-local-choice] .journal-refresh-choice {display:flex; align-items:flex-start; gap:.7rem;
+  margin-block:1.1rem; padding-block:.85rem; border-block:1px solid currentColor;
+  color:inherit; font:400 .96rem/1.54 var(--veil-font,system-ui,sans-serif); cursor:pointer; min-block-size:44px}
+dialog[data-local-choice] .journal-refresh-choice input {flex:0 0 1.28rem; height:1.28rem; width:1.28rem;
+  margin:0; margin-block-start:.13rem; accent-color:var(--lf-light,#39ff77)}
+dialog[data-local-choice], dialog[aria-labelledby="recheck-title"] {max-block-size:calc(100dvh - 2rem);
+  max-inline-size:min(31rem,calc(100vw - 2rem)); overflow:auto; overflow-wrap:anywhere; overscroll-behavior:contain}
+dialog[aria-labelledby="recheck-title"] button {min-block-size:44px; white-space:normal; margin-block:.25rem}
+#main .reader :is(.passage-action,[data-recheck-slot] button):focus-visible,
+.journal-refresh-choice input:focus-visible {outline:2px solid currentColor; outline-offset:3px}
+html[data-reading] #main .reader :is(.passage-action,[data-recheck-slot] button,.passage-controls .r-limits,.support-route) {
+  color:inherit; border-color:currentColor
+}
+dialog[data-local-choice][aria-labelledby="recheck-title"] button[data-recheck-here] {
+  background:#39ff77; border-color:#39ff77; color:#04140d;
+}
+html[data-reading=light] dialog[data-local-choice][aria-labelledby="recheck-title"] button[data-recheck-here] {
+  background:#115839; border-color:#115839; color:#fff;
+}
+dialog[data-local-choice] button:hover {box-shadow:0 0 0 1px currentColor}
