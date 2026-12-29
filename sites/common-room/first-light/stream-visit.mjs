@@ -172,7 +172,7 @@ export async function visitStreams({styles=false,origin,viewport,visit,first,cho
         results.push({key,profile:+a.ratio.toFixed(3),post:+b.ratio.toFixed(3)});
       };
       const theme=p.locator('#theme-toggle'),modal=p.locator('dialog.theme-picker');
-      const cycle=['vale','xubu','eileen','ryoshi','cipher','shiba','king','gilgamesh','enkidu','dream','hunter','punk','herring','arcade','rail','orbit','tide'];
+      const cycle=['vale','xubu','eileen','ryoshi','cipher','shiba','king','gilgamesh','enkidu','dream','hunter','punk','herring','arcade','rail','orbit','tide','roseglass','northlight'];
       for(const id of cycle){
         phase='switch to '+id;
         await theme.click();
@@ -193,7 +193,7 @@ export async function visitStreams({styles=false,origin,viewport,visit,first,cho
           await sample(mode+'/'+name);
         }
       }
-      assert.equal(results.length,27);
+      assert.equal(results.length,29);
       assert.equal(state.writes(),1);
       assert.equal(other.writes(),1);
       assert.deepEqual(state.failures,[]);

@@ -1,0 +1,726 @@
+{
+  "reading": "Reading 17.4.8 · First Light · eabe039bf7 · 2026-12-29",
+  "source": "eabe039bf734c8f6ae1cd57b7406222cfb745354",
+  "imagesRevision": "e521fe9a22750001f359a1c741353b3cbe9668b7",
+  "scope": "Hosted website only. No protocol release or custody finding.",
+  "domains": {
+    "codes": {
+      "origin": "https://cawmmunity.codes",
+      "audience": "public",
+      "version": 52,
+      "previous": 51,
+      "webHelperRevision": "6f3b459bf3fe477f4e151672eb825a79e39bdd2b",
+      "publishedAt": "2026-12-29T22:49:07.134011+00:00",
+      "workerSha256": "b073fe3548a516c920a2d00503a97035c1ce410f47a40303b7a6e9e9a21f0df4",
+      "oldWorkerBytes": 33286498,
+      "workerBytes": 33136252,
+      "guardBytes": 33554432,
+      "headroomBytes": 418180,
+      "oldImagesUnchanged": 829,
+      "readerBytes": 129770,
+      "oldReaderBytes": 201836,
+      "verification": "2026-12-29T22:49:56.753Z",
+      "matchingStaticFiles": 70,
+      "matchingLanguageFiles": 56,
+      "matchingArt": 96,
+      "artBytes": 7905214,
+      "primaryBytes": 1803656,
+      "secondaryBytes": 6101558,
+      "pages": [
+        {
+          "path": "/",
+          "reading": "Reading 17.4.8 · First Light · eabe039bf7 · 2026-12-29",
+          "samePageBytes": false,
+          "inlineAdded": 1,
+          "challengeMarkers": 1,
+          "providerPaths": 0,
+          "sameScriptSources": true,
+          "samePagePolicy": true,
+          "hsts": "max-age=86400"
+        }
+      ],
+      "redirect": {
+        "path": "/tech.html",
+        "status": 308,
+        "to": "https://cawmmunity.tech/",
+        "hsts": "max-age=86400"
+      },
+      "repeat": {
+        "at": "2026-12-29T23:10:44.854Z",
+        "matchedStatic": 70,
+        "matchedArt": 96,
+        "failed": 0
+      }
+    },
+    "tech": {
+      "origin": "https://cawmmunity.tech",
+      "audience": "public",
+      "version": 48,
+      "previous": 47,
+      "webHelperRevision": "46d9cfeb7a77e622af8cb1c4b23a90bc38c5fd03",
+      "publishedAt": "2026-12-29T22:53:53.124499+00:00",
+      "workerSha256": "e4cbdad73e9f56baef4055cf3bab57abf9292744b6659dfb10a11c20f6f53431",
+      "oldWorkerBytes": 33403506,
+      "workerBytes": 33253260,
+      "guardBytes": 33554432,
+      "headroomBytes": 301172,
+      "oldImagesUnchanged": 829,
+      "readerBytes": 129770,
+      "oldReaderBytes": 201836,
+      "verification": "2026-12-29T22:54:34.346Z",
+      "matchingStaticFiles": 71,
+      "matchingLanguageFiles": 56,
+      "matchingArt": 96,
+      "artBytes": 7905214,
+      "primaryBytes": 1803656,
+      "secondaryBytes": 6101558,
+      "pages": [
+        {
+          "path": "/",
+          "reading": "Reading 17.4.8 · First Light · eabe039bf7 · 2026-12-29",
+          "samePageBytes": false,
+          "inlineAdded": 1,
+          "challengeMarkers": 1,
+          "providerPaths": 0,
+          "sameScriptSources": true,
+          "samePagePolicy": true,
+          "hsts": "max-age=86400"
+        }
+      ],
+      "redirect": {
+        "path": "/codes.html",
+        "status": 308,
+        "to": "https://cawmmunity.codes/",
+        "hsts": "max-age=86400"
+      },
+      "repeat": {
+        "at": "2026-12-29T23:11:01.561Z",
+        "matchedStatic": 71,
+        "matchedArt": 96,
+        "failed": 0
+      }
+    }
+  },
+  "local": {
+    "unitChecks": 86,
+    "transportChecks": 29,
+    "contrast": {
+      "viewport": 390,
+      "styles": 29,
+      "minimum": 6.7
+    }
+  },
+  "browsers": {
+    "ch": {
+      "engine": "chromium",
+      "version": "159.0.4402.78",
+      "publicGuest": [
+        {
+          "host": "cawmmunity.codes",
+          "baseViews": [
+            [
+              390,
+              844,
+              "en"
+            ],
+            [
+              1440,
+              900,
+              "en"
+            ],
+            [
+              820,
+              1180,
+              "ja"
+            ],
+            [
+              360,
+              780,
+              "fa"
+            ]
+          ],
+          "landscapeChecks": [
+            [
+              844,
+              390
+            ],
+            [
+              1180,
+              820
+            ]
+          ],
+          "guestWrites": 0,
+          "frameChecks": 8,
+          "languageReloads": 4,
+          "themesListed": 19,
+          "newThemeViews": 8,
+          "motion": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "inlinePolicyReports": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "host": "cawmmunity.tech",
+          "baseViews": [
+            [
+              390,
+              844,
+              "en"
+            ],
+            [
+              1440,
+              900,
+              "en"
+            ],
+            [
+              820,
+              1180,
+              "ja"
+            ],
+            [
+              360,
+              780,
+              "fa"
+            ]
+          ],
+          "landscapeChecks": [
+            [
+              844,
+              390
+            ],
+            [
+              1180,
+              820
+            ]
+          ],
+          "guestWrites": 0,
+          "frameChecks": 8,
+          "languageReloads": 4,
+          "themesListed": 19,
+          "newThemeViews": 8,
+          "motion": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "inlinePolicyReports": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "publicProfileViews": 3
+        }
+      ],
+      "localFictional": {
+        "writing": [
+          [
+            390,
+            "ja",
+            3
+          ],
+          [
+            820,
+            "ja",
+            3
+          ],
+          [
+            1440,
+            "en",
+            3
+          ],
+          [
+            360,
+            "fa",
+            3
+          ]
+        ],
+        "pairedGalleryViews": 8,
+        "twoSessionTests": 2
+      }
+    },
+    "we": {
+      "engine": "webkit",
+      "version": "26.0",
+      "publicGuest": [
+        {
+          "host": "cawmmunity.codes",
+          "baseViews": [
+            [
+              390,
+              844,
+              "en"
+            ],
+            [
+              1440,
+              900,
+              "en"
+            ],
+            [
+              820,
+              1180,
+              "ja"
+            ],
+            [
+              360,
+              780,
+              "fa"
+            ]
+          ],
+          "landscapeChecks": [
+            [
+              844,
+              390
+            ],
+            [
+              1180,
+              820
+            ]
+          ],
+          "guestWrites": 0,
+          "frameChecks": 6,
+          "languageReloads": 4,
+          "themesListed": 19,
+          "newThemeViews": 8,
+          "motion": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inlinePolicyReports": [
+            4,
+            4,
+            4,
+            4,
+            2,
+            2
+          ]
+        },
+        {
+          "host": "cawmmunity.tech",
+          "baseViews": [
+            [
+              390,
+              844,
+              "en"
+            ],
+            [
+              1440,
+              900,
+              "en"
+            ],
+            [
+              820,
+              1180,
+              "ja"
+            ],
+            [
+              360,
+              780,
+              "fa"
+            ]
+          ],
+          "landscapeChecks": [
+            [
+              844,
+              390
+            ],
+            [
+              1180,
+              820
+            ]
+          ],
+          "guestWrites": 0,
+          "frameChecks": 6,
+          "languageReloads": 4,
+          "themesListed": 19,
+          "newThemeViews": 8,
+          "motion": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inlinePolicyReports": [
+            4,
+            4,
+            4,
+            4,
+            2,
+            2
+          ],
+          "publicProfileViews": 3
+        }
+      ],
+      "localFictional": {
+        "writing": [
+          [
+            390,
+            "ja",
+            3
+          ],
+          [
+            820,
+            "ja",
+            3
+          ],
+          [
+            1440,
+            "en",
+            3
+          ],
+          [
+            360,
+            "fa",
+            3
+          ]
+        ]
+      }
+    },
+    "fi": {
+      "engine": "firefox",
+      "version": "146.0.1",
+      "publicGuest": [
+        {
+          "host": "cawmmunity.codes",
+          "baseViews": [
+            [
+              390,
+              844,
+              "en"
+            ],
+            [
+              1440,
+              900,
+              "en"
+            ],
+            [
+              820,
+              1180,
+              "ja"
+            ],
+            [
+              360,
+              780,
+              "fa"
+            ]
+          ],
+          "landscapeChecks": [
+            [
+              844,
+              390
+            ],
+            [
+              1180,
+              820
+            ]
+          ],
+          "guestWrites": 0,
+          "frameChecks": 8,
+          "languageReloads": 4,
+          "themesListed": 19,
+          "newThemeViews": 8,
+          "motion": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inlinePolicyReports": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "host": "cawmmunity.tech",
+          "baseViews": [
+            [
+              390,
+              844,
+              "en"
+            ],
+            [
+              1440,
+              900,
+              "en"
+            ],
+            [
+              820,
+              1180,
+              "ja"
+            ],
+            [
+              360,
+              780,
+              "fa"
+            ]
+          ],
+          "landscapeChecks": [
+            [
+              844,
+              390
+            ],
+            [
+              1180,
+              820
+            ]
+          ],
+          "guestWrites": 0,
+          "frameChecks": 8,
+          "languageReloads": 4,
+          "themesListed": 19,
+          "newThemeViews": 8,
+          "motion": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "inlinePolicyReports": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "publicProfileViews": 3
+        }
+      ],
+      "localFictional": {
+        "writing": [
+          [
+            390,
+            "ja",
+            3
+          ],
+          [
+            820,
+            "ja",
+            3
+          ],
+          [
+            1440,
+            "en",
+            3
+          ],
+          [
+            360,
+            "fa",
+            3
+          ]
+        ]
+      }
+    }
+  },
+  "rollout": {
+    "firstGuideRead": "2026-12-29T22:49:20.850Z",
+    "nonmatchingFiles": 29,
+    "rechecked": true
+  },
+  "www": [
+    {
+      "host": "cawmmunity.codes",
+      "status": 308,
+      "location": "https://cawmmunity.codes/"
+    },
+    {
+      "host": "cawmmunity.tech",
+      "status": 308,
+      "location": "https://cawmmunity.tech/"
+    }
+  ],
+  "links": 8,
+  "dns": [
+    [
+      "cawmmunity.tech",
+      "dns.google",
+      "DS",
+      0,
+      true,
+      [
+        43,
+        46
+      ],
+      "40589"
+    ],
+    [
+      "cawmmunity.tech",
+      "dns.google",
+      "DNSKEY",
+      0,
+      true,
+      [
+        48,
+        48,
+        46
+      ]
+    ],
+    [
+      "cawmmunity.tech",
+      "dns.google",
+      "A",
+      0,
+      true,
+      [
+        1,
+        1,
+        46
+      ]
+    ],
+    [
+      "cawmmunity.tech",
+      "cloudflare-dns.com",
+      "DS",
+      0,
+      true,
+      [
+        43,
+        46
+      ],
+      "40589"
+    ],
+    [
+      "cawmmunity.tech",
+      "cloudflare-dns.com",
+      "DNSKEY",
+      0,
+      true,
+      [
+        48,
+        48,
+        46
+      ]
+    ],
+    [
+      "cawmmunity.tech",
+      "cloudflare-dns.com",
+      "A",
+      0,
+      true,
+      [
+        1,
+        1,
+        46
+      ]
+    ],
+    [
+      "cawmmunity.codes",
+      "dns.google",
+      "DS",
+      0,
+      true,
+      [
+        43,
+        46
+      ],
+      "61088"
+    ],
+    [
+      "cawmmunity.codes",
+      "dns.google",
+      "DNSKEY",
+      0,
+      true,
+      [
+        48,
+        48,
+        46
+      ]
+    ],
+    [
+      "cawmmunity.codes",
+      "dns.google",
+      "A",
+      0,
+      true,
+      [
+        1,
+        1,
+        46
+      ]
+    ],
+    [
+      "cawmmunity.codes",
+      "cloudflare-dns.com",
+      "DS",
+      0,
+      true,
+      [
+        43,
+        46
+      ],
+      "61088"
+    ],
+    [
+      "cawmmunity.codes",
+      "cloudflare-dns.com",
+      "DNSKEY",
+      0,
+      true,
+      [
+        48,
+        48,
+        46
+      ]
+    ],
+    [
+      "cawmmunity.codes",
+      "cloudflare-dns.com",
+      "A",
+      0,
+      true,
+      [
+        1,
+        1,
+        46
+      ]
+    ]
+  ],
+  "translation": [
+    {
+      "w": 390,
+      "guest": true,
+      "from": "ja",
+      "to": "en",
+      "source": "site language files",
+      "fileStatus": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "anchorCheck": true,
+      "reload": true,
+      "restored": true,
+      "writes": 0
+    },
+    {
+      "w": 1440,
+      "guest": true,
+      "from": "ja",
+      "to": "en",
+      "source": "site language files",
+      "fileStatus": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "anchorCheck": true,
+      "reload": true,
+      "restored": true,
+      "writes": 0
+    }
+  ]
+}
