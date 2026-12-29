@@ -113,6 +113,9 @@ export async function checkPages({origin,viewport,visit,first,snap,room,engine,r
     await open.click();
     await row(39).locator('.lf-detail').click();
     const onScreen=p.locator('dialog[open] article.note[data-note="39"]');
+    assert.equal(await onScreen.getAttribute('data-parent'),'1');
+    assert.equal(await onScreen.locator('.lf-context span').textContent(),
+      await p.evaluate(()=>window.cawLanguage.message('lf.replyScope')));
     const position=p.locator('dialog[open] .lf-position');
     const marker=await position.textContent();
     const like=reaction(39,'like'),share=reaction(39,'recaw');
@@ -141,7 +144,12 @@ export async function checkPages({origin,viewport,visit,first,snap,room,engine,r
     assert.equal(await p.locator('#ink').inputValue(),text);
     // The thread reader moves original elements. A reaction in it must
     // leave all loaded replies and the reader in place.
+    assert.equal(await row(39).locator('.note-source a').first().getAttribute('class'),'post-room');
     await p.locator('.lf-thread').click();
+    const thread=p.locator('dialog[open][data-kind="thread"] article.note');
+    assert.equal(await thread.count(),51);
+    assert.deepEqual(await thread.evaluateAll(list=>list.map(row=>row.dataset.parent||'head')),
+      ['head',...Array(50).fill('1')]);
     await onScreen.waitFor();
     await row(39).locator('.lf-detail').click();
     await press(like,false);
@@ -187,7 +195,13 @@ export async function checkPages({origin,viewport,visit,first,snap,room,engine,r
     await room(p);
     await p.evaluate(()=>{location.hash='journal/u/willowink'});
     await p.locator('.person h2').waitFor();
+    await row(5).waitFor();
+    assert.equal(await p.locator('.notes article[data-parent]').count(),0);
+    assert.equal(await row(39).count(),0);
+    await p.locator('.by-author [data-section=replies]').click();
+    await row(68).waitFor();
     await older(39,50);
+    assert.equal(await p.locator('.notes article[data-parent]').count(),50);
     const who=p.locator('.person [data-act="follow"]');
     assert.equal(await who.getAttribute('aria-pressed'),'true');
     const count=await p.locator('.person small').textContent();
@@ -206,10 +220,16 @@ export async function checkPages({origin,viewport,visit,first,snap,room,engine,r
     await p.locator('.notes [data-msg="feed.noFollowing"]').waitFor();
     assert.equal(await feed.count(),0);
     await p.evaluate(()=>{location.hash='journal/u/nightferry'});
+    await row(4).waitFor();
+    assert.equal(await row(90).count(),0);
+    await p.locator('.by-author [data-section=reposts]').click();
     await row(90).waitFor();
     assert.equal(await reaction(90,'recaw').getAttribute('aria-pressed'),'true');
     await reaction(90,'recaw').click();
     await row(90).waitFor({state:'detached'});
+    assert.equal(await feed.count(),0);
+    await p.locator('.by-author [data-section=posts]').click();
+    await row(4).waitFor();
     assert(await feed.count()>0);
     assert.equal(await p.locator('.person h2').count(),1);
     assert.equal(writes(),12);

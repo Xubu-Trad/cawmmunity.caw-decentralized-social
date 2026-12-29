@@ -138,3 +138,15 @@ export function activityClient(script){
   patch("document.createElement('span'),'profile.summary',", "document.createElement('span'),'visit.stats',");
   return script;
 }
+
+// A reply can have a board link, an inline parent card, both, or an
+// unavailable original. Only the server-supplied relationship identifies
+// the thread. Never infer it from link order, excerpts or a self-link.
+export function activityThread(ui) {
+  const reply='.note-source a[href^="#journal/post/"]:first-child';
+  ui=change(ui,`row.querySelector('${reply}')?`,`row.hasAttribute('data-parent')?`);
+  ui=change(ui,`row.querySelector('${reply},.reader-byline > span')`,
+    "row.hasAttribute('data-parent') || row.querySelector('.reader-byline > span')");
+  return change(ui,"row.querySelector('.note-source a')?.getAttribute('href')===location.hash",
+    "row.dataset.parent===head.dataset.note");
+}

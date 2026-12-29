@@ -12,7 +12,7 @@ import {page,edition,boardGuide,stableReading,keepShade} from './pages.mjs';
 import {updateSocial} from './social.mjs';
 import {updateJournal} from './journal.mjs';
 import {quickReading,refreshControls,refreshReader} from './visit.mjs';
-import {activityReads,activityNav,activityClient,activityMenu} from './streams.mjs';
+import {activityReads,activityNav,activityClient,activityMenu,activityThread} from './streams.mjs';
 import {installLibrary} from './local-reader/library.mjs';
 import {makeReader,catalog} from './local-reader/assemble.mjs';
 import {readingTools} from './local-reader/card.mjs';
@@ -76,6 +76,7 @@ const script={
   'room.js':s=>readingTools(quickReading(translateProse(keepShade(firstChoice(s)))),sizes),
   'reading.js':s=>activityMenu(stableReading(s)),
   'i-social.js':s=>activityClient(refreshControls(profileReader(updateSocial(s)))),
+  'i-veil.js':activityThread,
   'i-journal.js':s=>activityNav(boardGuide(s)),
   'edition.js':edition
 };
