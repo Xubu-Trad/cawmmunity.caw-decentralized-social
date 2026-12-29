@@ -126,14 +126,34 @@ export async function visitFolios({origin,viewport,visit,first,choose,room,snap,
     await wait(p,note(4));
     assert.equal(state.writes(),2);
     await jump(p,'journal',note(13));
+    step='repeated quote and cancel in one view';
+    const initial='> @paperlantern · #journal/post/13\n';
+    assert.equal(await p.locator('.ink-seen,.note[data-new]').count(),0);
+    for(const close of ['.lf-return','.lf-close','Escape']){
+      await p.locator(note(13)+' [data-act=quote]').click();
+      await wait(p,'dialog[open] #ink');
+      assert.equal(await p.inputValue('#ink'),initial);
+      await wait(p,'.quoted-draft .draft-origin .folio-words');
+      assert.equal(await p.locator('.quoted-draft .draft-origin').count(),1);
+      assert.equal(await p.locator('.draft-origin bdi').first().textContent(),'@paperlantern');
+      if(close==='.lf-return')await snap(p,trail+'-one-citation');
+      if(close==='Escape')await p.keyboard.press(close);
+      else await p.locator('dialog[open] '+close).click();
+      await p.locator('dialog[open]').waitFor({state:'detached'});
+      assert.equal(await p.inputValue('#ink'),'');
+    }
+    assert.equal(state.writes(),2);
     step='direct reference';
     await p.locator(note(13)+' [data-act=quote]').click();
     await p.locator('#ink').waitFor();
-    const initial='> @paperlantern · #journal/post/13\n';
     assert.equal(await p.inputValue('#ink'),initial);
     const words='Good evening';
     const middle=initial+'\n'+words;
     await p.fill('#ink',middle);
+    await p.locator('dialog[open] .lf-return').click();
+    await p.locator(note(13)+' [data-act=quote]').click();
+    assert.equal(await p.inputValue('#ink'),middle);
+    assert.equal(await p.locator('.quoted-draft .draft-origin').count(),1);
     await p.locator('.lf-review').click();
     await p.locator('.lf-preview').waitFor();
     assert.equal(await p.locator('.lf-preview a,.lf-preview img,.lf-preview script').count(),0);
@@ -284,6 +304,13 @@ export async function visitFolios({origin,viewport,visit,first,choose,room,snap,
     assert(await talk.locator('[data-msg="feed.replies"]').evaluate(el=>el.getBoundingClientRect().width<=1));
     await talk.click();
     await p.waitForURL('**/#journal/post/13');
+    await p.locator(note(13)+' [data-act=quote]').first().click();
+    await wait(p,'#ink-context .quoted-label');
+    assert.equal(await p.inputValue('#ink'),initial);
+    assert.equal(await p.locator('.quoted-draft .draft-origin').count(),0);
+    await p.keyboard.press('Escape');
+    await p.locator('dialog[open]').waitFor({state:'detached'});
+    assert.equal(await p.inputValue('#ink'),'');
     await p.locator('.lf-expand-desk').first().click();
     const proposal=await wait(p,'#ink');
     const parent=await wait(p,'#ink-context .folio-words');
@@ -349,6 +376,7 @@ export async function visitFolios({origin,viewport,visit,first,choose,room,snap,
     result.rows.push({w,h,lang,profile:true,editor:true,share:true,guest:true,photo:true,draft:true,
       quote:true,legacy:true,lostPhoto:true,phrases:!isOriginal,interrupted:!isOriginal,model:isOriginal?'no translation':'test double',authenticLink:true,deleted:true,
       memberReply:true,guestReply:true,headingsExplicit:true,parentPreserved:true,
+      repeatedQuoteCancel:3,preservedEditedQuote:true,noReadButtons:true,oneParentCard:true,
       writes:state.writes(),guestWrites:other.writes()});
     record();
   }catch(e){

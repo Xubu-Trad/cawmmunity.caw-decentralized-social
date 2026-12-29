@@ -1,0 +1,176 @@
+{
+  "en": [
+    "Two holders still need to recover a funded test username and its history from separate archives with the builder offline. Neither the outside reference nor the independent witness is confirmed. No outage is scheduled. Public Sepolia testing stays on hold.",
+    "Recovery status and review",
+    "In More themes, try Roseglass and Northlight. Quote now shows the source and adds the same reference only once. The temporary read badges are gone.",
+    "Roseglass and Northlight use extra scenes from GitHub through this site. If a scene is unavailable, the theme cover stays visible."
+  ],
+  "ja": [
+    "開発元をオフラインにした状態で、2人がそれぞれ保管した記録からテスト残高のあるユーザー名と履歴を復元する検証は、まだ実施していません。外部の照合基準と独立した立会人は未確認です。停止の日程は未定で、Sepolia の公開テストも保留中です。",
+    "復元検証の状況と意見交換",
+    "「その他のテーマ」に Roseglass と Northlight を追加しました。引用元を表示し、同じ引用が重複しないようにしました。一時的な未読・既読表示は廃止しました。",
+    "Roseglass と Northlight の追加画像は、このサイトを通して GitHub から取得します。取得できない場合はテーマの表紙を表示します。"
+  ],
+  "es": [
+    "Falta que dos personas restauren desde archivos separados un nombre con saldo de prueba y su historial sin conexión al creador. No se han confirmado la referencia externa ni el testigo independiente. No hay fecha de desconexión. La prueba pública en Sepolia sigue en pausa.",
+    "Estado y revisión de la recuperación",
+    "En Más temas, prueba Roseglass y Northlight. Ahora se ve el origen de la cita y la misma referencia solo se añade una vez. Retiramos los indicadores temporales de lectura.",
+    "Las escenas extra de Roseglass y Northlight se cargan desde GitHub a través del sitio. Si fallan, verás la portada del tema."
+  ],
+  "fa": [
+    "هنوز دو نفر باید نام کاربری دارای موجودی آزمایشی و تاریخچهٔ آن را از بایگانی‌های جداگانه و با سازندهٔ آفلاین بازیابی کنند. مرجع بیرونی و شاهد مستقل تأیید نشده‌اند. قطعی برنامه‌ریزی نشده و آزمون عمومی Sepolia متوقف است.",
+    "وضعیت و بررسی بازیابی",
+    "در بخش تم‌های بیشتر، Roseglass و Northlight را ببینید. منبع نقل‌قول نمایش داده می‌شود و ارجاع تکراری اضافه نمی‌شود. نشان‌های موقت خوانده‌شدن حذف شدند.",
+    "تصاویر اضافی Roseglass و Northlight از طریق این سایت از GitHub دریافت می‌شوند. اگر در دسترس نباشند، تصویر اصلی تم را می‌بینید."
+  ],
+  "ar": [
+    "لا يزال على شخصين استعادة اسم مستخدم برصيد تجريبي وسجله من أرشيفين منفصلين مع انقطاع اتصال المطوّر. لم يتأكد المرجع الخارجي أو الشاهد المستقل. لم يتحدد موعد للفصل والتجربة العامة على Sepolia معلقة.",
+    "حالة الاستعادة ومراجعتها",
+    "جرّب Roseglass وNorthlight في السمات الإضافية. يظهر مصدر الاقتباس ويُدرج المرجع نفسه مرة واحدة. أزلنا علامات القراءة المؤقتة.",
+    "تُجلب مشاهد Roseglass وNorthlight الإضافية من GitHub عبر هذا الموقع. إن تعذر ذلك تظهر صورة غلاف السمة."
+  ],
+  "zh-Hans": [
+    "仍需两名保管人在开发者离线时各自从独立档案恢复带有测试余额的用户名和历史。外部参照与独立见证人尚未确认，未安排断网，Sepolia 公开测试仍暂停。",
+    "恢复进度与评审",
+    "在更多主题中试试 Roseglass 和 Northlight。引用时会显示原帖，同一引用只添加一次。已移除临时已读标记。",
+    "Roseglass 和 Northlight 的附加插图由本站从 GitHub 获取。若无法加载，将显示主题封面。"
+  ],
+  "zh-Hant": [
+    "仍需兩名保管人在開發者離線時各自從獨立檔案還原有測試餘額的使用者名稱與紀錄。外部參照和獨立見證人尚未確認，未安排斷線，Sepolia 公開測試仍暫停。",
+    "還原進度與審查",
+    "在更多主題中試試 Roseglass 和 Northlight。引用會顯示原文，同一引用只加入一次。已移除暫時的已讀標記。",
+    "Roseglass 和 Northlight 的額外插圖由本站從 GitHub 取得。無法載入時會顯示主題封面。"
+  ],
+  "ko": [
+    "개발자가 오프라인일 때 두 보관자가 각자의 기록에서 테스트 잔액이 있는 사용자 이름과 내역을 복원해야 합니다. 외부 기준과 독립 참관인은 아직 확인되지 않았습니다. 중단 일정은 없으며 Sepolia 공개 테스트는 보류 중입니다.",
+    "복구 현황 및 검토",
+    "더 많은 테마에서 Roseglass와 Northlight를 찾아보세요. 인용 원문이 표시되고 같은 출처는 한 번만 추가됩니다. 임시 읽음 표시는 없앴습니다.",
+    "Roseglass와 Northlight의 추가 이미지는 이 사이트를 통해 GitHub에서 불러옵니다. 불러오지 못하면 테마 표지가 표시됩니다."
+  ],
+  "ru": [
+    "Двум хранителям ещё предстоит восстановить имя с тестовым балансом и историю из отдельных архивов без связи с разработчиком. Внешний ориентир и независимый свидетель не подтверждены. Дата отключения не назначена. Публичный тест в Sepolia приостановлен.",
+    "Ход и проверка восстановления",
+    "В дополнительных темах появились Roseglass и Northlight. При цитировании виден источник, ссылка не дублируется. Временные отметки о прочтении убраны.",
+    "Дополнительные иллюстрации Roseglass и Northlight сайт получает с GitHub. Если они недоступны, видна обложка темы."
+  ],
+  "tr": [
+    "Geliştirici çevrimdışıyken iki kişinin ayrı arşivlerden deneme bakiyeli bir kullanıcı adını ve geçmişini kurtarması gerekiyor. Harici referans ve bağımsız tanık doğrulanmadı. Kesinti planlanmadı. Sepolia herkese açık testi beklemede.",
+    "Kurtarma durumu ve inceleme",
+    "Diğer temalarda Roseglass ve Northlight seçeneklerini deneyin. Alıntının kaynağı görünüyor, aynı bağlantı yalnızca bir kez ekleniyor. Geçici okundu işaretleri kaldırıldı.",
+    "Roseglass ve Northlight ek görselleri bu site aracılığıyla GitHub üzerinden alır. Görseller yüklenemezse tema kapağı görünür."
+  ],
+  "pt": [
+    "Duas pessoas ainda precisam recuperar um nome com saldo de teste e seu histórico a partir de arquivos separados com o criador offline. A referência externa e a testemunha independente não estão confirmadas. Nenhuma interrupção foi marcada. O teste público na Sepolia segue em pausa.",
+    "Situação e revisão da recuperação",
+    "Experimente Roseglass e Northlight em Mais temas. A citação mostra a origem e só inclui a mesma referência uma vez. Retiramos os indicadores temporários de leitura.",
+    "O site obtém as cenas extras de Roseglass e Northlight do GitHub. Se não estiverem disponíveis, aparece a capa do tema."
+  ],
+  "fr": [
+    "Deux personnes doivent encore restaurer un nom avec solde fictif et son historique depuis des archives distinctes, créateur hors ligne. La référence externe et le témoin indépendant restent à confirmer. Aucune coupure prévue. Le test public sur Sepolia reste suspendu.",
+    "État et examen de la récupération",
+    "Découvrez Roseglass et Northlight dans les thèmes supplémentaires. La citation affiche sa source et ne se répète plus. Les indicateurs de lecture temporaires ont disparu.",
+    "Le site récupère les scènes supplémentaires de Roseglass et Northlight sur GitHub. En cas d’indisponibilité, la couverture du thème s’affiche."
+  ],
+  "de": [
+    "Zwei Personen müssen einen Namen mit Testguthaben und Verlauf aus getrennten Archiven wiederherstellen, während der Entwickler offline ist. Externe Referenz und unabhängige Beobachtung sind unbestätigt. Kein Ausfall ist geplant. Der öffentliche Sepolia-Test pausiert.",
+    "Stand und Prüfung der Wiederherstellung",
+    "Unter Weitere Designs gibt es Roseglass und Northlight. Zitate zeigen die Quelle und fügen denselben Verweis nur einmal ein. Die vorübergehenden Lesemarken entfallen.",
+    "Die Website lädt zusätzliche Bilder für Roseglass und Northlight von GitHub. Sind sie nicht verfügbar, erscheint das Titelbild des Designs."
+  ],
+  "it": [
+    "Due persone devono ancora recuperare un nome con saldo di prova e la sua cronologia da archivi separati, con lo sviluppatore offline. Riferimento esterno e testimone indipendente da confermare. Nessuna interruzione prevista. Test pubblico su Sepolia sospeso.",
+    "Stato e verifica del recupero",
+    "Tra gli altri temi trovi Roseglass e Northlight. La citazione mostra la fonte e non ripete lo stesso riferimento. Rimossi gli indicatori temporanei di lettura.",
+    "Il sito carica le scene aggiuntive di Roseglass e Northlight da GitHub. Se non sono disponibili appare la copertina del tema."
+  ],
+  "uk": [
+    "Двоє зберігачів ще мають відновити ім’я з тестовим балансом та історією з окремих архівів, коли розробник поза мережею. Зовнішній орієнтир і незалежний свідок не підтверджені. Відключення не заплановано. Публічний тест Sepolia призупинено.",
+    "Стан та перевірка відновлення",
+    "У додаткових темах є Roseglass і Northlight. Цитата показує джерело й додає однакове посилання лише раз. Тимчасові позначки прочитання прибрано.",
+    "Сайт отримує додаткові зображення Roseglass і Northlight з GitHub. Якщо вони недоступні, видно обкладинку теми."
+  ],
+  "nl": [
+    "Twee beheerders moeten nog een naam met testtegoed en geschiedenis herstellen uit aparte archieven terwijl de bouwer offline is. Een externe referentie en onafhankelijke getuige zijn onbevestigd. Er is geen uitval gepland. De openbare Sepolia-test staat stil.",
+    "Herstelstatus en beoordeling",
+    "Probeer Roseglass en Northlight bij Meer thema’s. Een citaat toont de bron en voegt dezelfde verwijzing maar één keer toe. Tijdelijke leesmarkeringen zijn verwijderd.",
+    "De site haalt extra beelden voor Roseglass en Northlight van GitHub. Lukt dat niet, dan zie je de omslag van het thema."
+  ],
+  "pl": [
+    "Dwie osoby muszą jeszcze odtworzyć nazwę z saldem testowym i historię z oddzielnych archiwów bez dostępu do twórcy. Zewnętrzny punkt odniesienia i niezależny świadek nie zostali potwierdzeni. Brak terminu odłączenia. Publiczny test Sepolia wstrzymany.",
+    "Stan i przegląd odzyskiwania",
+    "W dodatkowych motywach są Roseglass i Northlight. Cytat pokazuje źródło i tylko raz dodaje ten sam odnośnik. Usunęliśmy tymczasowe znaczniki odczytu.",
+    "Witryna pobiera dodatkowe obrazy motywów Roseglass i Northlight z GitHub. W razie problemu wyświetla okładkę motywu."
+  ],
+  "hi": [
+    "बिल्डर के ऑफ़लाइन रहते दो लोगों को अलग-अलग संग्रहों से परीक्षण शेष वाला उपयोगकर्ता नाम और उसका इतिहास बहाल करना अभी बाकी है। बाहरी संदर्भ और स्वतंत्र गवाह की पुष्टि नहीं हुई है। कोई समय तय नहीं है। Sepolia पर सार्वजनिक परीक्षण रुका है।",
+    "बहाली की स्थिति और समीक्षा",
+    "अन्य थीम में Roseglass और Northlight देखें। उद्धरण में स्रोत दिखता है और एक ही संदर्भ दोबारा नहीं जुड़ता। अस्थायी पठन चिह्न हटा दिए गए हैं।",
+    "यह साइट Roseglass और Northlight के अतिरिक्त चित्र GitHub से लेती है। उपलब्ध न होने पर थीम का आवरण दिखता है।"
+  ],
+  "ur": [
+    "جب بنانے والا آف لائن ہو تو دو افراد کو الگ ذخائر سے آزمائشی بیلنس والا صارف نام اور اس کی تاریخ بحال کرنا ابھی باقی ہے۔ بیرونی حوالے اور آزاد گواہ کی تصدیق نہیں ہوئی۔ بندش طے نہیں ہوئی۔ Sepolia کی عوامی آزمائش رکی ہوئی ہے۔",
+    "بحالی کی صورت حال اور جائزہ",
+    "مزید تھیمز میں Roseglass اور Northlight دیکھیں۔ اقتباس کا ماخذ دکھتا ہے اور ایک ہی حوالہ دوبارہ شامل نہیں ہوتا۔ عارضی پڑھے جانے کے نشان ہٹا دیے گئے۔",
+    "یہ سائٹ Roseglass اور Northlight کی اضافی تصاویر GitHub سے لیتی ہے۔ دستیاب نہ ہوں تو تھیم کا سرورق دکھتا ہے۔"
+  ],
+  "bn": [
+    "নির্মাতা অফলাইনে থাকলে দুই জনকে আলাদা আর্কাইভ থেকে পরীক্ষামূলক ব্যালেন্সসহ ব্যবহারকারীর নাম ও ইতিহাস ফিরিয়ে আনতে হবে। বাইরের তথ্যসূত্র ও নিরপেক্ষ সাক্ষী এখনো নিশ্চিত নয়। সংযোগ বিচ্ছিন্ন করার সময় ঠিক হয়নি। Sepolia-তে প্রকাশ্য পরীক্ষা স্থগিত।",
+    "পুনরুদ্ধারের অবস্থা ও পর্যালোচনা",
+    "আরও থিমে Roseglass ও Northlight দেখুন। উদ্ধৃতির উৎস দেখা যায় এবং একই সূত্র এক বারই যোগ হয়। অস্থায়ী পঠিত চিহ্ন সরানো হয়েছে।",
+    "সাইটটি GitHub থেকে Roseglass ও Northlight-এর বাড়তি ছবি আনে। না পেলে থিমের প্রচ্ছদ দেখা যায়।"
+  ],
+  "id": [
+    "Dua pemegang arsip masih perlu memulihkan nama dengan saldo uji dan riwayatnya dari arsip terpisah saat pembuat luring. Acuan luar dan saksi independen belum dikonfirmasi. Belum ada jadwal pemutusan. Uji publik Sepolia ditunda.",
+    "Status dan tinjauan pemulihan",
+    "Coba Roseglass dan Northlight di Tema lainnya. Kutipan menampilkan sumber dan hanya menyisipkan rujukan yang sama sekali. Penanda baca sementara telah dihapus.",
+    "Situs ini mengambil gambar tambahan Roseglass dan Northlight dari GitHub. Jika tidak tersedia, sampul tema akan tampil."
+  ],
+  "vi": [
+    "Hai người vẫn cần khôi phục tên có số dư thử nghiệm và lịch sử từ các kho riêng khi người xây dựng ngoại tuyến. Chưa xác nhận nguồn đối chiếu bên ngoài và nhân chứng độc lập. Chưa lên lịch ngắt kết nối. Thử nghiệm công khai trên Sepolia vẫn tạm dừng.",
+    "Trạng thái và đánh giá khôi phục",
+    "Hãy thử Roseglass và Northlight trong phần chủ đề khác. Trích dẫn hiển thị nguồn và chỉ thêm cùng một tham chiếu một lần. Đã bỏ dấu đã đọc tạm thời.",
+    "Trang web lấy hình bổ sung của Roseglass và Northlight từ GitHub. Nếu không tải được, bạn sẽ thấy ảnh bìa chủ đề."
+  ],
+  "th": [
+    "ยังต้องให้ผู้ดูแลสองคนกู้ชื่อผู้ใช้พร้อมยอดทดสอบและประวัติจากคลังแยกกันขณะผู้สร้างออฟไลน์ ยังไม่มีการยืนยันแหล่งอ้างอิงภายนอกและพยานอิสระ ไม่มีกำหนดตัดการเชื่อมต่อ การทดสอบสาธารณะบน Sepolia ยังพักไว้",
+    "สถานะและการตรวจสอบการกู้คืน",
+    "ลอง Roseglass และ Northlight ในธีมเพิ่มเติม การอ้างอิงจะแสดงต้นทางและไม่เพิ่มแหล่งเดิมซ้ำ ลบเครื่องหมายอ่านแล้วชั่วคราวออกแล้ว",
+    "เว็บไซต์นี้ดึงภาพเพิ่มเติมของ Roseglass และ Northlight จาก GitHub หากโหลดไม่ได้จะแสดงภาพปกธีม"
+  ],
+  "fil": [
+    "Kailangan pang maibalik ng dalawang tagapag-ingat ang pangalan na may balanseng pansubok at ang kasaysayan nito mula sa magkahiwalay na arkibo habang offline ang gumawa. Hindi pa kumpirmado ang panlabas na batayan at malayang saksi. Walang iskedyul ng pagputol. Nakaantala ang pampublikong pagsubok sa Sepolia.",
+    "Kalagayan at pagsusuri ng pagbawi",
+    "Subukan ang Roseglass at Northlight sa iba pang tema. Makikita ang pinagmulan at minsan lang idinaragdag ang parehong sipi. Inalis ang pansamantalang marka ng pagbasa.",
+    "Kinukuha ng site sa GitHub ang dagdag na larawan para sa Roseglass at Northlight. Kapag wala ang mga ito, lalabas ang pabalat ng tema."
+  ],
+  "el": [
+    "Δύο κάτοχοι πρέπει ακόμη να ανακτήσουν όνομα με δοκιμαστικό υπόλοιπο και το ιστορικό του από χωριστά αρχεία με τον δημιουργό εκτός σύνδεσης. Δεν επιβεβαιώθηκαν εξωτερική αναφορά και ανεξάρτητος μάρτυρας. Δεν έχει οριστεί διακοπή. Η δημόσια δοκιμή Sepolia παραμένει σε αναμονή.",
+    "Κατάσταση και έλεγχος ανάκτησης",
+    "Δοκιμάστε τα Roseglass και Northlight στα πρόσθετα θέματα. Το παράθεμα δείχνει την πηγή και δεν επαναλαμβάνει την ίδια αναφορά. Οι προσωρινές ενδείξεις ανάγνωσης αφαιρέθηκαν.",
+    "Ο ιστότοπος φορτώνει τις πρόσθετες εικόνες Roseglass και Northlight από το GitHub. Αν λείπουν, εμφανίζεται το εξώφυλλο του θέματος."
+  ],
+  "he": [
+    "שני מחזיקים עדיין צריכים לשחזר שם עם יתרת בדיקה ואת ההיסטוריה שלו מארכיונים נפרדים כשהמפתח מנותק. מקור חיצוני ועד עצמאי טרם אושרו. לא נקבע ניתוק. הבדיקה הציבורית ב־Sepolia בהמתנה.",
+    "מצב השחזור ובדיקתו",
+    "אפשר לנסות את Roseglass ואת Northlight בערכות נוספות. הציטוט מציג את המקור ומוסיף כל הפניה פעם אחת. סימוני הקריאה הזמניים הוסרו.",
+    "האתר מקבל תמונות נוספות של Roseglass ושל Northlight דרך GitHub. אם הן לא זמינות תוצג תמונת השער."
+  ],
+  "ro": [
+    "Două persoane trebuie să recupereze din arhive separate un nume cu sold de test și istoricul lui când creatorul este offline. Referința externă și martorul independent nu sunt confirmați. Nu s-a stabilit o întrerupere. Testul public Sepolia rămâne suspendat.",
+    "Starea și verificarea recuperării",
+    "Încearcă Roseglass și Northlight în temele suplimentare. Citatul afișează sursa și adaugă o referință o singură dată. Am eliminat marcajele temporare de citire.",
+    "Site-ul preia imaginile suplimentare Roseglass și Northlight de pe GitHub. În lipsa lor apare coperta temei."
+  ],
+  "ms": [
+    "Dua penjaga masih perlu memulihkan nama dengan baki ujian dan sejarahnya daripada arkib berasingan semasa pembina di luar talian. Rujukan luar dan saksi bebas belum disahkan. Tiada gangguan dijadualkan. Ujian awam Sepolia ditangguhkan.",
+    "Status dan semakan pemulihan",
+    "Cuba Roseglass dan Northlight dalam tema tambahan. Petikan menunjukkan sumber dan rujukan yang sama hanya ditambah sekali. Penanda bacaan sementara telah dibuang.",
+    "Laman ini mendapatkan imej tambahan Roseglass dan Northlight daripada GitHub. Jika tiada, kulit tema dipaparkan."
+  ],
+  "sw": [
+    "Wahifadhi wawili bado wanahitaji kurejesha jina lenye salio la majaribio na historia yake kutoka hazina tofauti huku mjenzi akiwa nje ya mtandao. Rejea ya nje na shahidi huru hawajathibitishwa. Hakuna muda wa kukata muunganisho uliopangwa. Jaribio la umma la Sepolia limesitishwa.",
+    "Hali na ukaguzi wa urejeshaji",
+    "Jaribu Roseglass na Northlight kwenye mandhari zaidi. Nukuu inaonyesha chanzo na huongeza rejea ileile mara moja tu. Alama za muda za kusoma zimeondolewa.",
+    "Tovuti hupata picha za ziada za Roseglass na Northlight kutoka GitHub. Zisipopatikana utaona jalada la mandhari."
+  ]
+}

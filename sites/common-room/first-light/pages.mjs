@@ -1,5 +1,5 @@
 // Narrow, reproducible changes to the paired Night Gallery sites.
-import {placeNote} from './languages.mjs';
+import {placeNote,edition8} from './languages.mjs';
 import assert from 'node:assert/strict';
 
 function replace(s,a,b) {
@@ -50,7 +50,7 @@ const review='https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/i
 export function page(s,revision,date) {
   assert(/^(?:preview|[0-9a-f]{40})$/.test(revision));
   assert(/^\d{4}-\d\d-\d\d$/.test(date) && date>='2026-12-27' && new Date(date).toISOString().slice(0,10)===date);
-  const version='Reading 17.4.7 · First Light · '+revision.slice(0,10)+' · '+date;
+  const version='Reading 17.4.8 · First Light · '+revision.slice(0,10)+' · '+date;
   assert.equal(s.split(oldStamp).length,4);
   s=s.replaceAll(oldStamp,version);
   // Only the guide front page needs same-origin reads for its language files.
@@ -58,9 +58,14 @@ export function page(s,revision,date) {
   if(s.includes('data-entrance="codes"'))
     s=replace(s,'connect-src https://lodestar-sepolia.chainsafe.io',"connect-src 'self' https://lodestar-sepolia.chainsafe.io");
   s=replace(s,'</head>','  <link rel="stylesheet" href="first-light.css">\n</head>');
-  s=replace(s,'<p data-msg="gate.recovery27">',[
+  const obsolete=s.match(/<p data-msg="gate\.recovery27">[^<>]+<\/p>/)?.[0];
+  const reviewLabel=s.match(/<a data-msg="gate\.exercise27" href="[^"]+">([^<>]+)<\/a>/)?.[1];
+  assert(obsolete && reviewLabel);
+  s=replace(s,reviewLabel,edition8.en[1]);
+  s=replace(s,obsolete,[
+    '<p data-msg="visit.edition">'+edition8.en[2]+'</p>',
     '<p data-msg="door.news">'+placeNote.en+'</p>',
-    '    <p data-msg="gate.recovery27">'
+    '    <p data-msg="gate.recovery27">'+edition8.en[0]+'</p>'
   ].join('\n'));
   const t=s.match(/<time class="gate-context" datetime="2026-12-27" dir="ltr" translate="no">2026-12-27<\/time>/)?.[0];
   assert(t,'Apply the December 27 recovery update first');

@@ -10,8 +10,22 @@ import {inventory} from './library.mjs';
 
 const domain='https://firefox-settings-attachments.cdn.mozilla.net/';
 const pinned=new Map([...inventory(catalog)].map(([hash,[path,n]])=>[domain+path,[hash,n]]));
+const artRoot='https://raw.githubusercontent.com/Xubu-Trad/cawmmunity.caw-decentralized-social/'+
+  'e521fe9a22750001f359a1c741353b3cbe9668b7/sites/common-room/first-light/gallery/';
 const obtain=globalThis.fetch;
 globalThis.fetch=async function(url,options){
+  if(typeof url==='string'&&url.startsWith(artRoot)){
+    const pack=url.slice(artRoot.length);
+    assert(/^sheet-(roseglass|northlight)-[1-4]\.bin$/.test(pack));
+    assert.deepEqual(Object.keys(options).sort(),['credentials','method','redirect','referrerPolicy','signal']);
+    assert.equal(options.method,'GET');
+    assert.equal(options.redirect,'error');
+    assert.equal(options.credentials,'omit');
+    assert.equal(options.referrerPolicy,'no-referrer');
+    const file=join(import.meta.dirname,'..','gallery',pack);
+    const stat=lstatSync(file);assert(stat.isFile()&&stat.size<=2097152);
+    return new Response(Readable.toWeb(createReadStream(file)));
+  }
   assert(pinned.has(url));
   assert.deepEqual(Object.keys(options).sort(),['method','redirect','signal']);
   assert.equal(options.method,'GET');

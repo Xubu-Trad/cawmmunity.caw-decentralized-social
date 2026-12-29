@@ -515,3 +515,47 @@ html[data-reading] #main .reader :is(.activity-key,.your-reply,.by-author a,.not
   text-align:center; font-weight:650;
 }
 html[data-reading] #gate #seal .destinations a[data-member-exit]{color:var(--quiet-ink)}
+
+/* Keep the real draft in view even with several distinct citations. */
+.writing-desk .quoted-draft:not([hidden]) {
+  display:grid; gap:.45rem; min-inline-size:0;
+  max-block-size:clamp(5rem,21dvh,12rem); overflow:auto;
+  overscroll-behavior:contain; scrollbar-width:thin;
+}
+.quoted-draft .draft-origin {margin:0; min-inline-size:0; overflow-wrap:anywhere}
+.thread-target .quoted-label {margin-inline-start:auto; color:inherit; font-weight:600}
+:is([data-theme=roseglass],[data-preset=roseglass]) {
+  --neon:#ff8a96; --shine:#ffe7df; --night:#10090f; --gold:#f4bc85; --seal-angle:-128deg;
+  --subject:70%; --studio:76%;
+}
+:is([data-theme=northlight],[data-preset=northlight]) {
+  --neon:#74f0eb; --shine:#e0fcff; --night:#070d1c; --gold:#b9b3ff; --seal-angle:35deg;
+  --subject:80%; --studio:77%;
+}
+html body[data-entrance] dialog.theme-picker .r-library:not([hidden]) {
+  grid-template-columns:repeat(12,minmax(0,1fr)); align-items:stretch
+}
+html body[data-entrance] dialog.theme-picker .r-library .library-source {
+  grid-column:1/-1; display:block; line-height:1.48; padding:.35rem 0; color:inherit; font-size:.91rem
+}
+html body[data-entrance] dialog.theme-picker .r-library button[data-preset]:is(button) {
+  grid-column:span 3; min-block-size:7rem; isolation:isolate
+}
+html body[data-entrance] dialog.theme-picker .r-library button[data-preset]:is([data-preset=tide],[data-preset=roseglass],[data-preset=northlight]){
+  grid-column:span 4; min-block-size:8.9rem;
+}
+html body[data-entrance] dialog.theme-picker .r-library button[data-canvas] {grid-column:span 3}
+@media(max-width:580px) {
+  html body[data-entrance] dialog.theme-picker .r-library button[data-preset]:is(button),
+  html body[data-entrance] dialog.theme-picker .r-library button[data-canvas] {grid-column:span 6}
+  html body[data-entrance] dialog.theme-picker .r-library button[data-preset]:is([data-preset=roseglass],[data-preset=northlight]){
+    grid-column:span 6
+  }
+  html body[data-entrance] dialog.theme-picker .r-library button[data-preset][data-preset=tide] {
+    grid-column:span 12
+  }
+}
+.writing-desk .quoted-draft:focus-visible {outline:2px solid currentColor; outline-offset:3px}
+@media(max-height:520px) {
+  .writing-desk .quoted-draft:not([hidden]),.writing-desk .thread-piece.thread-target {max-block-size:4.8rem}
+}

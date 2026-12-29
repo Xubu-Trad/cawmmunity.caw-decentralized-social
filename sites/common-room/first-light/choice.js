@@ -99,19 +99,24 @@
         if (controller.signal.aborted || 'sha256-'+btoa(String.fromCharCode(...digest))!==integrity)
           throw Error('Unexpected catalog');
         const pack=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
-        // These short, new notices ship in the index. Preserve all older
-        // catalog filenames, integrity pins and positions for tabs still open.
+        // The third field only arrives in the verified language a visitor chose.
         const keys=Object.keys(catalogs.en).filter(k=>k!=='door.confirm'&&k!=='door.earlier'&&k!=='folio.reshared'&&k!=='folio.saved'&&!k.startsWith('visit.'));
-        if (!Array.isArray(pack) || pack.length!==2 || pack[0]!==id || !Array.isArray(pack[1]) ||
+        if (!Array.isArray(pack) || pack.length!==3 || pack[0]!==id || !Array.isArray(pack[1]) ||
             pack[1].length!==keys.length || pack[1].some(v=>typeof v!=='string'||!v.trim())) throw Error('Wrong catalog');
+        const words=pack[2],validWord=v=>typeof v==='string'&&v.trim()!=='';
+        if(!Array.isArray(words)||words.length!==6||!words.slice(0,4).every(validWord)||
+          !Array.isArray(words[4])||words[4].length!==2||!words[4].every(validWord)||
+          !words[5]||typeof words[5]!=='object'||Array.isArray(words[5]))throw Error('Wrong wording');
         const dict=Object.fromEntries(keys.map((k,i)=>[k,pack[1][i]]));
-        dict['door.news']=catalogIndex[id].news;
-        dict['folio.reshared']=catalogIndex[id].reshared;
-        dict['folio.saved']=catalogIndex[id].saved;
-        dict['door.picker']=catalogIndex[id].picker;
+        [dict['door.news'],dict['folio.reshared'],dict['folio.saved'],dict['door.picker']]=words;
         if(id==='ja')dict['seal.plain']='簡易表示';
-        [dict['door.confirm'],dict['door.earlier']]=catalogIndex[id].hints;
-        Object.assign(dict,catalogIndex[id].visit);
+        [dict['door.confirm'],dict['door.earlier']]=words[4];
+        const allowed=Object.keys(catalogs.en).filter(k=>k.startsWith('visit.')||k==='gate.recovery27'||k==='gate.exercise27');
+        if(Object.keys(words[5]).length!==allowed.length)throw Error('Incomplete wording');
+        for(const k of allowed){
+          if(!Object.hasOwn(words[5],k)||!validWord(words[5][k]))throw Error('Missing wording');
+          dict[k]=words[5][k];
+        }
         return Object.freeze(dict);
       } finally {
         clearTimeout(timer);

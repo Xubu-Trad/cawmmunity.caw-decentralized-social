@@ -3,6 +3,7 @@
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 export const placeNote=Object.freeze(JSON.parse(readFileSync(new URL('./place-note.json',import.meta.url))));
+export const edition8=Object.freeze(JSON.parse(readFileSync(new URL('./edition8.json',import.meta.url))));
 import assert from 'node:assert/strict';
 
 const serialize=o=>JSON.stringify(o).replaceAll('<','\\u003c').replaceAll('>','\\u003e');
@@ -93,6 +94,7 @@ export function lightReader(source,strings,descriptions,loader) {
   assert.deepEqual(Object.keys(visits).sort(),names.slice().sort());
   const social=JSON.parse(readFileSync(new URL('./journal-labels.json',import.meta.url)));
   assert.deepEqual(Object.keys(social).sort(),names.slice().sort());
+  assert.deepEqual(Object.keys(edition8).sort(),names.slice().sort());
   const socialKeys=['load','storage','retry','none','reader','activity','posts','all','inbox','personal'];
   const visit=id=>{
     const row=visits[id];
@@ -102,7 +104,11 @@ export function lightReader(source,strings,descriptions,loader) {
     const values=[...row,...social[id]];
     const stats=id==='en'?'Followers {followers} · Following {following}':labels[id]['profile.summary'].replace(/(?: · |・)[^·・]*$/u,'');
     assert(stats.includes('{followers}')&&stats.includes('{following}'),id);
-    return {...Object.fromEntries(keys.map((key,i)=>['visit.'+key,values[i]])),'visit.stats':stats};
+    const update=edition8[id];
+    assert(update.length===4 && update.every(closed) && update[0].includes('Sepolia') &&
+      update[2].includes('Roseglass') && update[2].includes('Northlight') && update[3].includes('GitHub'),id);
+    return {...Object.fromEntries(keys.map((key,i)=>['visit.'+key,values[i]])),'visit.stats':stats,
+      'gate.recovery27':update[0],'gate.exercise27':update[1],'visit.edition':update[2],'visit.gallery':update[3]};
   };
   const sections={};
   for(const id of names){
@@ -120,7 +126,7 @@ export function lightReader(source,strings,descriptions,loader) {
   sections.en['home.statusDetail']='The community still has 14 rules to settle, including who gets the fees. The 12 public checks can begin once the release conditions are met.';
   sections.ja['home.statusDetail']='手数料の受取先をはじめ、14項目のルールが未決定です。12項目の公開検証は、公開の条件が整ってから始めます。';
   const boardTerms=Object.fromEntries(boards.map(topic=>['board.'+topic,names.map(id=>sections[id]['board.'+topic])]));
-  const assets={},index={en:null};
+  const assets={},prior={},index={en:null};
   for(const [id,dict] of Object.entries(sections)) {
     assert(/^[a-z]{2,3}(?:-Han[st])?$/.test(id));
     assert.deepEqual(Object.keys(dict).sort(),Object.keys(sections.en).sort(),id);
@@ -132,10 +138,17 @@ export function lightReader(source,strings,descriptions,loader) {
     if (id==='en')continue;
     // One order from the embedded source avoids 28 repetitions of every key.
     const rows=Object.keys(sections.en).map(k=>dict[k]);
-    const body=JSON.stringify([id,rows])+'\n', hash=createHash('sha256').update(body).digest();
+    // Previous tabs know precisely the first two fields. Keep that file
+    // available by digest. Only the selected language carries newer strings.
+    const old=JSON.stringify([id,rows])+'\n';
+    const oldDigest=createHash('sha256').update(old).digest('hex');
+    const priorName='words-'+id.toLowerCase()+'-'+oldDigest.slice(0,16)+'.json';
+    prior[priorName]=old;
+    const extra=[placeNote[id],reshared[id],saved[id],picker[id],hints[id],visit(id)];
+    const body=JSON.stringify([id,rows,extra])+'\n', hash=createHash('sha256').update(body).digest();
     const file='words-'+id.toLowerCase()+'-'+hash.toString('hex').slice(0,16)+'.json';
     assets[file]=body;
-    index[id]={file,news:placeNote[id],reshared:reshared[id],saved:saved[id],picker:picker[id],visit:visit(id),hints:hints[id],integrity:'sha256-'+hash.toString('base64'),size:Buffer.byteLength(body)};
+    index[id]={file,integrity:'sha256-'+hash.toString('base64'),size:Buffer.byteLength(body)};
   }
   Object.assign(sections.en,visit('en'));
   sections.en['door.news']=placeNote.en;
@@ -186,7 +199,7 @@ export function lightReader(source,strings,descriptions,loader) {
     '  function dismiss(){\n    if(!dialog.open)return;\n    ui.cancelChoice();');
   patch("  dialog.addEventListener('close',returnFocus);",
     "  dialog.addEventListener('close',()=>{if (!dialog.open) {ui.cancelChoice();returnFocus()}});");
-  return {runtime,assets,index,boardTerms};
+  return {runtime,assets,prior,index,boardTerms};
 }
 
 export function firstChoice(source) {

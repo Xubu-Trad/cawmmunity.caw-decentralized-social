@@ -156,15 +156,82 @@ export function profileReads(source) {
 
 // Only the source article ID and the displayed writer go in the editor.
 // A citation never copies another author's text, attachment or translation.
-export function cite(input,article) {
+export function cite(input,article,draft) {
   if(!input||!article)return;
   const name=article.querySelector('.by a bdi')?.textContent;
   const id=article.dataset.note;
   if(!/^@[a-z0-9]{2,24}$/.test(name)||!/^[1-9][0-9]{0,14}$/.test(id))return;
   const quote='> '+name+' · #journal/post/'+id+'\n';
-  input.setRangeText((input.value&&!input.value.endsWith('\n')?'\n':'')+quote,input.value.length,input.value.length,'end');
-  input.dispatchEvent(new Event('input',{bubbles:true}));
+  const before=input.value;
+  // Match full lines only. Do not normalize a writer's text or their old drafts.
+  if(!before.split('\n').includes(quote.slice(0,-1))){
+    input.setRangeText((before&&!before.endsWith('\n')?'\n':'')+quote,before.length,before.length,'end');
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    if(draft && before==='' && draft.photos.length===0 && draft.body===quote)draft.autoQuote=quote;
+  }
   input.focus({preventScroll:true});
+}
+
+export function cancelCitation(input,draft) {
+  if(!draft?.autoQuote || draft.photos.length || draft.body!==draft.autoQuote ||
+      input.value!==draft.autoQuote)return;
+  delete draft.autoQuote;
+  input.value='';
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+}
+
+// Work only from the public rows in this view. A pasted number cannot trigger
+// a fetch, supply a nested quote or turn a translated version into the source.
+export function draftCitations(body,shown){
+  const refs=new Map();
+  if(body.length>840)return refs;
+  for(const line of body.split('\n')){
+    const ref=quotedLine(line);
+    if(!ref||refs.has(ref.id))continue;
+    const post=shown.get(String(ref.id));
+    if(post && !post.removed && post.id===ref.id && post.name===ref.who &&
+       typeof post.body==='string')refs.set(ref.id,post);
+  }
+  return refs;
+}
+
+function quoteDesk(input,shown){
+  if(input.id!=='ink'||!shown)return;
+  const citations=element('div','quoted-draft');
+  citations.hidden=true;
+  input.before(citations);
+  const parent=input.parentElement.querySelector('.thread-target');
+  const parentID=parent?.dataset.target;
+  const label=element('span','quoted-label','watch.quote');
+  const base=input.getAttribute('aria-describedby')||'';
+  let last='';
+  function sync(){
+    const refs=draftCitations(input.value,shown);
+    const key=Array.from(refs.keys()).join('/');
+    if(key===last)return;
+    last=key;
+    label.remove();
+    citations.replaceChildren();
+    for(const post of refs.values()){
+      // A reply to the quoted post already has its own context card.
+      if(String(post.id)===parentID){
+        parent.querySelector('.folio-citation').append(label);
+        continue;
+      }
+      const card=originCard({id:post.id,name:post.name,words:originalWords(post.body)},'','editor');
+      card.classList.remove('thread-target');
+      card.classList.add('draft-origin');
+      card.querySelector('.thread-arrow').textContent='❝';
+      bind(card.querySelector('.thread-count-label'),'watch.quote');
+      citations.append(card);
+    }
+    citations.hidden=!citations.childElementCount;
+    citations.id='ink-quotations';
+    citations.tabIndex=citations.hidden?-1:0;
+    input.setAttribute('aria-describedby',citations.hidden?base:(citations.id+' '+base).trim());
+  }
+  input.addEventListener('input',sync);
+  sync();
 }
 
 function replyContext(){
@@ -209,6 +276,7 @@ function replyContext(){
     if(!info||String(info.id)!==found[1])return;
     const card=originCard(info,'','editor');
     card.id=input.id+'-context';
+    card.dataset.target=String(info.id);
     card.tabIndex=0;
     card.setAttribute('aria-label',say('post.to',{name:info.name}));
     input.setAttribute('data-hint','lf.respond');
@@ -286,7 +354,20 @@ export function profileReader(source){
     if(i<0||j<=i)throw Error(a);
     patch(source.slice(i,j),text);
   };
-  region('  function cite(input,article) {','  // Public drafts are ephemeral',cite.toString()+'\n');
+  region('  function cite(input,article) {','  // Public drafts are ephemeral',
+    [cite,cancelCitation,readableLine,originalWords,draftCitations,quoteDesk].map(f=>f.toString()).join('\n')+'\n');
+  patch("deskTools.cite(root.querySelector('#ink'),article);","deskTools.cite(root.querySelector('#ink'),article,draft());");
+  patch("if (event.target.id==='ink') draft().body=event.target.value;",
+    "if (event.target.id==='ink') {delete draft().autoQuote; draft().body=event.target.value;}");
+  patch('if(pen)deskTools.toolbar(pen);',[
+    'if(pen){',
+    '        deskTools.toolbar(pen,mediaByID);',
+    "        pen.addEventListener('caw:cancel-quote',()=>{",
+    '          if(current() && state.me && !busy && !preparing && !paused)',
+    '            deskTools.cancelCitation(pen,drafts.get(draftKey()));',
+    '        });',
+    '      }'
+  ].join('\n'));
   patch('  function rich(target,value,preview=false) {',
     [quotedLine,originCard].map(f=>f.toString()).join('\n')+'\n  function rich(target,value,preview=false,post=null) {');
   patch("    for(const [i,line] of sections.entries()){",[
@@ -351,16 +432,32 @@ export function profileReader(source){
   patch("      if (p.media?.some(Boolean)||p.origins?.length)mediaByID.set(String(p.id),p);",
     "      if (!p.removed)mediaByID.set(String(p.id),p);");
   patch('  return {attachment,rich,toolbar,player,trayPhotos,cite,size,stopAll};',
-    '  return {attachment,rich,toolbar,player,trayPhotos,cite,size,stopAll,attachThread};');
+    '  return {attachment,rich,toolbar,player,trayPhotos,cite,size,stopAll,attachThread,cancelCitation};');
   patch('        const record=mediaByID.get(row.dataset.note);',
     '        const record=mediaByID.get(row.dataset.note);\n        if(record)deskTools.attachThread(row,record,focus);');
   patch('  function toolbar(input){',
-    replyContext.toString()+'\n  const {attachThread,explain}=replyContext();\n  function toolbar(input){\n    explain(input);');
+    replyContext.toString()+'\n  const {attachThread,explain}=replyContext();\n  function toolbar(input,shown){\n    explain(input);\n    quoteDesk(input,shown);');
   patch("      const quote=line.startsWith('> '),first=i===0&&!quote&&line.length>0&&line.length<=82&&sections.length>1&&sections.slice(1).join('').trim();",
     "      const quote=line.startsWith('> ');");
   patch("      const lineBody=first?element('strong','ink-title'):quote?element('span','folio-quote'):target;",
     "      const lineBody=quote?element('span','folio-quote'):target;");
+  // Never suggest a transient render records what a person has read.
+  region('  const readHere = new Set();','\n','');
+  patch('    readHere.clear();\n','');
+  patch('<article class="note" data-new data-note=','<article class="note" data-note=');
+  region('          <button type="button" class="ink-seen"', '          $'+'{follow(p,p.author)}','');
+  region("        const marker=row.querySelector('.ink-seen');","        const source=row.querySelector('.note-copy');",'');
+  patch('              seen();\n','');
+  region('        if (readHere.has(key)',"        row.querySelector('.reply-link').addEventListener('click',seen);",'');
+  patch("        row.querySelector('.reply-link').addEventListener('click',seen);\n",'');
   return source;
+}
+
+export function closeQuote(source){
+  source=replace(source,"    rows[index].dispatchEvent(new Event('caw:seen'));\n",'');
+  return replace(source,'    active = null;\n    if (sheet.open) sheet.close();',
+    "    if(restore && last.kind==='compose')sheet.querySelector('#ink')?.dispatchEvent(new Event('caw:cancel-quote'));\n"+
+    '    active = null;\n    if (sheet.open) sheet.close();');
 }
 
 // A translated reading changes text nodes, never attributes or markup.

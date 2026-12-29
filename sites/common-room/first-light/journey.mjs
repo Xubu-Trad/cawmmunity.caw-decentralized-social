@@ -15,6 +15,7 @@ const local=version==='local';
 const long=process.argv[6]==='long';
 const widths=process.argv[6]==='widths';
 const folios=process.argv[6]==='folios';
+const gallery=process.argv[6]==='gallery';
 const styles=process.argv[6]==='selected-styles';
 const streams=styles||process.argv[6]==='streams';
 if(streams)assert(local,'New writing and downloads are loopback fixtures only.');
@@ -44,7 +45,7 @@ const news=JSON.parse(readFileSync(join(here,'place-note.json')));
 const changes=JSON.parse(readFileSync(join(here,'place-hints.json')));
 const picker=JSON.parse(readFileSync(join(here,'picker-help.json')));
 const all=Object.keys(captions);
-const note=JSON.parse(readFileSync(join(here,'december27.json')));
+const note=JSON.parse(readFileSync(join(here,'edition8.json')));
 const dims=[[390,844,'en'],[1440,900,'en'],[820,1180,'ja'],[360,780,'fa']];
 const record=()=>writeFileSync(join(out,'browser.json'),JSON.stringify(result,null,2)+'\n');
 const snap=async(page,name)=>{
@@ -239,6 +240,8 @@ async function readOnly(site,origin,w,h,lang){
     const links=await p.locator('.door-paths a').evaluateAll(rows=>rows.map(a=>a.getAttribute('href')));
     assert.deepEqual(links,['decisions.html#q01','https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/36013d476b06f4034c89247b177dc887d4b6a246/release/sepolia/review/acceptance.md#public-checklist']);
     assert.equal(await p.locator('#changes [data-msg="gate.recovery27"]').textContent(),note[lang][0]);
+    assert.equal(await p.locator('#changes [data-msg="gate.exercise27"]').textContent(),note[lang][1]);
+    assert.equal(await p.locator('#changes [data-msg="visit.edition"]').textContent(),note[lang][2]);
     assert.equal(await p.locator('#changes [data-msg="door.news"]').textContent(),news[lang]);
     await locate(p,'#shortcuts');
     await snap(p,name+'-practice');
@@ -551,7 +554,20 @@ async function languageFailure(site,origin){
 }
 try{
   mkdirSync(out,{mode:0o700});
-  if(process.argv[6]==='examples'){
+  if(gallery){
+    const {galleryVisit}=await import('./gallery-visit.mjs');
+    result.case='opt-in-pictures';
+    for(const site of local?['codes','tech']:[version]){
+      await launched(site,async origin=>{
+        const selected=process.argv[7];
+        if(selected)assert(dims.some(row=>String(row[0])===selected));
+        for(const viewport of dims){
+          if(selected&&String(viewport[0])!==selected)continue;
+          await galleryVisit({site,origin,viewport,visit,first,room,snap,record,result,note,local,engine});
+        }
+      });
+    }
+  }else if(process.argv[6]==='examples'){
     assert.equal(version,'tech');
     result.case='public-examples';result.captures=false;
     const {publicExamples}=await import('./public-examples.mjs');
@@ -620,7 +636,7 @@ try{
       }
     });
   }
-  if(local&&!long&&!widths&&!folios&&!returns&&!streams){
+  if(local&&!gallery&&!long&&!widths&&!folios&&!returns&&!streams){
     for(const [w,h,lang] of [[390,844,'en'],[1440,900,'ja']]){
       await launched('tech',origin=>conversations(origin,w,h,lang));
     }

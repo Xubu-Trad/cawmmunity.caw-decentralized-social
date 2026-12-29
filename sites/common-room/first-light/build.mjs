@@ -16,12 +16,17 @@ import {activityReads,activityNav,activityClient,activityMenu,activityThread} fr
 import {installLibrary} from './local-reader/library.mjs';
 import {makeReader,catalog} from './local-reader/assemble.mjs';
 import {readingTools} from './local-reader/card.mjs';
-import {profileReads,profileReader,translateProse} from './folios.mjs';
+import {profileReads,profileReader,translateProse,closeQuote} from './folios.mjs';
+import {packWorker,unpackArt} from './packed-art.mjs';
+import {readGallery,includeGallery} from './art-library.mjs';
+import {expanded,moving} from './scenes8.mjs';
+import {pairedCatalogs,originalLanguage} from './paired-catalogs.mjs';
 
 const [src,dst,rev,date]=process.argv.slice(2);
 assert(process.argv.length===6 && src && dst && /^(preview|[a-f0-9]{40})$/.test(rev),
  'node build.mjs INPUT_PAIR NEW_DIRECTORY preview|SOURCE_REVISION YYYY-MM-DD');
 const here=import.meta.dirname,source=realpathSync(src),target=resolve(dst);
+const gallery=readGallery(join(here,'gallery'),'e521fe9a22750001f359a1c741353b3cbe9668b7');
 const dir=p=>{assert(lstatSync(p).isDirectory(),p);return p};
 const make=p=>{mkdirSync(p,{mode:0o700});return dir(p)};
 const read=p=>{assert(lstatSync(p).isFile(),p);return readFileSync(p)};
@@ -29,7 +34,7 @@ const data=name=>read(join(here,name)).toString();
 const json=name=>JSON.parse(data(name));
 const put=(file,b)=>writeFileSync(file,b,{flag:'wx',mode:0o600});
 const pins=json('../lanterns/results/build.json');
-const result={before:pins.after,after:'Reading 17.4.7 · First Light · '+rev.slice(0,10)+' · '+date,
+const result={before:pins.after,after:'Reading 17.4.8 · First Light · '+rev.slice(0,10)+' · '+date,
   revision:rev,translations:'draft',builds:{}};
 const keys=['codes','tech'];
 assert.equal(pins.revision,'54cef3a836741f0147a3e4913348fc06e13038d3');
@@ -49,8 +54,10 @@ function packed(file,pub){
   assert.deepEqual([...lookup.keys()].sort(),files.map(f=>'/'+f));
   const manifest={};
   for(const name of files){
-    const [type,value,gz]=lookup.get('/'+name),raw=Buffer.from(value,'base64');
-    const bytes=gz?gunzipSync(raw):raw;
+    const [type,value,gz,length]=lookup.get('/'+name);
+    assert.equal(gz===2,name.endsWith('.webp'),name);
+    const raw=gz===2?Buffer.from(unpackArt(value,length)):Buffer.from(value,'base64');
+    const bytes=gz===3?originalLanguage(lookup,name,value,length,gunzipSync):gz===1?gunzipSync(raw):raw;
     assert(bytes.equals(read(join(pub,name))),name);
     if(name.endsWith('.json'))assert(type.startsWith('application/json'));
     if(name.endsWith('.webp'))assert.equal(type,'image/webp');
@@ -73,10 +80,13 @@ assert.equal(catalog.engine[1],4960506);
 const sizes=Object.fromEntries(Object.entries(catalog.packs)
   .map(([leg,[,files]])=>[leg,files.reduce((n,p)=>n+p[2],0)]));
 const script={
+  'i-tools.js':s=>expanded(s,true),
+  'i-scenes.js':s=>expanded(s),
+  'i-motion.js':moving,
   'room.js':s=>readingTools(quickReading(translateProse(keepShade(firstChoice(s)))),sizes),
   'reading.js':s=>activityMenu(stableReading(s)),
   'i-social.js':s=>activityClient(refreshControls(profileReader(updateSocial(s)))),
-  'i-veil.js':activityThread,
+  'i-veil.js':s=>closeQuote(activityThread(s)),
   'i-journal.js':s=>activityNav(boardGuide(s)),
   'edition.js':edition
 };
@@ -87,8 +97,6 @@ for(const key of keys){
   const pub=make(join(root,'public'));
   const initial=read(join(old,'build-worker.mjs'));
   assert.equal(hash(initial),baseline.builder);
-  const builder=key==='tech'?readerPolicy(initial):initial;
-  put(join(root,'build-worker.mjs'),builder);
   // A local placeholder is never suitable for a saved Site.
   const meta={project_id:'local-public-preview',...(key==='tech'?{d1:'DB'}:{})};
   put(join(make(join(root,'.openai')),'hosting.json'),JSON.stringify(meta)+'\n');
@@ -100,8 +108,12 @@ for(const key of keys){
     previous[file]=withNotice(key,file,b,baseline.files[file]);
   }
   const generated=lightReader(previous['i18n.js'].toString(),json('labels.json'),json('boards.json'),data('choice.js'));
+  const builder=pairedCatalogs(includeGallery(packWorker(key==='tech'?readerPolicy(initial):initial),gallery),generated);
+  put(join(root,'build-worker.mjs'),builder);
   const home=['index.html',key==='codes'?'tech.html':'codes.html'];
-  const next={...previous,'i18n.js':generated.runtime,'first-light.css':data('first-light.css'),...generated.assets};
+  for(const name of Object.keys(gallery.core))assert(!Object.hasOwn(previous,name),name);
+  const next={...previous,...gallery.core,'i18n.js':generated.runtime,'first-light.css':data('first-light.css'),
+    ...generated.prior,...generated.assets};
   if(key==='tech')next['local-reader.js']=makeReader();
   for(const file of home){
     const old=previous[file].toString();
@@ -120,15 +132,19 @@ for(const key of keys){
   for(const [name,value] of Object.entries(next)){
     if(name.endsWith('.js'))new Script(value.toString(),{filename:name});
     if(name.endsWith('.webp')){
-      assert.equal(hash(value),baseline.files[name]);
+      assert.equal(hash(value),baseline.files[name]??hash(gallery.core[name]));
       art.add(hash(value));
     }
     put(join(pub,name),value);
   }
   assert.equal(Object.keys(generated.assets).length,28);
-  assert(art.size>=816);
+  assert.equal(Object.keys(generated.prior).length,28);
+  assert.equal(art.size,837);
   assert.equal(names.filter(n=>n.endsWith('.webp')).length,829);
   const mark={previous:baseline.worker,builder:hash(builder),banners:baseline.banners,protectedImages:829,
+    additionalImages:Object.keys(gallery.core).length,additionalScenes:gallery.groups.reduce((n,g)=>n+g.parts.length,0),
+    gallery:gallery.revision,
+    priorLanguages:Object.keys(generated.prior).sort(),
     readerBytes:Buffer.byteLength(generated.runtime),largestLanguage:Math.max(...Object.values(generated.index).map(x=>x?.size||0))};
   if(key==='tech'){
     const migrations={

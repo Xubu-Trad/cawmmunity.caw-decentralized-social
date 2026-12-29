@@ -13,7 +13,7 @@ const host='cawmmunity.'+zone;
 const origin='https://'+host+'/';
 const files=build.builds[zone].files;
 const words=Object.keys(files).filter(n=>/^words-[a-zA-Z-]+-[a-f0-9]{16}\.json$/.test(n)).sort();
-assert.equal(words.length,28);
+assert.equal(words.length,56);
 const report={origin,at:new Date().toISOString(),revision:build.revision,reading:build.after,pages:[],assets:[],failed:[]};
 async function get(name,alias=false){
   const target=new URL(name,origin);
@@ -36,7 +36,8 @@ async function get(name,alias=false){
   }
   const value=Buffer.from(await r.arrayBuffer());
   assert(value.length>0&&value.length<700000);
-  return {value,media:r.headers.get('content-type')?.split(';')[0]?.trim(),ttl:r.headers.get('strict-transport-security')};
+  return {value,media:r.headers.get('content-type')?.split(';')[0]?.trim(),ttl:r.headers.get('strict-transport-security'),
+    art:r.headers.get('x-caw-art'),policy:r.headers.get('cross-origin-resource-policy')};
 }
 const path=n=>join(pair,host,'public',n);
 report.redirect=await get(zone==='codes'?'tech.html':'codes.html',true);
@@ -62,7 +63,7 @@ report.redirect=await get(zone==='codes'?'tech.html':'codes.html',true);
     inlineAdded:extra.length,challengeMarkers:challenge,providerPaths:sources(html).filter(src=>src.startsWith('/cdn-cgi/')).length,
     sameScriptSources:true,samePagePolicy:true,hsts:ttl});
 }
-for(const name of ['i18n.js','first-light.css','room.js','i-journal.js','i-veil.js','i-social.js','edition.js','reading.js','i-tools.js','reading.css','room.css','journal.css',...(zone==='tech'?['local-reader.js']:[]),...words]){
+for(const name of ['i18n.js','first-light.css','room.js','i-journal.js','i-veil.js','i-social.js','edition.js','reading.js','i-tools.js','i-scenes.js','i-motion.js','reading.css','room.css','journal.css',...(zone==='tech'?['local-reader.js']:[]),...words]){
   try{
     const {value,media}=await get(name);
     assert.equal(hash(value),files[name],'file digest');
@@ -73,6 +74,27 @@ for(const name of ['i18n.js','first-light.css','room.js','i-journal.js','i-veil.
     report.failed.push({name,reason:String(e.message).split('\n')[0].slice(0,66)});
   }
 }
+const plates=JSON.parse(readFileSync(new URL('./gallery/gallery.json',import.meta.url)));
+const rows=Object.values(plates).flatMap(row=>row.members);
+assert.equal(rows.length,96);
+report.art=[];
+for(const [name,size,sha256] of rows){
+  assert(/^[a-z0-9-]+\.webp$/.test(name));
+  try{
+    const {value,media,art,policy}=await get(name);
+    assert.equal(media,'image/webp');
+    assert.equal(policy,'same-origin');
+    const resident=Object.hasOwn(files,name);
+    if(!resident)assert.equal(art,'verified','expected a verified plate');
+    assert.equal(value.length,size,'size');
+    assert.equal(hash(value),sha256,'image digest');
+    report.art.push({name,bytes:value.length,sha256,delivery:resident?'resident':art});
+  }catch(e){
+    report.failed.push({name,reason:String(e.message).split('\n')[0].slice(0,66)});
+    if(report.failed.length>12)break;
+  }
+}
+console.log(host,report.art.length,'art hashes matched');
 writeFileSync(record,JSON.stringify(report,null,2)+'\n',{flag:'wx',mode:0o600});
 console.log(host,build.after,report.pages,report.assets.length,'assets matched',report.failed.length,'failed');
 assert.equal(report.failed.length,0,'Some public assets did not match the release');

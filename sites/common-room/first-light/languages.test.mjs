@@ -7,6 +7,7 @@ import {join} from 'node:path';
 import {createHash,webcrypto} from 'node:crypto';
 import {runInNewContext,Script} from 'node:vm';
 import {lightReader,firstChoice} from './languages.mjs';
+import {withNotice} from './notice.mjs';
 import {edition,boardGuide} from './pages.mjs';
 import {updateSocial} from './social.mjs';
 import {updateJournal} from './journal.mjs';
@@ -45,25 +46,26 @@ function initial() {
   assert.equal(sha(raw),pins.tech.files['i18n.js']);
   return raw;
 }
-const input=initial();
+// Include the same notice keys that are present before the production split.
+const input=withNotice('tech','i18n.js',Buffer.from(initial()),pins.tech.files['i18n.js']).toString();
 const made=lightReader(input,catalogs,guides,loader);
 const en=JSON.parse(made.runtime.match(/^const messages = (.*);$/m)[1]).en;
 const bytes=s=>Buffer.byteLength(s);
 const files=Object.values(made.index).filter(Boolean);
 function readWords(k){
   if(k==='en')return en;
-  const values=JSON.parse(made.assets[made.index[k].file])[1];
+  const [,values,words]=JSON.parse(made.assets[made.index[k].file]);
   const keys=Object.keys(en).filter(k=>k!=='door.confirm'&&k!=='door.earlier'&&k!=='folio.reshared'&&k!=='folio.saved'&&!k.startsWith('visit.'));
   assert.equal(keys.length,values.length);
   const dict=Object.fromEntries(keys.map((key,i)=>[key,values[i]]));
-  [dict['door.confirm'],dict['door.earlier']]=made.index[k].hints;
+  [dict['door.confirm'],dict['door.earlier']]=words[4];
   assert.equal(dict['door.news'],catalogs[k][11]);
-  dict['door.news']=json('./place-note.json')[k];
-  dict['folio.reshared']=made.index[k].reshared;
-  dict['folio.saved']=made.index[k].saved;
+  dict['door.news']=words[0];
+  dict['folio.reshared']=words[1];
+  dict['folio.saved']=words[2];
   assert.equal(dict['door.picker'],catalogs[k][3]);
-  dict['door.picker']=made.index[k].picker;
-  Object.assign(dict,made.index[k].visit);
+  dict['door.picker']=words[3];
+  Object.assign(dict,words[5]);
   if(k==='ja')dict['seal.plain']='簡易表示';
   return dict;
 }
@@ -74,6 +76,13 @@ test('same 29 choices, all original labels and descriptions, all board filters s
   new Script(firstChoice(read('../room.js')));
   assert.deepEqual(Object.keys(made.index),names);
   assert.equal(files.length,28);
+  assert.equal(Object.keys(made.prior).length,28);
+  for(const [file,body] of Object.entries(made.prior)){
+    const [id,values]=JSON.parse(body);
+    assert.equal(file,'words-'+id.toLowerCase()+'-'+sha(body).slice(0,16)+'.json');
+    assert.deepEqual(JSON.parse(made.assets[made.index[id].file])[1],values);
+    assert.equal(made.runtime.includes(json('./edition8.json')[id][0]),false);
+  }
   assert.equal(new Set(files.map(x=>x.file)).size,28);
   assert(bytes(made.runtime)<bytes(input)*.12);
   for(const id of names) {
@@ -83,7 +92,10 @@ test('same 29 choices, all original labels and descriptions, all board filters s
     assert.equal(dict['folio.reshared'],json('./reshared.json')[id]);
     assert.equal(dict['folio.reshared'].split('{name}').length,2);
     const visit=Object.entries(dict).filter(([k])=>k.startsWith('visit.')&&k!=='visit.stats').map(([,v])=>v);
-    assert.deepEqual(visit,[...json('./visit.json')[id],...json('./journal-labels.json')[id]]);
+    const edition=json('./edition8.json')[id];
+    assert.deepEqual(visit,[...json('./visit.json')[id],...json('./journal-labels.json')[id],...edition.slice(2)]);
+    assert.equal(dict['gate.recovery27'],edition[0]);
+    assert.equal(dict['gate.exercise27'],edition[1]);
     assert.equal(dict['visit.stats'],id==='en'?'Followers {followers} · Following {following}':dict['profile.summary'].replace(/(?: · |・)[^·・]*$/u,''));
     assert.match(dict['visit.stats'],/\{followers\}.*\{following\}/u);
     assert.equal(dict['folio.saved'],json('./saved-excerpt.json')[id]);
