@@ -1,5 +1,9 @@
 # Reading the Journal and returning to a tab
 
+> **Reading 17.4.7** · This page describes the earlier sign-in and language tests. [Current translation instructions](STREAMS.md#read-a-new-post-in-another-language) cover the new on-device reader. On a browser without built-in translation, use **Download & translate** under the post. If a download stops, retry there. Sign-in is optional for public reading.
+>
+> **日本語** · このページは以前のログインと翻訳のテスト記録です。現在はブラウザに翻訳機能がなくても、対応言語なら投稿の下の「ダウンロードして翻訳」を使えます。途中で止まった場合は、同じボタンでもう一度お試しください。公開投稿はログインせずに読めます。[詳しい使い方](STREAMS.md#日本語)
+
 Two things can look like one login failure. A Journal tab may have stopped showing account controls, or the hosting service may have declined a sign-in. Only the hosting service authenticates people. A support number after using a security key does not identify the cause. Keep that number private and keep the key enabled.
 
 ## 日本語でのご案内

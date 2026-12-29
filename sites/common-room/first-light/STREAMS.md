@@ -88,9 +88,54 @@ node journey.mjs local "$PAIR" "$LAB/session" chromium visit
 
 The reply test now also checks English words for the sign-in, account and error concepts in the reported example. Earlier checks recorded language switching, the file transfers and the return after refresh. The offline check verifies the available routes and declared sizes. Translation quality still needs review. Use a new output directory on each run.
 
-**Language files checked 29 December UTC.** The [model catalog](https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-models-v2/records) listed 115 directions. We checked all 350 file references, covering 335 distinct compressed files, against the published names, lengths and digests. We compared the recorded values for both compressed and unpacked content. The [engine list](https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-wasm/records) matched the WebAssembly file. Five in-memory changes to a name, length or digest failed the check. This compares metadata. Only the browser cases above test actual translation. A later change to the lists requires review before using different files.
+**Language files checked 29 December UTC.** The [model catalog](https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-models-v2/records) listed 115 directions. We checked all 350 file references, covering 335 distinct compressed files, against the published names, lengths and digests. We compared the recorded values for both compressed and unpacked content. The [engine list](https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-wasm/records) matched the WebAssembly file. Five in-memory changes to a name, length or digest failed the check. This compares metadata. The browser and offline reader exercises separately test translation with the downloaded files. A later change to the lists requires review before using different files.
 
 Run the optional [catalog comparison](local-reader/review-catalog.mjs) with `node local-reader/review-catalog.mjs --public-list`. It contacts only those two public lists and does not update the Journal.
+
+## Following on the profile and on a post
+
+The label could take the muted author color while its selected button stayed bright. The site sets the text and fill colors on both the button and its inner label. The [additional checks](results/selected-styles.json) cover 17 illustrated presets and all five plain styles in both light and dark. The smallest measured ratios were 16.55 to 1 on illustrated pages, 6.7 to 1 on plain light and 16.89 to 1 on plain dark.
+
+The test selects each preset with the controls on a fictional profile. It reads the label and button colors after short transitions, converts them to sRGB using the browser and compares their relative luminance. A ratio below 4.5 to 1, clipped label, translucent ink or button under 44 CSS pixels tall fails the test. The first local run needed the adjacent fixture module. An earlier color reader could not parse an intermediate OKLab value. The current check handles that conversion in the browser.
+
+Edge, Chrome, Firefox and WebKit GTK each covered 360, 390, 820 and 1440 CSS pixels. English, Japanese and Persian views are included. The 864 readings count two controls per style and size in each browser. They do not test every possible custom palette, forced colors or real iOS Safari.
+
+Run these commands with the same built pair and Playwright setup. The test uses invented posts and a local database. It needs no translation model download. Use an empty output path for each run.
+
+```sh
+node journey.mjs local "$PAIR" "$LAB/follow-webkit" webkit selected-styles
+node journey.mjs local "$PAIR" "$LAB/follow-firefox" firefox selected-styles
+node journey.mjs local "$PAIR" "$LAB/follow-chromium" chromium selected-styles
+```
+
+For Chrome and Edge set CAW_BROWSER to the corresponding executable and use chromium with separate output directories. The optional width at the end selects a single view.
+
+**Another public check.** A fresh Chrome profile read both websites, checked the board and parent links, switched between profile sections and translated the reported Japanese reply. Reload preserved the English reading. The separate posting and sign-out checks still use local test identities. This is an addition to the release evidence. The published websites and the [earlier results](results/journal-streams.json) stayed unchanged.
+
+## If the translation download stops
+
+Retry the download under the original post. The button shows the size of a full pack. Files already saved and verified can be reused. If the browser cannot save them, translation can work in memory and another download may be needed next time. Clearing all website data can remove working files.
+
+The [additional checks](results/selected-styles.json) cover three paths through the real translation engine. Each run interrupted a file, opened a fresh reader, retried, reloaded and then checked a damaged stored file and a full cache. The worker requested nothing when downloads were disabled. It rejected the damaged copy, requested just that file on the next permitted attempt and did not mark the pack saved when writes failed.
+
+| Source and destination | Files required | Complete files kept | Files fetched on retry |
+|---|---:|---:|---:|
+| Japanese to English | 4 | 2 | 2 |
+| English to Japanese | 5 | 2 | 3 |
+| Japanese to Spanish through English | 7 | 3 | 4 |
+
+In a separate local browser exercise we sent a one-byte third file. The original Japanese stayed readable. After the reader pressed the button again, the remaining two files arrived. A new post translated on refresh. Switching the reply to Spanish and signing out also worked. The first Chrome attempt read profile labels during the move to the board. We now wait for the profile and original card to leave before checking the replacement cards. This change affects the test alone.
+
+Use local files prepared above. The worker check uses a simulated file cache and the browser check uses a disposable browser context. Neither simulates exhaustion of a real phone's storage. Use a new output folder per browser and leave CAW_PACK_CDN unset.
+
+```sh
+node --expose-gc local-reader/verify.mjs "$CAW_LANGUAGE_FILES" ja en --interrupt
+node --expose-gc local-reader/verify.mjs "$CAW_LANGUAGE_FILES" en ja --interrupt
+node --expose-gc local-reader/verify.mjs "$CAW_LANGUAGE_FILES" ja es --interrupt
+CAW_TEST_SHORT_LANGUAGE_FILE=1 node journey.mjs local "$PAIR" "$LAB/retry-webkit" webkit streams 390
+CAW_TEST_SHORT_LANGUAGE_FILE=1 node journey.mjs local "$PAIR" "$LAB/retry-firefox" firefox streams 820
+CAW_TEST_SHORT_LANGUAGE_FILE=1 node journey.mjs local "$PAIR" "$LAB/retry-chromium" chromium streams 390
+```
 
 ## Sources and licenses
 

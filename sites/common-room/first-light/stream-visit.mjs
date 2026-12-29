@@ -47,14 +47,17 @@ async function contrast(l){
     return {bg,fg:fg.color,ratio:+((Math.max(a,b)+.05)/(Math.min(a,b)+.05)).toFixed(2)};
   });
 }
-export async function visitStreams({origin,viewport,visit,first,choose,room,snap,engine,record,result}){
+export async function visitStreams({styles=false,origin,viewport,visit,first,choose,room,snap,engine,record,result}){
   assert.match(origin,/^http:\/\/127\.0\.0\.1:[1-9][0-9]*$/);
-  assert.ok(directory||process.env.CAW_PACK_CDN==='1','Provide CAW_LANGUAGE_FILES or explicitly allow the pinned public language files.');
+  assert.ok(styles||directory||process.env.CAW_PACK_CDN==='1','Provide CAW_LANGUAGE_FILES or explicitly allow the pinned public language files.');
+  const shortFile=process.env.CAW_TEST_SHORT_LANGUAGE_FILE==='1';
+  if(shortFile)assert(!styles&&directory&&process.env.CAW_PACK_CDN!=='1','Use the offline streams exercise.');
   const [w,h,lang]=viewport;
   const state=await visit(origin,w,h,lang,true),{p,ctx}=state;
   let other,phase='first',granted=false,obtained=0;
-  const cdn=process.env.CAW_PACK_CDN==='1';
-  const proof={w,h,lang,source:cdn?'official CDN':'local archive'},log=[];
+  const cdn=!styles&&process.env.CAW_PACK_CDN==='1';
+  const proof={w,h,lang,source:styles?'no language files':cdn?'official CDN':'local archive'},log=[];
+  const requested=[];
   const photo=kind=>snap(p,'stream-'+w+'-'+kind);
   const route=async r=>{
     const request=r.request();
@@ -63,6 +66,14 @@ export async function visitStreams({origin,viewport,visit,first,choose,room,snap
       assert(granted&&meta&&request.method()==='GET'&&!request.postData());
       for(const key of ['authorization','cookie','referer','x-caw-view','x-caw-context'])assert(!headers[key]);
       assert.equal(headers['x-caw-request'],'language-file-v1');
+      requested.push(meta.sha);
+      // A truncated successful response from the local test fixture. Prove
+      // the reader offers a retry without asking for the intact files again.
+      if(shortFile&&requested.length===3){
+        assert.equal(obtained,2);
+        await r.fulfill({status:200,contentType:'application/octet-stream',body:Buffer.of(0)});
+        return;
+      }
       obtained++;
       await r.continue();
     }catch(e){log.push('request '+e.name);await r.abort().catch(()=>{})}
@@ -140,10 +151,72 @@ export async function visitStreams({origin,viewport,visit,first,choose,room,snap
     proof.postContrast=await contrast(p.locator(note(13)+control));
     await room(p);await show(follow);await photo('following');
     for(const value of [proof.profileContrast,proof.postContrast])assert(value.ratio>=4.5,JSON.stringify(value));
+    if(styles){
+      phase='selected follow contrast';
+      const results=[];
+      const sample=async key=>{
+        phase=key;
+        await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true)))));
+        const noteButton=p.locator(note(13)+control+'[aria-pressed=true]');
+        await follow.waitFor();await noteButton.waitFor();
+        const a=await visibleInk(follow),b=await visibleInk(noteButton);
+        for(const [item,c] of [[follow,a],[noteButton,b]]){
+          const stats=await item.evaluate(e=>{
+            const label=e.querySelector('span,bdi')||e,css=getComputedStyle(label);
+            return {fg:css.webkitTextFillColor||css.color,height:e.getBoundingClientRect().height,
+              noClip:e.scrollWidth<=e.clientWidth+1,opaque:[label,e].every(k=>getComputedStyle(k).opacity==='1')};
+          });
+          assert(c.ratio>=4.5&&stats.height>=44&&stats.opaque&&stats.noClip,JSON.stringify({key,w,lang,c,stats}));
+        }
+        await room(p);
+        results.push({key,profile:+a.ratio.toFixed(3),post:+b.ratio.toFixed(3)});
+      };
+      const theme=p.locator('#theme-toggle'),modal=p.locator('dialog.theme-picker');
+      const cycle=['vale','xubu','eileen','ryoshi','cipher','shiba','king','gilgamesh','enkidu','dream','hunter','punk','herring','arcade','rail','orbit','tide'];
+      for(const id of cycle){
+        phase='switch to '+id;
+        await theme.click();
+        await modal.waitFor();
+        const preset=modal.locator('button[data-preset="'+id+'"]');
+        if(!await preset.isVisible())await modal.locator('button[aria-controls="r-library"]').click();
+        await preset.click();
+        await modal.waitFor({state:'hidden'});
+        assert.equal(await p.locator('html').getAttribute('data-theme'),id);
+        await sample(id);
+      }
+      for(const mode of ['light','dark']){
+        await p.locator('#reading-mode').selectOption(mode,{force:true});
+        assert.equal(await p.locator('html').getAttribute('data-reading'),mode);
+        for(const name of ['gothic','tablet','wire','folio','mono']){
+          await p.locator('.letterpress [data-style="'+name+'"]').evaluate(e=>e.click());
+          assert.equal(await p.locator('html').getAttribute('data-paper'),name);
+          await sample(mode+'/'+name);
+        }
+      }
+      assert.equal(results.length,27);
+      assert.equal(state.writes(),1);
+      assert.equal(other.writes(),1);
+      assert.deepEqual(state.failures,[]);
+      assert.deepEqual(other.failures,[]);
+      assert.equal(obtained,0);
+      assert.deepEqual(log,[]);
+      proof.styles=results;
+      result.rows.push(proof);
+      record();
+      return;
+    }
     await p.locator('.by-author [data-section=replies]').click();
     await row.waitFor();
     assert.equal(await p.locator('.notes .note:not([data-parent])').count(),0);
+    phase='from profile replies to one board';
+    // The same note is in both views. Wait for the profile to leave
+    // before inspecting the newly rendered board's other cards.
+    const wasReply=await row.elementHandle();
     await row.locator('.post-room').click();
+    await p.waitForURL(origin+'/#boards/messages');
+    await p.locator('.by-author').waitFor({state:'detached'});
+    await p.waitForFunction(old=>!old.isConnected,wasReply);
+    await wasReply.dispose();
     await row.waitFor();
     assert.equal(await p.locator('.notes .note .post-room:not([href="#boards/messages"])').count(),0);
     await room(p);
@@ -156,6 +229,20 @@ export async function visitStreams({origin,viewport,visit,first,choose,room,snap
     assert.equal(obtained,0);
     assert.match(await offer.textContent(),/41 MB/);
     assert((await body.textContent()).includes('青い傘'));
+    if(shortFile){
+      phase='return after partial file';
+      granted=true;
+      await offer.click();
+      const reason=row.locator('.r-reason:not([hidden])');
+      await reason.waitFor({timeout:80000});
+      granted=false;
+      assert((await reason.textContent()).trim());
+      assert((await body.textContent()).includes('青い傘'));
+      assert.equal(await row.locator('.r-prose').count(),0);
+      assert.match(await offer.textContent(),/41 MB/);
+      assert.equal(requested.length,3);
+      await show(offer);await room(p);await photo('retry');
+    }
     phase='real Japanese to English';
     granted=true;
     await offer.click();
@@ -170,6 +257,11 @@ export async function visitStreams({origin,viewport,visit,first,choose,room,snap
     };
     assert.equal(obtained,4);
     await verify();await show(body);await room(p);await photo('english');
+    if(shortFile){
+      const order=[catalog.engine[2],...catalog.packs['ja/en'][1].map(f=>f[3])];
+      assert.deepEqual(requested,[...order.slice(0,3),...order.slice(2)]);
+      proof.retry={originalRetained:true,shortResponses:1,reused:2,requestsAfterRetry:2,translated:true};
+    }
     await row.locator('[data-msg="r.original"]').click();
     assert((await body.textContent()).includes('青い傘'));
     await row.locator('[data-msg="r.translated"]').click();
@@ -221,7 +313,8 @@ export async function visitStreams({origin,viewport,visit,first,choose,room,snap
     await p.locator(note(14)+' .r-prose').waitFor({timeout:50000});
     assert.equal(obtained,7);
     assert.equal(await p.locator('[data-member-exit]').count(),0);
-    proof.signOut=true;proof.packRequests=obtained;
+    proof.signOut=true;proof.packRequests=requested.length;
+    if(shortFile)assert.equal(proof.packRequests,8);
     assert.deepEqual(state.failures,[]);
     assert.deepEqual(await p.evaluate(()=>window.__testPolicy),[]);
     assert.deepEqual(log,[]);
@@ -234,4 +327,36 @@ export async function visitStreams({origin,viewport,visit,first,choose,room,snap
   }finally{
     await ctx.close();await other?.ctx.close();
   }
+}
+
+// Read computed CSS colors in the browser's sRGB color space. During a
+// theme change the engine can report an intermediate color in OKLab.
+async function visibleInk(control){
+  const value=await control.evaluate(async el=>{
+    void el.offsetHeight;
+    await Promise.allSettled(el.getAnimations({subtree:true}).filter(a=>
+      a.effect?.getComputedTiming().endTime<=1200).map(a=>a.finished));
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=1;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    function rgb(color){
+      if(!CSS.supports('color',color))throw Error('Unknown CSS color');
+      ctx.clearRect(0,0,1,1);
+      ctx.fillStyle=color;
+      ctx.fillRect(0,0,1,1);
+      const [r,g,b,a]=ctx.getImageData(0,0,1,1).data;
+      if(a!==255)throw Error('Check the layer behind this color');
+      return [r,g,b];
+    }
+    const s=getComputedStyle(el.querySelector('span,bdi')||el);
+    const base=getComputedStyle(el);
+    if(base.backgroundImage!=='none')throw Error('Verify all background layers');
+    return {bg:rgb(base.backgroundColor),fg:rgb(s.webkitTextFillColor||s.color)};
+  });
+  const lum=channels=>channels.reduce((sum,x,i)=>{
+    const v=x/255;
+    return sum+[.2126,.7152,.0722][i]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+  },0);
+  const a=lum(value.bg),b=lum(value.fg);
+  return {...value,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
 }

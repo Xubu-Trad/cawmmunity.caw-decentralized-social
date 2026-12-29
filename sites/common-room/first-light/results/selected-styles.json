@@ -1,0 +1,2069 @@
+{
+  "release": "Reading 17.4.7 · First Light · 612e29015a · 2026-12-29",
+  "revision": "612e29015a1c36289668076dc29b7db8f3e075a7",
+  "earlierEvidence": "0c3c773ea640aab8eae9465147d4440f54706500",
+  "scope": "Test additions only. The published code did not change. All member accounts were fictional. Additional public Google Chrome checks were signed out and read only.",
+  "selected": {
+    "suite": "selected-styles",
+    "runs": 16,
+    "labelsChecked": 864,
+    "minimums": {
+      "illustrated": 16.55,
+      "light": 6.7,
+      "dark": 16.888
+    },
+    "minimumRequired": 4.5,
+    "minimumButtonHeightCSS": 44,
+    "selectors": "Profile button and button on a post by that account. Arrays follow the style order below. Each style was selected in the test client.",
+    "keys": [
+      "vale",
+      "xubu",
+      "eileen",
+      "ryoshi",
+      "cipher",
+      "shiba",
+      "king",
+      "gilgamesh",
+      "enkidu",
+      "dream",
+      "hunter",
+      "punk",
+      "herring",
+      "arcade",
+      "rail",
+      "orbit",
+      "tide",
+      "light/gothic",
+      "light/tablet",
+      "light/wire",
+      "light/folio",
+      "light/mono",
+      "dark/gothic",
+      "dark/tablet",
+      "dark/wire",
+      "dark/folio",
+      "dark/mono"
+    ],
+    "rows": [
+      {
+        "browser": "webkit",
+        "version": "26.0",
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "profile": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ],
+        "post": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ]
+      },
+      {
+        "browser": "webkit",
+        "version": "26.0",
+        "width": 820,
+        "height": 1180,
+        "lang": "ja",
+        "profile": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ],
+        "post": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ]
+      },
+      {
+        "browser": "webkit",
+        "version": "26.0",
+        "width": 1440,
+        "height": 900,
+        "lang": "en",
+        "profile": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ],
+        "post": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ]
+      },
+      {
+        "browser": "webkit",
+        "version": "26.0",
+        "width": 360,
+        "height": 780,
+        "lang": "fa",
+        "profile": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ],
+        "post": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ]
+      },
+      {
+        "browser": "firefox",
+        "version": "146.0.1",
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "profile": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ],
+        "post": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ]
+      },
+      {
+        "browser": "firefox",
+        "version": "146.0.1",
+        "width": 820,
+        "height": 1180,
+        "lang": "ja",
+        "profile": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ],
+        "post": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ]
+      },
+      {
+        "browser": "firefox",
+        "version": "146.0.1",
+        "width": 1440,
+        "height": 900,
+        "lang": "en",
+        "profile": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ],
+        "post": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ]
+      },
+      {
+        "browser": "firefox",
+        "version": "146.0.1",
+        "width": 360,
+        "height": 780,
+        "lang": "fa",
+        "profile": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ],
+        "post": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ]
+      },
+      {
+        "browser": "Chrome",
+        "version": "159.0.8154.113",
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "profile": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ],
+        "post": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ]
+      },
+      {
+        "browser": "Chrome",
+        "version": "159.0.8154.113",
+        "width": 820,
+        "height": 1180,
+        "lang": "ja",
+        "profile": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ],
+        "post": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ]
+      },
+      {
+        "browser": "Chrome",
+        "version": "159.0.8154.113",
+        "width": 1440,
+        "height": 900,
+        "lang": "en",
+        "profile": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ],
+        "post": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ]
+      },
+      {
+        "browser": "Chrome",
+        "version": "159.0.8154.113",
+        "width": 360,
+        "height": 780,
+        "lang": "fa",
+        "profile": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ],
+        "post": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ]
+      },
+      {
+        "browser": "Edge",
+        "version": "159.0.4402.78",
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "profile": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ],
+        "post": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ]
+      },
+      {
+        "browser": "Edge",
+        "version": "159.0.4402.78",
+        "width": 820,
+        "height": 1180,
+        "lang": "ja",
+        "profile": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ],
+        "post": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ]
+      },
+      {
+        "browser": "Edge",
+        "version": "159.0.4402.78",
+        "width": 1440,
+        "height": 900,
+        "lang": "en",
+        "profile": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ],
+        "post": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ]
+      },
+      {
+        "browser": "Edge",
+        "version": "159.0.4402.78",
+        "width": 360,
+        "height": 780,
+        "lang": "fa",
+        "profile": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ],
+        "post": [
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          16.55,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          6.7,
+          16.888,
+          16.888,
+          16.888,
+          16.888,
+          16.888
+        ]
+      }
+    ]
+  },
+  "chrome": [
+    {
+      "mode": "codes",
+      "case": "visit",
+      "browser": "Chrome",
+      "version": "159.0.8154.113",
+      "observations": [
+        {
+          "site": "codes",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "frame": {
+            "upright": {
+              "viewport": [
+                390,
+                844
+              ],
+              "placement": "art",
+              "position": "fixed",
+              "edges": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "size": [
+                77,
+                77
+              ],
+              "gap": [
+                24,
+                24
+              ],
+              "inside": true,
+              "overflow": 0
+            },
+            "sideways": {
+              "viewport": [
+                844,
+                390
+              ],
+              "placement": "art",
+              "position": "fixed",
+              "edges": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "size": [
+                87,
+                85
+              ],
+              "gap": [
+                31,
+                31
+              ],
+              "inside": true,
+              "overflow": 0
+            },
+            "returned": {
+              "viewport": [
+                390,
+                844
+              ],
+              "placement": "art",
+              "position": "fixed",
+              "edges": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "size": [
+                77,
+                77
+              ],
+              "gap": [
+                24,
+                24
+              ],
+              "inside": true,
+              "overflow": 0
+            }
+          },
+          "plain": {
+            "drift": 0,
+            "pressed": true,
+            "themeControls": true,
+            "lastPaper": true
+          },
+          "languageFilesAtEntry": 0,
+          "decodedAssets": [
+            201836
+          ],
+          "picker": true,
+          "reloaded": true,
+          "providerInline": 4,
+          "writes": 0
+        },
+        {
+          "site": "codes",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "frame": {
+            "viewport": [
+              1440,
+              900
+            ],
+            "placement": "art",
+            "position": "fixed",
+            "edges": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "size": [
+              87,
+              94
+            ],
+            "gap": [
+              53,
+              42
+            ],
+            "inside": true,
+            "overflow": 0
+          },
+          "plain": {
+            "drift": 0,
+            "pressed": true,
+            "themeControls": true,
+            "lastPaper": true
+          },
+          "languageFilesAtEntry": 0,
+          "decodedAssets": [
+            201836
+          ],
+          "picker": true,
+          "reloaded": true,
+          "providerInline": 4,
+          "writes": 0
+        },
+        {
+          "site": "codes",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "frame": {
+            "upright": {
+              "viewport": [
+                820,
+                1180
+              ],
+              "placement": "art",
+              "position": "fixed",
+              "edges": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "size": [
+                52,
+                85
+              ],
+              "gap": [
+                30,
+                31
+              ],
+              "inside": true,
+              "overflow": 0
+            },
+            "sideways": {
+              "viewport": [
+                1180,
+                820
+              ],
+              "placement": "art",
+              "position": "fixed",
+              "edges": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "size": [
+                52,
+                85
+              ],
+              "gap": [
+                43,
+                38
+              ],
+              "inside": true,
+              "overflow": 0
+            },
+            "returned": {
+              "viewport": [
+                820,
+                1180
+              ],
+              "placement": "art",
+              "position": "fixed",
+              "edges": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "size": [
+                52,
+                85
+              ],
+              "gap": [
+                30,
+                31
+              ],
+              "inside": true,
+              "overflow": 0
+            }
+          },
+          "plain": {
+            "drift": 0,
+            "pressed": true,
+            "themeControls": true,
+            "lastPaper": true
+          },
+          "languageFilesAtEntry": 1,
+          "decodedAssets": [
+            201836,
+            48962
+          ],
+          "picker": true,
+          "reloaded": true,
+          "providerInline": 4,
+          "writes": 0
+        },
+        {
+          "site": "codes",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "frame": {
+            "viewport": [
+              360,
+              780
+            ],
+            "placement": "art",
+            "position": "fixed",
+            "edges": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "size": [
+              50,
+              77
+            ],
+            "gap": [
+              24,
+              24
+            ],
+            "inside": true,
+            "overflow": 0
+          },
+          "plain": {
+            "drift": 0,
+            "pressed": true,
+            "themeControls": true,
+            "lastPaper": true
+          },
+          "languageFilesAtEntry": 1,
+          "decodedAssets": [
+            201836,
+            62134
+          ],
+          "picker": true,
+          "reloaded": true,
+          "providerInline": 4,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "mode": "tech",
+      "case": "visit",
+      "browser": "Chrome",
+      "version": "159.0.8154.113",
+      "observations": [
+        {
+          "site": "tech",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "frame": {
+            "upright": {
+              "viewport": [
+                390,
+                844
+              ],
+              "placement": "art",
+              "position": "fixed",
+              "edges": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "size": [
+                77,
+                77
+              ],
+              "gap": [
+                24,
+                24
+              ],
+              "inside": true,
+              "overflow": 0
+            },
+            "sideways": {
+              "viewport": [
+                844,
+                390
+              ],
+              "placement": "art",
+              "position": "fixed",
+              "edges": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "size": [
+                87,
+                85
+              ],
+              "gap": [
+                31,
+                33
+              ],
+              "inside": true,
+              "overflow": 0
+            },
+            "returned": {
+              "viewport": [
+                390,
+                844
+              ],
+              "placement": "art",
+              "position": "fixed",
+              "edges": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "size": [
+                77,
+                77
+              ],
+              "gap": [
+                24,
+                24
+              ],
+              "inside": true,
+              "overflow": 0
+            }
+          },
+          "plain": {
+            "drift": 0,
+            "pressed": true,
+            "themeControls": true,
+            "lastPaper": true
+          },
+          "languageFilesAtEntry": 0,
+          "decodedAssets": [
+            201836
+          ],
+          "picker": true,
+          "reloaded": true,
+          "boards": 29,
+          "tabs": {
+            "visits": 7,
+            "returnLink": true,
+            "samplesSeparate": true,
+            "accountHint": true
+          },
+          "invite": true,
+          "guestProfile": true,
+          "guest": true,
+          "providerInline": 4,
+          "writes": 0
+        },
+        {
+          "site": "tech",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "frame": {
+            "viewport": [
+              1440,
+              900
+            ],
+            "placement": "art",
+            "position": "fixed",
+            "edges": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "size": [
+              87,
+              94
+            ],
+            "gap": [
+              53,
+              42
+            ],
+            "inside": true,
+            "overflow": 0
+          },
+          "plain": {
+            "drift": 0,
+            "pressed": true,
+            "themeControls": true,
+            "lastPaper": true
+          },
+          "languageFilesAtEntry": 0,
+          "decodedAssets": [
+            201836
+          ],
+          "picker": true,
+          "reloaded": true,
+          "boards": 29,
+          "tabs": {
+            "visits": 7,
+            "returnLink": true,
+            "samplesSeparate": true,
+            "accountHint": true
+          },
+          "invite": true,
+          "guestProfile": true,
+          "guest": true,
+          "providerInline": 4,
+          "writes": 0
+        },
+        {
+          "site": "tech",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "frame": {
+            "upright": {
+              "viewport": [
+                820,
+                1180
+              ],
+              "placement": "art",
+              "position": "fixed",
+              "edges": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "size": [
+                52,
+                85
+              ],
+              "gap": [
+                30,
+                41
+              ],
+              "inside": true,
+              "overflow": 0
+            },
+            "sideways": {
+              "viewport": [
+                1180,
+                820
+              ],
+              "placement": "art",
+              "position": "fixed",
+              "edges": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "size": [
+                52,
+                85
+              ],
+              "gap": [
+                43,
+                38
+              ],
+              "inside": true,
+              "overflow": 0
+            },
+            "returned": {
+              "viewport": [
+                820,
+                1180
+              ],
+              "placement": "art",
+              "position": "fixed",
+              "edges": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "size": [
+                52,
+                85
+              ],
+              "gap": [
+                30,
+                41
+              ],
+              "inside": true,
+              "overflow": 0
+            }
+          },
+          "plain": {
+            "drift": 0,
+            "pressed": true,
+            "themeControls": true,
+            "lastPaper": true
+          },
+          "languageFilesAtEntry": 1,
+          "decodedAssets": [
+            201836,
+            48962
+          ],
+          "picker": true,
+          "reloaded": true,
+          "boards": 29,
+          "tabs": {
+            "visits": 7,
+            "returnLink": true,
+            "samplesSeparate": true,
+            "accountHint": true
+          },
+          "invite": true,
+          "guestProfile": true,
+          "guest": true,
+          "providerInline": 4,
+          "writes": 0
+        },
+        {
+          "site": "tech",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "frame": {
+            "viewport": [
+              360,
+              780
+            ],
+            "placement": "art",
+            "position": "fixed",
+            "edges": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "size": [
+              50,
+              77
+            ],
+            "gap": [
+              24,
+              24
+            ],
+            "inside": true,
+            "overflow": 0
+          },
+          "plain": {
+            "drift": 0,
+            "pressed": true,
+            "themeControls": true,
+            "lastPaper": true
+          },
+          "languageFilesAtEntry": 1,
+          "decodedAssets": [
+            201836,
+            62134
+          ],
+          "picker": true,
+          "reloaded": true,
+          "boards": 29,
+          "tabs": {
+            "visits": 7,
+            "returnLink": true,
+            "samplesSeparate": true,
+            "accountHint": true
+          },
+          "invite": true,
+          "guestProfile": true,
+          "guest": true,
+          "providerInline": 4,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "mode": "tech",
+      "case": "public-examples",
+      "browser": "Chrome",
+      "version": "159.0.8154.113",
+      "observations": [
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "posts": 16,
+          "boardLinks": 16,
+          "replies": 6,
+          "context": 6,
+          "original": true,
+          "hasDots": false,
+          "visibleCount": true,
+          "visibleRepliesWithoutAutoHeading": 6,
+          "examples": {
+            "15": "removed",
+            "16": "removed"
+          },
+          "threadSize": 2,
+          "own": true,
+          "topLevel": 4,
+          "repliesSeparated": true,
+          "guest": true,
+          "writes": 0,
+          "earlier": 4,
+          "reports": 2
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "posts": 16,
+          "boardLinks": 16,
+          "replies": 6,
+          "context": 6,
+          "original": true,
+          "hasDots": false,
+          "visibleCount": true,
+          "visibleRepliesWithoutAutoHeading": 6,
+          "examples": {
+            "15": "removed",
+            "16": "removed"
+          },
+          "threadSize": 2,
+          "own": true,
+          "topLevel": 4,
+          "repliesSeparated": true,
+          "guest": true,
+          "writes": 0,
+          "earlier": 4,
+          "reports": 2
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "posts": 16,
+          "boardLinks": 16,
+          "replies": 6,
+          "context": 6,
+          "original": true,
+          "hasDots": false,
+          "visibleCount": true,
+          "visibleRepliesWithoutAutoHeading": 6,
+          "examples": {
+            "15": "removed",
+            "16": "removed"
+          },
+          "threadSize": 2,
+          "own": true,
+          "topLevel": 4,
+          "repliesSeparated": true,
+          "guest": true,
+          "writes": 0,
+          "earlier": 4,
+          "reports": 2
+        }
+      ]
+    },
+    {
+      "mode": "tech",
+      "case": "public-translation",
+      "browser": "Chrome",
+      "version": "159.0.8154.113",
+      "observations": [
+        {
+          "w": 390,
+          "h": 844,
+          "opened": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "reloaded": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "source": "site language files",
+          "status": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "guest": true,
+          "anchorCheck": true,
+          "context": true,
+          "translated": true,
+          "restored": true,
+          "reload": true,
+          "writes": 0
+        }
+      ]
+    },
+    {
+      "mode": "local",
+      "case": "latest-and-on-device-languages",
+      "browser": "Chrome",
+      "version": "159.0.8154.113",
+      "observations": [
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "source": "local archive",
+          "blockedFixtureIcons": 0,
+          "exitInMenu": true,
+          "latest": [
+            "#boards/messages",
+            "#journal",
+            "#boards/workshop"
+          ],
+          "personal": [
+            14,
+            12,
+            9,
+            7,
+            4
+          ],
+          "profileContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "postContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "automatic": true,
+          "signOut": true,
+          "packRequests": 7
+        }
+      ]
+    },
+    {
+      "mode": "local",
+      "case": "latest-and-on-device-languages",
+      "browser": "Chrome",
+      "version": "159.0.8154.113",
+      "observations": [
+        {
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "source": "local archive",
+          "blockedFixtureIcons": 0,
+          "exitInMenu": true,
+          "latest": [
+            "#boards/messages",
+            "#journal",
+            "#boards/workshop"
+          ],
+          "personal": [
+            14,
+            12,
+            9,
+            7,
+            4
+          ],
+          "profileContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "postContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "automatic": true,
+          "signOut": true,
+          "packRequests": 7
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Initial local harness needed the adjacent fixture module. The first run on a light background stopped because its parser did not recognize the CSS color syntax during a transition. Final runs use browser conversion after transitions.",
+    "Browser viewports and local accounts. No device Safari test, accessibility certification, actual login, cookie invalidation or custom artwork upload. Computed colors do not measure ambient light or OS overrides.",
+    "Public Chrome evidence uses the prior harness on this website revision. Conversation content and identifiers can change. Challenge markers do not authenticate their source."
+  ],
+  "languageRecovery": {
+    "node": "24.22.3",
+    "test": "Fictional posts and a fixed local set of language files. No live writes or public authentication.",
+    "worker": [
+      {
+        "from": "ja",
+        "to": "en",
+        "loaded": 4,
+        "corruptionRejected": true,
+        "repeatRequests": 0,
+        "recovery": {
+          "partialFilesRetained": 2,
+          "filesOnRetry": 2,
+          "requestsWithoutConsent": 0,
+          "fullReloadRequests": 0,
+          "damagedFileRemoved": true,
+          "replacementFiles": 1,
+          "translationWithoutStorage": true,
+          "claimedSavedWhenFull": false,
+          "matchingSentences": 3
+        }
+      },
+      {
+        "from": "en",
+        "to": "ja",
+        "loaded": 5,
+        "corruptionRejected": true,
+        "repeatRequests": 0,
+        "recovery": {
+          "partialFilesRetained": 2,
+          "filesOnRetry": 3,
+          "requestsWithoutConsent": 0,
+          "fullReloadRequests": 0,
+          "damagedFileRemoved": true,
+          "replacementFiles": 1,
+          "translationWithoutStorage": true,
+          "claimedSavedWhenFull": false,
+          "matchingSentences": 2
+        }
+      },
+      {
+        "from": "ja",
+        "to": "es",
+        "loaded": 7,
+        "corruptionRejected": true,
+        "repeatRequests": 0,
+        "recovery": {
+          "partialFilesRetained": 3,
+          "filesOnRetry": 4,
+          "requestsWithoutConsent": 0,
+          "fullReloadRequests": 0,
+          "damagedFileRemoved": true,
+          "replacementFiles": 1,
+          "translationWithoutStorage": true,
+          "claimedSavedWhenFull": false,
+          "matchingSentences": 3
+        }
+      }
+    ],
+    "baseline": {
+      "browser": "Chrome",
+      "version": "159.0.8154.113",
+      "width": 390,
+      "height": 844,
+      "locale": "en",
+      "packRequests": 7,
+      "automaticAfterRefresh": true,
+      "signOut": true,
+      "exitInMenu": true
+    },
+    "browsers": [
+      {
+        "browser": "Chrome",
+        "version": "159.0.8154.113",
+        "width": 390,
+        "height": 844,
+        "locale": "en",
+        "packRequests": 8,
+        "automaticAfterRefresh": true,
+        "signOut": true,
+        "exitInMenu": true,
+        "retry": {
+          "originalRetained": true,
+          "shortResponses": 1,
+          "reused": 2,
+          "requestsAfterRetry": 2,
+          "translated": true
+        }
+      },
+      {
+        "browser": "Edge",
+        "version": "159.0.4402.78",
+        "width": 1440,
+        "height": 900,
+        "locale": "en",
+        "packRequests": 8,
+        "automaticAfterRefresh": true,
+        "signOut": true,
+        "exitInMenu": true,
+        "retry": {
+          "originalRetained": true,
+          "shortResponses": 1,
+          "reused": 2,
+          "requestsAfterRetry": 2,
+          "translated": true
+        }
+      },
+      {
+        "browser": "webkit",
+        "version": "26.0",
+        "width": 390,
+        "height": 844,
+        "locale": "en",
+        "packRequests": 8,
+        "automaticAfterRefresh": true,
+        "signOut": true,
+        "exitInMenu": true,
+        "retry": {
+          "originalRetained": true,
+          "shortResponses": 1,
+          "reused": 2,
+          "requestsAfterRetry": 2,
+          "translated": true
+        }
+      },
+      {
+        "browser": "firefox",
+        "version": "146.0.1",
+        "width": 820,
+        "height": 1180,
+        "locale": "ja",
+        "packRequests": 8,
+        "automaticAfterRefresh": true,
+        "signOut": true,
+        "exitInMenu": true,
+        "retry": {
+          "originalRetained": true,
+          "shortResponses": 1,
+          "reused": 2,
+          "requestsAfterRetry": 2,
+          "translated": true
+        }
+      }
+    ],
+    "notes": [
+      "Local worker runs use a fresh worker context for each restart and a simulated Cache with real model bytes. No text is compared with an external service. Matching the original model output does not measure translation quality.",
+      "Browser runs supply a short third response from a local fixture. The count includes that rejected request and the later choice to translate into Spanish.",
+      "The first Chrome attempt inspected the previous profile before the board finished opening. The test now waits for the new address, removal of the original card and the new copy of that card before checking every board label."
+    ]
+  },
+  "testSuite": {
+    "source": "612e29015a1c36289668076dc29b7db8f3e075a7",
+    "time": "2026-12-29 01:40:59 UTC",
+    "result": "# tests 69\r\n# pass 69\r\n# fail 0\r\n# cancelled 0\r\n# skipped 0\r\n# todo 0\r\n# duration_ms 24055.6193",
+    "rehearsalOnly": true,
+    "scriptsWithAdjustedStagingPaths": [
+      "journey.mjs",
+      "stream-visit.mjs",
+      "local-reader/verify.mjs"
+    ]
+  }
+}

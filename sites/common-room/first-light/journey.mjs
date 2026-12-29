@@ -15,7 +15,8 @@ const local=version==='local';
 const long=process.argv[6]==='long';
 const widths=process.argv[6]==='widths';
 const folios=process.argv[6]==='folios';
-const streams=process.argv[6]==='streams';
+const styles=process.argv[6]==='selected-styles';
+const streams=styles||process.argv[6]==='streams';
 if(streams)assert(local,'New writing and downloads are loopback fixtures only.');
 const returns=process.argv[6]==='visit';
 if(returns)assert(local,'Session and model fixtures are loopback only.');
@@ -63,7 +64,7 @@ async function launched(site,run){
   if(!local)return run('https://cawmmunity.'+site);
   const server=spawn(process.execPath,['--import',new URL('./local-reader/fixture-files.mjs',import.meta.url).href,join(here,'../../clear-light/preview.mjs'),resolve(pair),'0',site,...(long?['long']:[])],
     {stdio:['ignore','pipe','inherit'],windowsHide:true,
-     env:{...process.env,CAW_PACK_CDN:streams&&process.env.CAW_PACK_CDN==='1'?'1':'0'}});
+     env:{...process.env,CAW_PACK_CDN:streams&&!styles&&process.env.CAW_PACK_CDN==='1'?'1':'0'}});
   try{
     const [chunk]=await Promise.race([once(server.stdout,'data'),once(server,'exit').then(()=>{throw Error('Preview stopped')})]);
     const url=String(chunk).trim();
@@ -566,13 +567,13 @@ try{
     await readReply({visit,first,room,result,record,viewport,parent:Number(process.argv[8]),reply:Number(process.argv[9])});
   }else if(streams){
     const {visitStreams}=await import('./stream-visit.mjs');
-    result.case='latest-and-on-device-languages';
+    result.case=styles?'local-selected-follow':'latest-and-on-device-languages';
     const screens=[[390,844,'en'],[820,1180,'ja'],[1440,900,'en'],[360,780,'fa']];
     const selected=process.argv[7];
     if(selected)assert(screens.some(([w])=>String(w)===selected));
     for(const viewport of screens){
       if(selected&&String(viewport[0])!==selected)continue;
-      await launched('tech',origin=>visitStreams({origin,viewport,visit,first,choose,room,snap,engine,record,result}));
+      await launched('tech',origin=>visitStreams({styles,origin,viewport,visit,first,choose,room,snap,engine,record,result}));
     }
   }else if(returns){
     const {visitReading}=await import('./visit-browser.mjs');

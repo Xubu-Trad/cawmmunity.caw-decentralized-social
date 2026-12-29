@@ -1,5 +1,5 @@
 // Run offline with the files named by SHA-256 in a local directory.
-// node local-reader/verify.mjs DIRECTORY ja en
+// node local-reader/verify.mjs DIRECTORY ja en [--interrupt]
 import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
 import {join} from 'node:path';
@@ -20,12 +20,15 @@ const raw=say[from];assert.ok(raw);
 const front='https://study.invalid/language-files/';
 const items=new Map([catalog.engine,...Object.values(catalog.packs).flatMap(p=>p[1].map(([,name,len,h])=>['main-workspace/translations-models-v2/'+name+'.zst',len,h]))].map(([key,len,h])=>[front+h,[len,h]]));
 const cases=makeReader(),saved=new Map(),requests=[];
-function install(corrupt=false){
+function install(corrupt=false,{truncate,noSpace=false}={}){
   class WorkerGlobalScope {};
   const self={__proto__:WorkerGlobalScope.prototype,location:new URL('https://study.invalid/reader.js'),caches:{async open(){
     return {
       match:key=>saved.get(key)?.clone(),
-      put:(key,value)=>saved.set(key,value),
+      put:(key,value)=>{
+        if(noSpace)throw Error('storage full');
+        return saved.set(key,value);
+      },
       delete:key=>saved.delete(key)
     }
   }}};
@@ -38,7 +41,7 @@ function install(corrupt=false){
       const path=join(folder,sha+'.bin');assert.equal(statSync(path).size,len);
       requests.push(sha);
       const buf=readFileSync(path);if(corrupt)buf[320]^=1;
-      return new Response(buf);
+      return new Response(sha===truncate?buf.subarray(0,len-1):buf);
     }
   };
   // A decoder must not turn byte buffers into intermediate strings.
@@ -67,4 +70,55 @@ if(from==='ja'&&to==='en'){
   assert.match(ok.results[2],/GPT/i);
 }
 assert.equal(requests.length,saved.size+1);
-console.log(JSON.stringify({from,to,loaded:saved.size,results:ok.results,corruptionRejected:true,repeatRequests:0}));
+const report={from,to,loaded:saved.size,results:ok.results,corruptionRejected:true,repeatRequests:0};
+if(process.argv.includes('--interrupt')){
+  // Each attempt gets a new worker. Only the cache survives a restart.
+  const pairs=from==='en'||to==='en'?[from+'/'+to]:[from+'/en','en/'+to];
+  const pins=[catalog.engine[2],...new Set(pairs.flatMap(k=>catalog.packs[k][1].map(f=>f[3])))];
+  const present=()=>[...saved.keys()].map(k=>k.split('/').at(-1));
+  const restart=async(allow,options)=>{
+    requests.length=0;
+    globalThis.gc?.();
+    return install(false,options)(allow);
+  };
+  const restored=(reply,stored=true)=>{
+    assert.equal(reply.stored,stored);
+    assert.deepEqual(Array.from(reply.results),Array.from(ok.results));
+  };
+  const absent=async()=>{
+    assert.equal((await restart(false)).failed,'absent');
+    assert.deepEqual(requests,[]);
+  };
+  assert.equal(ok.stored,true);
+  assert.deepEqual(present(),pins);
+  const index=Math.floor(pins.length/2);
+  saved.clear();
+  assert.equal((await restart(true,{truncate:pins[index]})).failed,'unavailable');
+  assert.deepEqual(requests,pins.slice(0,index+1));
+  assert.deepEqual(present(),pins.slice(0,index));
+  await absent();
+  restored(await restart(true));
+  assert.deepEqual(requests,pins.slice(index));
+  assert.deepEqual(present(),pins);
+  restored(await restart(false));
+  assert.deepEqual(requests,[]);
+
+  const key=[...saved.keys()].find(k=>k.endsWith('/'+pins[0]));
+  const file=new Uint8Array(await saved.get(key).clone().arrayBuffer());
+  file[320]^=1;
+  saved.set(key,new Response(file));
+  await absent();
+  assert.deepEqual(present(),pins.slice(1));
+  restored(await restart(true));
+  assert.deepEqual(requests,[pins[0]]);
+
+  saved.clear();
+  restored(await restart(true,{noSpace:true}),false);
+  assert.equal(saved.size,0);
+  assert.deepEqual(requests,pins);
+  await absent();
+  report.recovery={partialFilesRetained:index,filesOnRetry:pins.length-index,requestsWithoutConsent:0,
+    fullReloadRequests:0,damagedFileRemoved:true,replacementFiles:1,
+    translationWithoutStorage:true,claimedSavedWhenFull:false,matchingSentences:raw.length};
+}
+console.log(JSON.stringify(report));
