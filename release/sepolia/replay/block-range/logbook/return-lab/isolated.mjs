@@ -9,6 +9,7 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {environment,run,session} from './route.mjs';
 import {setup,folder,remember,storePin} from './inputs.mjs';
+import {deliverPage} from './deliver-page.mjs';
 import {hash} from '../../state/trie.mjs';
 
 const root=fileURLToPath(new URL('../../../../../../',import.meta.url));
@@ -264,8 +265,35 @@ function outputFile(output,name){
 }
 function view(s,tools,base){
   const output=folder(base,'display');
-  js(s,tools,'page',['/result/read.html'],{input:'mist\n',output});
-  const b=outputFile(output,'read.html');
+  return deliverPage(output,stage=>{
+    js(s,tools,'page',['/result/pending'],{input:'mist\n',output:stage});
+    return true;
+  },inspectPage);
+}
+// Repeat the actual permission-mode failure observed in Node 24.20.
+// A full page may remain on disk despite a failing exit. Quarantine it.
+// This control requires that specific observed behavior to get a pass.
+function failedSave(s,tools,work,completed){
+  const output=folder(work,'sync-control');
+  let declined=false,identical=false;
+  assert.throws(()=>deliverPage(output,stage=>{
+    const child=isolate(s,tools,[...nodeFlags,'--allow-fs-read=/result','--allow-fs-write=/result',
+      '/reader/'+lab+'transfer-station.mjs','page',...held,'/result/pending'],
+      {input:'mist\n',output:stage});
+    assert.equal(child.status,2);
+    assert.equal(child.stdout,'');
+    assert.match(child.stderr,/^INCOMPLETE\. Keep earlier evidence\./);
+    identical=sha(outputFile(stage,'pending'))===completed.digest;
+    declined=true;
+    return false;
+  },inspectPage),/INCOMPLETE/);
+  assert(declined&&identical);
+  assert(!lstatSync(join(output,'read.html'),{throwIfNoEntry:false}));
+  assert.equal(readdirSync(output).length,1);
+}
+function inspectPage(b){
+  assert(b.startsWith('<!doctype html>')&&b.endsWith('</body></html>'));
+  assert(b.includes('<title>Recovered Journal · Community.CAW</title>'));
   const payload=/<template id="view">([A-Za-z0-9+/=]+)<\/template>/.exec(b);
   assert(payload&&b.includes("connect-src 'none'")&&b.includes("default-src 'none'"));
   const v=JSON.parse(Buffer.from(payload[1],'base64'));
@@ -293,7 +321,11 @@ function view(s,tools,base){
     assert(p.recipientNow===v.owner&&p.recipientAtAction!==v.owner);
     assert.equal(BigInt(p.charge),BigInt(p.direct)+BigInt(p.pool));
   }
-  return sha(b);
+  // This one deterministic LF fixture is pinned after checking the model.
+  // This digest identifies test output only. It cannot authenticate the source.
+  const digest=sha(b);
+  assert.equal(digest,'c1fa441fa29373e51477f590bd64e13d84ed5e8311e2efae39a9eeb804aee65b');
+  return digest;
 }
 function answer(list,tools,base,challenge,name){
   const output=folder(base,name);
@@ -356,7 +388,11 @@ async function exercise(work){
     phase='challenge '+i;
     answers.push(answer(s.list,tools,s.base,question,'same'));
   }
-  assert.equal(pages[0],pages[1]);
+  assert.equal(pages[0].digest,pages[1].digest);
+  assert(pages[0].bytes.equals(pages[1].bytes));
+  phase='failed sync with full bytes';
+  failedSave(holders[0].list,tools,work,pages[0]);
+  const display=pages[0];
   assert.equal(answers[0],answers[1]);
   const [a,b]=holders;
   phase='different challenge';
@@ -368,18 +404,19 @@ async function exercise(work){
   phase='return after failure';
   assert.equal(answer(a.list,tools,a.base,question,'again'),answers[1]);
   goRead(a.list,tools,locator);
-  return {scope:'TWO_LOCAL_VIEWS_ONE_MACHINE',reader:frozen,readerFiles:modules.length,
+  return {display,summary:{scope:'TWO_LOCAL_VIEWS_ONE_MACHINE',reader:frozen,readerFiles:modules.length,
     stores:stats.map(({count,reused,methods})=>({calls:count,reused,distinct:methods.size})),
     blocks:17,receipts:24,names:2,posts:3,storagePaths:189,transfers:2,
     compared:'different programs, matching commitments on both intact sets',
-    equalPages:true,styleOmittedReadPassedPageRefused:true,equalAnswers:true,refusalsPerProgram:4,changedChallengeDifferent:true,
+    equalPages:true,completeAfterReopen:true,failedSaveHadSameBytes:true,failedSaveKeptPrivate:true,
+    styleOmittedReadPassedPageRefused:true,equalAnswers:true,refusalsPerProgram:4,changedChallengeDifferent:true,
     independentOperators:false,sourceOriginVerified:false,physicalOutageObserved:false,
-    separateCustody:false,signing:false,release:false};
+    separateCustody:false,signing:false,release:false}};
 }
 
 let work,result;
 try{
-  assert.equal(process.argv.length,2);
+  assert(process.argv.length===2||(process.argv.length===3&&process.argv[2]==='--fictional-page'));
   assert.equal(process.versions.node.split('.')[0],'24');
   environment();
   process.umask(0o077);
@@ -400,4 +437,7 @@ try{
     }
   }
 }
-if(!process.exitCode&&result)console.log(JSON.stringify(result,null,2));
+if(!process.exitCode&&result){
+  if(process.argv[2]==='--fictional-page')process.stdout.write(result.display.bytes);
+  else console.log(JSON.stringify(result.summary,null,2));
+}
