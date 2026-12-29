@@ -1,0 +1,33 @@
+{
+  "scope": "OFFLINE_LOCAL_SUFFIX_ONLY",
+  "earlierScope": "LOCAL_RANGE_COMPARISON_ONLY",
+  "laterScope": "LOCAL_RANGE_COMPARISON_ONLY",
+  "retainedHeights": [
+    11,
+    12
+  ],
+  "newBlocks": 1,
+  "earlierReceipts": 16,
+  "addedReceipts": 1,
+  "storageKeys": [
+    36,
+    36
+  ],
+  "earlierActions": 3,
+  "addedActions": 0,
+  "transferredEarlierWriters": 1,
+  "earlierNames": 2,
+  "names": 2,
+  "posts": 2,
+  "completeReceiptHistoryCompared": true,
+  "allStorageHeightsChecked": false,
+  "selectedNameRequested": false,
+  "transactionReplay": false,
+  "transactionAssociation": false,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "builderOutageProved": false,
+  "publicFinality": false,
+  "signingEnabled": false,
+  "release": false
+}

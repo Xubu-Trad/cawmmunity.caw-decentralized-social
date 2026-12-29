@@ -34,7 +34,7 @@ function rows(bytes,max){
   return values;
 }
 
-function sealedSource(root,points){
+export function sealedSource(root,points){
   directory(root);
   const allowed=['chain-id.json','blocks.ndjson','receipts.ndjson','proofs.ndjson',
     ...points.map(n=>'slots-'+n+'.ndjson')];
@@ -65,7 +65,7 @@ function sealedSource(root,points){
 
 // Use exactly one candidate per required answer. Normal collection still
 // rebuilds every header, receipt root and program path from these data.
-function source(store,end){
+export function source(store,end){
   const [chain]=rows(store.take('chain-id.json'),1);
   need(chain==='0xaa36a7','wrong exercise network');
   const base=['blocks.ndjson','receipts.ndjson','proofs.ndjson'].map(store.take);

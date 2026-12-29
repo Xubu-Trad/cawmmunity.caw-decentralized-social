@@ -11,7 +11,7 @@ import {privateResult,selection} from '../state/state.mjs';
 import {need} from '../state/trie.mjs';
 import {one,pin,privateDir,put,bytes,encode} from './range-reader.mjs';
 import {digest} from './custody-visit.mjs';
-import {context,same,fields,attend,reopen,stages as names,stage as append,recordPin,audit,mine,answer,reveal} from './range-pair.mjs';
+import {profile,context,asymmetric,Difference,same,fields,attend,reopen,stages as names,stage as append,recordPin,audit,mine,answer,reveal} from './range-pair.mjs';
 
 const room=fileURLToPath(new URL('range-room.py',import.meta.url));
 const random=()=>randomBytes(32).toString('hex');
@@ -36,7 +36,8 @@ function counter(n){
   return Number(n);
 }
 function observed(stage,mode,rev,dir,n,round,ref,bound,...args){
-  const plan=context(mode,rev,counter(n),pin(round),pin(ref));
+  const itinerary=asymmetric(mode)?pin(args.shift()):undefined;
+  const plan=context(mode,rev,counter(n),pin(round),pin(ref),itinerary);
   privateDir(dir);
   const idx=names.indexOf(stage);
   need(idx>=0&&args.length===[2,4,3,2,4,4][idx],'witness command');
@@ -49,28 +50,66 @@ function observed(stage,mode,rev,dir,n,round,ref,bound,...args){
   return stage;
 }
 
-function isolated(mode,args,dir){
+function isolated(mode,args,dir,policy){
   mkdirSync(dir,{mode:0o700});
   // Read a spelling only after the isolated whole-book replay succeeds.
   const input=mode==='one'?selection()+'\n':'';
-  const res=spawnSync('python3',['-I','-B',room,mode,...args,dir],{
+  const {linked,paired,prefix}=policy;
+  const res=spawnSync('python3',['-I','-B',room,prefix+mode,
+    ...args.slice(0,7),dir,...args.slice(7)],{
     input,env:{PATH:process.env.PATH},maxBuffer:8192,timeout:930000,killSignal:'SIGKILL'});
   need(res.status===0&&!res.signal&&res.stderr.length===0,'isolated reader');
   const report=packet(res.stdout,4096);
-  need(report.positiveFiveComponentTransfers>0&&report.terminalValuesCompared===true&&
+  need(report.transactionAssociation===linked&&report.transactionReplay===false&&
+    (!linked||report.signaturesChecked===report.receiptCount&&report.bodyBlocks===report.blocks)&&
+    report.positiveFiveComponentTransfers>0&&report.terminalValuesCompared===true&&
     report.independentCustody===false&&report.eligibleForWitness===false,
     'checked trial with a funded transfer required');
-  if(mode==='check')return report;
+  if(paired){
+    const n=counter(args[0]);
+    need(report.blocks===n&&same(report.checkedStorageHeights,n===12?[11,12]:[97,170])&&
+      report.storagePolicy===(prefix.startsWith('legacy-')?'legacy-zero':'paths')&&
+      report.originalComparisonViews===n-4&&report.scope!=='DERIVED_PRACTICE_ONLY','both heights');
+  }
+  if(mode==='check'||mode==='restore')return report;
   const value=packet(one(join(dir,'private.json'),1<<20),1<<20);
   need(same(value.report,report),'inconsistent private report');
   return value;
+}
+// A replacement machine has none of the prior room's private outputs.
+// First compare a regenerated receipt against the independently kept hash.
+// Only after the full book is checked may the selector read local stdin.
+export function replacement(inputs,dir,mode){
+  need(process.platform==='linux'&&Object.values(networkInterfaces()).flat().every(i=>i.internal),
+    'isolated replacement only');
+  const policy=profile(mode,counter(inputs[0]));
+  need(inputs.length===(policy.linked?10:7),'ordinary inputs');
+  privateDir(dir);
+  need(!readdirSync(dir).length,'fresh replacement directory');
+  const prior=pin(inputs[6]),receipt=join(dir,'recheck','receipt');
+  const result=isolated('restore',inputs,join(dir,'recheck'),policy);
+  const confirm=()=>need(bytes(one(receipt,1024))===prior&&pin(inputs[6])===prior,
+    'receipt not retained before loss');
+  confirm();
+  const args=inputs.with(6,receipt);
+  const book=isolated('time-all',args,join(dir,'complete'),policy);
+  need(same(result,book.report)&&
+    (policy.practice||result.scope!=='DERIVED_PRACTICE_ONLY'),'missing full book');
+  confirm();
+  const local=isolated('one',args,join(dir,'selected'),policy);
+  confirm();
+  const blockTimes=packet(one(join(dir,'complete','block-times.json'),128<<10),128<<10);
+  need(Array.isArray(blockTimes)&&blockTimes.length===book.report.blocks,'missing block times');
+  return {book,local,blockTimes};
 }
 function holder(op,mode,rev,who,dir,...args){
   privateDir(dir);
   need(['arrive','restart','hold','open'].includes(op)&&['a','b'].includes(who),'holder command');
   const records=['hold','open'].includes(op);
-  need(args.length===(records?9:7),'holder inputs');
-  const inputs=args.slice(0,7);
+  const policy=profile(mode,counter(args[0]));
+  const count=policy.linked?10:7;
+  need(args.length===count+(records?2:0),'holder inputs');
+  const inputs=args.slice(0,count);
   const [height,,,round,ref,,receipt]=inputs;
   const h=k=>join(dir,k);
   const plan=context(mode,rev,counter(height),pin(round),pin(ref));
@@ -82,7 +121,7 @@ function holder(op,mode,rev,who,dir,...args){
   };
   if(op==='arrive'){
     need(!readdirSync(dir).length,'empty private station');
-    isolated('check',inputs,h('before'));
+    isolated('check',inputs,h('before'),policy);
     verify();
     const secret=random(),card=attend(plan,who,seal,secret,current);
     save(h('private.json'),{secret,boot:current,card});
@@ -94,16 +133,16 @@ function holder(op,mode,rev,who,dir,...args){
   const card=reopen(plan,who,seal,p.secret,p.boot,current,mode);
   need(same(card.arrival,p.card)&&same(card.arrival,read(h('arrival.json'))),'arrival');
   if(op==='restart'){
-    isolated('check',inputs,h('after'));
+    isolated('check',inputs,h('after'),policy);
     verify();save(h('check-in.json'),card);
     return op;
   }
   need(same(card,read(h('check-in.json'))),'readiness changed');
-  const rows=audit(read(args[7]),plan,pin(args[8]),op==='hold'?'challenge':'freeze');
+  const rows=audit(read(args[count]),plan,pin(args[count+1]),op==='hold'?'challenge':'freeze');
   mine(rows,card);
   if(op==='hold'){
-    const book=isolated('all',inputs,h('complete'));
-    const local=isolated('one',inputs,h('selected'));
+    const book=isolated('all',inputs,h('complete'),policy);
+    const local=isolated('one',inputs,h('selected'),policy);
     verify();
     const value=answer(rows,card,book,local,random());
     save(h('answer.private.json'),value);
@@ -132,8 +171,9 @@ export function ceremony([role,...args]){
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   try{privateResult(ceremony(process.argv.slice(2)))}
-  catch{
-    console.error('INCOMPLETE. Stop and check the ordered private records, reboot, time bounds and isolated replay.');
+  catch(err){
+    if(err instanceof Difference)console.error('INCOMPLETE. Keep both sealed records. '+err.message);
+    else console.error('INCOMPLETE. Stop and check the ordered private records, reboot, time bounds and isolated replay.');
     process.exitCode=2;
   }
 }

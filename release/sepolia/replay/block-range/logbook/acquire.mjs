@@ -109,6 +109,28 @@ export function checkRequest({end,tip,binding,roles,points=[end]}){
     points.every((v,i)=>Number.isSafeInteger(v)&&v>=5&&v<=end&&(!i||points[i-1]<v)),'views');
 }
 
+// Shared by single-source intake and the staged header / receipt collector.
+// Both paths keep exactly the same authenticated fields.
+export function checkedHeader(b,target,n,later,origin){
+  const h=ordinary(b);
+  need(b.hash===target&&b.number===q(n)&&
+    (origin===undefined?b.timestamp===q(1900000000+n):BigInt(b.timestamp)>0n&&
+    BigInt(b.timestamp)<later&&(n!==1||b.parentHash===origin))&&
+    h[16]===emptyRoot,'wrong chain');
+  // Reconstruct only the RPC fields that enter this trial reader.
+  // The display-only hash list cannot prove transaction association.
+  return Object.fromEntries(Object.entries(b).filter(([key])=>blockFields.has(key)));
+}
+export function checkedReceipts(h,target,n,rows){
+  const checked=inspectRows(h,target,n,rows);
+  need(checked.length&&checked.every(v=>v.type!=='0x3'),'trial receipt');
+  // Keep just the checked receipt payload and positions. Ignore sender,
+  // price, transaction labels and other uncommitted service metadata.
+  return checked.map(({type,ok,logs},i)=>({type,status:ok?'0x1':'0x0',blockHash:target,
+    blockNumber:q(n),transactionIndex:q(i),cumulativeGasUsed:rows[i].cumulativeGasUsed,
+    logsBloom:rows[i].logsBloom,logs}));
+}
+
 export async function collect(sources,options,record){
   return collectAt(sources,options,record);
 }
@@ -138,14 +160,7 @@ async function collectAt(sources,options,record,origin){
   }
   for(let n=end;n>=1;n--){
     const block=await choose('header',n,'eth_getBlockByNumber',[q(n),false],b=>{
-      const h=ordinary(b);
-      need(b.hash===target&&b.number===q(n)&&
-        (origin===undefined?b.timestamp===q(1900000000+n):BigInt(b.timestamp)>0n&&
-        BigInt(b.timestamp)<later&&(n!==1||b.parentHash===origin))&&
-        h[16]===emptyRoot,'wrong chain');
-      // Reconstruct only the RPC fields that enter this trial reader.
-      // The display-only hash list cannot prove transaction association.
-      return Object.fromEntries(Object.entries(b).filter(([key])=>blockFields.has(key)));
+      return checkedHeader(b,target,n,later,origin);
     });
     const h=ordinary(block);
     later=BigInt(block.timestamp);
@@ -162,13 +177,7 @@ async function collectAt(sources,options,record,origin){
       inspectRows(h,target,n,[]);
     }else{
       const batch=await choose('receipts',n,'eth_getBlockReceipts',[q(n)],rows=>{
-        const checked=inspectRows(h,target,n,rows);
-        need(checked.length&&checked.every(v=>v.type!=='0x3'),'trial receipt');
-        // Keep just the checked receipt payload and positions. Ignore sender,
-        // price, transaction labels and other uncommitted service metadata.
-        return checked.map(({type,ok,logs},i)=>({type,status:ok?'0x1':'0x0',blockHash:target,
-          blockNumber:q(n),transactionIndex:q(i),cumulativeGasUsed:rows[i].cumulativeGasUsed,
-          logsBloom:rows[i].logsBloom,logs}));
+        return checkedReceipts(h,target,n,rows);
       },target);
       keep(receipts,batch);
       if(record)await record('receipts',n,batch);

@@ -137,6 +137,15 @@ export function recoverRange(buffers,{end,tip,binding,origin}){
   return replay(buffers,{end,tip,binding,points:[end],includeActivity:true,includePrograms:true},false,origin);
 }
 
+// Additional receipt snapshots, without implying a storage observation at
+// an earlier height. Preserve the existing single-height reader and its caps.
+export function rangeAtStops(buffers,{end,tip,binding,origin},points){
+  data(origin,32);
+  need(Array.isArray(points)&&points.length>=2&&points.length<=8&&points.at(-1)===end,
+    'bounded historical stops ending at the outside tip');
+  return replay(buffers,{end,tip,binding,points,includeActivity:true},false,origin);
+}
+
 function replay(buffers,{end,tip,binding,points,includeActivity=false,includePrograms=false},full,anchor){
   data(tip,32);
   const {blocks,batches,proofs}=unpack(buffers,end);

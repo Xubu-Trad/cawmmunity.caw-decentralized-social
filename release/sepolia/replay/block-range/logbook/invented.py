@@ -25,7 +25,14 @@ unit = 10**18
 issued = 2000000000000 * 10000 * unit
 prefix = bytes.fromhex("881bae04f97f2cf9581d7718c2ac6bf326ec5d5d779a0075a377e76aa0cbcc92")
 a, b = k(b"mist"), k(b"fern")
+# The optional reading exercise keeps the ordinary public examples byte-identical.
+# The photograph is the existing two-pixel image from test-post-media.mjs.
+reading = __name__ == "__main__" and sys.argv[2:] == ["--reading"]
+photo = "2b37f5746839d56543ef0ed9b76080956b532dcd58e72b84df303a574a80cc17"
 bodies = ["A light in the valley. 灯", "دریچه‌ای رو به باغ"]
+if reading:
+    bodies = ["The light above the valley. 灯をともす\n[image:sha256:" + photo + "]",
+              "↳ 0x" + "dc" * 32 + "\nدریچه‌ای رو به باغ"]
 num = lambda x: int.from_bytes(x, "big")
 tag = lambda s: k(s.encode())
 padded = lambda x: bytes(12) + x
@@ -39,6 +46,8 @@ ids = [post_id(i, token, body) for i, (token, body) in enumerate(zip([a, b], bod
 
 
 later_body = "The lantern has changed hands. 引き継ぐ灯"
+if reading:
+    later_body += "\n[image:sha256:" + "fa" * 32 + "]"
 later_id = post_id(3, a, later_body, 2)
 
 
@@ -209,7 +218,7 @@ def build(extended=False):
 
 
 if __name__ == "__main__":
-    need(len(sys.argv) == 2 or (len(sys.argv) == 3 and sys.argv[2] == "--extended"), "arguments")
+    need(len(sys.argv) == 2 or (len(sys.argv) == 3 and sys.argv[2] in ("--extended", "--reading")), "arguments")
     out = Path(sys.argv[1])
     os.mkdir(out, mode=0o700)
     for filename, raw in build(len(sys.argv) == 3).items():

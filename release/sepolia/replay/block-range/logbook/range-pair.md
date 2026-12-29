@@ -1,8 +1,18 @@
 # Compare two offline recoveries without sharing the selected account
 
+[Compare a full archive with several disjoint intervals](MIXED.md). Each holder can reopen their original responses and check both sides of a funded name transfer. Keep the reference list outside the archives.
+
+[Lost the reader machine?](REPLACEMENT.md) An optional private check can rebuild both recorded results from the original responses and small separately held values. The ordinary solo reader remains available without a witness.
+
+**Before either holder arrives**, an observer with direct sight of the trial listeners can [bind the cutoff to five observations in the same network workspace](RANGE-WINDOW.md). Use its closed reading as the private cutoff digest. Keep the manual procedure and all human checks if those conditions are unavailable, and record the listener test as NOT RUN.
+
+**If you hold both storage points**, use [the six-file procedure](TWO-PROOFS.md) with the trial reference and a new round. Keep the matching holder function and mode throughout. The five-file example below retains only terminal storage.
+
+[Also check who paid network fees](ASSOCIATED.md) when both holders have retained full signed blocks. All roles must agree on a linked comparison before starting. These additional files cannot be inferred from receipt hashes.
+
 **Who can use this?** A holder with the [five-file range archive](range.md), a second holder who acquired the same history separately and an outside observer with an independently authenticated reference. No signing, keys, browser, paid service or access to a shared database. Do not share this rehearsal's private files here.
 
-This is an additional check on terminal storage and replayed receipts. Only the [six-file route](custody-source.md) checks the two original storage points. The witness for that route still requires its [original records](custody-witness.md). Neither format establishes control of a machine or proves an outage by itself.
+This is an additional check on terminal storage and replayed receipts. The earlier [six-file witness](custody-witness.md) keeps its own intake format. Its records and arrivals are not interchangeable with a new round. Neither format establishes control of a machine or proves an outage by itself.
 
 ## What I ran on 25 and 26 December 2026 UTC
 

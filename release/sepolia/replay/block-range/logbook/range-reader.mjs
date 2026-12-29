@@ -69,22 +69,35 @@ export function commitment({origin,end,tip,binding},round){
 }
 
 // The observer supplies their OWN headers + four terminal account proofs.
-export function anchor(options,blockBytes,proofBytes){
+export function anchor(options,blockBytes,proofBytes,step=()=>{}){
+  step('BLOCK_COVERAGE');
   const {end,origin,binding}=options;
-  const rows=unpack([blockBytes],end),state=unpack([proofBytes],end);
-  const {blocks}=rows,{proofs}=state;
-  need(blocks.size===end&&!rows.batches.size&&!rows.proofs.length&&
-    !state.blocks.size&&!state.batches.size&&proofs.length===4,'outside coverage');
-  need([blockBytes,proofBytes].every((b,i)=>b.toString('utf8').split(/\r?\n/).filter(Boolean).length===(i?4:end)),
-    'unlisted header or program data');
+  const rows=unpack([blockBytes],end);
+  const {blocks}=rows;
+  const lineCount=b=>b.toString('utf8').split(/\r?\n/).filter(Boolean).length;
+  need(blocks.size===end&&!rows.batches.size&&!rows.proofs.length&&lineCount(blockBytes)===end,
+    'outside coverage');
   const ordered=Array.from({length:end},(_,i)=>{
     const candidates=blocks.get(i+1);
     need(candidates?.length===1,'one canonical block');
     return candidates[0];
   });
+  step('HEADER_FORMAT');
   const tip=ordered.at(-1).hash,headers=ordered.map(ordinary);
+  step('BLOCK_TIME');
+  let prior=0n;
+  for(const h of headers){
+    const time=h[11]==='0x'?0n:BigInt(h[11]);
+    need(time>prior&&time<(1n<<64n),'header position');
+    prior=time;
+  }
+  step('HEADER_LINKS');
   need(headers.every(h=>h[16]===emptyRoot),'withdrawals');
   const root=rangeHeaders(headers,end,tip,origin);
+  step('PROGRAM_PROOFS');
+  const state=unpack([proofBytes],end),{proofs}=state;
+  need(!state.blocks.size&&!state.batches.size&&proofs.length===4&&lineCount(proofBytes)===4,
+    'outside coverage');
   const found=programs(proofs,root,binding);
   need(options.roles.every(([address],i)=>found[i]===address),'four ordered programs');
   return {...options,tip};
@@ -147,14 +160,19 @@ export function walk(history,answers){
 function fingerprint(parts){
   return digest(['caw/held-range/1',names.map((n,i)=>[n,parts[i].length,bytes(parts[i])])]);
 }
-export function rebuild(parts,options,round,outside){
+export function rebuild(parts,options,round,outside,step=()=>{}){
+  step('CHAIN_PROFILE');
   need(parts.length===5&&json(parts[0])==='0xaa36a7','local chain profile');
-  const pins=anchor(options,parts[1],parts[3]);
+  const pins=anchor(options,parts[1],parts[3],step);
+  step('OUTSIDE_REFERENCE');
   need(valid(outside)&&commitment(pins,round)===outside,'outside reference mismatch');
+  step('RECEIPT_GROUPS');
   const groups=unpack([parts[2]],pins.end);
   need(!groups.blocks.size&&!groups.proofs.length&&[...groups.batches.values()].every(g=>g.length===1),
     'unexpected receipt alternatives');
+  step('RECEIPTS_AND_LEDGER');
   const history=recoverRange(parts.slice(1,4),pins);
+  step('STORAGE_PATHS');
   const view=history.views.get(pins.end);
   const raw=new TextDecoder('utf8',{fatal:true}).decode(parts[4]);
   const lines=raw.split(/\r?\n/).filter(Boolean);
@@ -167,6 +185,7 @@ export function rebuild(parts,options,round,outside){
   });
   const checked=walk(history,answers);
   need(checked.complete,'missing terminal paths');
+  step('ACCOUNT_HISTORY');
   const timeline=fromHistory(history);
   const accounts=[...view.records.values()].sort(byToken);
   const {changes,events}=history;
@@ -191,7 +210,8 @@ export function rebuild(parts,options,round,outside){
     const tag=account.tokenId;
     return {report,account,transfers,changes:changes.filter(m=>m.token===tag),activity:timeline.byToken(tag)};
   };
-  return {report,book,receipt,byName};
+  // Presentation only. Keep the old receipt and all challenge bytes intact.
+  return {report,book,receipt,byName,blockTimes:history.headers.map(h=>BigInt(h[11]).toString())};
 }
 
 export function openParts(dir){
@@ -209,7 +229,8 @@ export function run(args){
     put(rest[0],Buffer.from(commitment(pins,secret)+'\n'));
     return {scope:'LOCAL_HEADERS_ONLY',height:pins.end,programs:4,independentCustody:false};
   }
-  need(['seal','check','all','one'].includes(mode)&&rest.length===(['check','seal'].includes(mode)?1:2),
+  const dated=mode==='all'&&rest.length===3;
+  need(['seal','check','all','one'].includes(mode)&&(dated||rest.length===(['check','seal'].includes(mode)?1:2)),
     'mode');
   const restored=rebuild(openParts(folder),options,secret,pin(claim));
   const expected=encode(restored.receipt);
@@ -222,6 +243,7 @@ export function run(args){
       const safe=JSON.stringify(value).replace(/[\u007f-\u009f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,
         c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
       put(rest[1],Buffer.from(safe+'\n'));
+      if(dated)put(rest[2],encode(restored.blockTimes));
     }
   }
   return restored.report;

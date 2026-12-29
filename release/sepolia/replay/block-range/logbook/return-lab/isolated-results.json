@@ -1,0 +1,35 @@
+{
+  "scope": "TWO_LOCAL_VIEWS_ONE_MACHINE",
+  "reader": "8a90899caae23809bcbf53d13bddfd853a092549",
+  "readerFiles": 44,
+  "stores": [
+    {
+      "calls": 76,
+      "reused": 0,
+      "distinct": 68
+    },
+    {
+      "calls": 73,
+      "reused": 6,
+      "distinct": 68
+    }
+  ],
+  "blocks": 17,
+  "receipts": 24,
+  "names": 2,
+  "posts": 3,
+  "storagePaths": 189,
+  "transfers": 2,
+  "compared": "different programs, matching commitments on both intact sets",
+  "equalPages": true,
+  "styleOmittedReadPassedPageRefused": true,
+  "equalAnswers": true,
+  "refusalsPerProgram": 4,
+  "changedChallengeDifferent": true,
+  "independentOperators": false,
+  "sourceOriginVerified": false,
+  "physicalOutageObserved": false,
+  "separateCustody": false,
+  "signing": false,
+  "release": false
+}

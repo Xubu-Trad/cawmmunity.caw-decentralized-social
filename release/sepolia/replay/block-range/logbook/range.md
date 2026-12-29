@@ -1,5 +1,15 @@
 # Recover a funded local name without prescribing when it changed hands
 
+[Keep the state on both sides of each funded writer transfer](TRANSFER-BOUNDARIES.md) before a fresh source goes offline. The end of a range alone cannot show what moved.
+
+[Independent Geth report and private comparison steps](RECOGNITION.md) · Local Geth 1.14.13 archive mode under Cancun worked for one reviewer. They reported repeated times and explicit zero storage entries with Anvil 1.5.1. Preserve refusals. Never alter a history to pass this profile.
+
+[Repair from two incomplete local disks](ROW-REPAIR.md) · Retain the private row order before a loss. Reassemble the original bytes offline and require the same receipt, then repeat the original reader checks.
+
+[Outside observers](WATCH.md) can now retain their own headers and four program proofs and check the next point without the old service. A [local observer can check the same planned listeners before and during both recoveries](RANGE-WINDOW.md).
+
+**Lost the original source?** [Extend a previously sealed local copy with just the missing range](EXTEND.md), or [join retained files offline](SPLICE.md).
+
 A holder can now start with ordinary responses from a compatible local archive, even if a transfer happened at a different height or the archive has only the final storage trie. The reader takes the **whole** receipt history, checks all terminal account paths and builds the book before the user picks a name. No name, search term, private receipt, outside reference or round goes to the source.
 
 This is a separate, bounded comparison. The [six-file path](custody-source.md) still requires its two storage points and the [witness process](custody-witness.md) keeps its original admission rules. This five-file program cannot issue a passing custody certificate. Neither the author nor the software can establish that a second person controlled a machine, held the data in advance or observed an outage.

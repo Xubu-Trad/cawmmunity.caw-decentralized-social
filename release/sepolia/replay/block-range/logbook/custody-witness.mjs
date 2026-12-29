@@ -11,6 +11,8 @@ import {file} from './private-files.mjs';
 import {digest,pin,distinct,session} from './custody-visit.mjs';
 import {dual,differentContext,differentArrival} from './custody-dual.mjs';
 
+import {edges,lockVisits,checkArrivals,checkResponses,visitSummary} from './transfer-visit.mjs';
+
 const stages=['lock','arm','stopped','issue','review'];
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const hash=x=>createHash('sha256').update(x).digest('hex');
@@ -19,6 +21,7 @@ const own=(value,keys)=>need(value&&typeof value==='object'&&!Array.isArray(valu
   same(Object.keys(value).sort(),keys.split(' ').sort()),'unexpected fields');
 function checkPair(x){
   need(['practice','observed'].includes(x.run)&&hex(x.revision,40)&&pin(x.context),'plan');
+  if(x.kind===edges)return checkArrivals(x);
   need(dual(x.kind)||['example-paths','trial-paths','trial-legacy-zero'].includes(x.kind),'profile');
   need(x.run==='practice'||x.kind==='trial-paths'||x.kind==='split-canonical','only ordinary trial paths');
   need(Array.isArray(x.pair)&&x.pair.length===2,'both arrivals');
@@ -37,6 +40,7 @@ function checkPair(x){
 }
 
 function checkReports(x,challenge,results){
+  if(x.kind===edges)return checkResponses(x,challenge,results);
   need(Array.isArray(results)&&results.length===2,'two reports');
   const sample=x.kind==='example-paths';
   const expected=sample?[12,8,17,1,2,2,11,12]:[170,166,29,2,2,3,dual(x.kind)?170:97,170];
@@ -130,10 +134,19 @@ export function issuedForPair(dir,issued){
     'private record and directory holders');
   return issue;
 }
+// A transfer holder must recheck the same four records as the witness
+// before answering. A challenge copied into a message cannot replace them.
+export function transferIssue(dir,issued,final=null){
+  trusted(dir,true);
+  const [lock,,,issue,review]=read(dir,final===null?4:5,final??issued);
+  need(lock.kind===edges&&hash(encoded(issue))===issued,'different witness profile or challenge');
+  return {lock,challenge:issue.challenge,reports:review?.reports};
+}
 function summary(rows){
   const [x,arm,stopped,issued,review]=rows;
   if(!review)return {privateOutput:true,stage:rows.at(-1).stage,
     nextPin:hash(encoded(rows.at(-1))),...(issued?{challenge:issued.challenge}:{})};
+  if(x.kind===edges)return visitSummary(x);
   const [blocks,views,receipts,failed,names,posts,first,last,changes]=review.reports[0].totals;
   return {scope:'WITNESS_COMPARISON_ONLY',revision:x.revision,policy:x.kind,
     witnessesClaimed:x.run==='observed',practice:x.run==='practice',
@@ -147,7 +160,7 @@ function summary(rows){
 
 // Clock injection is for deterministic tests. The command line accepts a
 // conservative uncertainty, never an asserted timestamp or a chosen challenge.
-export function witness(args,clock=Date.now){
+export function witness(args,clock=Date.now,profile=null){
   const [stage,dir,earlier,error,...parts]=args;
   need(process.platform==='linux'&&typeof dir==='string'&&dir.length<=2048,'location');
   trusted(dir,true);
@@ -159,6 +172,8 @@ export function witness(args,clock=Date.now){
   need(index>=0&&typeof error==='string'&&/^[1-9][0-9]{0,7}$/.test(error),'clock uncertainty in ms');
   need(parts.length===[10,1,1,0,2][index],'arguments');
   const rows=read(dir,index,earlier);
+  const kind=index?rows[0].kind:parts[2];
+  need(profile===edges?kind===edges:kind!==edges,'different procedure');
   if((index?rows[0].run:parts[0])==='observed'){
     const fs=statfsSync(dir);
     need(!/^\/(tmp|var\/tmp|run|dev\/shm)(\/|$)/.test(dir)&&
@@ -169,8 +184,9 @@ export function witness(args,clock=Date.now){
   const row={stage,at:0,error:Number(error),previous:index?earlier:null};
   if(index===0){
     const [run,revision,kind,id,fp,a,b,seal,left,right]=parts;
-    const context=dual(kind)?differentContext(revision,kind,id,fp,a,b):session(revision,kind,id,fp,a,b,seal);
     const pair=[decode(left),decode(right)];
+    const context=kind===edges?lockVisits(run,revision,id,fp,a,b,seal,pair):
+      dual(kind)?differentContext(revision,kind,id,fp,a,b):session(revision,kind,id,fp,a,b,seal);
     if(dual(kind)){
       need(seal===context,'holder plan');
       for(const [i,p] of pair.entries()){
