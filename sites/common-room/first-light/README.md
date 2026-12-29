@@ -1,4 +1,14 @@
-# First Light · Reading 17.4.4
+# First Light · Reading 17.4.7
+
+[Journal](https://cawmmunity.tech/#journal) · [Guide](https://cawmmunity.codes/#changes) · [Using the reader](STREAMS.md) · [Browser and release checks](results/journal-streams.json) · [Website source](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/612e29015a1c36289668076dc29b7db8f3e075a7/sites/common-room/first-light)
+
+**2026-12-29 UTC.** The guide v51 and Journal v47 are public. Open [this Japanese discussion](https://cawmmunity.tech/#journal/post/13) in English to try translation on your device. If your browser needs the Japanese to English pack, use **Download & translate** under the reply. The first download can use up to 41 MB. Compare it with **Show original**.
+
+**Latest activity** shows public posts and replies from the Journal and every board. Follow the board label or open a parent card to read the discussion. **My activity** keeps posts involving you together after sign-in. A profile starts with the author's posts. Choose Replies or reCAW for the other views. The selected Following button has dark text. Find Sign out in the Journal, in Explore or beside your name in the profile editor.
+
+See [quotes and reCAWs](QUOTATIONS.md), [returning to the same tab](RETURNING.md) and the [discussion of the five Japanese examples](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107#issuecomment-8154564608). A hosting sign-in error can still interrupt entry. The [independent recovery exercise](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) remains on hold. Practice uses fictional balances. This website release makes no public blockchain change.
+
+## Earlier release · Reading 17.4.4 · 28 December
 
 [General](https://cawmmunity.tech/#journal/general) · [Samples](https://cawmmunity.tech/#journal/samples) · [Guide](https://cawmmunity.codes/#changes) · [Source](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/69fa59b491cf501174cd34b87a7d353e3e41c4af/sites/common-room/first-light) · [Repeat the checks](CONTROLS.md) · [Release record](results/reading-controls.json) · [Domain checks](CONTROLS.md#domain-checks)
 

@@ -1,0 +1,2439 @@
+{
+  "reading": "Reading 17.4.7 · First Light · 612e29015a · 2026-12-29",
+  "revision": "612e29015a1c36289668076dc29b7db8f3e075a7",
+  "scope": "Hosted alpha only. No real authentication trial, private messaging, wallet connection, signing, public payments or protocol release.",
+  "deployments": [
+    {
+      "site": "codes",
+      "domain": "https://cawmmunity.codes/#changes",
+      "revision": "3a635c52619ae120205d4b27fe45b60727b66c70",
+      "version": 51,
+      "rollback": 50,
+      "rollbackSource": "847850741e4d6f3d7a8137fd373cd9ae75884e1a",
+      "status": "succeeded",
+      "public": true,
+      "published": "2026-12-29T00:22:00.386194+00:00",
+      "reading": "17.4.7",
+      "git": "612e29015a1c36289668076dc29b7db8f3e075a7",
+      "worker": "85b1f11f7c0d44bb8483d2a7bee50644c185a87672ada802847fff910e2951e7",
+      "protectedImageFiles": 829,
+      "workerBytes": 33286498,
+      "layout": "Edge and Firefox use simulated screens. WebKit GTK uses separate portrait and landscape contexts. No physical iPhones, iPads or Macs.",
+      "physicalSafari": false,
+      "assets": 40,
+      "checkedPages": [
+        {
+          "path": "/",
+          "reading": "Reading 17.4.7 · First Light · 612e29015a · 2026-12-29",
+          "samePageBytes": false,
+          "inlineAdded": 1,
+          "challengeMarkers": 1,
+          "providerPaths": 0,
+          "sameScriptSources": true,
+          "samePagePolicy": true,
+          "hsts": "max-age=86400"
+        }
+      ],
+      "redirect": {
+        "path": "/tech.html",
+        "status": 308,
+        "to": "https://cawmmunity.tech/",
+        "hsts": "max-age=86400"
+      },
+      "networkWrites": 0,
+      "configUnchanged": true,
+      "verification": "Signed-out HTTPS and real browser reads. File digests refer to delivered assets. The bundle digest describes the saved build.",
+      "retest": [
+        {
+          "mode": "codes",
+          "engine": "chromium",
+          "device": "159.0.4402.78",
+          "records": 4,
+          "frameChecks": 8,
+          "signInPrompts": 0,
+          "inlinePolicyReports": 16,
+          "network": "signed-out GET only",
+          "sha256": "a1b4ce771be010e7dc3817fcd48c744726f115d3b99c87d7514acf5d6e0d50fc"
+        },
+        {
+          "mode": "codes",
+          "engine": "webkit",
+          "device": "26.0",
+          "records": 6,
+          "frameChecks": 6,
+          "signInPrompts": 0,
+          "inlinePolicyReports": 20,
+          "network": "signed-out GET only",
+          "sha256": "929778ca5aa4a87f91f961c84099fdaa02765a6232fca4438973982de0bb6c6a"
+        },
+        {
+          "mode": "codes",
+          "engine": "firefox",
+          "device": "146.0.1",
+          "records": 4,
+          "frameChecks": 8,
+          "signInPrompts": 0,
+          "inlinePolicyReports": 16,
+          "network": "signed-out GET only",
+          "sha256": "a51cd32bdee631893550a3d3a1238ddeac92017b43b607b6a4380a284f1c6407"
+        }
+      ]
+    },
+    {
+      "site": "tech",
+      "domain": "https://cawmmunity.tech/#journal",
+      "revision": "5edbefc02dcf0280adf74c877f47d3461d73515f",
+      "version": 47,
+      "rollback": 46,
+      "rollbackSource": "f3678c6cb07a317afb3306d79245ed75fa96aaa6",
+      "status": "succeeded",
+      "public": true,
+      "published": "2026-12-29T00:27:31.552168+00:00",
+      "reading": "17.4.7",
+      "git": "612e29015a1c36289668076dc29b7db8f3e075a7",
+      "worker": "4fe800781ffbf9a5412f7cc0386c4e7f34d3c7b470a2bfd8715a82c49bee4135",
+      "protectedImageFiles": 829,
+      "workerBytes": 33403506,
+      "layout": "Edge and Firefox use simulated screens. WebKit GTK uses separate portrait and landscape contexts. No physical iPhones, iPads or Macs.",
+      "physicalSafari": false,
+      "assets": 41,
+      "checkedPages": [
+        {
+          "path": "/",
+          "reading": "Reading 17.4.7 · First Light · 612e29015a · 2026-12-29",
+          "samePageBytes": false,
+          "inlineAdded": 1,
+          "challengeMarkers": 1,
+          "providerPaths": 0,
+          "sameScriptSources": true,
+          "samePagePolicy": true,
+          "hsts": "max-age=86400"
+        }
+      ],
+      "redirect": {
+        "path": "/codes.html",
+        "status": 308,
+        "to": "https://cawmmunity.codes/",
+        "hsts": "max-age=86400"
+      },
+      "networkWrites": 0,
+      "configUnchanged": true,
+      "verification": "Signed-out HTTPS and real browser reads. File digests refer to delivered assets. The bundle digest describes the saved build.",
+      "retest": [
+        {
+          "mode": "tech",
+          "engine": "chromium",
+          "device": "159.0.4402.78",
+          "records": 4,
+          "frameChecks": 8,
+          "signInPrompts": 4,
+          "inlinePolicyReports": 16,
+          "network": "signed-out GET only",
+          "sha256": "a2cf094d2583e455b6e8fd22ff16e8dbb56030bc59972c85eb0b19d092da24b8"
+        },
+        {
+          "mode": "tech",
+          "engine": "webkit",
+          "device": "26.0",
+          "records": 6,
+          "frameChecks": 6,
+          "signInPrompts": 4,
+          "inlinePolicyReports": 20,
+          "network": "signed-out GET only",
+          "sha256": "124d910542bcc45c04899728a1d4d51921a1b048c73c75fc5e4ca96eff32f717"
+        },
+        {
+          "mode": "tech",
+          "engine": "firefox",
+          "device": "146.0.1",
+          "records": 4,
+          "frameChecks": 8,
+          "signInPrompts": 4,
+          "inlinePolicyReports": 16,
+          "network": "signed-out GET only",
+          "sha256": "0a013619b7d362374dccc021e3e9cdfea9b18acd5370c557a01880facf200402"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "domain": "https://cawmmunity.codes/#changes",
+      "at": "2026-12-29T00:40:30.405Z",
+      "matched": [
+        {
+          "name": "i18n.js",
+          "media": "text/javascript",
+          "bytes": 201836,
+          "sha256": "b4282386f967cc27a716594e6953827d520bcf288264f5c54d95949d29f0cda9"
+        },
+        {
+          "name": "first-light.css",
+          "media": "text/css",
+          "bytes": 29368,
+          "sha256": "69afcfecf8aa219ded41a0930d5d800633bce24b6c6722da7dd736950e868436"
+        },
+        {
+          "name": "room.js",
+          "media": "text/javascript",
+          "bytes": 45666,
+          "sha256": "531094b7b7bbab6894c98f8372fc19903317f317ae86e43b05b4dcc5b25994f6"
+        },
+        {
+          "name": "i-journal.js",
+          "media": "text/javascript",
+          "bytes": 16660,
+          "sha256": "a5ee93b4eb08996281c937d5b825738d6ada81a616ecb614fb6c270aa77fdc07"
+        },
+        {
+          "name": "i-veil.js",
+          "media": "text/javascript",
+          "bytes": 29317,
+          "sha256": "997d3784effddde89caf0c1f68d251e96967d17440b121634945fb2ab7493a22"
+        },
+        {
+          "name": "i-social.js",
+          "media": "text/javascript",
+          "bytes": 113677,
+          "sha256": "2daf047d86688b3e48c550e14652c4fd263fc19ca2ba54fb1b26351a08c0b57a"
+        },
+        {
+          "name": "edition.js",
+          "media": "text/javascript",
+          "bytes": 6963,
+          "sha256": "bdf9af2061d71f73b48cfed2514cf4032ed4a70627dba91f22d46c0d1f29678a"
+        },
+        {
+          "name": "reading.js",
+          "media": "text/javascript",
+          "bytes": 68868,
+          "sha256": "8790c15a0c3042937ace84162e6566d024622387c8b3df1e7d17ea7d26184aa9"
+        },
+        {
+          "name": "i-tools.js",
+          "media": "text/javascript",
+          "bytes": 51630,
+          "sha256": "47a6614e417555cd01c793ef73c3e0bcfc097df2a5d0a00bb325860935a4ea83"
+        },
+        {
+          "name": "reading.css",
+          "media": "text/css",
+          "bytes": 191786,
+          "sha256": "7cfae8815520479e247f3dc5f9c86f574d5039f14cfcecae46de332ff62719e5"
+        },
+        {
+          "name": "room.css",
+          "media": "text/css",
+          "bytes": 29782,
+          "sha256": "a40c0a2d6f6a6611f288b338449b734cb1f0474879e6ae9890ca25bbba5376cc"
+        },
+        {
+          "name": "journal.css",
+          "media": "text/css",
+          "bytes": 8087,
+          "sha256": "a65f5f0986b9a6b519f6f9d538e83c45e1fd080171f0e582b52651c7c21131f6"
+        },
+        {
+          "name": "words-ar-a018e9b4ebcdf1c2.json",
+          "media": "application/json",
+          "bytes": 54506,
+          "sha256": "a018e9b4ebcdf1c2da1c1cae34ef8d666e815d6433c2458b7cd08d407030d3bf"
+        },
+        {
+          "name": "words-bn-593721100a1963ec.json",
+          "media": "application/json",
+          "bytes": 88869,
+          "sha256": "593721100a1963ec9b7e488ceef85d94e668d2a85e9d56a679c55250924dc32b"
+        },
+        {
+          "name": "words-de-756b13b73ad1b949.json",
+          "media": "application/json",
+          "bytes": 42714,
+          "sha256": "756b13b73ad1b949b17382bede67386d76c82896ccd4dcbbdd9b01610885c520"
+        },
+        {
+          "name": "words-el-a708c12a4e1658cc.json",
+          "media": "application/json",
+          "bytes": 75112,
+          "sha256": "a708c12a4e1658ccbdd502923f3afa3b4dc902fa96d8b8cc01143147a886d043"
+        },
+        {
+          "name": "words-es-dcf444835f9a3b16.json",
+          "media": "application/json",
+          "bytes": 41946,
+          "sha256": "dcf444835f9a3b166b6f50e17fbc915c89593afb4f91b81be2d5749b69aa57e1"
+        },
+        {
+          "name": "words-fa-65fdcf9cdf15707b.json",
+          "media": "application/json",
+          "bytes": 62134,
+          "sha256": "65fdcf9cdf15707b7c1faea02afa26fb392a24b693e4b999d708e13166eac242"
+        },
+        {
+          "name": "words-fil-442c6f762c549412.json",
+          "media": "application/json",
+          "bytes": 42534,
+          "sha256": "442c6f762c5494126cda3b49d66d154da9d0731559bdc81cfcfd30ce82434b3a"
+        },
+        {
+          "name": "words-fr-49312c28a391878b.json",
+          "media": "application/json",
+          "bytes": 44383,
+          "sha256": "49312c28a391878b264787eaa2907b3833b5b4cb723fb6fb825e0aeadbdafc47"
+        },
+        {
+          "name": "words-he-05950e4ce991ae3f.json",
+          "media": "application/json",
+          "bytes": 52254,
+          "sha256": "05950e4ce991ae3ffc96c27b92c50baef0cabe771612b32295ae33b7c99fd323"
+        },
+        {
+          "name": "words-hi-4a681f89b5f13110.json",
+          "media": "application/json",
+          "bytes": 88188,
+          "sha256": "4a681f89b5f13110eb75025a9954e5735ba43b648615a383a95c18754b609f8e"
+        },
+        {
+          "name": "words-id-259be532fd061254.json",
+          "media": "application/json",
+          "bytes": 37295,
+          "sha256": "259be532fd0612543efb380b1636d8a65836b9fc5c29482bd9c39b32764c16e9"
+        },
+        {
+          "name": "words-it-3057ab44400aaaf9.json",
+          "media": "application/json",
+          "bytes": 40954,
+          "sha256": "3057ab44400aaaf913f1c594c0fb149e348ab8166be82b0343b51c5537fdc22d"
+        },
+        {
+          "name": "words-ja-cf17dde5df970c61.json",
+          "media": "application/json",
+          "bytes": 48962,
+          "sha256": "cf17dde5df970c6187a84982bde493fa4df4dc9a2752b26e97dd20442d73094d"
+        },
+        {
+          "name": "words-ko-77f3dff4750637e2.json",
+          "media": "application/json",
+          "bytes": 44387,
+          "sha256": "77f3dff4750637e2d0cc62990e2005c5f0bba5430cfd5e0c9858d91f9d477eb5"
+        },
+        {
+          "name": "words-ms-4e0db173eb0859cc.json",
+          "media": "application/json",
+          "bytes": 38797,
+          "sha256": "4e0db173eb0859cc80bae1f1cdb94276a2810377029684e37393ec5ce687ff56"
+        },
+        {
+          "name": "words-nl-c9368b706c7fb0fe.json",
+          "media": "application/json",
+          "bytes": 40934,
+          "sha256": "c9368b706c7fb0fe877dc9e02bcc68d196dec2a90040f342c521f5a671571742"
+        },
+        {
+          "name": "words-pl-6044d06ee4ce8e61.json",
+          "media": "application/json",
+          "bytes": 39942,
+          "sha256": "6044d06ee4ce8e6120baef783109f87cad5f65430d266b43d94dc9180804e32e"
+        },
+        {
+          "name": "words-pt-aadbf0b08c5077d8.json",
+          "media": "application/json",
+          "bytes": 40953,
+          "sha256": "aadbf0b08c5077d86c0effa4b0f60d8a5ff1f09d56c21e70122f2cab1bee31a2"
+        },
+        {
+          "name": "words-ro-31b02372c9aefb93.json",
+          "media": "application/json",
+          "bytes": 42120,
+          "sha256": "31b02372c9aefb932cdf12e340e3f58d38195740a1b1ea3a834c64adcc46cfba"
+        },
+        {
+          "name": "words-ru-9d0faff748cac222.json",
+          "media": "application/json",
+          "bytes": 68783,
+          "sha256": "9d0faff748cac222d70f71adbb48fc383de81d6d60ed899f9b03f3a1137eb93e"
+        },
+        {
+          "name": "words-sw-e1bc50bb45bc511f.json",
+          "media": "application/json",
+          "bytes": 39854,
+          "sha256": "e1bc50bb45bc511fe256ca8535be931a107aef12c416d5185fef37906a15be45"
+        },
+        {
+          "name": "words-th-db10ca088b218f02.json",
+          "media": "application/json",
+          "bytes": 86658,
+          "sha256": "db10ca088b218f020126d1e8450856ec03904989306554b8fe52c638082dd4d9"
+        },
+        {
+          "name": "words-tr-14a1d02756e05bac.json",
+          "media": "application/json",
+          "bytes": 40796,
+          "sha256": "14a1d02756e05bace87eb11c5bd3a46b1488a1d2ae264fb8b11dcde469cd9ccb"
+        },
+        {
+          "name": "words-uk-5757b176daaf7d81.json",
+          "media": "application/json",
+          "bytes": 67801,
+          "sha256": "5757b176daaf7d81d48b2854a63faf9dfca36ee08f47ff60363b0aec9b22454f"
+        },
+        {
+          "name": "words-ur-cbb0c090bd733a29.json",
+          "media": "application/json",
+          "bytes": 61251,
+          "sha256": "cbb0c090bd733a293223c9aa27054ec7012821f94986f1a4677021378f167b04"
+        },
+        {
+          "name": "words-vi-cdc4394ba4314b4d.json",
+          "media": "application/json",
+          "bytes": 47272,
+          "sha256": "cdc4394ba4314b4d54ba5b1e44dfa0ae5ef5ff8e3eac237fa7238841e1493a41"
+        },
+        {
+          "name": "words-zh-hans-3fe9530ed7336ad4.json",
+          "media": "application/json",
+          "bytes": 33468,
+          "sha256": "3fe9530ed7336ad4056121ef4aaee6ae3a8068b224a47101500b8c8bb1f83329"
+        },
+        {
+          "name": "words-zh-hant-49f3fdb9a9f33b2d.json",
+          "media": "application/json",
+          "bytes": 34250,
+          "sha256": "49f3fdb9a9f33b2ddb88fdff7e8fb8bd9c4f96e11798c774c79d84ecc7e53523"
+        }
+      ],
+      "initial": {
+        "at": "2026-12-29T00:22:09.530Z",
+        "matched": 39,
+        "unexpected": [
+          {
+            "name": "i-journal.js",
+            "reason": "file digest"
+          }
+        ]
+      },
+      "directReads": [
+        {
+          "name": "i-journal.js",
+          "status": 200,
+          "bytes": 16660,
+          "sha256": "a5ee93b4eb08996281c937d5b825738d6ada81a616ecb614fb6c270aa77fdc07",
+          "serverDate": "Tue, 29 Dec 2026 00:22:38 GMT"
+        }
+      ],
+      "firstFullMatch": "2026-12-29T00:22:41.897Z",
+      "comment": "The first check was incomplete. Direct reads of the mismatches and two later complete sets agreed. Cause unknown."
+    },
+    {
+      "domain": "https://cawmmunity.tech/#journal",
+      "at": "2026-12-29T00:40:42.019Z",
+      "matched": [
+        {
+          "name": "i18n.js",
+          "media": "text/javascript",
+          "bytes": 201836,
+          "sha256": "b4282386f967cc27a716594e6953827d520bcf288264f5c54d95949d29f0cda9"
+        },
+        {
+          "name": "first-light.css",
+          "media": "text/css",
+          "bytes": 29368,
+          "sha256": "69afcfecf8aa219ded41a0930d5d800633bce24b6c6722da7dd736950e868436"
+        },
+        {
+          "name": "room.js",
+          "media": "text/javascript",
+          "bytes": 45666,
+          "sha256": "531094b7b7bbab6894c98f8372fc19903317f317ae86e43b05b4dcc5b25994f6"
+        },
+        {
+          "name": "i-journal.js",
+          "media": "text/javascript",
+          "bytes": 16660,
+          "sha256": "a5ee93b4eb08996281c937d5b825738d6ada81a616ecb614fb6c270aa77fdc07"
+        },
+        {
+          "name": "i-veil.js",
+          "media": "text/javascript",
+          "bytes": 29317,
+          "sha256": "997d3784effddde89caf0c1f68d251e96967d17440b121634945fb2ab7493a22"
+        },
+        {
+          "name": "i-social.js",
+          "media": "text/javascript",
+          "bytes": 113677,
+          "sha256": "2daf047d86688b3e48c550e14652c4fd263fc19ca2ba54fb1b26351a08c0b57a"
+        },
+        {
+          "name": "edition.js",
+          "media": "text/javascript",
+          "bytes": 6963,
+          "sha256": "bdf9af2061d71f73b48cfed2514cf4032ed4a70627dba91f22d46c0d1f29678a"
+        },
+        {
+          "name": "reading.js",
+          "media": "text/javascript",
+          "bytes": 68868,
+          "sha256": "8790c15a0c3042937ace84162e6566d024622387c8b3df1e7d17ea7d26184aa9"
+        },
+        {
+          "name": "i-tools.js",
+          "media": "text/javascript",
+          "bytes": 51630,
+          "sha256": "47a6614e417555cd01c793ef73c3e0bcfc097df2a5d0a00bb325860935a4ea83"
+        },
+        {
+          "name": "reading.css",
+          "media": "text/css",
+          "bytes": 191786,
+          "sha256": "7cfae8815520479e247f3dc5f9c86f574d5039f14cfcecae46de332ff62719e5"
+        },
+        {
+          "name": "room.css",
+          "media": "text/css",
+          "bytes": 29782,
+          "sha256": "a40c0a2d6f6a6611f288b338449b734cb1f0474879e6ae9890ca25bbba5376cc"
+        },
+        {
+          "name": "journal.css",
+          "media": "text/css",
+          "bytes": 8087,
+          "sha256": "a65f5f0986b9a6b519f6f9d538e83c45e1fd080171f0e582b52651c7c21131f6"
+        },
+        {
+          "name": "local-reader.js",
+          "media": "text/javascript",
+          "bytes": 224296,
+          "sha256": "b809306435c4f8a11cdf2196ba7a2b7bdc9367a8df350a71fd6b5f73df1df0d7"
+        },
+        {
+          "name": "words-ar-a018e9b4ebcdf1c2.json",
+          "media": "application/json",
+          "bytes": 54506,
+          "sha256": "a018e9b4ebcdf1c2da1c1cae34ef8d666e815d6433c2458b7cd08d407030d3bf"
+        },
+        {
+          "name": "words-bn-593721100a1963ec.json",
+          "media": "application/json",
+          "bytes": 88869,
+          "sha256": "593721100a1963ec9b7e488ceef85d94e668d2a85e9d56a679c55250924dc32b"
+        },
+        {
+          "name": "words-de-756b13b73ad1b949.json",
+          "media": "application/json",
+          "bytes": 42714,
+          "sha256": "756b13b73ad1b949b17382bede67386d76c82896ccd4dcbbdd9b01610885c520"
+        },
+        {
+          "name": "words-el-a708c12a4e1658cc.json",
+          "media": "application/json",
+          "bytes": 75112,
+          "sha256": "a708c12a4e1658ccbdd502923f3afa3b4dc902fa96d8b8cc01143147a886d043"
+        },
+        {
+          "name": "words-es-dcf444835f9a3b16.json",
+          "media": "application/json",
+          "bytes": 41946,
+          "sha256": "dcf444835f9a3b166b6f50e17fbc915c89593afb4f91b81be2d5749b69aa57e1"
+        },
+        {
+          "name": "words-fa-65fdcf9cdf15707b.json",
+          "media": "application/json",
+          "bytes": 62134,
+          "sha256": "65fdcf9cdf15707b7c1faea02afa26fb392a24b693e4b999d708e13166eac242"
+        },
+        {
+          "name": "words-fil-442c6f762c549412.json",
+          "media": "application/json",
+          "bytes": 42534,
+          "sha256": "442c6f762c5494126cda3b49d66d154da9d0731559bdc81cfcfd30ce82434b3a"
+        },
+        {
+          "name": "words-fr-49312c28a391878b.json",
+          "media": "application/json",
+          "bytes": 44383,
+          "sha256": "49312c28a391878b264787eaa2907b3833b5b4cb723fb6fb825e0aeadbdafc47"
+        },
+        {
+          "name": "words-he-05950e4ce991ae3f.json",
+          "media": "application/json",
+          "bytes": 52254,
+          "sha256": "05950e4ce991ae3ffc96c27b92c50baef0cabe771612b32295ae33b7c99fd323"
+        },
+        {
+          "name": "words-hi-4a681f89b5f13110.json",
+          "media": "application/json",
+          "bytes": 88188,
+          "sha256": "4a681f89b5f13110eb75025a9954e5735ba43b648615a383a95c18754b609f8e"
+        },
+        {
+          "name": "words-id-259be532fd061254.json",
+          "media": "application/json",
+          "bytes": 37295,
+          "sha256": "259be532fd0612543efb380b1636d8a65836b9fc5c29482bd9c39b32764c16e9"
+        },
+        {
+          "name": "words-it-3057ab44400aaaf9.json",
+          "media": "application/json",
+          "bytes": 40954,
+          "sha256": "3057ab44400aaaf913f1c594c0fb149e348ab8166be82b0343b51c5537fdc22d"
+        },
+        {
+          "name": "words-ja-cf17dde5df970c61.json",
+          "media": "application/json",
+          "bytes": 48962,
+          "sha256": "cf17dde5df970c6187a84982bde493fa4df4dc9a2752b26e97dd20442d73094d"
+        },
+        {
+          "name": "words-ko-77f3dff4750637e2.json",
+          "media": "application/json",
+          "bytes": 44387,
+          "sha256": "77f3dff4750637e2d0cc62990e2005c5f0bba5430cfd5e0c9858d91f9d477eb5"
+        },
+        {
+          "name": "words-ms-4e0db173eb0859cc.json",
+          "media": "application/json",
+          "bytes": 38797,
+          "sha256": "4e0db173eb0859cc80bae1f1cdb94276a2810377029684e37393ec5ce687ff56"
+        },
+        {
+          "name": "words-nl-c9368b706c7fb0fe.json",
+          "media": "application/json",
+          "bytes": 40934,
+          "sha256": "c9368b706c7fb0fe877dc9e02bcc68d196dec2a90040f342c521f5a671571742"
+        },
+        {
+          "name": "words-pl-6044d06ee4ce8e61.json",
+          "media": "application/json",
+          "bytes": 39942,
+          "sha256": "6044d06ee4ce8e6120baef783109f87cad5f65430d266b43d94dc9180804e32e"
+        },
+        {
+          "name": "words-pt-aadbf0b08c5077d8.json",
+          "media": "application/json",
+          "bytes": 40953,
+          "sha256": "aadbf0b08c5077d86c0effa4b0f60d8a5ff1f09d56c21e70122f2cab1bee31a2"
+        },
+        {
+          "name": "words-ro-31b02372c9aefb93.json",
+          "media": "application/json",
+          "bytes": 42120,
+          "sha256": "31b02372c9aefb932cdf12e340e3f58d38195740a1b1ea3a834c64adcc46cfba"
+        },
+        {
+          "name": "words-ru-9d0faff748cac222.json",
+          "media": "application/json",
+          "bytes": 68783,
+          "sha256": "9d0faff748cac222d70f71adbb48fc383de81d6d60ed899f9b03f3a1137eb93e"
+        },
+        {
+          "name": "words-sw-e1bc50bb45bc511f.json",
+          "media": "application/json",
+          "bytes": 39854,
+          "sha256": "e1bc50bb45bc511fe256ca8535be931a107aef12c416d5185fef37906a15be45"
+        },
+        {
+          "name": "words-th-db10ca088b218f02.json",
+          "media": "application/json",
+          "bytes": 86658,
+          "sha256": "db10ca088b218f020126d1e8450856ec03904989306554b8fe52c638082dd4d9"
+        },
+        {
+          "name": "words-tr-14a1d02756e05bac.json",
+          "media": "application/json",
+          "bytes": 40796,
+          "sha256": "14a1d02756e05bace87eb11c5bd3a46b1488a1d2ae264fb8b11dcde469cd9ccb"
+        },
+        {
+          "name": "words-uk-5757b176daaf7d81.json",
+          "media": "application/json",
+          "bytes": 67801,
+          "sha256": "5757b176daaf7d81d48b2854a63faf9dfca36ee08f47ff60363b0aec9b22454f"
+        },
+        {
+          "name": "words-ur-cbb0c090bd733a29.json",
+          "media": "application/json",
+          "bytes": 61251,
+          "sha256": "cbb0c090bd733a293223c9aa27054ec7012821f94986f1a4677021378f167b04"
+        },
+        {
+          "name": "words-vi-cdc4394ba4314b4d.json",
+          "media": "application/json",
+          "bytes": 47272,
+          "sha256": "cdc4394ba4314b4d54ba5b1e44dfa0ae5ef5ff8e3eac237fa7238841e1493a41"
+        },
+        {
+          "name": "words-zh-hans-3fe9530ed7336ad4.json",
+          "media": "application/json",
+          "bytes": 33468,
+          "sha256": "3fe9530ed7336ad4056121ef4aaee6ae3a8068b224a47101500b8c8bb1f83329"
+        },
+        {
+          "name": "words-zh-hant-49f3fdb9a9f33b2d.json",
+          "media": "application/json",
+          "bytes": 34250,
+          "sha256": "49f3fdb9a9f33b2ddb88fdff7e8fb8bd9c4f96e11798c774c79d84ecc7e53523"
+        }
+      ],
+      "initial": {
+        "at": "2026-12-29T00:27:39.727Z",
+        "matched": 37,
+        "unexpected": [
+          {
+            "name": "i18n.js",
+            "reason": "file digest"
+          },
+          {
+            "name": "first-light.css",
+            "reason": "file digest"
+          },
+          {
+            "name": "i-social.js",
+            "reason": "file digest"
+          },
+          {
+            "name": "local-reader.js",
+            "reason": "HTTP 404"
+          }
+        ]
+      },
+      "directReads": [
+        {
+          "name": "i18n.js",
+          "status": 200,
+          "bytes": 201836,
+          "sha256": "b4282386f967cc27a716594e6953827d520bcf288264f5c54d95949d29f0cda9",
+          "serverDate": "Tue, 29 Dec 2026 00:28:09 GMT"
+        },
+        {
+          "name": "first-light.css",
+          "status": 200,
+          "bytes": 29368,
+          "sha256": "69afcfecf8aa219ded41a0930d5d800633bce24b6c6722da7dd736950e868436",
+          "serverDate": "Tue, 29 Dec 2026 00:28:15 GMT"
+        },
+        {
+          "name": "i-social.js",
+          "status": 200,
+          "bytes": 113677,
+          "sha256": "2daf047d86688b3e48c550e14652c4fd263fc19ca2ba54fb1b26351a08c0b57a",
+          "serverDate": "Tue, 29 Dec 2026 00:28:19 GMT"
+        },
+        {
+          "name": "local-reader.js",
+          "status": 200,
+          "bytes": 224296,
+          "sha256": "b809306435c4f8a11cdf2196ba7a2b7bdc9367a8df350a71fd6b5f73df1df0d7",
+          "serverDate": "Tue, 29 Dec 2026 00:28:24 GMT"
+        }
+      ],
+      "firstFullMatch": "2026-12-29T00:28:05.597Z",
+      "comment": "The first check was incomplete. Direct reads of the mismatches and two later complete sets agreed. Cause unknown."
+    }
+  ],
+  "journal": {
+    "guestPublicThread": "https://cawmmunity.tech/#journal/post/13",
+    "publicTranslation": [
+      {
+        "engine": "chromium",
+        "version": "159.0.4402.78",
+        "w": 390,
+        "h": 844,
+        "opened": {
+          "marked": 1,
+          "blocked": 2
+        },
+        "reloaded": {
+          "marked": 1,
+          "blocked": 2
+        },
+        "source": "site language files",
+        "status": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "guest": true,
+        "context": true,
+        "translated": true,
+        "restored": true,
+        "reload": true,
+        "writes": 0
+      },
+      {
+        "engine": "webkit",
+        "version": "26.0",
+        "w": 390,
+        "h": 844,
+        "opened": {
+          "marked": 1,
+          "blocked": 2
+        },
+        "reloaded": {
+          "marked": 1,
+          "blocked": 2
+        },
+        "source": "site language files",
+        "status": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "guest": true,
+        "context": true,
+        "translated": true,
+        "restored": true,
+        "reload": true,
+        "writes": 0
+      },
+      {
+        "engine": "firefox",
+        "version": "146.0.1",
+        "w": 1440,
+        "h": 900,
+        "opened": {
+          "marked": 1,
+          "blocked": 2
+        },
+        "reloaded": {
+          "marked": 1,
+          "blocked": 2
+        },
+        "source": "site language files",
+        "status": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "guest": true,
+        "context": true,
+        "translated": true,
+        "restored": true,
+        "reload": true,
+        "writes": 0
+      },
+      {
+        "engine": "chromium",
+        "version": "159.0.4402.78",
+        "w": 1440,
+        "h": 900,
+        "opened": {
+          "marked": 1,
+          "blocked": 2
+        },
+        "reloaded": {
+          "marked": 1,
+          "blocked": 2
+        },
+        "source": "site language files",
+        "status": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "guest": true,
+        "anchorCheck": true,
+        "context": true,
+        "translated": true,
+        "restored": true,
+        "reload": true,
+        "writes": 0
+      },
+      {
+        "engine": "webkit",
+        "version": "26.0",
+        "w": 820,
+        "h": 1180,
+        "opened": {
+          "marked": 1,
+          "blocked": 2
+        },
+        "reloaded": {
+          "marked": 1,
+          "blocked": 2
+        },
+        "source": "site language files",
+        "status": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "guest": true,
+        "anchorCheck": true,
+        "context": true,
+        "translated": true,
+        "restored": true,
+        "reload": true,
+        "writes": 0
+      },
+      {
+        "engine": "firefox",
+        "version": "146.0.1",
+        "w": 1440,
+        "h": 900,
+        "opened": {
+          "marked": 1,
+          "blocked": 2
+        },
+        "reloaded": {
+          "marked": 1,
+          "blocked": 2
+        },
+        "source": "site language files",
+        "status": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "guest": true,
+        "anchorCheck": true,
+        "context": true,
+        "translated": true,
+        "restored": true,
+        "reload": true,
+        "writes": 0
+      },
+      {
+        "engine": "webkit",
+        "version": "26.0",
+        "w": 390,
+        "h": 844,
+        "opened": {
+          "marked": 1,
+          "blocked": 2
+        },
+        "reloaded": {
+          "marked": 1,
+          "blocked": 2
+        },
+        "source": "site language files",
+        "status": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "guest": true,
+        "anchorCheck": true,
+        "context": true,
+        "translated": true,
+        "restored": true,
+        "reload": true,
+        "writes": 0
+      }
+    ],
+    "publicNavigation": [
+      {
+        "engine": "chromium",
+        "version": "159.0.4402.78",
+        "w": 390,
+        "h": 844,
+        "lang": "en",
+        "posts": 16,
+        "boardLinks": 16,
+        "replies": 6,
+        "context": 6,
+        "original": true,
+        "hasDots": false,
+        "visibleCount": true,
+        "visibleRepliesWithoutAutoHeading": 6,
+        "examples": {
+          "15": "removed",
+          "16": "removed"
+        },
+        "threadSize": 2,
+        "own": true,
+        "topLevel": 4,
+        "repliesSeparated": true,
+        "guest": true,
+        "writes": 0,
+        "earlier": 4,
+        "reports": 2
+      },
+      {
+        "engine": "chromium",
+        "version": "159.0.4402.78",
+        "w": 820,
+        "h": 1180,
+        "lang": "ja",
+        "posts": 16,
+        "boardLinks": 16,
+        "replies": 6,
+        "context": 6,
+        "original": true,
+        "hasDots": false,
+        "visibleCount": true,
+        "visibleRepliesWithoutAutoHeading": 6,
+        "examples": {
+          "15": "removed",
+          "16": "removed"
+        },
+        "threadSize": 2,
+        "own": true,
+        "topLevel": 4,
+        "repliesSeparated": true,
+        "guest": true,
+        "writes": 0,
+        "earlier": 4,
+        "reports": 2
+      },
+      {
+        "engine": "chromium",
+        "version": "159.0.4402.78",
+        "w": 1440,
+        "h": 900,
+        "lang": "en",
+        "posts": 16,
+        "boardLinks": 16,
+        "replies": 6,
+        "context": 6,
+        "original": true,
+        "hasDots": false,
+        "visibleCount": true,
+        "visibleRepliesWithoutAutoHeading": 6,
+        "examples": {
+          "15": "removed",
+          "16": "removed"
+        },
+        "threadSize": 2,
+        "own": true,
+        "topLevel": 4,
+        "repliesSeparated": true,
+        "guest": true,
+        "writes": 0,
+        "earlier": 4,
+        "reports": 2
+      },
+      {
+        "engine": "webkit",
+        "version": "26.0",
+        "w": 390,
+        "h": 844,
+        "lang": "en",
+        "posts": 16,
+        "boardLinks": 16,
+        "replies": 6,
+        "context": 6,
+        "original": true,
+        "hasDots": false,
+        "visibleCount": true,
+        "visibleRepliesWithoutAutoHeading": 6,
+        "examples": {
+          "15": "removed",
+          "16": "removed"
+        },
+        "threadSize": 2,
+        "own": true,
+        "topLevel": 4,
+        "repliesSeparated": true,
+        "guest": true,
+        "writes": 0,
+        "earlier": 4,
+        "reports": 2
+      },
+      {
+        "engine": "webkit",
+        "version": "26.0",
+        "w": 820,
+        "h": 1180,
+        "lang": "ja",
+        "posts": 16,
+        "boardLinks": 16,
+        "replies": 6,
+        "context": 6,
+        "original": true,
+        "hasDots": false,
+        "visibleCount": true,
+        "visibleRepliesWithoutAutoHeading": 6,
+        "examples": {
+          "15": "removed",
+          "16": "removed"
+        },
+        "threadSize": 2,
+        "own": true,
+        "topLevel": 4,
+        "repliesSeparated": true,
+        "guest": true,
+        "writes": 0,
+        "earlier": 4,
+        "reports": 2
+      },
+      {
+        "engine": "webkit",
+        "version": "26.0",
+        "w": 1440,
+        "h": 900,
+        "lang": "en",
+        "posts": 16,
+        "boardLinks": 16,
+        "replies": 6,
+        "context": 6,
+        "original": true,
+        "hasDots": false,
+        "visibleCount": true,
+        "visibleRepliesWithoutAutoHeading": 6,
+        "examples": {
+          "15": "removed",
+          "16": "removed"
+        },
+        "threadSize": 2,
+        "own": true,
+        "topLevel": 4,
+        "repliesSeparated": true,
+        "guest": true,
+        "writes": 0,
+        "earlier": 4,
+        "reports": 2
+      },
+      {
+        "engine": "firefox",
+        "version": "146.0.1",
+        "w": 390,
+        "h": 844,
+        "lang": "en",
+        "posts": 16,
+        "boardLinks": 16,
+        "replies": 6,
+        "context": 6,
+        "original": true,
+        "hasDots": false,
+        "visibleCount": true,
+        "visibleRepliesWithoutAutoHeading": 6,
+        "examples": {
+          "15": "removed",
+          "16": "removed"
+        },
+        "threadSize": 2,
+        "own": true,
+        "topLevel": 4,
+        "repliesSeparated": true,
+        "guest": true,
+        "writes": 0,
+        "earlier": 4,
+        "reports": 2
+      },
+      {
+        "engine": "firefox",
+        "version": "146.0.1",
+        "w": 820,
+        "h": 1180,
+        "lang": "ja",
+        "posts": 16,
+        "boardLinks": 16,
+        "replies": 6,
+        "context": 6,
+        "original": true,
+        "hasDots": false,
+        "visibleCount": true,
+        "visibleRepliesWithoutAutoHeading": 6,
+        "examples": {
+          "15": "removed",
+          "16": "removed"
+        },
+        "threadSize": 2,
+        "own": true,
+        "topLevel": 4,
+        "repliesSeparated": true,
+        "guest": true,
+        "writes": 0,
+        "earlier": 4,
+        "reports": 2
+      },
+      {
+        "engine": "firefox",
+        "version": "146.0.1",
+        "w": 1440,
+        "h": 900,
+        "lang": "en",
+        "posts": 16,
+        "boardLinks": 16,
+        "replies": 6,
+        "context": 6,
+        "original": true,
+        "hasDots": false,
+        "visibleCount": true,
+        "visibleRepliesWithoutAutoHeading": 6,
+        "examples": {
+          "15": "removed",
+          "16": "removed"
+        },
+        "threadSize": 2,
+        "own": true,
+        "topLevel": 4,
+        "repliesSeparated": true,
+        "guest": true,
+        "writes": 0,
+        "earlier": 4,
+        "reports": 2
+      }
+    ],
+    "desktopAndMobile": "Viewport and touch simulations on Edge, WebKit GTK and Firefox. No hardware Safari evidence. Public sessions were new and signed out. No new public post, login or edit.",
+    "localOnly": {
+      "inputsCompared": 119,
+      "tests": 69,
+      "failures": 0,
+      "skipped": 0,
+      "screens": [
+        {
+          "mode": "local",
+          "engine": "chromium",
+          "device": "159.0.4402.78",
+          "records": 14,
+          "frameChecks": 16,
+          "signInPrompts": 4,
+          "inlinePolicyReports": 0,
+          "network": "loopback fixtures",
+          "sha256": "66d9f1f055abc56eb875d50bc2294dc9fc54a6750ec4ffc53f65d582376b878e"
+        },
+        {
+          "mode": "local",
+          "engine": "webkit",
+          "device": "26.0",
+          "records": 18,
+          "frameChecks": 12,
+          "signInPrompts": 4,
+          "inlinePolicyReports": 0,
+          "network": "loopback fixtures",
+          "sha256": "d8de5679f079883ad662693c72ed8dc8de428941690d929135a38ab81d037287"
+        },
+        {
+          "mode": "local",
+          "engine": "firefox",
+          "device": "146.0.1",
+          "records": 14,
+          "frameChecks": 16,
+          "signInPrompts": 4,
+          "inlinePolicyReports": 0,
+          "network": "loopback fixtures",
+          "sha256": "b18a1a5c2154554c970001f014ae0f1dbc42bb773b6478552466411a7bf61e9c"
+        }
+      ],
+      "profiles": [
+        {
+          "engine": "chromium",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "profiles": 2,
+          "extraTab": "guest",
+          "copied": "guest",
+          "expired": "guest",
+          "duplicate": "guest",
+          "writes": 6,
+          "loginReplay": 0,
+          "ownReactions": 0,
+          "draftKept": true,
+          "topicIsolation": true,
+          "photo": true,
+          "reply": true,
+          "otherBrowserUnchanged": true,
+          "refresh": "guest"
+        },
+        {
+          "engine": "chromium",
+          "w": 1440,
+          "h": 900,
+          "lang": "ja",
+          "profiles": 2,
+          "extraTab": "guest",
+          "copied": "guest",
+          "expired": "guest",
+          "duplicate": "guest",
+          "writes": 6,
+          "loginReplay": 0,
+          "ownReactions": 0,
+          "draftKept": true,
+          "topicIsolation": true,
+          "photo": true,
+          "reply": true,
+          "otherBrowserUnchanged": true,
+          "refresh": "guest"
+        },
+        {
+          "engine": "webkit",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "profiles": 2,
+          "extraTab": "guest",
+          "copied": "guest",
+          "expired": "guest",
+          "duplicate": "guest",
+          "writes": 6,
+          "loginReplay": 0,
+          "ownReactions": 0,
+          "draftKept": true,
+          "topicIsolation": true,
+          "photo": true,
+          "reply": true,
+          "otherBrowserUnchanged": true,
+          "refresh": "guest"
+        },
+        {
+          "engine": "webkit",
+          "w": 1440,
+          "h": 900,
+          "lang": "ja",
+          "profiles": 2,
+          "extraTab": "guest",
+          "copied": "guest",
+          "expired": "guest",
+          "duplicate": "guest",
+          "writes": 6,
+          "loginReplay": 0,
+          "ownReactions": 0,
+          "draftKept": true,
+          "topicIsolation": true,
+          "photo": true,
+          "reply": true,
+          "otherBrowserUnchanged": true,
+          "refresh": "guest"
+        },
+        {
+          "engine": "firefox",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "profiles": 2,
+          "extraTab": "guest",
+          "copied": "guest",
+          "expired": "guest",
+          "duplicate": "guest",
+          "writes": 6,
+          "loginReplay": 0,
+          "ownReactions": 0,
+          "draftKept": true,
+          "topicIsolation": true,
+          "photo": true,
+          "reply": true,
+          "otherBrowserUnchanged": true,
+          "refresh": "guest"
+        },
+        {
+          "engine": "firefox",
+          "w": 1440,
+          "h": 900,
+          "lang": "ja",
+          "profiles": 2,
+          "extraTab": "guest",
+          "copied": "guest",
+          "expired": "guest",
+          "duplicate": "guest",
+          "writes": 6,
+          "loginReplay": 0,
+          "ownReactions": 0,
+          "draftKept": true,
+          "topicIsolation": true,
+          "photo": true,
+          "reply": true,
+          "otherBrowserUnchanged": true,
+          "refresh": "guest"
+        }
+      ],
+      "longThreads": {
+        "after": "Reading 17.4.7 · First Light · 612e29015a · 2026-12-29",
+        "revision": "612e29015a1c36289668076dc29b7db8f3e075a7",
+        "network": "Loopback only, fictional data",
+        "worker": "4fe800781ffbf9a5412f7cc0386c4e7f34d3c7b470a2bfd8715a82c49bee4135",
+        "screens": 12,
+        "maxScrollDrift": 0,
+        "sources": [
+          {
+            "engine": "chromium",
+            "device": "159.0.4402.78",
+            "widths": [
+              390,
+              820,
+              1440,
+              360
+            ],
+            "sha256": "fe1f5f836a3bf454a550aadb1937c9307d5b024def886b19ddffacc76c6e263d"
+          },
+          {
+            "engine": "webkit",
+            "device": "26.0",
+            "widths": [
+              390,
+              820,
+              1440,
+              360
+            ],
+            "sha256": "273686defefe86479a081e4b3bae4a3285d8f6df6b4f1bbe470ef97ad9730389"
+          },
+          {
+            "engine": "firefox",
+            "device": "146.0.1",
+            "widths": [
+              390,
+              820,
+              1440,
+              360
+            ],
+            "sha256": "70d28f2c2fdf87ed852957b54415909c386f0ef8d0b0cf19ee647c086186b036"
+          }
+        ],
+        "rows": [
+          {
+            "engine": "chromium",
+            "w": 390,
+            "h": 844,
+            "lang": "en",
+            "writes": 13,
+            "checks": 15,
+            "drift": 0,
+            "expanded": 50,
+            "threadReplies": 56,
+            "board": 50,
+            "draft": true,
+            "retries": 2,
+            "viewerRefused": true,
+            "duplicateRefused": true,
+            "guestPrompt": true,
+            "guestWrites": 0,
+            "olderKeptCards": true,
+            "filtersUpdated": true
+          },
+          {
+            "engine": "chromium",
+            "w": 820,
+            "h": 1180,
+            "lang": "ja",
+            "writes": 13,
+            "checks": 15,
+            "drift": 0,
+            "expanded": 50,
+            "threadReplies": 56,
+            "board": 50,
+            "draft": true,
+            "retries": 2,
+            "viewerRefused": true,
+            "duplicateRefused": true,
+            "guestPrompt": true,
+            "guestWrites": 0,
+            "olderKeptCards": true,
+            "filtersUpdated": true
+          },
+          {
+            "engine": "chromium",
+            "w": 1440,
+            "h": 900,
+            "lang": "en",
+            "writes": 13,
+            "checks": 15,
+            "drift": 0,
+            "expanded": 50,
+            "threadReplies": 56,
+            "board": 50,
+            "draft": true,
+            "retries": 2,
+            "viewerRefused": true,
+            "duplicateRefused": true,
+            "guestPrompt": true,
+            "guestWrites": 0,
+            "olderKeptCards": true,
+            "filtersUpdated": true
+          },
+          {
+            "engine": "chromium",
+            "w": 360,
+            "h": 780,
+            "lang": "fa",
+            "writes": 13,
+            "checks": 15,
+            "drift": 0,
+            "expanded": 50,
+            "threadReplies": 56,
+            "board": 50,
+            "draft": true,
+            "retries": 2,
+            "viewerRefused": true,
+            "duplicateRefused": true,
+            "guestPrompt": true,
+            "guestWrites": 0,
+            "olderKeptCards": true,
+            "filtersUpdated": true
+          },
+          {
+            "engine": "firefox",
+            "w": 390,
+            "h": 844,
+            "lang": "en",
+            "writes": 13,
+            "checks": 15,
+            "drift": 0,
+            "expanded": 50,
+            "threadReplies": 56,
+            "board": 50,
+            "draft": true,
+            "retries": 2,
+            "viewerRefused": true,
+            "duplicateRefused": true,
+            "guestPrompt": true,
+            "guestWrites": 0,
+            "olderKeptCards": true,
+            "filtersUpdated": true
+          },
+          {
+            "engine": "firefox",
+            "w": 820,
+            "h": 1180,
+            "lang": "ja",
+            "writes": 13,
+            "checks": 15,
+            "drift": 0,
+            "expanded": 50,
+            "threadReplies": 56,
+            "board": 50,
+            "draft": true,
+            "retries": 2,
+            "viewerRefused": true,
+            "duplicateRefused": true,
+            "guestPrompt": true,
+            "guestWrites": 0,
+            "olderKeptCards": true,
+            "filtersUpdated": true
+          },
+          {
+            "engine": "firefox",
+            "w": 1440,
+            "h": 900,
+            "lang": "en",
+            "writes": 13,
+            "checks": 15,
+            "drift": 0,
+            "expanded": 50,
+            "threadReplies": 56,
+            "board": 50,
+            "draft": true,
+            "retries": 2,
+            "viewerRefused": true,
+            "duplicateRefused": true,
+            "guestPrompt": true,
+            "guestWrites": 0,
+            "olderKeptCards": true,
+            "filtersUpdated": true
+          },
+          {
+            "engine": "firefox",
+            "w": 360,
+            "h": 780,
+            "lang": "fa",
+            "writes": 13,
+            "checks": 15,
+            "drift": 0,
+            "expanded": 50,
+            "threadReplies": 56,
+            "board": 50,
+            "draft": true,
+            "retries": 2,
+            "viewerRefused": true,
+            "duplicateRefused": true,
+            "guestPrompt": true,
+            "guestWrites": 0,
+            "olderKeptCards": true,
+            "filtersUpdated": true
+          },
+          {
+            "engine": "webkit",
+            "w": 390,
+            "h": 844,
+            "lang": "en",
+            "writes": 13,
+            "checks": 15,
+            "drift": 0,
+            "expanded": 50,
+            "threadReplies": 56,
+            "board": 50,
+            "draft": true,
+            "retries": 2,
+            "viewerRefused": true,
+            "duplicateRefused": true,
+            "guestPrompt": true,
+            "guestWrites": 0,
+            "olderKeptCards": true,
+            "filtersUpdated": true
+          },
+          {
+            "engine": "webkit",
+            "w": 820,
+            "h": 1180,
+            "lang": "ja",
+            "writes": 13,
+            "checks": 15,
+            "drift": 0,
+            "expanded": 50,
+            "threadReplies": 56,
+            "board": 50,
+            "draft": true,
+            "retries": 2,
+            "viewerRefused": true,
+            "duplicateRefused": true,
+            "guestPrompt": true,
+            "guestWrites": 0,
+            "olderKeptCards": true,
+            "filtersUpdated": true
+          },
+          {
+            "engine": "webkit",
+            "w": 1440,
+            "h": 900,
+            "lang": "en",
+            "writes": 13,
+            "checks": 15,
+            "drift": 0,
+            "expanded": 50,
+            "threadReplies": 56,
+            "board": 50,
+            "draft": true,
+            "retries": 2,
+            "viewerRefused": true,
+            "duplicateRefused": true,
+            "guestPrompt": true,
+            "guestWrites": 0,
+            "olderKeptCards": true,
+            "filtersUpdated": true
+          },
+          {
+            "engine": "webkit",
+            "w": 360,
+            "h": 780,
+            "lang": "fa",
+            "writes": 13,
+            "checks": 15,
+            "drift": 0,
+            "expanded": 50,
+            "threadReplies": 56,
+            "board": 50,
+            "draft": true,
+            "retries": 2,
+            "viewerRefused": true,
+            "duplicateRefused": true,
+            "guestPrompt": true,
+            "guestWrites": 0,
+            "olderKeptCards": true,
+            "filtersUpdated": true
+          }
+        ]
+      },
+      "localTranslationAndActivity": [
+        {
+          "engine": "chromium",
+          "version": "159.0.4402.78",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "source": "official CDN",
+          "blockedFixtureIcons": 0,
+          "exitInMenu": true,
+          "latest": [
+            "#boards/messages",
+            "#journal",
+            "#boards/workshop"
+          ],
+          "personal": [
+            14,
+            12,
+            9,
+            7,
+            4
+          ],
+          "profileContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "postContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "automatic": true,
+          "signOut": true,
+          "packRequests": 7
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "source": "local archive",
+          "blockedFixtureIcons": 0,
+          "exitInMenu": true,
+          "latest": [
+            "#boards/messages",
+            "#journal",
+            "#boards/workshop"
+          ],
+          "personal": [
+            14,
+            12,
+            9,
+            7,
+            4
+          ],
+          "profileContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "postContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "automatic": true,
+          "signOut": true,
+          "packRequests": 7
+        },
+        {
+          "engine": "firefox",
+          "version": "146.0.1",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "source": "local archive",
+          "blockedFixtureIcons": 1,
+          "exitInMenu": true,
+          "latest": [
+            "#boards/messages",
+            "#journal",
+            "#boards/workshop"
+          ],
+          "personal": [
+            14,
+            12,
+            9,
+            7,
+            4
+          ],
+          "profileContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "postContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "automatic": true,
+          "signOut": true,
+          "packRequests": 7
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.4402.78",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "source": "local archive",
+          "blockedFixtureIcons": 0,
+          "exitInMenu": true,
+          "latest": [
+            "#boards/messages",
+            "#journal",
+            "#boards/workshop"
+          ],
+          "personal": [
+            14,
+            12,
+            9,
+            7,
+            4
+          ],
+          "profileContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "postContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "automatic": true,
+          "signOut": true,
+          "packRequests": 7
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "source": "local archive",
+          "blockedFixtureIcons": 0,
+          "exitInMenu": true,
+          "latest": [
+            "#boards/messages",
+            "#journal",
+            "#boards/workshop"
+          ],
+          "personal": [
+            14,
+            12,
+            9,
+            7,
+            4
+          ],
+          "profileContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "postContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "automatic": true,
+          "signOut": true,
+          "packRequests": 7
+        },
+        {
+          "engine": "firefox",
+          "version": "146.0.1",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "source": "local archive",
+          "blockedFixtureIcons": 1,
+          "exitInMenu": true,
+          "latest": [
+            "#boards/messages",
+            "#journal",
+            "#boards/workshop"
+          ],
+          "personal": [
+            14,
+            12,
+            9,
+            7,
+            4
+          ],
+          "profileContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "postContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "automatic": true,
+          "signOut": true,
+          "packRequests": 7
+        }
+      ],
+      "quotationChecks": [
+        {
+          "engine": "chromium",
+          "version": "159.0.4402.78",
+          "w": 390,
+          "h": 844,
+          "lang": "ja",
+          "profile": true,
+          "editor": true,
+          "share": true,
+          "guest": true,
+          "photo": true,
+          "draft": true,
+          "quote": true,
+          "legacy": true,
+          "lostPhoto": true,
+          "phrases": true,
+          "interrupted": true,
+          "model": "test double",
+          "authenticLink": true,
+          "deleted": true,
+          "memberReply": true,
+          "guestReply": true,
+          "headingsExplicit": true,
+          "parentPreserved": true,
+          "writes": 7,
+          "guestWrites": 0
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.4402.78",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "profile": true,
+          "editor": true,
+          "share": true,
+          "guest": true,
+          "photo": true,
+          "draft": true,
+          "quote": true,
+          "legacy": true,
+          "lostPhoto": true,
+          "phrases": true,
+          "interrupted": true,
+          "model": "test double",
+          "authenticLink": true,
+          "deleted": true,
+          "memberReply": true,
+          "guestReply": true,
+          "headingsExplicit": true,
+          "parentPreserved": true,
+          "writes": 7,
+          "guestWrites": 0
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.4402.78",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "profile": true,
+          "editor": true,
+          "share": true,
+          "guest": true,
+          "photo": true,
+          "draft": true,
+          "quote": true,
+          "legacy": true,
+          "lostPhoto": true,
+          "phrases": false,
+          "interrupted": false,
+          "model": "no translation",
+          "authenticLink": true,
+          "deleted": true,
+          "memberReply": true,
+          "guestReply": true,
+          "headingsExplicit": true,
+          "parentPreserved": true,
+          "writes": 7,
+          "guestWrites": 0
+        },
+        {
+          "engine": "chromium",
+          "version": "159.0.4402.78",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "profile": true,
+          "editor": true,
+          "share": true,
+          "guest": true,
+          "photo": true,
+          "draft": true,
+          "quote": true,
+          "legacy": true,
+          "lostPhoto": true,
+          "phrases": true,
+          "interrupted": true,
+          "model": "test double",
+          "authenticLink": true,
+          "deleted": true,
+          "memberReply": true,
+          "guestReply": true,
+          "headingsExplicit": true,
+          "parentPreserved": true,
+          "writes": 7,
+          "guestWrites": 0
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "w": 390,
+          "h": 844,
+          "lang": "ja",
+          "profile": true,
+          "editor": true,
+          "share": true,
+          "guest": true,
+          "photo": true,
+          "draft": true,
+          "quote": true,
+          "legacy": true,
+          "lostPhoto": true,
+          "phrases": true,
+          "interrupted": true,
+          "model": "test double",
+          "authenticLink": true,
+          "deleted": true,
+          "memberReply": true,
+          "guestReply": true,
+          "headingsExplicit": true,
+          "parentPreserved": true,
+          "writes": 7,
+          "guestWrites": 0
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "profile": true,
+          "editor": true,
+          "share": true,
+          "guest": true,
+          "photo": true,
+          "draft": true,
+          "quote": true,
+          "legacy": true,
+          "lostPhoto": true,
+          "phrases": true,
+          "interrupted": true,
+          "model": "test double",
+          "authenticLink": true,
+          "deleted": true,
+          "memberReply": true,
+          "guestReply": true,
+          "headingsExplicit": true,
+          "parentPreserved": true,
+          "writes": 7,
+          "guestWrites": 0
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "profile": true,
+          "editor": true,
+          "share": true,
+          "guest": true,
+          "photo": true,
+          "draft": true,
+          "quote": true,
+          "legacy": true,
+          "lostPhoto": true,
+          "phrases": false,
+          "interrupted": false,
+          "model": "no translation",
+          "authenticLink": true,
+          "deleted": true,
+          "memberReply": true,
+          "guestReply": true,
+          "headingsExplicit": true,
+          "parentPreserved": true,
+          "writes": 7,
+          "guestWrites": 0
+        },
+        {
+          "engine": "webkit",
+          "version": "26.0",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "profile": true,
+          "editor": true,
+          "share": true,
+          "guest": true,
+          "photo": true,
+          "draft": true,
+          "quote": true,
+          "legacy": true,
+          "lostPhoto": true,
+          "phrases": true,
+          "interrupted": true,
+          "model": "test double",
+          "authenticLink": true,
+          "deleted": true,
+          "memberReply": true,
+          "guestReply": true,
+          "headingsExplicit": true,
+          "parentPreserved": true,
+          "writes": 7,
+          "guestWrites": 0
+        },
+        {
+          "engine": "firefox",
+          "version": "146.0.1",
+          "w": 390,
+          "h": 844,
+          "lang": "ja",
+          "profile": true,
+          "editor": true,
+          "share": true,
+          "guest": true,
+          "photo": true,
+          "draft": true,
+          "quote": true,
+          "legacy": true,
+          "lostPhoto": true,
+          "phrases": true,
+          "interrupted": true,
+          "model": "test double",
+          "authenticLink": true,
+          "deleted": true,
+          "memberReply": true,
+          "guestReply": true,
+          "headingsExplicit": true,
+          "parentPreserved": true,
+          "writes": 7,
+          "guestWrites": 0
+        },
+        {
+          "engine": "firefox",
+          "version": "146.0.1",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "profile": true,
+          "editor": true,
+          "share": true,
+          "guest": true,
+          "photo": true,
+          "draft": true,
+          "quote": true,
+          "legacy": true,
+          "lostPhoto": true,
+          "phrases": true,
+          "interrupted": true,
+          "model": "test double",
+          "authenticLink": true,
+          "deleted": true,
+          "memberReply": true,
+          "guestReply": true,
+          "headingsExplicit": true,
+          "parentPreserved": true,
+          "writes": 7,
+          "guestWrites": 0
+        },
+        {
+          "engine": "firefox",
+          "version": "146.0.1",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "profile": true,
+          "editor": true,
+          "share": true,
+          "guest": true,
+          "photo": true,
+          "draft": true,
+          "quote": true,
+          "legacy": true,
+          "lostPhoto": true,
+          "phrases": false,
+          "interrupted": false,
+          "model": "no translation",
+          "authenticLink": true,
+          "deleted": true,
+          "memberReply": true,
+          "guestReply": true,
+          "headingsExplicit": true,
+          "parentPreserved": true,
+          "writes": 7,
+          "guestWrites": 0
+        },
+        {
+          "engine": "firefox",
+          "version": "146.0.1",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "profile": true,
+          "editor": true,
+          "share": true,
+          "guest": true,
+          "photo": true,
+          "draft": true,
+          "quote": true,
+          "legacy": true,
+          "lostPhoto": true,
+          "phrases": true,
+          "interrupted": true,
+          "model": "test double",
+          "authenticLink": true,
+          "deleted": true,
+          "memberReply": true,
+          "guestReply": true,
+          "headingsExplicit": true,
+          "parentPreserved": true,
+          "writes": 7,
+          "guestWrites": 0
+        }
+      ],
+      "returnToTab": {
+        "revision": "612e29015a1c36289668076dc29b7db8f3e075a7",
+        "worker": "4fe800781ffbf9a5412f7cc0386c4e7f34d3c7b470a2bfd8715a82c49bee4135",
+        "versions": {
+          "chromium": "159.0.4402.78",
+          "webkit": "26.0",
+          "firefox": "146.0.1"
+        },
+        "checked": 12,
+        "negativeScreens": 3,
+        "localWrites": 24,
+        "cases": [
+          {
+            "w": 360,
+            "h": 780,
+            "lang": "fa",
+            "guestOnReload": true,
+            "consent": true,
+            "sameProvider": true,
+            "changedProviderRejected": true,
+            "otherBrowserGuest": true,
+            "limitedStorageShape": true,
+            "translation": true,
+            "model": "local simulation",
+            "writes": 2,
+            "engine": "chromium"
+          },
+          {
+            "w": 390,
+            "h": 844,
+            "lang": "en",
+            "guestOnReload": true,
+            "consent": true,
+            "sameProvider": true,
+            "changedProviderRejected": true,
+            "otherBrowserGuest": true,
+            "defaultOff": true,
+            "expired": true,
+            "oldServer": true,
+            "interruption": true,
+            "cancellation": true,
+            "explicitExit": true,
+            "oldOfferRejected": true,
+            "freshNavigationIsGuest": true,
+            "limitedStorageShape": true,
+            "translation": true,
+            "model": "local simulation",
+            "writes": 2,
+            "engine": "chromium"
+          },
+          {
+            "w": 820,
+            "h": 1180,
+            "lang": "ja",
+            "guestOnReload": true,
+            "consent": true,
+            "sameProvider": true,
+            "changedProviderRejected": true,
+            "otherBrowserGuest": true,
+            "limitedStorageShape": true,
+            "translation": true,
+            "model": "local simulation",
+            "writes": 2,
+            "engine": "chromium"
+          },
+          {
+            "w": 1440,
+            "h": 900,
+            "lang": "en",
+            "guestOnReload": true,
+            "consent": true,
+            "sameProvider": true,
+            "changedProviderRejected": true,
+            "otherBrowserGuest": true,
+            "limitedStorageShape": true,
+            "translation": true,
+            "model": "local simulation",
+            "writes": 2,
+            "engine": "chromium"
+          },
+          {
+            "w": 360,
+            "h": 780,
+            "lang": "fa",
+            "guestOnReload": true,
+            "consent": true,
+            "sameProvider": true,
+            "changedProviderRejected": true,
+            "otherBrowserGuest": true,
+            "limitedStorageShape": true,
+            "translation": true,
+            "model": "local simulation",
+            "writes": 2,
+            "engine": "firefox"
+          },
+          {
+            "w": 390,
+            "h": 844,
+            "lang": "en",
+            "guestOnReload": true,
+            "consent": true,
+            "sameProvider": true,
+            "changedProviderRejected": true,
+            "otherBrowserGuest": true,
+            "defaultOff": true,
+            "expired": true,
+            "oldServer": true,
+            "interruption": true,
+            "cancellation": true,
+            "explicitExit": true,
+            "oldOfferRejected": true,
+            "freshNavigationIsGuest": true,
+            "limitedStorageShape": true,
+            "translation": true,
+            "model": "local simulation",
+            "writes": 2,
+            "engine": "firefox"
+          },
+          {
+            "w": 820,
+            "h": 1180,
+            "lang": "ja",
+            "guestOnReload": true,
+            "consent": true,
+            "sameProvider": true,
+            "changedProviderRejected": true,
+            "otherBrowserGuest": true,
+            "limitedStorageShape": true,
+            "translation": true,
+            "model": "local simulation",
+            "writes": 2,
+            "engine": "firefox"
+          },
+          {
+            "w": 1440,
+            "h": 900,
+            "lang": "en",
+            "guestOnReload": true,
+            "consent": true,
+            "sameProvider": true,
+            "changedProviderRejected": true,
+            "otherBrowserGuest": true,
+            "limitedStorageShape": true,
+            "translation": true,
+            "model": "local simulation",
+            "writes": 2,
+            "engine": "firefox"
+          },
+          {
+            "w": 360,
+            "h": 780,
+            "lang": "fa",
+            "guestOnReload": true,
+            "consent": true,
+            "sameProvider": true,
+            "changedProviderRejected": true,
+            "otherBrowserGuest": true,
+            "limitedStorageShape": true,
+            "translation": true,
+            "model": "local simulation",
+            "writes": 2,
+            "engine": "webkit"
+          },
+          {
+            "w": 390,
+            "h": 844,
+            "lang": "en",
+            "guestOnReload": true,
+            "consent": true,
+            "sameProvider": true,
+            "changedProviderRejected": true,
+            "otherBrowserGuest": true,
+            "defaultOff": true,
+            "expired": true,
+            "oldServer": true,
+            "interruption": true,
+            "cancellation": true,
+            "explicitExit": true,
+            "oldOfferRejected": true,
+            "freshNavigationIsGuest": true,
+            "limitedStorageShape": true,
+            "translation": true,
+            "model": "local simulation",
+            "writes": 2,
+            "engine": "webkit"
+          },
+          {
+            "w": 820,
+            "h": 1180,
+            "lang": "ja",
+            "guestOnReload": true,
+            "consent": true,
+            "sameProvider": true,
+            "changedProviderRejected": true,
+            "otherBrowserGuest": true,
+            "limitedStorageShape": true,
+            "translation": true,
+            "model": "local simulation",
+            "writes": 2,
+            "engine": "webkit"
+          },
+          {
+            "w": 1440,
+            "h": 900,
+            "lang": "en",
+            "guestOnReload": true,
+            "consent": true,
+            "sameProvider": true,
+            "changedProviderRejected": true,
+            "otherBrowserGuest": true,
+            "limitedStorageShape": true,
+            "translation": true,
+            "model": "local simulation",
+            "writes": 2,
+            "engine": "webkit"
+          }
+        ]
+      }
+    },
+    "languageFiles": {
+      "bidirectional": 58,
+      "alsoInput": [
+        "nn"
+      ],
+      "pairs": 115,
+      "interfaceLanguages": 29,
+      "interfaceWithModelPath": 28,
+      "missingLocalModel": [
+        "sw"
+      ],
+      "translationWork": "On device. Missing files, browser features, storage and available memory can affect results. Downloads require a reader choice. The file service and hosting network can see requests for individual files.",
+      "routes": {
+        "scope": "Local file and route checks only",
+        "revision": "612e29015a1c36289668076dc29b7db8f3e075a7",
+        "files": 336,
+        "userInterface": 29,
+        "missing": [
+          "sw"
+        ],
+        "website": 756,
+        "sources": 59,
+        "targets": 58,
+        "directions": 3364,
+        "directs": 115,
+        "via": 3249,
+        "jaToEn": 40911063
+      },
+      "catalogCheck": {
+        "at": "2026-12-29T01:08:14.567Z",
+        "models": {
+          "url": "https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-models-v2/records",
+          "records": 404,
+          "sha256": "e0211fb3fe9daa310ea5cc8d9f326a19ff68c46d618ba67a197c1979df6fd971"
+        },
+        "wasm": {
+          "url": "https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-wasm/records",
+          "records": 5,
+          "sha256": "f3a31e7f97f362f408f139923c112872150c1c72215a176737c41a6c538c0f92"
+        },
+        "covered": 115,
+        "extraDirections": [],
+        "uniqueModelsAndVocab": 335,
+        "references": 350,
+        "engineMatches": 1,
+        "badCopiesRejected": 5,
+        "limits": "Current catalog metadata only. No model binaries downloaded, translations scored or signing authority established."
+      }
+    },
+    "participation": "Signs of a host-side sign-in error still need independent investigation. An unconfirmed or changed session never authorizes a write in the local tests. Successful hosted sign-in, session lifetime, logout invalidation and security keys were outside the public reads.",
+    "liveLimits": [
+      "One early script test expected no reports. It stopped after two blocked inline events. The follow-up requires the challenge markers and rejects other inline scripts or unexpected reported sources. Appearance of those strings is not proof of provider identity. Policy unchanged.",
+      "The first test script was copied without adjacent JSON inputs. Its paths were corrected. The first navigation run waited for #15 and #16. Their pages later reported removal. Only visible replies could be checked on the public site.",
+      "For the public Japanese example the anchor check looks for English concepts related to account selection, signing in and errors. Earlier checks covered switching languages and reload. A marker does not certify accuracy.",
+      "Opening a profile and seeing only public posts is a guest check. Selecting My activity as a member and using sign-out controls were checked with local test identities only."
+    ],
+    "review": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107#issuecomment-8169557426"
+  }
+}

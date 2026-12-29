@@ -31,6 +31,25 @@ Use **Translate into** to correct a guessed language or choose a different desti
 - The main page keeps its content policy. Only the dedicated worker may compile WebAssembly. It verifies the engine and compressed files by length and SHA-256 before use, checks the expanded bytes again, and rechecks local files. The file store contains verified language assets. Local preferences include enabled pairs. Original text and translations are not persisted by this translation feature.
 - The downloadable files are a replaceable reading aid. A failed download cannot block public reading, account recovery or publishing. Evidence for a hosted UI has no effect on the independent custody or checkpoint gates.
 
+## Public checks · 2026-12-29 UTC
+
+| Site | Version | Published UTC | Hosted source | Rollback |
+|---|---:|---|---|---|
+| [Guide](https://cawmmunity.codes/#changes) | 51 | 00:22:00 | `3a635c52619ae120205d4b27fe45b60727b66c70` | 50 |
+| [Journal](https://cawmmunity.tech/#journal) | 47 | 00:27:31 | `5edbefc02dcf0280adf74c877f47d3461d73515f` | 46 |
+
+Both sites were built from [`612e29015a1c36289668076dc29b7db8f3e075a7`](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/612e29015a1c36289668076dc29b7db8f3e075a7/sites/common-room/first-light). The [machine-readable evidence](results/journal-streams.json) lists the hosted versions, preceding sources, verification times and file digests. The deployment changes no access setting, database binding or table. The build compared 829 protected artwork files on each site. The public delivery check sampled the HTML, 40 guide assets and 41 Journal assets, including all 28 additional interface language files on each. The templates and the delivered HTML have the same external script list and page policy. The evidence records extra inline code bearing challenge markers and any browser refusals separately. Markers alone cannot establish who added it.
+
+**What we checked on the public domains.** Fresh guest sessions used Edge, WebKit GTK and Firefox. We checked the English, Japanese and Persian interfaces. Tests covered portrait and landscape layouts on simulated screens from 360 to 1440 CSS pixels wide. In the [reported thread](https://cawmmunity.tech/#journal/post/13), each engine translated the Japanese reply into English, switched back to the original and read it again after a reload. We checked the download requests for unexpected destinations, account headers and post data. The public tests performed only reads. We did not enter an account or post test content on either live website.
+
+**What changed on the way to verification.** The first reads immediately after publication matched 39 of 40 checks on the guide and 37 of 41 on the Journal. One guide file and three Journal files differed. The first check of the Journal language worker returned HTTP 404. A direct read of each file and two later full comparisons matched the release on both domains. The cause of the initial differences was not established. The first strict translation test counted two blocked inline-script reports and stopped. The revised test records the reports, checks the challenge markers at delivery and rejects other inline scripts or a different reported source. We did not relax the policy or authorize an inline script.
+
+**Public discussions.** [Review and response](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107#issuecomment-8169557426). The initial navigation test expected replies #15 and #16. Both individual public pages reported removal. The check now records that outcome without reading removed content. On the six remaining visible replies, it checked parent links, board context and the absence of an automatic title. We checked profile separation by opening the author from reply #14 and moving between Posts and Replies. The local multiline test also exercised the reply editor and a saved draft.
+
+**What we checked locally.** The browser tests used fictional accounts to exercise the signed-in views and an unrelated guest. They checked profile tabs, board isolation, new replies, the sign-out controls and automatic translation after the initial download. The lowest measured selected Following contrast in those checks was 16.55 to 1. Across twelve long-discussion runs with 56 replies each, the maximum return drift was 0 CSS pixels. The test caught an earlier bug that treated the first link as the parent. The expanded reader now uses the reply's parent ID, even when a preview replaces its original link. All 69 release tests passed locally.
+
+**Still open.** Simulated screens and WebKit GTK cannot establish behavior on a physical iPhone or iPad. Successful authentication, the reported host-side error, security keys and actual provider session invalidation were outside this read-only public check. Translation tests confirm delivery and switching for the listed examples. They cannot establish translation quality for every message or language. Interface translations remain preliminary. The timeline includes written content. It does not assign invented dates to follows, likes or reCAWs.
+
 ## Reproduce
 
 Start from the same paired 17.3 input used by this directory's builder. Use Node 24 and an empty output folder. Set REVISION to the website source commit and DAY to its release day in UTC. The builder checks the 17.3 baseline and the engine sources. Run the commands below from this directory. Use disposable paths outside either website tree.
@@ -56,6 +75,22 @@ The streams checks use a temporary local database, two invented accounts and a s
 ```sh
 node journey.mjs tech "$PAIR" "$LAB/public" chromium read-reply 390 "$PARENT" "$REPLY"
 ```
+
+In this evidence revision the Journal test harness also checks live example links from the shared review. Run from this directory with the pair built from the release source. Use only public GETs. Do not log in. A removed example is recorded separately and is never restored by the tests. A newer public page can change the count or move an example past the first page. The profile and editor tests with invented accounts remain the repeatable check.
+
+```sh
+node local-reader/review-pairs.mjs "$PAIR"
+node journey.mjs tech "$PAIR" "$LAB/guest" webkit examples
+node journey.mjs tech "$PAIR" "$LAB/guest-language" webkit read-reply 820 13 14
+node journey.mjs local "$PAIR" "$LAB/profile" firefox folios
+node journey.mjs local "$PAIR" "$LAB/session" chromium visit
+```
+
+The reply test now also checks English words for the sign-in, account and error concepts in the reported example. Earlier checks recorded language switching, the file transfers and the return after refresh. The offline check verifies the available routes and declared sizes. Translation quality still needs review. Use a new output directory on each run.
+
+**Language files checked 29 December UTC.** The [model catalog](https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-models-v2/records) listed 115 directions. We checked all 350 file references, covering 335 distinct compressed files, against the published names, lengths and digests. We compared the recorded values for both compressed and unpacked content. The [engine list](https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-wasm/records) matched the WebAssembly file. Five in-memory changes to a name, length or digest failed the check. This compares metadata. Only the browser cases above test actual translation. A later change to the lists requires review before using different files.
+
+Run the optional [catalog comparison](local-reader/review-catalog.mjs) with `node local-reader/review-catalog.mjs --public-list`. It contacts only those two public lists and does not update the Journal.
 
 ## Sources and licenses
 

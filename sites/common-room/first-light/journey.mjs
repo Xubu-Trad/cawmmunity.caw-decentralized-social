@@ -550,9 +550,17 @@ async function languageFailure(site,origin){
 }
 try{
   mkdirSync(out,{mode:0o700});
-  if(process.argv[6]==='read-reply'){
+  if(process.argv[6]==='examples'){
     assert.equal(version,'tech');
-    result.case='public-translation';
+    result.case='public-examples';result.captures=false;
+    const {publicExamples}=await import('./public-examples.mjs');
+    for(const viewport of [[390,844,'en'],[820,1180,'ja'],[1440,900,'en']]){
+      await publicExamples({viewport,visit,first,room,result});
+      record();
+    }
+  }else if(process.argv[6]==='read-reply'){
+    assert.equal(version,'tech');
+    result.case='public-translation';result.captures=false;
     const {readReply}=await import('./read-reply.mjs');
     const viewport=dims.find(([w])=>String(w)===process.argv[7]);assert(viewport);
     await readReply({visit,first,room,result,record,viewport,parent:Number(process.argv[8]),reply:Number(process.argv[9])});
