@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 export const placeNote=Object.freeze(JSON.parse(readFileSync(new URL('./place-note.json',import.meta.url))));
 export const edition8=Object.freeze(JSON.parse(readFileSync(new URL('./edition8.json',import.meta.url))));
+export const paletteNote=Object.freeze(JSON.parse(readFileSync(new URL('./palette-note.json',import.meta.url))));
 import assert from 'node:assert/strict';
 
 const serialize=o=>JSON.stringify(o).replaceAll('<','\\u003c').replaceAll('>','\\u003e');
@@ -151,6 +152,15 @@ export function lightReader(source,strings,descriptions,loader,coverNotice=null)
     index[id]={file,integrity:'sha256-'+hash.toString('base64'),size:Buffer.byteLength(body)};
   }
   Object.assign(sections.en,visit('en'));
+  // Keep the existing file digests for open tabs. Add this sentence only
+  // after the previous language payload has passed its integrity checks.
+  assert.deepEqual(Object.keys(paletteNote).sort(),names.slice().sort());
+  for(const line of Object.values(paletteNote))
+    assert(closed(line)&&line.length<=210&&line.includes('#'),'Theme colour note');
+  sections.en['visit.edition']+=' '+paletteNote.en;
+  const {en:english,...otherNotes}=paletteNote;
+  loader=one(loader,'        return Object.freeze(dict);',
+    "        dict['visit.edition']+=' '+"+serialize(otherNotes)+"[id];\n        return Object.freeze(dict);");
   // Only a build using optional covers needs a different outage disclosure.
   // Keep all three published language generations intact for already open tabs.
   if(coverNotice!==null){

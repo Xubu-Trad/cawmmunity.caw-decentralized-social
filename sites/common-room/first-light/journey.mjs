@@ -15,6 +15,7 @@ const local=version==='local';
 const long=process.argv[6]==='long';
 const widths=process.argv[6]==='widths';
 const folios=process.argv[6]==='folios';
+const palette=['palette','palette-before'].includes(process.argv[6]);
 const outage=process.argv[6]==='gallery-outage';
 if(outage)assert(local,'The gallery outage is a loopback fixture only');
 const gallery=outage||process.argv[6]==='gallery';
@@ -48,6 +49,9 @@ const changes=JSON.parse(readFileSync(join(here,'place-hints.json')));
 const picker=JSON.parse(readFileSync(join(here,'picker-help.json')));
 const all=Object.keys(captions);
 const note=JSON.parse(readFileSync(join(here,'edition8.json')));
+const colorNews=JSON.parse(readFileSync(join(here,'palette-note.json')));
+if(!built.after.startsWith('Reading 17.4.9 ·'))
+  for(const id of Object.keys(note))note[id][2]+=' '+colorNews[id];
 if(built.builds.tech.onDemandCovers?.length){
   assert.deepEqual(built.builds.codes.onDemandCovers,built.builds.tech.onDemandCovers);
   const notice=JSON.parse(readFileSync(join(here,'gallery-notice.json')));
@@ -272,6 +276,7 @@ async function readOnly(site,origin,w,h,lang){
         assert(ok[6]<=1,id+' overflow');
         assert.equal(await p.evaluate(()=>window.cawLanguage.message('door.picker')),picker[id]);
         assert.equal(await p.evaluate(()=>window.cawLanguage.message('visit.gallery')),note[id][3]);
+        assert.equal(await p.locator('#changes [data-msg="visit.edition"]').textContent(),note[id][2]);
         assert.deepEqual(await p.evaluate(()=>['door.confirm','door.earlier'].map(k=>window.cawLanguage.message(k))),changes[id]);
       }
       checks.allLanguages=all.length;
@@ -565,7 +570,18 @@ async function languageFailure(site,origin){
 }
 try{
   mkdirSync(out,{mode:0o700});
-  if(gallery){
+  if(palette){
+    const before=process.argv[6]==='palette-before';
+    if(before)assert(built.after.startsWith('Reading 17.4.9 ·'),'Baseline only');
+    const {checkPalette,swatchCases}=await import('./palette-visit.mjs');
+    result.case=before?'palette-before':'palette';
+    for(const site of local?['codes','tech']:[version]){
+      await launched(site,async origin=>{
+        for(const viewport of swatchCases)
+          await checkPalette({site,origin,viewport,visit,first,room,snap,result,record,local,before});
+      });
+    }
+  }else if(gallery){
     const {galleryVisit}=await import('./gallery-visit.mjs');
     result.case=outage?'gallery-outage':'opt-in-pictures';
     for(const site of local?['codes','tech']:[version]){
@@ -654,7 +670,7 @@ try{
       }
     });
   }
-  if(local&&process.argv[6]!=='help'&&!gallery&&!long&&!widths&&!folios&&!returns&&!streams){
+  if(local&&process.argv[6]!=='help'&&!palette&&!gallery&&!long&&!widths&&!folios&&!returns&&!streams){
     for(const [w,h,lang] of [[390,844,'en'],[1440,900,'ja']]){
       await launched('tech',origin=>conversations(origin,w,h,lang));
     }

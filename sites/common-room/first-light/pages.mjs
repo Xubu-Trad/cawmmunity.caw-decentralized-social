@@ -1,5 +1,5 @@
 // Narrow, reproducible changes to the paired Night Gallery sites.
-import {placeNote,edition8} from './languages.mjs';
+import {placeNote,edition8,paletteNote} from './languages.mjs';
 import assert from 'node:assert/strict';
 
 function replace(s,a,b) {
@@ -50,7 +50,7 @@ const review='https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/i
 export function page(s,revision,date) {
   assert(/^(?:preview|[0-9a-f]{40})$/.test(revision));
   assert(/^\d{4}-\d\d-\d\d$/.test(date) && date>='2026-12-27' && new Date(date).toISOString().slice(0,10)===date);
-  const version='Reading 17.4.9 · First Light · '+revision.slice(0,10)+' · '+date;
+  const version='Reading 17.4.10 · First Light · '+revision.slice(0,10)+' · '+date;
   assert.equal(s.split(oldStamp).length,4);
   s=s.replaceAll(oldStamp,version);
   // Only the guide front page needs same-origin reads for its language files.
@@ -63,7 +63,7 @@ export function page(s,revision,date) {
   assert(obsolete && reviewLabel);
   s=replace(s,reviewLabel,edition8.en[1]);
   s=replace(s,obsolete,[
-    '<p data-msg="visit.edition">'+edition8.en[2]+'</p>',
+    '<p data-msg="visit.edition">'+edition8.en[2]+' '+paletteNote.en+'</p>',
     '<p data-msg="door.news">'+placeNote.en+'</p>',
     '    <p data-msg="gate.recovery27">'+edition8.en[0]+'</p>'
   ].join('\n'));

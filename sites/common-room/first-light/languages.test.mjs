@@ -94,6 +94,14 @@ test('same 29 choices, all original labels and descriptions, all board filters s
     assert.equal(dict['folio.reshared'].split('{name}').length,2);
     const visit=Object.entries(dict).filter(([k])=>k.startsWith('visit.')&&k!=='visit.stats').map(([,v])=>v);
     const edition=json('./edition8.json')[id];
+    // English is inline. readWords for other languages decodes the original
+    // file. journey.mjs also checks the visible text after the loader runs.
+    const palette=json('./palette-note.json')[id];
+    if(id==='en') edition[2]+=' '+palette;
+    else {
+      assert(made.runtime.includes(JSON.stringify(palette)),id);
+      assert(!made.assets[made.index[id].file].includes(palette),id);
+    }
     assert.deepEqual(visit,[...json('./visit.json')[id],...json('./journal-labels.json')[id],...edition.slice(2)]);
     assert.equal(dict['gate.recovery27'],edition[0]);
     assert.equal(dict['gate.exercise27'],edition[1]);
