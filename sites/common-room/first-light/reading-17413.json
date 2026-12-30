@@ -126,11 +126,13 @@
     }
   ],
   "notes": [
-    "Read-only verification on the two public sites used fresh signed-out Edge contexts. Screen sizes are viewports. Physical Safari and real account sign-ins were not tested. Local writes used fictional users and a disposable SQLite database.",
+    "Read-only verification on the two public sites used fresh signed-out Edge, Firefox and WebKit contexts. Screen sizes are viewports. Physical Safari and real account sign-ins were not tested. Local writes used fictional users and a disposable SQLite database.",
     "The extra inline script matched the previously seen challenge markers and produced blocked inline policy reports. Origin is not attested. No policy was weakened.",
     "One early local Japanese-to-English run stopped after four file reads for an unknown reason. The unchanged release path subsequently translated the local example and the live reply. A deliberately incomplete local file was rejected and a retry succeeded.",
     "A manual selection applies on the current device. Translation availability and quality vary by language pair and browser. No text was included in the checked language-file requests.",
-    "Public recovery evidence, separate custody, checkpoint authentication and permission to activate a protocol remain outside this website check."
+    "Public recovery evidence, separate custody, checkpoint authentication and permission to activate a protocol remain outside this website check.",
+    "Public examples were checked in 12 Edge, 8 Firefox and 6 WebKit cases. WebKit ran on Linux. The 14 later cases measure both touch dimensions inside the document where applicable. A remote Firefox measurement had reported 43.999969 px for a 44 px target.",
+    "Temporary crash dumps were observed in the Linux WebKit test environment during the run window. Browser case results reflect page assertions only. The cause of the process exits is unconfirmed. No browser stability or physical device claim follows."
   ],
   "checks": {
     "localTransport": 29,
@@ -138,9 +140,9 @@
     "localTests": 103,
     "localFailures": 0,
     "localBrowserCases": 12,
-    "publicBrowserCases": 12,
-    "publicThreadOrGuideViews": 8,
-    "publicOnDeviceTranslations": 4,
+    "publicBrowserCases": 26,
+    "publicThreadOrGuideViews": 20,
+    "publicOnDeviceTranslations": 6,
     "publicWrites": 0
   },
   "browser": [
@@ -694,6 +696,411 @@
         {
           "w": 1440,
           "h": 900,
+          "opened": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "reloaded": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "source": "site language files",
+          "status": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "guest": true,
+          "anchorCheck": true,
+          "context": true,
+          "translated": true,
+          "restored": true,
+          "reload": true,
+          "writes": 0
+        }
+      ],
+      "case": "public-translation"
+    },
+    {
+      "mode": "tech",
+      "engine": "firefox",
+      "device": "146.0.1",
+      "captures": true,
+      "stamp": "Reading 17.4.13 · First Light · 1cf95d0da1 · 2026-12-30",
+      "revision": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "rows": [
+        {
+          "site": "tech",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "repliesBox": [
+            141.63333129882812,
+            44
+          ],
+          "nesting": [
+            20,
+            21,
+            22
+          ],
+          "downloadBox": [
+            295.7833251953125,
+            46
+          ],
+          "offers": [
+            "en/ja",
+            "en/es",
+            "ja/en"
+          ],
+          "search": true,
+          "expand": true,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "tech",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "repliesBox": [
+            141.63333129882812,
+            44
+          ],
+          "nesting": [
+            20,
+            21,
+            22
+          ],
+          "downloadBox": [
+            295.7833251953125,
+            46
+          ],
+          "offers": [
+            "en/ja",
+            "en/es",
+            "ja/en"
+          ],
+          "search": true,
+          "expand": true,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "tech",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "repliesBox": [
+            141.01666259765625,
+            44
+          ],
+          "nesting": [
+            20,
+            21,
+            22
+          ],
+          "downloadBox": [
+            259.683349609375,
+            46
+          ],
+          "offers": [
+            "en/ja",
+            "en/es"
+          ],
+          "search": true,
+          "expand": true,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "tech",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "repliesBox": [
+            130.68333435058594,
+            44
+          ],
+          "nesting": [
+            20,
+            21,
+            22
+          ],
+          "downloadBox": [
+            212.98333740234375,
+            46
+          ],
+          "offers": [
+            "en/ja",
+            "en/es"
+          ],
+          "search": true,
+          "expand": true,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        }
+      ],
+      "case": "conversation-folds"
+    },
+    {
+      "mode": "codes",
+      "engine": "firefox",
+      "device": "146.0.1",
+      "captures": true,
+      "stamp": "Reading 17.4.13 · First Light · 1cf95d0da1 · 2026-12-30",
+      "revision": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "rows": [
+        {
+          "site": "codes",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "themes": 19,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "codes",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "themes": 19,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "codes",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "themes": 19,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "codes",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "themes": 19,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        }
+      ],
+      "case": "conversation-folds"
+    },
+    {
+      "mode": "tech",
+      "engine": "webkit",
+      "device": "26.0",
+      "captures": false,
+      "stamp": "Reading 17.4.13 · First Light · 1cf95d0da1 · 2026-12-30",
+      "revision": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "rows": [
+        {
+          "site": "tech",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "repliesBox": [
+            130.390625,
+            44
+          ],
+          "nesting": [
+            20,
+            21,
+            22
+          ],
+          "downloadBox": [
+            250.15625,
+            46
+          ],
+          "offers": [
+            "en/ja",
+            "en/es",
+            "ja/en"
+          ],
+          "search": true,
+          "expand": true,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "tech",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "repliesBox": [
+            130.390625,
+            44
+          ],
+          "nesting": [
+            20,
+            21,
+            22
+          ],
+          "downloadBox": [
+            250.15625,
+            46
+          ],
+          "offers": [
+            "en/ja",
+            "en/es",
+            "ja/en"
+          ],
+          "search": true,
+          "expand": true,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "tech",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "repliesBox": [
+            139.640625,
+            44
+          ],
+          "nesting": [
+            20,
+            21,
+            22
+          ],
+          "downloadBox": [
+            259.484375,
+            46
+          ],
+          "offers": [
+            "en/ja",
+            "en/es"
+          ],
+          "search": true,
+          "expand": true,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "tech",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "repliesBox": [
+            130.65625,
+            44
+          ],
+          "nesting": [
+            20,
+            21,
+            22
+          ],
+          "downloadBox": [
+            212.96875,
+            46
+          ],
+          "offers": [
+            "en/ja",
+            "en/es"
+          ],
+          "search": true,
+          "expand": true,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        }
+      ],
+      "case": "conversation-folds"
+    },
+    {
+      "mode": "tech",
+      "engine": "webkit",
+      "device": "26.0",
+      "captures": false,
+      "stamp": "Reading 17.4.13 · First Light · 1cf95d0da1 · 2026-12-30",
+      "revision": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "rows": [
+        {
+          "width": 390,
+          "height": 844,
+          "pair": "en/ja",
+          "originalRestored": true,
+          "reopened": true,
+          "languageFiles": [
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "noTextInRequests": true
+        }
+      ],
+      "case": "translate-thread"
+    },
+    {
+      "mode": "tech",
+      "engine": "webkit",
+      "device": "26.0",
+      "captures": false,
+      "stamp": "Reading 17.4.13 · First Light · 1cf95d0da1 · 2026-12-30",
+      "revision": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "rows": [
+        {
+          "w": 390,
+          "h": 844,
           "opened": {
             "marked": 1,
             "blocked": 2

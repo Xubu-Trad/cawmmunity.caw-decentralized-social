@@ -34,6 +34,14 @@ At 21:11 UTC the [read-only comparison](public-folds.mjs) found 19 public entrie
 
 From the directory containing this note, run `node public-folds.mjs` with Node 24. It stops on a changed view or before exceeding 64 requests. Run it only against a release that still supports both public views.
 
+## Additional browser checks
+
+Fourteen more signed-out cases passed, bringing the total to 26, with zero public writes. Firefox 146.0.1 covered the same four sizes on each domain. Linux WebKit 26.0 covered all four Journal sizes and translated both ways at 390 px. The six real translation cases are included in the 26.
+
+Firefox initially reported a height of 43.999969 px by subtracting two remote coordinates. The check now measures the rendered width and height inside the page and requires both to be at least 44 CSS pixels. In all eight additional Journal layouts, Replies measured 44 px high and Download & translate measured 46 px high. Only the check changed.
+
+The Linux test environment produced temporary WebKit crash dumps during the run window. The page assertions passed. The cause of the process exits remains unconfirmed. These checks do not establish browser stability or physical iPhone or Safari behavior.
+
 ## Repeat the checks
 
 Use Node 24 and the [paired build prerequisites](README.md) for the pinned Reading 17.3 input. From this directory, set CAW_BEFORE to that pair, PAIR to a new build directory and OUT to a fresh evidence directory. Set CAW_PLAYWRIGHT and CAW_BROWSER to the installed Playwright module and Chromium executable if needed. For the offline translation checks, set CAW_LANGUAGE_FILES to the verified local language-file directory. Keep all writes on the disposable local pair.
@@ -53,6 +61,11 @@ node journey.mjs tech "$PAIR" "$OUT/to-ja" chromium translate-thread 390
 node journey.mjs tech "$PAIR" "$OUT/to-en" chromium read-reply 390 13 14
 node journey.mjs tech "$PAIR" "$OUT/wide-to-ja" chromium translate-thread 1440
 node journey.mjs tech "$PAIR" "$OUT/wide-to-en" chromium read-reply 1440 13 14
+node journey.mjs codes "$PAIR" "$OUT/ff-guide" firefox threads
+node journey.mjs tech "$PAIR" "$OUT/ff-journal" firefox threads
+node journey.mjs tech "$PAIR" "$OUT/wk-journal" webkit threads
+node journey.mjs tech "$PAIR" "$OUT/wk-to-ja" webkit translate-thread 390
+node journey.mjs tech "$PAIR" "$OUT/wk-to-en" webkit read-reply 390 13 14
 ```
 
 Public checks depend on the named public examples remaining visible, the version still being served and the language files being available. These checks establish website behavior only. [Independent archive custody and witnessed recovery](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) remain unconfirmed. There is no new collection window, authenticated starting checkpoint, public Sepolia deployment or real-fund activation.

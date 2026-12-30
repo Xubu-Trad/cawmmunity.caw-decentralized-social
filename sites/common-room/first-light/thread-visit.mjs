@@ -16,6 +16,16 @@ export async function threadVisit({site,local,origin,visit,viewport,first,room,r
   const details=id=>p.locator('.notes > details[data-thread="'+id+'"]');
   const note=id=>p.locator('article.note[data-note="'+id+'"]');
   const stats={site,w,h,lang};
+  // Firefox can round two remote edge coordinates separately and report
+  // 43.999969px for a 44px box. Measure the rendered box inside the page.
+  const target=async(locator,key)=>{
+    const [width,height]=await locator.evaluate(n=>{
+      const rect=n.getBoundingClientRect();
+      return [rect.width,rect.height];
+    });
+    assert(width>=44&&height>=44,'Small touch target: '+key);
+    stats[key]=[width,height];
+  };
   let phase='first',downloads=0;
   try{
     // Exercise the portable path even in browsers with their own translator.
@@ -38,7 +48,7 @@ export async function threadVisit({site,local,origin,visit,viewport,first,room,r
       phase='collapsed';
       await p.locator('.door-bar[data-member=guest]').waitFor();
       await show(button);
-      assert((await button.boundingBox()).height>=44);
+      await target(button,'repliesBox');
       assert.equal(await branch.evaluate(n=>n.open),false);
       assert.equal(await branch.evaluate(n=>+n.previousElementSibling.dataset.note),a);
       assert.equal(await note(a).count(),1);
@@ -76,7 +86,7 @@ export async function threadVisit({site,local,origin,visit,viewport,first,room,r
       await from.selectOption('en');
       await to.selectOption('ja');
       await show(pack);
-      assert((await pack.boundingBox()).height>=44);
+      await target(pack,'downloadBox');
       assert.match(await pack.innerText(),/MB/);
       assert.equal(await from.inputValue(),'en');
       await snap(p,tag+'-picker');
