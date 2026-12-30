@@ -720,5 +720,18 @@
       ],
       "case": "public-translation"
     }
-  ]
+  ],
+  "publicComparison": {
+    "utc": "2026-12-30T21:11:49.131Z",
+    "records": 19,
+    "visibleCards": 11,
+    "replies": 8,
+    "withReplies": 5,
+    "nonemptyBoards": 3,
+    "duplicateRows": 0,
+    "omittedRows": 0,
+    "unchangedWhileReading": true,
+    "publicGETs": 16,
+    "writes": 0
+  }
 }

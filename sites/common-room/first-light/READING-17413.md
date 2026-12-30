@@ -28,6 +28,12 @@ The guide went live first. Both projects kept their public audience, artwork, au
 - Four of those cases used real language files. At 390 and 1440 px, #21 rendered in Japanese and returned to English. The Japanese reply #14 rendered in English, kept the link to #13 and restored the original. The reverse translation survived reload without another download. Language-file requests were checked for explicit choice, expected paths, empty request bodies and absence of credentials. The checks do not certify translation accuracy.
 - Both public domains and their hosting addresses returned HTTP 200. The homepages matched the build apart from one additional inline script matching the existing challenge markers. The browser reported blocked inline execution. The markers alone cannot identify its source. All eight tested scripts and styles matched the release bytes. Physical Safari and live account flows were not exercised.
 
+## All public entries at the time of the check
+
+At 21:11 UTC the [read-only comparison](public-folds.mjs) found 19 public entries across three populated boards. Eleven top-level cards and eight replies in five conversations accounted for every entry exactly once. The program compared the older flat view with every expanded branch, checked the immediate parent, depth, topic and order, then repeated the original read. It sent 16 public GET requests and no writes. The saved result contains only totals. Later activity can change the counts.
+
+From the directory containing this note, run `node public-folds.mjs` with Node 24. It stops on a changed view or before exceeding 64 requests. Run it only against a release that still supports both public views.
+
 ## Repeat the checks
 
 Use Node 24 and the [paired build prerequisites](README.md) for the pinned Reading 17.3 input. From this directory, set CAW_BEFORE to that pair, PAIR to a new build directory and OUT to a fresh evidence directory. Set CAW_PLAYWRIGHT and CAW_BROWSER to the installed Playwright module and Chromium executable if needed. For the offline translation checks, set CAW_LANGUAGE_FILES to the verified local language-file directory. Keep all writes on the disposable local pair.
