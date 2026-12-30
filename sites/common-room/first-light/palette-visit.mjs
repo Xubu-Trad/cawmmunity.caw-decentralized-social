@@ -14,6 +14,17 @@ export async function checkPalette({site,origin,viewport,visit,first,room,snap,r
     await p.locator('#theme-toggle').click();
     const more=p.locator('.r-more-themes');
     if(await more.getAttribute('aria-expanded')!=='true')await more.click();
+    // A swatch can be usable while the surrounding library still has placeholders.
+    // Check the visible theme choice images before capturing the whole picker.
+    const presets=p.locator('.r-library [data-preset] img');
+    assert.equal(await presets.count(),7);
+    await presets.last().scrollIntoViewIfNeeded();
+    const loaded=await presets.evaluateAll(images=>Promise.all(images.map(async image=>{
+      image.loading='eager';
+      await image.decode();
+      return image.complete&&image.naturalWidth>0&&image.naturalHeight>0;
+    })));
+    assert(loaded.every(Boolean),'Missing theme thumbnail');
     const cards=p.locator('.r-library [data-canvas]');
     assert.equal(await cards.count(),12);
     await cards.nth(5).evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
@@ -70,7 +81,7 @@ export async function checkPalette({site,origin,viewport,visit,first,room,snap,r
     const blocked=await p.evaluate(()=>window.__testPolicy);
     assert.deepEqual(blocked.filter(([kind,what])=>local||kind!=='script-src-elem'||what!=='inline'),[]);
     result.rows.push({site,w,h,lang,dir,grid,swatches:read.length,reversed,
-      nativeOptions:2*read.length,selected:true,hex:true,writes:0});
+      nativeOptions:2*read.length,thumbnails:loaded.length,selected:true,hex:true,writes:0});
     record();
     console.log('swatches',site,w,lang,dir,reversed.length,'misordered');
   }finally{await ctx.close()}

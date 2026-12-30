@@ -1,0 +1,1442 @@
+{
+  "release": "d357d181e4f8fb1e29002bfd6c2eae64ee184fe4",
+  "previous": "71f3f5b0032f6cc4dd4fbbd37a20a7c789db034a",
+  "reading": "Reading 17.4.10 · First Light · d357d181e4 · 2026-12-30",
+  "scope": "Public website only. Signed-out Edge at simulated screen sizes. Fictional sign-ins restricted to the local pair. No independent recovery or hosted login claimed.",
+  "browser": "Edge 159.0.4402.78",
+  "sites": {
+    "codes": {
+      "site": "codes",
+      "url": "https://cawmmunity.codes/",
+      "hosted": "https://cawmmunity-codes.workspace-649475.chatgpt.site",
+      "version": 54,
+      "published": "2026-12-30T16:27:25.714224+00:00",
+      "reading": "Reading 17.4.10 · First Light · d357d181e4 · 2026-12-30",
+      "release": "d357d181e4f8fb1e29002bfd6c2eae64ee184fe4",
+      "siteSource": "fb5bb2654b02e742c9fd508ef145159ceacddc6c",
+      "swatches": 6,
+      "gallery": 4,
+      "views": 4,
+      "files": 98,
+      "images": 96,
+      "hsts": "max-age=86400",
+      "access": "public",
+      "rollback": {
+        "version": 53,
+        "siteSource": "c2463844a621f1d8b40f925a2c959e5dda87d073"
+      },
+      "build": {
+        "workerSHA256": "3928bc4290e95060da108296577741a5ec0d1e29afc88b53719d896b9c2e136f",
+        "bytes": 33159641,
+        "margin": 394791,
+        "filesChanged": [
+          "i-tools.js",
+          "i18n.js",
+          "index.html",
+          "tech.html"
+        ],
+        "publicFilesUnchanged": 984,
+        "embeddedWebP": 837,
+        "languageFiles": 84
+      },
+      "publicCheck": {
+        "redirect": {
+          "path": "/tech.html",
+          "status": 308,
+          "to": "https://cawmmunity.tech/",
+          "hsts": "max-age=86400"
+        },
+        "languageFiles": 84,
+        "artEmbeddedChecked": 8,
+        "tag": {
+          "host": "cawmmunity.codes",
+          "checked": "2026-12-30T16:33:39.369Z",
+          "expected": "7ced9114b91d4a704021e50a6344b883306d708abe62998928e248d4efb961b3",
+          "eq": false,
+          "marked": true,
+          "verified": true,
+          "extraBytes": 1114,
+          "inline": 1,
+          "otherChanges": false
+        },
+        "palette": [
+          {
+            "width": 360,
+            "lang": "fa",
+            "grid": "rtl",
+            "decodedThumbnails": 7,
+            "swatches": 12,
+            "misorderedBefore": [
+              "scarlet",
+              "sun",
+              "ember",
+              "snow"
+            ],
+            "misorderedAfter": [],
+            "optionLabels": 24,
+            "selectionPreserved": true,
+            "panelHex": true
+          },
+          {
+            "width": 390,
+            "lang": "ar",
+            "grid": "rtl",
+            "decodedThumbnails": 7,
+            "swatches": 12,
+            "misorderedBefore": [
+              "scarlet",
+              "sun",
+              "ember",
+              "snow"
+            ],
+            "misorderedAfter": [],
+            "optionLabels": 24,
+            "selectionPreserved": true,
+            "panelHex": true
+          },
+          {
+            "width": 820,
+            "lang": "he",
+            "grid": "rtl",
+            "decodedThumbnails": 7,
+            "swatches": 12,
+            "misorderedBefore": [
+              "scarlet",
+              "sun",
+              "ember",
+              "snow"
+            ],
+            "misorderedAfter": [],
+            "optionLabels": 24,
+            "selectionPreserved": true,
+            "panelHex": true
+          },
+          {
+            "width": 1440,
+            "lang": "ur",
+            "grid": "rtl",
+            "decodedThumbnails": 7,
+            "swatches": 12,
+            "misorderedBefore": [
+              "scarlet",
+              "sun",
+              "ember",
+              "snow"
+            ],
+            "misorderedAfter": [],
+            "optionLabels": 24,
+            "selectionPreserved": true,
+            "panelHex": true
+          },
+          {
+            "width": 390,
+            "lang": "en",
+            "grid": "ltr",
+            "decodedThumbnails": 7,
+            "swatches": 12,
+            "misorderedBefore": [],
+            "misorderedAfter": [],
+            "optionLabels": 24,
+            "selectionPreserved": true,
+            "panelHex": true
+          },
+          {
+            "width": 820,
+            "lang": "ja",
+            "grid": "ltr",
+            "decodedThumbnails": 7,
+            "swatches": 12,
+            "misorderedBefore": [],
+            "misorderedAfter": [],
+            "optionLabels": 24,
+            "selectionPreserved": true,
+            "panelHex": true
+          }
+        ],
+        "gallery": [
+          {
+            "width": 390,
+            "lang": "en",
+            "illustratedThemes": 19,
+            "moreThemes": 7,
+            "themes": [
+              "roseglass",
+              "northlight"
+            ],
+            "motionAndPauseChecked": true
+          },
+          {
+            "width": 1440,
+            "lang": "en",
+            "illustratedThemes": 19,
+            "moreThemes": 7,
+            "themes": [
+              "roseglass",
+              "northlight"
+            ],
+            "motionAndPauseChecked": true
+          },
+          {
+            "width": 820,
+            "lang": "ja",
+            "illustratedThemes": 19,
+            "moreThemes": 7,
+            "themes": [
+              "roseglass",
+              "northlight"
+            ],
+            "motionAndPauseChecked": false
+          },
+          {
+            "width": 360,
+            "lang": "fa",
+            "illustratedThemes": 19,
+            "moreThemes": 7,
+            "themes": [
+              "roseglass",
+              "northlight"
+            ],
+            "motionAndPauseChecked": false
+          }
+        ],
+        "help": [
+          {
+            "width": 390,
+            "lang": "en",
+            "changes": true,
+            "marked": 1,
+            "blocked": 2
+          },
+          {
+            "width": 390,
+            "lang": "ja",
+            "changes": true,
+            "marked": 1,
+            "blocked": 2
+          },
+          {
+            "width": 1440,
+            "lang": "en",
+            "changes": true,
+            "marked": 1,
+            "blocked": 2
+          },
+          {
+            "width": 1440,
+            "lang": "ja",
+            "changes": true,
+            "marked": 1,
+            "blocked": 2
+          },
+          {
+            "width": 820,
+            "lang": "ja",
+            "changes": true,
+            "marked": 1,
+            "blocked": 2
+          },
+          {
+            "width": 360,
+            "lang": "fa",
+            "changes": true,
+            "marked": 1,
+            "blocked": 2
+          }
+        ],
+        "reader": [
+          {
+            "width": 390,
+            "lang": "en",
+            "frame": {
+              "upright": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "placement": "art",
+                "position": "fixed",
+                "edges": [
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                "size": [
+                  77,
+                  77
+                ],
+                "gap": [
+                  24,
+                  24
+                ],
+                "inside": true,
+                "overflow": 0
+              },
+              "sideways": {
+                "viewport": [
+                  844,
+                  390
+                ],
+                "placement": "art",
+                "position": "fixed",
+                "edges": [
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                "size": [
+                  87,
+                  85
+                ],
+                "gap": [
+                  31,
+                  31
+                ],
+                "inside": true,
+                "overflow": 0
+              },
+              "returned": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "placement": "art",
+                "position": "fixed",
+                "edges": [
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                "size": [
+                  77,
+                  77
+                ],
+                "gap": [
+                  24,
+                  24
+                ],
+                "inside": true,
+                "overflow": 0
+              }
+            },
+            "picker": true,
+            "plainControls": true,
+            "reloaded": true
+          },
+          {
+            "width": 1440,
+            "lang": "en",
+            "frame": {
+              "viewport": [
+                1440,
+                900
+              ],
+              "placement": "art",
+              "position": "fixed",
+              "edges": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "size": [
+                87,
+                94
+              ],
+              "gap": [
+                53,
+                42
+              ],
+              "inside": true,
+              "overflow": 0
+            },
+            "picker": true,
+            "plainControls": true,
+            "reloaded": true
+          },
+          {
+            "width": 820,
+            "lang": "ja",
+            "frame": {
+              "upright": {
+                "viewport": [
+                  820,
+                  1180
+                ],
+                "placement": "art",
+                "position": "fixed",
+                "edges": [
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                "size": [
+                  52,
+                  85
+                ],
+                "gap": [
+                  30,
+                  31
+                ],
+                "inside": true,
+                "overflow": 0
+              },
+              "sideways": {
+                "viewport": [
+                  1180,
+                  820
+                ],
+                "placement": "art",
+                "position": "fixed",
+                "edges": [
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                "size": [
+                  52,
+                  85
+                ],
+                "gap": [
+                  43,
+                  38
+                ],
+                "inside": true,
+                "overflow": 0
+              },
+              "returned": {
+                "viewport": [
+                  820,
+                  1180
+                ],
+                "placement": "art",
+                "position": "fixed",
+                "edges": [
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                "size": [
+                  52,
+                  85
+                ],
+                "gap": [
+                  30,
+                  31
+                ],
+                "inside": true,
+                "overflow": 0
+              }
+            },
+            "picker": true,
+            "plainControls": true,
+            "reloaded": true
+          },
+          {
+            "width": 360,
+            "lang": "fa",
+            "frame": {
+              "viewport": [
+                360,
+                780
+              ],
+              "placement": "art",
+              "position": "fixed",
+              "edges": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "size": [
+                50,
+                77
+              ],
+              "gap": [
+                24,
+                24
+              ],
+              "inside": true,
+              "overflow": 0
+            },
+            "picker": true,
+            "plainControls": true,
+            "reloaded": true
+          }
+        ],
+        "submissions": 0
+      }
+    },
+    "tech": {
+      "site": "tech",
+      "url": "https://cawmmunity.tech/",
+      "hosted": "https://cawmmunity-tech.workspace-649475.chatgpt.site",
+      "version": 50,
+      "published": "2026-12-30T16:31:55.490552+00:00",
+      "reading": "Reading 17.4.10 · First Light · d357d181e4 · 2026-12-30",
+      "release": "d357d181e4f8fb1e29002bfd6c2eae64ee184fe4",
+      "siteSource": "0fc073d81b772ae1688d895fdbf8fc9c3a425dfc",
+      "swatches": 6,
+      "gallery": 4,
+      "views": 4,
+      "files": 99,
+      "images": 96,
+      "hsts": "max-age=86400",
+      "access": "public",
+      "rollback": {
+        "version": 49,
+        "siteSource": "bedfbeb956ca38d3091636728fba035eaac2d31e"
+      },
+      "build": {
+        "workerSHA256": "cca1f90d4cd964670f1985eee987fc97a22c609359df8a270d578beb4c15c7e3",
+        "bytes": 33276649,
+        "margin": 277783,
+        "filesChanged": [
+          "codes.html",
+          "i-tools.js",
+          "i18n.js",
+          "index.html"
+        ],
+        "publicFilesUnchanged": 985,
+        "embeddedWebP": 837,
+        "languageFiles": 84
+      },
+      "publicCheck": {
+        "redirect": {
+          "path": "/codes.html",
+          "status": 308,
+          "to": "https://cawmmunity.codes/",
+          "hsts": "max-age=86400"
+        },
+        "languageFiles": 84,
+        "artEmbeddedChecked": 8,
+        "tag": {
+          "host": "cawmmunity.tech",
+          "checked": "2026-12-30T16:33:39.472Z",
+          "expected": "ebbb66edcc05647b621f5ab78dec908892ec1868abcd8ca52c1770346a9b38b9",
+          "eq": false,
+          "marked": true,
+          "verified": true,
+          "extraBytes": 1114,
+          "inline": 1,
+          "otherChanges": false
+        },
+        "palette": [
+          {
+            "width": 360,
+            "lang": "fa",
+            "grid": "rtl",
+            "decodedThumbnails": 7,
+            "swatches": 12,
+            "misorderedBefore": [
+              "scarlet",
+              "sun",
+              "ember",
+              "snow"
+            ],
+            "misorderedAfter": [],
+            "optionLabels": 24,
+            "selectionPreserved": true,
+            "panelHex": true
+          },
+          {
+            "width": 390,
+            "lang": "ar",
+            "grid": "rtl",
+            "decodedThumbnails": 7,
+            "swatches": 12,
+            "misorderedBefore": [
+              "scarlet",
+              "sun",
+              "ember",
+              "snow"
+            ],
+            "misorderedAfter": [],
+            "optionLabels": 24,
+            "selectionPreserved": true,
+            "panelHex": true
+          },
+          {
+            "width": 820,
+            "lang": "he",
+            "grid": "rtl",
+            "decodedThumbnails": 7,
+            "swatches": 12,
+            "misorderedBefore": [
+              "scarlet",
+              "sun",
+              "ember",
+              "snow"
+            ],
+            "misorderedAfter": [],
+            "optionLabels": 24,
+            "selectionPreserved": true,
+            "panelHex": true
+          },
+          {
+            "width": 1440,
+            "lang": "ur",
+            "grid": "rtl",
+            "decodedThumbnails": 7,
+            "swatches": 12,
+            "misorderedBefore": [
+              "scarlet",
+              "sun",
+              "ember",
+              "snow"
+            ],
+            "misorderedAfter": [],
+            "optionLabels": 24,
+            "selectionPreserved": true,
+            "panelHex": true
+          },
+          {
+            "width": 390,
+            "lang": "en",
+            "grid": "ltr",
+            "decodedThumbnails": 7,
+            "swatches": 12,
+            "misorderedBefore": [],
+            "misorderedAfter": [],
+            "optionLabels": 24,
+            "selectionPreserved": true,
+            "panelHex": true
+          },
+          {
+            "width": 820,
+            "lang": "ja",
+            "grid": "ltr",
+            "decodedThumbnails": 7,
+            "swatches": 12,
+            "misorderedBefore": [],
+            "misorderedAfter": [],
+            "optionLabels": 24,
+            "selectionPreserved": true,
+            "panelHex": true
+          }
+        ],
+        "gallery": [
+          {
+            "width": 390,
+            "lang": "en",
+            "illustratedThemes": 19,
+            "moreThemes": 7,
+            "themes": [
+              "roseglass",
+              "northlight"
+            ],
+            "motionAndPauseChecked": true
+          },
+          {
+            "width": 1440,
+            "lang": "en",
+            "illustratedThemes": 19,
+            "moreThemes": 7,
+            "themes": [
+              "roseglass",
+              "northlight"
+            ],
+            "motionAndPauseChecked": true
+          },
+          {
+            "width": 820,
+            "lang": "ja",
+            "illustratedThemes": 19,
+            "moreThemes": 7,
+            "themes": [
+              "roseglass",
+              "northlight"
+            ],
+            "motionAndPauseChecked": false
+          },
+          {
+            "width": 360,
+            "lang": "fa",
+            "illustratedThemes": 19,
+            "moreThemes": 7,
+            "themes": [
+              "roseglass",
+              "northlight"
+            ],
+            "motionAndPauseChecked": false
+          }
+        ],
+        "help": [
+          {
+            "width": 390,
+            "lang": "en",
+            "changes": true,
+            "guestProfile": true,
+            "guestGeneral": true,
+            "marked": 1,
+            "blocked": 2
+          },
+          {
+            "width": 390,
+            "lang": "ja",
+            "changes": true,
+            "guestProfile": true,
+            "guestGeneral": true,
+            "marked": 1,
+            "blocked": 2
+          },
+          {
+            "width": 1440,
+            "lang": "en",
+            "changes": true,
+            "guestProfile": true,
+            "guestGeneral": true,
+            "marked": 1,
+            "blocked": 2
+          },
+          {
+            "width": 1440,
+            "lang": "ja",
+            "changes": true,
+            "guestProfile": true,
+            "guestGeneral": true,
+            "marked": 1,
+            "blocked": 2
+          },
+          {
+            "width": 820,
+            "lang": "ja",
+            "changes": true,
+            "guestProfile": true,
+            "guestGeneral": true,
+            "marked": 1,
+            "blocked": 2
+          },
+          {
+            "width": 360,
+            "lang": "fa",
+            "changes": true,
+            "guestProfile": true,
+            "guestGeneral": true,
+            "marked": 1,
+            "blocked": 2
+          }
+        ],
+        "reader": [
+          {
+            "width": 390,
+            "lang": "en",
+            "frame": {
+              "upright": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "placement": "art",
+                "position": "fixed",
+                "edges": [
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                "size": [
+                  77,
+                  77
+                ],
+                "gap": [
+                  24,
+                  24
+                ],
+                "inside": true,
+                "overflow": 0
+              },
+              "sideways": {
+                "viewport": [
+                  844,
+                  390
+                ],
+                "placement": "art",
+                "position": "fixed",
+                "edges": [
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                "size": [
+                  87,
+                  85
+                ],
+                "gap": [
+                  31,
+                  33
+                ],
+                "inside": true,
+                "overflow": 0
+              },
+              "returned": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "placement": "art",
+                "position": "fixed",
+                "edges": [
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                "size": [
+                  77,
+                  77
+                ],
+                "gap": [
+                  24,
+                  24
+                ],
+                "inside": true,
+                "overflow": 0
+              }
+            },
+            "picker": true,
+            "plainControls": true,
+            "reloaded": true
+          },
+          {
+            "width": 1440,
+            "lang": "en",
+            "frame": {
+              "viewport": [
+                1440,
+                900
+              ],
+              "placement": "art",
+              "position": "fixed",
+              "edges": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "size": [
+                87,
+                94
+              ],
+              "gap": [
+                53,
+                42
+              ],
+              "inside": true,
+              "overflow": 0
+            },
+            "picker": true,
+            "plainControls": true,
+            "reloaded": true
+          },
+          {
+            "width": 820,
+            "lang": "ja",
+            "frame": {
+              "upright": {
+                "viewport": [
+                  820,
+                  1180
+                ],
+                "placement": "art",
+                "position": "fixed",
+                "edges": [
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                "size": [
+                  52,
+                  85
+                ],
+                "gap": [
+                  30,
+                  41
+                ],
+                "inside": true,
+                "overflow": 0
+              },
+              "sideways": {
+                "viewport": [
+                  1180,
+                  820
+                ],
+                "placement": "art",
+                "position": "fixed",
+                "edges": [
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                "size": [
+                  52,
+                  85
+                ],
+                "gap": [
+                  43,
+                  38
+                ],
+                "inside": true,
+                "overflow": 0
+              },
+              "returned": {
+                "viewport": [
+                  820,
+                  1180
+                ],
+                "placement": "art",
+                "position": "fixed",
+                "edges": [
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                "size": [
+                  52,
+                  85
+                ],
+                "gap": [
+                  30,
+                  41
+                ],
+                "inside": true,
+                "overflow": 0
+              }
+            },
+            "picker": true,
+            "plainControls": true,
+            "reloaded": true
+          },
+          {
+            "width": 360,
+            "lang": "fa",
+            "frame": {
+              "viewport": [
+                360,
+                780
+              ],
+              "placement": "art",
+              "position": "fixed",
+              "edges": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "size": [
+                50,
+                77
+              ],
+              "gap": [
+                24,
+                24
+              ],
+              "inside": true,
+              "overflow": 0
+            },
+            "picker": true,
+            "plainControls": true,
+            "reloaded": true
+          }
+        ],
+        "submissions": 0,
+        "publicReply": [
+          {
+            "width": 390,
+            "source": "site language files",
+            "originalRestored": true,
+            "reload": true,
+            "translated": true,
+            "guest": true,
+            "context": true,
+            "packFiles": 4
+          },
+          {
+            "width": 1440,
+            "source": "site language files",
+            "originalRestored": true,
+            "reload": true,
+            "translated": true,
+            "guest": true,
+            "context": true,
+            "packFiles": 4
+          }
+        ]
+      }
+    }
+  },
+  "local": {
+    "websiteTests": {
+      "passed": 95,
+      "failed": 0,
+      "skipped": 0
+    },
+    "earlierPreview": "94/95. Updated an obsolete release-note assertion and reran against the release.",
+    "localPaletteViews": 12,
+    "localReleaseHelp": 12,
+    "choices": [
+      [
+        "codes",
+        29
+      ],
+      [
+        "tech",
+        29
+      ]
+    ],
+    "profiles": [
+      {
+        "w": 390,
+        "h": 844,
+        "lang": "en",
+        "profiles": 2,
+        "extraTab": "guest",
+        "copied": "guest",
+        "expired": "guest",
+        "duplicate": "guest",
+        "writes": 6,
+        "loginReplay": 0,
+        "ownReactions": 0,
+        "draftKept": true,
+        "topicIsolation": true,
+        "photo": true,
+        "reply": true,
+        "otherBrowserUnchanged": true,
+        "refresh": "guest"
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "lang": "ja",
+        "profiles": 2,
+        "extraTab": "guest",
+        "copied": "guest",
+        "expired": "guest",
+        "duplicate": "guest",
+        "writes": 6,
+        "loginReplay": 0,
+        "ownReactions": 0,
+        "draftKept": true,
+        "topicIsolation": true,
+        "photo": true,
+        "reply": true,
+        "otherBrowserUnchanged": true,
+        "refresh": "guest"
+      }
+    ],
+    "simulatedSignIn": {
+      "cases": 12,
+      "personalReadsBeforeConfirmation": 0,
+      "guestAfterSignOut": 12
+    },
+    "fictionalJournal": [
+      {
+        "width": 390,
+        "lang": "en",
+        "automatic": true,
+        "postContrast": 16.55,
+        "profileContrast": 16.55,
+        "signedOut": true,
+        "exitInMenu": true
+      },
+      {
+        "width": 820,
+        "lang": "ja",
+        "automatic": true,
+        "postContrast": 16.55,
+        "profileContrast": 16.55,
+        "signedOut": true,
+        "exitInMenu": true
+      },
+      {
+        "width": 1440,
+        "lang": "en",
+        "automatic": true,
+        "postContrast": 16.55,
+        "profileContrast": 16.55,
+        "signedOut": true,
+        "exitInMenu": true
+      },
+      {
+        "width": 360,
+        "lang": "fa",
+        "automatic": true,
+        "postContrast": 16.55,
+        "profileContrast": 16.55,
+        "signedOut": true,
+        "exitInMenu": true
+      }
+    ],
+    "interruptedLanguageDownload": {
+      "originalRetained": true,
+      "shortResponses": 1,
+      "reused": 2,
+      "requestsAfterRetry": 2,
+      "translated": true
+    },
+    "gallery": [
+      {
+        "site": "codes",
+        "width": 390,
+        "lang": "en",
+        "covers": {
+          "codes-roseglass.webp": "verified",
+          "codes-northlight.webp": "verified"
+        },
+        "scenes": 2
+      },
+      {
+        "site": "codes",
+        "width": 1440,
+        "lang": "en",
+        "covers": {
+          "codes-roseglass.webp": "verified",
+          "codes-northlight.webp": "verified"
+        },
+        "scenes": 2
+      },
+      {
+        "site": "codes",
+        "width": 820,
+        "lang": "ja",
+        "covers": {
+          "codes-roseglass.webp": "verified",
+          "codes-northlight.webp": "verified"
+        },
+        "scenes": 2
+      },
+      {
+        "site": "codes",
+        "width": 360,
+        "lang": "fa",
+        "covers": {
+          "codes-roseglass.webp": "verified",
+          "codes-northlight.webp": "verified"
+        },
+        "scenes": 2
+      },
+      {
+        "site": "tech",
+        "width": 390,
+        "lang": "en",
+        "covers": {
+          "tech-roseglass.webp": "verified",
+          "tech-northlight.webp": "verified",
+          "journal-roseglass.webp": "verified",
+          "boards-roseglass.webp": "verified",
+          "journal-northlight.webp": "verified",
+          "boards-northlight.webp": "verified"
+        },
+        "scenes": 34
+      },
+      {
+        "site": "tech",
+        "width": 1440,
+        "lang": "en",
+        "covers": {
+          "tech-northlight.webp": "verified",
+          "tech-roseglass.webp": "verified",
+          "journal-roseglass.webp": "verified",
+          "boards-roseglass.webp": "verified",
+          "journal-northlight.webp": "verified",
+          "boards-northlight.webp": "verified"
+        },
+        "scenes": 70
+      },
+      {
+        "site": "tech",
+        "width": 820,
+        "lang": "ja",
+        "covers": {
+          "tech-northlight.webp": "verified",
+          "tech-roseglass.webp": "verified",
+          "journal-roseglass.webp": "verified",
+          "boards-roseglass.webp": "verified",
+          "journal-northlight.webp": "verified",
+          "boards-northlight.webp": "verified"
+        },
+        "scenes": 70
+      },
+      {
+        "site": "tech",
+        "width": 360,
+        "lang": "fa",
+        "covers": {
+          "tech-northlight.webp": "verified",
+          "tech-roseglass.webp": "verified",
+          "journal-roseglass.webp": "verified",
+          "boards-roseglass.webp": "verified",
+          "journal-northlight.webp": "verified",
+          "boards-northlight.webp": "verified"
+        },
+        "scenes": 26
+      }
+    ],
+    "gallery-outage": [
+      {
+        "site": "codes",
+        "width": 390,
+        "lang": "en",
+        "covers": {
+          "codes-roseglass.webp": "cover",
+          "codes-northlight.webp": "cover"
+        },
+        "scenes": 2
+      },
+      {
+        "site": "codes",
+        "width": 1440,
+        "lang": "en",
+        "covers": {
+          "codes-roseglass.webp": "cover",
+          "codes-northlight.webp": "cover"
+        },
+        "scenes": 2
+      },
+      {
+        "site": "codes",
+        "width": 820,
+        "lang": "ja",
+        "covers": {
+          "codes-roseglass.webp": "cover",
+          "codes-northlight.webp": "cover"
+        },
+        "scenes": 2
+      },
+      {
+        "site": "codes",
+        "width": 360,
+        "lang": "fa",
+        "covers": {
+          "codes-roseglass.webp": "cover",
+          "codes-northlight.webp": "cover"
+        },
+        "scenes": 2
+      },
+      {
+        "site": "tech",
+        "width": 390,
+        "lang": "en",
+        "covers": {
+          "tech-roseglass.webp": "cover",
+          "tech-northlight.webp": "cover",
+          "journal-roseglass.webp": "cover",
+          "boards-roseglass.webp": "cover",
+          "journal-northlight.webp": "cover",
+          "boards-northlight.webp": "cover"
+        },
+        "scenes": 34
+      },
+      {
+        "site": "tech",
+        "width": 1440,
+        "lang": "en",
+        "covers": {
+          "tech-roseglass.webp": "cover",
+          "tech-northlight.webp": "cover",
+          "journal-roseglass.webp": "cover",
+          "boards-roseglass.webp": "cover",
+          "journal-northlight.webp": "cover",
+          "boards-northlight.webp": "cover"
+        },
+        "scenes": 70
+      },
+      {
+        "site": "tech",
+        "width": 820,
+        "lang": "ja",
+        "covers": {
+          "tech-roseglass.webp": "cover",
+          "tech-northlight.webp": "cover",
+          "journal-roseglass.webp": "cover",
+          "boards-roseglass.webp": "cover",
+          "journal-northlight.webp": "cover",
+          "boards-northlight.webp": "cover"
+        },
+        "scenes": 70
+      },
+      {
+        "site": "tech",
+        "width": 360,
+        "lang": "fa",
+        "covers": {
+          "tech-roseglass.webp": "cover",
+          "tech-northlight.webp": "cover",
+          "journal-roseglass.webp": "cover",
+          "boards-roseglass.webp": "cover",
+          "journal-northlight.webp": "cover",
+          "boards-northlight.webp": "cover"
+        },
+        "scenes": 26
+      }
+    ]
+  },
+  "observedVersions": {
+    "journalFirst": {
+      "checked": "2026-12-30T16:32:37.866Z",
+      "served": "Reading 17.4.9 · First Light · 71f3f5b003 · 2026-12-30",
+      "hashExcludingInlineTag": "06ead3050133c97720bc101eeedc2d92708cbbab9e84af6c779eb5fb316ad163",
+      "matchesRelease": "71f3f5b0032f6cc4dd4fbbd37a20a7c789db034a"
+    },
+    "nextReads": [
+      {
+        "address": "https://cawmmunity.tech/",
+        "utc": "2026-12-30T16:33:17.523Z",
+        "status": 200,
+        "reading": "Reading 17.4.10",
+        "matchesRelease": true
+      },
+      {
+        "address": "https://cawmmunity-tech.workspace-649475.chatgpt.site/",
+        "utc": "2026-12-30T16:33:18.441Z",
+        "status": 200,
+        "reading": "Reading 17.4.10",
+        "matchesRelease": true
+      },
+      {
+        "address": "https://cawmmunity.codes/",
+        "utc": "2026-12-30T16:33:18.578Z",
+        "status": 200,
+        "reading": "Reading 17.4.10",
+        "matchesRelease": true
+      },
+      {
+        "address": "https://cawmmunity-codes.workspace-649475.chatgpt.site/",
+        "utc": "2026-12-30T16:33:19.586Z",
+        "status": 200,
+        "reading": "Reading 17.4.10",
+        "matchesRelease": true
+      }
+    ]
+  },
+  "alternateBuilds": {
+    "label": "Reading 17.4.10 · First Light · d357d181e4 · 2026-12-30",
+    "limit": 33554432,
+    "source": "e521fe9a22750001f359a1c741353b3cbe9668b7",
+    "rows": [
+      {
+        "onDemand": [],
+        "removedCovers": [],
+        "sites": {
+          "codes": {
+            "worker": "3928bc4290e95060da108296577741a5ec0d1e29afc88b53719d896b9c2e136f",
+            "bytes": 33159641,
+            "margin": 394791,
+            "saving": 0,
+            "embedded": 837,
+            "onDemand": 88
+          },
+          "tech": {
+            "worker": "cca1f90d4cd964670f1985eee987fc97a22c609359df8a270d578beb4c15c7e3",
+            "bytes": 33276649,
+            "margin": 277783,
+            "saving": 0,
+            "embedded": 837,
+            "onDemand": 88
+          }
+        }
+      },
+      {
+        "onDemand": [
+          "roseglass"
+        ],
+        "removedCovers": [
+          "boards-roseglass.webp",
+          "codes-roseglass.webp",
+          "journal-roseglass.webp",
+          "tech-roseglass.webp"
+        ],
+        "sites": {
+          "codes": {
+            "worker": "2acdde8fd925bc5cc50dff84bb100069f8e068879bd023953dd9f4700de966dc",
+            "bytes": 32030359,
+            "margin": 1524073,
+            "saving": 1129282,
+            "embedded": 833,
+            "onDemand": 92
+          },
+          "tech": {
+            "worker": "97ac42b0748402f102956cf79764cfcd4c27773ec9bc430cbff158f1e9db629a",
+            "bytes": 32147367,
+            "margin": 1407065,
+            "saving": 1129282,
+            "embedded": 833,
+            "onDemand": 92
+          }
+        }
+      },
+      {
+        "onDemand": [
+          "northlight"
+        ],
+        "removedCovers": [
+          "boards-northlight.webp",
+          "codes-northlight.webp",
+          "journal-northlight.webp",
+          "tech-northlight.webp"
+        ],
+        "sites": {
+          "codes": {
+            "worker": "29791307cfa526811692c95f6f38134b61e9a7ec40852af5dcf68294c78db814",
+            "bytes": 32076673,
+            "margin": 1477759,
+            "saving": 1082968,
+            "embedded": 833,
+            "onDemand": 92
+          },
+          "tech": {
+            "worker": "9f0aa3d12bb9da14393e15346feb2fb086f7f72fbc5179255e016f80b063b8bf",
+            "bytes": 32193681,
+            "margin": 1360751,
+            "saving": 1082968,
+            "embedded": 833,
+            "onDemand": 92
+          }
+        }
+      },
+      {
+        "onDemand": [
+          "roseglass",
+          "northlight"
+        ],
+        "removedCovers": [
+          "boards-northlight.webp",
+          "boards-roseglass.webp",
+          "codes-northlight.webp",
+          "codes-roseglass.webp",
+          "journal-northlight.webp",
+          "journal-roseglass.webp",
+          "tech-northlight.webp",
+          "tech-roseglass.webp"
+        ],
+        "sites": {
+          "codes": {
+            "worker": "16aeaf81566342ada1a6d860b1b9d7d9ca7ab26d63f0445404eda2f24baf635e",
+            "bytes": 30944159,
+            "margin": 2610273,
+            "saving": 2215482,
+            "embedded": 829,
+            "onDemand": 96
+          },
+          "tech": {
+            "worker": "7d86a53555b909b5d2e236e3ecfb3044bc664b2b090734427f8b5d95cf8eb61b",
+            "bytes": 31061167,
+            "margin": 2493265,
+            "saving": 2215482,
+            "embedded": 829,
+            "onDemand": 96
+          }
+        }
+      }
+    ]
+  }
+}
