@@ -1,0 +1,358 @@
+{
+  "dateUTC": "2026-12-30",
+  "edition": "Reading 17.4.11 · First Light",
+  "source": "3bf40be350000eb558a641bb5a077d73455fe98d",
+  "sites": {
+    "codes": {
+      "url": "https://cawmmunity.codes",
+      "access": "public",
+      "version": 55,
+      "sourceCommit": "f5a224472fa66ee7ab5cc2291e9fca07929ed8c8",
+      "rollback": 54,
+      "deployedUTC": "2026-12-30T19:12:52.678686+00:00",
+      "published": "succeeded",
+      "workerBytes": 33178253,
+      "workerSHA256": "1754d779cf415136f2a70b7b57b0ae6952c0328e529d27050924ae5176c9c0a8"
+    },
+    "tech": {
+      "url": "https://cawmmunity.tech",
+      "access": "public",
+      "version": 51,
+      "sourceCommit": "d58fda1128ffe288738fade56bde064142eda5b2",
+      "rollback": 50,
+      "deployedUTC": "2026-12-30T19:13:53.222603+00:00",
+      "published": "succeeded",
+      "workerBytes": 33295257,
+      "workerSHA256": "b599991b745ca517ad694fe5377f595af8b48031e436445f39e062d8ee1b4c9f"
+    }
+  },
+  "earlierChecks": [
+    {
+      "utc": "2026-12-30T19:13:24.102Z",
+      "root": "https://cawmmunity.tech/",
+      "status": 200,
+      "label": "Reading 17.4.10",
+      "match": "d357d181e4f8fb1e29002bfd6c2eae64ee184fe4",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T19:13:25.195Z",
+      "root": "https://cawmmunity-tech.workspace-649475.chatgpt.site/",
+      "status": 200,
+      "label": "Reading 17.4.10",
+      "match": "d357d181e4f8fb1e29002bfd6c2eae64ee184fe4",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T19:13:25.780Z",
+      "root": "https://cawmmunity.codes/",
+      "status": 200,
+      "label": "Reading 17.4.11",
+      "match": "3bf40be350000eb558a641bb5a077d73455fe98d",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T19:13:26.910Z",
+      "root": "https://cawmmunity-codes.workspace-649475.chatgpt.site/",
+      "status": 200,
+      "label": "Reading 17.4.11",
+      "match": "3bf40be350000eb558a641bb5a077d73455fe98d",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T19:14:08.799Z",
+      "root": "https://cawmmunity.tech/",
+      "status": 200,
+      "label": "Reading 17.4.10",
+      "match": "d357d181e4f8fb1e29002bfd6c2eae64ee184fe4",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T19:14:10.031Z",
+      "root": "https://cawmmunity-tech.workspace-649475.chatgpt.site/",
+      "status": 200,
+      "label": "Reading 17.4.11",
+      "match": "3bf40be350000eb558a641bb5a077d73455fe98d",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T19:14:10.502Z",
+      "root": "https://cawmmunity.codes/",
+      "status": 200,
+      "label": "Reading 17.4.11",
+      "match": "3bf40be350000eb558a641bb5a077d73455fe98d",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T19:14:10.612Z",
+      "root": "https://cawmmunity-codes.workspace-649475.chatgpt.site/",
+      "status": 200,
+      "label": "Reading 17.4.11",
+      "match": "3bf40be350000eb558a641bb5a077d73455fe98d",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    }
+  ],
+  "finalChecks": [
+    {
+      "utc": "2026-12-30T19:14:32.450Z",
+      "root": "https://cawmmunity.tech/",
+      "status": 200,
+      "label": "Reading 17.4.11",
+      "match": "3bf40be350000eb558a641bb5a077d73455fe98d",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T19:14:33.448Z",
+      "root": "https://cawmmunity-tech.workspace-649475.chatgpt.site/",
+      "status": 200,
+      "label": "Reading 17.4.11",
+      "match": "3bf40be350000eb558a641bb5a077d73455fe98d",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T19:14:33.562Z",
+      "root": "https://cawmmunity.codes/",
+      "status": 200,
+      "label": "Reading 17.4.11",
+      "match": "3bf40be350000eb558a641bb5a077d73455fe98d",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T19:14:33.682Z",
+      "root": "https://cawmmunity-codes.workspace-649475.chatgpt.site/",
+      "status": 200,
+      "label": "Reading 17.4.11",
+      "match": "3bf40be350000eb558a641bb5a077d73455fe98d",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    }
+  ],
+  "comparison": "GET without credentials. Compare the UTF-8 homepage against build.json after excluding the provider-style inline challenge matching all three markers. Additional browser results use the public page with no source edits.",
+  "local": {
+    "passed": 95,
+    "failed": 0,
+    "skipped": 0,
+    "transportChecks": 29,
+    "transportIssues": 0,
+    "languageChoices": 29
+  },
+  "browser": {
+    "qa-rc": {
+      "mode": "local",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "captures": true,
+      "stamp": "Reading 17.4.11 · First Light · 3bf40be350 · 2026-12-30",
+      "revision": "3bf40be350000eb558a641bb5a077d73455fe98d",
+      "rows": [
+        {
+          "site": "codes",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "checked": 29,
+          "requestsOnOpen": 0,
+          "writes": 0,
+          "pngSHA256": "fe2a3da85875b97dd6a3b0c25863ee5c652684cb9bef13ae3a618e6e0e99e2a9"
+        },
+        {
+          "site": "codes",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "checked": 1,
+          "requestsOnOpen": 0,
+          "writes": 0,
+          "pngSHA256": "da56d47fa19eefd04d0e6d4518d381d95b4af725de16293faf4979c12a48fc6a"
+        },
+        {
+          "site": "codes",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "checked": 1,
+          "requestsOnOpen": 0,
+          "writes": 0,
+          "pngSHA256": "74bb63cc525d35cff0ff37a47e6f85e5ac6d24f2186fd2c16eaf2a924afa8050"
+        },
+        {
+          "site": "codes",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "checked": 1,
+          "requestsOnOpen": 0,
+          "writes": 0,
+          "pngSHA256": "1b47003622ad6e90b8f950df5e6df7817c68a816878d4bc414ed5eb420de8e0a"
+        },
+        {
+          "site": "tech",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "checked": 29,
+          "requestsOnOpen": 0,
+          "writes": 0,
+          "pngSHA256": "2a56ae6ba490b56a7b91b5ebef4e0941cbfe7063e200efcf9457811a48f3ba5a"
+        },
+        {
+          "site": "tech",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "checked": 1,
+          "requestsOnOpen": 0,
+          "writes": 0,
+          "pngSHA256": "78668c6f9659e67b7a2bc2668c63bc5fe2d194297d79a93be4ed359b3ef29f63"
+        },
+        {
+          "site": "tech",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "checked": 1,
+          "requestsOnOpen": 0,
+          "writes": 0,
+          "pngSHA256": "7d01a41a8c22f8f3a4f46446fa1d4b83207ac29baaf3abe8893d902aa4c643af"
+        },
+        {
+          "site": "tech",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "checked": 1,
+          "requestsOnOpen": 0,
+          "writes": 0,
+          "pngSHA256": "19eb462dbb61af41d31f2994c823f046a740d7ad504d1c1e344174f84de11965"
+        }
+      ],
+      "case": "public-review-privacy"
+    },
+    "qa-live-codes": {
+      "mode": "codes",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "captures": true,
+      "stamp": "Reading 17.4.11 · First Light · 3bf40be350 · 2026-12-30",
+      "revision": "3bf40be350000eb558a641bb5a077d73455fe98d",
+      "rows": [
+        {
+          "site": "codes",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "checked": 1,
+          "requestsOnOpen": 0,
+          "writes": 0,
+          "pngSHA256": "fe2a3da85875b97dd6a3b0c25863ee5c652684cb9bef13ae3a618e6e0e99e2a9"
+        },
+        {
+          "site": "codes",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "checked": 1,
+          "requestsOnOpen": 0,
+          "writes": 0,
+          "pngSHA256": "da56d47fa19eefd04d0e6d4518d381d95b4af725de16293faf4979c12a48fc6a"
+        },
+        {
+          "site": "codes",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "checked": 1,
+          "requestsOnOpen": 0,
+          "writes": 0,
+          "pngSHA256": "74bb63cc525d35cff0ff37a47e6f85e5ac6d24f2186fd2c16eaf2a924afa8050"
+        },
+        {
+          "site": "codes",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "checked": 1,
+          "requestsOnOpen": 0,
+          "writes": 0,
+          "pngSHA256": "1b47003622ad6e90b8f950df5e6df7817c68a816878d4bc414ed5eb420de8e0a"
+        }
+      ],
+      "case": "public-review-privacy"
+    },
+    "qa-live-tech": {
+      "mode": "tech",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "captures": true,
+      "stamp": "Reading 17.4.11 · First Light · 3bf40be350 · 2026-12-30",
+      "revision": "3bf40be350000eb558a641bb5a077d73455fe98d",
+      "rows": [
+        {
+          "site": "tech",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "checked": 1,
+          "requestsOnOpen": 0,
+          "writes": 0,
+          "pngSHA256": "2a56ae6ba490b56a7b91b5ebef4e0941cbfe7063e200efcf9457811a48f3ba5a"
+        },
+        {
+          "site": "tech",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "checked": 1,
+          "requestsOnOpen": 0,
+          "writes": 0,
+          "pngSHA256": "78668c6f9659e67b7a2bc2668c63bc5fe2d194297d79a93be4ed359b3ef29f63"
+        },
+        {
+          "site": "tech",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "checked": 1,
+          "requestsOnOpen": 0,
+          "writes": 0,
+          "pngSHA256": "7d01a41a8c22f8f3a4f46446fa1d4b83207ac29baaf3abe8893d902aa4c643af"
+        },
+        {
+          "site": "tech",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "checked": 1,
+          "requestsOnOpen": 0,
+          "writes": 0,
+          "pngSHA256": "19eb462dbb61af41d31f2994c823f046a740d7ad504d1c1e344174f84de11965"
+        }
+      ],
+      "case": "public-review-privacy"
+    }
+  },
+  "scope": "Signed-out Edge at emulated sizes. Public browser checks used one selected language per visit. No claims about other browsers, authenticated use, private participation, separate custody or finality."
+}
