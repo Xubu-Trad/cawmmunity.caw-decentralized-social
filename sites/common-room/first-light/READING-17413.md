@@ -1,0 +1,52 @@
+# Reading 17.4.13 · Replies and translation
+
+30 December 2026 UTC · [Source](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/1cf95d0da1fd974e4563a97fe548ad5b7130b626/sites/common-room/first-light) · [Release record](reading-17413.json)
+
+Open [Latest in the Journal](https://cawmmunity.tech/#journal). A post and the replies to it now take one place in the feed. Choose **Replies** below the post to open or close the conversation. **Reply** still lets you write. The count includes replies to replies. For example, #20 shows two replies and #22 points back to #21. A new reply brings the conversation back to the top once.
+
+Open **Translate** on the post or reply. Check the original language, choose a different destination, then select **Translate** or **Download & translate**. English to Japanese offered 40 MB and Japanese to English offered 41 MB on the first visit. The site requests language files by their digest. Text stays on the reader’s device in this path. **Show original** restores the author’s words. Machine translation can get the meaning wrong. Supported pairs depend on the local packs and the browser. If detection misses, select the original language manually.
+
+| Public website | Live version | Previous version | Worker bytes |
+| --- | --- | --- | --- |
+| [Guide](https://cawmmunity.codes/) | 57 | 56 | 33,182,689 |
+| [Journal](https://cawmmunity.tech/#journal) | 53 | 52 | 33,302,666 |
+
+The guide went live first. Both projects kept their public audience, artwork, authentication and database bindings. The Journal read handler changed. Posting, account checks and database migrations stayed intact. No records were rewritten. Older clients retain the previous read format until they refresh.
+
+## What the feed groups
+
+- Existing and future replies use their stored parent links. Independent posts, quotes and shares keep their own entries. We never guess parentage from text, author or timing.
+- Apply the current topic and reader filters first. A surviving reply whose parent is missing, removed or outside the view stays visible. A profile or personal view cannot pull in unrelated writing through a reply link.
+- Group eligible replies before paging. The most recent action orders conversations. The open branch loads oldest first in groups of 25, retaining immediate parent links. The read checks board, parent, depth, cut-off, counts and viewer before appending. An inconsistent page can be refreshed. Direct links still open their own discussions.
+- Search and saved-item controls work on loaded posts and replies. Expand a conversation to load its replies. Reopening it keeps the current translation and does not duplicate a row.
+
+## What was verified
+
+- 103 local tests passed. The six conversation tests cover new and legacy rows, ordering, page boundaries, 72 levels, missing parents, filtered views and invalid requests. All 29 local transport checks passed.
+- Twelve local browser cases included signed-in simulations with fictional data. The longer example covered 56 replies, 50 board posts, interruption and retry. A separate trial rejected a truncated language file and recovered on retry. One early local Japanese-to-English attempt stopped after four file reads. Its cause remains unknown. The final local and public checks passed.
+- Twelve signed-out public cases ran in Edge 159 on Windows, with zero writes. Both sites passed English 390 and 1440 px, Japanese 820 px and right-to-left Persian 360 px. On the Journal, #20 opened with Enter, #21 and #22 each appeared once, the reply could be expanded, and search reopened a closed conversation. All 19 guide presets remained available.
+- Four of those cases used real language files. At 390 and 1440 px, #21 rendered in Japanese and returned to English. The Japanese reply #14 rendered in English, kept the link to #13 and restored the original. The reverse translation survived reload without another download. Language-file requests were checked for explicit choice, expected paths, empty request bodies and absence of credentials. The checks do not certify translation accuracy.
+- Both public domains and their hosting addresses returned HTTP 200. The homepages matched the build apart from one additional inline script matching the existing challenge markers. The browser reported blocked inline execution. The markers alone cannot identify its source. All eight tested scripts and styles matched the release bytes. Physical Safari and live account flows were not exercised.
+
+## Repeat the checks
+
+Use Node 24 and the [paired build prerequisites](README.md) for the pinned Reading 17.3 input. From this directory, set CAW_BEFORE to that pair, PAIR to a new build directory and OUT to a fresh evidence directory. Set CAW_PLAYWRIGHT and CAW_BROWSER to the installed Playwright module and Chromium executable if needed. For the offline translation checks, set CAW_LANGUAGE_FILES to the verified local language-file directory. Keep all writes on the disposable local pair.
+
+```sh
+node build.mjs "$CAW_BEFORE" "$PAIR" 1cf95d0da1fd974e4563a97fe548ad5b7130b626 2026-12-30
+export CAW_TECH="$PAIR/cawmmunity.tech"
+node --test --test-concurrency=1 --test-timeout=90000 *.test.mjs
+node journey.mjs local "$PAIR" "$OUT/local" chromium threads
+node journey.mjs local "$PAIR" "$OUT/long" chromium long 390
+node journey.mjs local "$PAIR" "$OUT/folios" chromium folios 390
+node journey.mjs local "$PAIR" "$OUT/streams" chromium streams 390
+node journey.mjs local "$PAIR" "$OUT/translation" chromium translate-thread 390
+node journey.mjs codes "$PAIR" "$OUT/guide" chromium threads
+node journey.mjs tech "$PAIR" "$OUT/journal" chromium threads
+node journey.mjs tech "$PAIR" "$OUT/to-ja" chromium translate-thread 390
+node journey.mjs tech "$PAIR" "$OUT/to-en" chromium read-reply 390 13 14
+node journey.mjs tech "$PAIR" "$OUT/wide-to-ja" chromium translate-thread 1440
+node journey.mjs tech "$PAIR" "$OUT/wide-to-en" chromium read-reply 1440 13 14
+```
+
+Public checks depend on the named public examples remaining visible, the version still being served and the language files being available. These checks establish website behavior only. [Independent archive custody and witnessed recovery](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) remain unconfirmed. There is no new collection window, authenticated starting checkpoint, public Sepolia deployment or real-fund activation.

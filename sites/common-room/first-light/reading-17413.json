@@ -1,0 +1,724 @@
+{
+  "reading": "17.4.13",
+  "revision": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+  "sites": {
+    "codes": {
+      "url": "https://cawmmunity.codes",
+      "access": "public",
+      "version": 57,
+      "sourceCommit": "415cdc25ff589e557190ec29e02710705b802e63",
+      "rollback": 56,
+      "deployedUTC": "2026-12-30T20:54:30.410288+00:00",
+      "published": "succeeded",
+      "workerBytes": 33182689,
+      "workerSHA256": "609f04448b52ba71ce56cd406ffc2216aa41ae16587ee6a1c66538bd01c202aa"
+    },
+    "tech": {
+      "url": "https://cawmmunity.tech",
+      "access": "public",
+      "version": 53,
+      "sourceCommit": "357a3e3d8415e38f74e221c18fde1c30e928e7fc",
+      "rollback": 52,
+      "deployedUTC": "2026-12-30T20:55:51.013986+00:00",
+      "published": "succeeded",
+      "workerBytes": 33302666,
+      "workerSHA256": "c4cc78f1242d4f18c5d9a4124dd4348105641ba7b4e0bfc8e26ef09ccad8404f"
+    }
+  },
+  "domains": [
+    {
+      "utc": "2026-12-30T20:56:04.114Z",
+      "root": "https://cawmmunity.tech/",
+      "status": 200,
+      "label": "Reading 17.4.13",
+      "match": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T20:56:04.643Z",
+      "root": "https://cawmmunity-tech.workspace-649475.chatgpt.site/",
+      "status": 200,
+      "label": "Reading 17.4.13",
+      "match": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T20:56:05.100Z",
+      "root": "https://cawmmunity.codes/",
+      "status": 200,
+      "label": "Reading 17.4.13",
+      "match": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T20:56:05.202Z",
+      "root": "https://cawmmunity-codes.workspace-649475.chatgpt.site/",
+      "status": 200,
+      "label": "Reading 17.4.13",
+      "match": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    }
+  ],
+  "resources": [
+    {
+      "z": "codes",
+      "file": "i-social.js",
+      "status": 200,
+      "match": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "utc": "2026-12-30T20:56:09.402Z"
+    },
+    {
+      "z": "codes",
+      "file": "room.js",
+      "status": 200,
+      "match": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "utc": "2026-12-30T20:56:09.449Z"
+    },
+    {
+      "z": "codes",
+      "file": "reading.js",
+      "status": 200,
+      "match": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "utc": "2026-12-30T20:56:09.523Z"
+    },
+    {
+      "z": "codes",
+      "file": "first-light.css",
+      "status": 200,
+      "match": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "utc": "2026-12-30T20:56:09.591Z"
+    },
+    {
+      "z": "tech",
+      "file": "i-social.js",
+      "status": 200,
+      "match": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "utc": "2026-12-30T20:56:10.108Z"
+    },
+    {
+      "z": "tech",
+      "file": "room.js",
+      "status": 200,
+      "match": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "utc": "2026-12-30T20:56:10.155Z"
+    },
+    {
+      "z": "tech",
+      "file": "reading.js",
+      "status": 200,
+      "match": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "utc": "2026-12-30T20:56:10.303Z"
+    },
+    {
+      "z": "tech",
+      "file": "first-light.css",
+      "status": 200,
+      "match": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "utc": "2026-12-30T20:56:10.351Z"
+    }
+  ],
+  "notes": [
+    "Read-only verification on the two public sites used fresh signed-out Edge contexts. Screen sizes are viewports. Physical Safari and real account sign-ins were not tested. Local writes used fictional users and a disposable SQLite database.",
+    "The extra inline script matched the previously seen challenge markers and produced blocked inline policy reports. Origin is not attested. No policy was weakened.",
+    "One early local Japanese-to-English run stopped after four file reads for an unknown reason. The unchanged release path subsequently translated the local example and the live reply. A deliberately incomplete local file was rejected and a retry succeeded.",
+    "A manual selection applies on the current device. Translation availability and quality vary by language pair and browser. No text was included in the checked language-file requests.",
+    "Public recovery evidence, separate custody, checkpoint authentication and permission to activate a protocol remain outside this website check."
+  ],
+  "checks": {
+    "localTransport": 29,
+    "transportViolations": 0,
+    "localTests": 103,
+    "localFailures": 0,
+    "localBrowserCases": 12,
+    "publicBrowserCases": 12,
+    "publicThreadOrGuideViews": 8,
+    "publicOnDeviceTranslations": 4,
+    "publicWrites": 0
+  },
+  "browser": [
+    {
+      "mode": "local",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "captures": true,
+      "stamp": "Reading 17.4.13 · First Light · 1cf95d0da1 · 2026-12-30",
+      "revision": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "rows": [
+        {
+          "site": "tech",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "nesting": [
+            1,
+            2,
+            3
+          ],
+          "offers": [
+            "en/ja",
+            "en/es"
+          ],
+          "search": true,
+          "expand": true,
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "tech",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "nesting": [
+            1,
+            2,
+            3
+          ],
+          "offers": [
+            "en/ja",
+            "en/es"
+          ],
+          "search": true,
+          "expand": true,
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "tech",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "nesting": [
+            1,
+            2,
+            3
+          ],
+          "offers": [
+            "en/ja",
+            "en/es"
+          ],
+          "search": true,
+          "expand": true,
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "tech",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "nesting": [
+            1,
+            2,
+            3
+          ],
+          "offers": [
+            "en/ja",
+            "en/es"
+          ],
+          "search": true,
+          "expand": true,
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "codes",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "themes": 19,
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "codes",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "themes": 19,
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "codes",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "themes": 19,
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "codes",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "themes": 19,
+          "writes": 0,
+          "downloads": 0
+        }
+      ],
+      "case": "conversation-folds"
+    },
+    {
+      "mode": "local",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "captures": true,
+      "stamp": "Reading 17.4.13 · First Light · 1cf95d0da1 · 2026-12-30",
+      "revision": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "rows": [
+        {
+          "engine": "chromium",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "writes": 13,
+          "checks": 15,
+          "drift": 0,
+          "expanded": 50,
+          "threadReplies": 56,
+          "board": 50,
+          "draft": true,
+          "retries": 2,
+          "viewerRefused": true,
+          "duplicateRefused": true,
+          "guestPrompt": true,
+          "guestWrites": 0,
+          "olderKeptCards": true,
+          "filtersUpdated": true
+        }
+      ],
+      "case": "older-posts",
+      "worker": "c4cc78f1242d4f18c5d9a4124dd4348105641ba7b4e0bfc8e26ef09ccad8404f"
+    },
+    {
+      "mode": "local",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "captures": true,
+      "stamp": "Reading 17.4.13 · First Light · 1cf95d0da1 · 2026-12-30",
+      "revision": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "rows": [
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "ja",
+          "profile": true,
+          "editor": true,
+          "share": true,
+          "guest": true,
+          "photo": true,
+          "draft": true,
+          "quote": true,
+          "legacy": true,
+          "lostPhoto": true,
+          "phrases": true,
+          "interrupted": true,
+          "model": "test double",
+          "authenticLink": true,
+          "deleted": true,
+          "memberReply": true,
+          "guestReply": true,
+          "headingsExplicit": true,
+          "parentPreserved": true,
+          "repeatedQuoteCancel": 3,
+          "preservedEditedQuote": true,
+          "noReadButtons": true,
+          "oneParentCard": true,
+          "writes": 7,
+          "guestWrites": 0
+        }
+      ],
+      "case": "profile-citations",
+      "worker": "c4cc78f1242d4f18c5d9a4124dd4348105641ba7b4e0bfc8e26ef09ccad8404f"
+    },
+    {
+      "mode": "local",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "captures": true,
+      "stamp": "Reading 17.4.13 · First Light · 1cf95d0da1 · 2026-12-30",
+      "revision": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "rows": [
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "source": "local archive",
+          "blockedFixtureIcons": 0,
+          "exitInMenu": true,
+          "latest": [
+            "#boards/messages",
+            "#journal",
+            "#boards/workshop"
+          ],
+          "personal": [
+            7,
+            14,
+            12,
+            9,
+            4
+          ],
+          "profileContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "postContrast": {
+            "bg": "color(srgb 0.698108 1 0.79264)",
+            "fg": "rgb(4, 17, 12)",
+            "ratio": 16.55
+          },
+          "automatic": true,
+          "signOut": true,
+          "packRequests": 7
+        }
+      ],
+      "case": "latest-and-on-device-languages",
+      "worker": "c4cc78f1242d4f18c5d9a4124dd4348105641ba7b4e0bfc8e26ef09ccad8404f"
+    },
+    {
+      "mode": "local",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "captures": true,
+      "stamp": "Reading 17.4.13 · First Light · 1cf95d0da1 · 2026-12-30",
+      "revision": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "rows": [
+        {
+          "width": 390,
+          "height": 844,
+          "pair": "en/ja",
+          "originalRestored": true,
+          "reopened": true,
+          "languageFiles": [
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "inline": {
+            "marked": 0,
+            "blocked": 0
+          },
+          "writes": 0,
+          "noTextInRequests": true
+        }
+      ],
+      "case": "translate-thread"
+    },
+    {
+      "mode": "codes",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "captures": true,
+      "stamp": "Reading 17.4.13 · First Light · 1cf95d0da1 · 2026-12-30",
+      "revision": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "rows": [
+        {
+          "site": "codes",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "themes": 19,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "codes",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "themes": 19,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "codes",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "themes": 19,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "codes",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "themes": 19,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        }
+      ],
+      "case": "conversation-folds"
+    },
+    {
+      "mode": "tech",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "captures": true,
+      "stamp": "Reading 17.4.13 · First Light · 1cf95d0da1 · 2026-12-30",
+      "revision": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "rows": [
+        {
+          "site": "tech",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "nesting": [
+            20,
+            21,
+            22
+          ],
+          "offers": [
+            "en/ja",
+            "en/es",
+            "ja/en"
+          ],
+          "search": true,
+          "expand": true,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "tech",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "nesting": [
+            20,
+            21,
+            22
+          ],
+          "offers": [
+            "en/ja",
+            "en/es",
+            "ja/en"
+          ],
+          "search": true,
+          "expand": true,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "tech",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "nesting": [
+            20,
+            21,
+            22
+          ],
+          "offers": [
+            "en/ja",
+            "en/es"
+          ],
+          "search": true,
+          "expand": true,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        },
+        {
+          "site": "tech",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "nesting": [
+            20,
+            21,
+            22
+          ],
+          "offers": [
+            "en/ja",
+            "en/es"
+          ],
+          "search": true,
+          "expand": true,
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "downloads": 0
+        }
+      ],
+      "case": "conversation-folds"
+    },
+    {
+      "mode": "tech",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "captures": true,
+      "stamp": "Reading 17.4.13 · First Light · 1cf95d0da1 · 2026-12-30",
+      "revision": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "rows": [
+        {
+          "width": 390,
+          "height": 844,
+          "pair": "en/ja",
+          "originalRestored": true,
+          "reopened": true,
+          "languageFiles": [
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "noTextInRequests": true
+        }
+      ],
+      "case": "translate-thread"
+    },
+    {
+      "mode": "tech",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "captures": true,
+      "stamp": "Reading 17.4.13 · First Light · 1cf95d0da1 · 2026-12-30",
+      "revision": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "rows": [
+        {
+          "width": 1440,
+          "height": 900,
+          "pair": "en/ja",
+          "originalRestored": true,
+          "reopened": true,
+          "languageFiles": [
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "inline": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "writes": 0,
+          "noTextInRequests": true
+        }
+      ],
+      "case": "translate-thread"
+    },
+    {
+      "mode": "tech",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "captures": false,
+      "stamp": "Reading 17.4.13 · First Light · 1cf95d0da1 · 2026-12-30",
+      "revision": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "rows": [
+        {
+          "w": 390,
+          "h": 844,
+          "opened": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "reloaded": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "source": "site language files",
+          "status": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "guest": true,
+          "anchorCheck": true,
+          "context": true,
+          "translated": true,
+          "restored": true,
+          "reload": true,
+          "writes": 0
+        }
+      ],
+      "case": "public-translation"
+    },
+    {
+      "mode": "tech",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "captures": false,
+      "stamp": "Reading 17.4.13 · First Light · 1cf95d0da1 · 2026-12-30",
+      "revision": "1cf95d0da1fd974e4563a97fe548ad5b7130b626",
+      "rows": [
+        {
+          "w": 1440,
+          "h": 900,
+          "opened": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "reloaded": {
+            "marked": 1,
+            "blocked": 2
+          },
+          "source": "site language files",
+          "status": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "guest": true,
+          "anchorCheck": true,
+          "context": true,
+          "translated": true,
+          "restored": true,
+          "reload": true,
+          "writes": 0
+        }
+      ],
+      "case": "public-translation"
+    }
+  ]
+}
