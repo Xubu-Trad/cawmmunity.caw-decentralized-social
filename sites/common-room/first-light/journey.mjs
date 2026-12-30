@@ -13,6 +13,9 @@ import {join,resolve} from 'node:path';
 const [version,pair,out,engine='chromium']=process.argv.slice(2);
 assert(['local','codes','tech'].includes(version)&&pair&&out&&['chromium','firefox','webkit'].includes(engine));
 const local=version==='local';
+const fileFault=process.argv[6]==='translate-thread'?process.argv[8]:undefined;
+if(fileFault!==undefined)assert(local&&['short','changed'].includes(fileFault),
+  'Modified language files are only allowed in the local translation test.');
 const long=process.argv[6]==='long';
 const widths=process.argv[6]==='widths';
 const folios=process.argv[6]==='folios';
@@ -577,8 +580,8 @@ try{
     const {translateThread}=await import('./translate-thread.mjs');
     const viewport=dims.find(([w])=>String(w)===process.argv[7]);
     assert(viewport&&viewport[2]==='en');
-    result.case='translate-thread';
-    await launched('tech',origin=>translateThread({origin,local,viewport,visit,first,room,result,snap,record}));
+    result.case=fileFault?'translate-thread-retry':'translate-thread';
+    await launched('tech',origin=>translateThread({origin,local,viewport,visit,first,room,result,snap,record,fileFault}));
   }else if(process.argv[6]==='threads'){
     const {threadVisit}=await import('./thread-visit.mjs');
     result.case='conversation-folds';

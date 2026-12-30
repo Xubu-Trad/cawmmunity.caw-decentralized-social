@@ -50,6 +50,30 @@ The original release had 103 tests. All 107 passed after adding four [report che
 
 The revised runner repeated the eight Edge views on a local pair and on the public sites. All reports reopened with the expected rows. The repeated views are excluded from the 26 cases above. The [additional evidence](browser-save-checks.json) records test results only. This change does not modify the deployed sites, Journal storage, recovery instructions or custody evidence.
 
+## Retry a damaged language download
+
+An English reply in a collapsed local conversation needs five files to render in Japanese. The [translation check](translate-thread.mjs) exercises two failures on the last file. In both cases the server appears to succeed with HTTP 200. One response has only eight bytes. The other has the full expected length with incorrect bytes. Only a disposable loopback test can substitute a response. The live reader and the language files are unchanged.
+
+| Fresh local browser | Short file, 390 px | Wrong contents, 1440 px | Unmodified, 390 px |
+| --- | --- | --- | --- |
+| Windows Edge | Passed | Passed | Passed |
+| Linux Firefox | Passed | Passed | Passed |
+| Linux WebKit | Passed | Passed | Passed |
+
+Each of the six interrupted cases kept the original reply readable and both language choices selected. Choosing retry requested only file five, reused the first four and rendered Japanese. Switching to the original and back, then closing and reopening the thread, preserved the result. The three controls each read five files. All nine checks recorded zero site writes. These local cases are separate from the 26 signed-out public checks.
+
+An earlier local WebKit attempt stopped after five HTTP 200 responses. A clean repeat of the eight layouts followed by the translation passed, as did the isolated retries. The original cause is unknown. The injected errors demonstrate retry behavior only. They do not explain that earlier failure. No physical Safari device was tested.
+
+Use a new output folder for each case, with the local prerequisites below. For a different browser, choose its installed Playwright engine and executable.
+
+```sh
+node journey.mjs local "$PAIR" "$OUT/short" chromium translate-thread 390 short
+node journey.mjs local "$PAIR" "$OUT/changed" chromium translate-thread 1440 changed
+node journey.mjs local "$PAIR" "$OUT/normal" chromium translate-thread 390
+```
+
+Expect `retry.reused` to equal 4 and `retry.requestsAfterRetry` to equal 1 in each interrupted report. The control has no retry field. The checks stop if the original disappears, any unrequested language file is fetched, or post text or credentials enter a language request.
+
 ## Repeat the checks
 
 Use Node 24 and the [paired build prerequisites](README.md) for the pinned Reading 17.3 input. From this directory, set CAW_BEFORE to that pair, PAIR to a new build directory and OUT to a fresh evidence directory. Set CAW_PLAYWRIGHT and CAW_BROWSER to the installed Playwright module and Chromium executable if needed. For the offline translation checks, set CAW_LANGUAGE_FILES to the verified local language-file directory. Keep all writes on the disposable local pair.
