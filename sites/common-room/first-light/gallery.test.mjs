@@ -108,7 +108,8 @@ for(const site of ['tech','codes']){
   test(site+' serves all prior and current language responses by their original checksums',{skip:!base},async t=>{
     const worker=await load('words');
     let outbound=0;blocked(t,()=>{outbound++;throw Error()});
-    const counts=[0,0];
+    const history=JSON.parse(readFileSync(join(import.meta.dirname,'catalogs-1748.json')));
+    const perLocale=new Map(Object.keys(history).map(id=>[id,[]]));
     const root=join(project,'public');
     for(const name of readdirSync(root).filter(n=>n.startsWith('words-'))){
       const r=await worker.fetch(new Request(host+'/'+name),{});
@@ -117,10 +118,14 @@ for(const site of ['tech','codes']){
       const bytes=Buffer.from(await r.arrayBuffer());
       assert.deepEqual(bytes,readFileSync(join(root,name)));
       const data=JSON.parse(bytes);
-      counts[data.length-2]++;
+      const [id]=data;
+      assert([2,3].includes(data.length)&&perLocale.has(id));
+      const version=data.length===2?'base':hash(bytes)===history[id].digest?'previous':'current';
+      perLocale.get(id).push(version);
       assert(name.endsWith('-'+hash(bytes).slice(0,16)+'.json'));
     }
-    assert.deepEqual(counts,[28,28]);
+    assert.equal(perLocale.size,28);
+    for(const [id,list] of perLocale)assert.deepEqual(list.sort(),['base','current','previous'],id);
     assert.equal(outbound,0);
   });
   test(site+' only requests fixed data and returns the intended 88 WebPs without forwarding the visitor',{skip:!base},async t=>{

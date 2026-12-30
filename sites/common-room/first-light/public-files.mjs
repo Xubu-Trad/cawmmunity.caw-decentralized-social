@@ -13,7 +13,7 @@ const host='cawmmunity.'+zone;
 const origin='https://'+host+'/';
 const files=build.builds[zone].files;
 const words=Object.keys(files).filter(n=>/^words-[a-zA-Z-]+-[a-f0-9]{16}\.json$/.test(n)).sort();
-assert.equal(words.length,56);
+assert.equal(words.length,84);
 const report={origin,at:new Date().toISOString(),revision:build.revision,reading:build.after,pages:[],assets:[],failed:[]};
 async function get(name,alias=false){
   const target=new URL(name,origin);

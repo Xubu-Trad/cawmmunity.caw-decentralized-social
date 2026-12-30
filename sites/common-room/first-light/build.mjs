@@ -20,7 +20,7 @@ import {profileReads,profileReader,translateProse,closeQuote} from './folios.mjs
 import {packWorker,unpackArt} from './packed-art.mjs';
 import {readGallery,includeGallery} from './art-library.mjs';
 import {expanded,moving} from './scenes8.mjs';
-import {pairedCatalogs,originalLanguage} from './paired-catalogs.mjs';
+import {pairedCatalogs,originalLanguage,retainOpenTabs} from './paired-catalogs.mjs';
 
 const [src,dst,rev,date]=process.argv.slice(2);
 assert(process.argv.length===6 && src && dst && /^(preview|[a-f0-9]{40})$/.test(rev),
@@ -34,7 +34,7 @@ const data=name=>read(join(here,name)).toString();
 const json=name=>JSON.parse(data(name));
 const put=(file,b)=>writeFileSync(file,b,{flag:'wx',mode:0o600});
 const pins=json('../lanterns/results/build.json');
-const result={before:pins.after,after:'Reading 17.4.8 · First Light · '+rev.slice(0,10)+' · '+date,
+const result={before:pins.after,after:'Reading 17.4.9 · First Light · '+rev.slice(0,10)+' · '+date,
   revision:rev,translations:'draft',builds:{}};
 const keys=['codes','tech'];
 assert.equal(pins.revision,'54cef3a836741f0147a3e4913348fc06e13038d3');
@@ -107,7 +107,7 @@ for(const key of keys){
     const b=read(join(inputs,file));
     previous[file]=withNotice(key,file,b,baseline.files[file]);
   }
-  const generated=lightReader(previous['i18n.js'].toString(),json('labels.json'),json('boards.json'),data('choice.js'));
+  const generated=retainOpenTabs(lightReader(previous['i18n.js'].toString(),json('labels.json'),json('boards.json'),data('choice.js')),json('catalogs-1748.json'));
   const builder=pairedCatalogs(includeGallery(packWorker(key==='tech'?readerPolicy(initial):initial),gallery),generated);
   put(join(root,'build-worker.mjs'),builder);
   const home=['index.html',key==='codes'?'tech.html':'codes.html'];
@@ -138,7 +138,7 @@ for(const key of keys){
     put(join(pub,name),value);
   }
   assert.equal(Object.keys(generated.assets).length,28);
-  assert.equal(Object.keys(generated.prior).length,28);
+  assert.equal(Object.keys(generated.prior).length,56);
   assert.equal(art.size,837);
   assert.equal(names.filter(n=>n.endsWith('.webp')).length,829);
   const mark={previous:baseline.worker,builder:hash(builder),banners:baseline.banners,protectedImages:829,

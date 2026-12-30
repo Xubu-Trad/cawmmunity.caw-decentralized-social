@@ -6,6 +6,7 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash,webcrypto} from 'node:crypto';
 import {runInNewContext,Script} from 'node:vm';
+import {retainOpenTabs} from './paired-catalogs.mjs';
 import {lightReader,firstChoice} from './languages.mjs';
 import {withNotice} from './notice.mjs';
 import {edition,boardGuide} from './pages.mjs';
@@ -405,4 +406,51 @@ test('a secondary mouse button does not hold the preview',async()=>{
   assert.deepEqual(updates,['ja']);
   assert.deepEqual(stores,[]);
   assert.equal(timers.size,0);
+});
+
+test('Open Journal tabs keep both previous language generations, including their original bytes',()=>{
+  const history=json('./catalogs-1748.json');
+  const kept=retainOpenTabs(made,history);
+  assert.equal(Object.keys(kept.prior).length,56);
+  assert.equal(kept.edits.size,28);
+  assert.equal(Object.keys(made.prior).length,28);
+  const ids=new Map();
+  for(const [file,raw] of Object.entries(kept.prior)){
+    const [id,labels,extra]=JSON.parse(raw);
+    ids.set(id,(ids.get(id)||0)+1);
+    const hash=sha(raw);
+    assert.equal(file,'words-'+id.toLowerCase()+'-'+hash.slice(0,16)+'.json');
+    const current=made.index[id].file;
+    assert.notEqual(file,current);
+    const active=JSON.parse(made.assets[current]);
+    assert.deepEqual(labels,active[1]);
+    if(extra){
+      assert.equal(history[id].digest,hash);
+      assert.equal(extra[3],history[id].picker);
+      assert.equal(extra[5]['visit.edition'],history[id].edition);
+      assert.notEqual(extra[3],active[2][3]);
+      assert.notEqual(extra[5]['visit.edition'],active[2][5]['visit.edition']);
+      extra[3]=active[2][3];
+      extra[5]['visit.edition']=active[2][5]['visit.edition'];
+      assert.deepEqual(extra,active[2]);
+    }else assert.equal(made.prior[file],raw);
+  }
+  assert.equal(ids.size,28);
+  for(const n of ids.values())assert.equal(n,2);
+  for(const id of names){
+    const help=readWords(id)['door.picker'];
+    assert.equal(help.split('chatgpt_account_missing').length,2);
+    assert(help.includes('Google')&&help.includes('×'));
+    assert(!/https?:|[\u0000-\u001f<>]/.test(help));
+  }
+  assert.match(readWords('en')['door.picker'],/Use another account.*usual sign-in method.*same account.*Continue with Google/);
+  assert.match(readWords('ja')['door.picker'],/別のアカウントを使用.*同じアカウント.*Google で続行.*外さず/);
+});
+
+test('The archive of published language files rejects a missing entry, substituted wording or a changed pin',()=>{
+  for(const change of [h=>delete h.ja,h=>h.ja.picker=h.es.picker,h=>h.fa.digest='0'.repeat(64),h=>h.fr.edition+='!']){
+    const history=json('./catalogs-1748.json');
+    change(history);
+    assert.throws(()=>retainOpenTabs(made,history));
+  }
 });

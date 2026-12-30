@@ -495,7 +495,10 @@ async function languageFailure(site,origin){
     // channel as a load failure. Require the exact altered URL. Real document
     // errors, unhandled rejections and policy failures must still be zero.
     const blocked=[];
-    const edited=Object.keys(built.builds[site].files).find(n=>/^words-ja-[a-f0-9]{16}\.json$/.test(n));
+    const meta=built.builds[site];
+    const live=Object.keys(meta.files).filter(n=>/^words-ja-[a-f0-9]{16}\.json$/.test(n)&&!meta.priorLanguages.includes(n));
+    assert.equal(live.length,1);
+    const [edited]=live;
     assert(edited);
     const pattern=origin+'/'+edited;
     await p.addInitScript(()=>{
@@ -567,6 +570,12 @@ try{
         }
       });
     }
+  }else if(process.argv[6]==='help'){
+    const {checkSignInHelp}=await import('./sign-in-help.mjs');
+    result.case='guest-sign-in-help';
+    for(const site of local?['codes','tech']:[version]){
+      await launched(site,origin=>checkSignInHelp({site,origin,visit,first,room,result,record,picker,note,out,engine}));
+    }
   }else if(process.argv[6]==='examples'){
     assert.equal(version,'tech');
     result.case='public-examples';result.captures=false;
@@ -636,7 +645,7 @@ try{
       }
     });
   }
-  if(local&&!gallery&&!long&&!widths&&!folios&&!returns&&!streams){
+  if(local&&process.argv[6]!=='help'&&!gallery&&!long&&!widths&&!folios&&!returns&&!streams){
     for(const [w,h,lang] of [[390,844,'en'],[1440,900,'ja']]){
       await launched('tech',origin=>conversations(origin,w,h,lang));
     }
