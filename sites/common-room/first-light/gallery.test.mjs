@@ -7,6 +7,7 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {artShelf,readGallery} from './art-library.mjs';
+import {coverPlan,checkPlacement} from './gallery-plan.mjs';
 
 const at=join(import.meta.dirname,'gallery');
 const base=process.env.CAW_TECH;
@@ -18,7 +19,12 @@ const group=book.groups[0];
 const good=readFileSync(join(at,group.pack));
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const original=globalThis.fetch;
-const packs=new Map(book.groups.map(g=>[url+g.pack,g]));
+const index=JSON.parse(readFileSync(join(at,'gallery.json')));
+const build=base&&JSON.parse(readFileSync(join(base,'..','build.json')));
+const choices=build?.builds.tech.onDemandCovers??[];
+if(build)assert.deepEqual(choices,build.builds.codes.onDemandCovers??[]);
+const shipping=readGallery(at,revision,choices);
+const packs=new Map(shipping.groups.map(g=>[url+g.pack,g]));
 const changed=(bytes)=>{const b=Buffer.from(bytes);b[36]^=1;return b};
 function blocked(t,replacement,cache=null){
   const prior=Object.getOwnPropertyDescriptor(globalThis,'caches');
@@ -101,6 +107,38 @@ test('All 96 stills are unique and correct. Eight local covers have 88 distinct 
   assert.equal(book.groups.length,8);
   assert.equal(book.groups.reduce((n,g)=>n+g.parts.length,0),88);
 });
+test('Only a build flag can opt in a distinct known collection',()=>{
+  assert.deepEqual(coverPlan([]),[]);
+  assert.deepEqual(coverPlan(['--on-demand=northlight']),['northlight']);
+  assert.deepEqual(coverPlan(['--on-demand=northlight,roseglass']),['roseglass','northlight']);
+  for(const raw of ['','--on-demand=','--on-demand=all','--on-demand=vale','--on-demand=ROSEGLASS',
+      '--on-demand=roseglass,','--on-demand=../roseglass','--on-demand=roseglass,roseglass',
+      '--on-demand=https://outside.invalid/a','--on-demand=roseglass&origin=test','--opt=roseglass']){
+    assert.throws(()=>coverPlan([raw]));
+  }
+  assert.throws(()=>coverPlan(['--on-demand=roseglass','--on-demand=northlight']));
+});
+
+test('Every plan retains every prior image, detects collisions and requires a local fallback',()=>{
+  const prior=JSON.parse(readFileSync(join(import.meta.dirname,'../lanterns/results/build.json'))).builds.tech.files;
+  const originals=Object.entries(prior).filter(([p])=>p.endsWith('.webp')).map(([,v])=>v);
+  for(const opts of [[],['northlight'],['roseglass'],['roseglass','northlight']]){
+    const gallery=readGallery(at,revision,opts);
+    const resident=new Set([...originals,...Object.values(gallery.core).map(hash)]);
+    checkPlacement(gallery,index,prior,resident,opts);
+    const missing=new Set(resident);
+    missing.delete(originals[0]);missing.add(hash('wrong'));
+    assert.throws(()=>checkPlacement(gallery,index,prior,missing,opts),/Missing original/);
+    const duplicate=structuredClone(index);
+    Object.values(duplicate)[0].members[0][2]=originals[0];
+    assert.throws(()=>checkPlacement(gallery,duplicate,prior,resident,opts),/Duplicate illustration/);
+    const noFallback=structuredClone(gallery);
+    noFallback.groups[0].theme='missing';
+    noFallback.groups[0].optional=false;
+    assert.throws(()=>checkPlacement(noFallback,index,prior,resident,opts),/Missing embedded fallback/);
+  }
+});
+
 for(const site of ['tech','codes']){
   const host='https://cawmmunity.'+site;
   const project=base&&join(base,'..','cawmmunity.'+site);
@@ -128,7 +166,7 @@ for(const site of ['tech','codes']){
     for(const [id,list] of perLocale)assert.deepEqual(list.sort(),['base','current','previous'],id);
     assert.equal(outbound,0);
   });
-  test(site+' only requests fixed data and returns the intended 88 WebPs without forwarding the visitor',{skip:!base},async t=>{
+  test(site+' returns all 96 expected WebPs without forwarding the visitor',{skip:!base},async t=>{
     const worker=await load('exact');
     const requests=new Set();
     blocked(t,async(uri,options)=>{
@@ -141,7 +179,14 @@ for(const site of ['tech','codes']){
       return new Response(readFileSync(join(at,g.pack)));
     });
     const original=new Set(Object.values(JSON.parse(readFileSync(join(project,'..','build.json'))).builds[site].files));
-    for(const g of book.groups){
+    for(const [file,expected] of Object.entries(shipping.core)){
+      const r=await worker.fetch(new Request(host+'/'+file),{});
+      assert.equal(r.status,200);
+      assert.equal(r.headers.get('x-caw-art'),null);
+      assert.deepEqual(Buffer.from(await r.arrayBuffer()),expected);
+    }
+    assert.equal(requests.size,0);
+    for(const g of shipping.groups){
       const bytes=readFileSync(join(at,g.pack));
       for(const [name,a,n] of g.parts){
         const r=await worker.fetch(new Request(host+name,{headers:{'Cookie':'fiction=example','X-Display':'example'}}),{});
@@ -155,7 +200,7 @@ for(const site of ['tech','codes']){
         assert.deepEqual(content,bytes.subarray(a,a+n));
       }
     }
-    assert.equal(requests.size,8);
+    assert.equal(requests.size,shipping.groups.length);
   });
   test(site+' rejects off-list paths and gives a no-store local cover when the source is offline',{skip:!base},async t=>{
     const worker=await load('fallback');
@@ -164,20 +209,23 @@ for(const site of ['tech','codes']){
     const plate=group.parts[0][0];
     const cases=[['https://outside.invalid'+plate,'GET',404],[host+plate+'?anything','GET',404],
       [host+'/.caw-art/'+group.sha,'GET',404],[host+'/plate-roseglass-37.webp','GET',404],
-      [host+plate,'POST',405],[host+plate,'HEAD',200],[host+'/tech-northlight.webp','GET',200]];
+      [host+plate,'POST',405],[host+plate,'HEAD',200],[host+'/tech-vale.webp','GET',200]];
     for(const [where,method,status] of cases){
       const res=await worker.fetch(new Request(where,{method}),{});
       assert.equal(res.status,status);
       if(method==='HEAD')assert.equal(res.body,null);
     }
     assert.equal(outbound,0);
-    for(const theme of ['northlight','roseglass'])for(const [type,index,cover] of [['plate','25','boards'],['leaf','4','journal']]){
-      const path='/'+type+'-'+theme+'-'+index+'.webp';
+    const fallback={tech:'tech-vale',codes:'codes-vale',boards:'scene-vale10',
+      journal:'leaf-vale-9',plate:'scene-vale10',leaf:'leaf-vale-9'};
+    for(const group of shipping.groups)for(const [path] of group.parts){
+      const role=path.slice(1,path.indexOf('-'));
+      const cover=group.optional?fallback[role]:(role==='leaf'?'journal-':'boards-')+group.theme;
       const res=await worker.fetch(new Request(host+path),{});
       assert.equal(res.status,200);assert.equal(res.headers.get('x-caw-art'),'cover');
       assert.equal(res.headers.get('cache-control'),'no-store');
-      assert.deepEqual(Buffer.from(await res.arrayBuffer()),book.core[cover+'-'+theme+'.webp']);
+      assert.deepEqual(Buffer.from(await res.arrayBuffer()),readFileSync(join(project,'public',cover+'.webp')));
     }
-    assert.equal(outbound,4);
+    assert.equal(outbound,96-Object.keys(shipping.core).length);
   });
 }

@@ -15,7 +15,9 @@ const local=version==='local';
 const long=process.argv[6]==='long';
 const widths=process.argv[6]==='widths';
 const folios=process.argv[6]==='folios';
-const gallery=process.argv[6]==='gallery';
+const outage=process.argv[6]==='gallery-outage';
+if(outage)assert(local,'The gallery outage is a loopback fixture only');
+const gallery=outage||process.argv[6]==='gallery';
 const styles=process.argv[6]==='selected-styles';
 const streams=styles||process.argv[6]==='streams';
 if(streams)assert(local,'New writing and downloads are loopback fixtures only.');
@@ -46,6 +48,11 @@ const changes=JSON.parse(readFileSync(join(here,'place-hints.json')));
 const picker=JSON.parse(readFileSync(join(here,'picker-help.json')));
 const all=Object.keys(captions);
 const note=JSON.parse(readFileSync(join(here,'edition8.json')));
+if(built.builds.tech.onDemandCovers?.length){
+  assert.deepEqual(built.builds.codes.onDemandCovers,built.builds.tech.onDemandCovers);
+  const notice=JSON.parse(readFileSync(join(here,'gallery-notice.json')));
+  for(const id of Object.keys(note))note[id][3]=notice[id];
+}
 const dims=[[390,844,'en'],[1440,900,'en'],[820,1180,'ja'],[360,780,'fa']];
 const record=()=>writeFileSync(join(out,'browser.json'),JSON.stringify(result,null,2)+'\n');
 const snap=async(page,name)=>{
@@ -65,7 +72,7 @@ async function launched(site,run){
   if(!local)return run('https://cawmmunity.'+site);
   const server=spawn(process.execPath,['--import',new URL('./local-reader/fixture-files.mjs',import.meta.url).href,join(here,'../../clear-light/preview.mjs'),resolve(pair),'0',site,...(long?['long']:[])],
     {stdio:['ignore','pipe','inherit'],windowsHide:true,
-     env:{...process.env,CAW_PACK_CDN:streams&&!styles&&process.env.CAW_PACK_CDN==='1'?'1':'0'}});
+     env:{...process.env,CAW_GALLERY_OFFLINE:outage?'1':'0',CAW_PACK_CDN:streams&&!styles&&process.env.CAW_PACK_CDN==='1'?'1':'0'}});
   try{
     const [chunk]=await Promise.race([once(server.stdout,'data'),once(server,'exit').then(()=>{throw Error('Preview stopped')})]);
     const url=String(chunk).trim();
@@ -264,6 +271,7 @@ async function readOnly(site,origin,w,h,lang){
         assert.deepEqual(ok.slice(0,6),[true,id,id,['ar','fa','ur','he'].includes(id)?'rtl':'ltr',news[id],captions[id][0]]);
         assert(ok[6]<=1,id+' overflow');
         assert.equal(await p.evaluate(()=>window.cawLanguage.message('door.picker')),picker[id]);
+        assert.equal(await p.evaluate(()=>window.cawLanguage.message('visit.gallery')),note[id][3]);
         assert.deepEqual(await p.evaluate(()=>['door.confirm','door.earlier'].map(k=>window.cawLanguage.message(k))),changes[id]);
       }
       checks.allLanguages=all.length;
@@ -559,14 +567,15 @@ try{
   mkdirSync(out,{mode:0o700});
   if(gallery){
     const {galleryVisit}=await import('./gallery-visit.mjs');
-    result.case='opt-in-pictures';
+    result.case=outage?'gallery-outage':'opt-in-pictures';
     for(const site of local?['codes','tech']:[version]){
       await launched(site,async origin=>{
         const selected=process.argv[7];
         if(selected)assert(dims.some(row=>String(row[0])===selected));
         for(const viewport of dims){
           if(selected&&String(viewport[0])!==selected)continue;
-          await galleryVisit({site,origin,viewport,visit,first,room,snap,record,result,note,local,engine});
+          await galleryVisit({site,origin,viewport,visit,first,room,snap,record,result,note,local,engine,
+            outage,onDemandCovers:built.builds[site].onDemandCovers});
         }
       });
     }

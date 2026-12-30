@@ -22,11 +22,14 @@ import {readGallery,includeGallery} from './art-library.mjs';
 import {expanded,moving} from './scenes8.mjs';
 import {pairedCatalogs,originalLanguage,retainOpenTabs} from './paired-catalogs.mjs';
 
-const [src,dst,rev,date]=process.argv.slice(2);
-assert(process.argv.length===6 && src && dst && /^(preview|[a-f0-9]{40})$/.test(rev),
- 'node build.mjs INPUT_PAIR NEW_DIRECTORY preview|SOURCE_REVISION YYYY-MM-DD');
+import {coverPlan,checkPlacement} from './gallery-plan.mjs';
+
+const [src,dst,rev,date,...args]=process.argv.slice(2);
+assert(src && dst && /^(preview|[a-f0-9]{40})$/.test(rev) && /^\d{4}-\d{2}-\d{2}$/.test(date),
+ 'node build.mjs INPUT_PAIR NEW_DIRECTORY preview|SOURCE_REVISION YYYY-MM-DD [--on-demand=NAME[,NAME]]');
 const here=import.meta.dirname,source=realpathSync(src),target=resolve(dst);
-const gallery=readGallery(join(here,'gallery'),'e521fe9a22750001f359a1c741353b3cbe9668b7');
+const optional=coverPlan(args);
+const gallery=readGallery(join(here,'gallery'),'e521fe9a22750001f359a1c741353b3cbe9668b7',optional);
 const dir=p=>{assert(lstatSync(p).isDirectory(),p);return p};
 const make=p=>{mkdirSync(p,{mode:0o700});return dir(p)};
 const read=p=>{assert(lstatSync(p).isFile(),p);return readFileSync(p)};
@@ -107,7 +110,9 @@ for(const key of keys){
     const b=read(join(inputs,file));
     previous[file]=withNotice(key,file,b,baseline.files[file]);
   }
-  const generated=retainOpenTabs(lightReader(previous['i18n.js'].toString(),json('labels.json'),json('boards.json'),data('choice.js')),json('catalogs-1748.json'));
+  const notices=optional.length?json('gallery-notice.json'):null;
+  const reader=lightReader(previous['i18n.js'].toString(),json('labels.json'),json('boards.json'),data('choice.js'),notices);
+  const generated=retainOpenTabs(reader,json('catalogs-1748.json'));
   const builder=pairedCatalogs(includeGallery(packWorker(key==='tech'?readerPolicy(initial):initial),gallery),generated);
   put(join(root,'build-worker.mjs'),builder);
   const home=['index.html',key==='codes'?'tech.html':'codes.html'];
@@ -139,11 +144,10 @@ for(const key of keys){
   }
   assert.equal(Object.keys(generated.assets).length,28);
   assert.equal(Object.keys(generated.prior).length,56);
-  assert.equal(art.size,837);
-  assert.equal(names.filter(n=>n.endsWith('.webp')).length,829);
+  checkPlacement(gallery,json('gallery/gallery.json'),baseline.files,art,optional);
   const mark={previous:baseline.worker,builder:hash(builder),banners:baseline.banners,protectedImages:829,
     additionalImages:Object.keys(gallery.core).length,additionalScenes:gallery.groups.reduce((n,g)=>n+g.parts.length,0),
-    gallery:gallery.revision,
+    gallery:gallery.revision,...(optional.length?{onDemandCovers:optional}:{}),
     priorLanguages:Object.keys(generated.prior).sort(),
     readerBytes:Buffer.byteLength(generated.runtime),largestLanguage:Math.max(...Object.values(generated.index).map(x=>x?.size||0))};
   if(key==='tech'){

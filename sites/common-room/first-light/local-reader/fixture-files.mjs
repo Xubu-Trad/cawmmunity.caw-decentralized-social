@@ -16,12 +16,14 @@ const obtain=globalThis.fetch;
 globalThis.fetch=async function(url,options){
   if(typeof url==='string'&&url.startsWith(artRoot)){
     const pack=url.slice(artRoot.length);
-    assert(/^sheet-(roseglass|northlight)-[1-4]\.bin$/.test(pack));
+    assert(/^sheet-(roseglass|northlight)-[1-4]\.bin$/.test(pack)||
+      /^(tech|codes|journal|boards)-(roseglass|northlight)\.webp$/.test(pack));
     assert.deepEqual(Object.keys(options).sort(),['credentials','method','redirect','referrerPolicy','signal']);
     assert.equal(options.method,'GET');
     assert.equal(options.redirect,'error');
     assert.equal(options.credentials,'omit');
     assert.equal(options.referrerPolicy,'no-referrer');
+    if(process.env.CAW_GALLERY_OFFLINE==='1')throw Error('Offline artwork fixture');
     const file=join(import.meta.dirname,'..','gallery',pack);
     const stat=lstatSync(file);assert(stat.isFile()&&stat.size<=2097152);
     return new Response(Readable.toWeb(createReadStream(file)));

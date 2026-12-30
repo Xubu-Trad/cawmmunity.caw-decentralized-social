@@ -58,7 +58,7 @@ function unpack(source) {
   return {labels,names,boards,phrases};
 }
 
-export function lightReader(source,strings,descriptions,loader) {
+export function lightReader(source,strings,descriptions,loader,coverNotice=null) {
   const {labels,names,boards,phrases}=unpack(source);
   const keys=['out','in','react','picker','budget','full','retry','own','checks','failed','loading','news','help'];
   const closed=value=>typeof value==='string'&&value.trim().length&&!/[<>{}\u0000-\u001f]/.test(value);
@@ -151,6 +151,17 @@ export function lightReader(source,strings,descriptions,loader) {
     index[id]={file,integrity:'sha256-'+hash.toString('base64'),size:Buffer.byteLength(body)};
   }
   Object.assign(sections.en,visit('en'));
+  // Only a build using optional covers needs a different outage disclosure.
+  // Keep all three published language generations intact for already open tabs.
+  if(coverNotice!==null){
+    assert.deepEqual(Object.keys(coverNotice).sort(),names.slice().sort());
+    for(const line of Object.values(coverNotice))
+      assert(closed(line)&&line.length<=300&&line.includes('GitHub')&&line.includes('Moonlit Vale'),'Cover disclosure');
+    const {en,...other}=coverNotice;
+    sections.en['visit.gallery']=en;
+    loader=one(loader,'        return Object.freeze(dict);',
+      "        dict['visit.gallery']="+serialize(other)+"[id];\n        return Object.freeze(dict);");
+  }
   sections.en['door.news']=placeNote.en;
   sections.en['folio.reshared']=reshared.en;
   sections.en['folio.saved']=saved.en;

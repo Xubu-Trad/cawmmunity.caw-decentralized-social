@@ -454,3 +454,20 @@ test('The archive of published language files rejects a missing entry, substitut
     assert.throws(()=>retainOpenTabs(made,history));
   }
 });
+
+test('Optional cover wording explains the fallback without replacing existing language files',()=>{
+  const notice=json('gallery-notice.json');
+  const changed=lightReader(input,catalogs,guides,loader,notice);
+  assert.deepEqual(changed.index,made.index);
+  assert.deepEqual(changed.assets,made.assets);
+  assert.deepEqual(changed.prior,made.prior);
+  assert.equal(JSON.parse(changed.runtime.match(/^const messages = (.*);$/m)[1]).en['visit.gallery'],notice.en);
+  for(const id of names){
+    assert(changed.runtime.includes(JSON.stringify(notice[id])),id);
+    assert(!made.runtime.includes(JSON.stringify(notice[id])),id);
+  }
+  const missing={...notice};delete missing.ja;
+  for(const bad of [missing,{...notice,other:'test'},{...notice,es:'<b>GitHub Moonlit Vale</b>'},
+      {...notice,fr:'GitHub'},{...notice,en:'Moonlit Vale'},{...notice,ar:notice.en.repeat(4)}])
+    assert.throws(()=>lightReader(input,catalogs,guides,loader,bad));
+});

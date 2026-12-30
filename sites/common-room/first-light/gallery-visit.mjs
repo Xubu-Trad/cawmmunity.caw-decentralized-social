@@ -2,16 +2,26 @@
 import assert from 'node:assert/strict';
 import {themes} from './scenes8.mjs';
 
-export async function galleryVisit({site,origin,viewport,visit,first,room,snap,record,result,note,local,engine}){
+export async function galleryVisit({site,origin,viewport,visit,first,room,snap,record,result,note,local,engine,outage=false,onDemandCovers=[]}){
+  if(outage)assert(local);
+  const delivery=outage?'cover':'verified';
   const [w,h,lang]=viewport;
   const {p,ctx,writes,failures}=await visit(origin,w,h,lang);
   const path='library-'+site+'-'+w+'-'+lang;
-  const sceneRequests=new Map(), bad=[];
+  const sceneRequests=new Map(),coverRequests=new Map(),bad=[];
   p.on('response',res=>{
     const file=new URL(res.url()).pathname.slice(1);
     if(!/-(?:roseglass|northlight)(?:-|\.)/.test(file))return;
     if(res.status()!==200||res.headers()['content-type']!=='image/webp')bad.push('image response');
+    if(res.headers()['x-caw-art']==='cover'&&res.headers()['cache-control']!=='no-store')bad.push('cached substitute');
     if(/^(?:plate|leaf)-/.test(file))sceneRequests.set(file,res.headers()['x-caw-art']);
+    else{
+      const theme=themes.find(k=>file.endsWith('-'+k+'.webp'));
+      const expected=onDemandCovers.includes(theme)?delivery:undefined;
+      const actual=res.headers()['x-caw-art'];
+      if(!theme||actual!==expected)bad.push('wrong cover delivery '+file);
+      coverRequests.set(file,actual||'embedded');
+    }
   });
   async function loaded(selector,prefix){
     const art=p.locator(selector).first();
@@ -45,7 +55,8 @@ export async function galleryVisit({site,origin,viewport,visit,first,room,snap,r
     await p.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
     const hero=await loaded('[data-scene-art]',site+'-'+theme);
     const img=await hero.evaluate(n=>[n.naturalWidth,n.naturalHeight]);
-    assert(img[0]>=1200&&img[1]>=400);
+    if(!outage||!onDemandCovers.includes(theme))assert(img[0]>=1200&&img[1]>=400);
+    else assert(img[0]>0&&img[1]>0);
     assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('caw.illustrations.v1')).active),theme);
     assert.equal(new URL(p.url()).searchParams.get('theme'),theme);
     await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
@@ -59,6 +70,7 @@ export async function galleryVisit({site,origin,viewport,visit,first,room,snap,r
     await first(p,origin,'',lang);
     if(await p.locator('#caw-intro[open]').count())await p.click('#skip-intro');
     assert.equal(sceneRequests.size,0);
+    assert.equal(coverRequests.size,0,'No optional artwork before opening the library');
     const rows=[];
     for(const theme of themes){
       step=theme+' picker';
@@ -86,7 +98,7 @@ export async function galleryVisit({site,origin,viewport,visit,first,room,snap,r
       step=theme+' optional scenes';
       const extra=await loaded('.passage img','plate-'+theme+'-');
       const file=await extra.evaluate(n=>new URL(n.src).pathname.slice(1));
-      assert.equal(sceneRequests.get(file),'verified',file);
+      assert.equal(sceneRequests.get(file),delivery,file);
       if(site==='tech'){
         for(const name of ['journal','boards']){
           step=theme+' '+name;
@@ -97,7 +109,7 @@ export async function galleryVisit({site,origin,viewport,visit,first,room,snap,r
           if(name==='boards'){
             const plate=await loaded('.reader:not([hidden]) a[data-topic] img','plate-'+theme+'-');
             const key=await plate.evaluate(n=>new URL(n.src).pathname.slice(1));
-            assert.equal(sceneRequests.get(key),'verified',key);
+            assert.equal(sceneRequests.get(key),delivery,key);
           }
         }
         await p.evaluate(()=>{location.hash=''});
@@ -111,15 +123,19 @@ export async function galleryVisit({site,origin,viewport,visit,first,room,snap,r
       if(await p.locator('#caw-intro[open]').count())await p.click('#skip-intro');
       rows.push({theme,image,motion,optional:file});
     }
+    for(const key of themes)for(const role of site==='tech'?['tech','journal','boards']:['codes']){
+      const file=role+'-'+key+'.webp';
+      assert.equal(coverRequests.get(file),onDemandCovers.includes(key)?delivery:'embedded',file);
+    }
     assert.deepEqual(bad,[]);
     assert.equal(writes(),0);
     assert.deepEqual(failures,[]);
     const reports=await p.evaluate(()=>window.__testPolicy);
     assert.deepEqual(reports.filter(([k,v])=>local||k!=='script-src-elem'||v!=='inline'),[]);
-    assert([...sceneRequests.values()].every(v=>v==='verified'));
-    result.rows.push({site,w,h,lang,choices:19,shelf:7,scenes:sceneRequests.size,writes:0,rows});
+    assert([...sceneRequests.values()].every(v=>v===delivery));
+    result.rows.push({site,w,h,lang,choices:19,shelf:7,covers:Object.fromEntries(coverRequests),scenes:sceneRequests.size,writes:0,rows});
     record();
-    console.log('art',site,w,lang,sceneRequests.size,'verified scenes');
+    console.log('art',site,w,lang,sceneRequests.size,delivery);
   }catch(err){
     console.error(path,step,err.message.slice(0,175));
     if(local)await snap(p,path+'-failure').catch(()=>{});

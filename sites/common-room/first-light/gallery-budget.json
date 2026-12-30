@@ -1,0 +1,893 @@
+{
+  "scope": "Local paired website outputs only. Changes to art availability are opt-in. No publishing or protocol rehearsal from these builds.",
+  "recorded": "2026-12-30 16:04:23 UTC",
+  "node": "24.22.3",
+  "browser": "Microsoft Edge 159.0.4402.78",
+  "defaultRebuild": {
+    "labelSource": "71f3f5b0032f6cc4dd4fbbd37a20a7c789db034a",
+    "equalGuideFiles": 992,
+    "equalJournalFiles": 998,
+    "buildManifestSha256": "1fd705ac01e095939ef4efae084e55c3d0b45d38ab672e0519ec54ab7d285298",
+    "onlyDifferenceElsewhere": "UTC field in the local transport test report"
+  },
+  "pairComparison": {
+    "label": "Reading 17.4.9 · First Light · preview · 2026-12-30",
+    "limit": 33554432,
+    "source": "e521fe9a22750001f359a1c741353b3cbe9668b7",
+    "rows": [
+      {
+        "onDemand": [],
+        "removedCovers": [],
+        "sites": {
+          "codes": {
+            "worker": "81cad440f2c55130c9393bd2e05122b2e31a27b2223a8c8656ec6dcf4869b816",
+            "bytes": 33156645,
+            "margin": 397787,
+            "saving": 0,
+            "embedded": 837,
+            "onDemand": 88
+          },
+          "tech": {
+            "worker": "a8302e7f00c8066ecbaf8c6cbdde1f648c5c71e0963548fb4996bc00c9df5580",
+            "bytes": 33273653,
+            "margin": 280779,
+            "saving": 0,
+            "embedded": 837,
+            "onDemand": 88
+          }
+        }
+      },
+      {
+        "onDemand": [
+          "roseglass"
+        ],
+        "removedCovers": [
+          "boards-roseglass.webp",
+          "codes-roseglass.webp",
+          "journal-roseglass.webp",
+          "tech-roseglass.webp"
+        ],
+        "sites": {
+          "codes": {
+            "worker": "70d9b55e6f6ab894ce153ab3144e074331894eda34c308ac7735afe16a13c39d",
+            "bytes": 32027527,
+            "margin": 1526905,
+            "saving": 1129118,
+            "embedded": 833,
+            "onDemand": 92
+          },
+          "tech": {
+            "worker": "2804a5924b397f2a91af3af78af58168f0537b0863055643e0b7afcd56cab25a",
+            "bytes": 32144535,
+            "margin": 1409897,
+            "saving": 1129118,
+            "embedded": 833,
+            "onDemand": 92
+          }
+        }
+      },
+      {
+        "onDemand": [
+          "northlight"
+        ],
+        "removedCovers": [
+          "boards-northlight.webp",
+          "codes-northlight.webp",
+          "journal-northlight.webp",
+          "tech-northlight.webp"
+        ],
+        "sites": {
+          "codes": {
+            "worker": "762135fd28ea71ceafb245eb7a171ef3abe9edda55d4cfe5f77fe1c82b195cce",
+            "bytes": 32073841,
+            "margin": 1480591,
+            "saving": 1082804,
+            "embedded": 833,
+            "onDemand": 92
+          },
+          "tech": {
+            "worker": "3340dfc596014386a02b06cfda962faadd42edd635ed9de685129febbec0873f",
+            "bytes": 32190849,
+            "margin": 1363583,
+            "saving": 1082804,
+            "embedded": 833,
+            "onDemand": 92
+          }
+        }
+      },
+      {
+        "onDemand": [
+          "roseglass",
+          "northlight"
+        ],
+        "removedCovers": [
+          "boards-northlight.webp",
+          "boards-roseglass.webp",
+          "codes-northlight.webp",
+          "codes-roseglass.webp",
+          "journal-northlight.webp",
+          "journal-roseglass.webp",
+          "tech-northlight.webp",
+          "tech-roseglass.webp"
+        ],
+        "sites": {
+          "codes": {
+            "worker": "5073c1aa73495145458fd55a0c2870d3f34bccb1dc2cc934c6fa8fa66030a69e",
+            "bytes": 30941327,
+            "margin": 2613105,
+            "saving": 2215318,
+            "embedded": 829,
+            "onDemand": 96
+          },
+          "tech": {
+            "worker": "3b061c80cff29589eb6aac0cf35a60b8df4d7b7f987f7e269984e9f0e2611747",
+            "bytes": 31058335,
+            "margin": 2496097,
+            "saving": 2215318,
+            "embedded": 829,
+            "onDemand": 96
+          }
+        }
+      }
+    ]
+  },
+  "additionalRejections": [
+    "Repeated plan",
+    "Put the default pair first",
+    "Mixed release labels",
+    "Expected distinct names from the pinned gallery"
+  ],
+  "publicCoverRead": {
+    "source": "e521fe9a22750001f359a1c741353b3cbe9668b7",
+    "at": "2026-12-30T15:44:23.653Z",
+    "matches": [
+      {
+        "file": "tech-roseglass.webp",
+        "bytes": 355110,
+        "same": true
+      },
+      {
+        "file": "codes-roseglass.webp",
+        "bytes": 187914,
+        "same": true
+      },
+      {
+        "file": "journal-roseglass.webp",
+        "bytes": 171532,
+        "same": true
+      },
+      {
+        "file": "boards-roseglass.webp",
+        "bytes": 206084,
+        "same": true
+      },
+      {
+        "file": "tech-northlight.webp",
+        "bytes": 345308,
+        "same": true
+      },
+      {
+        "file": "codes-northlight.webp",
+        "bytes": 127314,
+        "same": true
+      },
+      {
+        "file": "journal-northlight.webp",
+        "bytes": 195994,
+        "same": true
+      },
+      {
+        "file": "boards-northlight.webp",
+        "bytes": 214400,
+        "same": true
+      }
+    ]
+  },
+  "browserNotes": "Loopback. Widths are CSS pixels. Lazy image request counts vary. Gallery visits are read-only. The extra profile tests use fictional writes on disposable data.",
+  "allOptionalReader": {
+    "languages": [
+      {
+        "site": "codes",
+        "allLanguages": 29
+      },
+      {
+        "site": "tech",
+        "allLanguages": 29
+      }
+    ],
+    "profileChecks": [
+      {
+        "w": 390,
+        "lang": "en",
+        "extraTab": "guest",
+        "copied": "guest",
+        "expired": "guest",
+        "duplicate": "guest",
+        "loginReplay": 0,
+        "draftKept": true,
+        "topicIsolation": true,
+        "otherBrowserUnchanged": true,
+        "refresh": "guest"
+      },
+      {
+        "w": 1440,
+        "lang": "ja",
+        "extraTab": "guest",
+        "copied": "guest",
+        "expired": "guest",
+        "duplicate": "guest",
+        "loginReplay": 0,
+        "draftKept": true,
+        "topicIsolation": true,
+        "otherBrowserUnchanged": true,
+        "refresh": "guest"
+      }
+    ]
+  },
+  "verification": [
+    {
+      "layout": "default",
+      "pass": 91,
+      "fail": 0,
+      "skipped": 0,
+      "visits": [
+        {
+          "source": "pinned fixture",
+          "visits": 8,
+          "writes": 0,
+          "cases": [
+            {
+              "site": "codes",
+              "width": 390,
+              "lang": "en",
+              "sceneCount": 2,
+              "embedded": 2,
+              "verified": 0,
+              "fallback": 0
+            },
+            {
+              "site": "codes",
+              "width": 1440,
+              "lang": "en",
+              "sceneCount": 2,
+              "embedded": 2,
+              "verified": 0,
+              "fallback": 0
+            },
+            {
+              "site": "codes",
+              "width": 360,
+              "lang": "fa",
+              "sceneCount": 2,
+              "embedded": 2,
+              "verified": 0,
+              "fallback": 0
+            },
+            {
+              "site": "codes",
+              "width": 820,
+              "lang": "ja",
+              "sceneCount": 2,
+              "embedded": 2,
+              "verified": 0,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 390,
+              "lang": "en",
+              "sceneCount": 38,
+              "embedded": 6,
+              "verified": 0,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 1440,
+              "lang": "en",
+              "sceneCount": 70,
+              "embedded": 6,
+              "verified": 0,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 360,
+              "lang": "fa",
+              "sceneCount": 26,
+              "embedded": 6,
+              "verified": 0,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 820,
+              "lang": "ja",
+              "sceneCount": 70,
+              "embedded": 6,
+              "verified": 0,
+              "fallback": 0
+            }
+          ]
+        },
+        {
+          "source": "offline",
+          "visits": 8,
+          "writes": 0,
+          "cases": [
+            {
+              "site": "codes",
+              "width": 390,
+              "lang": "en",
+              "sceneCount": 2,
+              "embedded": 2,
+              "verified": 0,
+              "fallback": 0
+            },
+            {
+              "site": "codes",
+              "width": 1440,
+              "lang": "en",
+              "sceneCount": 2,
+              "embedded": 2,
+              "verified": 0,
+              "fallback": 0
+            },
+            {
+              "site": "codes",
+              "width": 360,
+              "lang": "fa",
+              "sceneCount": 2,
+              "embedded": 2,
+              "verified": 0,
+              "fallback": 0
+            },
+            {
+              "site": "codes",
+              "width": 820,
+              "lang": "ja",
+              "sceneCount": 2,
+              "embedded": 2,
+              "verified": 0,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 390,
+              "lang": "en",
+              "sceneCount": 34,
+              "embedded": 6,
+              "verified": 0,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 1440,
+              "lang": "en",
+              "sceneCount": 70,
+              "embedded": 6,
+              "verified": 0,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 360,
+              "lang": "fa",
+              "sceneCount": 26,
+              "embedded": 6,
+              "verified": 0,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 820,
+              "lang": "ja",
+              "sceneCount": 70,
+              "embedded": 6,
+              "verified": 0,
+              "fallback": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "roseglass",
+      "pass": 91,
+      "fail": 0,
+      "skipped": 0,
+      "visits": [
+        {
+          "source": "pinned fixture",
+          "visits": 8,
+          "writes": 0,
+          "cases": [
+            {
+              "site": "codes",
+              "width": 390,
+              "lang": "en",
+              "sceneCount": 2,
+              "embedded": 1,
+              "verified": 1,
+              "fallback": 0
+            },
+            {
+              "site": "codes",
+              "width": 1440,
+              "lang": "en",
+              "sceneCount": 2,
+              "embedded": 1,
+              "verified": 1,
+              "fallback": 0
+            },
+            {
+              "site": "codes",
+              "width": 360,
+              "lang": "fa",
+              "sceneCount": 2,
+              "embedded": 1,
+              "verified": 1,
+              "fallback": 0
+            },
+            {
+              "site": "codes",
+              "width": 820,
+              "lang": "ja",
+              "sceneCount": 2,
+              "embedded": 1,
+              "verified": 1,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 390,
+              "lang": "en",
+              "sceneCount": 30,
+              "embedded": 3,
+              "verified": 3,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 1440,
+              "lang": "en",
+              "sceneCount": 70,
+              "embedded": 3,
+              "verified": 3,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 360,
+              "lang": "fa",
+              "sceneCount": 31,
+              "embedded": 3,
+              "verified": 3,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 820,
+              "lang": "ja",
+              "sceneCount": 70,
+              "embedded": 3,
+              "verified": 3,
+              "fallback": 0
+            }
+          ]
+        },
+        {
+          "source": "offline",
+          "visits": 8,
+          "writes": 0,
+          "cases": [
+            {
+              "site": "codes",
+              "width": 390,
+              "lang": "en",
+              "sceneCount": 2,
+              "embedded": 1,
+              "verified": 0,
+              "fallback": 1
+            },
+            {
+              "site": "codes",
+              "width": 1440,
+              "lang": "en",
+              "sceneCount": 2,
+              "embedded": 1,
+              "verified": 0,
+              "fallback": 1
+            },
+            {
+              "site": "codes",
+              "width": 360,
+              "lang": "fa",
+              "sceneCount": 2,
+              "embedded": 1,
+              "verified": 0,
+              "fallback": 1
+            },
+            {
+              "site": "codes",
+              "width": 820,
+              "lang": "ja",
+              "sceneCount": 2,
+              "embedded": 1,
+              "verified": 0,
+              "fallback": 1
+            },
+            {
+              "site": "tech",
+              "width": 390,
+              "lang": "en",
+              "sceneCount": 38,
+              "embedded": 3,
+              "verified": 0,
+              "fallback": 3
+            },
+            {
+              "site": "tech",
+              "width": 1440,
+              "lang": "en",
+              "sceneCount": 70,
+              "embedded": 3,
+              "verified": 0,
+              "fallback": 3
+            },
+            {
+              "site": "tech",
+              "width": 360,
+              "lang": "fa",
+              "sceneCount": 31,
+              "embedded": 3,
+              "verified": 0,
+              "fallback": 3
+            },
+            {
+              "site": "tech",
+              "width": 820,
+              "lang": "ja",
+              "sceneCount": 70,
+              "embedded": 3,
+              "verified": 0,
+              "fallback": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "northlight",
+      "pass": 91,
+      "fail": 0,
+      "skipped": 0,
+      "visits": [
+        {
+          "source": "pinned fixture",
+          "visits": 8,
+          "writes": 0,
+          "cases": [
+            {
+              "site": "codes",
+              "width": 390,
+              "lang": "en",
+              "sceneCount": 2,
+              "embedded": 1,
+              "verified": 1,
+              "fallback": 0
+            },
+            {
+              "site": "codes",
+              "width": 1440,
+              "lang": "en",
+              "sceneCount": 2,
+              "embedded": 1,
+              "verified": 1,
+              "fallback": 0
+            },
+            {
+              "site": "codes",
+              "width": 360,
+              "lang": "fa",
+              "sceneCount": 2,
+              "embedded": 1,
+              "verified": 1,
+              "fallback": 0
+            },
+            {
+              "site": "codes",
+              "width": 820,
+              "lang": "ja",
+              "sceneCount": 2,
+              "embedded": 1,
+              "verified": 1,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 390,
+              "lang": "en",
+              "sceneCount": 38,
+              "embedded": 3,
+              "verified": 3,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 1440,
+              "lang": "en",
+              "sceneCount": 70,
+              "embedded": 3,
+              "verified": 3,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 360,
+              "lang": "fa",
+              "sceneCount": 31,
+              "embedded": 3,
+              "verified": 3,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 820,
+              "lang": "ja",
+              "sceneCount": 70,
+              "embedded": 3,
+              "verified": 3,
+              "fallback": 0
+            }
+          ]
+        },
+        {
+          "source": "offline",
+          "visits": 8,
+          "writes": 0,
+          "cases": [
+            {
+              "site": "codes",
+              "width": 390,
+              "lang": "en",
+              "sceneCount": 2,
+              "embedded": 1,
+              "verified": 0,
+              "fallback": 1
+            },
+            {
+              "site": "codes",
+              "width": 1440,
+              "lang": "en",
+              "sceneCount": 2,
+              "embedded": 1,
+              "verified": 0,
+              "fallback": 1
+            },
+            {
+              "site": "codes",
+              "width": 360,
+              "lang": "fa",
+              "sceneCount": 2,
+              "embedded": 1,
+              "verified": 0,
+              "fallback": 1
+            },
+            {
+              "site": "codes",
+              "width": 820,
+              "lang": "ja",
+              "sceneCount": 2,
+              "embedded": 1,
+              "verified": 0,
+              "fallback": 1
+            },
+            {
+              "site": "tech",
+              "width": 390,
+              "lang": "en",
+              "sceneCount": 38,
+              "embedded": 3,
+              "verified": 0,
+              "fallback": 3
+            },
+            {
+              "site": "tech",
+              "width": 1440,
+              "lang": "en",
+              "sceneCount": 70,
+              "embedded": 3,
+              "verified": 0,
+              "fallback": 3
+            },
+            {
+              "site": "tech",
+              "width": 360,
+              "lang": "fa",
+              "sceneCount": 26,
+              "embedded": 3,
+              "verified": 0,
+              "fallback": 3
+            },
+            {
+              "site": "tech",
+              "width": 820,
+              "lang": "ja",
+              "sceneCount": 70,
+              "embedded": 3,
+              "verified": 0,
+              "fallback": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "both",
+      "pass": 91,
+      "fail": 0,
+      "skipped": 0,
+      "visits": [
+        {
+          "source": "pinned fixture",
+          "visits": 8,
+          "writes": 0,
+          "cases": [
+            {
+              "site": "codes",
+              "width": 390,
+              "lang": "en",
+              "sceneCount": 2,
+              "embedded": 0,
+              "verified": 2,
+              "fallback": 0
+            },
+            {
+              "site": "codes",
+              "width": 1440,
+              "lang": "en",
+              "sceneCount": 2,
+              "embedded": 0,
+              "verified": 2,
+              "fallback": 0
+            },
+            {
+              "site": "codes",
+              "width": 360,
+              "lang": "fa",
+              "sceneCount": 2,
+              "embedded": 0,
+              "verified": 2,
+              "fallback": 0
+            },
+            {
+              "site": "codes",
+              "width": 820,
+              "lang": "ja",
+              "sceneCount": 2,
+              "embedded": 0,
+              "verified": 2,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 390,
+              "lang": "en",
+              "sceneCount": 30,
+              "embedded": 0,
+              "verified": 6,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 1440,
+              "lang": "en",
+              "sceneCount": 70,
+              "embedded": 0,
+              "verified": 6,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 360,
+              "lang": "fa",
+              "sceneCount": 36,
+              "embedded": 0,
+              "verified": 6,
+              "fallback": 0
+            },
+            {
+              "site": "tech",
+              "width": 820,
+              "lang": "ja",
+              "sceneCount": 70,
+              "embedded": 0,
+              "verified": 6,
+              "fallback": 0
+            }
+          ]
+        },
+        {
+          "source": "offline",
+          "visits": 8,
+          "writes": 0,
+          "cases": [
+            {
+              "site": "codes",
+              "width": 390,
+              "lang": "en",
+              "sceneCount": 2,
+              "embedded": 0,
+              "verified": 0,
+              "fallback": 2
+            },
+            {
+              "site": "codes",
+              "width": 1440,
+              "lang": "en",
+              "sceneCount": 2,
+              "embedded": 0,
+              "verified": 0,
+              "fallback": 2
+            },
+            {
+              "site": "codes",
+              "width": 360,
+              "lang": "fa",
+              "sceneCount": 2,
+              "embedded": 0,
+              "verified": 0,
+              "fallback": 2
+            },
+            {
+              "site": "codes",
+              "width": 820,
+              "lang": "ja",
+              "sceneCount": 2,
+              "embedded": 0,
+              "verified": 0,
+              "fallback": 2
+            },
+            {
+              "site": "tech",
+              "width": 390,
+              "lang": "en",
+              "sceneCount": 34,
+              "embedded": 0,
+              "verified": 0,
+              "fallback": 6
+            },
+            {
+              "site": "tech",
+              "width": 1440,
+              "lang": "en",
+              "sceneCount": 70,
+              "embedded": 0,
+              "verified": 0,
+              "fallback": 6
+            },
+            {
+              "site": "tech",
+              "width": 360,
+              "lang": "fa",
+              "sceneCount": 36,
+              "embedded": 0,
+              "verified": 0,
+              "fallback": 6
+            },
+            {
+              "site": "tech",
+              "width": 820,
+              "lang": "ja",
+              "sceneCount": 70,
+              "embedded": 0,
+              "verified": 0,
+              "fallback": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
