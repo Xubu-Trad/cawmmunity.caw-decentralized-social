@@ -1,12 +1,12 @@
 # Community.CAW roadmap
 
-**29 December 2026 UTC · Hosted alpha public · Funded accounts local · Public protocol release blocked**
+**30 December 2026 UTC · Hosted alpha public · Funded accounts local · Public protocol release blocked**
 
 Can another person recover a funded name and its history if the first builder disappears? That is the first test. We judge each feature by what the user can still do without the original interface, database, relay or developer.
 
 ## Current priorities
 
-**29 December 2026 UTC. Independent recovery remains unproven.** The next protocol milestone is a witnessed result from two independently held archives. Keep timing and readiness in #103 and technical objections in #116. Website changes have a separate release record below.
+**30 December 2026 UTC. Independent recovery remains unproven.** The next protocol milestone is a witnessed return from two archives held before the builder goes offline. Keep participant details, schedules and individual confirmations private. Use #103 for the shared hold or any agreed change in procedure, and #116 for technical objections. Website checks are recorded separately below.
 
 ### 1. Recover a funded name with the builder offline
 
@@ -118,7 +118,7 @@ At the start of this review there were **90 open pull requests**. Check the exac
 
 The active paths are [recovery](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116), [checkpoint origin](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115) and [their common prerequisite](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/112). For other work, [see the review register](community-review/PR-REVIEW.md). Send a contrary result to the original review even if it has closed.
 
-**29 December 2026 · Six drafts reviewed.** Keep #116 and #115 on their shared #112 base. The new review covers the example page only. The full proposals still need independent evidence. [#96](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/96), [#88](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/88) and [#82](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82) remain marked experimental. Their distinct review histories remain available. No recovery branch was merged, repinned or closed on a website result.
+**30 December 2026 · Six drafts reviewed.** No change to their revisions or scope. Keep #116 and #115 on their shared #112 base. [R-04](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8176479049) covers the fictional page handoff only. The full proposals still need independent evidence. [#96](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/96), [#88](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/88) and [#82](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82) remain marked experimental. Their distinct review histories remain available. No recovery branch was merged, repinned or closed on a website result.
 
 ### 4. Keep one public decision record in parallel
 
@@ -146,6 +146,10 @@ The hosted website remains a separate public alpha. While waiting for outside re
 </details>
 
 ## Website release
+
+[Reading 17.4.9 · First Light](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/36251f789bc976bbb8fcd4beac95445bfef3d12a/sites/common-room/first-light/READING-1749.md) reached the [guide v53](https://cawmmunity.codes/#changes) at 15:25 UTC and [Journal v49](https://cawmmunity.tech/#journal) at 15:27 UTC on 30 December 2026. Both serve [the same source](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/71f3f5b0032f6cc4dd4fbbd37a20a7c789db034a/sites/common-room/first-light). The [Windows report](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107#issuecomment-8208458622) led to instructions for retrying the usual sign-in method with the same account while keeping the saved entry. The reader also [confirmed both quote and read-state fixes](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107#issuecomment-8224786933). The cause of the Mac Safari error remains open.
+
+**What passed.** The [recorded checks](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/36251f789bc976bbb8fcd4beac95445bfef3d12a/sites/common-room/first-light/reading-1749.json) cover 88 local tests, 12 simulated sign-in returns, 12 live release-note checks and eight more signed-out layout checks in Edge. Public Japanese-to-English translation, restoring the original and reading again after reload worked at 390 and 1440 px. All 56 earlier language files and 837 embedded pictures per site kept their original digests. On both public pages Edge blocked an extra inline script. Excluding just that tag, each page matched the build. Its origin remains unverified. This release changes no authentication rule, recovery procedure or protocol decision.
 
 [Reading 17.4.8 · First Light](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/46f067762116b119e751b350e34daf22001583a1/sites/common-room/first-light/READING-1748.md) reached the [guide v52](https://cawmmunity.codes/#changes) on 2026-12-29 22:49 UTC and the [Journal v48](https://cawmmunity.tech/#journal) on 2026-12-29 22:53 UTC. Both serve [the same website source](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/eabe039bf734c8f6ae1cd57b7406222cfb745354/sites/common-room/first-light). [The new review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107#issuecomment-8172459619) confirmed the previous five reply fixes and identified two more. Quote now shows the source once and cancel clears an untouched automatic reference. Edited text and attachments survive in the open tab. The transient read buttons are gone.
 
