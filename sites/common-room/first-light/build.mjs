@@ -38,7 +38,7 @@ const data=name=>read(join(here,name)).toString();
 const json=name=>JSON.parse(data(name));
 const put=(file,b)=>writeFileSync(file,b,{flag:'wx',mode:0o600});
 const pins=json('../lanterns/results/build.json');
-const result={before:pins.after,after:'Reading 17.4.10 · First Light · '+rev.slice(0,10)+' · '+date,
+const result={before:pins.after,after:'Reading 17.4.11 · First Light · '+rev.slice(0,10)+' · '+date,
   revision:rev,translations:'draft',builds:{}};
 const keys=['codes','tech'];
 assert.equal(pins.revision,'54cef3a836741f0147a3e4913348fc06e13038d3');
@@ -130,7 +130,7 @@ for(const key of keys){
     assert.equal(policy(next[file]),expected);
     assert(/; connect-src 'self'[ ;]/.test(expected),'same-origin language reads');
     assert.equal(next[file].split(result.after).length,4);
-    for(const key of ['gate.recovery27','gate.exercise27','gate.roadmap27','door.news','door.checks'])
+    for(const key of ['gate.recovery27','gate.exercise27','gate.roadmap27','gate.reviewPrivate','gate.reviewSolo','gate.reviewGroup','gate.reviewHeld','gate.how','door.news','door.checks'])
       assert.equal(next[file].split('data-msg="'+key+'"').length,2);
   }
   for(const [name,operation] of Object.entries(script))next[name]=operation(previous[name].toString());

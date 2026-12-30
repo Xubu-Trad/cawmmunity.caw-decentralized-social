@@ -559,3 +559,23 @@ html body[data-entrance] dialog.theme-picker .r-library button[data-canvas] {gri
 @media(max-height:520px) {
   .writing-desk .quoted-draft:not([hidden]),.writing-desk .thread-piece.thread-target {max-block-size:4.8rem}
 }
+
+/* Participation guidance is readable without signing in or running scripts. */
+#changes .quiet-review {
+  margin-block:1.15rem .7rem; max-inline-size:68ch; padding-inline:1rem;
+  border:1px solid var(--rim,currentColor); border-inline-start:3px solid currentColor;
+  background:var(--tint,transparent); border-radius:.45rem; overflow-wrap:anywhere;
+}
+#changes .quiet-review summary {
+  display:flex; align-items:center; justify-content:space-between; gap:.8rem;
+  cursor:pointer; min-block-size:44px; padding-block:.8rem;
+  line-height:1.45; font-size:1.06rem; font-weight:650; color:inherit;
+}
+#changes .quiet-review summary::after {flex:none}
+#changes .quiet-review summary:focus-visible {outline:2px solid currentColor; outline-offset:3px}
+#changes .quiet-review p, #changes .public-warning {
+  font-size:1rem; line-height:1.6; text-align:start; color:inherit;
+  margin-block:.4rem 1rem; overflow-wrap:anywhere;
+}
+#changes .quiet-review p + p {border-block-start:1px solid var(--rim,currentColor); padding-block-start:.8rem}
+#changes .public-warning {font-weight:600; max-inline-size:68ch}

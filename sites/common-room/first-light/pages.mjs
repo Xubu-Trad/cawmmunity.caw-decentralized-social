@@ -1,5 +1,5 @@
 // Narrow, reproducible changes to the paired Night Gallery sites.
-import {placeNote,edition8,paletteNote} from './languages.mjs';
+import {placeNote,edition8,paletteNote,privateReview} from './languages.mjs';
 import assert from 'node:assert/strict';
 
 function replace(s,a,b) {
@@ -50,7 +50,7 @@ const review='https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/i
 export function page(s,revision,date) {
   assert(/^(?:preview|[0-9a-f]{40})$/.test(revision));
   assert(/^\d{4}-\d\d-\d\d$/.test(date) && date>='2026-12-27' && new Date(date).toISOString().slice(0,10)===date);
-  const version='Reading 17.4.10 · First Light · '+revision.slice(0,10)+' · '+date;
+  const version='Reading 17.4.11 · First Light · '+revision.slice(0,10)+' · '+date;
   assert.equal(s.split(oldStamp).length,4);
   s=s.replaceAll(oldStamp,version);
   // Only the guide front page needs same-origin reads for its language files.
@@ -66,6 +66,19 @@ export function page(s,revision,date) {
     '<p data-msg="visit.edition">'+edition8.en[2]+' '+paletteNote.en+'</p>',
     '<p data-msg="door.news">'+placeNote.en+'</p>',
     '    <p data-msg="gate.recovery27">'+edition8.en[0]+'</p>'
+  ].join('\n'));
+  // This native disclosure never records a choice or identifies a volunteer.
+  const publicHelp=s.match(/<p data-msg="gate\.how">[^<>]+<\/p>/)?.[0];
+  assert(publicHelp);
+  const [title,solo,group,held,warning]=privateReview.en;
+  s=replace(s,publicHelp,[
+    '<details class="quiet-review">',
+    '<summary data-msg="gate.reviewPrivate">'+title+'</summary>',
+    '<p data-msg="gate.reviewSolo">'+solo+'</p>',
+    '<p data-msg="gate.reviewGroup">'+group+'</p>',
+    '<p data-msg="gate.reviewHeld">'+held+'</p>',
+    '</details>',
+    '<p class="public-warning" data-msg="gate.how">'+warning+'</p>'
   ].join('\n'));
   const t=s.match(/<time class="gate-context" datetime="2026-12-27" dir="ltr" translate="no">2026-12-27<\/time>/)?.[0];
   assert(t,'Apply the December 27 recovery update first');

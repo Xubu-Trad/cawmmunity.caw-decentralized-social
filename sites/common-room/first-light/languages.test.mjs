@@ -56,7 +56,7 @@ const files=Object.values(made.index).filter(Boolean);
 function readWords(k){
   if(k==='en')return en;
   const [,values,words]=JSON.parse(made.assets[made.index[k].file]);
-  const keys=Object.keys(en).filter(k=>k!=='door.confirm'&&k!=='door.earlier'&&k!=='folio.reshared'&&k!=='folio.saved'&&!k.startsWith('visit.'));
+  const keys=Object.keys(en).filter(k=>k!=='door.confirm'&&k!=='door.earlier'&&k!=='folio.reshared'&&k!=='folio.saved'&&!k.startsWith('visit.')&&!k.startsWith('gate.review'));
   assert.equal(keys.length,values.length);
   const dict=Object.fromEntries(keys.map((key,i)=>[key,values[i]]));
   [dict['door.confirm'],dict['door.earlier']]=words[4];

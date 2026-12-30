@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 export const placeNote=Object.freeze(JSON.parse(readFileSync(new URL('./place-note.json',import.meta.url))));
 export const edition8=Object.freeze(JSON.parse(readFileSync(new URL('./edition8.json',import.meta.url))));
+export const privateReview=Object.freeze(JSON.parse(readFileSync(new URL('./private-review.json',import.meta.url))));
 export const paletteNote=Object.freeze(JSON.parse(readFileSync(new URL('./palette-note.json',import.meta.url))));
 import assert from 'node:assert/strict';
 
@@ -161,6 +162,19 @@ export function lightReader(source,strings,descriptions,loader,coverNotice=null)
   const {en:english,...otherNotes}=paletteNote;
   loader=one(loader,'        return Object.freeze(dict);',
     "        dict['visit.edition']+=' '+"+serialize(otherNotes)+"[id];\n        return Object.freeze(dict);");
+  // Keep every issued language file byte-for-byte. Only add the notice
+  // after checking the selected language. No participation data is read.
+  assert.deepEqual(Object.keys(privateReview).sort(),names.slice().sort());
+  const helpKeys=['gate.reviewPrivate','gate.reviewSolo','gate.reviewGroup','gate.reviewHeld','gate.how'];
+  for(const row of Object.values(privateReview)){
+    assert(Array.isArray(row)&&row.length===helpKeys.length&&row.every(t=>closed(t)&&t.length<=340&&!t.includes('&')));
+    assert(row[4].includes('GitHub'));
+  }
+  const {en:englishHelp,...translatedHelp}=privateReview;
+  helpKeys.forEach((key,i)=>{sections.en[key]=englishHelp[i]});
+  loader=one(loader,'        return Object.freeze(dict);',
+    "        const helpText="+serialize(translatedHelp)+"[id];\n"+
+    "        "+serialize(helpKeys)+".forEach((key,i)=>{dict[key]=helpText[i]});\n        return Object.freeze(dict);");
   // Only a build using optional covers needs a different outage disclosure.
   // Keep all three published language generations intact for already open tabs.
   if(coverNotice!==null){

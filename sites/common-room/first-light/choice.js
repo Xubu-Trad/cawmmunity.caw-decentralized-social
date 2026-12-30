@@ -100,7 +100,7 @@
           throw Error('Unexpected catalog');
         const pack=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
         // The third field only arrives in the verified language a visitor chose.
-        const keys=Object.keys(catalogs.en).filter(k=>k!=='door.confirm'&&k!=='door.earlier'&&k!=='folio.reshared'&&k!=='folio.saved'&&!k.startsWith('visit.'));
+        const keys=Object.keys(catalogs.en).filter(k=>k!=='door.confirm'&&k!=='door.earlier'&&k!=='folio.reshared'&&k!=='folio.saved'&&!k.startsWith('visit.')&&!k.startsWith('gate.review'));
         if (!Array.isArray(pack) || pack.length!==3 || pack[0]!==id || !Array.isArray(pack[1]) ||
             pack[1].length!==keys.length || pack[1].some(v=>typeof v!=='string'||!v.trim())) throw Error('Wrong catalog');
         const words=pack[2],validWord=v=>typeof v==='string'&&v.trim()!=='';

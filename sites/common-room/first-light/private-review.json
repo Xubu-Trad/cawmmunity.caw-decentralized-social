@@ -1,0 +1,205 @@
+{
+  "en": [
+    "How can I help privately?",
+    "Review the published examples offline. You don’t need to sign up or reply.",
+    "Working together? Stick with people you can already verify privately. Copies from one source are for practice only. Stop if a check would expose someone.",
+    "A witnessed recovery still needs two independently held archives, a recent outside reference and a separate witness. Nothing is scheduled.",
+    "GitHub comments are public. Keep roles, contact details and schedules private."
+  ],
+  "ja": [
+    "身元を明かさずに協力するには？",
+    "自分のペースで資料を読み、公開されている例をオフラインで確認できます。登録も返信も不要です。",
+    "共同で作業する場合は、非公開で相手を確認する手段がすでにある人とだけ進めてください。同じ出所のコピーは練習用です。確認の際に誰かの身元が明らかになるおそれがあれば、中止してください。",
+    "立ち会いのもとでの復元には、別々に管理された2つのアーカイブ、外部から得た新しい照合基準、独立した立会人が必要です。日程は未定です。",
+    "GitHub のコメントは公開されます。担当、連絡先、予定は公開しないでください。"
+  ],
+  "es": [
+    "¿Cómo puedo ayudar sin revelar mi identidad?",
+    "Lee a tu ritmo y comprueba los ejemplos publicados sin conexión. No hace falta registrarse ni responder.",
+    "¿Trabajas en equipo? Hazlo solo si ya puedes confirmar en privado con quién estás hablando. Las copias de una misma fuente solo sirven para practicar. Detente si una comprobación pudiera identificar a alguien.",
+    "Para la recuperación aún hacen falta dos archivos custodiados por separado, una referencia externa reciente y un testigo independiente que presencie el proceso. No hay fecha prevista.",
+    "Los comentarios de GitHub son públicos. Mantén en privado las funciones de cada persona, los datos de contacto y los horarios."
+  ],
+  "fa": [
+    "چطور می‌توانم بدون افشای هویتم کمک کنم؟",
+    "با فرصت کافی مطالعه کنید و نمونه‌های منتشرشده را آفلاین بررسی کنید. نیازی به ثبت‌نام یا پاسخ نیست.",
+    "گروهی کار می‌کنید؟ فقط در صورتی همکاری کنید که از قبل راهی برای اطمینان خصوصی از ارتباط با فرد مورد نظر دارید. نسخه‌هایی که از یک منبع تهیه شده‌اند فقط برای تمرین‌اند. اگر بررسی ممکن است هویت کسی را فاش کند، متوقف شوید.",
+    "برای بازیابی در حضور شاهد همچنان به دو آرشیو با نگهداری مستقل از یکدیگر، یک مرجع بیرونیِ به‌روز و یک شاهد مستقل نیاز داریم. هنوز زمانی تعیین نشده است.",
+    "نظرهای GitHub عمومی‌اند. نقش‌ها، اطلاعات تماس و زمان‌بندی‌ها را خصوصی نگه دارید."
+  ],
+  "ar": [
+    "كيف أساعد دون الكشف عن هويتي؟",
+    "اقرأ على مهل وتحقّق من الأمثلة المنشورة دون اتصال بالإنترنت. لا حاجة للتسجيل أو الرد.",
+    "تعمل ضمن فريق؟ تعاون فقط مع من لديك بالفعل وسيلة للتحقّق بشكل خاص من أنك تتواصل معهم فعلًا. النسخ من مصدر واحد للتدريب فقط. توقّف إذا كان التحقّق قد يكشف هوية أحد.",
+    "لا نزال بحاجة إلى أرشيفين يُحفظ كل منهما بشكل مستقل، ومرجع خارجي حديث، وشاهد مستقل يحضر عملية الاستعادة. لم يُحدّد أي موعد.",
+    "التعليقات على GitHub علنية. أبقِ الأدوار وبيانات الاتصال والمواعيد خاصة."
+  ],
+  "zh-Hans": [
+    "如何在不公开身份的情况下帮忙？",
+    "你可以按自己的节奏阅读资料，离线核查已发布的示例。无需注册或回复。",
+    "想和他人合作？请先确保你已有办法私下确认对方就是你要联系的人。来自同一来源的副本只能用于练习。如果核查可能暴露任何人的身份，请停止。",
+    "要在见证下完成恢复，仍需两份由不同人员独立保管的档案、近期从外部取得的核对依据，以及一位独立见证人。目前没有安排时间。",
+    "GitHub 上的评论是公开的。请勿公开人员分工、联系方式和日程。"
+  ],
+  "zh-Hant": [
+    "如何在不公開身分的情況下幫忙？",
+    "你可以依自己的步調閱讀資料，離線核對已發布的範例。無須註冊或回覆。",
+    "想與他人合作？請先確定你已有辦法私下確認對方就是你要聯絡的人。來自同一來源的副本只能用於練習。若查核可能暴露任何人的身分，請立即停止。",
+    "要在見證下完成復原，仍需兩份由不同人員獨立保管的封存資料、近期從外部取得的核對依據，以及一位獨立見證人。目前尚未排定時間。",
+    "GitHub 上的留言是公開的。請勿公開人員分工、聯絡方式和時程。"
+  ],
+  "ko": [
+    "신원을 공개하지 않고 어떻게 도울 수 있나요?",
+    "편한 때에 자료를 읽고 공개된 예시를 오프라인에서 확인해 보세요. 가입하거나 답글을 남길 필요는 없어요.",
+    "함께 작업하시나요? 연락하려던 상대가 맞는지 비공개로 확인할 방법이 이미 있는 경우에만 함께하세요. 출처가 같은 사본은 연습용으로만 쓸 수 있어요. 확인 과정에서 누군가의 신원이 공개될 수 있다면 중단하세요.",
+    "참관하에 복구를 진행하려면 각각 독립적으로 보관한 아카이브 두 개, 최근에 외부에서 확보한 대조 자료, 독립적인 참관인이 여전히 필요해요. 정해진 일정은 없어요.",
+    "GitHub 댓글은 공개됩니다. 각자의 역할, 연락처, 일정은 공개하지 마세요."
+  ],
+  "ru": [
+    "Как помочь, не раскрывая свою личность?",
+    "Изучите материалы в удобном темпе и проверьте опубликованные примеры без подключения к сети. Регистрироваться и отвечать не нужно.",
+    "Работаете вместе? Сотрудничайте только с теми, кого уже можете проверить в частном порядке. Копии из одного источника годятся только для тренировки. Остановитесь, если проверка может раскрыть чью-либо личность.",
+    "Для восстановления при свидетеле по-прежнему нужны два архива у независимых друг от друга хранителей, свежие внешние данные для сверки и независимый свидетель. Дата не назначена.",
+    "Комментарии на GitHub видны всем. Не публикуйте роли участников, контакты и расписание."
+  ],
+  "tr": [
+    "Kimliğimi açıklamadan nasıl yardımcı olabilirim?",
+    "Kendi hızınızda okuyun ve yayımlanan örnekleri çevrimdışı kontrol edin. Kayıt olmanız veya yanıt vermeniz gerekmez.",
+    "Birlikte mi çalışıyorsunuz? Yalnızca kiminle konuştuğunuzu önceden ve özel olarak doğrulayabiliyorsanız birlikte çalışın. Tek kaynaktan gelen kopyalar sadece alıştırma içindir. Kontrol, birinin kimliğini açığa çıkarabilecekse durun.",
+    "Tanık huzurunda kurtarma için hâlâ birbirinden bağımsız olarak saklanan iki arşiv, dışarıdan alınmış güncel bir referans ve bağımsız bir tanık gerekiyor. Henüz tarih belirlenmedi.",
+    "GitHub yorumları herkese açıktır. Görev dağılımını, iletişim bilgilerini ve takvimi gizli tutun."
+  ],
+  "pt": [
+    "Como posso ajudar sem revelar minha identidade?",
+    "Leia no seu ritmo e confira os exemplos publicados sem se conectar à internet. Não é preciso se cadastrar nem responder.",
+    "Vai trabalhar em grupo? Só colabore se já puder confirmar em particular com quem está falando. Cópias de uma única fonte servem apenas para praticar. Pare se alguma verificação puder revelar a identidade de alguém.",
+    "A recuperação com testemunha ainda exige dois arquivos sob custódias independentes, uma referência externa recente e uma testemunha independente. Não há data marcada.",
+    "Os comentários no GitHub são públicos. Mantenha em sigilo as funções de cada pessoa, os dados de contato e os horários."
+  ],
+  "fr": [
+    "Comment aider sans révéler mon identité ?",
+    "Lisez à votre rythme et vérifiez les exemples publiés hors ligne. Inutile de vous inscrire ou de répondre.",
+    "Vous travaillez en équipe ? Faites-le seulement si vous pouvez déjà vérifier en privé que vous parlez aux bonnes personnes. Les copies issues d’une même source servent uniquement à s’exercer. Arrêtez si une vérification risque de révéler l’identité de quelqu’un.",
+    "Pour une restauration en présence d’un témoin, il faut toujours deux archives conservées indépendamment, une référence externe récente et un témoin indépendant. Aucune date n’est fixée.",
+    "Les commentaires sur GitHub sont publics. Gardez les rôles, les coordonnées et les horaires confidentiels."
+  ],
+  "de": [
+    "Wie kann ich helfen, ohne meine Identität preiszugeben?",
+    "Lies die Unterlagen in Ruhe und prüfe die veröffentlichten Beispiele offline. Du musst dich weder anmelden noch antworten.",
+    "Ihr arbeitet zusammen? Arbeite nur mit Personen, bei denen du schon jetzt vertraulich prüfen kannst, mit wem du es zu tun hast. Kopien aus einer einzigen Quelle eignen sich nur zum Üben. Brich ab, wenn eine Prüfung die Identität einer Person offenlegen könnte.",
+    "Für die Wiederherstellung braucht es weiterhin zwei unabhängig voneinander verwahrte Archive, eine aktuelle externe Referenz und eine unabhängige Person, die den Ablauf bezeugt. Es gibt keinen Termin.",
+    "Kommentare auf GitHub sind öffentlich. Behalte Aufgabenverteilung, Kontaktdaten und Termine für dich."
+  ],
+  "it": [
+    "Come posso aiutare senza rivelare la mia identità?",
+    "Leggi con calma e verifica offline gli esempi pubblicati. Non serve registrarsi né rispondere.",
+    "Lavori in gruppo? Fallo solo se puoi già verificare in privato con chi stai parlando. Le copie da un’unica fonte servono solo per esercitarsi. Fermati se una verifica rischia di rivelare l’identità di qualcuno.",
+    "Per il ripristino in presenza di un testimone servono ancora due archivi custoditi in modo indipendente, un riferimento esterno recente e un testimone indipendente. Non è stata fissata alcuna data.",
+    "I commenti su GitHub sono pubblici. Mantieni riservati i ruoli, i contatti e gli orari."
+  ],
+  "uk": [
+    "Як допомогти, не розкриваючи своєї особи?",
+    "Ознайомтеся з матеріалами у зручному темпі й перевірте опубліковані приклади без підключення до мережі. Реєструватися чи відповідати не потрібно.",
+    "Працюєте разом? Співпрацюйте лише з тими, кого вже можете перевірити приватно. Копії з одного джерела придатні лише для тренування. Зупиніться, якщо перевірка може розкрити чиюсь особу.",
+    "Для відновлення в присутності свідка досі потрібні два архіви в незалежних один від одного зберігачів, свіжі зовнішні дані для звірки й незалежний свідок. Дату ще не призначено.",
+    "Коментарі на GitHub публічні. Не оприлюднюйте ролі учасників, контактні дані й розклад."
+  ],
+  "nl": [
+    "Hoe kan ik helpen zonder mijn identiteit prijs te geven?",
+    "Lees zelf de uitleg en controleer de gepubliceerde voorbeelden offline. Je hoeft je niet aan te melden of te reageren.",
+    "Werk je samen? Doe dat met mensen van wie je al privé kunt nagaan wie ze zijn. Kopieën uit één bron zijn alleen oefenmateriaal. Stop als een controle iemands identiteit kan onthullen.",
+    "Voor herstel onder toezicht zijn nog steeds twee onafhankelijk beheerde archieven, een recente externe referentie en een onafhankelijke getuige nodig. Er is niets gepland.",
+    "Reacties op GitHub zijn openbaar. Houd rollen, contactgegevens en tijdstippen privé."
+  ],
+  "pl": [
+    "Jak mogę pomóc bez ujawniania swojej tożsamości?",
+    "Zapoznaj się z materiałami samodzielnie. Sprawdź opublikowane przykłady offline. Nie musisz się rejestrować ani odpowiadać.",
+    "Pracujesz w grupie? Współpracuj z osobami, których tożsamość możesz już potwierdzić prywatnie. Kopie z jednego źródła służą tylko do ćwiczeń. Przerwij, jeśli weryfikacja mogłaby ujawnić czyjąś tożsamość.",
+    "Do odzyskania danych w obecności świadka nadal potrzebne są dwa niezależnie przechowywane archiwa, aktualny zewnętrzny punkt odniesienia i niezależny świadek. Nie ustalono terminu.",
+    "Komentarze na GitHubie są publiczne. Zachowaj dla siebie informacje o rolach, dane kontaktowe i terminy."
+  ],
+  "hi": [
+    "मैं अपनी पहचान ज़ाहिर किए बिना कैसे मदद करूँ?",
+    "खुद पढ़ें और प्रकाशित उदाहरणों को ऑफ़लाइन जाँचें। पंजीकरण करने या जवाब देने की ज़रूरत नहीं है।",
+    "मिलकर काम कर रहे हैं? उन्हीं लोगों के साथ काम करें जिनकी पहचान आप पहले से निजी तौर पर जाँच सकते हैं। एक ही स्रोत की प्रतियाँ सिर्फ़ अभ्यास के लिए हैं। अगर जाँच से किसी की पहचान खुल सकती है तो रुक जाएँ।",
+    "गवाह की मौजूदगी में डेटा बहाल करने के लिए अब भी स्वतंत्र रूप से सँभाले गए दो अभिलेखागार, बाहरी स्रोत से मिला हाल का संदर्भ और एक स्वतंत्र गवाह चाहिए। अभी कोई समय तय नहीं है।",
+    "GitHub पर टिप्पणियाँ सार्वजनिक हैं। भूमिकाएँ, संपर्क विवरण और समय-सारणी निजी रखें।"
+  ],
+  "ur": [
+    "اپنی شناخت ظاہر کیے بغیر میں کیسے مدد کر سکتا ہوں؟",
+    "خود پڑھیں اور شائع شدہ مثالیں آف لائن جانچیں۔ اندراج یا جواب دینے کی ضرورت نہیں۔",
+    "مل کر کام کر رہے ہیں؟ صرف ان لوگوں کے ساتھ کام کریں جن کی شناخت کی تصدیق آپ پہلے سے نجی طور پر کر سکتے ہیں۔ ایک ہی ماخذ کی نقول صرف مشق کے لیے ہیں۔ اگر جانچ سے کسی کی شناخت ظاہر ہو سکتی ہو تو رک جائیں۔",
+    "گواہ کی موجودگی میں ڈیٹا بحال کرنے کے لیے اب بھی دو آزادانہ طور پر محفوظ رکھے گئے آرکائیو، بیرونی ماخذ سے تازہ حوالہ اور ایک آزاد گواہ درکار ہیں۔ ابھی کوئی وقت طے نہیں ہوا۔",
+    "GitHub پر تبصرے سب کو نظر آتے ہیں۔ کس کی کیا ذمہ داری ہے، رابطے کی تفصیلات اور اوقات نجی رکھیں۔"
+  ],
+  "bn": [
+    "পরিচয় গোপন রেখে কীভাবে সাহায্য করতে পারি?",
+    "নিজে পড়ুন আর প্রকাশিত উদাহরণগুলো অফলাইনে যাচাই করুন। নিবন্ধন করা বা উত্তর দেওয়ার প্রয়োজন নেই।",
+    "একসঙ্গে কাজ করছেন? যাঁদের পরিচয় আগে থেকেই ব্যক্তিগতভাবে যাচাই করতে পারেন, তাঁদের সঙ্গেই কাজ করুন। একই উৎসের কপি শুধু অনুশীলনের জন্য। যাচাই করতে গিয়ে কারও পরিচয় প্রকাশ পাওয়ার আশঙ্কা থাকলে থামুন।",
+    "সাক্ষীর উপস্থিতিতে তথ্য পুনরুদ্ধারের জন্য এখনও স্বাধীনভাবে সংরক্ষিত দুটি আর্কাইভ, তুলনার জন্য বাইরের উৎস থেকে পাওয়া সাম্প্রতিক তথ্য ও একজন স্বাধীন সাক্ষী প্রয়োজন। এখনও সময় ঠিক হয়নি।",
+    "GitHub-এর মন্তব্য সবাই দেখতে পান। কার কী ভূমিকা, যোগাযোগের তথ্য ও সময়সূচি গোপন রাখুন।"
+  ],
+  "id": [
+    "Bagaimana cara membantu tanpa mengungkap identitas?",
+    "Baca sendiri dan periksa contoh yang sudah diterbitkan secara luring. Anda tidak perlu mendaftar atau membalas.",
+    "Bekerja dalam tim? Pilih orang yang identitasnya sudah bisa Anda verifikasi secara pribadi. Salinan dari satu sumber hanya untuk latihan. Hentikan pemeriksaan jika identitas seseorang bisa terungkap.",
+    "Pemulihan di hadapan saksi tetap memerlukan dua arsip yang dikelola secara independen, acuan terbaru dari luar, dan saksi independen. Belum ada jadwal.",
+    "Komentar di GitHub dapat dilihat semua orang. Rahasiakan pembagian peran, informasi kontak, dan jadwal."
+  ],
+  "vi": [
+    "Làm sao để giúp mà vẫn giữ kín danh tính?",
+    "Tự đọc tài liệu và kiểm tra các ví dụ đã công bố khi ngoại tuyến. Bạn không cần đăng ký hay trả lời.",
+    "Làm việc cùng nhau? Hãy chọn người mà bạn đã có cách xác minh danh tính qua kênh riêng. Các bản sao từ cùng một nguồn chỉ dùng để thực hành. Dừng lại nếu việc kiểm tra có thể làm lộ danh tính của ai đó.",
+    "Để khôi phục dữ liệu có người chứng kiến, vẫn cần hai kho lưu trữ được quản lý độc lập, dữ liệu đối chiếu gần đây từ bên ngoài và một người chứng kiến độc lập. Chưa có lịch cụ thể.",
+    "Bình luận trên GitHub là công khai. Hãy giữ kín vai trò của từng người, thông tin liên hệ và lịch làm việc."
+  ],
+  "th": [
+    "จะช่วยโดยไม่เปิดเผยตัวตนได้อย่างไร?",
+    "อ่านด้วยตัวเองและตรวจสอบตัวอย่างที่เผยแพร่แล้วแบบออฟไลน์ได้เลย ไม่ต้องลงทะเบียนหรือตอบกลับ",
+    "ทำงานร่วมกันใช่ไหม? เลือกคนที่คุณมีวิธียืนยันตัวตนเป็นการส่วนตัวอยู่แล้ว สำเนาจากแหล่งเดียวกันใช้ฝึกเท่านั้น หากการตรวจสอบอาจเปิดเผยตัวตนของใคร ให้หยุดทันที",
+    "การกู้คืนข้อมูลต่อหน้าพยานยังต้องมีคลังข้อมูลสองแห่งที่ดูแลแยกกันอย่างอิสระ ข้อมูลอ้างอิงล่าสุดจากภายนอก และพยานอิสระ ขณะนี้ยังไม่ได้กำหนดวันเวลา",
+    "ทุกคนเห็นความคิดเห็นบน GitHub ได้ โปรดเก็บบทบาทของแต่ละคน ข้อมูลติดต่อ และกำหนดการไว้เป็นความลับ"
+  ],
+  "fil": [
+    "Paano ako makakatulong nang hindi nagpapakilala?",
+    "Basahin nang mag-isa at suriin offline ang mga halimbawang inilathala. Hindi kailangang magparehistro o sumagot.",
+    "May kasama ka? Pumili ng mga taong kaya mo nang tiyakin nang pribado kung sino sila. Para sa pagsasanay lang ang mga kopyang iisa ang pinagmulan. Huminto kung posibleng malantad ang pagkakakilanlan ng sinuman.",
+    "Para mabawi ang datos sa harap ng saksi, kailangan pa rin ng dalawang arkibong magkahiwalay at malayang pinangangasiwaan, bagong sanggunian mula sa labas at isang malayang saksi. Wala pang nakatakdang petsa.",
+    "Nakikita ng lahat ang mga komento sa GitHub. Panatilihing pribado ang mga tungkulin, detalye sa pakikipag-ugnayan at iskedyul."
+  ],
+  "el": [
+    "Πώς μπορώ να βοηθήσω χωρίς να αποκαλύψω την ταυτότητά μου;",
+    "Διάβασε το υλικό με τον ρυθμό σου. Έλεγξε τα δημοσιευμένα παραδείγματα εκτός σύνδεσης. Δεν χρειάζεται εγγραφή ή απάντηση.",
+    "Συνεργάζεσαι με άλλους; Επίλεξε άτομα που έχεις ήδη τρόπο να επαληθεύσεις ιδιωτικά. Τα αντίγραφα από μία μόνο πηγή χρησιμεύουν αποκλειστικά για εξάσκηση. Σταμάτησε αν ο έλεγχος μπορεί να αποκαλύψει την ταυτότητα κάποιου.",
+    "Η ανάκτηση παρουσία μάρτυρα εξακολουθεί να απαιτεί δύο ανεξάρτητα τηρούμενα αρχεία, ένα πρόσφατο εξωτερικό σημείο αναφοράς και έναν ανεξάρτητο μάρτυρα. Δεν έχει οριστεί ημερομηνία.",
+    "Τα σχόλια στο GitHub είναι δημόσια. Κράτησε ιδιωτικά τους ρόλους, τα στοιχεία επικοινωνίας και τις ώρες συμμετοχής."
+  ],
+  "he": [
+    "איך אפשר לעזור בלי לחשוף את הזהות שלי?",
+    "אפשר לקרוא לבד ולבדוק את הדוגמאות שפורסמו גם ללא חיבור לרשת. אין צורך להירשם או להגיב.",
+    "עובדים יחד? כדאי לעבוד רק עם מי שכבר יש לכם דרך לאמת את זהותו באופן פרטי. עותקים מאותו מקור מיועדים לתרגול בלבד. אם בדיקה עלולה לחשוף את הזהות של מישהו, עצרו.",
+    "לשחזור בנוכחות עד עדיין נדרשים שני ארכיונים שמנוהלים באופן בלתי תלוי זה בזה, נקודת ייחוס עדכנית ממקור חיצוני ועד בלתי תלוי. טרם נקבע מועד.",
+    "התגובות ב־GitHub גלויות לכולם. שמרו על פרטיות התפקידים, פרטי הקשר ולוחות הזמנים."
+  ],
+  "ro": [
+    "Cum pot ajuta fără să îmi dezvălui identitatea?",
+    "Citește pe cont propriu și verifică offline exemplele publicate. Nu trebuie să te înscrii sau să răspunzi.",
+    "Lucrezi în echipă? Alege persoane a căror identitate o poți verifica deja în privat. Copiile dintr-o singură sursă servesc doar pentru exercițiu. Oprește-te dacă verificarea ar putea dezvălui identitatea cuiva.",
+    "Recuperarea în prezența unui martor necesită în continuare două arhive păstrate independent, un reper extern recent și un martor independent. Nu s-a stabilit nicio dată.",
+    "Comentariile de pe GitHub sunt publice. Păstrează confidențiale rolurile, datele de contact și programul."
+  ],
+  "ms": [
+    "Bagaimana saya boleh membantu tanpa mendedahkan identiti?",
+    "Baca sendiri dan semak contoh yang telah diterbitkan di luar talian. Anda tidak perlu mendaftar atau membalas.",
+    "Bekerja dalam kumpulan? Pilih orang yang identitinya sudah boleh anda sahkan secara peribadi. Salinan daripada satu sumber hanya untuk latihan. Berhenti jika semakan boleh mendedahkan identiti seseorang.",
+    "Pemulihan data di hadapan saksi masih memerlukan dua arkib yang diurus secara berasingan dan bebas, rujukan terkini daripada sumber luar dan seorang saksi bebas. Belum ada tarikh yang ditetapkan.",
+    "Komen di GitHub boleh dilihat oleh semua orang. Rahsiakan peranan masing-masing, maklumat hubungan dan jadual."
+  ],
+  "sw": [
+    "Ninawezaje kusaidia bila kufichua utambulisho wangu?",
+    "Soma mwenyewe na ukague mifano iliyochapishwa bila kuunganishwa na intaneti. Huhitaji kujisajili wala kujibu.",
+    "Mnafanya kazi pamoja? Shirikiana na watu ambao tayari una njia ya kuthibitisha utambulisho wao kwa faragha. Nakala kutoka chanzo kimoja ni za mazoezi tu. Simama ikiwa ukaguzi unaweza kufichua utambulisho wa mtu.",
+    "Ili kurejesha data mbele ya shahidi, bado tunahitaji hifadhi mbili zinazotunzwa kwa kujitegemea, rejeleo la hivi karibuni kutoka chanzo cha nje na shahidi huru. Hakuna tarehe iliyopangwa.",
+    "Maoni kwenye GitHub yanaonekana kwa kila mtu. Weka majukumu ya kila mtu, maelezo ya mawasiliano na ratiba kuwa siri."
+  ]
+}

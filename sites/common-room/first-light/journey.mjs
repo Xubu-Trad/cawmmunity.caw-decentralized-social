@@ -570,7 +570,55 @@ async function languageFailure(site,origin){
 }
 try{
   mkdirSync(out,{mode:0o700});
-  if(palette){
+  if(process.argv[6]==='privacy'){
+    const words=JSON.parse(readFileSync(join(here,'private-review.json')));
+    const keys=['gate.reviewPrivate','gate.reviewSolo','gate.reviewGroup','gate.reviewHeld','gate.how'];
+    result.case='public-review-privacy';
+    for(const site of local?['codes','tech']:[version]){
+      await launched(site,async origin=>{
+        for(const [w,h,lang] of dims){
+          const {p,ctx,writes,failures}=await visit(origin,w,h,lang);
+          try{
+            await first(p,origin,'#changes',lang);
+            const box=p.locator('#changes .quiet-review'),summary=box.locator('summary');
+            if(await p.locator('#caw-intro[open]').count())await p.click('#skip-intro');
+            assert.equal(await box.locator('input,textarea,a,button,form,iframe').count(),0);
+            assert.equal(await box.evaluate(b=>b.open),false);
+            await locate(p,'#changes .quiet-review');
+            const storage=()=>p.evaluate(()=>JSON.stringify([localStorage,sessionStorage]));
+            const was=await storage();
+            const requests=[];
+            const observe=q=>requests.push(q.method());
+            p.on('request',observe);
+            if(w<1024)await summary.tap();
+            else {await summary.focus();await p.keyboard.press('Enter')}
+            assert(await box.evaluate(b=>b.open));
+            await locate(p,'#changes .quiet-review');
+            await room(p);
+            assert.equal(await storage(),was);
+            p.off('request',observe);
+            assert.deepEqual(requests,[]);
+            await snap(p,site+'-'+w+'-'+lang);
+            const choices=local&&w===390?Object.keys(words):[lang];
+            for(const id of choices){
+              if(id!==lang||choices.length>1)assert(await p.evaluate(id=>window.cawLanguage.switchTo(id,true),id));
+              await p.waitForFunction(id=>document.documentElement.lang===id,id);
+              for(const [i,key] of keys.entries())
+                assert.equal(await p.locator('#changes [data-msg="'+key+'"]').textContent(),words[id][i],id+' '+key);
+              await room(p);
+            }
+            await summary.focus();
+            await p.keyboard.press('Space');
+            assert.equal(await box.evaluate(b=>b.open),false);
+            assert(await p.locator('#changes .public-warning').isVisible());
+            assert.deepEqual(failures,[]);assert.equal(writes(),0);
+            result.rows.push({site,w,h,lang,checked:choices.length,requestsOnOpen:requests.length,writes:writes()});
+            record();console.log(site,w,lang,choices.length);
+          }finally{await ctx.close()}
+        }
+      });
+    }
+  }else if(palette){
     const before=process.argv[6]==='palette-before';
     if(before)assert(built.after.startsWith('Reading 17.4.9 ·'),'Baseline only');
     const {checkPalette,swatchCases}=await import('./palette-visit.mjs');
@@ -670,7 +718,7 @@ try{
       }
     });
   }
-  if(local&&process.argv[6]!=='help'&&!palette&&!gallery&&!long&&!widths&&!folios&&!returns&&!streams){
+  if(local&&!['help','privacy'].includes(process.argv[6])&&!palette&&!gallery&&!long&&!widths&&!folios&&!returns&&!streams){
     for(const [w,h,lang] of [[390,844,'en'],[1440,900,'ja']]){
       await launched('tech',origin=>conversations(origin,w,h,lang));
     }
