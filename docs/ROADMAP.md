@@ -72,6 +72,10 @@ Record each return privately as soon as it arrives. A partial or conflicting res
 
 The recovery milestone advances on an independently witnessed return from both pre-existing copies, including private agreement on the funded history and disclosure of any missing evidence. A missing required proof, an unobserved outage or an unexplained mismatch leaves it open. A failed return determines what to fix next.
 
+**30 December · Taking part privately.** You can read the [public findings](community-review/READINGS.md) or check an example offline without declaring a role. An independent group can work with peers it already knows how to verify. It does not need to join a builder-run roster. Stop if a required observation would identify someone. Use [#103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) for the current status. The [single-producer checklist](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/d41d2e45282447b8243b7864f6cde68ff22af8af/release/sepolia/replay/block-range/logbook/WITNESS-DAY.md) remains practice only. Keep the holders’ final selection private even from the witness.
+
+The [review record](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/129) now retains 54 observations. Two fictional histories agreed on 39 money fields while their final owners differed. A matching page survived an interrupted handoff without confirmed delivery. Compare ownership periods, writer, recipient, actions and amounts separately. A file alone cannot show successful recovery. All 14 trial questions remain open. [The checkpoint test selection](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8231838973) covers historical data only.
+
 ### 2. Authenticate the starting checkpoint
 
 Keep this in [#115](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115), using [#112](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/112) for the shared recovery steps. A returning reader must be able to disqualify an old but self-consistent archive. A newcomer must establish a recent starting point under separate custody outside the archive. Two responses can share an origin.
@@ -146,6 +150,8 @@ The hosted website remains a separate public alpha. While waiting for outside re
 </details>
 
 ## Website release
+
+[Reading 17.4.11 · First Light](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/d017147001b9d7c1a8cb66f13c066d1aada45f44/sites/common-room/first-light/READING-17411.md) reached the [guide v55](https://cawmmunity.codes/#changes) and [Journal v51](https://cawmmunity.tech/#changes) on 30 December. The new privacy guidance sits above the public feedback links. Opening it made no request and changed no web storage in eight signed-out public Edge visits. Both domains briefly served the previous revision, then matched [the published source](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/3bf40be350000eb558a641bb5a077d73455fe98d/sites/common-room/first-light) by 19:14:33 UTC. Local checks passed in all 29 language choices. Translations remain preliminary. No change to protocol eligibility or trial scheduling.
 
 [Reading 17.4.10 · First Light](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/be10145a88471bb6ce627c35c8d917672064fcd9/sites/common-room/first-light/READING-17410.md) reached the [guide v54](https://cawmmunity.codes/#changes) and [Journal v50](https://cawmmunity.tech/#journal) on 30 December 2026. Both served [the same source](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/d357d181e4f8fb1e29002bfd6c2eae64ee184fe4/sites/common-room/first-light) at 16:33 UTC. We checked again after the Journal briefly returned the previous version. The picker now keeps `#` at the left of each colour code without moving the grid or changing saved values.
 
