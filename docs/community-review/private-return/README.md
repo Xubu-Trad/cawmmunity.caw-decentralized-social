@@ -6,6 +6,8 @@ Two witness entries can agree with each other while one differs from the reply a
 
 **[Optional file comparison](ARCHIVE.md).** A separate fictional example checks whether all eleven response files still match independently supplied reference bytes. The receipt-only check below remains unchanged. Neither example establishes external custody.
 
+**[Optional history check](REPLAY.md).** The linked check reconstructs the history from the same retained bytes. It rejected fourteen fictional inputs that matched their file receipts. This uses the frozen reader and makes no change to anyone’s rehearsal instructions.
+
 ## Reproduce without joining a trial
 
 Use a disposable, isolated Linux environment with only loopback visible, private temporary storage and Python 3.10 or newer. Run from this directory. Do not use a holder's machine or point this test at personal material. No remote calls or installed packages are required by Python.

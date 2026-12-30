@@ -50,7 +50,7 @@ def subdir(base, name):
         os.close(fd)
 
 
-def fingerprint(folder, name, maximum):
+def fingerprint(folder, name, maximum, capture=None):
     # No JSON decoding or username selection in a response file. Read bounded
     # chunks and reject replaced, shared or changing objects, including FIFOs.
     def info():
@@ -69,6 +69,8 @@ def fingerprint(folder, name, maximum):
         while remaining:
             chunk = os.read(fd, min(65536, remaining))
             require(chunk)
+            if capture is not None:
+                capture.extend(chunk)
             digest.update(chunk)
             remaining -= len(chunk)
         require(not os.read(fd, 1) and start == metadata(os.fstat(fd)) == info())
@@ -77,7 +79,7 @@ def fingerprint(folder, name, maximum):
         os.close(fd)
 
 
-def inventory(folder, files, earlier):
+def inventory(folder, files, earlier, packets=None):
     with subdir(folder, "earlier" if earlier else "ordinary") as source:
         # Check the fixed set before opening an archive item.
         with os.scandir(source) as entries:
@@ -89,14 +91,20 @@ def inventory(folder, files, earlier):
         rows, remaining = [], 32 << 20
         for i, name in enumerate(files):
             limit = min(LIMIT, remaining) if earlier else (LIMIT if i else 64)
-            length, mark = fingerprint(source, name, limit)
+            capture = None if packets is None else bytearray()
+            length, mark = fingerprint(source, name, limit, capture)
+            if packets is not None:
+                packets.append(capture)
             if earlier:
                 remaining -= length
             rows.append([HEIGHTS[i] if earlier else name, length, mark])
         return rows
 
 
-def verify(reader):
+def verify(reader, *, replay=None, references=None):
+    # Default is still a streaming byte check. For the optional proof check,
+    # keep the exact first read in memory until all comparisons have passed.
+    packets = [] if replay is not None else None
     encode, sha, distinct = (reader[k] for k in ("encode", "sha", "distinct"))
     visit, read = reader["visit"], reader["read_at"]
 
@@ -113,6 +121,8 @@ def verify(reader):
     # self-consistent replacement directory nor its internal pins suffice.
     outside = directory(3)
     refs = retained()
+    if references is not None:
+        require(refs == references)
     with subdir(None, ".") as home:
         require(directory(home)[:2] != outside[:2])
         files = reader["snapshot"]()
@@ -127,6 +137,8 @@ def verify(reader):
             item = json.loads(raw.decode("ascii"))
             reader["shape"](item, fields)
             require(raw == encode(item) + b"\n")
+            if packets is not None:
+                packets.append(raw)
             return item, sha(raw)
 
         card, outer = sealed("card", 4096, "schema origin roles first last")
@@ -168,9 +180,9 @@ def verify(reader):
             distinct(nonce, outer, initial, final)
             require(expected == digest(SCHEMA, "private comparison", nonce, compared))
 
-        ordinary = inventory(home, ORDINARY, False)
+        ordinary = inventory(home, ORDINARY, False, packets)
         require(original["backup"] == digest("caw/held-range/1", ordinary))
-        earlier = inventory(home, EARLIER, True)
+        earlier = inventory(home, EARLIER, True, packets)
         require(encode(earlier) == encode(supplement["inventory"]))
         require(ordinary == inventory(home, ORDINARY, False))
         require(earlier == inventory(home, EARLIER, True))
@@ -180,6 +192,9 @@ def verify(reader):
         for name, expected in (("card", outer), ("original", initial), ("inventory", final)):
             require(sha(read(home, name)) == expected)
         require(refs == retained() and outside == directory(3))
+    if replay is not None:
+        expected = [refs[key] for key in ("card.pin", "original.pin", "inventory.pin")]
+        replay(tuple(expected + packets))
     return mode
 
 
