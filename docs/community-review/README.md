@@ -81,6 +81,12 @@ Values are base units. The second row is a hypothetical change for comparison. T
 5. **Separate decisions.** Publish a proposed disposition for each row including the minority position, alternatives considered, exact evidence and any outstanding appeal. Invite independent checks of the disposition against the agreed procedure. Record trial use and permanent adoption separately. An unresolved safety objection stays visible. No participant, maintainer, test count, poll, repo merge or silence grants activation.
 6. **Review release separately.** Once the process itself is agreed, publish the complete immutable candidate and obtain explicit agreement on that exact build through the agreed process. A changed input, new adverse evidence or unresolved objection reopens the affected review. Obtain separate deployment authorization independently. This proposal supplies neither.
 
+### If someone objects outside GitHub
+
+Proposed handling for [question 14](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104) remains open. Offer a public record under a chosen alias only with permission for the exact wording and attribution. Let the contributor check any translation against the original and request a correction or appeal in the same discussion. Preserve the earlier objection and link each response. Do not publish private routes, role assignments, identifying details or personal evidence. If permission is absent, leave the question open without quoting the exchange.
+
+The sample tracker below covers project comments only. A person relaying a concern cannot withdraw it on another person’s behalf. Keep other permitted records alongside the tracker, separate from endorsements. Agree on notice, participation, challenge and appeal rules before treating any outcome as binding.
+
 ## Reproduce the comparison and inspect feedback
 
 Node 24.20 with Unicode 17.0 was used. From this directory, no installation or network is needed. The optional final command takes a separate clean checkout at the named research revision.
@@ -95,7 +101,7 @@ test "$(git -C "$RESEARCH" rev-parse HEAD)" = "$rev"
 node review.mjs --check-draft "$rev" "$RESEARCH/release/sepolia/review/rules-v1.md"
 ~~~
 
-[The audit](review.mjs) checks pinned local source files, proposal coverage and the [draft digest](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/dffd3e27045c9556afc1f007d270879b4be7a08e/release/sepolia/review/rules-v1.md). The original eleven references and the [33 recorded observations](READINGS.md) are **context only**. Some overlap. The empty input means feedback for this proposed round has not been imported. It does not imply zero objections. Use an independently retained public transcript and verify author, links, text, identity, time, shared interests, completeness and the actual checkout yourself. No script can settle those.
+[The audit](review.mjs) checks pinned local source files, proposal coverage and the [draft digest](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/dffd3e27045c9556afc1f007d270879b4be7a08e/release/sepolia/review/rules-v1.md). The original eleven references and the [public observations and recovery findings](READINGS.md) are **context only**. Some overlap. The empty input means feedback for this proposed round has not been imported. It does not imply zero objections. Use an independently retained public transcript and verify author, links, text, identity, time, shared interests, completeness and the actual checkout yourself. No script can settle those.
 
 For optional local tracking, keep a JSON array with one object per public event. Use exactly the fields below. All fields except an unused `repliesTo` are strings. The GitHub link format is only a sample tracker for this repository. Retain evidence from other channels too, including dissent and reproducibility failures.
 
