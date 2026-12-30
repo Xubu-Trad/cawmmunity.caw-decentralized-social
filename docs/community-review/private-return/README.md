@@ -4,6 +4,8 @@
 
 Two witness entries can agree with each other while one differs from the reply a holder actually retained. This second reader gives a reviewer a way to test that discrepancy without knowing either person's name or opening a selected account. The existing JavaScript page step already checks its own answer. Here a separate Python implementation checks both pre-restart receipts, the holder's acknowledgement, the exact arrival and the exact local answer together, before any selection. It uses no JavaScript verifier output as a verdict.
 
+**[Optional file comparison](ARCHIVE.md).** A separate fictional example checks whether all eleven response files still match independently supplied reference bytes. The receipt-only check below remains unchanged. Neither example establishes external custody.
+
 ## Reproduce without joining a trial
 
 Use a disposable, isolated Linux environment with only loopback visible, private temporary storage and Python 3.10 or newer. Run from this directory. Do not use a holder's machine or point this test at personal material. No remote calls or installed packages are required by Python.
