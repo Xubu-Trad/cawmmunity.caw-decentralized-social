@@ -1,0 +1,865 @@
+{
+  "scope": "Reading 17.4.9 website checks. No protocol exercise, outage or provider sign-in.",
+  "source": "71f3f5b0032f6cc4dd4fbbd37a20a7c789db034a",
+  "previous": "eabe039bf734c8f6ae1cd57b7406222cfb745354",
+  "at": "2026-12-30T15:28:10.834Z",
+  "node": "24.22.3",
+  "browser": "Microsoft Edge 159.0.4402.78",
+  "local": {
+    "tests": 88,
+    "failures": 0,
+    "skipped": 0,
+    "notices": 12,
+    "localesPerSite": 29,
+    "unchangedEmbeddedWebPsPerSite": 837,
+    "unchangedCatalogsPerSite": 56,
+    "apiBindingSchemaUnchanged": true,
+    "simulatedReturns": [
+      {
+        "mode": "before-choice",
+        "returning": false,
+        "width": 1440,
+        "height": 900,
+        "lang": "ja",
+        "entries": 2,
+        "simulated": 1,
+        "approvals": 1,
+        "personalReadsBeforeApproval": 0,
+        "memberAfterApproval": true,
+        "guestAfterSignOut": true,
+        "blocked": 0,
+        "errors": 0,
+        "writes": 0
+      },
+      {
+        "mode": "after-choice",
+        "returning": false,
+        "width": 1440,
+        "height": 900,
+        "lang": "ja",
+        "entries": 2,
+        "simulated": 1,
+        "approvals": 1,
+        "personalReadsBeforeApproval": 0,
+        "memberAfterApproval": true,
+        "guestAfterSignOut": true,
+        "blocked": 0,
+        "errors": 0,
+        "writes": 0
+      },
+      {
+        "mode": "lost-return",
+        "returning": false,
+        "width": 1440,
+        "height": 900,
+        "lang": "ja",
+        "entries": 2,
+        "simulated": 1,
+        "approvals": 1,
+        "personalReadsBeforeApproval": 0,
+        "memberAfterApproval": true,
+        "guestAfterSignOut": true,
+        "blocked": 0,
+        "errors": 0,
+        "writes": 0
+      },
+      {
+        "mode": "before-choice",
+        "returning": true,
+        "width": 1440,
+        "height": 900,
+        "lang": "ja",
+        "entries": 2,
+        "simulated": 1,
+        "approvals": 1,
+        "personalReadsBeforeApproval": 0,
+        "memberAfterApproval": true,
+        "guestAfterSignOut": true,
+        "blocked": 0,
+        "errors": 0,
+        "writes": 0
+      },
+      {
+        "mode": "after-choice",
+        "returning": true,
+        "width": 1440,
+        "height": 900,
+        "lang": "ja",
+        "entries": 2,
+        "simulated": 1,
+        "approvals": 1,
+        "personalReadsBeforeApproval": 0,
+        "memberAfterApproval": true,
+        "guestAfterSignOut": true,
+        "blocked": 0,
+        "errors": 0,
+        "writes": 0
+      },
+      {
+        "mode": "lost-return",
+        "returning": true,
+        "width": 1440,
+        "height": 900,
+        "lang": "ja",
+        "entries": 2,
+        "simulated": 1,
+        "approvals": 1,
+        "personalReadsBeforeApproval": 0,
+        "memberAfterApproval": true,
+        "guestAfterSignOut": true,
+        "blocked": 0,
+        "errors": 0,
+        "writes": 0
+      },
+      {
+        "mode": "before-choice",
+        "returning": false,
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "entries": 2,
+        "simulated": 1,
+        "approvals": 1,
+        "personalReadsBeforeApproval": 0,
+        "memberAfterApproval": true,
+        "guestAfterSignOut": true,
+        "blocked": 0,
+        "errors": 0,
+        "writes": 0
+      },
+      {
+        "mode": "after-choice",
+        "returning": false,
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "entries": 2,
+        "simulated": 1,
+        "approvals": 1,
+        "personalReadsBeforeApproval": 0,
+        "memberAfterApproval": true,
+        "guestAfterSignOut": true,
+        "blocked": 0,
+        "errors": 0,
+        "writes": 0
+      },
+      {
+        "mode": "lost-return",
+        "returning": false,
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "entries": 2,
+        "simulated": 1,
+        "approvals": 1,
+        "personalReadsBeforeApproval": 0,
+        "memberAfterApproval": true,
+        "guestAfterSignOut": true,
+        "blocked": 0,
+        "errors": 0,
+        "writes": 0
+      },
+      {
+        "mode": "before-choice",
+        "returning": true,
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "entries": 2,
+        "simulated": 1,
+        "approvals": 1,
+        "personalReadsBeforeApproval": 0,
+        "memberAfterApproval": true,
+        "guestAfterSignOut": true,
+        "blocked": 0,
+        "errors": 0,
+        "writes": 0
+      },
+      {
+        "mode": "after-choice",
+        "returning": true,
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "entries": 2,
+        "simulated": 1,
+        "approvals": 1,
+        "personalReadsBeforeApproval": 0,
+        "memberAfterApproval": true,
+        "guestAfterSignOut": true,
+        "blocked": 0,
+        "errors": 0,
+        "writes": 0
+      },
+      {
+        "mode": "lost-return",
+        "returning": true,
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "entries": 2,
+        "simulated": 1,
+        "approvals": 1,
+        "personalReadsBeforeApproval": 0,
+        "memberAfterApproval": true,
+        "guestAfterSignOut": true,
+        "blocked": 0,
+        "errors": 0,
+        "writes": 0
+      }
+    ],
+    "twoFictionalProfiles": [
+      {
+        "w": 390,
+        "h": 844,
+        "lang": "en",
+        "profiles": 2,
+        "extraTab": "guest",
+        "copied": "guest",
+        "expired": "guest",
+        "duplicate": "guest",
+        "writes": 6,
+        "loginReplay": 0,
+        "ownReactions": 0,
+        "draftKept": true,
+        "topicIsolation": true,
+        "photo": true,
+        "reply": true,
+        "otherBrowserUnchanged": true,
+        "refresh": "guest"
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "lang": "ja",
+        "profiles": 2,
+        "extraTab": "guest",
+        "copied": "guest",
+        "expired": "guest",
+        "duplicate": "guest",
+        "writes": 6,
+        "loginReplay": 0,
+        "ownReactions": 0,
+        "draftKept": true,
+        "topicIsolation": true,
+        "photo": true,
+        "reply": true,
+        "otherBrowserUnchanged": true,
+        "refresh": "guest"
+      }
+    ]
+  },
+  "publicSites": [
+    {
+      "url": "https://cawmmunity.codes/",
+      "version": 53,
+      "at": "2026-12-30T15:25:06.995657+00:00",
+      "access": "public",
+      "rollback": 52,
+      "workerSha256": "a8fda8fb635679aa12bfdee5b850cccabb5cb53e001ea99b3922edc5f6acee06",
+      "workerBytes": 33156669,
+      "bytesUnder33554432": 397763,
+      "observed": "2026-12-30T15:25:24.870Z",
+      "redirect": {
+        "path": "/tech.html",
+        "status": 308,
+        "to": "https://cawmmunity.tech/",
+        "hsts": "max-age=86400"
+      },
+      "home": {
+        "host": "cawmmunity.codes",
+        "checked": "2026-12-30T15:30:16.967Z",
+        "expected": "913a0162b55fa6c7cf09556ddee0ab5f63fa31d08fe62cd7a45b10aba16da245",
+        "eq": false,
+        "marked": true,
+        "verified": true,
+        "extraBytes": 1114,
+        "inline": 1,
+        "otherChanges": false
+      },
+      "assets": 98,
+      "languageFiles": 84,
+      "gallery": 96,
+      "resident": 8,
+      "viaVerifiedGroup": 88,
+      "failures": [],
+      "help": [
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "releaseNote": true,
+          "localeFiles": 0,
+          "writes": 0,
+          "policy": {
+            "marked": 1,
+            "blocked": 2
+          }
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "ja",
+          "releaseNote": true,
+          "localeFiles": 1,
+          "writes": 0,
+          "policy": {
+            "marked": 1,
+            "blocked": 2
+          }
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "releaseNote": true,
+          "localeFiles": 0,
+          "writes": 0,
+          "policy": {
+            "marked": 1,
+            "blocked": 2
+          }
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "lang": "ja",
+          "releaseNote": true,
+          "localeFiles": 1,
+          "writes": 0,
+          "policy": {
+            "marked": 1,
+            "blocked": 2
+          }
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "releaseNote": true,
+          "localeFiles": 1,
+          "writes": 0,
+          "policy": {
+            "marked": 1,
+            "blocked": 2
+          }
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "releaseNote": true,
+          "localeFiles": 1,
+          "writes": 0,
+          "policy": {
+            "marked": 1,
+            "blocked": 2
+          }
+        }
+      ],
+      "layout": [
+        {
+          "w": 390,
+          "h": 844,
+          "language": "en",
+          "picker": true,
+          "plain": true,
+          "return": true,
+          "orientation": [
+            [
+              390,
+              844,
+              0
+            ],
+            [
+              844,
+              390,
+              0
+            ],
+            [
+              390,
+              844,
+              0
+            ]
+          ],
+          "writes": 0,
+          "inlinePolicyReports": 4
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "language": "en",
+          "picker": true,
+          "plain": true,
+          "return": true,
+          "orientation": [
+            [
+              1440,
+              900,
+              0
+            ]
+          ],
+          "writes": 0,
+          "inlinePolicyReports": 4
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "language": "ja",
+          "picker": true,
+          "plain": true,
+          "return": true,
+          "orientation": [
+            [
+              820,
+              1180,
+              0
+            ],
+            [
+              1180,
+              820,
+              0
+            ],
+            [
+              820,
+              1180,
+              0
+            ]
+          ],
+          "writes": 0,
+          "inlinePolicyReports": 4
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "language": "fa",
+          "picker": true,
+          "plain": true,
+          "return": true,
+          "orientation": [
+            [
+              360,
+              780,
+              0
+            ]
+          ],
+          "writes": 0,
+          "inlinePolicyReports": 4
+        }
+      ]
+    },
+    {
+      "url": "https://cawmmunity.tech/",
+      "version": 49,
+      "at": "2026-12-30T15:27:26.093549+00:00",
+      "access": "public",
+      "rollback": 48,
+      "workerSha256": "9ab41edc1e8488848ef6c0a3c3909e02693a375be2753ac1dd601eda9241733f",
+      "workerBytes": 33273673,
+      "bytesUnder33554432": 280759,
+      "observed": "2026-12-30T15:27:39.024Z",
+      "redirect": {
+        "path": "/codes.html",
+        "status": 308,
+        "to": "https://cawmmunity.codes/",
+        "hsts": "max-age=86400"
+      },
+      "home": {
+        "host": "cawmmunity.tech",
+        "checked": "2026-12-30T15:30:17.131Z",
+        "expected": "06ead3050133c97720bc101eeedc2d92708cbbab9e84af6c779eb5fb316ad163",
+        "eq": false,
+        "marked": true,
+        "verified": true,
+        "extraBytes": 1114,
+        "inline": 1,
+        "otherChanges": false
+      },
+      "assets": 99,
+      "languageFiles": 84,
+      "gallery": 96,
+      "resident": 8,
+      "viaVerifiedGroup": 88,
+      "failures": [],
+      "help": [
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "releaseNote": true,
+          "#journal/profile": true,
+          "#journal/general": true,
+          "localeFiles": 0,
+          "writes": 0,
+          "policy": {
+            "marked": 1,
+            "blocked": 2
+          }
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "ja",
+          "releaseNote": true,
+          "#journal/profile": true,
+          "#journal/general": true,
+          "localeFiles": 1,
+          "writes": 0,
+          "policy": {
+            "marked": 1,
+            "blocked": 2
+          }
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "releaseNote": true,
+          "#journal/profile": true,
+          "#journal/general": true,
+          "localeFiles": 0,
+          "writes": 0,
+          "policy": {
+            "marked": 1,
+            "blocked": 2
+          }
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "lang": "ja",
+          "releaseNote": true,
+          "#journal/profile": true,
+          "#journal/general": true,
+          "localeFiles": 1,
+          "writes": 0,
+          "policy": {
+            "marked": 1,
+            "blocked": 2
+          }
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "releaseNote": true,
+          "#journal/profile": true,
+          "#journal/general": true,
+          "localeFiles": 1,
+          "writes": 0,
+          "policy": {
+            "marked": 1,
+            "blocked": 2
+          }
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "releaseNote": true,
+          "#journal/profile": true,
+          "#journal/general": true,
+          "localeFiles": 1,
+          "writes": 0,
+          "policy": {
+            "marked": 1,
+            "blocked": 2
+          }
+        }
+      ],
+      "layout": [
+        {
+          "w": 390,
+          "h": 844,
+          "language": "en",
+          "picker": true,
+          "plain": true,
+          "return": true,
+          "guest": true,
+          "orientation": [
+            [
+              390,
+              844,
+              0
+            ],
+            [
+              844,
+              390,
+              0
+            ],
+            [
+              390,
+              844,
+              0
+            ]
+          ],
+          "writes": 0,
+          "inlinePolicyReports": 4
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "language": "en",
+          "picker": true,
+          "plain": true,
+          "return": true,
+          "guest": true,
+          "orientation": [
+            [
+              1440,
+              900,
+              0
+            ]
+          ],
+          "writes": 0,
+          "inlinePolicyReports": 4
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "language": "ja",
+          "picker": true,
+          "plain": true,
+          "return": true,
+          "guest": true,
+          "orientation": [
+            [
+              820,
+              1180,
+              0
+            ],
+            [
+              1180,
+              820,
+              0
+            ],
+            [
+              820,
+              1180,
+              0
+            ]
+          ],
+          "writes": 0,
+          "inlinePolicyReports": 4
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "language": "fa",
+          "picker": true,
+          "plain": true,
+          "return": true,
+          "guest": true,
+          "orientation": [
+            [
+              360,
+              780,
+              0
+            ]
+          ],
+          "writes": 0,
+          "inlinePolicyReports": 4
+        }
+      ]
+    }
+  ],
+  "signedOutJapaneseReplyInEnglish": [
+    {
+      "w": 390,
+      "h": 844,
+      "opened": {
+        "marked": 1,
+        "blocked": 2
+      },
+      "reloaded": {
+        "marked": 1,
+        "blocked": 2
+      },
+      "source": "site language files",
+      "status": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "guest": true,
+      "anchorCheck": true,
+      "context": true,
+      "translated": true,
+      "restored": true,
+      "reload": true,
+      "writes": 0
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "opened": {
+        "marked": 1,
+        "blocked": 2
+      },
+      "reloaded": {
+        "marked": 1,
+        "blocked": 2
+      },
+      "source": "site language files",
+      "status": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "guest": true,
+      "anchorCheck": true,
+      "context": true,
+      "translated": true,
+      "restored": true,
+      "reload": true,
+      "writes": 0
+    }
+  ],
+  "dns": {
+    "observed": "2026-12-30T15:28:10.834Z",
+    "scope": "Two resolver observations. Each row covers a DNSSEC response. Separate resolver reports cannot authenticate a blockchain checkpoint.",
+    "rows": [
+      {
+        "name": "cawmmunity.codes",
+        "host": "dns.google",
+        "type": "DS",
+        "rcode": 0,
+        "ad": true,
+        "cd": false,
+        "count": 1,
+        "sig": true
+      },
+      {
+        "name": "cawmmunity.codes",
+        "host": "dns.google",
+        "type": "DNSKEY",
+        "rcode": 0,
+        "ad": true,
+        "cd": false,
+        "count": 2,
+        "sig": true
+      },
+      {
+        "name": "cawmmunity.codes",
+        "host": "dns.google",
+        "type": "A",
+        "rcode": 0,
+        "ad": true,
+        "cd": false,
+        "count": 2,
+        "sig": true
+      },
+      {
+        "name": "cawmmunity.codes",
+        "host": "cloudflare-dns.com",
+        "type": "DS",
+        "rcode": 0,
+        "ad": true,
+        "cd": false,
+        "count": 1,
+        "sig": true
+      },
+      {
+        "name": "cawmmunity.codes",
+        "host": "cloudflare-dns.com",
+        "type": "DNSKEY",
+        "rcode": 0,
+        "ad": true,
+        "cd": false,
+        "count": 2,
+        "sig": true
+      },
+      {
+        "name": "cawmmunity.codes",
+        "host": "cloudflare-dns.com",
+        "type": "A",
+        "rcode": 0,
+        "ad": true,
+        "cd": false,
+        "count": 2,
+        "sig": true
+      },
+      {
+        "name": "cawmmunity.tech",
+        "host": "dns.google",
+        "type": "DS",
+        "rcode": 0,
+        "ad": true,
+        "cd": false,
+        "count": 1,
+        "sig": true
+      },
+      {
+        "name": "cawmmunity.tech",
+        "host": "dns.google",
+        "type": "DNSKEY",
+        "rcode": 0,
+        "ad": true,
+        "cd": false,
+        "count": 2,
+        "sig": true
+      },
+      {
+        "name": "cawmmunity.tech",
+        "host": "dns.google",
+        "type": "A",
+        "rcode": 0,
+        "ad": true,
+        "cd": false,
+        "count": 2,
+        "sig": true
+      },
+      {
+        "name": "cawmmunity.tech",
+        "host": "cloudflare-dns.com",
+        "type": "DS",
+        "rcode": 0,
+        "ad": true,
+        "cd": false,
+        "count": 1,
+        "sig": true
+      },
+      {
+        "name": "cawmmunity.tech",
+        "host": "cloudflare-dns.com",
+        "type": "DNSKEY",
+        "rcode": 0,
+        "ad": true,
+        "cd": false,
+        "count": 2,
+        "sig": true
+      },
+      {
+        "name": "cawmmunity.tech",
+        "host": "cloudflare-dns.com",
+        "type": "A",
+        "rcode": 0,
+        "ad": true,
+        "cd": false,
+        "count": 2,
+        "sig": true
+      }
+    ],
+    "www": [
+      {
+        "name": "cawmmunity.codes",
+        "status": 308,
+        "canonical": true,
+        "hsts": "max-age=86400"
+      },
+      {
+        "name": "cawmmunity.tech",
+        "status": 308,
+        "canonical": true,
+        "hsts": "max-age=86400"
+      }
+    ]
+  },
+  "limits": [
+    "No physical devices or unrelated real accounts. No sign-in to the provider.",
+    "No language quality assessment.",
+    "One additional blocked inline script per sampled homepage. The marker and comparison cannot verify authorship or safety."
+  ]
+}
