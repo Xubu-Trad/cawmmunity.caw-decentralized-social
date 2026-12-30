@@ -570,7 +570,17 @@ async function languageFailure(site,origin){
 }
 try{
   mkdirSync(out,{mode:0o700});
-  if(process.argv[6]==='privacy'){
+  if(process.argv[6]==='compass'){
+    const {compassVisit}=await import('./compass-visit.mjs');
+    result.case='theme-compass';
+    for(const site of local?['codes','tech']:[version]){
+      await launched(site,async origin=>{
+        for(const viewport of dims){
+          await compassVisit({site,origin,viewport,visit,first,room,snap,result,record,local});
+        }
+      });
+    }
+  }else if(process.argv[6]==='privacy'){
     const words=JSON.parse(readFileSync(join(here,'private-review.json')));
     const keys=['gate.reviewPrivate','gate.reviewSolo','gate.reviewGroup','gate.reviewHeld','gate.how'];
     result.case='public-review-privacy';
@@ -718,7 +728,7 @@ try{
       }
     });
   }
-  if(local&&!['help','privacy'].includes(process.argv[6])&&!palette&&!gallery&&!long&&!widths&&!folios&&!returns&&!streams){
+  if(local&&!['help','privacy','compass'].includes(process.argv[6])&&!palette&&!gallery&&!long&&!widths&&!folios&&!returns&&!streams){
     for(const [w,h,lang] of [[390,844,'en'],[1440,900,'ja']]){
       await launched('tech',origin=>conversations(origin,w,h,lang));
     }

@@ -23,6 +23,7 @@ import {expanded,moving} from './scenes8.mjs';
 import {pairedCatalogs,originalLanguage,retainOpenTabs} from './paired-catalogs.mjs';
 
 import {paletteDirection} from './palette.mjs';
+import {themeCompass} from './compass.mjs';
 import {coverPlan,checkPlacement} from './gallery-plan.mjs';
 
 const [src,dst,rev,date,...args]=process.argv.slice(2);
@@ -38,7 +39,7 @@ const data=name=>read(join(here,name)).toString();
 const json=name=>JSON.parse(data(name));
 const put=(file,b)=>writeFileSync(file,b,{flag:'wx',mode:0o600});
 const pins=json('../lanterns/results/build.json');
-const result={before:pins.after,after:'Reading 17.4.11 · First Light · '+rev.slice(0,10)+' · '+date,
+const result={before:pins.after,after:'Reading 17.4.12 · First Light · '+rev.slice(0,10)+' · '+date,
   revision:rev,translations:'draft',builds:{}};
 const keys=['codes','tech'];
 assert.equal(pins.revision,'54cef3a836741f0147a3e4913348fc06e13038d3');
@@ -84,7 +85,7 @@ assert.equal(catalog.engine[1],4960506);
 const sizes=Object.fromEntries(Object.entries(catalog.packs)
   .map(([leg,[,files]])=>[leg,files.reduce((n,p)=>n+p[2],0)]));
 const script={
-  'i-tools.js':s=>paletteDirection(expanded(s,true)),
+  'i-tools.js':s=>themeCompass(paletteDirection(expanded(s,true))),
   'i-scenes.js':s=>expanded(s),
   'i-motion.js':moving,
   'room.js':s=>readingTools(quickReading(translateProse(keepShade(firstChoice(s)))),sizes),

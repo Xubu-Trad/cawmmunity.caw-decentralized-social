@@ -5,6 +5,7 @@ import {test} from 'node:test';
 import {readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {paletteDirection} from './palette.mjs';
+import {themeCompass} from './compass.mjs';
 import {expanded} from './scenes8.mjs';
 import {hash,withNotice} from './notice.mjs';
 import {paletteNote} from './languages.mjs';
@@ -45,7 +46,7 @@ for(const site of ['tech','codes']){
     const folder=join(output,'..',host,'public');
     const before=expanded(withNotice(site,'i-tools.js',ref,pins[site].files['i-tools.js']).toString(),true);
     assert.equal(hash(Buffer.from(before)),'44af52a6eb2aea2c242ac5b1e86bfe88b8fc9bc91c6f984d6cc88129d19a6c73');
-    assert.equal(readFileSync(join(folder,'i-tools.js'),'utf8'),paletteDirection(before));
+    assert.equal(readFileSync(join(folder,'i-tools.js'),'utf8'),themeCompass(paletteDirection(before)));
     const words=readdirSync(folder).filter(n=>n.startsWith('words-')).sort()
       .map(n=>[n,hash(readFileSync(join(folder,n)))]);
     assert.equal(words.length,84);

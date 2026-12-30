@@ -579,3 +579,28 @@ html body[data-entrance] dialog.theme-picker .r-library button[data-canvas] {gri
 }
 #changes .quiet-review p + p {border-block-start:1px solid var(--rim,currentColor); padding-block-start:.8rem}
 #changes .public-warning {font-weight:600; max-inline-size:68ch}
+
+/* Native type-ahead reaches both shelves without scrolling through the art. */
+html body dialog.theme-picker .theme-compass {
+  display:flex; flex-wrap:wrap; gap:.55rem; align-items:stretch;
+  margin-block:.6rem 1rem; padding-block-end:.9rem;
+  border-block-end:1px solid var(--seam);
+}
+html body dialog.theme-picker .theme-compass :is(select,button) {
+  min-inline-size:0; max-inline-size:100%; min-block-size:46px;
+  font:500 1rem/1.4 var(--lf-sans,system-ui); color:var(--snow); background:var(--night);
+  padding:.55rem .8rem; margin:0; border:1px solid var(--seam); border-radius:.4rem;
+  clip-path:none; cursor:pointer;
+}
+html body dialog.theme-picker .theme-compass select {
+  flex:2 1 13rem; inline-size:auto; appearance:auto; text-align:start;
+}
+html body dialog.theme-picker .theme-compass button {
+  flex:1 1 auto; font-weight:650; overflow-wrap:anywhere; white-space:normal;
+  color:var(--shine); border-color:currentColor; background:var(--tint,transparent);
+}
+html body dialog.theme-picker .theme-compass button:disabled {
+  color:inherit; opacity:.68; border-color:var(--seam); cursor:default;
+}
+html body dialog.theme-picker .theme-compass :is(select,button:enabled):hover {border-color:var(--shine)}
+html body dialog.theme-picker .theme-compass :focus-visible {outline:2px solid var(--shine); outline-offset:2px}
