@@ -1,0 +1,440 @@
+{
+  "reading": "17.4.12",
+  "revision": "d8d0811d7addefde7c7160d5cca3baa75357598f",
+  "sites": {
+    "codes": {
+      "url": "https://cawmmunity.codes",
+      "access": "public",
+      "version": 56,
+      "sourceCommit": "bc69fddc0d7cdb9ee83b6bc2653222bed49184f4",
+      "rollback": 55,
+      "deployedUTC": "2026-12-30T19:59:23.807010+00:00",
+      "published": "succeeded",
+      "workerBytes": 33179241,
+      "workerSHA256": "8a5ca6be196ab52df2743141e0d515ac1472302986176d84c08187613250752e"
+    },
+    "tech": {
+      "url": "https://cawmmunity.tech",
+      "access": "public",
+      "version": 52,
+      "sourceCommit": "a6d8c042cb0da8c400b094199e57f1ed0fedf45f",
+      "rollback": 51,
+      "deployedUTC": "2026-12-30T20:01:14.883627+00:00",
+      "published": "succeeded",
+      "workerBytes": 33296249,
+      "workerSHA256": "e4931652c9394d60c948463f92f1db2d9f172ec0dc81f3769584bfc0eed652b1"
+    }
+  },
+  "domains": [
+    {
+      "utc": "2026-12-30T20:01:46.744Z",
+      "root": "https://cawmmunity.tech/",
+      "status": 200,
+      "label": "Reading 17.4.12",
+      "match": "d8d0811d7addefde7c7160d5cca3baa75357598f",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T20:01:47.428Z",
+      "root": "https://cawmmunity-tech.workspace-649475.chatgpt.site/",
+      "status": 200,
+      "label": "Reading 17.4.12",
+      "match": "d8d0811d7addefde7c7160d5cca3baa75357598f",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T20:01:47.854Z",
+      "root": "https://cawmmunity.codes/",
+      "status": 200,
+      "label": "Reading 17.4.12",
+      "match": "d8d0811d7addefde7c7160d5cca3baa75357598f",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T20:01:47.981Z",
+      "root": "https://cawmmunity-codes.workspace-649475.chatgpt.site/",
+      "status": 200,
+      "label": "Reading 17.4.12",
+      "match": "d8d0811d7addefde7c7160d5cca3baa75357598f",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    }
+  ],
+  "resources": [
+    {
+      "z": "tech",
+      "file": "i-tools.js",
+      "status": 200,
+      "match": "d8d0811d7addefde7c7160d5cca3baa75357598f",
+      "utc": "2026-12-30T20:02:17.378Z"
+    },
+    {
+      "z": "tech",
+      "file": "first-light.css",
+      "status": 200,
+      "match": "d8d0811d7addefde7c7160d5cca3baa75357598f",
+      "utc": "2026-12-30T20:02:17.436Z"
+    },
+    {
+      "z": "tech",
+      "file": "codes.html",
+      "status": 308,
+      "utc": "2026-12-30T20:02:17.480Z",
+      "destination": "https://cawmmunity.codes/"
+    },
+    {
+      "z": "codes",
+      "file": "i-tools.js",
+      "status": 200,
+      "match": "d8d0811d7addefde7c7160d5cca3baa75357598f",
+      "utc": "2026-12-30T20:02:17.617Z"
+    },
+    {
+      "z": "codes",
+      "file": "first-light.css",
+      "status": 200,
+      "match": "d8d0811d7addefde7c7160d5cca3baa75357598f",
+      "utc": "2026-12-30T20:02:17.671Z"
+    },
+    {
+      "z": "codes",
+      "file": "tech.html",
+      "status": 308,
+      "utc": "2026-12-30T20:02:17.728Z",
+      "destination": "https://cawmmunity.tech/"
+    }
+  ],
+  "notes": [
+    "First public Journal visit at 390 px failed the minimum control dimension or viewport check during rollout. Cause unconfirmed. The next fresh run passed unchanged at all four sizes.",
+    "Early local test runs were interrupted by a runtime permission error and memory pressure. A clean run passed all 97."
+  ],
+  "priorPartial": [
+    {
+      "utc": "2026-12-30T20:01:27.923Z",
+      "root": "https://cawmmunity.tech/",
+      "status": 200,
+      "label": "Reading 17.4.12",
+      "match": "d8d0811d7addefde7c7160d5cca3baa75357598f",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T20:01:28.426Z",
+      "root": "https://cawmmunity-tech.workspace-649475.chatgpt.site/",
+      "status": 200,
+      "label": "Reading 17.4.11",
+      "match": "3bf40be350000eb558a641bb5a077d73455fe98d",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T20:01:29.340Z",
+      "root": "https://cawmmunity.codes/",
+      "status": 200,
+      "label": "Reading 17.4.12",
+      "match": "d8d0811d7addefde7c7160d5cca3baa75357598f",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    },
+    {
+      "utc": "2026-12-30T20:01:29.499Z",
+      "root": "https://cawmmunity-codes.workspace-649475.chatgpt.site/",
+      "status": 200,
+      "label": "Reading 17.4.12",
+      "match": "d8d0811d7addefde7c7160d5cca3baa75357598f",
+      "extra": true,
+      "age": null,
+      "cache": "no-store"
+    }
+  ],
+  "checks": {
+    "localTransport": 29,
+    "localTests": 97,
+    "localFailures": 0
+  },
+  "browser": [
+    {
+      "mode": "local",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "captures": true,
+      "stamp": "Reading 17.4.12 · First Light · d8d0811d7a · 2026-12-30",
+      "revision": "d8d0811d7addefde7c7160d5cca3baa75357598f",
+      "rows": [
+        {
+          "site": "codes",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "choices": 19,
+          "more": 7,
+          "cancel": true,
+          "applied": [
+            "northlight",
+            "king"
+          ],
+          "customChecked": true,
+          "writes": 0
+        },
+        {
+          "site": "codes",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "choices": 19,
+          "more": 7,
+          "cancel": true,
+          "applied": [
+            "northlight",
+            "king"
+          ],
+          "customChecked": true,
+          "writes": 0
+        },
+        {
+          "site": "codes",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "choices": 19,
+          "more": 7,
+          "cancel": true,
+          "applied": [
+            "northlight",
+            "king"
+          ],
+          "customChecked": true,
+          "writes": 0
+        },
+        {
+          "site": "codes",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "choices": 19,
+          "more": 7,
+          "cancel": true,
+          "applied": [
+            "northlight",
+            "king"
+          ],
+          "customChecked": true,
+          "writes": 0
+        },
+        {
+          "site": "tech",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "choices": 19,
+          "more": 7,
+          "cancel": true,
+          "applied": [
+            "northlight",
+            "king"
+          ],
+          "customChecked": true,
+          "writes": 0
+        },
+        {
+          "site": "tech",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "choices": 19,
+          "more": 7,
+          "cancel": true,
+          "applied": [
+            "northlight",
+            "king"
+          ],
+          "customChecked": true,
+          "writes": 0
+        },
+        {
+          "site": "tech",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "choices": 19,
+          "more": 7,
+          "cancel": true,
+          "applied": [
+            "northlight",
+            "king"
+          ],
+          "customChecked": true,
+          "writes": 0
+        },
+        {
+          "site": "tech",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "choices": 19,
+          "more": 7,
+          "cancel": true,
+          "applied": [
+            "northlight",
+            "king"
+          ],
+          "customChecked": true,
+          "writes": 0
+        }
+      ],
+      "case": "theme-compass"
+    },
+    {
+      "mode": "codes",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "captures": true,
+      "stamp": "Reading 17.4.12 · First Light · d8d0811d7a · 2026-12-30",
+      "revision": "d8d0811d7addefde7c7160d5cca3baa75357598f",
+      "rows": [
+        {
+          "site": "codes",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "choices": 19,
+          "more": 7,
+          "cancel": true,
+          "applied": [
+            "northlight",
+            "king"
+          ],
+          "customChecked": false,
+          "writes": 0
+        },
+        {
+          "site": "codes",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "choices": 19,
+          "more": 7,
+          "cancel": true,
+          "applied": [
+            "northlight",
+            "king"
+          ],
+          "customChecked": false,
+          "writes": 0
+        },
+        {
+          "site": "codes",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "choices": 19,
+          "more": 7,
+          "cancel": true,
+          "applied": [
+            "northlight",
+            "king"
+          ],
+          "customChecked": false,
+          "writes": 0
+        },
+        {
+          "site": "codes",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "choices": 19,
+          "more": 7,
+          "cancel": true,
+          "applied": [
+            "northlight",
+            "king"
+          ],
+          "customChecked": false,
+          "writes": 0
+        }
+      ],
+      "case": "theme-compass"
+    },
+    {
+      "mode": "tech",
+      "engine": "chromium",
+      "device": "159.0.4402.78",
+      "captures": true,
+      "stamp": "Reading 17.4.12 · First Light · d8d0811d7a · 2026-12-30",
+      "revision": "d8d0811d7addefde7c7160d5cca3baa75357598f",
+      "rows": [
+        {
+          "site": "tech",
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "choices": 19,
+          "more": 7,
+          "cancel": true,
+          "applied": [
+            "northlight",
+            "king"
+          ],
+          "customChecked": false,
+          "writes": 0
+        },
+        {
+          "site": "tech",
+          "w": 1440,
+          "h": 900,
+          "lang": "en",
+          "choices": 19,
+          "more": 7,
+          "cancel": true,
+          "applied": [
+            "northlight",
+            "king"
+          ],
+          "customChecked": false,
+          "writes": 0
+        },
+        {
+          "site": "tech",
+          "w": 820,
+          "h": 1180,
+          "lang": "ja",
+          "choices": 19,
+          "more": 7,
+          "cancel": true,
+          "applied": [
+            "northlight",
+            "king"
+          ],
+          "customChecked": false,
+          "writes": 0
+        },
+        {
+          "site": "tech",
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "choices": 19,
+          "more": 7,
+          "cancel": true,
+          "applied": [
+            "northlight",
+            "king"
+          ],
+          "customChecked": false,
+          "writes": 0
+        }
+      ],
+      "case": "theme-compass"
+    }
+  ]
+}
