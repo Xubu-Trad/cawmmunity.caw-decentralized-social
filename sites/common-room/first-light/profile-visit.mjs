@@ -332,7 +332,17 @@ export async function visitFolios({origin,viewport,visit,first,choose,room,snap,
     await wait(p,note(17)+' .note-copy');
     assert.equal(await p.locator(note(17)).getAttribute('data-parent'),'13');
     assert.equal(await p.locator(note(17)+' .ink-title').count(),0);
-    await jump(p,'journal',note(17)+' .thread-origin');
+    await jump(p,'journal','details[data-thread="13"] > summary');
+    const fold=p.locator('details[data-thread="13"] > summary');
+    assert.equal(await p.locator(note(17)).count(),0);
+    await fold.click();
+    await wait(p,note(17)+' .thread-origin');
+    assert.equal(await p.locator('.notes > '+note(17)).count(),0);
+    await fold.click();
+    await p.locator(note(17)).waitFor({state:'hidden'});
+    await fold.click();
+    await wait(p,note(17)+' .thread-origin');
+    assert.equal(await p.locator(note(17)).count(),1);
     assert.equal(await p.locator(note(17)+' .post-room').getAttribute('href'),'#journal');
     const originView=p.locator(note(17)+' .thread-origin');
     assert.equal(await originView.locator('a').getAttribute('href'),'#journal/post/13');

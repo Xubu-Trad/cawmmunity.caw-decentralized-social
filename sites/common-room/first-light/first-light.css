@@ -494,9 +494,8 @@ html[dir=rtl] a[href^="/signout-with-chatgpt"]::before {transform:scaleX(-1)}
 #main .reader .pocket-mode .pocket-label {display:block; font-size:.95rem; font-weight:650; overflow-wrap:anywhere}
 #main .reader .pocket-mode :is(.r-limits,.r-reason) {flex:1 1 100%; margin:0; overflow-wrap:anywhere}
 #main .reader .pocket-mode [data-local-pair] {border-color:currentColor; padding:.52rem .76rem}
-#main .reader .pocket-quiet:not([open]) summary {font-size:.9em; color:var(--lf-muted,currentColor)}
 html[data-reading] #main .reader :is(.session-member,.editor-user) a[href^="/signout-with-chatgpt"],
-html[data-reading] #main .reader :is(.activity-key,.your-reply,.by-author a,.note-source .post-room,.pocket-quiet:not([open]) summary){
+html[data-reading] #main .reader :is(.activity-key,.your-reply,.by-author a,.note-source .post-room){
   color:var(--quiet-ink); border-color:currentColor;
 }
 @media(forced-colors:active){
@@ -604,3 +603,64 @@ html body dialog.theme-picker .theme-compass button:disabled {
 }
 html body dialog.theme-picker .theme-compass :is(select,button:enabled):hover {border-color:var(--shine)}
 html body dialog.theme-picker .theme-compass :focus-visible {outline:2px solid var(--shine); outline-offset:2px}
+
+/* One lantern per conversation. A native disclosure keeps children out
+   of the tab order until the reader asks for them. Logical spacing for RTL. */
+#main .reader .notes .thread-fold {
+  display:block; margin-block:-.52rem .7rem; padding:0; min-inline-size:0;
+  border:0; background:none; box-shadow:none; max-inline-size:100%;
+}
+#main .reader .thread-fold > summary,
+#main .reader .passage-controls .r-translator > summary {
+  display:inline-flex; align-items:center; gap:.56rem; justify-content:flex-start;
+  min-block-size:44px; min-inline-size:44px; max-inline-size:100%;
+  padding:.48rem .84rem; color:var(--lf-light,#a1ffcb);
+  border:1px solid var(--lf-edge,currentColor); border-radius:.42rem;
+  background:color-mix(in srgb,currentColor 6%,transparent);
+  list-style:none; font:inherit; font-weight:650; line-height:1.35;
+  text-transform:none; letter-spacing:normal; overflow-wrap:anywhere; cursor:pointer;
+}
+#main .reader :is(.thread-fold,.r-translator) > summary::-webkit-details-marker{display:none}
+#main .reader :is(.thread-fold,.r-translator) > summary::after {
+  content:""; display:block; width:.48em; height:.48em;
+  border:solid currentColor; border-width:0 .12em .12em 0;
+  transform:translateY(-.12em) rotate(45deg); margin:0 .18rem; flex:none;
+}
+#main .reader :is(.thread-fold,.r-translator)[open] > summary::after {
+  transform:translateY(.15em) rotate(225deg);
+}
+#main .reader :is(.thread-fold,.r-translator) > summary:is(:hover,:focus-visible) {border-color:currentColor}
+#main .reader :is(.thread-fold,.r-translator) > summary:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+#main .reader .thread-fold > summary {margin-inline-start:.85rem}
+#main .reader .thread-fold > summary bdi {font-variant-numeric:tabular-nums}
+#main .reader .thread-replies {
+  display:grid; gap:.75rem; grid-template-columns:minmax(0,1fr);
+  margin-block:.75rem; margin-inline-start:.85rem; min-inline-size:0;
+  padding-inline-start:clamp(.4rem,2vw,1.32rem);
+  border-inline-start:1px solid var(--lf-edge,currentColor);
+}
+#main .reader .thread-replies:empty {display:none}
+/* The parent is already present in this branch. Keep the backlink and
+   full context in the focused reader, without printing the post twice. */
+#main .reader .thread-replies .thread-origin {margin-block:.25rem .5rem}
+#main .reader .thread-replies .thread-origin .folio-card {
+  grid-template-columns:minmax(0,1fr); padding:.45rem .65rem; min-block-size:44px;
+}
+#main .reader .thread-replies .thread-origin :is(.folio-words,img.folio-still) {display:none}
+#main .reader .thread-replies > article.note {margin:0;inline-size:auto;min-inline-size:0}
+#main .reader .thread-replies > article[data-level="2"] {margin-inline-start:min(2vw,1rem)}
+#main .reader .thread-replies > article[data-level="3"] {margin-inline-start:min(4vw,2rem)}
+#main .reader .thread-fold > [role=status] {margin:.45rem .85rem;overflow-wrap:anywhere}
+#main .reader .passage-controls .r-translator[open] {display:block}
+#main .reader .passage-controls .r-translator[open] > summary {margin-block-end:.35rem}
+#main .reader .r-translator [data-msg="visit.select"] {margin-block:.45rem;font-weight:500}
+#main .reader .passage-controls [data-local-pair] {border-color:currentColor;min-block-size:46px}
+html[data-reading] #main .reader :is(.thread-fold,.r-translator) > summary {color:inherit}
+@media(max-width:560px){
+  #main .reader .thread-replies{margin-inline-start:0;padding-inline-start:.38rem}
+  #main .reader .thread-replies > article.note[data-level]{margin-inline-start:0}
+  #main .reader .thread-fold > summary{margin-inline-start:.35rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  #main .reader :is(.thread-fold,.r-translator) > summary::after {transition:transform .15s ease-out}
+}

@@ -15,6 +15,7 @@ import {quickReading,refreshControls,refreshReader} from './visit.mjs';
 import {activityReads,activityNav,activityClient,activityMenu,activityThread} from './streams.mjs';
 import {installLibrary} from './local-reader/library.mjs';
 import {makeReader,catalog} from './local-reader/assemble.mjs';
+import {threadReads,threadClient,threadShelf} from './threads.mjs';
 import {readingTools} from './local-reader/card.mjs';
 import {profileReads,profileReader,translateProse,closeQuote} from './folios.mjs';
 import {packWorker,unpackArt} from './packed-art.mjs';
@@ -39,7 +40,7 @@ const data=name=>read(join(here,name)).toString();
 const json=name=>JSON.parse(data(name));
 const put=(file,b)=>writeFileSync(file,b,{flag:'wx',mode:0o600});
 const pins=json('../lanterns/results/build.json');
-const result={before:pins.after,after:'Reading 17.4.12 · First Light · '+rev.slice(0,10)+' · '+date,
+const result={before:pins.after,after:'Reading 17.4.13 · First Light · '+rev.slice(0,10)+' · '+date,
   revision:rev,translations:'draft',builds:{}};
 const keys=['codes','tech'];
 assert.equal(pins.revision,'54cef3a836741f0147a3e4913348fc06e13038d3');
@@ -89,8 +90,8 @@ const script={
   'i-scenes.js':s=>expanded(s),
   'i-motion.js':moving,
   'room.js':s=>readingTools(quickReading(translateProse(keepShade(firstChoice(s)))),sizes),
-  'reading.js':s=>activityMenu(stableReading(s)),
-  'i-social.js':s=>activityClient(refreshControls(profileReader(updateSocial(s)))),
+  'reading.js':s=>threadShelf(activityMenu(stableReading(s))),
+  'i-social.js':s=>threadClient(activityClient(refreshControls(profileReader(updateSocial(s))))),
   'i-veil.js':s=>closeQuote(activityThread(s)),
   'i-journal.js':s=>activityNav(boardGuide(s)),
   'edition.js':edition
@@ -168,7 +169,7 @@ for(const key of keys){
     const worker=read(join(old,'flock-api.mjs'));
     assert.equal(hash(worker),baseline.journal);
     const oldApi=updateJournal(worker.toString());
-    const api=activityReads(profileReads(oldApi));
+    const api=threadReads(activityReads(profileReads(oldApi)));
     const start="      const q = url.searchParams, board = q.get('board')";
     const stop="    if (request.method !== 'POST')";
     const stable=text=>[text.slice(0,text.indexOf(start)),text.slice(text.indexOf(stop))];

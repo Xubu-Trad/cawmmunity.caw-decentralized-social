@@ -113,7 +113,13 @@ export async function visitStreams({styles=false,origin,viewport,visit,first,cho
     assert.equal(other.writes(),1);
     await p.bringToFront();
     await arrive(state,origin,first,'nightferry',lang);
-    await p.locator(note(14)).waitFor();
+    const fold=async page=>{
+      const button=page.locator('.notes > details[data-thread="7"] > summary');
+      await button.waitFor();
+      await button.click();
+      await page.locator(note(14)).waitFor();
+    };
+    await fold(p);
     await p.locator('#seal summary').focus();
     await p.keyboard.press('End');
     const navExit=p.locator('#seal [data-member-exit]');
@@ -130,9 +136,11 @@ export async function visitStreams({styles=false,origin,viewport,visit,first,cho
     assert.equal(await row.locator('.post-room').getAttribute('href'),'#boards/messages');
     phase='profile and activity';
     await p.locator('.reader-tabs a[href="#journal/activity"]').click();
+    await p.locator('.activity-key').waitFor();
+    await fold(p);
     await row.locator('.your-reply').waitFor();
     const ids=await p.locator('.notes .note').evaluateAll(v=>v.map(el=>Number(el.dataset.note)));
-    assert.deepEqual(ids,[14,12,9,7,4]);
+    assert.deepEqual(ids,[7,14,12,9,4]);
     proof.personal=ids;
     assert.equal(await row.locator('.folio-reshare').count(),0);
     await room(p);
@@ -217,6 +225,7 @@ export async function visitStreams({styles=false,origin,viewport,visit,first,cho
     await p.locator('.by-author').waitFor({state:'detached'});
     await p.waitForFunction(old=>!old.isConnected,wasReply);
     await wasReply.dispose();
+    await fold(p);
     await row.waitFor();
     assert.equal(await p.locator('.notes .note .post-room:not([href="#boards/messages"])').count(),0);
     await room(p);
@@ -270,7 +279,11 @@ export async function visitStreams({styles=false,origin,viewport,visit,first,cho
     await q.bringToFront();
     await send('明日の朝、図書館の前で待っています。',15);
     await p.bringToFront();
+    const before=await row.elementHandle();
     await p.locator('[data-act=refresh]').first().click();
+    await p.waitForFunction(el=>!el.isConnected,before);
+    await before.dispose();
+    await fold(p);
     await p.locator(note(15)+' .r-prose').waitFor({timeout:40000});
     assert.match(await p.locator(note(15)+' .note-copy').textContent(),/library/i);
     assert.equal(obtained,4);
@@ -294,6 +307,7 @@ export async function visitStreams({styles=false,origin,viewport,visit,first,cho
     await other.ctx.close();other=null;
     other=await visit(origin,w,h,'en');
     await arrive(other,origin,first,null,'en');
+    await fold(other.p);
     await other.p.locator(note(15)+' [data-local-pair]').waitFor();
     assert.equal(await other.p.locator('a[href^="/signout-"]').count(),0);
     assert.equal(await other.p.locator('.your-reply').count(),0);
@@ -310,6 +324,7 @@ export async function visitStreams({styles=false,origin,viewport,visit,first,cho
     await p.goto(origin+'/#journal');
     await p.locator(guest).waitFor();
     assert.equal(await p.locator('.session-member[data-member=member],.your-reply').count(),0);
+    await fold(p);
     await p.locator(note(14)+' .r-prose').waitFor({timeout:50000});
     assert.equal(obtained,7);
     assert.equal(await p.locator('[data-member-exit]').count(),0);

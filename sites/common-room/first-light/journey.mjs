@@ -570,7 +570,24 @@ async function languageFailure(site,origin){
 }
 try{
   mkdirSync(out,{mode:0o700});
-  if(process.argv[6]==='compass'){
+  if(process.argv[6]==='translate-thread'){
+    assert(local||version==='tech');
+    const {translateThread}=await import('./translate-thread.mjs');
+    const viewport=dims.find(([w])=>String(w)===process.argv[7]);
+    assert(viewport&&viewport[2]==='en');
+    result.case='translate-thread';
+    await launched('tech',origin=>translateThread({origin,local,viewport,visit,first,room,result,snap,record}));
+  }else if(process.argv[6]==='threads'){
+    const {threadVisit}=await import('./thread-visit.mjs');
+    result.case='conversation-folds';
+    for(const site of local?['tech','codes']:[version]){
+      for(const viewport of dims){
+        if(process.argv[7]&&Number(process.argv[7])!==viewport[0])continue;
+        await launched(site,origin=>threadVisit({site,local,origin,visit,viewport,first,room,record,result,snap}));
+      }
+    }
+    assert(result.rows.length);
+  }else if(process.argv[6]==='compass'){
     const {compassVisit}=await import('./compass-visit.mjs');
     result.case='theme-compass';
     for(const site of local?['codes','tech']:[version]){
@@ -728,7 +745,7 @@ try{
       }
     });
   }
-  if(local&&!['help','privacy','compass'].includes(process.argv[6])&&!palette&&!gallery&&!long&&!widths&&!folios&&!returns&&!streams){
+  if(local&&!['help','privacy','compass','threads','translate-thread'].includes(process.argv[6])&&!palette&&!gallery&&!long&&!widths&&!folios&&!returns&&!streams){
     for(const [w,h,lang] of [[390,844,'en'],[1440,900,'ja']]){
       await launched('tech',origin=>conversations(origin,w,h,lang));
     }

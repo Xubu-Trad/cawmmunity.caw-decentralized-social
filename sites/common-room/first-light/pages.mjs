@@ -50,7 +50,7 @@ const review='https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/i
 export function page(s,revision,date) {
   assert(/^(?:preview|[0-9a-f]{40})$/.test(revision));
   assert(/^\d{4}-\d\d-\d\d$/.test(date) && date>='2026-12-27' && new Date(date).toISOString().slice(0,10)===date);
-  const version='Reading 17.4.12 · First Light · '+revision.slice(0,10)+' · '+date;
+  const version='Reading 17.4.13 · First Light · '+revision.slice(0,10)+' · '+date;
   assert.equal(s.split(oldStamp).length,4);
   s=s.replaceAll(oldStamp,version);
   // Only the guide front page needs same-origin reads for its language files.

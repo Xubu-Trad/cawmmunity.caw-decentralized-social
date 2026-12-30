@@ -108,8 +108,11 @@ function pocketReader(bytes){
 
 function cardChoice(reason,detected,canDownload=false,failed=false){
   if(!active())return;
-  const guess=detected||manualFrom||localHint(original)||selectedDefault(target);
-  const from=guess&&same(guess,target)?'':guess;
+  // A matching interface language is still a valid source. Only change
+  // the manual destination. Never auto-run a pair other than the requested one.
+  const from=detected||manualFrom||localHint(original)||selectedDefault(target);
+  const matching=!!from&&same(from,target);
+  if(matching)failed=false;
   const promptOnly=reason==='manual';
   const native=supported(window.Translator);
   const controls=el('div','passage-controls');
@@ -119,14 +122,26 @@ function cardChoice(reason,detected,canDownload=false,failed=false){
   };
   const more=el('details','r-translator');
   const pick=reader.options(from,'');
+  pick.required=true;
   const side=el('label'),destination=el('label');
+  const last=read('destination.'+page+'.v1');
   const choose=reader.options(target,'',true);
+  function alternate(){
+    const ok=value=>value&&!same(pick.value,value)&&Array.from(choose.options).some(o=>o.value===value);
+    choose.value=[last,page,'en','ja'].find(ok)||target;
+  }
+  if(matching)alternate();
   side.append(field('span','globe.from'),pick);
   destination.append(field('span','globe.to'),choose);
   const lang=name=>names.find(a=>a[0]===name)?.[1]||name;
   const mode=el('div','pocket-mode'),info=el('small','pocket-label');
-  if(!from&&!promptOnly&&!once)more.classList.add('pocket-quiet');
-  const nativePick=action('translateNow',()=>translate(source,pick.value,false,true,choose.value));
+  const saveTarget=()=>write('destination.'+page+'.v1',choose.value);
+  const nativePick=action('translateNow',()=>{
+    if(!pick.value){pick.focus();pick.reportValidity();return}
+    if(same(pick.value,choose.value)||!native){choose.focus();return}
+    saveTarget();
+    translate(source,pick.value,false,true,choose.value);
+  });
   // This label includes the download size. Do not let a later catalog pass
   // replace it with the bare verb from a data-msg attribute.
   const pack=el('button','passage-action');pack.type='button';
@@ -161,23 +176,27 @@ function cardChoice(reason,detected,canDownload=false,failed=false){
   }
   function offer(){
     const a=pick.value,d=choose.value,spec=reader.pair(a,d),known=reader.enabled(spec);
+    for(const option of choose.options)option.disabled=!!a&&same(a,option.value);
     pack.hidden=!spec;
     caption.hidden=!spec;
-    nativePick.hidden=!native||!a||same(a,d)||!!spec;
+    nativePick.hidden=!!spec;
+    dl.hidden=!(canDownload&&native&&a===from&&d===target);
     if(spec){
       info.textContent=lang(a)+' → '+lang(d);
       pack.textContent=(known&&!failed?t('translateNow'):t('visit.load'))+
         (known&&!failed?'':' · '+spec.mb+' MB');
-      pack.onclick=()=>use(spec,!known||failed);
+      pack.onclick=()=>{saveTarget();use(spec,!known||failed)};
     }else info.textContent='';
-    if(!spec&&(!native||same(a,d))&&a)msg.textContent=t('visit.none');
+    if(!a)msg.textContent=t('globe.from')+' ↑';
+    else if(same(a,d))msg.textContent=t('globe.to')+' ↑';
+    else if(!spec&&!native)msg.textContent=t('visit.none');
     else msg.textContent=failed?t('visit.retry'):'';
     msg.hidden=!msg.textContent;
   }
   const ready=reader.pair(pick.value,target);
   if(ready&&!failed&&!promptOnly&&(installed||reader.enabled(ready)))return void use(ready,installed&&!reader.enabled(ready));
+  const dl=el('button','passage-action',t('download'));dl.type='button';
   if(canDownload&&from&&native){
-    const dl=el('button','passage-action',t('download'));dl.type='button';
     dl.onclick=()=>translate(source,from,true,true,target);
     dl.dataset.fetchPack='';
     dl.append(document.createTextNode(' · '+from+' → '+target));
@@ -185,23 +204,34 @@ function cardChoice(reason,detected,canDownload=false,failed=false){
     if(download&&reason===t('notReady'))controls.append(field('small','notReady','r-limits'));
   }
   mode.append(info,pack,caption,msg);
-  more.append(field('summary',canDownload||ready?'globe.to':'translateNow'),side,destination,nativePick);
-  pick.onchange=choose.onchange=()=>{
-    for(const o of pick.options)o.disabled=!!o.value&&same(o.value,choose.value);
-    if(same(pick.value,choose.value))pick.value='';
-    offer();if(mode.parentNode!==more)more.insertBefore(mode,nativePick);
-  };
+  const summary=field('summary','translateNow','passage-action');
+  more.append(summary,side,destination,nativePick);
+  function changed(){
+    failed=false;
+    if(pick.value&&same(pick.value,choose.value))alternate();
+    offer();
+    more.insertBefore(mode,nativePick);
+  }
+  pick.onchange=choose.onchange=changed;
   const select=action('visit.select',()=>{
     if(!active()||data.box!==box)return;
     const selection=window.getSelection();if(!selection)return;
     const range=document.createRange();range.selectNodeContents(source);
     selection.removeAllRanges();selection.addRange(range);
   });
-  if(ready&&!canDownload&&!promptOnly)controls.append(mode);else more.append(mode);
+  if(ready&&!canDownload&&!promptOnly){
+    controls.append(mode);
+    // Keep a quick download on the card, then put the action below the
+    // controls when the reader opens the manual language picker.
+    more.addEventListener('toggle',()=>{
+      if(more.open)more.insertBefore(mode,nativePick);
+      else if(pick.value===from&&choose.value===target)controls.insertBefore(mode,more);
+    });
+  }else more.insertBefore(mode,nativePick);
   more.append(select,field('small','visit.selection','r-limits'));
   controls.append(more);box.replaceChildren(controls);
   offer();
-  if(promptOnly||once&&!ready&&!canDownload)more.open=true;
+  if(promptOnly||failed||once&&!ready&&!canDownload)more.open=true;
 }
 
 export function readingTools(source,sizes){
@@ -211,6 +241,10 @@ export function readingTools(source,sizes){
   };
   match('// No requests, cookies, telemetry, viewer identity or account storage.',
     '// Only fixed, verified language files may be downloaded, on request, by the separate reader.');
+  // The conservative English detector missed ordinary prose containing
+  // articles and prepositions but few social-media terms. Keep its margin,
+  // script and ambiguity checks. Do not use the reader's locale as evidence.
+  match("en:'the this that those", "en:'the for and but over between after before through under than were because without every other while asked being this that those");
   match('function translate(source,manualFrom,download=false,once=false){',
     'function translate(source,manualFrom,download=false,once=false,output,installed=false){');
   match('target=ui.language,prior=data.box;', 'page=ui.language,target=output||page,prior=data.box;');
