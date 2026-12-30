@@ -42,6 +42,14 @@ Firefox initially reported a height of 43.999969 px by subtracting two remote co
 
 The Linux test environment produced temporary WebKit crash dumps during the run window. The page assertions passed. The cause of the process exits remains unconfirmed. These checks do not establish browser stability or physical iPhone or Safari behavior.
 
+## Saving browser evidence on a full disk
+
+The later [test runner](journey.mjs) saves progress in `browser.partial.json` in a new private directory. It writes a separate file, flushes it and checks every byte before replacing the prior progress. Only after browser shutdown does it create `browser.json` and check it again. This requires local hard-link support. Never rely on the filename alone. Accept a result only on a successful run and a complete, readable report with the expected cases. A process or power interruption after linking may leave a file without a confirmed result. Keep the failed attempt separate and use a fresh output directory for any retry.
+
+The original release had 103 tests. All 107 passed after adding four [report checks](browser-report.test.mjs), including short writes, low space, failed replacement, bad readback and existing output. Run `node --test browser-report.test.mjs` with Node 24. The four checks passed on Windows and Linux. A separate offline Linux run on a disposable 1 MiB memory filesystem returned ENOSPC on both a progress update and a final save with 2 MiB of fictional text. Each time the preceding report still matched byte for byte and the final file was absent. A smaller retry completed and reopened correctly.
+
+The revised runner repeated the eight Edge views on a local pair and on the public sites. All reports reopened with the expected rows. The repeated views are excluded from the 26 cases above. The [additional evidence](browser-save-checks.json) records test results only. This change does not modify the deployed sites, Journal storage, recovery instructions or custody evidence.
+
 ## Repeat the checks
 
 Use Node 24 and the [paired build prerequisites](README.md) for the pinned Reading 17.3 input. From this directory, set CAW_BEFORE to that pair, PAIR to a new build directory and OUT to a fresh evidence directory. Set CAW_PLAYWRIGHT and CAW_BROWSER to the installed Playwright module and Chromium executable if needed. For the offline translation checks, set CAW_LANGUAGE_FILES to the verified local language-file directory. Keep all writes on the disposable local pair.

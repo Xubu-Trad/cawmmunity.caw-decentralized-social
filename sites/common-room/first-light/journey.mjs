@@ -6,7 +6,8 @@ import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
-import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
+import {mkdirSync,readFileSync} from 'node:fs';
+import {browserReports} from './browser-report.mjs';
 import {join,resolve} from 'node:path';
 
 const [version,pair,out,engine='chromium']=process.argv.slice(2);
@@ -58,7 +59,8 @@ if(built.builds.tech.onDemandCovers?.length){
   for(const id of Object.keys(note))note[id][3]=notice[id];
 }
 const dims=[[390,844,'en'],[1440,900,'en'],[820,1180,'ja'],[360,780,'fa']];
-const record=()=>writeFileSync(join(out,'browser.json'),JSON.stringify(result,null,2)+'\n');
+const reports=browserReports(out);
+const record=()=>reports.update(result);
 const snap=async(page,name)=>{
   // Playwright's Linux WebKit capture injects a temporary <style>body {}</style>.
   // Run the full interaction and policy checks without injecting CSS in this engine.
@@ -753,3 +755,4 @@ try{
 }finally{
   await browser.close();
 }
+reports.finish(result);
