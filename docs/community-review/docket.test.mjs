@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {checked,audit} from './review.mjs';
 import {readings} from './readings.mjs';
 import {start,docket} from './docket.mjs';
@@ -35,10 +36,10 @@ test('all fourteen questions retain the exact two readings and open scope for th
 });
 test('an observation cannot become support under a different GitHub path',()=>{
   const {entries}=scenario();
-  for(const id of [8081566874,8085423013,8086128820,8086129151]){
+  for(const id of [8081566874,8085423013,8086128820,8086129151,8105551278,8137650932,8149226410,8168943888,8176479049]){
     const e=readings.events.find(row=>row.id===id);
-    for(const link of [e.url,e.url.replace('/pull/','/issues/'),prefix+id]){
-      assert.throws(()=>audit([{...entries[0],kind:'support',link}],r));
+    for(const link of [e.url,e.url.replace('/pull/','/issues/'),e.url.replace('/issues/','/pull/'),prefix+id]){
+      assert.throws(()=>audit([{...entries[0],by:e.by,row:e.rows[0],kind:'support',link}],r));
     }
   }
   const x=entries[0];
@@ -85,5 +86,36 @@ test('unchanged links cannot hide changed text, authors, times, scopes or a shor
     const single=entries.slice(0,1);
     const old=docket(single,files.slice(0,1)).transcript;
     assert.throws(()=>docket([{...single[0],...change}],files.slice(0,1),old));
+  }
+});
+
+test('the public index and saved comparison cover the same ordered observations as the docket',()=>{
+  const read=name=>readFileSync(new URL(name,import.meta.url),'utf8');
+  const {context}=docket(),saved=JSON.parse(read('readings.checked.json'));
+  assert.deepEqual(context,{count:saved.count,head:saved.head});
+  assert.equal(context.count,readings.events.length);
+  assert.equal(saved.bodiesCompared,context.count);
+  assert.equal(saved.round,r);
+  assert.equal(saved.priorChecked,true);
+  for(const flag of ['trialAgreement','permanentAgreement','operatorIndependenceProved',
+    'sourceIdentityAuthenticated','releaseAuthorized'])assert.equal(saved[flag],false);
+  assert(read('READINGS.md').includes('['+context.count+' public records](readings.json)'));
+  const links=[...read('README.md').matchAll(/\[(\d+) [^\]]+\]\(READINGS\.md\)/g)];
+  for(const [,count] of links)assert.equal(Number(count),context.count);
+});
+
+test('a failed prerequisite, its rerun and the three recovery reports stay in context only',()=>{
+  const {history,rows}=docket();
+  assert.deepEqual(history,[]);
+  const byId=new Map(readings.events.map(x=>[x.id,x]));
+  assert.equal(byId.get(8105551278).earlier,8103512177);
+  assert.equal(byId.get(8168943888).earlier,8149226410);
+  assert.equal(byId.get(8176479049).earlier,8168943888);
+  for(const [row,ids] of [['05',[8137650932,8149226410]],['06',[8137650932,8149226410]],
+    ['10',[8149226410,8168943888,8176479049]],['12',[8103512177,8105551278,8155391564,8176479049]],
+    ['14',[8125073494,8137603967,8155391564]]]){
+    const entry=rows.find(x=>x.id===row);
+    for(const id of ids)assert(entry.context.includes(id));
+    assert(entry.checks.every(x=>x.status==='OPEN'&&x.events.length===0));
   }
 });
