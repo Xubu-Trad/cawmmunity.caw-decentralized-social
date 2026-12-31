@@ -11,6 +11,30 @@ In the [local result](privacy-results.json), all ten valid replays still worked 
 
 Fourteen histories deliberately carry matching replacement file receipts. Their file-only checks succeed and the corresponding full replays refuse them. Do not count the file checks as recovered histories.
 
+## Optional check before opening the fictional records
+
+**No participant action.** This check is for troubleshooting a clean software copy. It leaves [#103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) and the pinned recovery procedure unchanged. It never asks for a name, archive, outside observation, account or witness material.
+
+A local repeat mixed an older `archive_check.py` with the newer separate witness reader. The first expected witness match stopped. An old helper lacked the inputs for separate earlier and later references. Treat such a stop as **inconclusive**. Check the software first. Leave every existing archive and receipt untouched.
+
+1. Work on a trusted, disposable offline Linux copy of **the software only**. Do this before compiling the helper. Keep any working installation separate. The script checks the exact [47b38ea3 software and test inputs](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/47b38ea3e9d303ff54e6335db6e792ad64be4bb0/docs/community-review/private-return), alongside the two scripts in this update. Use the same frozen source checkout as [the existing instructions](README.md#reproduce-without-joining-a-trial).
+2. Run from `docs/community-review/private-return` of that disposable copy. Supply only the root of the **8a90899c reader source checkout** on descriptor 3. Never point either command at a participant directory. No network, package installation, user input or archive access is required during these checks.
+
+```sh
+set -eu
+umask 077
+ulimit -c 0
+python3 -I -B check_software.py 3< "$FROZEN"
+# Optional self-test on private temporary copies in /dev/shm
+python3 -I -B test_check_software.py 3< "$FROZEN"
+```
+
+3. Look for `Source bytes agree. No archive read. No recovery, custody or origin verified.` **and** a successful exit. For a refusal or interruption, keep the original materials, check the named software version privately and stop. No logs, paths or other details need to be sent to anyone. Missing output cannot establish success.
+
+The [source check](check_software.py) compares 24 review files with SHA-256 values and 26 reader dependencies listed in the pinned [manifest](reader-files.json). It refuses unexpected files in the Go build directory, including an already built binary. Use a clean source copy without removing existing work. This is a check of selected source bytes against a previously trusted tool. It does not authenticate itself, the checkout history, dependencies, system, time, operator or runtime. Trust in the tool and separation of the original observations are still external requirements.
+
+The [self-test](test_check_software.py) passed with two clean matches and 56 refusals, including one change in each of the 50 files, a missing input, file and directory links, extra Go code and bad invocations. In a separate temporary copy the older helper stopped before any records opened, and restoring the exact file passed. The corrected local repeat of the original two examples reproduced the 120 outcomes above. The guard rejected 360 socket controls and found no changes to the fictional input trees. Neither run required real participant data.
+
 ## How to repeat the test
 
 Use the [existing offline setup](SEPARATE.md#reproduce-on-disposable-inputs) through the Go build. Use a disposable Linux x86-64 system with only loopback visible, private memory-backed `/dev/shm`, no core files and trusted dependencies already installed. The optional test uses the system's `/usr/bin/python3` and [libseccomp 2](https://www.man7.org/linux/man-pages/man3/seccomp_rule_add.3.html). No network installer or account is required during the test. Use the examples only. Never point diagnostics at a participant folder.
