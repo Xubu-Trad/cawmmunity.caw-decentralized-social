@@ -3,6 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {clock,hash,encode,stamp} from './collect.mjs';
+import {tree} from '../../beacon/header.mjs';
+import {data,hash as keccak,rlp,tableWitness} from '../../block-range/state/trie.mjs';
 import {example,downloads,lateParents} from './common-example.mjs';
 import {slots,keys,age,chain,historyAddress,checkPublicHead} from './common-window.mjs';
 import {gatherWindow} from './common-download.mjs';
@@ -172,7 +174,6 @@ test('the second preselected epoch matches but both complete paths reject anothe
   }
   const use={...base,one:a,two:b};
   await assert.rejects(verifyReturn({...use,mode:'historical'}),{code:'BOTH_GAPS'});
-  if(clock()>=stamp(11912640)+1785)await assert.rejects(verifyReturn({...use,mode:'current'}),/expired before checking/);
   await assert.rejects(verifyReturn({...use,mode:'historical',one:mutated(a,v=>v.update.data.finality_branch[0]=other)}),
     e=>e.code!=='BOTH_GAPS');
 });
@@ -205,8 +206,6 @@ test('supplementary historical parents seal four timestamps without changing eit
   for(const name of ['independentCustody','initialTrustEstablished','sourceIndependenceEstablished',
     'timestampAuthenticated','completeBlockHistory','signingEnabled','publicTransactions','releaseEnabled'])
     assert.equal(verified[name],false);
-  if(clock()>=verified.expiresExclusive)
-    await assert.rejects(verifyReturn({...use,mode:'current',lateParents:undefined}),/expired before checking/);
   await assert.rejects(verifyReturn({...use,two:downloads().two}));
 });
 test('missing committee data, substituted finality branches and wrong execution fail before an accepted return',async()=>{
@@ -242,7 +241,7 @@ test('immediate beacon parent is a commitment, never a wall-clock tolerance',asy
     policy:{...example('fixed').policy,method:'outside'},lateParents:sample}),/historical only/);
 });
 
-test('new public download always includes both immediate parents, with no private selector or late override',async()=>{
+async function syntheticDownload(){
   const {one,two}=downloads('fixed'),before=lateParents(),{policy,mark}=example('fixed');
   const pair=[one,two];
   const ref={slot:policy.recent.slot,root:policy.recent.root};
@@ -278,6 +277,10 @@ test('new public download always includes both immediate parents, with no privat
     output.push(sample);
   }
   const use={...example('fixed'),mode:'historical',one:output[0],two:output[1]};
+  return {use,before,two};
+}
+test('new public download always includes both immediate parents, with no private selector or late override',async()=>{
+  const {use,before,two}=await syntheticDownload();
   await assert.rejects(verifyReturn({...use,lateParents:before}),/cannot replace/);
   await assert.rejects(verifyReturn({...use,two}),/records disagree/);
   const historical=await verifyReturn(use);
@@ -338,8 +341,6 @@ test('captured parents and a matching selected root cannot rescue an older fourt
     assert.notEqual(check[6],BigInt(record.missing.requiredTimestamp));
   }
   await assert.rejects(verifyReturn({...base,...pair,mode:'historical'}),{code:record.reason});
-  if(clock()>=record.expiresExclusive)
-    await assert.rejects(verifyReturn({...base,...pair,mode:'current'}),/expired before checking/);
 });
 
 test('separate public epoch, same-epoch root and optimism refusals without a replacement source',()=>{
@@ -354,4 +355,87 @@ test('separate public epoch, same-epoch root and optimism refusals without a rep
   for(const f of [x=>delete x.data.finalized,x=>x.data.finalized.root='0x'+tag('0'),
     x=>x.data.finalized.epoch=+x.data.finalized.epoch,x=>x.data.finalized.epoch='0'+x.data.finalized.epoch])
     assert.throws(()=>run(mutated(data,f)),/malformed public reference/);
+});
+
+// A real account/storage proof with invented non-zero entries, for
+// reopenWindow only. Its execution root has no finality or custody claim.
+test('an unselected skipped slot can retain an earlier parent at the right timestamp',async()=>{
+  const candidates=slots(slot),[skipped,chosen]=candidates;
+  const header=s=>({slot:String(s),proposer_index:'1',parent_root:other,state_root:other,body_root:other});
+  const rootAt=s=>tree(header(s));
+  const roots=candidates.map(s=>rootAt(s===skipped?s-1:s));
+  const ref={slot:chosen,root:rootAt(chosen)};
+  const synthetic=stale=>{
+    const storageKeys=keys(slot).map(k=>data(k,32));
+    const entries=candidates.flatMap((s,i)=>[BigInt(stamp(s+1)-(stale&&i===0?8191*12:0)),BigInt(roots[i])]);
+    const cells=storageKeys.map((k,i)=>[keccak(k),'0x'+entries[i].toString(16)])
+      .sort(([a],[b])=>a<b?-1:1);
+    const table=tableWitness(cells),code=one.proof.codeHash;
+    const account=rlp([Buffer.from([1]),Buffer.alloc(0),data(table.root,32),data(code,32)]);
+    const key=data(keccak(data(historyAddress,20)),32);
+    const leaf=rlp([Buffer.concat([Buffer.from([0x20]),key]),account]);
+    const proof={address:historyAddress,balance:'0x0',nonce:'0x1',storageHash:table.root,
+      codeHash:code,accountProof:['0x'+leaf.toString('hex')],storageProof:storageKeys.map(k=>table.proof(k))};
+    return [{finalizedSlot:slot,executionHash:other,stateRoot:keccak(leaf)},proof];
+  };
+  const [end,proof]=synthetic(false);
+  const anchors=await reopenWindow(end,proof,ref);
+  assert.equal(anchors.length,4);
+  assert.deepEqual(anchors[0],{slot:skipped,root:rootAt(skipped-1)});
+  assert.notEqual(anchors[0].root,rootAt(skipped));
+  assert.deepEqual(anchors[1],ref);
+  await assert.rejects(reopenWindow(end,proof,{slot:skipped,root:rootAt(skipped)}),/records disagree/);
+  await assert.rejects(reopenWindow(...synthetic(true),ref),{code:'HISTORY_GAP'});
+});
+
+// Test-only control of the two clock reads. No reader argument, mode or
+// environment setting can select this clock. Always restore it on failure.
+async function atTimes(t,begin,finish,task){
+  const mock=t.mock.method(Date,'now',()=>1000*finish);
+  mock.mock.mockImplementationOnce(()=>1000*begin);
+  try{return await task()}finally{mock.mock.restore()}
+}
+
+test('each original packet stops at its own exclusive deadline on every run',async t=>{
+  for(const id of [false,true,'fixed','linked']){
+    const input=example(id),pair=downloads(id);
+    const slot=Number(pair.one.update.data.finalized_header.beacon.slot);
+    const cutoff=Math.min(stamp(slot)+1800,stamp(input.policy.recent.slot)+3600)-input.policy.error;
+    await atTimes(t,cutoff,cutoff,()=>assert.rejects(
+      verifyReturn({...input,...pair,mode:'current'}),/expired before checking/));
+  }
+});
+
+test('synthetic timely return checks both sides of the start and finish deadline',async t=>{
+  // Replay the third example through the linked downloader with the parent
+  // in each simulated response. The original files stay historical and the
+  // real late supplement cannot be used as a current return.
+  const {use,before}=await syntheticDownload();
+  const ready={...use,mode:'current'};
+  const slot=Number(ready.one.update.data.finalized_header.beacon.slot);
+  const cutoff=Math.min(stamp(slot)+1800,stamp(ready.policy.recent.slot)+3600)-ready.policy.error;
+  const last=cutoff-1;
+  const first=Math.max(ready.one.end,ready.two.end);
+  assert(first<last);
+  const read=(a,b,x=ready)=>atTimes(t,a,b,()=>verifyReturn(x));
+  await assert.rejects(read(first-1,first),/clock uncertainty/);
+  await assert.rejects(read(first,last,{...ready,lateParents:before}),/historical only/);
+  const result=await read(first,last);
+  assert.equal(result.scope,'TIMELY_RELATIVE_CHECK_ONLY');
+  assert.equal(result.method,'public-example');
+  assert.equal(result.expiresExclusive,cutoff);
+  assert.equal(result.checkedAt,last);
+  assert.equal(result.end.height,12446611);
+  assert.equal(result.verifiedEarlierRoots,4);
+  assert.equal(result.changes.length,2);
+  assert.equal(result.externalConfirmations,0);
+  for(const flag of ['independentCustody','initialTrustEstablished','sourceIndependenceEstablished',
+    'timestampAuthenticated','completeBlockHistory','signingEnabled','publicTransactions','releaseEnabled'])
+    assert.equal(result[flag],false);
+  assert.deepEqual(await read(last,last),result);
+  for(const stop of [cutoff,cutoff+1]){
+    await assert.rejects(read(stop,stop),/expired before checking/);
+    await assert.rejects(read(last,stop),/clock reversed or expired/);
+  }
+  await assert.rejects(read(last,last-1),/clock reversed or expired/);
 });

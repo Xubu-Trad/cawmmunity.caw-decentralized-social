@@ -8,10 +8,34 @@ A provider sees the same query for all four candidate checkpoints at a given fin
 
 1. Keep the previously authenticated period boundary and the newer external finalized header with its bootstrap separately from the downloads. A reader with neither must obtain them independently or stop. A newcomer cannot manufacture trust from this repository.
 2. Compare a prior held committee through two rotations with the committee proved at the newer root. Require the same finality result from both starts in JavaScript and Go. A Geth header decode also binds the execution hash, height and state. A gap of two periods is the only supported span in this experiment. Stop on missing transitions, an unsupported fork or a different committee.
-3. For finalized slot **F**, the network reader always requests eight storage words for the four slots **F − 32, F − 64, F − 96 and F − 128**. Each pair is a timestamp and a parent beacon root from the [EIP-4788 history contract](https://eips.ethereum.org/EIPS/eip-4788). Check all eight against the proved execution state, the contract code hash and the expected slot times. The locally retained root must match its exact slot. Even an unrelated stale cell stops the entire window. A skipped block can make a window unusable. No nearest-root substitution or query revealing the chosen row.
+3. For finalized slot **F**, the network reader always requests eight storage words for the four slots **F − 32, F − 64, F − 96 and F − 128**. Each pair is a timestamp and a parent beacon root from the [EIP-4788 history contract](https://eips.ethereum.org/EIPS/eip-4788). Check all eight against the proved execution state, the contract code hash and the expected slot times. The locally retained root must match its exact slot. Even an unrelated stale cell stops the entire window. A skipped block can make a window unusable. The reader never substitutes a nearby root for the selection or requests just one row in the common download.
 4. Use only a later signed attestation. Both downloads must fit within 90 seconds together. Apply the local clock bound to observation order, slot time, signature time and expiry. At completion the target must be under 30 minutes old and the chosen root under one hour. An explicit historical replay cannot become a current check. These are conservative application limits, not Ethereum weak-subjectivity rules.
 
 See [Ethereum's weak subjectivity guidance](https://ethereum.org/developers/docs/consensus-mechanisms/pos/weak-subjectivity/), [Gloas light client rules](https://ethereum.github.io/consensus-specs/specs/gloas/light-client/sync-protocol/) and the [Sepolia configuration](https://github.com/eth-clients/sepolia/blob/main/metadata/config.yaml). The old chain starts with example identities and policy. Local timestamps, pins, reported control boundaries and the Git publication order do not authenticate the initial origin. Sparse history checks cannot establish full intervening block availability or reconstruct a username.
+
+## What the four entries prove
+
+In [the independent review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8249729942), the reviewer reproduced 315 tests at `a6ee99af8fd1833736ef18efd02088363a8ae792`. They also showed why a skipped slot matters. In the output, `verifiedEarlierRoots: 4` counts four timestamp and parent-root pairs verified against the execution state. For an entry with `anchors[i].slot = s`, the expected storage timestamp is the time of **s + 1**. Its value is the parent beacon root. If **s** had no block, the parent can be earlier than **s**. The field labels the query position. It does not certify that every nominal slot was occupied. See the [EIP-4788 description of missed slots](https://eips.ethereum.org/EIPS/eip-4788#specification).
+
+The reader checks the selected header separately and requires its root at the selected position. A mismatch stops the comparison. An unselected earlier parent at a valid timestamp can pass. An old timestamp anywhere still fails. The regression test builds an invented, nonzero storage table and account proof and checks those three cases with the ordinary proof verifier. That invented state has no finality evidence.
+
+Only the *delivery* requests omit the local selection. A reference bootstrap lookup can expose the chosen root to a shared provider. Timing, network information, the four candidates and overlapping infrastructure further limit privacy. No route count, hash or header proves separate control, a historical acquisition time or anonymity.
+
+### Testing an exact deadline
+
+In an externally disconnected environment with the pinned dependencies, run the following from this directory.
+
+```sh
+node --test --test-concurrency=1 --test-name-pattern='unselected skipped|exclusive deadline|synthetic timely' common-window.test.mjs
+```
+
+The test creates two **synthetic** linked download responses in memory. It combines the third example with the parent headers recovered later, as if both had arrived together. It changes the clock only inside that test. There is no clock control in the reader, and the original files, observed failures and historical-only supplement are unchanged.
+
+The complete reader accepts the synthetic pair at the last second before expiry, including a check that starts and finishes in that second. It refuses a start before the download finishes, a start or finish at the deadline or one second later, a clock reversal, or explicit use of the late supplement in current mode. Each original pair is checked against its own deadline unconditionally. The deadlines use the earlier of the two age cutoffs, less the allowed error.
+
+On 31 December, the full externally disconnected run passed all 318 tests in 53 files with Node 24.20.0 and the pinned Go environment. The separate `reopened-example.sh uncertain` check refused a 14-second observation with a 15-second bound. This follow-up changes only the tests and this document. The original reader code and preserved samples are unchanged.
+
+A simulated success is a test of the software. It provides **zero** outside confirmations. The packet shape alone cannot show that the parents were actually retained in time. All four original public windows have expired. The nine changes in the third example remain a historical check only. Neither the starting checkpoint nor separate custody has been established.
 
 ## First public attempt · refused
 
