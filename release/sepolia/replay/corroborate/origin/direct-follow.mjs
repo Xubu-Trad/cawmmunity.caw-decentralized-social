@@ -1,0 +1,40 @@
+// Public fixture only. Either route may refuse the return independently of
+// the direct check. No later evidence can replace a missing earlier signature.
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+import {initial} from './direct-example.mjs';
+import {verifyReturn} from './common-reader.mjs';
+import {checkStart} from './direct-finality.mjs';
+import {decode} from '../../independent/anchor.mjs';
+import {readPoint} from './outside-return.mjs';
+import {hash,clock} from './collect.mjs';
+
+const pair=()=>['publicnode','lodestar'].map(name=>readPoint(
+  new URL('./direct-example/'+name+'.json',import.meta.url)));
+export async function compareLater(mode){
+  assert(mode==='historical'||mode==='current');
+  const observation=await initial();
+  const {policy,reference,older,mark}=observation;
+  const earlier=checkStart({...observation,mode});
+  const raw=pair();
+  const [one,two]=raw.map(decode);
+  for(const p of [one,two]){
+    assert(p.schema==='caw/sepolia/window-linked-hold/1');
+    assert(+p.update.data.finalized_header.beacon.slot===earlier.end.slot+64,'preselected return unavailable');
+    assert(p.began>1798751433+30,'not after the first local comparison');
+  }
+  const result=await verifyReturn({policy,reference,older,mode,mark,one,two});
+  assert.deepEqual(result.changes,earlier.changes);
+  assert(result.anchors.some(a=>a.slot===earlier.end.slot&&a.root===earlier.end.root));
+  assert(result.end.height>earlier.end.height);
+  assert.deepEqual(raw,pair());
+  const finish=clock();
+  assert(mode==='historical'||finish>=result.checkedAt&&finish<Math.min(earlier.expiresExclusive,result.expiresExclusive));
+  return {earlier,return:result,inputs:raw.map(hash),previousTransitions:observation.rotations,
+    totalTransitions:observation.rotations+earlier.priorRotations,
+    checkedAt:mode==='historical'?null:finish};
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+  try{assert(process.argv.length===3);console.log(JSON.stringify(await compareLater(process.argv[2])))}
+  catch(e){console.error(e.code==='BOTH_GAPS'?'BOTH_GAPS':'INCOMPLETE. No confirmed return.');process.exitCode=2}
+}

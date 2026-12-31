@@ -143,7 +143,7 @@ function fromParent(peer,bootstrap,p,e,link){
   return {...value(s),signatureSlot:s.signatureSlot,participants:s.participants,rotations:0};
 }
 
-async function verifyPacket(p,old,earlier,ref,e,link){
+function fromEarlier(p,old,earlier,e,link){
   let active=startCommittee(old.root,earlier);
   const changes=[];
   for(const u of p.steps){
@@ -161,19 +161,49 @@ async function verifyPacket(p,old,earlier,ref,e,link){
   assert((previous||t.executionTime===stamp(end.slot-1))&&final.slot===end.slot&&final.root===end.root&&
     p.tip.data.header.execution_block_hash===end.hash,'wrong finalized execution');
   same(p.tip.data.current_sync_committee,p.steps.at(-1).data.next_sync_committee);
-  same(p.tip.data.current_sync_committee,ref.bootstrap.data.current_sync_committee);
-  const point={root:ref.header.data.root,slot:Number(ref.header.data.header.message.slot)};
-  const f={at:p.seen,tip:p.update,execution:p.execution};
-  const x=previous?fromParent(point,ref.bootstrap,p,e,link):direct(point,ref.bootstrap,f,[]);
-  same(x,{...end,signatureSlot:t.signatureSlot,participants:t.participants,rotations:0});
   confirmSpan(old,earlier,p,t,true);
-  confirmSpan(point,ref.bootstrap,p,t,false);
+  const x=end;
   const h=decode(execFileSync('go',['run','-mod=readonly',fileURLToPath(new URL('../lineage.go',import.meta.url)),previous?'--linked-execution':'--signed-execution'],{
     cwd:fileURLToPath(new URL('../../geth/',import.meta.url)),timeout:150000,killSignal:'SIGKILL',maxBuffer:65536,
     input:encode({signed:{slot:x.slot,root:x.root},tip:p.update.data.finalized_header,execution:p.execution,
       ...(previous?{previous:link.data.header.message}:{})}),
     stdio:['pipe','pipe','pipe'],env:{...process.env,GOTOOLCHAIN:'local',GOPROXY:'off',GOWORK:'off',GOFLAGS:'',CGO_ENABLED:'0'}}));
   same(h,{slot:x.slot,parent:x.hash,number:x.height,stateRoot:x.stateRoot,...previous});
+  return {t,end,changes,previous};
+}
+
+// Authenticate the observed point itself before using its committee to
+// follow any later update. Neither route takes keys from the proposed root.
+export function directPoint(p,label,policy,earlier,reference,now){
+  offline();
+  shape(p,'schema chain label began arrived seen end update tip execution steps preceding');
+  assert(p.schema==='caw/sepolia/direct-finality/1'&&p.chain===chain&&p.label===label);
+  const {began,arrived,seen,end}=p,e=policy.error;
+  const slot=policy.recent.slot;
+  assert(e===15&&[began,arrived,seen,end,now].every(uint)&&before(reference.at,began,e)&&
+    age(slot,began,end,e)&&began<=arrived&&seen-arrived>=16&&seen-arrived<=30&&
+    seen<=end&&end<=now,'early evidence chronology');
+  update(p.update,false);
+  const u=p.update.data,att=Number(u.attested_header.beacon.slot),sig=Number(u.signature_slot);
+  assert(uint(att)&&uint(sig)&&Number(u.finalized_header.beacon.slot)===slot&&
+    slot<=att&&att<sig&&period(sig)===period(slot)&&stamp(sig)<=arrived&&stamp(sig)<=seen-e&&
+    period(slot)===period(Math.floor((seen-stamp(0))/12)),'early signature timing');
+  assert(Array.isArray(p.steps)&&p.steps.length===2,'two transitions required');
+  for(const step of p.steps)update(step,true);
+  const proof=fromEarlier(p,policy.prior,earlier,e,p.preceding);
+  assert(proof.end.root===policy.recent.root,'different early finalized root');
+  same(p.tip.data,reference.bootstrap.data);
+  return proof;
+}
+
+async function verifyPacket(p,old,earlier,ref,e,link){
+  const {t,end,changes,previous}=fromEarlier(p,old,earlier,e,link);
+  same(p.tip.data.current_sync_committee,ref.bootstrap.data.current_sync_committee);
+  const point={root:ref.header.data.root,slot:Number(ref.header.data.header.message.slot)};
+  const f={at:p.seen,tip:p.update,execution:p.execution};
+  const x=previous?fromParent(point,ref.bootstrap,p,e,link):direct(point,ref.bootstrap,f,[]);
+  same(x,{...end,signatureSlot:t.signatureSlot,participants:t.participants,rotations:0});
+  confirmSpan(point,ref.bootstrap,p,t,false);
   const anchors=await reopenWindow(t,p.proof,point);
   return {common:{changes,end,anchors,...(previous?{previous}:{})},votes:t.participants,signature:t.signatureSlot};
 }

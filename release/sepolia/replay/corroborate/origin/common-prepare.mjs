@@ -53,7 +53,7 @@ export function preparePolicy(files,notes,now){
 
 // Inputs are bounded private regular files already opened read-only by the
 // caller. Read by position, so every value can be compared again at exit.
-function retainedFile(fd,cap){
+export function retainedFile(fd,cap){
   const stat=()=>fstatSync(fd,{bigint:true});
   const a=stat();
   assert(a.isFile()&&a.nlink===1n&&a.uid===BigInt(process.getuid())&&

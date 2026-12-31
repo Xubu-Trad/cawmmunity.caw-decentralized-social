@@ -14,7 +14,7 @@ import {routes} from './public-committee.mjs';
 import {hash,stamp,clock,beacon,encode} from './collect.mjs';
 import {slots,keys,chain,age,historyAddress,period,checkPublicHead} from './common-window.mjs';
 const now=clock;
-async function read(url,{pin,body}={}){
+export async function read(url,{pin,body}={}){
   const u=new URL(url);
   assert(u.protocol==='https:'&&!u.username&&!u.password&&!u.port,'fixed public origin');
   const res=await new Promise((yes,no)=>{
@@ -71,7 +71,7 @@ async function publicReference(mode){
 // wait for the clock margin to pass BEFORE using the head to request proofs.
 // This never retimes an earlier observation, changes the cutoff or sleeps
 // until a future-dated update becomes plausible.
-async function dwell(){
+export async function dwell(){
   const start=process.hrtime.bigint();
   await pause(16200);
   assert(process.hrtime.bigint()-start>=16000000000n,'short dwell');
