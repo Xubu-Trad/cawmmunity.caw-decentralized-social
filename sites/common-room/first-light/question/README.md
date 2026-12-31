@@ -10,6 +10,14 @@ In `entrance.mjs` the first choice follows the artwork in the document itself. O
 
 Keep the original reading control and help tools available. The phone Journal reuses the shortcut bar below the feed. Moving it into a closed homepage disclosure would hide those tools in the Journal. The regular home, Journal, Boards and comparison are different views.
 
+## Following a link after the first language choice
+
+Reading 17.4.18 corrects a second layout shift. In WebKit at 375 × 730 the initial fragment could be resolved before the guide switched to Spanish. The translated sections above the fee comparison grew by 484 CSS pixels. Changing fonts could then push the question out of sight. The original [release record](../READING-17417.md) retains the failed run.
+
+When a newcomer confirms a language, the landing code checks for a direct link to the introduction or question. It aligns that section on the next frame and once more if the font is still loading. A pointer, wheel, touch scroll, keyboard action, new fragment or page exit retires pending corrections. Changing the view later only affects a heading still visible before the change. No page is forced back to the example on a normal home visit, while writing a reply or when the reader has already moved on.
+
+Use the same Playwright setup as the browser checks below. On a local build run `node arrival.mjs "$CAW_QUESTIONS" "$OUT" local webkit`. Repeat with an empty output directory and `public` to check the matching live version. The test opens a fresh reader nine times. It samples the heading after the fonts settle and again 400 milliseconds later, without focusing or scrolling to the heading. The six Spanish guide visits vary the pause before changing view. Other cases check both introduction links and the public site’s question.
+
 ## Why two amounts?
 
 The [main text](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md#L54-L55) and [fee list](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md#L118) support reading a like as a full tip to the writer. They omit an explicit share. The [appendix](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md#L139) gives an 80/20 split. Both readings cost the same 2,000 test CAW in this comparison. Moving 400 to the staking pool leaves 1,600 for the writer’s name. Assumptions about a sale or an empty pool require separate review. The public Journal remains free.

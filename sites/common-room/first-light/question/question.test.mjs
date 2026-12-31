@@ -70,7 +70,7 @@ for(const zone of ['tech','codes'])test('only the agreed public surfaces changed
   assert(current&&prev,'set both build directories');
   const now=JSON.parse(text(current,'build.json')),last=JSON.parse(text(prev,'build.json'));
   assert.equal(now.before,last.after);assert.equal(last.revision,'ed91c06fcc8ea7e60478434912baf625d6ccee86');
-  assert(now.after.startsWith('Reading 17.4.17 · First Light · '+now.revision.slice(0,10)));
+  assert(now.after.startsWith('Reading 17.4.18 · First Light · '+now.revision.slice(0,10)));
   const ap='cawmmunity.'+zone;
   const a=last.builds[zone],b=now.builds[zone];
   assert.deepEqual(Object.keys(a.files).sort(),Object.keys(b.files).sort());
@@ -142,4 +142,51 @@ for(const tech of [true,false])test('choose a path before comparing fees on '+(t
   assert(here.includes(tech?'href="codes.html" data-cross':'href="tech.html#journal" data-cross'));
   assert.equal(here.match(/<meta http-equiv="Content-Security-Policy"[^>]*>/)?.[0],
     prior.match(/<meta http-equiv="Content-Security-Policy"[^>]*>/)?.[0]);
+});
+
+
+function arrival(hash='#question-05'){
+  const document=new EventTarget(),window=new EventTarget();
+  const heading={getBoundingClientRect:()=>({top:185,bottom:215,height:30})};
+  let finish;
+  const fonts={status:'loading',ready:new Promise(done=>{finish=done})};
+  const frames=[],moves=[];
+  const node=id=>Object.assign(new EventTarget(),{id,getClientRects:()=>[1],
+    scrollIntoView:()=>moves.push(id),querySelector:()=>heading});
+  const start=node('quickstart'),region=node('question-05'),draft=node('editor');
+  draft.contains=el=>el===draft;
+  const elements={template:{},button:node('copy'),'[role=status]':node('status'),details:draft};
+  region.querySelector=s=>elements[s];
+  Object.assign(document,{fonts,documentElement:{lang:'es'},
+    getElementById:id=>id==='leaf-question'?heading:region,
+    querySelector:s=>s==='.fl-start'?start:null,querySelectorAll:()=>[]});
+  const location={hash};
+  new Script(client('')).runInNewContext({window,document,location,innerHeight:730,
+    AbortController,requestAnimationFrame:fn=>frames.push(fn)});
+  const enter=()=>document.dispatchEvent(new Event('caw:entered'));
+  const flush=()=>{while(frames.length)frames.shift()()};
+  const loaded=async()=>{fonts.status='loaded';finish();await fonts.ready;flush()};
+  return {moves,enter,flush,loaded,window,document,location,draft};
+}
+test('only a linked first visit follows the chosen language and a late font',async()=>{
+  for(const fragment of ['#question-05','#quickstart','','#journal','#boards','#wallet']){
+    const a=arrival(fragment);
+    a.enter();a.flush();
+    const wanted=['#question-05','#quickstart'].includes(fragment)?[fragment.slice(1)]:[];
+    assert.deepEqual(a.moves,wanted);
+    await a.loaded();assert.deepEqual(a.moves,[...wanted,...wanted]);
+    a.enter();a.flush();assert.equal(a.moves.length,wanted.length*2);
+  }
+});
+test('a pending language correction yields to reading, navigation or editing',async()=>{
+  for(const kind of ['pointerdown','wheel','touchmove','keydown','hashchange','pagehide','draft','route']){
+    for(const late of [false,true]){
+      const a=arrival();a.enter();if(late)a.flush();
+      if(kind==='draft')a.document.activeElement=a.draft;
+      else if(kind==='route')a.location.hash='#journal';
+      else a.window.dispatchEvent(new Event(kind));
+      a.flush();await a.loaded();
+      assert.equal(a.moves.length,Number(late),kind);
+    }
+  }
 });

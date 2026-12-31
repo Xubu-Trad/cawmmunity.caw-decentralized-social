@@ -188,6 +188,8 @@ async function visit(site,url,w,h,lang,theme,plain,full,firstVisit=false){
     }
     await p.locator(q).waitFor();
     await p.evaluate(()=>document.fonts.ready.then(()=>true));
+    // Several WebKit fonts can finish after the first layout.
+    if(full)await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true)))));
     const start=await layout();
     if(firstVisit)return await tryEntrance(start);
     assert.equal(await p.locator(q+' h2').textContent(),words[lang].title);

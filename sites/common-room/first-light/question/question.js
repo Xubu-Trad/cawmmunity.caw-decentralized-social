@@ -55,19 +55,49 @@
       status.textContent=words().selected;
     }
   });
-  // Plain view changes the height of everything above a shared question.
-  // Keep a visible heading in view once, without following people who left it.
+  // A first language choice can reflow the entire page above a shared link.
+  // A different reading style may load another font after that first reflow.
+  // Follow the destination only during this transition, never after user input.
   const heading=document.getElementById('leaf-question');
-  function readingHere(){
-    const r=heading.getBoundingClientRect();
-    return r.height>0&&r.top>=0&&r.bottom<innerHeight;
+  const start=document.querySelector('.fl-start');
+  let landing;
+  const stop=()=>{landing?.abort();landing=undefined};
+  function target(){
+    return location.hash==='#question-05'?section:
+      start&&location.hash==='#'+start.id?start:null;
   }
-  document.addEventListener('change',e=>{
-    if(e.target.id!=='reading-mode'||location.hash!=='#question-05'||!readingHere())return;
+  function settle(region){
+    stop();
+    if(!region||edit.contains(document.activeElement))return;
+    const ticket=landing=new AbortController();
+    const options={capture:true,passive:true,signal:ticket.signal};
+    for(const event of ['pointerdown','wheel','touchmove','keydown','hashchange','pagehide'])
+      window.addEventListener(event,stop,options);
+    const align=()=>{
+      if(ticket.signal.aborted)return;
+      if(target()!==region||edit.contains(document.activeElement)||
+          document.querySelector('dialog[open]')||!region.getClientRects().length){
+        stop();return;
+      }
+      region.scrollIntoView({block:'start',behavior:'instant'});
+    };
     requestAnimationFrame(()=>{
-      if(location.hash==='#question-05'&&!readingHere()&&!edit.contains(document.activeElement))
-        section.scrollIntoView({block:'start',behavior:'instant'});
+      align();
+      if(ticket.signal.aborted)return;
+      if(document.fonts?.status!=='loading'){stop();return}
+      document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+        align();
+        if(!ticket.signal.aborted)stop();
+      }));
     });
+  }
+  document.addEventListener('caw:entered',()=>settle(target()),{once:true});
+  document.addEventListener('change',e=>{
+    if(e.target.id!=='reading-mode')return;
+    const region=target();
+    if(!region)return;
+    const r=(region===section?heading:region.querySelector('h2')).getBoundingClientRect();
+    if(r.height>0&&r.top>=0&&r.bottom<innerHeight)settle(region);
   },true);
   window.addEventListener('pagehide',clear);
   window.addEventListener('hashchange',()=>{
