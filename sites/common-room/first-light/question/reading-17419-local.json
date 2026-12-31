@@ -1,0 +1,89 @@
+{
+  "dateUTC": "2026-12-31",
+  "scope": "local signed-out keyboard checks, no accounts or participant inputs",
+  "published": false,
+  "revision": "41c42b34b2d22151d605eb259f0d4f17969f5d4d",
+  "control": "184f5ac48a041ba8b53359d74ebba5b74f4b6c2c",
+  "siteCodes": {
+    "tech": "Journal homepage",
+    "codes": "developer guide"
+  },
+  "dimensions": "CSS pixels",
+  "controlCheck": "WebKit, Japanese, Journal site 390 x 844. The previous pair failed whole-field visibility. The new pair passed.",
+  "result": [
+    {
+      "browser": "edge",
+      "version": "159.0.4402.78",
+      "kind": "candidate",
+      "visits": 8,
+      "steps": 104,
+      "languages": 4,
+      "writes": 0,
+      "minimumClearancePx": 125.4
+    },
+    {
+      "browser": "edge",
+      "version": "159.0.4402.78",
+      "kind": "catalog",
+      "visits": 58,
+      "steps": 754,
+      "languages": 29,
+      "writes": 0,
+      "minimumClearancePx": 104.5
+    },
+    {
+      "browser": "webkit",
+      "version": "26.0",
+      "kind": "candidate",
+      "visits": 8,
+      "steps": 104,
+      "languages": 4,
+      "writes": 0,
+      "minimumClearancePx": 129.3
+    },
+    {
+      "browser": "webkit",
+      "version": "26.0",
+      "kind": "catalog",
+      "visits": 58,
+      "steps": 754,
+      "languages": 29,
+      "writes": 0,
+      "minimumClearancePx": 356.5
+    },
+    {
+      "browser": "firefox",
+      "version": "146.0.1",
+      "kind": "candidate",
+      "visits": 8,
+      "steps": 104,
+      "languages": 4,
+      "writes": 0,
+      "minimumClearancePx": 125.7
+    },
+    {
+      "browser": "firefox",
+      "version": "146.0.1",
+      "kind": "catalog",
+      "visits": 58,
+      "steps": 754,
+      "languages": 29,
+      "writes": 0,
+      "minimumClearancePx": 34.4
+    }
+  ],
+  "totalVisits": 198,
+  "totalSteps": 2574,
+  "historical": {
+    "top": 806.28125,
+    "bottom": 936.25,
+    "viewportTop": 0,
+    "viewportBottom": 844
+  },
+  "candidate": {
+    "top": 357.28125,
+    "bottom": 487.25,
+    "viewportTop": 0,
+    "viewportBottom": 844
+  }
+}

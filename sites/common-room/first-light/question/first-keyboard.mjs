@@ -123,6 +123,15 @@ async function check(zone,width,height,language){
   }finally{await context.close()}
 }
 try{
-  for(const z of ['tech','codes'])for(const row of [[1366,880,'en'],[390,844,'ja'],[375,730,'es'],[820,1180,'fa']])await check(z,...row);
+  let rows=[[1366,880,'en'],[390,844,'ja'],[375,730,'es'],[820,1180,'fa']];
+  if(process.env.CAW_PHONE_CATALOG==='1'){
+    assert(local,'catalog testing requires a local pair');
+    const words=JSON.parse(readFileSync(new URL('words.json',import.meta.url),'utf8'));
+    const languages=Object.keys(words);
+    assert.equal(languages.length,29);
+    assert(languages.every(s=>/^[a-z]{2,3}(?:-Han[st])?$/.test(s)));
+    rows=languages.map(language=>[390,844,language]);
+  }
+  for(const z of ['tech','codes'])for(const row of rows)await check(z,...row);
   writeFileSync(out,JSON.stringify(data,null,2)+'\n',{flag:'wx'});
 }finally{await browser.close()}
