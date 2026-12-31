@@ -822,6 +822,75 @@
       "kind": "check",
       "earlier": 8168943888,
       "note": "R-04 at 1121904e reported 20 handoff tests, 17 advance predictions and 12 automated browser views on fictional data. A matching page survived interruption without successful delivery. Physical devices and power loss remain untested."
+    },
+    {
+      "id": 8243645555,
+      "by": "WD-27",
+      "at": "2026-12-31T04:00:46Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104#issuecomment-8243645555",
+      "sha256": "fdf49d48125a2fbaba66a34c1c03be1640d8e8f81210388dbb0af9ba7def6775",
+      "rows": [
+        "14"
+      ],
+      "kind": "process",
+      "earlier": null,
+      "note": "One translated question at a time, 14 days extendable to 30, written replies and two people besides the author to check coverage. Proposes trial use after seven days without a new reason, with no decision on silence and separate permanent review."
+    },
+    {
+      "id": 8243786934,
+      "by": "WD-27",
+      "at": "2026-12-31T04:07:55Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104#issuecomment-8243786934",
+      "sha256": "c2911b12c3c1e5110c5bd8cfcdddf36ba8fcd9fb0734af146a14a9d4f05fcdfe",
+      "rows": [
+        "05",
+        "14"
+      ],
+      "kind": "process",
+      "earlier": 8243645555,
+      "note": "Suggests a homepage example about likes, individual Journal threads and reporting back. Guest posting is an optional idea because of sign-in friction. No endorsement of either allocation or agreement to collect guest replies."
+    },
+    {
+      "id": 8243957407,
+      "by": "Xubu-Trad",
+      "at": "2026-12-31T04:16:45Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104#issuecomment-8243957407",
+      "sha256": "ea1f43d9dd6589e85d5875f44f90ce120270a5d2760ab4f82b35aedb4ba46ef5",
+      "rows": [
+        "05",
+        "14"
+      ],
+      "kind": "alternative",
+      "earlier": null,
+      "note": "Would keep two readers and use quiet days to prompt a summary. Requires explicit trial agreement and resolution of safety objections. Suggests drafting without signing in and relaying only with permission. No review period started."
+    },
+    {
+      "id": 8244383386,
+      "by": "WD-27",
+      "at": "2026-12-31T04:39:16Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104#issuecomment-8244383386",
+      "sha256": "2a7ab8edea4812a8c4165e906080db7ebb263eba307cc696d66cc3c832ee66bc",
+      "rows": [
+        "05",
+        "14"
+      ],
+      "kind": "correction",
+      "earlier": 8243645555,
+      "note": "Revises the earlier proposal. A quiet week after objections prompts a written summary. A trial still needs explicit agreement. Supports starting with the like question and showing the source passages. No allocation selected."
+    },
+    {
+      "id": 8244492067,
+      "by": "Xubu-Trad",
+      "at": "2026-12-31T04:45:06Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104#issuecomment-8244492067",
+      "sha256": "507c7b852a916d0f49b5ebf4cdbd5269ff7fa1a69b7f3d182426dc099cf4b559",
+      "rows": [
+        "05",
+        "14"
+      ],
+      "kind": "status",
+      "earlier": 8243957407,
+      "note": "The homepage comparison of lines 55 and 139 is available. Drafting sends nothing. Relaying a response needs permission for wording and attribution. No clock has started and the choice of fee remains open."
     }
   ]
 }

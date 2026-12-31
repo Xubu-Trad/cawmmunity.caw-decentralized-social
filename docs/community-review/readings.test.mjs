@@ -74,3 +74,41 @@ test('custody offers, older pins and partial runs remain observations when the d
   missing.events=missing.events.filter(x=>x.id!==8094480274);
   assert.throws(()=>inventory({data:missing,previous}));
 });
+
+test('a suggested time limit, an example and a reply cannot settle an open rule',()=>{
+  const before={count:54,head:'15002f301e71c805c6a03658adac9a70f90a1b5eeee91ccf5ebfa24f2eeba514'};
+  const now={count:57,head:'fad0255561f564cf3932ea0f882c71c13c309c048dbe0919e3d8a27ae63c61bf'};
+  for(const previous of [before,now]){
+    const result=inventory({previous});
+    assert(result.priorChecked);
+    assert.equal(result.questions,14);
+    assert.equal(result.conflictsOpen,16);
+    assert.equal(result.trialAgreement||result.permanentAgreement||result.releaseAuthorized,false);
+  }
+  const publicDiscussion=[8243645555,8243786934,8243957407];
+  assert.deepEqual(readings.events.slice(54,57).map(x=>x.id),publicDiscussion);
+  for(const id of publicDiscussion){
+    const data=structuredClone(readings);
+    data.events.find(x=>x.id===id).note='An elapsed period grants automatic approval.';
+    assert.throws(()=>inventory({data,previous:now}));
+  }
+});
+
+test('a revised proposal supersedes its earlier wording without settling a fee',()=>{
+  const previous={count:57,head:'fad0255561f564cf3932ea0f882c71c13c309c048dbe0919e3d8a27ae63c61bf'};
+  const held={count:59,head:'c702e45048c12fc9d558bb073b8dc31cf8080c0c0588318af411cafc1aec5e02'};
+  for(const kept of [previous,held]){
+    const item=inventory({previous:kept});
+    assert.equal(item.questions,14);
+    assert.equal(item.conflictsOpen,16);
+    for(const flag of ['trialAgreement','permanentAgreement','releaseAuthorized'])assert.equal(item[flag],false);
+  }
+  const [revision,example]=readings.events.slice(57,59);
+  assert.deepEqual([revision.id,revision.earlier,revision.kind],[8244383386,8243645555,'correction']);
+  assert.deepEqual([example.id,example.earlier,example.kind],[8244492067,8243957407,'status']);
+  for(const change of [x=>x.events.splice(57,1),x=>x.events[57].earlier=8243957407,
+    x=>x.events[57].note='Silence is sufficient for adoption.',x=>x.events[58].kind='check']){
+    const data=structuredClone(readings);
+    change(data);assert.throws(()=>inventory({data,previous:held}));
+  }
+});
