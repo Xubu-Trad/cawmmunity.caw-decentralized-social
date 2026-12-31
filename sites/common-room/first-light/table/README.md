@@ -54,3 +54,19 @@ Use `CAW_BROWSER` for the first executable and `CAW_SECOND_BROWSER` for the seco
 The first mixed run reached showdown but the test expected the internal UI label `turn`. The renderer uses `fourth` to distinguish that card from a player's turn. The test now maps that UI label to the poker street, and still checks the exact eight actions. The application and the release did not change.
 
 Both directions passed locally on 31 December using Firefox 146.0.1 and Linux WebKit 26.0 against the build at [ed91c06fcc](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/ed91c06fcc8ea7e60478434912baf625d6ccee86/sites/common-room/first-light/table). See [aggregate results](checks.json). These sessions used no production accounts. A phone viewport in WebKit does not establish how a physical iPhone behaves.
+
+### Leaving a shared screen
+
+Use the same isolated server and two fictional members. The optional last argument picks the player who signs out. Reversing the browsers also puts each engine at each screen size.
+
+```sh
+for seat in exit-phone exit-desktop
+do
+  node browser.mjs "$NEW_PAIR" "$OUT/firefox-$seat" members firefox webkit "$seat"
+  node browser.mjs "$NEW_PAIR" "$OUT/webkit-$seat" members webkit firefox "$seat"
+done
+```
+
+One player sends a message, enters an unsent draft, closes the panel and signs out of the Journal. Navigate back, then reload. Both visits must show a guest with a sign-in prompt for member play. Check that cards, chat, seat code and the draft do not appear. Neither message should occur in the page text, local storage or session storage on that guest screen. The signed-out browser must make no further POST requests during these visits. The other player can reopen the game and see the sent message. The draft stays off their screen. Leaving the table should return them to the welcome screen with no chat or seat code.
+
+All four local cases passed on 31 December 2026. An earlier check expected the invitation screen after leaving voluntarily. The player who leaves returns to the welcome screen. The check now asserts that destination. No shipped code changed. This exercise uses the local sign-in fixture. It cannot verify a hosting provider’s sign-out, retention, a real second account or the browser history on every device. Signing out of the Journal and ending a table are different actions. Choose **Leave table** to end the room for both players.

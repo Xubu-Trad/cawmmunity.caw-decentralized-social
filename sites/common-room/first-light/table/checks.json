@@ -73,5 +73,55 @@
       "quickMatch": true,
       "unread": true
     }
+  ],
+  "signOut": [
+    {
+      "desktop": "firefox",
+      "phoneViewport": "webkit",
+      "fictional": true,
+      "signedOut": "phone",
+      "backGuest": true,
+      "reloadGuest": true,
+      "chatDraftCleared": true,
+      "noMessageOnGuest": true,
+      "postsAfterExit": 0,
+      "otherSeatReopened": true
+    },
+    {
+      "desktop": "webkit",
+      "phoneViewport": "firefox",
+      "fictional": true,
+      "signedOut": "phone",
+      "backGuest": true,
+      "reloadGuest": true,
+      "chatDraftCleared": true,
+      "noMessageOnGuest": true,
+      "postsAfterExit": 0,
+      "otherSeatReopened": true
+    },
+    {
+      "desktop": "firefox",
+      "phoneViewport": "webkit",
+      "fictional": true,
+      "signedOut": "desktop",
+      "backGuest": true,
+      "reloadGuest": true,
+      "chatDraftCleared": true,
+      "noMessageOnGuest": true,
+      "postsAfterExit": 0,
+      "otherSeatReopened": true
+    },
+    {
+      "desktop": "webkit",
+      "phoneViewport": "firefox",
+      "fictional": true,
+      "signedOut": "desktop",
+      "backGuest": true,
+      "reloadGuest": true,
+      "chatDraftCleared": true,
+      "noMessageOnGuest": true,
+      "postsAfterExit": 0,
+      "otherSeatReopened": true
+    }
   ]
 }

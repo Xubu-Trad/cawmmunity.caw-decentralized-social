@@ -7,13 +7,15 @@ import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
-const [pair,folder,mode,engine='chromium',partner]=process.argv.slice(2);
+const [pair,folder,mode,engine='chromium',partner,scenario,...extra]=process.argv.slice(2);
 const local=mode!=='public';
 assert(['local','public','members','looks','langs','small'].includes(mode));
 const supported=['chromium','firefox','webkit'];
 assert(supported.includes(engine));
 if(partner)assert(mode==='members'&&supported.includes(partner)&&partner!==engine,
   'second engine only for fictional members on loopback');
+assert.equal(extra.length,0);
+if(scenario!==undefined)assert(mode==='members'&&partner&&['exit-desktop','exit-phone'].includes(scenario));
 const build=JSON.parse(readFileSync(join(pair,'build.json')));
 const lib=createRequire(import.meta.url)(process.env.CAW_PLAYWRIGHT||'playwright');
 const browser=await lib[engine].launch({headless:true,executablePath:process.env.CAW_BROWSER||undefined,
@@ -221,6 +223,63 @@ async function members(){
   }finally{await a.done();await b.done()}
 }
 
+async function sessionExit(phone){
+  assert(local&&mode==='members'&&origin.startsWith('http://127.0.0.1:'));
+  const a=await load(1380,940,'en','vale','nightferry'),b=await load(390,844,'ja','king','willowink');
+  const [x,y]=phone?[b.p,a.p]:[a.p,b.p];
+  const spoken='Evening by the fire 012',draft='Unsent at this seat 731';
+  let publicOnly=false,afterLogout=0;
+  x.on('request',r=>{if(publicOnly&&r.method()==='POST')afterLogout++});
+  const expectGuest=async p=>{
+    assert.ok(p.url().includes('#journal'),'Back must return to Journal');
+    assert.equal(new URL(p.url()).origin,origin);
+    await p.locator('.door-bar[data-member=guest]').waitFor();
+    assert.equal(await p.locator(desk).count(),0);
+    assert.equal(await p.locator('.door-bar[data-member=member]').count(),0);
+    await open(p);
+    await act(p,'together');
+    await p.locator(desk+'[data-screen="join"] a[href^="/signin-with-chatgpt"]').first().waitFor();
+    assert.equal(await p.locator('.lt-token,.lt-card,.lt-input,.lt-log,.lt-back').count(),0);
+    assert.equal(await p.evaluate(([a,b])=>{
+      const exposed=JSON.stringify([localStorage,sessionStorage,document.body.textContent]);
+      return exposed.includes(a)||exposed.includes(b);
+    },[spoken,draft]),false);
+    await act(p,'close');await p.locator(desk).waitFor({state:'detached'});
+  };
+  try{
+    await open(x);await act(x,'together');await act(x,'find');
+    await x.locator(desk+'[data-screen=waiting]').waitFor();
+    await open(y);await act(y,'together');await act(y,'find');
+    for(const p of [x,y])await p.locator(desk+'[data-screen=live]').waitFor();
+    await act(b.p,'chat');
+    await x.locator('.lt-input').fill(spoken);await act(x,'send');
+    await y.locator('.lt-other .lt-text').first().waitFor();
+    assert.equal(await y.locator('.lt-other .lt-text').first().textContent(),spoken);
+    await x.locator('.lt-input').fill(draft);
+    assert.equal(await x.locator('.lt-input').inputValue(),draft);
+    await act(x,'close');await x.locator(desk).waitFor({state:'detached'});
+    await x.locator('.door-bar a[href^="/signout-with-chatgpt"]').first().click();
+    await x.waitForURL(origin+'/');
+    publicOnly=true;
+    await x.goBack({waitUntil:'domcontentloaded'});
+    await expectGuest(x);
+    await x.reload({waitUntil:'domcontentloaded'});
+    await expectGuest(x);
+    assert.equal(afterLogout,0);
+    assert.equal(await y.locator(desk+'[data-screen=live]').count(),1);
+    await act(y,'close');await y.locator(desk).waitFor({state:'detached'});
+    await y.locator('.reader-tabs a[data-caw-table-launch]').first().click();
+    await y.locator(desk+'[data-screen=live]').waitFor();
+    if(!phone)await act(y,'chat');
+    assert.equal(await y.locator('.lt-other .lt-text').first().textContent(),spoken);
+    assert.equal(await y.locator('.lt-input').inputValue(),'');
+    await act(y,'leave');await act(y,'end');
+    await y.locator(desk+'[data-screen=welcome]').waitFor();
+    assert.equal(await y.locator('.lt-log,.lt-input,.lt-token').count(),0);
+    run.rows.push({fictional:true,signedOut:phone?'phone':'desktop',backGuest:true,reloadGuest:true,chatDraftCleared:true,noMessageOnGuest:true,
+      postsAfterExit:afterLogout,otherSeatReopened:true});save();
+  }finally{await a.done();await b.done()}
+}
 const illustrated=["vale","xubu","shiba","eileen","ryoshi","cipher","gilgamesh","king","enkidu","dream","hunter","punk","herring","arcade","rail","orbit","tide","roseglass","northlight"];
 const labels=JSON.parse(readFileSync(new URL('lang.json',import.meta.url)));
 async function visual(w,h,lang,theme,plain=''){
@@ -306,7 +365,8 @@ try{
         ...(partner==='chromium'?{args:['--no-first-run','--disable-background-networking']}:{})});
       run.partner=partner;run.partnerBrowser=second.version();
     }
-    await members();
+    if(scenario)await sessionExit(scenario==='exit-phone');
+    else await members();
   }
   else if(['looks','langs','small'].includes(mode))await matrix();
   else{
