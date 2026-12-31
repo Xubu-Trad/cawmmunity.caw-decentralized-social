@@ -49,10 +49,13 @@ export async function publicExecution(get=read,time=clock){
 // Request all four roots from the same service that furnished that
 // route's data. No private note, earlier receipt or chosen row is read.
 export function lookupRoots(packet){
-  const slot=Number(packet.update.data.finalized_header.beacon.slot);
+  return rootPositions(Number(packet.update.data.finalized_header.beacon.slot),packet.proof);
+}
+
+export function rootPositions(slot,proof){
   const positions=keys(slot),values=new Map();
-  assert.equal(packet.proof.storageProof.length,8);
-  for(const item of packet.proof.storageProof){
+  assert.equal(proof.storageProof.length,8);
+  for(const item of proof.storageProof){
     for(const word of [item.key,item.value])assert(typeof word==='string'&&/^0x[0-9a-f]{1,64}$/.test(word));
     const key=BigInt(item.key);
     assert(!values.has(key));

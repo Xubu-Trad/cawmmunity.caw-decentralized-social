@@ -30,3 +30,22 @@ node origin/first-evidence/replay.mjs result
 ```
 
 The first command checks the four pinned files and recomputes the execution hash. Expect `HISTORICAL_INPUTS_ONLY` and `proofAccepted: false`. The second deliberately exits 2. No historical replay can prove the original timestamp or supply a missing observation. The [offline reader](../FIRST-USE.md) is a separate research path.
+
+## What the later records show
+
+The [stop was recorded](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/527b67a46d1d49d22a1dc52f03f813b670440e96) separately. Two later checks leave it in effect.
+
+1. From 23:34:05 to 23:34:14 UTC a [public history query](../first-history.mjs) used the saved execution hash. Both readers reopened the [four parent lookups](historical.json) from the state of block 12,451,924. The second matched the earlier beacon reading at slot 11,918,720. Lookup four, at 11,918,656, referred to a header at 11,918,655. The timestamp for a child can point to a parent before the requested slot. A header must establish that a slot was occupied. This finding cannot identify the failed HTTP response.
+2. From 23:36:36 to 23:36:59 UTC a [different comparison](../later-sample.mjs) recorded a later signed state at slot 11,918,816. The [first route](publicnode-later.json) and [second route](lodestar-later.json) supplied signatures at 11,918,882 and 11,918,881 with 441 and 454 participants out of 512. The [reader](../first-cross.mjs) rechecks a retained local observation at 11,918,368 through two previous committee changes. From that earlier trust assumption, both JavaScript and Go checked the signed update and the linked parent execution block 12,451,951. They verified the saved block and its immediate child from two authenticated block hashes, their headers and their parent link. The three overlapping parent lookups agree.
+
+The [parent-root history](https://eips.ethereum.org/EIPS/eip-4788) and the [execution block history](https://eips.ethereum.org/EIPS/eip-2935) answer different questions. The former ties the earlier beacon reading to the saved execution state. The latter places that execution block in a later chain under the retained starting assumption. Neither authenticates the initial source or the time of the observation. A [recent trusted starting point](https://ethereum.org/developers/docs/consensus-mechanisms/pos/weak-subjectivity/) is still required. Two implementations on this machine count as one operator.
+
+After the same offline preparation, from the corroborate folder, run
+
+```sh
+node origin/first-archive.mjs
+node origin/first-cross.mjs
+node --test --test-concurrency=1 origin/first-use.test.mjs origin/first-cross.test.mjs
+```
+
+Expect `HISTORICAL_LINK_ONLY`, then `POST_CUTOFF_SIGNED_HISTORY_ONLY`, and 22 passing tests. Both reports retain `originalOutcome: INCOMPLETE`, zero external confirmations and no release authority. Tests cover disagreement, missing records, wrong clock order, proof substitution and a different committee. No online refresh, saved trust change, wallet, participant file or operator contact is part of this replay.

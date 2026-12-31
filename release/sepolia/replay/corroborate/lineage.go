@@ -598,6 +598,34 @@ func (in epochHistory) check() []epochRow {
 	return in.Proof.rows(h, tip)
 }
 
+// Paired execution history under a later, already verified finalized hash.
+// Derived from the public block heights. No selected name or receipt input.
+type observedExecution struct {
+	FinalHash common.Hash
+	Final     json.RawMessage
+	Earlier   json.RawMessage
+	Next      json.RawMessage
+	Height    uint64
+	Proof     epochProof
+}
+
+func (in observedExecution) check() []common.Hash {
+	tip := executionHeader(in.Final, in.FinalHash)
+	last, n := tip.Number.Uint64(), in.Height
+	need(n > 0 && n < last && last-n > 1 && last-n <= interval)
+	p := in.Proof
+	stack := p.historyProof.words(tip.Root, blockStore, blockCode, n%interval, (n+1)%interval)
+	var a types.StateAccount
+	need(rlp.DecodeBytes(leaf(tip.Root, blockStore[:], p.AccountProof), &a) == nil)
+	need(p.Nonce != nil && a.Nonce == uint64(*p.Nonce))
+	need(p.Balance != nil && a.Balance != nil && a.Balance.ToBig().Cmp(p.Balance.ToInt()) == 0)
+	earlier := executionHeader(in.Earlier, stack[0])
+	next := executionHeader(in.Next, stack[1])
+	need(earlier.Number.Uint64() == n && next.Number.Uint64() == n+1)
+	need(earlier.Time < next.Time && next.Time < tip.Time && next.ParentHash == stack[0])
+	return stack[:]
+}
+
 // Derive the lookup positions from the execution header alone. This
 // entry point has no field for a beacon root, bootstrap or committee.
 // The caller must already have authenticated a finalized execution hash.
@@ -668,6 +696,13 @@ func main() {
 	b, err := io.ReadAll(io.LimitReader(os.Stdin, limit+1))
 	need(err == nil && len(b) <= limit)
 	dec := json.NewDecoder(bytes.NewReader(b))
+	if len(os.Args) == 2 && os.Args[1] == "--observed-execution" {
+		var in observedExecution
+		dec.DisallowUnknownFields()
+		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)
+		need(json.NewEncoder(os.Stdout).Encode(in.check()) == nil)
+		return
+	}
 	if len(os.Args) == 2 && os.Args[1] == "--execution-parents" {
 		var in executionRows
 		dec.DisallowUnknownFields()
