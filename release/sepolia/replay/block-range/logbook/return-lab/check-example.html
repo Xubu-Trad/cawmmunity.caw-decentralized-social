@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; script-src 'sha256-6Fhv024lcV5+NsnUJJw3sUu24jjpXXl2o9xraMc0Bgo='; style-src 'sha256-F4qGFfEy1TeDXmPvnmyCTf7zoX6JXZ/SxUVz0ub58h0='">
+<title>Check the example · Community.CAW</title>
+<style>:root {
+  color-scheme:dark;
+  --lit:#8cffa9;
+  --dim:#b8c9c4;
+  --rule:#285244;
+  --ink:#f5f4ee;
+  font:normal 105%/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:#060c10;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;min-height:100svh;
+  padding:clamp(14px,4vw,48px);
+  background:radial-gradient(ellipse at 34% 0%,#0d2723,transparent 70%) no-repeat;
+  overflow-wrap:anywhere;
+}
+main{width:min(100%,760px);margin:auto}
+header,section,.line,.stamp,footer{display:flex;align-items:center;gap:12px}
+header,.line{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid var(--rule)}
+svg{width:32px;flex:none}
+.stamp{line-height:1.12;font-weight:700;letter-spacing:.1em;font-size:.8rem}
+.stamp small{display:block;font-size:.72rem;font-weight:500;color:var(--dim);margin-top:4px;letter-spacing:.055em}
+button{min-height:46px;min-width:48px;font:inherit;font-weight:650;border-radius:7px;
+  border:1px solid #549373;padding:8px 16px;background:#0e211c;color:var(--lit);cursor:pointer}
+button:hover{border-color:var(--lit);background:#123326}
+button:focus-visible,summary:focus-visible{outline:3px solid #f9d88d;outline-offset:4px}
+.kicker{display:block;margin:clamp(24px,6vh,52px) 0 10px;color:var(--lit);
+  font-size:.75rem;font-weight:650;text-transform:uppercase;letter-spacing:.12em}
+h1{font:normal clamp(2.1rem,6vw,3.25rem)/1.1 Georgia,"Yu Mincho",serif;margin:0;letter-spacing:-.025em}
+p{color:var(--dim);margin:12px 0 0}
+#intro{max-width:60ch}
+article{margin:26px 0 22px;background:linear-gradient(110deg,#0e241e,#091414);
+  border:1px solid #4fd780;box-shadow:0 0 26px #39ff7712,0 18px 36px #0003;border-radius:12px;
+  padding:clamp(15px,4vw,30px)}
+.line{flex-wrap:wrap;gap:14px}
+.line span{color:var(--dim);font-size:.89rem}
+#choose{background:var(--lit);color:#06140f;font-size:1rem;padding:11px 23px;border-color:var(--lit)}
+#choose:hover{background:#c7ffd8}
+#reset{font-size:.9rem;padding:6px 12px}
+section{align-items:flex-start;margin-top:22px;padding:18px;background:#050d10a8;border:1px solid var(--rule);border-radius:8px}
+#signal{width:10px;height:10px;flex:none;border:1px solid var(--dim);border-radius:50%;margin-top:.5em}
+[data-state=match] #signal{border-color:var(--lit);background:var(--lit);box-shadow:0 0 12px #5fff9199}
+[data-state=match] strong{color:var(--lit)}
+[data-state=mismatch] strong,[data-state=error] strong{color:#ffd08c}
+[data-state=mismatch] #signal,[data-state=error] #signal{border-color:#ffd08c;background:#ffd08c}
+#result p{margin:4px 0 0;font-size:.94rem}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;border-top:1px solid var(--rule);padding:15px 0 0;margin:18px 0 0}
+dl[hidden],button[hidden]{display:none}
+dt{font-size:.82rem;color:var(--dim)}
+dd{font-variant-numeric:tabular-nums;margin:0;font-size:1.14rem;font-weight:600}
+h2{margin:0;font-weight:600;font-size:1.06rem}
+aside p{margin:6px 0 16px;font-size:.96rem}
+details,footer{border-top:1px solid var(--rule);padding:12px 0}
+summary{cursor:pointer;min-height:44px;color:var(--lit);padding-block:8px}
+code{font-size:.85rem;overflow-wrap:anywhere;user-select:all}
+footer{font-size:.8rem;color:var(--dim)}
+:lang(ja) h1{font-size:clamp(1.65rem,5vw,2.6rem);line-height:1.32;letter-spacing:0}
+@media(max-width:520px){
+  :root{font-size:100%}
+  article{margin:20px 0}
+  #choose{width:100%}
+  section{padding:12px;gap:9px;margin-top:16px}
+  .stamp{letter-spacing:.06em;gap:8px}
+  #language{padding:6px 12px}
+  .line{gap:9px}
+}
+@media(forced-colors:active){button,section,article{border-color:ButtonText}}</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="stamp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-595 -595 1190 1190" aria-hidden="true" fill="#77ffa1"><circle r="552" fill="none" stroke="#77ffa1" stroke-width="45"/><path id="mark" d="M-360 -304L-141 -284Q-80 -280 -40 -329L-69 -442Q0 -452 69 -442L40 -329Q80 -280 141 -284L360 -304L242 -141L152 -132Q94 -126 43 -164L0 -62L-43 -164Q-94 -126 -152 -132L-242 -141Z"/><use href="#mark" transform="rotate(120)"/><use href="#mark" transform="rotate(240)"/></svg><div>COMMUNITY.CAW<small data-copy="brand">Offline Journal</small></div></div>
+    <button type="button" id="language" lang="ja">日本語</button>
+  </header>
+  <span class="kicker" data-copy="label">Fictional records only</span>
+  <h1 data-copy="title">Check the example</h1>
+  <p id="intro" data-copy="intro">Choose only the published fictional sample. Keep real archives private.</p>
+  <article>
+    <noscript>JavaScript is off. No check has been made. 照合は行われていません。</noscript>
+    <div class="line">
+      <input type="file" accept=".html,text/html" id="sample" hidden>
+      <button id="choose" type="button" data-copy="choose" aria-describedby="intro" disabled>Choose sample file</button>
+      <span data-copy="local">Offline · No upload</span>
+      <button id="reset" type="button" data-copy="reset" hidden>Clear</button>
+    </div>
+    <section id="result" role="status" aria-live="polite" aria-atomic="true">
+      <span id="signal" aria-hidden="true"></span>
+      <div><strong id="signal-title">Waiting for a file</strong><p id="message"></p></div>
+    </section>
+    <dl id="totals" hidden>
+      <div><dt data-copy="credit">Available · test CAW</dt><dd id="credit"></dd></div>
+      <div><dt data-copy="stake">Staked · test CAW</dt><dd id="stake"></dd></div>
+      <div><dt data-copy="posts">Posts</dt><dd id="posts"></dd></div>
+      <div><dt data-copy="changes">Transfers</dt><dd id="changes"></dd></div>
+    </dl>
+  </article>
+  <aside>
+    <h2 data-copy="boundary">Did the original save finish?</h2>
+    <p data-copy="note">A complete file can survive an interrupted save. The original result is unknown.</p>
+  </aside>
+  <details>
+    <summary data-copy="details">Which example does this check?</summary>
+    <span data-copy="size">The public sample has 57,308 bytes. Its SHA-256 fingerprint is</span>
+    <code id="digest">c1fa441fa29373e51477f590bd64e13d84ed5e8311e2efae39a9eeb804aee65b</code>
+  </details>
+  <footer data-copy="foot">A file check cannot prove independent recovery.</footer>
+</main>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const language={
+  en:{
+    title:'Check the example',brand:'Offline Journal',label:'Fictional records only',
+    intro:'Choose the sample Journal saved by the recovery test. This page compares its contents on this device. Keep personal files and real archives out of this check.',
+    choose:'Choose sample file',reset:'Clear',local:'Offline · No upload',
+    idle:['Waiting for a file','Choose read.html or example.html from the fictional test.'],
+    busy:['Checking the file…','Reading the contents on this device.'],
+    match:['Exact match','The file you selected matches the published example. The figures below come from this copy.'],
+    mismatch:['Stop here','This file differs from the example or is incomplete. Leave it as it is.'],
+    error:['Check unavailable','The file could not be read or this browser cannot check it offline. Leave it unopened.'],
+    credit:'Available · test CAW',stake:'Staked · test CAW',posts:'Posts',changes:'Transfers',
+    boundary:'Did the original save finish?',
+    note:'Even a perfect copy can remain after a save stops early. Only a successful finish reported by the original command confirms that run. If you missed it, keep that run unconfirmed.',
+    details:'Which example does this check?',
+    size:'The public sample from 29 December 2026 has 57,308 bytes. Its SHA-256 fingerprint is',
+    foot:'This sample says nothing about who held the archive or whether a live account can be recovered.'
+  },
+  ja:{
+    title:'サンプルを確認する',brand:'オフライン日誌',label:'架空のデータ専用',
+    intro:'復元テストで保存したサンプルの日誌を選んでください。この端末内で内容を照合します。個人のファイルや実際のアーカイブは選ばないでください。',
+    choose:'サンプルを選択',reset:'クリア',local:'オフライン・外部送信なし',
+    idle:['ファイルを選んでください','架空のテストで作成した read.html または example.html を選びます。'],
+    busy:['照合中…','この端末でファイルを読み込んでいます。'],
+    match:['内容が一致しました','選んだファイルは公開サンプルと一致します。下の数値はこのファイルから読み取りました。'],
+    mismatch:['ここで中止してください','内容がサンプルと異なるか、ファイルが不完全です。ファイルはそのまま残してください。'],
+    error:['確認できません','ファイルを読み取れないか、このブラウザーではオフラインで照合できません。開かずに保管してください。'],
+    credit:'利用可能なテストCAW',stake:'ステーク中のテストCAW',posts:'投稿数',changes:'譲渡回数',
+    boundary:'最初の保存は完了しましたか？',
+    note:'保存処理が途中で止まっても、完全なコピーが残ることがあります。その実行の完了を確認できるのは、元のコマンドが正常終了を報告した場合だけです。報告を確認できなければ、未確認として扱ってください。',
+    details:'照合するサンプルについて',
+    size:'2026年12月29日に公開されたサンプルは57,308バイトです。SHA-256ハッシュ値は以下の通りです。',
+    foot:'この確認だけでは、誰がアーカイブを保管していたか、実際のアカウントを復元できるかは分かりません。'
+  }
+};
+let lang='en',statusKey='idle',version=0;
+const ids=['credit','stake','posts','changes'];
+function render(){
+  const t=language[lang];
+  document.documentElement.lang=lang;
+  document.title=t.title+' · Community.CAW';
+  $('language').textContent=lang==='en'?'日本語':'English';
+  $('language').lang=lang==='en'?'ja':'en';
+  for(const el of document.querySelectorAll('[data-copy]'))el.textContent=t[el.dataset.copy];
+  $('result').dataset.state=statusKey;
+  $('signal-title').textContent=t[statusKey][0];
+  $('message').textContent=t[statusKey][1];
+  $('totals').hidden=statusKey!=='match';
+  $('reset').hidden=statusKey==='idle';
+}
+function clear(){
+  version++;
+  $('sample').value='';
+  for(const id of ids)$(id).textContent='';
+  statusKey='idle';
+  render();
+}
+$('language').addEventListener('click',()=>{lang=lang==='en'?'ja':'en';render()});
+$('reset').addEventListener('click',()=>{clear();$('choose').focus()});
+$('choose').addEventListener('click',()=>{clear();$('sample').click()});
+$('sample').addEventListener('change',async event=>{
+  const files=event.target.files;
+  const file=files.length===1?files[0]:null;
+  clear();
+  if(!file)return;
+  const request=version;
+  statusKey='busy';
+  render();
+  try{
+    if(file.size!==57308){statusKey='mismatch';return}
+    const data=await file.arrayBuffer();
+    const hash=await crypto.subtle.digest('SHA-256',data);
+    if(request!==version)return;
+    const hex=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');
+    if(data.byteLength!==57308||hex!=='c1fa441fa29373e51477f590bd64e13d84ed5e8311e2efae39a9eeb804aee65b'){statusKey='mismatch';return}
+    // Only the exact public example reaches the decoder. No file is run,
+    // rendered as HTML, stored or used as a URL, even after it matches.
+    const html=new TextDecoder('utf-8',{fatal:true}).decode(data);
+    const section=/<template id="view">([A-Za-z0-9+/=]+)<\/template>/.exec(html);
+    const bytes=Uint8Array.from(atob(section[1]),c=>c.charCodeAt(0));
+    const value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+    const format=n=>(BigInt(n)/1000000000000000000n).toLocaleString('en-US');
+    const values=[format(value.credit),format(value.stake),value.posts.length,value.changes.length];
+    for(const [i,id] of ids.entries())$(id).textContent=String(values[i]);
+    statusKey='match';
+  }catch{
+    if(request===version)statusKey='error';
+  }finally{
+    if(request===version)render();
+  }
+});
+$('choose').disabled=false;
+window.addEventListener('pagehide',clear);
+window.addEventListener('pageshow',clear);
+clear();</script>
+</body>
+</html>

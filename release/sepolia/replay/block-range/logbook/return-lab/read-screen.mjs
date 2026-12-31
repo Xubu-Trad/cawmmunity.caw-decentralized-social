@@ -18,25 +18,45 @@ assert.equal(createHash('sha256').update(bytes).digest('hex'),expected);
 const original=JSON.parse(Buffer.from(/<template id="view">([A-Za-z0-9+/=]+)<\/template>/.exec(bytes.toString('utf8'))[1],'base64'));
 assert.equal(original.posts.length,2);
 assert.equal(original.changes.length,2);
-const url=pathToFileURL(leaf).href;
+// Extract only the public JPEG literal. Never evaluate a source file or
+// construct an image URL from the contents of a recovered post.
+const fixture=readFileSync(new URL('../photo-example.mjs',import.meta.url),'utf8');
+const jpeg=Buffer.from(/^export const sampleJPEG=Buffer\.from\('([A-Za-z0-9+/=]+)','base64'\);/m.exec(fixture)[1],'base64');
+const jpegHash=createHash('sha256').update(jpeg).digest('hex');
+const matching=original.posts.filter(x=>x.photo===jpegHash);
+assert.equal(matching.length,1);
+const attachment=matching[0].sequence;
+const different=original.posts.find(x=>x.photo&&x.photo!==jpegHash).sequence;
+const mode=process.env.CAW_SCREEN_MODE??'file';
+assert(['file','route'].includes(mode));
+const url=mode==='file'?pathToFileURL(leaf).href:'http://127.0.0.1/fictional';
 const pw=createRequire(import.meta.url)(process.env.CAW_PLAYWRIGHT||'playwright');
 if(reportDir)mkdirSync(reportDir,{mode:0o700});
-const browser=await pw[engine].launch({headless:true,executablePath:process.env.CAW_BROWSER||undefined});
-const report={engine,version:browser.version(),example:expected,screens:[],physicalDevice:false,
+const browser=await pw[engine].launch({headless:true,...(engine==='chromium'?{chromiumSandbox:true}:{}),executablePath:process.env.CAW_BROWSER||undefined});
+const report={engine,mode,version:browser.version(),example:expected,screens:[],physicalDevice:false,
   sourceAuthenticated:false,independentCustody:false,release:false};
 
 const fit=p=>p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1);
 const amount=x=>{assert.equal(BigInt(x)%10n**18n,0n);return (BigInt(x)/10n**18n).toLocaleString('en-US')};
 async function check(width,height){
   const ctx=await browser.newContext({viewport:{width,height},hasTouch:width<=820,
-    deviceScaleFactor:1,serviceWorkers:'block',acceptDownloads:false,reducedMotion:'reduce',locale:'en-US'});
+    deviceScaleFactor:1,offline:mode==='file',serviceWorkers:'block',acceptDownloads:false,reducedMotion:'reduce',locale:'en-US'});
   const p=await ctx.newPage();
-  p.setDefaultTimeout(9000);
-  let attempts=0,errors=0,step='local file';
+  p.setDefaultTimeout(16000);
+  let attempts=0,localImages=0,errors=0,step='local file';
   p.on('pageerror',()=>errors++);
   p.on('websocket',()=>attempts++);
   await ctx.route('**/*',r=>{
-    if(r.request().url()===url&&r.request().method()==='GET')return r.continue();
+    if(r.request().url()===url&&r.request().method()==='GET'&&r.request().isNavigationRequest())
+      return mode==='file'?r.continue():r.fulfill({body:bytes,contentType:'text/html; charset=utf-8'});
+    // WPE WebKit also reports the local JPEG's blob URL to the router.
+    // Only same-origin, non-navigation image reads may use that path.
+    const q=r.request(),u=new URL(q.url());
+    if(u.protocol==='blob:'&&u.origin===new URL(url).origin&&q.method()==='GET'&&
+       !q.isNavigationRequest()&&q.resourceType()==='image'){
+      localImages++;
+      return r.continue();
+    }
     attempts++;
     return r.abort();
   });
@@ -49,7 +69,10 @@ async function check(width,height){
     step='credit and actual holder';
     assert.deepEqual(await loc('#record .balances dd').allTextContents(),[amount(original.credit),amount(original.stake)]);
     assert.equal(await loc('#record .wallet bdi').first().textContent(),original.owner);
-    assert.equal(await loc('#list article').count(),2);
+    const shownPosts=await loc('#list article').count();
+    assert.equal(shownPosts,original.posts.length);
+    const missingImages=await loc('#list .media [role=status]').filter({hasText:'absent'}).count();
+    assert.equal(missingImages,original.posts.length);
     const posts=async()=>{
       for(const row of original.posts){
         const card=loc('#card-'+row.sequence);
@@ -67,6 +90,28 @@ async function check(width,height){
     await loc('#jpeg-3').setInputFiles({name:'incorrect.jpg',mimeType:'image/jpeg',buffer:Buffer.from('not a picture')});
     await p.waitForFunction(()=>document.querySelector('#card-3 .media [role=status]').textContent.includes('refused'));
     await posts();
+    step='correct JPEG on another post';
+    const present={name:'fixture.jpg',mimeType:'image/jpeg',buffer:jpeg};
+    const panel=n=>loc('#card-'+n+' .media');
+    await loc('#jpeg-'+different).setInputFiles(present);
+    await panel(different).getByText('Image refused.',{exact:false}).waitFor();
+    await posts();
+    step='matching local image';
+    const show=async()=>{
+      await loc('#jpeg-'+attachment).setInputFiles(present);
+      const img=panel(attachment).locator('img');
+      await img.waitFor();
+      const size=await img.evaluate(node=>[node.naturalWidth,node.naturalHeight]);
+      assert(size.every(n=>n>0&&n<=1800));
+      assert.equal(await panel(different).locator('img').count(),0);
+      assert(await fit(p));
+      return size;
+    };
+    const jpegSize=await show();
+    assert.match(await panel(attachment).getByRole('status').textContent(),/matches this post/);
+    await panel(attachment).getByRole('button',{name:'Detach',exact:true}).click();
+    await posts();
+    assert.equal(await loc('#jpeg-'+attachment).inputValue(),'');
     step='saved references';
     await loc('#coverage .crosscheck > summary').click();
     assert.match(await loc('#loss-count').textContent(),/2 \/ 2/);
@@ -74,7 +119,9 @@ async function check(width,height){
     const other=saved.slice(0,-1)+(saved.endsWith('1')?'2':'1');
     await loc('#saved-links').fill([saved,other,saved].join('\n'));
     await loc('#compare-links').click();
-    assert.match(await loc('#checked-links').textContent(),/1 of 2 unique references matched.*lines 2/);
+    const compared=/(\d+) of (\d+) unique references matched.*lines 2/.exec(await loc('#checked-links').textContent());
+    const matched=Number(compared[1]),unmatched=Number(compared[2])-matched;
+    assert.deepEqual([matched,unmatched],[1,1]);
     assert.equal(await loc('#saved-links').inputValue(),'');
     await loc('#saved-links').fill('incomplete');
     await loc('#compare-links').click();
@@ -92,7 +139,8 @@ async function check(width,height){
     assert.equal(await loc('.alias').count(),0);
     step='payment roles';
     await loc('#actions').click();
-    assert.equal(await loc('#list article.action').count(),original.actions.length);
+    const actions=await loc('#list article.action').count();
+    assert.equal(actions,original.actions.length);
     for(const [idx,a] of original.actions.entries()){
       const card=loc('#list article.action').nth(idx);
       const roles=await card.locator('.roles .row').evaluateAll(ns=>Object.fromEntries(
@@ -110,7 +158,8 @@ async function check(width,height){
     if(reportDir)await p.screenshot({path:join(reportDir,'effects-'+width+'.png'),fullPage:true});
     step='transfers';
     await loc('#changes').click();
-    assert.equal(await loc('#list article').count(),2);
+    const transfers=await loc('#list article').count();
+    assert.equal(transfers,original.changes.length);
     for(const [idx,x] of original.changes.entries()){
       const row=loc('#list article').nth(idx);
       assert.deepEqual((await row.locator('.wallet bdi').allTextContents()).slice(0,2),[x.from,x.to]);
@@ -126,14 +175,17 @@ async function check(width,height){
     assert.equal(await loc('#card-3 .roles dt').first().textContent(),'投稿時の執筆者');
     assert(await fit(p));
     if(reportDir)await p.screenshot({path:join(reportDir,'ja-'+width+'.png'),fullPage:true});
+    step='Japanese local image';
+    assert.deepEqual(await show(),jpegSize);
+    assert.match(await panel(attachment).getByRole('status').textContent(),/画像が投稿と一致しました/);
     step='reload';
     await p.reload({waitUntil:'load'});
     await posts();
     assert.equal(await loc('#local-spelling').inputValue(),'');
     assert.equal(attempts+errors,0);
-    report.screens.push({width,height,posts:2,actions:5,transfers:2,missingImages:2,
-      mediaRefused:true,visibleAfterReload:true,english:true,japanese:true,
-      matched:1,unmatched:1,partialRefused:true,rolesChecked:true,errors,otherRequests:attempts});
+    report.screens.push({width,height,posts:shownPosts,actions,transfers,missingImages,jpegSize,
+      localImages,
+      matched,unmatched,errors,otherRequests:attempts});
   }catch(e){
     console.error('Failed step',step,width,e.name,errors,attempts);
     throw e;

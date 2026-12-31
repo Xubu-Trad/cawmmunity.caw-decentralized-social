@@ -56,29 +56,62 @@ Use an unprivileged account with a private local home. Keep release keys, actual
 
 ## Reopen the fictional page
 
-Run the [handoff controls](deliver-page.test.mjs) in a disposable local checkout with Node 24.20.0. Use the same preparation as the isolated command above. The optional browser check uses a locally installed copy of Playwright and its browser. Run only the fictional example. The test refuses a page with a different size or digest before the browser opens it.
+[Independent review R-04](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8176479049) reproduced all 20 handoff controls and 17 additional predictions on `1121904e`. It found that shell redirection could leave an empty file after failure. A process interrupted after linking a file could leave **all** the expected bytes, too. The old redirected file and an interrupted save both count as unconfirmed.
+
+### For a returning reader
+
+1. Keep the original inputs. Only use this exercise with the **public fictional example**. The main [hold](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) stays in effect.
+2. Watch the save finish. Require both exit zero and **SAVED AND REOPENED**. If the command was interrupted, failed or nobody saw it finish, disregard the result. A complete file cannot tell you the exit status of an earlier process. A fresh run in a new empty directory can establish a new result.
+3. From a separately checked copy of this revision, open [check-example.html](check-example.html) locally. Choose the fictional `read.html` saved below. 日本語 switches the instructions to draft Japanese. The checker reads bytes locally, never runs the selected file and offers no upload. If the browser cannot check the digest, stop.
+4. **Exact match** means these bytes match the published fictional example. Check the displayed 75,900 available, 100 staked, two posts and two transfers. The checker cannot tell whether someone actually ran the exercise, whether the source was trustworthy or who held the records. Do not use a checker and a digest supplied solely by the same untrusted archive.
+
+Expected length is 57,308 bytes. The SHA-256 digest is `c1fa441fa29373e51477f590bd64e13d84ed5e8311e2efae39a9eeb804aee65b`.
+
+### For a developer
+
+Use the full checkout and the same Linux prerequisites as above. The [optional wrapper](save-example.mjs) runs the existing isolated test. It holds the result in memory and checks the child status, diagnostics, size and digest **before** staging a page. It then uses the [existing handoff](deliver-page.mjs) to sync, link without replacement and reopen the file. No change to either reader, the recovery pin or the procedure for people.
 
 ```sh
 set -eu
 umask 077
 lab=release/sepolia/replay/block-range/logbook/return-lab
-node --test "$lab/deliver-page.test.mjs"
+node --test "$lab/deliver-page.test.mjs" "$lab/save-example.test.mjs"
 trial=$(mktemp -d)
 env -i HOME="$HOME" PATH="$PATH" LANG=C.UTF-8 TMPDIR=/tmp \
   unshare -rn bash -euc 'ip link set lo up
     exec unshare --user --map-user=1000 --map-group=1000 \
-      node release/sepolia/replay/block-range/logbook/return-lab/isolated.mjs --fictional-page' >"$trial/example.html"
-# Use one installed engine at a time. An optional last argument is a fresh
-# directory for screenshots of this exact fictional example only.
-unshare -rn bash -euc 'ip link set lo up
-  exec node "$1/read-screen.mjs" "$2" webkit' _ "$lab" "$trial/example.html"
+      node "$1/save-example.mjs" "$2"' _ "$lab" "$trial"
+# Only after the successful save above. Recheck four failure cases using
+# the exact good bytes and prove that an existing output is preserved.
+node "$lab/save-example.test.mjs" "$trial/read.html"
 ```
 
-Repeat the last command with `firefox` and `chromium` in place of `webkit` where available. CAW_PLAYWRIGHT can point to the installed package and CAW_BROWSER to the engine executable. Never run this with private data, a signing device or a real endpoint. The page is produced only after the synthetic checks and cleanup succeed. Disregard a redirect file after a failed command.
+For the optional tests below use locally installed Playwright, a supported browser and a private disposable profile. Set CAW_PLAYWRIGHT to a local package and CAW_BROWSER to a local executable if necessary. Use a non-root user inside the isolated network. Browser protections stay enabled in the launch options, including `chromiumSandbox: true` for Chromium. If a browser requires a different supported user mapping, check the mapping and browser setup on a disposable machine first. Do not disable a sandbox to get a pass. The Linux example below shows the unprivileged mapping used here for Firefox. Chromium on Linux remains unverified in this run.
 
-The [screen test](read-screen.mjs) checks 75,900 available units, 100 staked, two original writers and two transfers for the chosen name. On the reCAW the writer, recipient at payment and later holder are three different addresses. Two missing pictures stay missing. A wrong image is refused. One complete reference matches, a different complete reference has no match, and an incomplete entry stops the batch. A missing match does not prove deletion.
+```sh
+engine=firefox
+mode=file
+export CAW_SCREEN_MODE="$mode"
+offline_browser() {
+  unshare -rn bash -euc 'ip link set lo up
+    exec unshare --user --map-user=1000 --map-group=1000 node "$@"' _ "$@"
+}
+offline_browser "$lab/read-screen.mjs" "$trial/read.html" "$engine"
+offline_browser "$lab/check-screen.mjs" "$trial/read.html" "$engine" "$mode"
+if test "$engine" = firefox; then
+  offline_browser "$lab/bands.mjs" "$trial/read.html"
+fi
+```
 
-The time labels on the example are synthetic block times. None of the addresses denotes a real participant. Screen sizes are browser simulations. [Observed screens](page-results.json) record the runs, engines, language checks and network limits. Physical Safari and a live archive are outside this result.
+For an engine unable to load a top-level file, use `engine=webkit`, `mode=route` and `export CAW_SCREEN_MODE=route` before the browser commands. In that mode Playwright supplies the identical bytes for a synthetic loopback URL. It never starts a server. Other requests are blocked except for the reader’s same-origin in-memory JPEG. Keep the process network isolated. This fallback does not verify file opening on that engine.
+
+The [reader test](read-screen.mjs) checks the displayed amounts, both original writers, action charges, recipients at action time and later ownership against the decoded fixture. It starts with two missing images. Bad bytes and a valid JPEG supplied for the wrong post must be refused. The same tiny sample must decode on the matching post in English and Japanese, detach cleanly and disappear on reload. One unique saved reference matches and another does not. An incomplete line stops the batch. A missing match does not establish deletion.
+
+The [checker test](check-screen.mjs) tries empty, altered, executable-looking and correct inputs, language changes, clear, reselection and reload. The [Firefox gutter check](bands.mjs) compares boundaries on a full-page capture with those same document coordinates inside ordinary scrolled viewports. No screenshots are retained by that check.
+
+### 31 December 2026 UTC · software checks
+
+See [the rerun](reopen-results.json) for observations and limitations. The [earlier screen report](page-results.json) stays tied to the previous exercise. In our Firefox environment all 11 boundaries showed a color jump in the full capture. Both tested edges of the same rows were continuous in ordinary scrolling. This supports a capture artifact in that environment. It cannot rule out a display defect elsewhere. The illustrated Journal itself is unchanged.
 
 ## What still needs another person
 

@@ -1,0 +1,643 @@
+{
+  "schema": "caw/return-lab/reopened-fictional/1",
+  "dateUTC": "2026-12-31",
+  "appliesTo": "Developer reproduction of one public fictional example only",
+  "frozenBase": "1121904ef6014c11bd5a176099fcbebdba133fb1",
+  "review": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8176479049",
+  "publicSample": {
+    "bytes": 57308,
+    "sha256": "c1fa441fa29373e51477f590bd64e13d84ed5e8311e2efae39a9eeb804aee65b",
+    "inputsCheckedAgainstBase": 82
+  },
+  "environment": {
+    "save": "Node 24.20.0, Go 1.27.5 on Linux x86-64, existing module cache, fresh loopback-only namespace",
+    "screen": "Edge file in offline Playwright context on Windows. Linux engines used isolated networks with only loopback. WPE used a local intercepted URL. These checks count observed page requests, not every process connection."
+  },
+  "cases": {
+    "coreHandoff": 20,
+    "additionalProducerControls": 9,
+    "passedTogether": 29,
+    "secondPassIncludingRepeatedProducerControls": 14,
+    "additionalCasesWithExactSuccessfulBytes": 5,
+    "isolatedMissingDependencies": {
+      "status": 2,
+      "outputDirectoryEntries": 0
+    },
+    "isolatedCompleteDependencies": {
+      "status": 0,
+      "reopened": true,
+      "matchedRetainedExample": true
+    }
+  },
+  "observations": [
+    "Confirmed output needs a successful exit and the save summary. Interruption after a link can leave a complete-looking file.",
+    "The first reduced test copy lacked five sample files and a module. We verified the corrected 82-file input subset before rerunning. Use a full LF checkout.",
+    "The initial short file chooser timeout failed on Edge. The rerun waits for both the chooser and the click with a 16 second timeout.",
+    "WPE could not open the top-level file in this environment. It also routed the local JPEG blob through the interceptor. The final test permits only a same-origin, non-navigation in-memory image read beside the page itself.",
+    "localImages counts routed blob requests only. Some engines do not pass them to the router. Decoded image dimensions are measured separately.",
+    "The photo is a 2 by 1 test image. The two borders showed discontinuities in full-page Firefox captures only at the sampled coordinates."
+  ],
+  "checks": [
+    {
+      "browser": "Edge for Windows",
+      "reader": {
+        "engine": "chromium",
+        "mode": "file",
+        "version": "159.0.4402.78",
+        "example": "c1fa441fa29373e51477f590bd64e13d84ed5e8311e2efae39a9eeb804aee65b",
+        "screens": [
+          {
+            "width": 390,
+            "height": 844,
+            "posts": 2,
+            "actions": 5,
+            "transfers": 2,
+            "missingImages": 2,
+            "jpegSize": [
+              2,
+              1
+            ],
+            "localImages": 0,
+            "matched": 1,
+            "unmatched": 1,
+            "errors": 0,
+            "otherRequests": 0
+          },
+          {
+            "width": 820,
+            "height": 1180,
+            "posts": 2,
+            "actions": 5,
+            "transfers": 2,
+            "missingImages": 2,
+            "jpegSize": [
+              2,
+              1
+            ],
+            "localImages": 0,
+            "matched": 1,
+            "unmatched": 1,
+            "errors": 0,
+            "otherRequests": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "posts": 2,
+            "actions": 5,
+            "transfers": 2,
+            "missingImages": 2,
+            "jpegSize": [
+              2,
+              1
+            ],
+            "localImages": 0,
+            "matched": 1,
+            "unmatched": 1,
+            "errors": 0,
+            "otherRequests": 0
+          },
+          {
+            "width": 320,
+            "height": 720,
+            "posts": 2,
+            "actions": 5,
+            "transfers": 2,
+            "missingImages": 2,
+            "jpegSize": [
+              2,
+              1
+            ],
+            "localImages": 0,
+            "matched": 1,
+            "unmatched": 1,
+            "errors": 0,
+            "otherRequests": 0
+          }
+        ],
+        "physicalDevice": false,
+        "sourceAuthenticated": false,
+        "independentCustody": false,
+        "release": false
+      },
+      "checker": {
+        "engine": "chromium",
+        "version": "159.0.4402.78",
+        "mode": "file",
+        "screens": [
+          {
+            "width": 390,
+            "height": 844,
+            "values": [
+              "75,900",
+              "100",
+              "2",
+              "2"
+            ],
+            "language": "ja",
+            "otherRequests": 0,
+            "pageErrors": 0,
+            "dialogs": 0
+          },
+          {
+            "width": 820,
+            "height": 1180,
+            "values": [
+              "75,900",
+              "100",
+              "2",
+              "2"
+            ],
+            "language": "ja",
+            "otherRequests": 0,
+            "pageErrors": 0,
+            "dialogs": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "values": [
+              "75,900",
+              "100",
+              "2",
+              "2"
+            ],
+            "language": "ja",
+            "otherRequests": 0,
+            "pageErrors": 0,
+            "dialogs": 0
+          },
+          {
+            "width": 320,
+            "height": 720,
+            "values": [
+              "75,900",
+              "100",
+              "2",
+              "2"
+            ],
+            "language": "ja",
+            "otherRequests": 0,
+            "pageErrors": 0,
+            "dialogs": 0
+          }
+        ]
+      }
+    },
+    {
+      "browser": "Firefox for Linux",
+      "reader": {
+        "engine": "firefox",
+        "mode": "file",
+        "version": "146.0.1",
+        "example": "c1fa441fa29373e51477f590bd64e13d84ed5e8311e2efae39a9eeb804aee65b",
+        "screens": [
+          {
+            "width": 390,
+            "height": 844,
+            "posts": 2,
+            "actions": 5,
+            "transfers": 2,
+            "missingImages": 2,
+            "jpegSize": [
+              2,
+              1
+            ],
+            "localImages": 0,
+            "matched": 1,
+            "unmatched": 1,
+            "errors": 0,
+            "otherRequests": 0
+          },
+          {
+            "width": 820,
+            "height": 1180,
+            "posts": 2,
+            "actions": 5,
+            "transfers": 2,
+            "missingImages": 2,
+            "jpegSize": [
+              2,
+              1
+            ],
+            "localImages": 0,
+            "matched": 1,
+            "unmatched": 1,
+            "errors": 0,
+            "otherRequests": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "posts": 2,
+            "actions": 5,
+            "transfers": 2,
+            "missingImages": 2,
+            "jpegSize": [
+              2,
+              1
+            ],
+            "localImages": 0,
+            "matched": 1,
+            "unmatched": 1,
+            "errors": 0,
+            "otherRequests": 0
+          },
+          {
+            "width": 320,
+            "height": 720,
+            "posts": 2,
+            "actions": 5,
+            "transfers": 2,
+            "missingImages": 2,
+            "jpegSize": [
+              2,
+              1
+            ],
+            "localImages": 0,
+            "matched": 1,
+            "unmatched": 1,
+            "errors": 0,
+            "otherRequests": 0
+          }
+        ],
+        "physicalDevice": false,
+        "sourceAuthenticated": false,
+        "independentCustody": false,
+        "release": false
+      },
+      "checker": {
+        "engine": "firefox",
+        "version": "146.0.1",
+        "mode": "file",
+        "screens": [
+          {
+            "width": 390,
+            "height": 844,
+            "values": [
+              "75,900",
+              "100",
+              "2",
+              "2"
+            ],
+            "language": "ja",
+            "otherRequests": 0,
+            "pageErrors": 0,
+            "dialogs": 0
+          },
+          {
+            "width": 820,
+            "height": 1180,
+            "values": [
+              "75,900",
+              "100",
+              "2",
+              "2"
+            ],
+            "language": "ja",
+            "otherRequests": 0,
+            "pageErrors": 0,
+            "dialogs": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "values": [
+              "75,900",
+              "100",
+              "2",
+              "2"
+            ],
+            "language": "ja",
+            "otherRequests": 0,
+            "pageErrors": 0,
+            "dialogs": 0
+          },
+          {
+            "width": 320,
+            "height": 720,
+            "values": [
+              "75,900",
+              "100",
+              "2",
+              "2"
+            ],
+            "language": "ja",
+            "otherRequests": 0,
+            "pageErrors": 0,
+            "dialogs": 0
+          }
+        ]
+      }
+    },
+    {
+      "browser": "WPE WebKit for Linux",
+      "reader": {
+        "engine": "webkit",
+        "mode": "route",
+        "version": "26.0",
+        "example": "c1fa441fa29373e51477f590bd64e13d84ed5e8311e2efae39a9eeb804aee65b",
+        "screens": [
+          {
+            "width": 390,
+            "height": 844,
+            "posts": 2,
+            "actions": 5,
+            "transfers": 2,
+            "missingImages": 2,
+            "jpegSize": [
+              2,
+              1
+            ],
+            "localImages": 2,
+            "matched": 1,
+            "unmatched": 1,
+            "errors": 0,
+            "otherRequests": 0
+          },
+          {
+            "width": 820,
+            "height": 1180,
+            "posts": 2,
+            "actions": 5,
+            "transfers": 2,
+            "missingImages": 2,
+            "jpegSize": [
+              2,
+              1
+            ],
+            "localImages": 2,
+            "matched": 1,
+            "unmatched": 1,
+            "errors": 0,
+            "otherRequests": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "posts": 2,
+            "actions": 5,
+            "transfers": 2,
+            "missingImages": 2,
+            "jpegSize": [
+              2,
+              1
+            ],
+            "localImages": 2,
+            "matched": 1,
+            "unmatched": 1,
+            "errors": 0,
+            "otherRequests": 0
+          },
+          {
+            "width": 320,
+            "height": 720,
+            "posts": 2,
+            "actions": 5,
+            "transfers": 2,
+            "missingImages": 2,
+            "jpegSize": [
+              2,
+              1
+            ],
+            "localImages": 2,
+            "matched": 1,
+            "unmatched": 1,
+            "errors": 0,
+            "otherRequests": 0
+          }
+        ],
+        "physicalDevice": false,
+        "sourceAuthenticated": false,
+        "independentCustody": false,
+        "release": false
+      },
+      "checker": {
+        "engine": "webkit",
+        "version": "26.0",
+        "mode": "route",
+        "screens": [
+          {
+            "width": 390,
+            "height": 844,
+            "values": [
+              "75,900",
+              "100",
+              "2",
+              "2"
+            ],
+            "language": "ja",
+            "otherRequests": 0,
+            "pageErrors": 0,
+            "dialogs": 0
+          },
+          {
+            "width": 820,
+            "height": 1180,
+            "values": [
+              "75,900",
+              "100",
+              "2",
+              "2"
+            ],
+            "language": "ja",
+            "otherRequests": 0,
+            "pageErrors": 0,
+            "dialogs": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "values": [
+              "75,900",
+              "100",
+              "2",
+              "2"
+            ],
+            "language": "ja",
+            "otherRequests": 0,
+            "pageErrors": 0,
+            "dialogs": 0
+          },
+          {
+            "width": 320,
+            "height": 720,
+            "values": [
+              "75,900",
+              "100",
+              "2",
+              "2"
+            ],
+            "language": "ja",
+            "otherRequests": 0,
+            "pageErrors": 0,
+            "dialogs": 0
+          }
+        ]
+      }
+    }
+  ],
+  "firefoxCapture": {
+    "firefox": "146.0.1",
+    "digest": "c1fa441fa29373e51477f590bd64e13d84ed5e8311e2efae39a9eeb804aee65b",
+    "screens": [
+      {
+        "width": 390,
+        "height": 844,
+        "fullHeight": 3080,
+        "rows": [
+          844,
+          1688,
+          2532
+        ],
+        "full": [
+          [
+            10,
+            9
+          ],
+          [
+            10,
+            9
+          ],
+          [
+            10,
+            9
+          ]
+        ],
+        "scroll": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "otherRequests": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "fullHeight": 2745,
+        "rows": [
+          1180,
+          2360
+        ],
+        "full": [
+          [
+            12,
+            10
+          ],
+          [
+            12,
+            10
+          ]
+        ],
+        "scroll": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "otherRequests": 0
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "fullHeight": 1894,
+        "rows": [
+          900,
+          1800
+        ],
+        "full": [
+          [
+            12,
+            10
+          ],
+          [
+            12,
+            10
+          ]
+        ],
+        "scroll": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "otherRequests": 0
+      },
+      {
+        "width": 320,
+        "height": 720,
+        "fullHeight": 3161,
+        "rows": [
+          720,
+          1440,
+          2160,
+          2880
+        ],
+        "full": [
+          [
+            10,
+            9
+          ],
+          [
+            10,
+            9
+          ],
+          [
+            10,
+            9
+          ],
+          [
+            10,
+            9
+          ]
+        ],
+        "scroll": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "otherRequests": 0
+      }
+    ]
+  },
+  "limits": {
+    "powerFailureTested": false,
+    "processSandboxEquivalenceEstablished": false,
+    "physicalDeviceTested": false,
+    "participationRequested": false,
+    "independentCustody": false,
+    "startingTrust": false,
+    "realOutage": false,
+    "release": false
+  }
+}
