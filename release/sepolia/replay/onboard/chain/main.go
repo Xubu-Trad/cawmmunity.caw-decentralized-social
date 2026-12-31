@@ -124,6 +124,25 @@ func caller(input io.Reader, args []string) (result, error) {
 		return run(input)
 	}
 	bad := errors.New("expected separate anchor")
+	// Never place the holder's root or slot on the OS command line. The
+	// caller provides a bounded, two-line prefix ahead of the same proofs.
+	if len(args) == 1 && (args[0] == "--stdin-root" || args[0] == "--stdin-span") {
+		const max = (2 << 20) + 80
+		data, err := io.ReadAll(io.LimitReader(input, max+1))
+		if err != nil || len(data) > max {
+			return result{}, bad
+		}
+		parts := bytes.SplitN(data, []byte{'\n'}, 3)
+		if len(parts) != 3 || len(parts[0]) > 10 || len(parts[1]) != 66 || len(parts[2]) == 0 || len(parts[2]) > 2<<20 {
+			return result{}, bad
+		}
+		mode := "--held-root"
+		if args[0] == "--stdin-span" {
+			mode = "--held-span"
+		}
+		args = []string{mode, string(parts[0]), string(parts[1])}
+		input = bytes.NewReader(parts[2])
+	}
 	if len(args) != 3 || (args[0] != "--held-root" && args[0] != "--held-span") {
 		return result{}, bad
 	}

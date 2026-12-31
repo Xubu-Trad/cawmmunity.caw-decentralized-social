@@ -1,0 +1,131 @@
+// All inputs here are public fixtures. Fake control groups only test refusal logic.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {clock,hash,encode,stamp} from './collect.mjs';
+import {example,downloads} from './common-example.mjs';
+import {slots,keys,age,chain,historyAddress} from './common-window.mjs';
+import {gatherWindow} from './common-download.mjs';
+import {controls,commitLocal,reopenLocal} from './common-private.mjs';
+import {chronology,outsideCheck,reopenWindow,verifyReturn} from './common-reader.mjs';
+
+const initial=example(),{one,two}=downloads(),{policy,older,reference,mark}=initial;
+const fresh={slot:policy.recent.slot,root:policy.recent.root};
+const slot=+one.update.data.finalized_header.beacon.slot;
+const tip={finalizedSlot:slot,executionHash:one.execution.hash,stateRoot:one.execution.stateRoot};
+const tag=c=>c.repeat(64);
+const groups={schema:'caw/sepolia/local-control/1',chain,earlier:[tag('1')],fresh:[tag('2')],excluded:[tag('3'),tag('4')]};
+const other='0x'+tag('5');
+function mutated(x,change){const copy=structuredClone(x);change(copy);return copy}
+const fake=()=>{
+  const {mode,one,two,...row}=reference;
+  row.schema='caw/sepolia/window-local/1';
+  const p={...policy,method:'outside',referencePin:hash(encode(row))};
+  return [p,older,row,groups].map(encode);
+};
+
+test('old root, selection and distinct later attestations on a common public head',()=>{
+  assert.deepEqual(outsideCheck(reference,policy,older,mark,clock()),fresh);
+  const a=chronology(one,'publicnode',fresh,mark,policy.error,clock());
+  assert.deepEqual(chronology(two,'lodestar',fresh,mark,policy.error,clock()),a);
+  assert.equal(a.expires,stamp(slot)+1800-policy.error);
+  assert.notEqual(one.update.data.signature_slot,two.update.data.signature_slot);
+  assert.equal(a.slot,slot);
+  assert.equal(slot,11912480);
+  assert.equal(fresh.slot,11912416);
+});
+test('clock uncertainty is charged to both ends, including equality and cutoff',()=>{
+  const s=stamp(slot);
+  assert.ok(age(slot,s+15,s+16,15));
+  for(const a of [[s+14,s+15,15],[s+1700,s+1785,15],[s+90,s+89,15],[s+99,s+190,10],[s+50,s+60,0],[s+61,s+61,61]])
+    assert.equal(age(slot,...a),false);
+  const verify=(o=one,t=mark,r=fresh)=>chronology(o,'publicnode',r,t,15,clock());
+  for(const f of [x=>x.began=x.end+1,x=>x.end=stamp(slot)+1785,x=>x.seen--,x=>x.label='lodestar',
+    x=>x.chain=1,x=>x.steps.pop(),x=>x.update.data.extra=1,x=>x.update.version='electra'])
+    assert.throws(()=>verify(mutated(one,f)));
+  assert.throws(()=>verify(one,one.began-30));
+  assert.throws(()=>verify(one,mark,{...fresh,slot:slot-160}));
+  assert.throws(()=>verify(one,stamp(Number(one.update.data.attested_header.beacon.slot))-15));
+});
+test('reference must be held first and match a canonical, finalized header and branch',()=>{
+  const check=(p=policy,h=older,t=mark)=>outsideCheck(reference,p,h,t,clock());
+  for(const f of [x=>x.heldAt=reference.began-30,x=>x.heldAt=stamp(policy.prior.slot)+3585,x=>x.error=0,x=>x.recent.root=other,
+    x=>x.prior.digest=tag('4'),x=>x.method='outside',x=>x.referencePin=tag('1')])
+    assert.throws(()=>check(mutated(policy,f)));
+  assert.throws(()=>check(policy,older,reference.at-1));
+  assert.throws(()=>check(policy,older,stamp(fresh.slot)+1800-policy.error));
+  for(const f of [x=>x.header.finalized=false,x=>x.header.data.canonical=false,
+    x=>x.header.execution_optimistic=true,x=>x.header.data.root=other,
+    x=>x.bootstrap.data.current_sync_committee_branch[0]=other,x=>x.two.data.finalized.root=other]){
+    const row=mutated(reference,f),p={...policy,referencePin:hash(encode(row))};
+    assert.throws(()=>outsideCheck(row,p,older,mark,clock()));
+  }
+});
+test('all four candidate slots cause the same request by construction',async()=>{
+  assert.equal(gatherWindow.length,1);
+  assert.deepEqual(slots(slot),[11912448,11912416,11912384,11912352]);
+  assert.equal(new Set(keys(slot)).size,8);
+  assert.throws(()=>keys(slot-1));
+  for(const p of [one,two]){
+    const calls=[],ticks=[p.began,p.seen,p.end];
+    const poll=async(url,{body}={})=>{
+      calls.push({url,body});
+      if(body)return {jsonrpc:'2.0',id:1,result:body.method==='eth_getProof'?p.proof:p.execution};
+      return url.endsWith('finality_update')?p.update:url.includes('updates?')?p.steps:p.tip;
+    };
+    assert.deepEqual(await gatherWindow(p.label,poll,()=>ticks.shift()),p);
+    assert.equal(calls.length,5);
+    assert.ok(!JSON.stringify(calls).includes(fresh.root));
+    assert.deepEqual(calls.filter(v=>v.body).map(v=>v.body),[
+      {id:1,jsonrpc:'2.0',method:'eth_getBlockByHash',params:[tip.executionHash,false]},
+      {id:1,jsonrpc:'2.0',method:'eth_getProof',params:[historyAddress,keys(slot),{blockHash:tip.executionHash,requireCanonical:true}]}
+    ]);
+  }
+});
+test('both routes refuse the stale unselected ring position despite a matching selected entry',async()=>{
+  for(const p of [one,two]){
+    const rows=new Map(p.proof.storageProof.map(v=>[BigInt(v.key),BigInt(v.value)]));
+    const want=keys(slot).map(k=>rows.get(BigInt(k)));
+    assert.equal(want[0],1798584696n);
+    assert.notEqual(want[0],BigInt(stamp(slot-32+1)));
+    assert.equal(want[2],BigInt(stamp(fresh.slot+1)));
+    assert.equal(want[3],BigInt(fresh.root));
+    await assert.rejects(reopenWindow(tip,p.proof,fresh),{code:'HISTORY_GAP'});
+  }
+  await assert.rejects(reopenWindow({...tip,stateRoot:other},one.proof,fresh),e=>e.code!=='HISTORY_GAP');
+  for(const f of [v=>v.storageProof.pop(),v=>v.storageProof[0]=v.storageProof[1],v=>v.codeHash=other,
+    v=>v.accountProof.pop(),v=>v.storageProof[6].value='0x1',v=>v.storageProof[7].proof.pop()])
+    await assert.rejects(reopenWindow(tip,mutated(one.proof,f),fresh),e=>e.code!=='HISTORY_GAP');
+});
+test('group labels, file pins and independent receipt cannot be substituted',()=>{
+  assert.ok(controls(groups));
+  for(const f of [v=>v.fresh=[],v=>v.excluded.push(tag('2')),v=>v.earlier.push(tag('1')),
+    v=>v.excluded=[],v=>v.fresh=['example-user'],v=>v.name='example-user',v=>v.chain=1])
+    assert.throws(()=>controls(mutated(groups,f)));
+  const files=fake(),salt=tag('f');
+  const raw=encode(commitLocal(files,mark,salt).receipt);
+  assert.deepEqual(reopenLocal(files,raw,hash(raw)).ref,fresh);
+  const again=encode(commitLocal(files,mark,tag('e')).receipt);
+  assert.notEqual(hash(raw),hash(again));
+  assert.throws(()=>reopenLocal(files,again,hash(raw)));
+  for(let i=0;i<4;i++){
+    const changed=files.map((x,j)=>i===j?Buffer.concat([x,Buffer.from(' ')]):x);
+    assert.throws(()=>reopenLocal(changed,raw,hash(raw)));
+  }
+  assert.throws(()=>commitLocal([policy,older,reference,groups].map(encode),mark,salt));
+});
+test('missing, repeated or reordered routes cannot become a return',async()=>{
+  const base={...initial,mode:'historical',one,two};
+  for(const bad of [{one:two},{two:one},{mode:'fresh'},{two:null},{two:{...two,end:mark}},{mark:two.began}])
+    await assert.rejects(verifyReturn({...base,...bad}));
+});
+test('no user paths in public downloader or command line selectors on the private path',()=>{
+  const read=f=>readFileSync(new URL(f,import.meta.url),'utf8');
+  assert.doesNotMatch(read('common-download.mjs'),/process\.env|process\.argv\[3\]|readline|process\.stdin/);
+  assert.doesNotMatch(read('common-reader.mjs'),/--held-(?:root|span)/);
+  assert.doesNotMatch(read('common-private.mjs'),/\.error\(e\b|process\.env|https?:|--held-/);
+});
+
+test('the public gap case requires both complete readers and is never a pass for the checkpoint',async()=>{
+  await assert.rejects(verifyReturn({...initial,mode:'historical',one,two}),{code:'BOTH_GAPS'});
+});

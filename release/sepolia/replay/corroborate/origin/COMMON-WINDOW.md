@@ -1,0 +1,50 @@
+# Sepolia · four public epochs, one local choice
+
+31 December 2026 · Research in [#115](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115). The builder-offline exercise in [#103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) and [#116](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/116) remains on hold. No volunteers, private records, meeting or cutoff are requested here.
+
+## What a reader can check
+
+A provider sees the same query for all four candidate checkpoints at a given finalized head. The download process takes no slot, receipt or name. A disconnected reader checks a choice it retained earlier. A matching answer from both servers is insufficient.
+
+1. Keep the previously authenticated period boundary and the newer external finalized header with its bootstrap separately from the downloads. A reader with neither must obtain them independently or stop. A newcomer cannot manufacture trust from this repository.
+2. Compare a prior held committee through two rotations with the committee proved at the newer root. Require the same finality result from both starts in JavaScript and Go. A Geth header decode also binds the execution hash, height and state. A gap of two periods is the only supported span in this experiment. Stop on missing transitions, an unsupported fork or a different committee.
+3. For finalized slot **F**, the network reader always requests eight storage words for the four slots **F − 32, F − 64, F − 96 and F − 128**. Each pair is a timestamp and a parent beacon root from the [EIP-4788 history contract](https://eips.ethereum.org/EIPS/eip-4788). Check all eight against the proved execution state, the contract code hash and the expected slot times. The locally retained root must match its exact slot. Even an unrelated stale cell stops the entire window. A skipped block can make a window unusable. No nearest-root substitution or query revealing the chosen row.
+4. Use only a later signed attestation. Both downloads must fit within 90 seconds together. Apply the local clock bound to observation order, slot time, signature time and expiry. At completion the target must be under 30 minutes old and the chosen root under one hour. An explicit historical replay cannot become a current check. These are conservative application limits, not Ethereum weak-subjectivity rules.
+
+See [Ethereum's weak subjectivity guidance](https://ethereum.org/developers/docs/consensus-mechanisms/pos/weak-subjectivity/), [Gloas light client rules](https://ethereum.github.io/consensus-specs/specs/gloas/light-client/sync-protocol/) and the [Sepolia configuration](https://github.com/eth-clients/sepolia/blob/main/metadata/config.yaml). The old chain starts with example identities and policy. Local timestamps, pins, reported control boundaries and the Git publication order do not authenticate the initial origin. Sparse history checks cannot establish full intervening block availability or reconstruct a username.
+
+## First public attempt · refused
+
+A third service's HTTPS key differed from the existing ethPandaOps pin. The three-service check stopped. No pin changed. A distinct, deliberately overlapping sample used the existing ChainSafe and PublicNode keys. Its [selection](common-window/selection.json) was published at `27295c29ffe7dec56cef74ba8d69344b8aca9e5c` before obtaining the later packets. The two delivery paths use PublicNode and Lodestar/Tenderly. These are **one operator's observations**, with overlap between the reference and delivery paths.
+
+The seven earlier transitions replayed from `fe6c8ac3b41a1301f42bba41984459c4acf6f7fe`. The first fresh comparison at 02:30 UTC failed even though the chosen slot 11912416 matched on both routes. For finalized slot 11912480, the cell for 11912448 held time 1798584696 instead of 1798682988. A later diagnostic rechecked signatures and execution on both paths before rejecting the stale proof window on each. Neither a transport error nor a missing dependency counts as that refusal. All three normalized public inputs are here. No private inputs were used.
+
+| File | SHA-256 |
+| --- | --- |
+| [reference](common-window/reference.json) | `be1d10f5c78cb4db23d445d1e1a4fcc339426bec5ed165e902e58846af871ef7` |
+| [publicnode](common-window/publicnode.json) | `56b3f8df70c4e2015191a28daf5201139c68891ce8514bb66d00fe091f874bd6` |
+| [lodestar](common-window/lodestar.json) | `ffd09070f8d09d47bab4026f9a0e4ae0007db0ef4ff9af1c421fae2a332b8c5b` |
+
+From a trusted checkout, prepare the locked `integration/local-console` packages without install scripts, and the pinned Go modules in `release/sepolia/replay/{geth,onboard/chain}` before disconnecting. Linux, Node 24.20.0 and Go 1.27.5 were used. In this directory, in a disposable disconnected environment with no non-loopback addresses, set `GOPROXY=off GOTOOLCHAIN=local GOWORK=off CGO_ENABLED=0` as exported variables.
+
+```sh
+node ../review-check.mjs
+node --test --test-concurrency=1 common-window.test.mjs
+node common-example.mjs prior
+node common-example.mjs historical
+```
+
+The last command **must exit 2 with BOTH_GAPS** for the first window. A missing reader, another error, or a success is a discrepancy. `current` must also refuse expired evidence. No test result here accepts a checkpoint as independently held.
+
+## Private use is optional and local
+
+There is no connection to the Journal, sign-in or recovery coordination. A third party may distribute exactly the same public files to every reader. A reader who contacts a service directly still reveals network metadata and timing. Batching does not make a network connection anonymous. Never post a control map, receipt, digest, path, IP address, timestamp, screenshot, wallet, archive, or identifying information for this process.
+
+* Ordinary network machine, unrelated to the holder. In a fresh empty folder run `node /path/to/common-download.mjs public-window`. Only public Sepolia reads are made. Distribute the unchanged pair, never a tailored response. Sites and wallets are unnecessary. Public example commands are separate from private intake.
+* Disconnected Linux machine. Use an empty private directory (0700, regular single-link files 0600, owned locally). Use compact UTF-8 JSON with one LF, no duplicated keys. The accepted file names and exact fields are below. Keep dependencies, source, logs and backups outside that directory. Do not reuse the example as independent evidence.
+* `prior.json` is the independently held light-client bootstrap at the start of the period two periods earlier. `reference.json` is a separately authenticated observation with fields `schema` = `caw/sepolia/window-local/1`, `chain` = 11155111, `error` (1–60 seconds), `began`, `at` (integer Unix seconds), and the original canonical finalized `header` and `bootstrap` responses. No member labels or endpoints.
+* `policy.json` has exactly `method` = `outside`, `error`, `heldAt` for the earlier boundary, `prior`, `recent` and `referencePin`. Each anchor has `slot` (number), `root` (0x-prefixed beacon root) and `digest` (lowercase SHA-256 of the corresponding compact bootstrap plus LF). `referencePin` is the separately retained SHA-256 of the entire reference file. Externally establish provenance, independence, timestamps and clock error before use.
+* `controls.json` has `schema` = `caw/sepolia/local-control/1`, `chain` = 11155111 and three nonempty arrays `earlier`, `fresh` and `excluded` (builder, archives and delivery dependencies). Represent shared control with the **same** random 32-byte local label in unprefixed lowercase hex. Unknown control means stop. Repeated labels stop the check. Random labels cannot prove independence. Never derive them from people's names.
+* Before receiving the later packets, run `node /path/to/common-private.mjs reserve`. Keep `receipt.json` here. Move `keep-apart.txt` entirely to independent offline storage before importing `publicnode.json` and `lodestar.json`. Feed the separately retained line to `node /path/to/common-private.mjs current` through standard input. The private command accepts no root, name, control label or pin on the command line. Keep all results local. If anything differs or is late, stop. Never change the clock, invent a separate source or relabel a failed attempt.
+
+**Still open** — external authentication by a separate source, separately held ordinary archives, independent witness, private agreement on procedure and stop rules, recovery with the builder offline, the 14 specification decisions and community agreement. No Sepolia deployment, signing, funds or change in operator authority.
