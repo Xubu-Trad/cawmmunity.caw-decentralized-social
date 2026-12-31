@@ -68,13 +68,17 @@ function update(u,full){
 }
 
 export function chronology(pack,label,ref,mark,e,now,method='outside'){
-  const held=method==='public-example'&&pack.schema==='caw/sepolia/window-public-hold/1';
-  shape(pack,'schema chain label began seen end update tip execution proof steps'+(held?' arrived':''));
-  assert((held||pack.schema==='caw/sepolia/window-download/1')&&pack.chain===chain&&pack.label===label,'route');
+  const linked=pack.schema==='caw/sepolia/window-linked/1'||pack.schema==='caw/sepolia/window-linked-hold/1';
+  const held=method==='public-example'&&['caw/sepolia/window-public-hold/1','caw/sepolia/window-linked-hold/1'].includes(pack.schema);
+  shape(pack,'schema chain label began seen end update tip execution proof steps'+(held?' arrived':'')+
+    (linked?' preceding':''));
+  assert((held||pack.schema==='caw/sepolia/window-download/1'||pack.schema==='caw/sepolia/window-linked/1')&&
+    pack.chain===chain&&pack.label===label,'route');
   update(pack.update,false);
   assert(Array.isArray(pack.steps)&&pack.steps.length===2,'two transitions required');
   for(const step of pack.steps)update(step,true);
   const {began,seen,end}=pack,u=pack.update.data;
+  if(linked)assert.equal(readHeader(pack.preceding).root,u.finalized_header.beacon.parent_root);
   const slot=Number(u.finalized_header.beacon.slot),sig=Number(u.signature_slot),att=Number(u.attested_header.beacon.slot);
   if(held)assert(e===15&&uint(pack.arrived)&&began<=pack.arrived&&stamp(sig)<=pack.arrived&&
     seen-pack.arrived>=16&&seen-pack.arrived<=30,'invalid public hold');
@@ -202,7 +206,9 @@ export async function verifyReturn({mode,policy,older,reference,mark,one,two,lat
     try{return await verifyPacket(p,policy.prior,older,reference,e,parent)}
     catch(err){if(policy.method==='public-example'&&err.code==='HISTORY_GAP')return null;throw err}
   };
-  const left=await inspect(one,lateParents?.one),right=await inspect(two,lateParents?.two);
+  assert(!lateParents||!Object.hasOwn(one,'preceding'),'cannot replace retained parents');
+  const left=await inspect(one,one.preceding??lateParents?.one);
+  const right=await inspect(two,two.preceding??lateParents?.two);
   if(!left&&!right)throw Object.assign(Error('incomplete history on both routes'),{code:'BOTH_GAPS'});
   assert(left&&right,'history unavailable on a route');
   same(left.common,right.common);

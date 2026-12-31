@@ -79,7 +79,8 @@ async function dwell(){
   await pause(16200);
   assert(process.hrtime.bigint()-start>=16000000000n,'short dwell');
 }
-export async function gatherWindow(label,get=read,time=now,hold=null){
+export async function gatherWindow(label,get=read,time=now,hold=null,linked=false){
+  assert(typeof linked==='boolean');
   assert(Object.hasOwn(routes,label));
   const [consensus,rpc]=routes[label],began=time();
   const light=path=>get(consensus+'/eth/v1/beacon/light_client/'+path);
@@ -100,16 +101,24 @@ export async function gatherWindow(label,get=read,time=now,hold=null){
     assert(r.jsonrpc==='2.0'&&r.id===1&&r.result&&!Object.hasOwn(r,'error'),'public response incomplete');
     return r.result;
   };
-  const [steps,tip,block,proof]=await Promise.all([
+  const parent=target.beacon.parent_root;
+  assert(!linked||beacon(parent),'public parent required');
+  const [steps,tip,block,proof,preceding]=await Promise.all([
     light('updates?start_period='+(period(slot)-2)+'&count=2'),
     light('bootstrap/'+root),
     fn('eth_getBlockByHash',[blockHash,false]),
-    fn('eth_getProof',[historyAddress,keys(slot),{blockHash,requireCanonical:true}])
+    fn('eth_getProof',[historyAddress,keys(slot),{blockHash,requireCanonical:true}]),
+    linked?get(consensus+'/eth/v1/beacon/headers/'+parent):null
   ]);
   const {transactions,uncles,withdrawals,totalDifficulty,size,...execution}=block;
+  if(linked)assert.equal(readHeader(preceding).root,parent);
   const end=time();
   assert(age(slot,began,end,15)&&seen<=end&&slots(slot).length===4,'clock or history');
   const kind=hold?{schema:'caw/sepolia/window-public-hold/1',arrived}:{schema:'caw/sepolia/window-download/1'};
+  if(linked){
+    kind.schema=hold?'caw/sepolia/window-linked-hold/1':'caw/sepolia/window-linked/1';
+    kind.preceding=preceding;
+  }
   return {...kind,chain,label,began,seen,end,update,tip,execution,proof,steps};
 }
 
@@ -123,9 +132,10 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
       console.log(JSON.stringify({scope:'PUBLIC_EXAMPLE_ONLY',mode:v.mode,digest,slot:+v.header.data.header.message.slot,
         at:v.at,stored:now(),independentCustody:false}));
     }else{
-      const hold=process.argv[2]==='held-public-window'?dwell:null;
-      assert(hold||process.argv[2]==='public-window');
-      const [a,b]=await Promise.all(['publicnode','lodestar'].map(k=>gatherWindow(k,read,now,hold)));
+      const command=process.argv[2];
+      assert(['public-window','held-public-window','linked-window','held-linked-window'].includes(command));
+      const hold=command.startsWith('held-')?dwell:null;
+      const [a,b]=await Promise.all(['publicnode','lodestar'].map(k=>gatherWindow(k,read,now,hold,command.endsWith("linked-window"))));
       const slot=+a.update.data.finalized_header.beacon.slot;
       assert(tree(a.update.data.finalized_header.beacon)===tree(b.update.data.finalized_header.beacon),'different finalized heads');
       const pins=[save('publicnode.json',a),save('lodestar.json',b)];

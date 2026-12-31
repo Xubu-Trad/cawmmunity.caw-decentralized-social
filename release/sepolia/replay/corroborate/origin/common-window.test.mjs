@@ -241,3 +241,47 @@ test('immediate beacon parent is a commitment, never a wall-clock tolerance',asy
   await assert.rejects(verifyReturn({...example('fixed'),one,two,mode:'historical',
     policy:{...example('fixed').policy,method:'outside'},lateParents:sample}),/historical only/);
 });
+
+test('new public download always includes both immediate parents, with no private selector or late override',async()=>{
+  const {one,two}=downloads('fixed'),before=lateParents(),{policy,mark}=example('fixed');
+  const pair=[one,two];
+  const ref={slot:policy.recent.slot,root:policy.recent.root};
+  const output=[];
+  for(const [i,p] of pair.entries()){
+    const asked=[],at=[p.began,p.arrived,p.seen,p.end];
+    const poll=async(url,{body}={})=>{
+      if(body){
+        if(body.method==='eth_getProof')assert.deepEqual(body.params[1],keys(+p.update.data.finalized_header.beacon.slot));
+        return {jsonrpc:'2.0',id:1,result:body.method==='eth_getProof'?p.proof:p.execution};
+      }
+      const path=new URL(url).pathname;
+      if(path.startsWith('/eth/v1/beacon/headers/')){
+        asked.push(path);
+        return i===0?before.one:before.two;
+      }
+      return url.endsWith('finality_update')?p.update:url.includes('updates?')?p.steps:p.tip;
+    };
+    const sample=await gatherWindow(p.label,poll,()=>at.shift(),async()=>{},true);
+    assert.deepEqual(asked,['/eth/v1/beacon/headers/'+p.update.data.finalized_header.beacon.parent_root]);
+    assert.equal(at.length,0);
+    const check=(v,method='public-example')=>chronology(v,p.label,ref,mark,15,clock(),method);
+    assert.equal(check(sample).slot,11912736);
+    assert.throws(()=>check(sample,'outside'));
+    const plain=structuredClone(sample);
+    plain.schema='caw/sepolia/window-linked/1';
+    plain.began=plain.seen;
+    delete plain.arrived;
+    assert.equal(check(plain,'outside').slot,11912736);
+    for(const f of [a=>delete a.preceding,a=>a.preceding=null,a=>a.preceding.data.canonical=false,
+      a=>a.preceding.data.header.message.body_root=other,a=>a.preceding.data.root=other,
+      a=>a.schema=p.schema,a=>a.selector='forbidden'])assert.throws(()=>check(mutated(sample,f)));
+    output.push(sample);
+  }
+  const use={...example('fixed'),mode:'historical',one:output[0],two:output[1]};
+  await assert.rejects(verifyReturn({...use,lateParents:before}),/cannot replace/);
+  await assert.rejects(verifyReturn({...use,two}),/records disagree/);
+  const historical=await verifyReturn(use);
+  assert.equal(historical.scope,'HISTORICAL_ONLY');
+  assert.equal(historical.previous.previousSlot,11912734);
+  assert.equal(historical.initialTrustEstablished,false);
+});
