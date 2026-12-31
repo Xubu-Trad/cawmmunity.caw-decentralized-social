@@ -1,0 +1,536 @@
+{
+  "release": "Reading 17.4.19 · First Light · 41c42b34b2 · 2026-12-31",
+  "revision": "41c42b34b2d22151d605eb259f0d4f17969f5d4d",
+  "reportedUTC": "2026-12-31",
+  "scope": "SIGNED_OUT_PUBLIC_WEBSITE_ONLY",
+  "sites": [
+    {
+      "domain": "cawmmunity.codes",
+      "status": "succeeded",
+      "publishedURL": "https://cawmmunity.codes",
+      "verifiedUTC": "2026-12-31 19:26:09 UTC",
+      "access": "public",
+      "current": 63,
+      "commit": "e020a3364581bc0055b17819680256f7aab65a4e",
+      "rollback": 62,
+      "rollbackCommit": "1e67b8a3647b85bec923bf4f5237a85bf0d9075f",
+      "workerBytes": 33277661,
+      "webpFiles": 837
+    },
+    {
+      "domain": "cawmmunity.tech",
+      "status": "succeeded",
+      "publishedURL": "https://cawmmunity.tech",
+      "verifiedUTC": "2026-12-31 19:26:11 UTC",
+      "access": "public",
+      "current": 59,
+      "commit": "534f5424965bbad78d486cd65b6ea07e49d640ef",
+      "rollback": 58,
+      "rollbackCommit": "7cd9b8733871d58dab885a1eb4251506e6adab46",
+      "workerBytes": 33412133,
+      "webpFiles": 837
+    }
+  ],
+  "direct": [
+    {
+      "site": "codes",
+      "revision": "41c42b34b2d22151d605eb259f0d4f17969f5d4d",
+      "checkedUTC": "2026-12-31T19:31:18.611Z",
+      "sameWholeHTML": false,
+      "sameMain": true,
+      "order": true,
+      "reading.css": true,
+      "i-social.js": true,
+      "peerRedirect": true
+    },
+    {
+      "site": "tech",
+      "revision": "41c42b34b2d22151d605eb259f0d4f17969f5d4d",
+      "checkedUTC": "2026-12-31T19:31:19.279Z",
+      "sameWholeHTML": false,
+      "sameMain": true,
+      "order": true,
+      "reading.css": true,
+      "i-social.js": true,
+      "peerRedirect": true
+    }
+  ],
+  "wholePageNote": "The strict whole-page check flagged both responses. Excluding one challenge script outside main reproduced the expected hashes in a separate read. The script was not independently authenticated.",
+  "approvedBuildFiles": {
+    "tech": {
+      "index.html": "632bf312ec4ff146a9c33c072f0491a9e9209229f10ed40c35980a4e9572815f",
+      "main": "79be06a4651b13b003297ef9e2884065e8e16914acb064601202bb5d13a4ecaf",
+      "reading.css": "a83f36c40afe25f65feb95367b9f59f91ed074976003fad4778a3505db900779",
+      "i-social.js": "d1cbaf44a23d496b62480c7dd7e68f4796f631ff61b3bd46e36419167c145e57"
+    },
+    "codes": {
+      "index.html": "90c910cfa170e83ef4da01ef4806c23ab64a3160ffc82d95bd927e55d2488a05",
+      "main": "7d6f2824159b1c8429921da0ebac6c8383302961972b06ce2570d6134e84d4b1",
+      "reading.css": "a83f36c40afe25f65feb95367b9f59f91ed074976003fad4778a3505db900779",
+      "i-social.js": "d1cbaf44a23d496b62480c7dd7e68f4796f631ff61b3bd46e36419167c145e57"
+    }
+  },
+  "browserRuns": [
+    {
+      "browser": "edge",
+      "version": "159.0.4402.78",
+      "landing": 8,
+      "sharedLink": 8,
+      "guestTable": 4,
+      "tableLinkOrNotice": 4,
+      "crossSite": 3,
+      "keyboardVisits": 8,
+      "keyboardStops": 104,
+      "touchVisits": 4,
+      "touchEvents": 20,
+      "writes": 0
+    },
+    {
+      "browser": "firefox",
+      "version": "146.0.1",
+      "landing": 8,
+      "sharedLink": 8,
+      "guestTable": 4,
+      "tableLinkOrNotice": 4,
+      "crossSite": 3,
+      "keyboardVisits": 8,
+      "keyboardStops": 104,
+      "touchVisits": 0,
+      "touchEvents": 0,
+      "writes": 0
+    },
+    {
+      "browser": "webkit",
+      "version": "26.0",
+      "landing": 8,
+      "sharedLink": 8,
+      "guestTable": 4,
+      "tableLinkOrNotice": 4,
+      "crossSite": 3,
+      "keyboardVisits": 8,
+      "keyboardStops": 104,
+      "touchVisits": 4,
+      "touchEvents": 20,
+      "writes": 0
+    }
+  ],
+  "dimensions": "CSS pixels, simulated screens. Japanese 390 x 844, English 1366 x 880, Spanish 375 x 730 and Persian 820 x 1180 in keyboard runs.",
+  "keyboard": [
+    {
+      "browser": "edge",
+      "site": "tech",
+      "width": 1366,
+      "height": 880,
+      "lang": "en",
+      "top": 624.67,
+      "bottom": 754.64,
+      "visiblePx": 129.97,
+      "clearancePx": 125.36
+    },
+    {
+      "browser": "edge",
+      "site": "tech",
+      "width": 390,
+      "height": 844,
+      "lang": "ja",
+      "top": 410.97,
+      "bottom": 540.94,
+      "visiblePx": 129.97,
+      "clearancePx": 303.06
+    },
+    {
+      "browser": "edge",
+      "site": "tech",
+      "width": 375,
+      "height": 730,
+      "lang": "es",
+      "top": 300.31,
+      "bottom": 430.28,
+      "visiblePx": 129.97,
+      "clearancePx": 299.72
+    },
+    {
+      "browser": "edge",
+      "site": "tech",
+      "width": 820,
+      "height": 1180,
+      "lang": "fa",
+      "top": 842.14,
+      "bottom": 972.11,
+      "visiblePx": 129.97,
+      "clearancePx": 207.89
+    },
+    {
+      "browser": "edge",
+      "site": "codes",
+      "width": 1366,
+      "height": 880,
+      "lang": "en",
+      "top": 623.84,
+      "bottom": 753.81,
+      "visiblePx": 129.97,
+      "clearancePx": 126.19
+    },
+    {
+      "browser": "edge",
+      "site": "codes",
+      "width": 390,
+      "height": 844,
+      "lang": "ja",
+      "top": 411.47,
+      "bottom": 541.44,
+      "visiblePx": 129.97,
+      "clearancePx": 302.56
+    },
+    {
+      "browser": "edge",
+      "site": "codes",
+      "width": 375,
+      "height": 730,
+      "lang": "es",
+      "top": 300.03,
+      "bottom": 430,
+      "visiblePx": 129.97,
+      "clearancePx": 300
+    },
+    {
+      "browser": "edge",
+      "site": "codes",
+      "width": 820,
+      "height": 1180,
+      "lang": "fa",
+      "top": 842.19,
+      "bottom": 972.16,
+      "visiblePx": 129.97,
+      "clearancePx": 207.84
+    },
+    {
+      "browser": "firefox",
+      "site": "tech",
+      "width": 1366,
+      "height": 880,
+      "lang": "en",
+      "top": 624.23,
+      "bottom": 754.23,
+      "visiblePx": 130,
+      "clearancePx": 125.68
+    },
+    {
+      "browser": "firefox",
+      "site": "tech",
+      "width": 390,
+      "height": 844,
+      "lang": "ja",
+      "top": 373.38,
+      "bottom": 503.38,
+      "visiblePx": 130,
+      "clearancePx": 341
+    },
+    {
+      "browser": "firefox",
+      "site": "tech",
+      "width": 375,
+      "height": 730,
+      "lang": "es",
+      "top": 315.87,
+      "bottom": 445.87,
+      "visiblePx": 130,
+      "clearancePx": 284
+    },
+    {
+      "browser": "firefox",
+      "site": "tech",
+      "width": 820,
+      "height": 1180,
+      "lang": "fa",
+      "top": 842.05,
+      "bottom": 972.05,
+      "visiblePx": 130,
+      "clearancePx": 207.78
+    },
+    {
+      "browser": "firefox",
+      "site": "codes",
+      "width": 1366,
+      "height": 880,
+      "lang": "en",
+      "top": 624.48,
+      "bottom": 754.48,
+      "visiblePx": 130,
+      "clearancePx": 125.68
+    },
+    {
+      "browser": "firefox",
+      "site": "codes",
+      "width": 390,
+      "height": 844,
+      "lang": "ja",
+      "top": 373.38,
+      "bottom": 503.38,
+      "visiblePx": 130,
+      "clearancePx": 341
+    },
+    {
+      "browser": "firefox",
+      "site": "codes",
+      "width": 375,
+      "height": 730,
+      "lang": "es",
+      "top": 315.87,
+      "bottom": 445.87,
+      "visiblePx": 130,
+      "clearancePx": 284
+    },
+    {
+      "browser": "firefox",
+      "site": "codes",
+      "width": 820,
+      "height": 1180,
+      "lang": "fa",
+      "top": 842.4,
+      "bottom": 972.4,
+      "visiblePx": 130,
+      "clearancePx": 207.78
+    },
+    {
+      "browser": "webkit",
+      "site": "tech",
+      "width": 1366,
+      "height": 880,
+      "lang": "en",
+      "top": 619.89,
+      "bottom": 749.86,
+      "visiblePx": 129.97,
+      "clearancePx": 130.14
+    },
+    {
+      "browser": "webkit",
+      "site": "tech",
+      "width": 390,
+      "height": 844,
+      "lang": "ja",
+      "top": 357.28,
+      "bottom": 487.25,
+      "visiblePx": 129.97,
+      "clearancePx": 356.75
+    },
+    {
+      "browser": "webkit",
+      "site": "tech",
+      "width": 375,
+      "height": 730,
+      "lang": "es",
+      "top": 300.17,
+      "bottom": 430.14,
+      "visiblePx": 129.97,
+      "clearancePx": 299.86
+    },
+    {
+      "browser": "webkit",
+      "site": "tech",
+      "width": 820,
+      "height": 1180,
+      "lang": "fa",
+      "top": 833.27,
+      "bottom": 963.23,
+      "visiblePx": 129.97,
+      "clearancePx": 216.77
+    },
+    {
+      "browser": "webkit",
+      "site": "codes",
+      "width": 1366,
+      "height": 880,
+      "lang": "en",
+      "top": 620.69,
+      "bottom": 750.66,
+      "visiblePx": 129.97,
+      "clearancePx": 129.34
+    },
+    {
+      "browser": "webkit",
+      "site": "codes",
+      "width": 390,
+      "height": 844,
+      "lang": "ja",
+      "top": 357.3,
+      "bottom": 487.27,
+      "visiblePx": 129.97,
+      "clearancePx": 356.73
+    },
+    {
+      "browser": "webkit",
+      "site": "codes",
+      "width": 375,
+      "height": 730,
+      "lang": "es",
+      "top": 299.67,
+      "bottom": 429.64,
+      "visiblePx": 129.97,
+      "clearancePx": 300.36
+    },
+    {
+      "browser": "webkit",
+      "site": "codes",
+      "width": 820,
+      "height": 1180,
+      "lang": "fa",
+      "top": 832.83,
+      "bottom": 962.8,
+      "visiblePx": 129.97,
+      "clearancePx": 217.2
+    }
+  ],
+  "touch": "Browser-generated touchstart events measured in fresh mobile contexts on both domains with Japanese 390 x 844 and English 412 x 915, two device pixels per CSS pixel. Linux WebKit reported zero maximum touch points. It delivered five trusted events per visit. No physical Safari keyboard or device checks.",
+  "limits": [
+    "No signed-in sessions or public chat messages",
+    "No participant data, independent custody or protocol exercise",
+    "No physical device or Safari test"
+  ],
+  "separateTouchCheck": [
+    {
+      "engine": "chromium",
+      "version": "159.0.4402.78",
+      "mode": "public",
+      "writes": 0,
+      "visits": [
+        {
+          "zone": "tech",
+          "width": 390,
+          "height": 844,
+          "language": "ja",
+          "release": "Reading 17.4.19 · First Light · 41c42b34b2 · 2026-12-31",
+          "layout": {
+            "width": 390,
+            "doc": 390,
+            "scale": 2,
+            "maxTouchPoints": 1
+          },
+          "trustedTaps": 5,
+          "focus": true,
+          "closed": true
+        },
+        {
+          "zone": "tech",
+          "width": 412,
+          "height": 915,
+          "language": "en",
+          "release": "Reading 17.4.19 · First Light · 41c42b34b2 · 2026-12-31",
+          "layout": {
+            "width": 412,
+            "doc": 412,
+            "scale": 2,
+            "maxTouchPoints": 1
+          },
+          "trustedTaps": 5,
+          "focus": true,
+          "closed": true
+        },
+        {
+          "zone": "codes",
+          "width": 390,
+          "height": 844,
+          "language": "ja",
+          "release": "Reading 17.4.19 · First Light · 41c42b34b2 · 2026-12-31",
+          "layout": {
+            "width": 390,
+            "doc": 390,
+            "scale": 2,
+            "maxTouchPoints": 1
+          },
+          "trustedTaps": 5,
+          "focus": true,
+          "closed": true
+        },
+        {
+          "zone": "codes",
+          "width": 412,
+          "height": 915,
+          "language": "en",
+          "release": "Reading 17.4.19 · First Light · 41c42b34b2 · 2026-12-31",
+          "layout": {
+            "width": 412,
+            "doc": 412,
+            "scale": 2,
+            "maxTouchPoints": 1
+          },
+          "trustedTaps": 5,
+          "focus": true,
+          "closed": true
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "mode": "public",
+      "writes": 0,
+      "visits": [
+        {
+          "zone": "tech",
+          "width": 390,
+          "height": 844,
+          "language": "ja",
+          "release": "Reading 17.4.19 · First Light · 41c42b34b2 · 2026-12-31",
+          "layout": {
+            "width": 390,
+            "doc": 390,
+            "scale": 2,
+            "maxTouchPoints": 0
+          },
+          "trustedTaps": 5,
+          "focus": true,
+          "closed": true
+        },
+        {
+          "zone": "tech",
+          "width": 412,
+          "height": 915,
+          "language": "en",
+          "release": "Reading 17.4.19 · First Light · 41c42b34b2 · 2026-12-31",
+          "layout": {
+            "width": 412,
+            "doc": 412,
+            "scale": 2,
+            "maxTouchPoints": 0
+          },
+          "trustedTaps": 5,
+          "focus": true,
+          "closed": true
+        },
+        {
+          "zone": "codes",
+          "width": 390,
+          "height": 844,
+          "language": "ja",
+          "release": "Reading 17.4.19 · First Light · 41c42b34b2 · 2026-12-31",
+          "layout": {
+            "width": 390,
+            "doc": 390,
+            "scale": 2,
+            "maxTouchPoints": 0
+          },
+          "trustedTaps": 5,
+          "focus": true,
+          "closed": true
+        },
+        {
+          "zone": "codes",
+          "width": 412,
+          "height": 915,
+          "language": "en",
+          "release": "Reading 17.4.19 · First Light · 41c42b34b2 · 2026-12-31",
+          "layout": {
+            "width": 412,
+            "doc": 412,
+            "scale": 2,
+            "maxTouchPoints": 0
+          },
+          "trustedTaps": 5,
+          "focus": true,
+          "closed": true
+        }
+      ]
+    }
+  ]
+}

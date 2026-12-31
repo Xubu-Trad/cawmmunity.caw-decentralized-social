@@ -1,18 +1,18 @@
 {
-  "release": "Reading 17.4.18 · First Light · 184f5ac48a · 2026-12-31",
-  "revision": "184f5ac48a041ba8b53359d74ebba5b74f4b6c2c",
+  "release": "Reading 17.4.19 · First Light · 41c42b34b2 · 2026-12-31",
+  "revision": "41c42b34b2d22151d605eb259f0d4f17969f5d4d",
   "assets": {
     "tech": {
-      "index.html": "b6996668f4da543e1081587ff88253893c957cbf3884b6b73c057e7d0e5d6688",
-      "main": "018505fadfe78610e6ea4eeeddaf38324fd2d6eed0e48bf0e30a68c7bde66e80",
+      "index.html": "632bf312ec4ff146a9c33c072f0491a9e9209229f10ed40c35980a4e9572815f",
+      "main": "79be06a4651b13b003297ef9e2884065e8e16914acb064601202bb5d13a4ecaf",
       "reading.css": "a83f36c40afe25f65feb95367b9f59f91ed074976003fad4778a3505db900779",
-      "i-social.js": "bbbf859e9734e67eac7031f79ce4581b991f6ea471ce21687fb48be5c6bf97f0"
+      "i-social.js": "d1cbaf44a23d496b62480c7dd7e68f4796f631ff61b3bd46e36419167c145e57"
     },
     "codes": {
-      "index.html": "dc3f46ca653118d873608be4a83666d1ebfcb95d340fd414ca8ea9cf389a8605",
-      "main": "3b52bedc293a811d41b9dc7ccb4666451a4ca6be036ea29cf0dc93345ab80b29",
+      "index.html": "90c910cfa170e83ef4da01ef4806c23ab64a3160ffc82d95bd927e55d2488a05",
+      "main": "7d6f2824159b1c8429921da0ebac6c8383302961972b06ce2570d6134e84d4b1",
       "reading.css": "a83f36c40afe25f65feb95367b9f59f91ed074976003fad4778a3505db900779",
-      "i-social.js": "bbbf859e9734e67eac7031f79ce4581b991f6ea471ce21687fb48be5c6bf97f0"
+      "i-social.js": "d1cbaf44a23d496b62480c7dd7e68f4796f631ff61b3bd46e36419167c145e57"
     }
   }
 }
