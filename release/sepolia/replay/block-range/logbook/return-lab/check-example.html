@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; script-src 'sha256-6Fhv024lcV5+NsnUJJw3sUu24jjpXXl2o9xraMc0Bgo='; style-src 'sha256-F4qGFfEy1TeDXmPvnmyCTf7zoX6JXZ/SxUVz0ub58h0='">
-<title>Check the example · Community.CAW</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; script-src 'sha256-KgFPUQ63BH5Cy4TiF33H0usHYkDRu6MUAh3wPaYytB8='; style-src 'sha256-/cZWIpdctoKy3RNyi7jdZ4xMUlCgWrfwniBJJlVjXA0='">
+<title>Compare a fictional Journal · Community.CAW</title>
 <style>:root {
   color-scheme:dark;
   --lit:#8cffa9;
@@ -50,7 +50,19 @@ article{margin:26px 0 22px;background:linear-gradient(110deg,#0e241e,#091414);
 section{align-items:flex-start;margin-top:22px;padding:18px;background:#050d10a8;border:1px solid var(--rule);border-radius:8px}
 #signal{width:10px;height:10px;flex:none;border:1px solid var(--dim);border-radius:50%;margin-top:.5em}
 [data-state=match] #signal{border-color:var(--lit);background:var(--lit);box-shadow:0 0 12px #5fff9199}
-[data-state=match] strong{color:var(--lit)}
+[data-state=match] strong{color:var(--ink)}
+#completion{display:block;color:#ffdb93;font-weight:650}
+#completion[hidden]{display:none}
+#result{scroll-margin-block:16px}
+#result p#message{margin-top:8px}
+#report{display:block;padding:12px 14px;background:#0d1b1b;border-inline-start:3px solid #76eb9c;line-height:1.55;margin-bottom:16px}
+@media(max-height:745px){
+ body{padding-block:12px}
+ header{padding-bottom:9px}
+ .kicker{margin:14px 0 6px}
+ article{margin-block:14px}
+ #intro{margin-top:8px}
+}
 [data-state=mismatch] strong,[data-state=error] strong{color:#ffd08c}
 [data-state=mismatch] #signal,[data-state=error] #signal{border-color:#ffd08c;background:#ffd08c}
 #result p{margin:4px 0 0;font-size:.94rem}
@@ -83,8 +95,8 @@ footer{font-size:.8rem;color:var(--dim)}
     <button type="button" id="language" lang="ja">日本語</button>
   </header>
   <span class="kicker" data-copy="label">Fictional records only</span>
-  <h1 data-copy="title">Check the example</h1>
-  <p id="intro" data-copy="intro">Choose only the published fictional sample. Keep real archives private.</p>
+  <h1 data-copy="title">Compare a fictional Journal</h1>
+  <p id="intro" data-copy="intro">Compare a practice file with the published example. Keep real records private.</p>
   <article>
     <noscript>JavaScript is off. No check has been made. 照合は行われていません。</noscript>
     <div class="line">
@@ -95,7 +107,7 @@ footer{font-size:.8rem;color:var(--dim)}
     </div>
     <section id="result" role="status" aria-live="polite" aria-atomic="true">
       <span id="signal" aria-hidden="true"></span>
-      <div><strong id="signal-title">Waiting for a file</strong><p id="message"></p></div>
+      <div><strong id="signal-title">Waiting for a file</strong><span id="completion" hidden></span><p id="message"></p></div>
     </section>
     <dl id="totals" hidden>
       <div><dt data-copy="credit">Available · test CAW</dt><dd id="credit"></dd></div>
@@ -107,6 +119,8 @@ footer{font-size:.8rem;color:var(--dim)}
   <aside>
     <h2 data-copy="boundary">Did the original save finish?</h2>
     <p data-copy="note">A complete file can survive an interrupted save. The original result is unknown.</p>
+    <code id="report" lang="en">SAVED AND REOPENED. The fictional Journal matches. No independent recovery claim.</code>
+    <p data-copy="missing">If either is missing, keep the original unopened and make a fresh test in a new folder.</p>
   </aside>
   <details>
     <summary data-copy="details">Which example does this check?</summary>
@@ -119,39 +133,45 @@ footer{font-size:.8rem;color:var(--dim)}
 const $=id=>document.getElementById(id);
 const language={
   en:{
-    title:'Check the example',brand:'Offline Journal',label:'Fictional records only',
-    intro:'Choose the sample Journal saved by the recovery test. This page compares its contents on this device. Keep personal files and real archives out of this check.',
+    title:'Compare a fictional Journal',brand:'Offline Journal',label:'Fictional records only',
+    intro:'Use only the practice file. This checks its contents on your device. Keep real records private.',
     choose:'Choose sample file',reset:'Clear',local:'Offline · No upload',
     idle:['Waiting for a file','Choose read.html or example.html from the fictional test.'],
     busy:['Checking the file…','Reading the contents on this device.'],
-    match:['Exact match','The file you selected matches the published example. The figures below come from this copy.'],
-    mismatch:['Stop here','This file differs from the example or is incomplete. Leave it as it is.'],
-    error:['Check unavailable','The file could not be read or this browser cannot check it offline. Leave it unopened.'],
+    completion:'Original save unconfirmed',
+    match:['Contents match the example','This file alone cannot tell you if saving finished. Look for the original exit code and message described below.'],
+    mismatch:['Contents differ','Keep this file unopened. Check that you chose the right example. Do not use it for recovery.'],
+    error:['Unable to check contents','Keep the file unopened. Retry in a browser with offline file checks. No comparison was made.'],
     credit:'Available · test CAW',stake:'Staked · test CAW',posts:'Posts',changes:'Transfers',
-    boundary:'Did the original save finish?',
-    note:'Even a perfect copy can remain after a save stops early. Only a successful finish reported by the original command confirms that run. If you missed it, keep that run unconfirmed.',
+    boundary:'How to check the original save',
+    note:'An interrupted save can leave a complete file. Check the original terminal for both exit code 0 and this exact message from the same run of save-example.mjs.',
+    missing:'Missing either one? Keep the file unopened and the run unconfirmed. To try again, run the fictional test in a new, empty folder. A new run cannot confirm an earlier one.',
     details:'Which example does this check?',
     size:'The public sample from 29 December 2026 has 57,308 bytes. Its SHA-256 fingerprint is',
     foot:'This sample says nothing about who held the archive or whether a live account can be recovered.'
   },
   ja:{
-    title:'サンプルを確認する',brand:'オフライン日誌',label:'架空のデータ専用',
-    intro:'復元テストで保存したサンプルの日誌を選んでください。この端末内で内容を照合します。個人のファイルや実際のアーカイブは選ばないでください。',
+    title:'練習用の日誌を照合する',brand:'オフライン日誌',label:'架空のデータ専用',
+    intro:'架空のデータを使った練習用ファイルを、この端末で見本と比べます。実際の記録は選ばないでください。',
     choose:'サンプルを選択',reset:'クリア',local:'オフライン・外部送信なし',
     idle:['ファイルを選んでください','架空のテストで作成した read.html または example.html を選びます。'],
     busy:['照合中…','この端末でファイルを読み込んでいます。'],
-    match:['内容が一致しました','選んだファイルは公開サンプルと一致します。下の数値はこのファイルから読み取りました。'],
-    mismatch:['ここで中止してください','内容がサンプルと異なるか、ファイルが不完全です。ファイルはそのまま残してください。'],
-    error:['確認できません','ファイルを読み取れないか、このブラウザーではオフラインで照合できません。開かずに保管してください。'],
+    completion:'元の保存処理の完了は未確認です',
+    match:['内容は見本と一致しています','このファイルだけでは、保存が最後まで終わったか分かりません。下の説明に沿って、保存時の記録を確認してください。'],
+    mismatch:['内容が見本と異なります','ファイルは開かずに保管し、選んだファイルを確認してください。復元には使わないでください。'],
+    error:['照合できませんでした','ファイルは開かずに保管してください。オフラインで照合できるブラウザーでもう一度お試しください。'],
     credit:'利用可能なテストCAW',stake:'ステーク中のテストCAW',posts:'投稿数',changes:'譲渡回数',
-    boundary:'最初の保存は完了しましたか？',
-    note:'保存処理が途中で止まっても、完全なコピーが残ることがあります。その実行の完了を確認できるのは、元のコマンドが正常終了を報告した場合だけです。報告を確認できなければ、未確認として扱ってください。',
+    boundary:'保存したときの記録を確認する',
+    note:'途中で止まっても、完全なファイルが残ることがあります。保存時に save-example.mjs を実行した端末で、同じ実行の終了コードが 0 で、次のメッセージが表示されたか、両方を確認してください。',
+    missing:'どちらかが分からなければ、保存は未確認のままです。ファイルは開かずに保管してください。練習をやり直すときは新しい空のフォルダーを使ってください。前の保存を後から証明することはできません。',
     details:'照合するサンプルについて',
     size:'2026年12月29日に公開されたサンプルは57,308バイトです。SHA-256ハッシュ値は以下の通りです。',
     foot:'この確認だけでは、誰がアーカイブを保管していたか、実際のアカウントを復元できるかは分かりません。'
   }
 };
-let lang='en',statusKey='idle',version=0;
+// Only a public language code survives reload. No file information or result is retained.
+const preference=()=>location.hash==='#ja'?'ja':'en';
+let lang=preference(),statusKey='idle',version=0;
 const ids=['credit','stake','posts','changes'];
 function render(){
   const t=language[lang];
@@ -162,9 +182,13 @@ function render(){
   for(const el of document.querySelectorAll('[data-copy]'))el.textContent=t[el.dataset.copy];
   $('result').dataset.state=statusKey;
   $('signal-title').textContent=t[statusKey][0];
+  const final=['match','mismatch','error'].includes(statusKey);
+  $('completion').hidden=!final;
+  $('completion').textContent=final?t.completion:'';
   $('message').textContent=t[statusKey][1];
   $('totals').hidden=statusKey!=='match';
   $('reset').hidden=statusKey==='idle';
+  if(final)$('result').scrollIntoView({block:'nearest',behavior:'instant'});
 }
 function clear(){
   version++;
@@ -173,7 +197,12 @@ function clear(){
   statusKey='idle';
   render();
 }
-$('language').addEventListener('click',()=>{lang=lang==='en'?'ja':'en';render()});
+$('language').addEventListener('click',()=>{
+  lang=lang==='en'?'ja':'en';
+  try{history.replaceState(null,'','#'+lang)}catch{location.hash=lang}
+  render();
+});
+window.addEventListener('hashchange',()=>{lang=preference();render()});
 $('reset').addEventListener('click',()=>{clear();$('choose').focus()});
 $('choose').addEventListener('click',()=>{clear();$('sample').click()});
 $('sample').addEventListener('change',async event=>{
