@@ -121,6 +121,15 @@ function read(dir,index,expected){
   if(index)need(hash(encoded(rows.at(-1)))===expected,'different prior record');
   return rows;
 }
+// An optional pre-exchange comparison must start from the existing four
+// exact, ordered records. Never infer a valid issue from its timestamp alone.
+export function issuedForPair(dir,issued){
+  trusted(dir,true);
+  const [lock,,,issue]=read(dir,4,issued);
+  need(!dual(lock.kind)&&lock.pair[0].mode==='records'&&lock.pair[1].mode==='held',
+    'private record and directory holders');
+  return issue;
+}
 function summary(rows){
   const [x,arm,stopped,issued,review]=rows;
   if(!review)return {privateOutput:true,stage:rows.at(-1).stage,

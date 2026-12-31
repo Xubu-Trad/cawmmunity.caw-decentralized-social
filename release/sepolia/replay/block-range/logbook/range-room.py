@@ -1,0 +1,95 @@
+"""Recompute one plain-response archive after the source and builder disappear.
+Requires Linux with working unprivileged namespaces, a trusted checkout and a
+private, empty result directory. A selected spelling enters by stdin only.
+"""
+import os
+from pathlib import Path
+import resource
+import shutil
+import stat
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[4]
+LOG = HERE.relative_to(ROOT)
+MODULES = {
+    LOG: ("activity custody-paths ledger private-files range-reader receipts recover rewards"),
+    LOG.parent / "state": "account pieces plan read state trial-rpc trie",
+    LOG.parents[1] / "fragments": "store",
+    Path("release/sepolia/observer"): "headers transport",
+    Path("public"): "bounded-json",
+    Path("reference"): "ethereum-state-proof keccak256",
+}
+PARTS = {"blocks.ndjson", "receipts.ndjson", "proofs.ndjson", "slots.ndjson", "chain-id.json"}
+
+
+def need(test):
+    if not test:
+        raise ValueError("local input")
+
+
+def private(value, directory=False):
+    p = Path(value)
+    need(p.is_absolute() and str(p.resolve(strict=True)) == value)
+    s = p.lstat()
+    need(s.st_uid == os.geteuid() and not (s.st_mode & 0o077))
+    if directory:
+        need(stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode) == 0o700)
+    else:
+        need(stat.S_ISREG(s.st_mode) and s.st_nlink == 1 and 0 < s.st_size <= (8 << 20))
+    return p
+
+
+def run(mode, height, parent, programs, round_file, outside, archive, receipt, output):
+    need(sys.platform == "linux" and mode in ("check", "all", "one"))
+    os.umask(0o077)
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    box, node = shutil.which("bwrap"), shutil.which("node")
+    need(box and node)
+    source, out = private(archive, True), private(output, True)
+    need(source != out and out not in source.parents and source not in out.parents)
+    need(not any(out.iterdir()) and {item.name for item in source.iterdir()} == PARTS)
+    for item in PARTS:
+        private(str(source / item))
+    inputs = [private(p) for p in (parent, programs, round_file, outside, receipt)]
+    need(len(set(inputs)) == 5 and not any(source in i.parents for i in inputs))
+    opts = [box, "--unshare-all", "--new-session", "--die-with-parent", "--cap-drop", "ALL",
+            "--clearenv", "--proc", "/proc", "--dev", "/dev", "--ro-bind",
+            str(Path(node).resolve()), "/node"]
+    for lib in ("/lib", "/lib64", "/usr/lib"):
+        if Path(lib).is_dir():
+            opts.extend(["--ro-bind", lib, lib])
+    for directory, names in MODULES.items():
+        for stem in names.split():
+            path = directory / (stem + ".mjs")
+            src = ROOT / path
+            need(src.resolve(strict=True) == src and stat.S_ISREG(src.lstat().st_mode))
+            opts.extend(["--ro-bind", str(src), "/reader/" + str(path)])
+    refs = []
+    for i, path in enumerate(inputs):
+        refs.append("/pins/" + str(i))
+        opts.extend(["--ro-bind", str(path), refs[-1]])
+    opts.extend(["--ro-bind", str(source), "/archive", "--bind", str(out), "/result",
+                 "--remount-ro", "/", "--chdir", "/result", "--", "/node",
+                 "/reader/" + str(LOG) + "/range-reader.mjs", mode, height,
+                 *refs[:4], "/archive", refs[4]])
+    request = b""
+    if mode == "one":
+        need(not sys.stdin.isatty())
+        request = sys.stdin.buffer.read(67)
+        need(0 < len(request) < 67)
+    if mode != "check":
+        opts.append("/result/private.json")
+    proc = subprocess.run(opts, input=request, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                          timeout=900, check=False, close_fds=True, env={"PATH": "/usr/bin:/bin"})
+    need(proc.returncode == 0 and 0 < len(proc.stdout) <= 4096)
+    sys.stdout.buffer.write(proc.stdout)
+
+
+if __name__ == "__main__":
+    try:
+        run(*sys.argv[1:])
+    except (OSError, TypeError, ValueError, subprocess.SubprocessError):
+        print("INCOMPLETE. Check isolated runtime, pins, evidence, local request and output directory.", file=sys.stderr)
+        sys.exit(2)

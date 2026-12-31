@@ -1,5 +1,7 @@
 # A second way to find the starting checkpoint
 
+[Verify a later state from the earlier holder root using three files](HOLDER.md). The short reader and full 13-checkpoint reader reached the same execution block. Both records are historical. Independent starting trust remains open.
+
 This is a read-only Sepolia experiment. It does not start from a root suggested by a CAW archive. Its result is relative to the operator's own choice of sources and local time. It does not prove that the sources are run independently, and does not settle [weak subjectivity](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/weak-subjectivity/).
 
 [Verify the direct beacon path and renew in one run](LINEAGE.md) · [Compare two nodes before reading an archive](OBSERVERS.md) · [Reopen an expired checkpoint and require the next signed observation](RENEWAL.md) · [Compare your own synced client](RENEWAL.md#ask-a-different-operator-to-start-from-their-own-client) · [Tests](CHECKS.md)

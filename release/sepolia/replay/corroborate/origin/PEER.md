@@ -1,6 +1,10 @@
 # What an earlier reader can rule out
 
+[Verify a later state from the earlier holder root using three files](HOLDER.md). The short reader and full 13-checkpoint reader reached the same execution block. Both records are historical. Independent starting trust remains open.
+
 On 21 December 2026 at 07:13:57 UTC the full read-only Sepolia replay reached execution block **12,381,371**. An independently reported starting root constrained the reader before it accepted that result. This run is evidence about one history. **It cannot authenticate an initial root for a new participant.** No CAW deployment, accounts, wallet, secrets or spending were involved.
+
+A new [outside execution check](EXECUTION-FIRST.md) can pin an independently finalized execution hash before acquisition and compare the parent path with the storage proof. The historical results below do not have those separate inputs.
 
 ## The extra check
 

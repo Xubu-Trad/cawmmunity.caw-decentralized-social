@@ -24,6 +24,20 @@ export function rawData(name,streams,proofs){
   return {name,end,raw,parts,points,frames,roles};
 }
 
+export function derivedData(name,folder){
+  assert(name==='first'||name==='second');
+  const dir=join(folder,name),points=[97,170];
+  const raw=['blocks','receipts','proofs'].map(k=>input(join(dir,k+'.ndjson')));
+  const parts=unpack(raw,170);
+  const tag='0x'+Buffer.from('CAW/DERIVED-PRACTICE/1').toString('hex');
+  assert(parts.blocks.size===170);
+  for(const rows of parts.blocks.values())assert(rows.length===1&&rows[0].extraData===tag);
+  const frames=points.map(n=>input(join(dir,n+'.json')));
+  for(const frame of frames)assert.equal(JSON.parse(frame)[0],'caw/derived-practice/1');
+  const roles=JSON.parse(frames[1])[3].map(r=>r.slice(0,2));
+  return {name,end:170,derived:true,raw,parts,points,frames,roles};
+}
+
 async function fixture(bin,work,payload,old,job){
   const child=spawn(resolve(bin),old?['--local-zero-v1']:[],{cwd:work,timeout:180000,
     env:{GOMAXPROCS:'2'},stdio:['pipe','pipe','pipe']});
@@ -46,7 +60,7 @@ export async function produce(bin,work,source,job){
     const [,h,nodes,cells]=JSON.parse(source.frames[i]);
     const header=source.parts.blocks.get(source.points[i])[0];
     assert.equal(h[0][3],header.stateRoot);
-    return fixture(bin,work,{header,nodes,tables:cells.map(r=>r[2])},source.end===170,query=>{
+    return fixture(bin,work,{header,nodes,tables:cells.map(r=>r[2])},source.end===170&&!source.derived,query=>{
       byHash.set(header.hash,query);
       return start(i+1);
     });
@@ -65,12 +79,23 @@ export async function endpoint(parts,proofs,job){
       assert(q.jsonrpc==='2.0'&&Number.isSafeInteger(q.id)&&Array.isArray(q.params));
       const [p,s,point]=q.params;
       allow.count++;
+      if(allow.observe)await allow.observe(q);
       let result;
       if(q.method==='eth_chainId'){assert(!q.params.length);result='0xaa36a7'}
       else if(q.method==='eth_getBlockByNumber'){
         assert(q.params.length===2&&s===false);result=parts.blocks.get(Number(p))[0];
+      }else if(q.method==='eth_getTransactionReceipt'){
+        assert(allow.single&&q.params.length===1);
+        const matches=[];
+        for(const [n,[b]] of parts.blocks){
+          const i=b.transactions.indexOf(p);
+          if(i>=0)matches.push({...parts.batches.get(n)[0][i],transactionHash:p});
+        }
+        assert.equal(matches.length,1);
+        allow.receipts++;
+        result=matches[0];
       }else if(q.method==='eth_getBlockReceipts'){
-        assert(q.params.length===1);allow.receipts++;
+        assert(!allow.single&&q.params.length===1);allow.receipts++;
         if(allow.denyReceipt===Number(p))throw Error('withheld receipt');
         result=parts.batches.get(Number(p))[0];
       }else{

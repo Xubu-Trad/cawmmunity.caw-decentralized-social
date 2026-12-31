@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strconv"
 	"time"
 
 	"github.com/ethereum/go-ethereum/beacon/merkle"
@@ -40,6 +41,9 @@ type result struct {
 }
 
 func run(input io.Reader) (result, error) {
+	return validate(input, params.SepoliaLightConfig.Checkpoint, 0, 400)
+}
+func validate(input io.Reader, expected common.Hash, slot, max uint64) (result, error) {
 	var out result
 	cfg := params.SepoliaLightConfig
 	bad := errors.New("incomplete committee evidence")
@@ -49,7 +53,7 @@ func run(input io.Reader) (result, error) {
 		return out, bad
 	}
 	base := initial.Header.Beacon
-	if base.Hash() != cfg.Checkpoint {
+	if base.Hash() != expected || (slot != 0 && base.Slot != slot) {
 		return out, bad
 	}
 	seed := types.BootstrapData{Header: base, Committee: initial.Committee, CommitteeRoot: initial.Committee.Root(), CommitteeBranch: initial.Branch}
@@ -57,11 +61,11 @@ func run(input io.Reader) (result, error) {
 		return out, err
 	}
 	out.Start = base.Slot
-	out.Source = cfg.Checkpoint
+	out.Source = expected
 	out.MinParticipants = 512
 	keys := initial.Committee
 	nowSlot := uint64(time.Now().Unix()-1655733600) / 12
-	for period := base.SyncPeriod(); period <= base.SyncPeriod()+400; period++ {
+	for period := base.SyncPeriod(); period <= base.SyncPeriod()+max; period++ {
 		var s step
 		if err := dec.Decode(&s); err != nil {
 			return out, bad
@@ -110,8 +114,31 @@ func run(input io.Reader) (result, error) {
 	}
 	return out, bad
 }
+
+// Cold comparisons must be explicitly requested. Preserve the configured
+// checkpoint for the original historical reader. This mode only verifies
+// signatures relative to a caller pin. The holder checks age and custody.
+func caller(input io.Reader, args []string) (result, error) {
+	if len(args) == 0 {
+		return run(input)
+	}
+	bad := errors.New("expected separate anchor")
+	if len(args) != 3 || args[0] != "--held-root" {
+		return result{}, bad
+	}
+	n, err := strconv.ParseUint(args[1], 10, 64)
+	if err != nil || n < 353024*32 || n >= 1<<30 || n%32 != 0 || strconv.FormatUint(n, 10) != args[1] {
+		return result{}, bad
+	}
+	var root common.Hash
+	if root.UnmarshalText([]byte(args[2])) != nil || root.Hex() != args[2] || root == (common.Hash{}) {
+		return result{}, bad
+	}
+	return validate(input, root, n, 1)
+}
+
 func main() {
-	report, err := run(os.Stdin)
+	report, err := caller(os.Stdin, os.Args[1:])
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "Incomplete Sepolia committee chain")
 		os.Exit(1)

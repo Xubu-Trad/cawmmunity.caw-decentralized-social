@@ -3,7 +3,7 @@
 import {parseBoundedJson} from '../../../../../public/bounded-json.mjs';
 import {pathToFileURL} from 'node:url';
 import {inspectEthereumStateProof,inspectTrieProof} from '../../../../../reference/ethereum-state-proof.mjs';
-import {chain,data,hash,need,tuple} from './trie.mjs';
+import {chain,rangeHeaders,data,hash,need,tuple} from './trie.mjs';
 import {collectParts} from './pieces.mjs';
 import {accountsAt,verifyRoles,holding} from './read.mjs';
 import {input,selection,privateResult} from './state.mjs';
@@ -85,6 +85,18 @@ function inspectParts(headers,roles,raws,pins,trial,checkedRows) {
   verifyRoles(roles,pins.binding);
   const {from,root}=checkpoint(headers,pins);
   need(from.copies.length===0,'headers only');
+  return inspectSlots(roles,raws,trial,checkedRows,from,root);
+}
+
+// This entry point requires the full independently bounded chain. Never
+// accept legacy zero records or a substituted state root on this path.
+export function rangeSlots({headers,pairs,end,origin,tip,binding},raws){
+  verifyRoles(pairs,binding);
+  const root=rangeHeaders(headers,end,tip,origin);
+  return inspectSlots(pairs,raws,false,undefined,{headers},root);
+}
+
+function inspectSlots(roles,raws,trial,checkedRows,from,root){
   const targets=new Map(roles.map(([address,code])=>[address,{code,cells:new Map()}]));
   let count=0;
   const oldZeros=[];

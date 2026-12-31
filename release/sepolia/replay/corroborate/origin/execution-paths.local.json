@@ -1,0 +1,68 @@
+{
+  "scope": "HISTORICAL_PATH_CHECKS_ONLY",
+  "atUTC": "2026-12-21",
+  "base": "c68f5d2a6a3fdff37aa05e8e5a27d74477c84345",
+  "network": 11155111,
+  "verification": {
+    "environment": "In-memory V8 with test adapters for module and file inputs, UTF-8, Node buffers, assertions and SHA-256. Repository header, beacon SSZ and account/storage verifiers.",
+    "groups": 7,
+    "modifiedHeadersRefused": 187,
+    "mixedHistoricalInputsRefused": 30,
+    "additionalAsynchronousRefusals": 15,
+    "additionalSynchronousRefusals": 28,
+    "originalZeroObserverReport": "REFUSED",
+    "replayedFullJoinedCommandWithNewOutsideExecutionWitness": "NOT RUN",
+    "nativeNode": "NOT RUN for this change",
+    "reason": "Local test volume unavailable. Run the Node test on a separate machine."
+  },
+  "historical": [
+    {
+      "sample": "renewal",
+      "slot": 11839616,
+      "finalized": 11839680,
+      "number": 12379341,
+      "hash": "0x254fb80109f84927a3abfe0a63b198954138bb1a1d379492164589904198e1db",
+      "stateRoot": "0x95d1a5075ca4bb6d5b08b2b89d8dea93a857d53e368054eebb3003ece3551ba5",
+      "executionParent": "0xacad94db976f9e5a0942d1c16a9828236ad437237fa98b66f732f0d688660053",
+      "root": "0x87b96892ed0fbdbdc988a45c6cff86dbf6d297765faeac65931e81e34a107be7",
+      "tipRoot": "0xc7b30e779efdf8c76386d00a5d1046591305b070fd0d627d902443b8f25aedc5",
+      "fromExecution": 60,
+      "links": 62,
+      "skippedSlots": 2
+    },
+    {
+      "sample": "corroboration",
+      "slot": 11840288,
+      "finalized": 11840352,
+      "number": 12379974,
+      "hash": "0xe1d7d584ba1953322eb56ac638a35ecd5b778107bb546289db244477edbdc42c",
+      "stateRoot": "0x72d2b7c74d763c43d238518dc4efd559e3a99ea7ea65b6a28270dec182ead347",
+      "executionParent": "0xc6ebb4817c29fb6be8b9f693fab49e25e558f590201e8b2d33ef24beada541c6",
+      "root": "0xa1ccb8b99e73b26f7b5b7dfa69373cf65bc69a782dd76ced18a73d8239552754",
+      "tipRoot": "0xe5bca815c5c6568383fee78f220564949b58d7b323f40540026f5c277d06b004",
+      "fromExecution": 57,
+      "links": 59,
+      "skippedSlots": 5
+    },
+    {
+      "sample": "peer-cycle",
+      "slot": 11841760,
+      "finalized": 11841824,
+      "number": 12381342,
+      "hash": "0x9bbbd78caa64a68af75aaf054a2105428267a9e473e0b3f20877ce54b0f0a6ac",
+      "stateRoot": "0xc76e12fd50768389579202b1fc1c8d86ddfbe4a3859256aaece1e7ed917d8032",
+      "executionParent": "0x807ced4e05452b75eb9a713b216f881fd8a27f7ea9b8b36276821fdc9d977dc9",
+      "root": "0x8f1e4f839b773e8c63f85f2fa19de73c7b0ba9edd787ffbb4a43e9e41c6222e7",
+      "tipRoot": "0xa83bfac05a0b2f9c1ab638455ba7c10a2e1aed404d54233d92baf1efdc5c8efe",
+      "fromExecution": 61,
+      "links": 63,
+      "skippedSlots": 1
+    }
+  ],
+  "freshness": "EXPIRED",
+  "independentExecutionInputs": 0,
+  "independentCustody": false,
+  "initialTrustEstablished": false,
+  "signingEnabled": false,
+  "publicRelease": "BLOCKED"
+}

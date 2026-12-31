@@ -1,0 +1,52 @@
+{
+  "schema": "caw/sepolia/holder-result/1",
+  "network": 11155111,
+  "scope": "HISTORICAL_ONLY",
+  "received": 1797824934,
+  "error": 15,
+  "refSlot": 11840320,
+  "refRoot": "0x199adaecfb34c93cdb2dd1be2f07166cdc7e1395be0b7df13a13212ea57a4ca1",
+  "refFinalized": 11840384,
+  "refSignedRoot": "0x64272bad7a53d0f4c8389cd60d1b95e52341de9f1fe4ca8b888b4f648bff5305",
+  "refHeight": 12380003,
+  "refHash": "0x6c132d9c5f347e911df11205c9f128a7b7db2f872ec0f878d4ee5e27fe82e7b7",
+  "head": {
+    "index": 13,
+    "prior": "d3e4e6c66f8aa4a4009ff7eed3eff0292f346dd2d465d8756c5920e1e78efaf9",
+    "priorSignedSlot": 11841856,
+    "checkpoint": "308957ede7013e982fcc720c02e46ebf51e36cdeae8a34ef3e1fb1fca5040741",
+    "slot": 11843488,
+    "root": "0x983f68a79946b3ca9313760f83121f0df85c89a8d93e92f44f5424831f6b8768",
+    "signedSlot": 11843488,
+    "signedRoot": "0x983f68a79946b3ca9313760f83121f0df85c89a8d93e92f44f5424831f6b8768",
+    "participants": 485,
+    "signatureSlot": 11843553,
+    "rotations": 0,
+    "gethPeriods": 343,
+    "proof": "093077c71858c74d58ffa7ac75ff939ac1b54017c82d892744c75575c197a370",
+    "observedAt": 1797856337
+  },
+  "execution": {
+    "height": 12382887,
+    "hash": "0x53330724e023675403699fdf8261d154bc7b55a1eb13d8710bd244ad8f4501c1",
+    "timestamp": 1797855444,
+    "stateRoot": "0x79a6fd4b13192d13414e19ba6f04704a682c26eb57b5ada8e7f3a07f715922a1"
+  },
+  "expiresExclusive": 1797859041,
+  "checkedAt": null,
+  "checkpoints": 13,
+  "independentReaders": [
+    "javascript",
+    "go-ethereum"
+  ],
+  "storageProofs": 4,
+  "wordsPerReaderPerProvider": 5,
+  "sourceIdentityProved": false,
+  "independentCustody": false,
+  "initialTrustEstablished": false,
+  "earlierFileContentsVerified": false,
+  "publicTransactions": false,
+  "fundedDeployment": false,
+  "referenceSha256": "0141c8c42a328f76a24dc5bcbdb6f4acf4af56846467248fa06170b943795f81",
+  "proofSha256": "520a5bddcac41b9e5ad4b3bb4da2cff91e4a7abf287302c4992b458115b31621"
+}

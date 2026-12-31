@@ -24,6 +24,12 @@ export function containsTag(body,query){
 
 export function timeline(files,{end,tip,binding},height=end){
   const h=recover(files,{end,tip,binding,points:[height],includeActivity:true});
+  return fromHistory(h,height);
+}
+
+// The archive reader provides an independently rechecked receipt history.
+export function fromHistory(h,height=h.end){
+  const {end,binding}=h;
   const v=h.views.get(height);
   const events=h.events.filter(x=>x.height<=height);
   const posts=new Map(),income=new Map(),seen=new Set();

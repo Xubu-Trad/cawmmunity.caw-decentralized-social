@@ -34,6 +34,8 @@ For two separately held observations at different times, see [the staggered hand
 
 ## Reproduce without a network
 
+Before disconnecting, install the locked browser dependencies from the repository root with `npm ci --ignore-scripts --prefix integration/local-console`. Use a trusted package cache or fetch the locked packages in a preparation environment. The beacon reader imports `@noble/curves/bls12-381` from this installation. An import failure means **not run**. This step does not install Go or supply the history.
+
 Use the [locked dependencies and 35 period files](README.md#offline-reproduction) before disconnecting. From the repository root, with `HISTORY` exported as an absolute path, use Linux, Bash, Node 24.20.0, Python 3.10+ and Go 1.27.5.
 
 ~~~bash

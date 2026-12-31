@@ -11,7 +11,7 @@ import {ordinary} from '../state/pieces.mjs';
 import {input} from '../state/state.mjs';
 import {data,need} from '../state/trie.mjs';
 import {inspectRows,emptyRoot} from './receipts.mjs';
-import {recover,bindingOf,flags} from './recover.mjs';
+import {recover,recoverRange,bindingOf,flags} from './recover.mjs';
 
 const blockFields=new Set(('parentHash sha3Uncles miner stateRoot transactionsRoot receiptsRoot '+
   'logsBloom difficulty number gasLimit gasUsed timestamp extraData mixHash nonce baseFeePerGas '+
@@ -110,11 +110,19 @@ export function checkRequest({end,tip,binding,roles,points=[end]}){
 }
 
 export async function collect(sources,options,record){
+  return collectAt(sources,options,record);
+}
+export async function collectRange(sources,options,record){
+  data(options.origin,32);
+  need(BigInt(options.origin)!==0n,'independent local parent');
+  return collectAt(sources,options,record,options.origin);
+}
+async function collectAt(sources,options,record,origin){
   checkRequest(options);
   const {end,tip,binding,roles,points=[end]}=options;
   const {choose,metrics}=await inventory(sources);
   const blocks=[],receipts=[],proofs=[];
-  let target=tip,size=0;
+  let target=tip,size=0,later=1n<<64n;
   function keep(rows,value){
     size+=Buffer.byteLength(JSON.stringify(value))+1;
     need(size<=24*1024*1024,'inventory bytes');
@@ -131,13 +139,16 @@ export async function collect(sources,options,record){
   for(let n=end;n>=1;n--){
     const block=await choose('header',n,'eth_getBlockByNumber',[q(n),false],b=>{
       const h=ordinary(b);
-      need(b.hash===target&&b.number===q(n)&&b.timestamp===q(1900000000+n)&&
+      need(b.hash===target&&b.number===q(n)&&
+        (origin===undefined?b.timestamp===q(1900000000+n):BigInt(b.timestamp)>0n&&
+        BigInt(b.timestamp)<later&&(n!==1||b.parentHash===origin))&&
         h[16]===emptyRoot,'wrong chain');
       // Reconstruct only the RPC fields that enter this trial reader.
       // The display-only hash list cannot prove transaction association.
       return Object.fromEntries(Object.entries(b).filter(([key])=>blockFields.has(key)));
     });
     const h=ordinary(block);
+    later=BigInt(block.timestamp);
     keep(blocks,block);
     // Retain the terminal paths while they are available. Reopening a
     // directory goes through the same validations as a new RPC response.
@@ -166,7 +177,7 @@ export async function collect(sources,options,record){
   }
   if(!record)await takeProofs();
   const files=[encoded(blocks.reverse()),encoded(receipts.reverse()),encoded(proofs)];
-  const h=recover(files,{tip,end,binding,points});
+  const h=origin===undefined?recover(files,{tip,end,binding,points}):recoverRange(files,options);
   const v=h.views.get(end);
   return {files,report:{scope:'RECEIPT_ARCHIVE_READ',end,receipts:h.receipts,names:v.records.size,
     posts:v.posts,failed:v.reverted,metrics,...flags}};

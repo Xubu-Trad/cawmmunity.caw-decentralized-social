@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {parseBoundedJson} from '../../../../../public/bounded-json.mjs';
 import {inspectEthereumStateProof} from '../../../../../reference/ethereum-state-proof.mjs';
-import {data,hash,need,trialHeaders} from '../state/trie.mjs';
+import {data,hash,need,rangeHeaders,trialHeaders} from '../state/trie.mjs';
 import {ordinary} from '../state/pieces.mjs';
 import {input,privateResult,selection} from '../state/state.mjs';
 import {inspectRows,emptyRoot} from './receipts.mjs';
@@ -108,7 +108,36 @@ export function allTrialViews(buffers,{end,tip,binding}){
   return replay(buffers,{end,tip,binding,points,includeActivity:true,includePrograms:true},true);
 }
 
-function replay(buffers,{end,tip,binding,points,includeActivity=false,includePrograms=false},full){
+// Record the values at the transfer instruction, even when other receipts
+// share its block. These amounts come from the replay. Storage is compared
+// separately at the last block only. Direct and rewards are cumulative.
+class RangeLedger extends Ledger {
+  changes=[];
+  shift(id,old,next,n){
+    const account=this.names.get(id);
+    const read=()=>{
+      const pending=this.distribution.pending(account);
+      return [account.liquid+pending,account.stake,account.direct,account.realized+pending,pending].map(String);
+    };
+    const before=account&&read(),epoch=account?.epoch;
+    super.shift(id,old,next,n);
+    if(!account||old===next)return;
+    const after=read();
+    need(account.epoch===epoch+1n&&account.owner===next&&before.every((x,i)=>x===after[i]),'value changed');
+    const [credit,stake,direct,rewards,pending]=after;
+    this.changes.push({height:n,index:this.position,token:id,from:old,to:next,epoch:String(account.epoch),
+      credit,stake,direct,rewards,pending,posts:account.posts.length,
+      funded:BigInt(credit)+BigInt(stake)>0n,writerAtPriorEpoch:account.posts.some(p=>
+        p.Writer===old&&p.Epoch===String(epoch)&&p.Block<=n)});
+  }
+}
+
+export function recoverRange(buffers,{end,tip,binding,origin}){
+  data(origin,32);
+  return replay(buffers,{end,tip,binding,points:[end],includeActivity:true,includePrograms:true},false,origin);
+}
+
+function replay(buffers,{end,tip,binding,points,includeActivity=false,includePrograms=false},full,anchor){
   data(tip,32);
   const {blocks,batches,proofs}=unpack(buffers,end);
   need(Array.isArray(points)&&points.length>0&&(full||points.length<=16)&&
@@ -122,10 +151,11 @@ function replay(buffers,{end,tip,binding,points,includeActivity=false,includePro
     },'block '+n);
     headers[n-1]=header;claims[n-1]=wanted;wanted=header[0];
   }
-  trialHeaders(headers,end,tip);
+  if(anchor!==undefined)rangeHeaders(headers,end,tip,anchor);
+  else trialHeaders(headers,end,tip);
   const pairs=programPairs(proofs,headers.at(-1)[3],binding);
   const roles=pairs.map(p=>p[0]);
-  const book=new Ledger(roles),views=new Map(),events=[];
+  const book=anchor===undefined?new Ledger(roles):new RangeLedger(roles),views=new Map(),events=[];
   for(let i=0;i<end;i++){
     const h=headers[i],n=i+1;
     need(h[16]===emptyRoot,'withdrawals');
@@ -136,6 +166,7 @@ function replay(buffers,{end,tip,binding,points,includeActivity=false,includePro
     need(gas<=500000000n,'gas budget');
     for(const [index,row] of rows.entries()){
       need(row.type!=='0x3','blob receipt');
+      if(anchor!==undefined)book.position=index;
       const social=book.apply(n,row);
       if(full)need(count<29&&book.names.size<=2&&book.sequence<=3&&book.owners.length<=3&&
         book.balances.size<=16&&book.actions<=14,'outside custody profile');
@@ -145,7 +176,8 @@ function replay(buffers,{end,tip,binding,points,includeActivity=false,includePro
     }
     if(points.includes(n))views.set(n,{...book.snapshot(),head:claims[i],gas:Number(gas)});
   }
-  return {end,tip,binding,roles,headers,views,receipts:count,...(includePrograms?{pairs}:{}),...(includeActivity?{events}:{})};
+  return {end,tip,binding,roles,headers,views,receipts:count,
+    ...(anchor===undefined?{}:{origin:anchor,changes:book.changes}),...(includePrograms?{pairs}:{}),...(includeActivity?{events}:{})};
 }
 
 export function selected(history,point,name){

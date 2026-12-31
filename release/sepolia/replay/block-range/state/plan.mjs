@@ -31,7 +31,7 @@ export function start(headers,roles,pins,{compact=false}={}){
 }
 // The default front-loads depth and index. A compact start defers both
 // until a proven stake calls for the reward tree. Never infer a zero.
-function baseKeys(roles,token,compact){
+export function baseKeys(roles,token,compact){
   const account=compact?[1n,2n,3n,4n]:[1n,2n,3n,4n,8n];
   const totals=compact?[5n,6n]:[5n,6n,10n];
   return [
@@ -49,7 +49,7 @@ export function next(headers,roles,responses,pins,{localTrial=false}={}){
   for(const [i,keys] of baseKeys(roles,token,true).entries())for(const slot of keys)access[i](slot);
   return requests(roles,route(access,token),from.headers,5);
 }
-function route(access,token,needMetadata){
+export function route(access,token,needMetadata){
   const owner=access[1](mapping(token,2n));
   need(owner>0n&&owner<1n<<160n&&access[1](mapping(token,8n))>0n,'unregistered');
   const pool=access[2];

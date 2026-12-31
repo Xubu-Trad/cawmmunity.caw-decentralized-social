@@ -124,11 +124,21 @@ export function trialHeaders(headers,end,tip) {
   need(end>=5&&headers[0][0]==='0x881bae04f97f2cf9581d7718c2ac6bf326ec5d5d779a0075a377e76aa0cbcc92','trial genesis');
 }
 
-function linked(headers,point,end,tip) {
+// Separate local reader. Both ends are fixed independently for a range,
+// but block times can come from a different operator's own Cancun node.
+export function rangeHeaders(headers,end,tip,origin) {
+  data(origin,32);
+  need(end>=5&&origin!==tip&&BigInt(origin)>0n,'range origin');
+  linked(headers,1,end,tip,true);
+  need(headers[0][0]===origin,'different local origin');
+  return headers[end-1][3];
+}
+
+function linked(headers,point,end,tip,variable=false) {
   need(Number.isSafeInteger(point)&&Number.isSafeInteger(end)&&1<=point&&point<=end&&end<=4096
     &&tuple(headers,end-point+1),'interval');
   data(tip,32);
-  let wanted=tip;
+  let wanted=tip,later=1n<<64n;
   for(let i=headers.length-1;i>=0;i--) {
     const row=headers[i];
     need(tuple(row,lengths.length),'Cancun header');
@@ -138,7 +148,10 @@ function linked(headers,point,end,tip) {
       need(b.length<=32&&b[0]!==0,'header quantity');
       return b.length?BigInt(row[j]):0n;
     };
-    need(num(8)===BigInt(point+i)&&num(11)===BigInt(1900000000+point+i),'header position');
+    const time=num(11);
+    need(num(8)===BigInt(point+i)&&(variable?time>0n&&time<later:
+      time===BigInt(1900000000+point+i)),'header position');
+    later=time;
     need(row[1]===hash(rlp([]))&&num(7)===0n&&num(17)===0n&&fields[12].length<=32
       &&num(9)<=1000000000n&&num(10)<=num(9),'trial header');
     num(15);num(18);
