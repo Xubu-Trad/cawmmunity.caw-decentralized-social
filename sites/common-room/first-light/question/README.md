@@ -24,6 +24,10 @@ The [main text](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social
 
 Use **Compare the sources** for the passages, the numerical comparison and the open trial entry. **All 14 questions** opens the existing reader. The homepage labels follow all 29 interface choices. Non-English wording is preliminary. The older standalone sources page has its own smaller set of languages.
 
+## Reading numbers in different languages
+
+The earlier Spanish prompt said **2.000** but its table used **2,000**. The example now uses the same notation throughout, including when the reader changes language mid-draft. For example, the Spanish table shows **2.000**, **1.600** and **400**. The Persian table shows **۲٬۰۰۰**, **۱٬۶۰۰** and **۴۰۰**. The build checks the translated total before producing the labels for the table. A missing, altered or second amount in the question stops the build. The price and allocations stay fixed in the example. No translation feeds a calculation in the practice wallet or the protocol.
+
 ## How the draft works
 
 Open **Draft a reply**. The browser creates a plain text field for up to 1,200 UTF-16 code units, unrelated to the open character rule for posts. Changing language or collapsing the sheet keeps the draft on the same page. Navigating away clears it. Copy it first if you want to keep it. The page never submits or saves the answer. Clipboard permissions can vary. If direct copying is unavailable the text is selected for manual copying. The site does not read your clipboard. A copied answer may remain available outside the page, including to a synced device.

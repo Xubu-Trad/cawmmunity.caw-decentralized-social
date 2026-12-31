@@ -4,12 +4,15 @@
   const section=document.getElementById('question-05');
   if(!section)return;
   const catalog=__CAW_QUESTION_WORDS__;
+  const amounts=__CAW_QUESTION_AMOUNTS__;
+  const figures=section.querySelectorAll('caption bdi,td bdi');
   const template=section.querySelector('template');
   let input;
   const action=section.querySelector('button');
   const status=section.querySelector('[role=status]');
   const edit=section.querySelector('details');
-  const words=()=>catalog[Object.hasOwn(catalog,document.documentElement.lang)?document.documentElement.lang:'en'];
+  const locale=()=>Object.hasOwn(catalog,document.documentElement.lang)?document.documentElement.lang:'en';
+  const words=()=>catalog[locale()];
   let revision=0;
   function update(){
     revision++;
@@ -17,7 +20,8 @@
     status.textContent='';
   }
   function localize(){
-    const labels=words();
+    const labels=words(),values=amounts[locale()];
+    figures.forEach((node,i)=>{node.textContent=values[i]});
     for(const el of document.querySelectorAll('[data-q5]'))el.textContent=labels[el.dataset.q5];
     update();
   }

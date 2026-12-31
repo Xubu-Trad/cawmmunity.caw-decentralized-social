@@ -1,6 +1,7 @@
 // Standalone browser reproduction. Only the published mode can leave loopback.
 // The script neither signs in nor uses a real clipboard.
 import assert from 'node:assert/strict';
+import {exampleAmounts} from './insert.mjs';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {createRequire} from 'node:module';
@@ -15,6 +16,7 @@ assert(['webkit','firefox','chromium'].includes(engine));
 assert(!only||['tech','codes'].includes(only));
 const build=JSON.parse(readFileSync(join(pair,'build.json')));
 const words=JSON.parse(readFileSync(new URL('words.json',import.meta.url)));
+const amounts=exampleAmounts(words);
 const library=createRequire(import.meta.url)(process.env.CAW_PLAYWRIGHT||'playwright');
 const browser=await library[engine].launch({headless:true,executablePath:process.env.CAW_BROWSER||undefined,
   ...(engine==='chromium'?{args:['--no-first-run','--disable-background-networking']}:{})});
@@ -195,7 +197,8 @@ async function visit(site,url,w,h,lang,theme,plain,full,firstVisit=false){
     assert.equal(await p.locator(q+' h2').textContent(),words[lang].title);
     assert.equal(await summary.locator('[data-q5]').textContent(),words[lang].draft);
     assert.equal(await p.locator('[data-q5-news] a').getAttribute('href'),q);
-    assert.deepEqual(await p.locator(q+' td bdi').allTextContents(),['2,000','0','1,600','400']);
+    assert.deepEqual(await p.locator(q+' caption bdi,'+q+' td bdi').allTextContents(),amounts[lang]);
+    assert((await p.locator(q+' [data-q5=ask]').textContent()).includes(amounts[lang][1]));
     assert.equal(await p.locator(q+' form').count(),0);
     if(full)await p.waitForFunction(()=>{
       const r=document.querySelector('#leaf-question').getBoundingClientRect();
@@ -233,6 +236,7 @@ async function visit(site,url,w,h,lang,theme,plain,full,firstVisit=false){
       await p.locator('#language-options [data-pick="'+next+'"]').click();
       await p.waitForFunction(s=>document.documentElement.lang===s,next);
       assert.equal(await p.locator(q+' h2').textContent(),words[next].title);
+      assert.deepEqual(await p.locator(q+' caption bdi,'+q+' td bdi').allTextContents(),amounts[next]);
       assert.equal(await area.inputValue(),sample);
       await p.goto(url+'/decisions.html#q05',{waitUntil:'domcontentloaded'});
       await p.locator('#q05').waitFor();

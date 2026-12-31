@@ -1,5 +1,6 @@
 // Verify the shipped vocabulary in an offline, temporary browser context.
 import assert from 'node:assert/strict';
+import {exampleAmounts} from './insert.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {resolve,join} from 'node:path';
@@ -8,6 +9,7 @@ assert(['chromium','firefox','webkit'].includes(engine));
 
 const read=(file)=>readFileSync(new URL(file,import.meta.url),'utf8');
 const words=JSON.parse(read('words.json'));
+const amounts=exampleAmounts(words);
 const sheet=read('question.css'),section=read('question.html');
 const css=readFileSync(join(resolve(pair),'cawmmunity.tech','public','reading.css'),'utf8');
 assert(css.includes(sheet.trim()));
@@ -17,7 +19,8 @@ assert.equal(Object.keys(words).length,29);
 for(const site of ['codes','tech']){
   const dir=join(resolve(pair),'cawmmunity.'+site,'public');
   assert.equal(readFileSync(join(dir,'reading.css'),'utf8'),css);
-  assert(readFileSync(join(dir,'i-social.js'),'utf8').includes(JSON.stringify(words)));
+  const app=readFileSync(join(dir,'i-social.js'),'utf8');
+  assert(app.includes(JSON.stringify(words))&&app.includes(JSON.stringify(amounts)));
   assert(readFileSync(join(dir,'index.html'),'utf8').includes(section.trim()));
 }
 const browser=await lib[engine].launch({headless:true,executablePath:process.env.CAW_BROWSER||undefined,
@@ -29,22 +32,23 @@ try{
  const page=await ctx.newPage();
  await page.setContent('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><body>'+section.repeat(29)+'</body>');
  await page.addStyleTag({content:css});
- await page.evaluate(w=>{
+ await page.evaluate(([w,figures])=>{
   const all=document.querySelectorAll('#question-05');
   for(const [i,[lang,text]]of Object.entries(w).entries()){
     const root=all[i];
     root.lang=lang;root.dir=['ar','fa','ur','he'].includes(lang)?'rtl':'ltr';
     for(const el of root.querySelectorAll('[data-q5]'))el.textContent=text[el.dataset.q5];
+    root.querySelectorAll('caption bdi,td bdi').forEach((node,j)=>{node.textContent=figures[lang][j]});
     root.style.width='90vw';
     root.style.marginInline='auto';
   }
- },words);
+ },[words,amounts]);
  const inspect=()=>page.evaluate(()=>{
   const results={split:[],over:[],values:[]};
   function assertTerm(x){if(x.children.length||x.firstChild?.nodeType!==Node.TEXT_NODE)throw Error('expected text only')}
   for(const c of document.querySelectorAll('#question-05')){
-    const labels=c.querySelectorAll('thead th,tbody th span,td bdi,th bdi');
-    if(labels.length!==11)throw Error('incomplete table');
+    const labels=c.querySelectorAll('thead th,tbody th span,td bdi,th bdi,caption bdi');
+    if(labels.length!==12)throw Error('incomplete table');
     for(const h of labels){
       const s=h.textContent;assertTerm(h);
       // Other scripts have different breaks. Check bounds and amounts in every language.

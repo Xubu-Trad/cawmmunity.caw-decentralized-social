@@ -5,7 +5,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {Script} from 'node:vm';
 import {createHash} from 'node:crypto';
-import {source,client,page} from './insert.mjs';
+import {source,client,page,exampleAmounts} from './insert.mjs';
 
 const prev=process.env.CAW_TABLE_PAIR;
 const current=process.env.CAW_QUESTIONS;
@@ -157,6 +157,8 @@ function arrival(hash='#question-05'){
   draft.contains=el=>el===draft;
   const elements={template:{},button:node('copy'),'[role=status]':node('status'),details:draft};
   region.querySelector=s=>elements[s];
+  const figures=Array.from({length:5},()=>({textContent:''}));
+  region.querySelectorAll=s=>{assert.equal(s,'caption bdi,td bdi');return figures};
   Object.assign(document,{fonts,documentElement:{lang:'es'},
     getElementById:id=>id==='leaf-question'?heading:region,
     querySelector:s=>s==='.fl-start'?start:null,querySelectorAll:()=>[]});
@@ -166,7 +168,7 @@ function arrival(hash='#question-05'){
   const enter=()=>document.dispatchEvent(new Event('caw:entered'));
   const flush=()=>{while(frames.length)frames.shift()()};
   const loaded=async()=>{fonts.status='loaded';finish();await fonts.ready;flush()};
-  return {moves,enter,flush,loaded,window,document,location,draft};
+  return {moves,enter,flush,loaded,window,document,location,draft,figures};
 }
 test('only a linked first visit follows the chosen language and a late font',async()=>{
   for(const fragment of ['#question-05','#quickstart','','#journal','#boards','#wallet']){
@@ -188,5 +190,29 @@ test('a pending language correction yields to reading, navigation or editing',as
       a.flush();await a.loaded();
       assert.equal(a.moves.length,Number(late),kind);
     }
+  }
+});
+
+test('all 29 translations show the same price and both allocations in the reader’s notation',()=>{
+  const {document,figures}=arrival();
+  const expected={
+    '2,000':['0','1,600','400'],'2.000':['0','1.600','400'],'2 000':['0','1 600','400'],
+    '۲٬۰۰۰':['۰','۱٬۶۰۰','۴۰۰'],'٢٬٠٠٠':['٠','١٬٦٠٠','٤٠٠'],'২,০০০':['০','১,৬০০','৪০০']
+  };
+  const seen=new Set();
+  for(const lang of [...Object.keys(labels),'unknown','__proto__','en']){
+    document.documentElement.lang=lang;
+    document.dispatchEvent(new Event('caw:language'));
+    const prompt=(Object.hasOwn(labels,lang)?labels[lang]:labels.en).ask;
+    const total=Object.keys(expected).find(t=>prompt.includes(t));
+    assert(total,lang);seen.add(total);
+    assert.deepEqual(figures.map(x=>x.textContent),[total+' tCAW',total,...expected[total]],lang);
+  }
+  assert.equal(seen.size,6);
+});
+test('a changed, missing or ambiguous price fails the build',()=>{
+  for(const ask of ['1,999','12.000','2.0000','2.000 and 2,000','2,000 or 2,000','']){
+    assert.throws(()=>exampleAmounts({es:{ask}}));
+    assert.throws(()=>exampleAmounts({ja:{ask:'「いいね」1件 '+ask}}));
   }
 });

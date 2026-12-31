@@ -20,6 +20,29 @@ export function page(original,isJournal,before,after,date){
   const link=isJournal?'<a data-msg="home.welcome" href="#welcome">Where to begin</a>':'<a data-msg="guide.plan" href="#quickstart">How to take part</a>';
   return once(html,news,'<p data-fl-news>'+link+'</p>\n    '+note+'\n    '+news);
 }
+// Keep the number system and grouping in the translated question and table
+// together. The source amounts are fixed. A translation cannot set a price.
+const formats=[
+  [',','0123456789'],['.','0123456789'],[' ','0123456789'],
+  ['٬','٠١٢٣٤٥٦٧٨٩'],['٬','۰۱۲۳۴۵۶۷۸۹'],[',','০১২৩৪৫৬৭৮৯']
+];
+export function exampleAmounts(catalog){
+  return Object.fromEntries(Object.entries(catalog).map(([lang,{ask}])=>{
+    const choices=formats.map(([separator,digits])=>{
+      const show=n=>String(n).replace(/^(\d)(\d{3})$/,(_,a,b)=>a+separator+b)
+        .replace(/[0-9]/g,d=>digits[Number(d)]);
+      return [2000,0,1600,400].map(show);
+    });
+    const matching=choices.filter(([total])=>ask.includes(total));
+    assert.equal(matching.length,1,lang+' needs one clear example total');
+    const [total,zero,writer,stakers]=matching[0];
+    // Refuse a changed amount, including a longer number containing the total.
+    // In Japanese, 1件 counts the single like in the example.
+    const rest=lang==='ja'?ask.replace('「いいね」1件',''):ask;
+    assert(!/\p{Nd}/u.test(rest.replace(total,'')),lang+' has another amount');
+    return [lang,[total+' tCAW',total,zero,writer,stakers]];
+  }));
+}
 export function client(before){
   const labels=JSON.parse(source('words.json'));
   const prior=JSON.parse(source('../table/lang.json'));
@@ -31,5 +54,6 @@ export function client(before){
     for(const s of Object.values(l))assert(typeof s==='string'&&s.trim()===s&&s.length>0&&s.length<350&&!/[<>\\\x00-\x1f]/u.test(s),locale);
   }
   assert(!before.includes('function questionFive('));
-  return before+'\n;'+once(source('question.js'),'__CAW_QUESTION_WORDS__',JSON.stringify(labels));
+  const words=once(source('question.js'),'__CAW_QUESTION_WORDS__',JSON.stringify(labels));
+  return before+'\n;'+once(words,'__CAW_QUESTION_AMOUNTS__',JSON.stringify(exampleAmounts(labels)));
 }
