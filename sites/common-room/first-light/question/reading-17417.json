@@ -1,0 +1,504 @@
+{
+  "release": "Reading 17.4.17 · First Light · 4345ed4698 · 2026-12-31",
+  "revision": "4345ed46988082f823810bb44fee7a033208d2e3",
+  "previous": "d70894123dd02fa9b801de7fc5afa4d2d24cc7dd",
+  "sites": [
+    {
+      "url": "https://cawmmunity.codes",
+      "access": "public",
+      "version": 61,
+      "sourceCommit": "b0043eb4209441bb348ad57ce98b8473a39274e7",
+      "rollback": 60,
+      "deployedUTC": "2026-12-31T05:44:27.671653+00:00",
+      "published": "succeeded",
+      "workerBytes": 33276149,
+      "workerSHA256": "f3110a82a819f7afdc1b9823b95eb9a518476d15256f617cfd59ac9b22541a4e"
+    },
+    {
+      "url": "https://cawmmunity.tech",
+      "access": "public",
+      "version": 57,
+      "sourceCommit": "62171df2a59c27d79d63e6e8bea229590b00b564",
+      "rollback": 56,
+      "deployedUTC": "2026-12-31T05:44:57.855905+00:00",
+      "published": "succeeded",
+      "workerBytes": 33410617,
+      "workerSHA256": "882ffa3b9ec30a65aec6473e05e914d05dae7a461a240271ae61c69253869d85"
+    }
+  ],
+  "rollback": [
+    {
+      "url": "https://cawmmunity.codes",
+      "access": "public",
+      "version": 60,
+      "sourceCommit": "e120f90ac7da924a0a769d5eac9217e74e17fdca",
+      "rollback": 59,
+      "deployedUTC": "2026-12-31T05:00:18.691957+00:00",
+      "published": "succeeded",
+      "workerBytes": 33267877,
+      "workerSHA256": "9326af3b44b1141af0709c984bb7ace80b2714236ee6ed876e94d0a6110da461"
+    },
+    {
+      "url": "https://cawmmunity.tech",
+      "access": "public",
+      "version": 56,
+      "sourceCommit": "6dcf072026e4ba71bd72705bd28bd64fa26cee37",
+      "rollback": 55,
+      "deployedUTC": "2026-12-31T05:00:42.833558+00:00",
+      "published": "succeeded",
+      "workerBytes": 33402349,
+      "workerSHA256": "02f3871e924894501e258062c621a3caf71e9b1095697de343aa328ccf44d7a2"
+    }
+  ],
+  "tests": {
+    "previous": 107,
+    "table": 15,
+    "question": 10,
+    "total": 132,
+    "fail": 0,
+    "skip": 0
+  },
+  "local": [
+    {
+      "client": "edge",
+      "version": "159.0.4402.78",
+      "mode": "local",
+      "visits": 8,
+      "startVisible": 8,
+      "freshHome": 8,
+      "routeActions": 52,
+      "codes": 4,
+      "tech": 4
+    },
+    {
+      "client": "firefox",
+      "version": "146.0.1",
+      "mode": "local",
+      "visits": 8,
+      "startVisible": 8,
+      "freshHome": 8,
+      "routeActions": 52,
+      "codes": 4,
+      "tech": 4
+    },
+    {
+      "client": "webkit",
+      "version": "26.0",
+      "mode": "local",
+      "visits": 8,
+      "startVisible": 8,
+      "freshHome": 8,
+      "routeActions": 52,
+      "codes": 4,
+      "tech": 4
+    }
+  ],
+  "labels": [
+    {
+      "engine": "chromium",
+      "version": "159.0.4402.78",
+      "source": "4345ed46988082f823810bb44fee7a033208d2e3",
+      "languages": 29,
+      "views": 20,
+      "comparisons": 580,
+      "overflow": 0,
+      "brokenCheckedWords": 0,
+      "brokenAmounts": 0
+    },
+    {
+      "engine": "firefox",
+      "version": "146.0.1",
+      "source": "4345ed46988082f823810bb44fee7a033208d2e3",
+      "languages": 29,
+      "views": 20,
+      "comparisons": 580,
+      "overflow": 0,
+      "brokenCheckedWords": 0,
+      "brokenAmounts": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "source": "4345ed46988082f823810bb44fee7a033208d2e3",
+      "languages": 29,
+      "views": 20,
+      "comparisons": 580,
+      "overflow": 0,
+      "brokenCheckedWords": 0,
+      "brokenAmounts": 0
+    }
+  ],
+  "languages": {
+    "client": "edge",
+    "version": "159.0.4402.78",
+    "mode": "languages",
+    "visits": 58,
+    "languageCount": 29,
+    "codes": 29,
+    "tech": 29
+  },
+  "themes": {
+    "client": "edge",
+    "version": "159.0.4402.78",
+    "mode": "themes",
+    "visits": 42,
+    "presetCount": 19,
+    "codes": 21,
+    "tech": 21
+  },
+  "fictionalMembers": {
+    "client": "edge",
+    "version": "159.0.4402.78",
+    "mode": "members",
+    "visits": 1,
+    "checks": {
+      "members": 2,
+      "fictional": true,
+      "chatBothDirections": true,
+      "steps": [
+        "preflop",
+        "preflop",
+        "flop",
+        "flop",
+        "turn",
+        "turn",
+        "river",
+        "river"
+      ],
+      "showdown": true,
+      "secondHand": true,
+      "leave": true,
+      "reopen": true,
+      "separateChat": true,
+      "quickMatch": true,
+      "unread": true
+    }
+  },
+  "sectionPositions": {
+    "browser": "159.0.4402.78",
+    "language": "en",
+    "theme": "vale",
+    "units": "CSS pixels from top at initial scroll zero",
+    "before": {
+      "source": "d70894123dd02fa9b801de7fc5afa4d2d24cc7dd",
+      "mode": "local copy"
+    },
+    "after": {
+      "source": "4345ed46988082f823810bb44fee7a033208d2e3",
+      "mode": "published"
+    },
+    "order": [
+      {
+        "site": "tech",
+        "width": 390,
+        "height": 844,
+        "before": {
+          "question-05": 1044,
+          "welcome": 1705,
+          "project": 2223
+        },
+        "after": {
+          "welcome": 920,
+          "project": 1620,
+          "question-05": 2429
+        },
+        "introductionEarlierBy": 785
+      },
+      {
+        "site": "tech",
+        "width": 1366,
+        "height": 880,
+        "before": {
+          "question-05": 894,
+          "welcome": 1327,
+          "project": 1663
+        },
+        "after": {
+          "welcome": 836,
+          "project": 1231,
+          "question-05": 1705
+        },
+        "introductionEarlierBy": 491
+      },
+      {
+        "site": "codes",
+        "width": 390,
+        "height": 844,
+        "before": {
+          "question-05": 980,
+          "quickstart": 1641,
+          "architecture": 2383,
+          "evidence": 3154,
+          "sources": 4420
+        },
+        "after": {
+          "quickstart": 855,
+          "architecture": 1768,
+          "evidence": 2662,
+          "sources": 3928,
+          "question-05": 4567
+        },
+        "introductionEarlierBy": 786
+      },
+      {
+        "site": "codes",
+        "width": 1366,
+        "height": 880,
+        "before": {
+          "question-05": 894,
+          "quickstart": 1327,
+          "architecture": 1802,
+          "evidence": 2294,
+          "sources": 3009
+        },
+        "after": {
+          "quickstart": 836,
+          "architecture": 1333,
+          "evidence": 1825,
+          "sources": 2541,
+          "question-05": 3018
+        },
+        "introductionEarlierBy": 491
+      }
+    ]
+  },
+  "followUp": {
+    "visits": 6,
+    "engine": "Linux WebKit",
+    "width": 375,
+    "height": 730,
+    "site": "codes",
+    "language": "es",
+    "failures": 4,
+    "headingAfterLanguage": [
+      194,
+      678
+    ],
+    "headingAfterPlain": [
+      236,
+      720
+    ]
+  },
+  "publicHTTP": [
+    {
+      "site": "codes",
+      "revision": "4345ed46988082f823810bb44fee7a033208d2e3",
+      "checkedUTC": "2026-12-31T05:45:22.819Z",
+      "sameWholeHTML": false,
+      "sameMain": true,
+      "order": true,
+      "reading.css": true,
+      "i-social.js": true,
+      "peerRedirect": true
+    },
+    {
+      "site": "tech",
+      "revision": "4345ed46988082f823810bb44fee7a033208d2e3",
+      "checkedUTC": "2026-12-31T05:45:23.698Z",
+      "sameWholeHTML": false,
+      "sameMain": true,
+      "order": true,
+      "reading.css": true,
+      "i-social.js": true,
+      "peerRedirect": true
+    }
+  ],
+  "delivery": [
+    {
+      "site": "codes",
+      "revision": "4345ed46988082f823810bb44fee7a033208d2e3",
+      "at": "2026-12-31T05:46:30.980Z",
+      "sameWholeHTML": false,
+      "inlineCount": 1,
+      "matchingMarkers": true,
+      "sameRemainder": true,
+      "hsts": "max-age=86400"
+    },
+    {
+      "site": "tech",
+      "revision": "4345ed46988082f823810bb44fee7a033208d2e3",
+      "at": "2026-12-31T05:46:31.094Z",
+      "sameWholeHTML": false,
+      "inlineCount": 1,
+      "matchingMarkers": true,
+      "sameRemainder": true,
+      "hsts": "max-age=86400"
+    }
+  ],
+  "publicVisits": [
+    {
+      "subject": "question",
+      "client": "edge",
+      "version": "159.0.4402.78",
+      "mode": "public",
+      "visits": 8,
+      "siteWrites": 0,
+      "startVisible": 8,
+      "freshHome": 8,
+      "routeActions": 40,
+      "codes": 4,
+      "tech": 4
+    },
+    {
+      "subject": "game",
+      "client": "edge",
+      "version": "159.0.4402.78",
+      "mode": "public",
+      "visits": 8,
+      "siteWrites": 0,
+      "home": 2,
+      "guide": 2,
+      "practice": 4
+    },
+    {
+      "subject": "question",
+      "client": "firefox",
+      "version": "146.0.1",
+      "mode": "public",
+      "visits": 8,
+      "siteWrites": 0,
+      "startVisible": 8,
+      "freshHome": 8,
+      "routeActions": 40,
+      "codes": 4,
+      "tech": 4
+    },
+    {
+      "subject": "game",
+      "client": "firefox",
+      "version": "146.0.1",
+      "mode": "public",
+      "visits": 8,
+      "siteWrites": 0,
+      "home": 2,
+      "guide": 2,
+      "practice": 4
+    },
+    {
+      "subject": "question",
+      "client": "webkit",
+      "version": "26.0",
+      "mode": "public",
+      "siteWrites": 0,
+      "visits": 7,
+      "startVisible": 7,
+      "freshHome": 7,
+      "routeActions": 35,
+      "codes": 3,
+      "tech": 4,
+      "failed": "codes 375 × 730, Spanish, Cyberpunk, Plain Light. Direct question heading below bottom after 4500 ms.",
+      "notReached": "Fresh entry paired with the failed visit"
+    },
+    {
+      "subject": "game",
+      "client": "webkit",
+      "version": "26.0",
+      "mode": "public",
+      "visits": 8,
+      "siteWrites": 0,
+      "home": 2,
+      "guide": 2,
+      "practice": 4
+    }
+  ],
+  "publicJourneys": [
+    {
+      "revision": "4345ed46988082f823810bb44fee7a033208d2e3",
+      "engine": "chromium",
+      "version": "159.0.4402.78",
+      "journeys": [
+        {
+          "lang": "en",
+          "width": 1366,
+          "height": 800,
+          "guide": true,
+          "journal": true
+        },
+        {
+          "lang": "ja",
+          "width": 390,
+          "height": 844,
+          "guide": true,
+          "journal": true
+        },
+        {
+          "lang": "fa",
+          "width": 820,
+          "height": 1100,
+          "guide": true,
+          "journal": true
+        }
+      ],
+      "writes": 0
+    },
+    {
+      "revision": "4345ed46988082f823810bb44fee7a033208d2e3",
+      "engine": "firefox",
+      "version": "146.0.1",
+      "journeys": [
+        {
+          "lang": "en",
+          "width": 1366,
+          "height": 800,
+          "guide": true,
+          "journal": true
+        },
+        {
+          "lang": "ja",
+          "width": 390,
+          "height": 844,
+          "guide": true,
+          "journal": true
+        },
+        {
+          "lang": "fa",
+          "width": 820,
+          "height": 1100,
+          "guide": true,
+          "journal": true
+        }
+      ],
+      "writes": 0
+    },
+    {
+      "revision": "4345ed46988082f823810bb44fee7a033208d2e3",
+      "engine": "webkit",
+      "version": "26.0",
+      "journeys": [
+        {
+          "lang": "en",
+          "width": 1366,
+          "height": 800,
+          "guide": true,
+          "journal": true
+        },
+        {
+          "lang": "ja",
+          "width": 390,
+          "height": 844,
+          "guide": true,
+          "journal": true
+        },
+        {
+          "lang": "fa",
+          "width": 820,
+          "height": 1100,
+          "guide": true,
+          "journal": true
+        }
+      ],
+      "writes": 0
+    }
+  ],
+  "limits": {
+    "hostedSignedInPair": false,
+    "physicalSafari": false,
+    "physicalAndroid": false,
+    "nativeReviewComplete": false,
+    "independentCustody": false,
+    "independentRecentAnchor": false,
+    "feeAgreement": false,
+    "trialAgreement": false,
+    "protocolRelease": false
+  }
+}
