@@ -70,7 +70,7 @@ for(const zone of ['tech','codes'])test('only the agreed public surfaces changed
   assert(current&&prev,'set both build directories');
   const now=JSON.parse(text(current,'build.json')),last=JSON.parse(text(prev,'build.json'));
   assert.equal(now.before,last.after);assert.equal(last.revision,'ed91c06fcc8ea7e60478434912baf625d6ccee86');
-  assert(now.after.startsWith('Reading 17.4.18 · First Light · '+now.revision.slice(0,10)));
+  assert(now.after.startsWith('Reading 17.4.19 · First Light · '+now.revision.slice(0,10)));
   const ap='cawmmunity.'+zone;
   const a=last.builds[zone],b=now.builds[zone];
   assert.deepEqual(Object.keys(a.files).sort(),Object.keys(b.files).sort());
@@ -155,7 +155,12 @@ function arrival(hash='#question-05'){
     scrollIntoView:()=>moves.push(id),querySelector:()=>heading});
   const start=node('quickstart'),region=node('question-05'),draft=node('editor');
   draft.contains=el=>el===draft;
-  const elements={template:{},button:node('copy'),'[role=status]':node('status'),details:draft};
+  const field=node('leaf-reason'),template={
+    content:{firstElementChild:{cloneNode:()=>field}},after:()=>{}
+  };
+  field.remove=()=>{field.removed=true};
+  window.scrollBy=o=>moves.push(o.top);
+  const elements={template,button:node('copy'),'[role=status]':node('status'),details:draft};
   region.querySelector=s=>elements[s];
   const figures=Array.from({length:5},()=>({textContent:''}));
   region.querySelectorAll=s=>{assert.equal(s,'caption bdi,td bdi');return figures};
@@ -168,7 +173,7 @@ function arrival(hash='#question-05'){
   const enter=()=>document.dispatchEvent(new Event('caw:entered'));
   const flush=()=>{while(frames.length)frames.shift()()};
   const loaded=async()=>{fonts.status='loaded';finish();await fonts.ready;flush()};
-  return {moves,enter,flush,loaded,window,document,location,draft,figures};
+  return {moves,enter,flush,loaded,window,document,location,draft,field,figures};
 }
 test('only a linked first visit follows the chosen language and a late font',async()=>{
   for(const fragment of ['#question-05','#quickstart','','#journal','#boards','#wallet']){
@@ -214,5 +219,36 @@ test('a changed, missing or ambiguous price fails the build',()=>{
   for(const ask of ['1,999','12.000','2.0000','2.000 and 2,000','2,000 or 2,000','']){
     assert.throws(()=>exampleAmounts({es:{ask}}));
     assert.throws(()=>exampleAmounts({ja:{ask:'「いいね」1件 '+ask}}));
+  }
+});
+
+test('tabbing to the draft reveals all lines once and respects a smaller visual viewport',()=>{
+  for(const [y,height,viewport,delta] of [
+    [806,130,844,449],[-50,130,844,-407],[98,130,844,0],[355,130,410,200],
+    [462,540,410,435],[12,0,410,0]
+  ]){
+    const a=arrival(),offset=viewport===410?15:0;
+    a.window.visualViewport={offsetTop:offset,height:viewport};
+    a.draft.open=true;a.draft.dispatchEvent(new Event('toggle'));
+    a.field.getBoundingClientRect=()=>({top:y,bottom:y+height,height});
+    a.draft.dispatchEvent(Object.assign(new Event('keydown'),{key:'Tab'}));
+    a.document.activeElement=a.field;
+    a.flush();a.flush();
+    assert.deepEqual(a.moves,delta?[delta]:[]);
+  }
+});
+
+test('scroll, input, closing a draft or moving on cancels an outstanding keyboard adjustment',()=>{
+  for(const action of ['wheel','pointerdown','touchmove','keydown','hashchange','pagehide','blur','close','ordinary']){
+    const a=arrival();
+    a.draft.open=true;a.draft.dispatchEvent(new Event('toggle'));
+    a.field.getBoundingClientRect=()=>({top:704,bottom:834,height:130});
+    a.draft.dispatchEvent(Object.assign(new Event('keydown'),{key:action==='ordinary'?'x':'Tab'}));
+    a.document.activeElement=a.field;
+    if(action==='blur')a.document.activeElement=a.draft;
+    else if(action==='close')a.draft.open=false;
+    else if(action!=='ordinary')a.window.dispatchEvent(new Event(action));
+    a.flush();assert.deepEqual(a.moves,[],action);
+    if(action==='pagehide')assert.equal(a.field.removed,true);
   }
 });

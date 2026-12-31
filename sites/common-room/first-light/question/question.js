@@ -45,6 +45,27 @@
     input.addEventListener('input',update);
     update();
   });
+  // When tabbing into a multi-line field, some engines reveal just its
+  // first line. Let native focus scrolling settle before correcting once.
+  // Deliberate scrolling, typing or leaving the draft cancels the correction.
+  edit.addEventListener('keydown',event=>{
+    if(event.key!=='Tab'||event.defaultPrevented||!edit.open||!input)return;
+    const field=input,ticket=new AbortController();
+    const cancel=()=>ticket.abort();
+    for(const type of ['wheel','pointerdown','touchmove','keydown','hashchange','pagehide'])
+      window.addEventListener(type,cancel,{capture:true,passive:true,signal:ticket.signal});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(ticket.signal.aborted)return;
+      cancel();
+      if(input!==field||!edit.open||document.activeElement!==field||
+          document.querySelector('dialog[open]'))return;
+      const rect=field.getBoundingClientRect(),view=window.visualViewport;
+      const top=(view?.offsetTop??0)+12,room=(view?.height??innerHeight)-24;
+      if(room<=0||!rect.height||(rect.top>=top&&rect.bottom<=top+room))return;
+      const desiredTop=top+Math.max(0,(room-rect.height)/2);
+      window.scrollBy({top:Math.round(rect.top-desiredTop),behavior:'instant'});
+    }));
+  });
   edit.hidden=false;
   action.addEventListener('click',async()=>{
     if(!edit.open||!input?.value.trim())return;
