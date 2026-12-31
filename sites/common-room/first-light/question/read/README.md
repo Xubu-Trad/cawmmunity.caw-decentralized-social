@@ -38,3 +38,22 @@ On 31 December 2026 UTC, six file tests passed. Edge 159.0.4402.78 on Windows pa
 | 1366 | 880 | 29 | 645 |
 
 Generated file size is 98024 bytes. SHA-256 over the generated UTF-8 file with LF line endings is `28925623f3bee27fb5c218d5da385ef687a7c2109f5e24945a16f64bbb418449`.
+
+## Will it fit a future website build?
+
+**Local packaging check only.** The public websites have no dedicated share route from this work. Use the links at the top of this page. This does not change the current release or the prepared 17.4.18 pair.
+
+From a [reproduced website pair](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/184f5ac48a041ba8b53359d74ebba5b74f4b6c2c/sites/common-room/first-light/question/README.md#reproduction) at `184f5ac48a041ba8b53359d74ebba5b74f4b6c2c`, run [fit.mjs](fit.mjs) here with Node 24.4 or newer. Supply the directory containing the two built sites and their `build.json`, then a fresh report path in a separate directory. The temporary build requires about 135 MiB of free space. Keep your originals outside that results directory.
+
+~~~sh
+node fit.mjs "$CAW_QUESTIONS" "$OUT/share-report.json"
+~~~
+
+Each unmodified builder first reproduced its reference package byte for byte. The check then added only `public/like.html` to a temporary copy. The local server returned the identical handout for `/like` and `/like.html` with the expected style hash and restrictions on scripts, forms and framing. Both paths answered HEAD, rejected POST and used no database binding. The home document and all 837 WebP assets per site remained intact. The test uses a dummy hosting manifest, no deployment credential, no real visitor records and no outside requests. It discards the temporary copies.
+
+| Local build | Original bytes | With handout | Space left below 32 MiB |
+| --- | ---: | ---: | ---: |
+| cawmmunity.codes | 33,277,133 | 33,303,521 | 250,911 |
+| cawmmunity.tech | 33,411,601 | 33,437,989 | 116,443 |
+
+[File digests and measurements](fit-checked.json) · Each package grew by 26,388 bytes. A future publication still needs to verify the selected source revision, both public URLs, browser behavior and rollback versions.

@@ -1,0 +1,47 @@
+{
+  "revision": "184f5ac48a041ba8b53359d74ebba5b74f4b6c2c",
+  "handout": "28925623f3bee27fb5c218d5da385ef687a7c2109f5e24945a16f64bbb418449",
+  "limit": 33554432,
+  "localOnly": true,
+  "addedFile": "like.html",
+  "locations": {
+    "cawmmunity.codes": {
+      "before": {
+        "bytes": 33277133,
+        "sha256": "d223bf62f67cc7b4f7b5c06dc470c8c789ef182ae37a39f42b5ca95bdc952537"
+      },
+      "after": {
+        "bytes": 33303521,
+        "sha256": "929a7d9ad5b87da757c079c98b8eecdf32fe3069f97c7a80d132518aa618f26a"
+      },
+      "added": 26388,
+      "remaining": 250911,
+      "originalFiles": 988,
+      "unchangedWebP": 837,
+      "unchangedHome": true,
+      "servedBothPaths": true,
+      "rejectedPost": true,
+      "bindingsRead": false,
+      "externalRequests": 0
+    },
+    "cawmmunity.tech": {
+      "before": {
+        "bytes": 33411601,
+        "sha256": "d6f3ef8eff0a9d53d646dd1444a15791984c2172e542ee78c1f27ed315738a63"
+      },
+      "after": {
+        "bytes": 33437989,
+        "sha256": "c02562943e502ac1c266e9129f435e1af853e79c3ca14f4e89c6a54933284373"
+      },
+      "added": 26388,
+      "remaining": 116443,
+      "originalFiles": 989,
+      "unchangedWebP": 837,
+      "unchangedHome": true,
+      "servedBothPaths": true,
+      "rejectedPost": true,
+      "bindingsRead": false,
+      "externalRequests": 0
+    }
+  }
+}
