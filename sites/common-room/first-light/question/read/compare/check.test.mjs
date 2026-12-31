@@ -101,7 +101,21 @@ test('draft glosses preserve conflicting directions and source placeholders',()=
   for(const [n,terms] of [[36,['0x0']],[32,['420']],[55,['直接','元の投稿者']],[118,['元の投稿者']],
     [139,['アカウント','80対20','2,000']],[138,['xxx','100','5,000']],[140,['50対50','4,000']]])
     for(const word of terms)assert(m[n].includes(word),n+' '+word);
-  assert(!/100[%％]/.test(m[138]));
+  assert(!m[138].includes('100を支払う'));
   assert(!m[139].includes('投稿者'));
   assert(r2[7].includes('合意')&&r2[11].includes('裏口')&&r2[11].includes('マルチシグ'));
+});
+
+test('04 and 09 distinguish the proposed share from the price and keep L138 verbatim',()=>{
+  const page=JSON.parse(html.split('<script type="application/json" id="copy">')[1].split('</script>')[0]);
+  const shown=page.questions.flatMap(q=>q.sources.filter(([type,n])=>type==='manifesto'&&Number(n)===138).map(row=>[q.id,row[2]]));
+  assert.deepEqual(shown.map(([id])=>id),['04','09']);
+  for(const [,en] of shown){
+    assert.match(en,/paid 100 to stakepool\) 5000/);
+    assert(!en.includes('%'));
+  }
+  const reading=page.referenceJa.manifesto[138];
+  assert.match(reading,/料金は5,000/);
+  assert.match(reading,/100%（全額）をステークプールに支払う/);
+  assert.match(reading,/読み方.*原文は「100」で、%の記載はありません/);
 });

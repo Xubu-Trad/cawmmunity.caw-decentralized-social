@@ -14,7 +14,9 @@ The 14 short examples highlight one aspect of each [open decision](https://githu
 
 [WD-27 tested the first draft and suggested paired lines](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107#issuecomment-8256207665). The Japanese text draws on [WD-27’s offered draft](https://github.com/WD-27/cawmmunity-survey-mock/blob/45160d3f8139ad8afb119ae40b013a5d5d0a6029/questions.js), with edits and new translations for the passages in this handout. Only text was used. The 49 appearances cover 39 distinct Manifesto lines and four recovered R2 lines. Shared lines reuse one translation in [reference-ja.json](reference-ja.json). English excerpts and source links are unchanged. Some lines begin or end mid-sentence. The Japanese uses 「…」 at those breaks.
 
-For example, lines 55 and 118 name the original poster. Line 139 says “account” and splits the payment 80/20. Its gloss keeps “account” without deciding who owns it after a transfer. Similarly, the Japanese preserves “100” and “xxx” at line 138 without adding a percent sign or a character limit. These drafts remain open to language review. A reader can check any line using its source link without disclosing an answer.
+For example, lines 55 and 118 name the original poster. Line 139 says “account” and splits the payment 80/20. Its gloss keeps “account” without deciding who owns it after a transfer.
+
+[WD-27 flagged a possible misreading of line 138 in questions 04 and 09](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107#issuecomment-8258273905). The line lists 5,000 for posting. Given the surrounding splits, “100” may mean the entire posting fee goes to the stake pool. The Japanese reference now explains that interpretation and points out that the original omits the percent sign. The English line and its “xxx” placeholder remain intact. No allocation or character limit is decided here. Readers can check each line without sharing an answer.
 
 ## Privacy and scope
 
@@ -31,7 +33,7 @@ CAW_PRIMARY=/path/to/pinned/sources/primary node --test check.test.mjs
 node render.mjs my-new-copy.html
 ~~~
 
-The six local checks cover the generated file, content policy, both question sets, all 49 quoted lines, their Japanese pairings and selected wording that must remain open. These tests cannot judge translation accuracy. No network, credential, login or records are required.
+The seven local checks cover the generated file, content policy, both question sets, all 49 quoted lines, their Japanese pairings and selected wording that must remain open. These tests cannot judge translation accuracy. No network, credential, login or records are required.
 
 With Playwright and a supported browser already installed, run the following checks with new output directories. `CAW_PLAYWRIGHT` may specify a local Playwright module and `CAW_BROWSER` the matching executable. Repeat using firefox and webkit as the last arguments and different output folders.
 
