@@ -73,6 +73,16 @@ function readPin(){
   assert(digest(pin));
   return pin;
 }
+// Keep both later files stable for the entire verification. A changed
+// download is inconclusive even when the already-read bytes were valid.
+export async function stableDownloads(read,verify){
+  const first=[read(0),read(1)];
+  assert(first.every(x=>Buffer.isBuffer(x)&&x.length>0&&x.length<=1048576));
+  const result=await verify(...first.map(decode));
+  for(let i=0;i<2;i++)assert(first[i].equals(read(i)),'download changed');
+  return result;
+}
+
 async function execute(action){
   assert(['reserve','current','historical'].includes(action));
   process.umask(0o077);
@@ -96,12 +106,13 @@ async function execute(action){
   only([...source,name,...later]);
   const external=readPin();
   const saved=reopenLocal(source.map(strict),strict(name),external);
-  const [one,two]=later.map(strict).map(decode);
-  const result=await verifyReturn({...saved,one,two,mark:saved.receipt.mark,mode:action});
+  const result=await stableDownloads(i=>strict(later[i]),(one,two)=>
+    verifyReturn({...saved,one,two,mark:saved.receipt.mark,mode:action}));
   only([...source,name,...later]);
   reopenLocal(source.map(strict),strict(name),external);
   isolate();
-  if(action==='current')assert(clock()>=result.checkedAt&&clock()<result.expiresExclusive);
+  const finish=clock();
+  if(action==='current')assert(finish>=result.checkedAt&&finish<result.expiresExclusive);
   console.log(result.scope+'. No claim of independent custody, initial trust or release approval.');
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){

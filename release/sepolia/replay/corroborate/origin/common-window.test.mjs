@@ -6,7 +6,7 @@ import {clock,hash,encode,stamp} from './collect.mjs';
 import {example,downloads,lateParents} from './common-example.mjs';
 import {slots,keys,age,chain,historyAddress} from './common-window.mjs';
 import {gatherWindow} from './common-download.mjs';
-import {controls,commitLocal,reopenLocal} from './common-private.mjs';
+import {controls,commitLocal,reopenLocal,stableDownloads} from './common-private.mjs';
 import {chronology,outsideCheck,reopenWindow,verifyReturn,parentLink} from './common-reader.mjs';
 
 const initial=example(),{one,two}=downloads(),{policy,older,reference,mark}=initial;
@@ -284,4 +284,60 @@ test('new public download always includes both immediate parents, with no privat
   assert.equal(historical.scope,'HISTORICAL_ONLY');
   assert.equal(historical.previous.previousSlot,11912734);
   assert.equal(historical.initialTrustEstablished,false);
+});
+
+test('a changed local download cannot produce a result after an interrupted read',async()=>{
+  const files=[encode({one:1}),encode({two:2})];
+  const checked=async(a,b)=>{assert.equal(a.one,1);assert.equal(b.two,2);return true};
+  assert.equal(await stableDownloads(i=>Buffer.from(files[i]),checked),true);
+  for(const change of [0,1]){
+    const pair=files.map(x=>Buffer.from(x));
+    const read=i=>Buffer.from(pair[i]);
+    await assert.rejects(stableDownloads(read,async(a,b)=>{
+      await checked(a,b);
+      pair[change]=encode({other:123});
+      return true;
+    }),/download changed/);
+    await assert.rejects(stableDownloads(read,async()=>{throw Error('interrupted')}),/interrupted/);
+  }
+});
+
+test('captured parents and a matching selected root cannot rescue an older fourth entry',async()=>{
+  const base=example('linked'),pair=downloads('linked');
+  const {policy,reference,older,mark}=base,{recent}=policy;
+  const ref={slot:recent.slot,root:recent.root};
+  const read=file=>readFileSync(new URL('./common-window/linked/'+file+'.json',import.meta.url));
+  const record=JSON.parse(read('verification'));
+  assert.equal(hash(read('selection')),record.selectionSha256);
+  assert.equal(hash(read('reference')),record.digestByFile['reference.json']);
+  assert.deepEqual(pair.digests,['publicnode','lodestar'].map(f=>record.digestByFile[f+'.json']));
+  assert.equal(record.markedAt,mark);
+  assert.equal(record.outcome,'REFUSED');
+  assert.equal(record.initialTrustEstablished,false);
+  assert.equal(record.referenceSlot,11912800);
+  assert.equal(ref.slot,record.referenceSlot);
+  assert.throws(()=>outsideCheck(reference,{...policy,recent:{...ref,digest:policy.referencePin}},older,mark,clock()));
+  assert.equal(pair.one.update.data.sync_aggregate.sync_committee_signature,pair.two.update.data.sync_aggregate.sync_committee_signature);
+  for(const p of [pair.one,pair.two]){
+    const info=chronology(p,p.label,ref,mark,15,clock(),'public-example');
+    assert.equal(info.slot,11912864);
+    assert.equal(info.slot,record.finalizedSlot);
+    assert.equal(info.expires,record.expiresExclusive);
+    assert.equal(+p.preceding.data.header.message.slot,record.parentSlot);
+    assert.equal(+p.execution.number,record.executionBlock);
+    assert.equal(+p.update.data.signature_slot,record.signatureSlot);
+    assert.throws(()=>chronology(p,p.label,ref,mark,15,clock(),'outside'));
+    const rows=new Map(p.proof.storageProof.map(v=>[BigInt(v.key),BigInt(v.value)]));
+    const check=keys(info.slot).map(k=>rows.get(BigInt(k)));
+    assert.equal(check[2],BigInt(stamp(ref.slot+1)));
+    assert.equal(check[3],BigInt(ref.root));
+    assert.equal(info.slot-128,record.missing.slot);
+    assert.equal(check[6],BigInt(stamp(11904545+1)));
+    assert.equal(Number(check[6]),record.missing.storedTimestamp);
+    assert.equal(stamp(info.slot-128+1),record.missing.requiredTimestamp);
+    assert.notEqual(check[6],BigInt(record.missing.requiredTimestamp));
+  }
+  await assert.rejects(verifyReturn({...base,...pair,mode:'historical'}),{code:record.reason});
+  if(clock()>=record.expiresExclusive)
+    await assert.rejects(verifyReturn({...base,...pair,mode:'current'}),/expired before checking/);
 });
