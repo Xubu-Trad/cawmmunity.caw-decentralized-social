@@ -1,0 +1,77 @@
+/* A page from the public decision register, independent of the Journal form. */
+#question-05{
+  --leaf-page:#081113;--leaf-text:#f9f5ea;--leaf-soft:#c7d5cf;
+  --leaf-green:color-mix(in srgb,var(--neon,#39ff77) 54%,#fff);
+  --leaf-warm:color-mix(in srgb,var(--gold,#d8b579) 64%,#fff);
+  --leaf-line:color-mix(in srgb,var(--leaf-green) 34%,var(--leaf-page));
+  --leaf-gutter:clamp(1.15rem,3.3vw,2.85rem);
+  display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
+  align-items:center;gap:1.15rem clamp(1.6rem,5vw,4.4rem);
+  padding:var(--leaf-gutter) var(--leaf-gutter) 0;
+  margin:clamp(1rem,2vw,1.6rem) 0 0;box-sizing:border-box;
+  color:var(--leaf-text);scroll-margin-top:7rem;
+  background:radial-gradient(ellipse at 8% 20%,color-mix(in srgb,var(--leaf-green) 8%,transparent),transparent 62%),
+    linear-gradient(115deg,transparent 56%,#fff1 56.15%,transparent 56.23%),var(--leaf-page);
+  border:1px solid var(--leaf-line);border-radius:.65rem;
+  font:400 1rem/1.55 var(--veil-font,system-ui,sans-serif);text-align:start;
+  overflow-wrap:anywhere;box-shadow:inset 0 1px #ffffff0a,0 .65rem 2.7rem #0002;
+}
+#question-05 *{min-width:0;box-sizing:border-box}
+#question-05 details[hidden]{display:none}
+#question-05 :is(.fl-kicker,h2){text-wrap:balance}
+#question-05 .fl-kicker,#question-05 caption{
+  font:600 .9rem/1.45 ui-monospace,monospace;color:var(--leaf-warm);letter-spacing:.03em;
+}
+#question-05 .fl-kicker{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+#question-05 svg{flex:none;width:1.35rem;height:1.35rem;color:var(--leaf-green)}
+#question-05 h2{
+  font:500 clamp(1.8rem,3.3vw,3.3rem)/1.12 var(--quiet-serif,"Iowan Old Style",Baskerville,Georgia,serif);
+  color:var(--leaf-text);letter-spacing:normal;text-transform:none;margin:.55rem 0 .65rem
+}
+#question-05 p{font:inherit;margin:0;color:var(--leaf-soft);max-width:49ch}
+#question-05 .fl-sources,#question-05 .fl-actions{display:flex;flex-wrap:wrap;gap:.22rem 1.5rem;align-items:center;margin-top:.55rem}
+#question-05 a{display:inline-flex;align-items:center;font-family:inherit;line-height:1.5;font-size:.96rem;font-weight:600;color:var(--leaf-green);min-height:44px;text-underline-offset:.23em;text-decoration:underline;text-decoration-color:var(--leaf-line);padding:.35rem 0}
+#question-05 a:hover{text-decoration-color:currentColor}
+#question-05 :is(a,button,summary,textarea):focus-visible{outline:3px solid var(--leaf-green);outline-offset:3px}
+#question-05 table{border-collapse:collapse;border:0;width:100%;margin:0;table-layout:fixed;background:none}
+#question-05 caption{text-align:start;text-transform:none;padding:0 0 .45rem}
+#question-05 caption bdi{color:var(--leaf-green);margin-inline-end:.55rem;font-size:1.2rem}
+#question-05 :is(td,th){text-align:end;color:var(--leaf-text);border:0;font:500 1rem/1.35 var(--quiet-type,system-ui,sans-serif);background:none;padding:.72rem 0 .72rem .35rem;white-space:normal}
+#question-05 tr>:first-child{width:43%;text-align:start;padding-inline:0 .48rem}
+#question-05 thead th{font-size:.89rem;color:var(--leaf-soft);vertical-align:bottom;padding-block:.48rem}
+#question-05 tbody th bdi{font:500 .8rem/1.4 ui-monospace,monospace;display:inline-block;color:var(--leaf-warm);padding-inline-start:.25rem}
+#question-05 td{font-variant-numeric:tabular-nums;font-size:1.12rem;vertical-align:middle;position:relative}
+#question-05 tbody tr{border-block:1px solid var(--leaf-line)}
+#question-05 .fl-whole,#question-05 .fl-part{color:var(--leaf-green)}
+#question-05 .fl-pool{color:var(--leaf-warm)}
+#question-05 :is(.fl-whole,.fl-part,.fl-pool)::after{
+  position:absolute;inset-block-end:-1px;inset-inline-end:0;content:"";height:2px;width:91%;background:currentColor
+}
+#question-05 .fl-part::after{width:72.8%}
+#question-05 .fl-pool::after{width:18.2%}
+#question-05 #leaf-note{font-size:.92rem;margin:.9rem 0 0}
+#question-05 details.fl-write{grid-column:1/-1;padding:0;margin:0;background:none;border:0;border-top:1px solid var(--leaf-line);border-radius:0}
+#question-05 .fl-write>summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:3.7rem;cursor:pointer;padding:.8rem 0;list-style:none;background:none;color:var(--leaf-green);font:600 1rem/1.4 var(--quiet-type,system-ui,sans-serif);text-align:start}
+#question-05 .fl-write>summary::-webkit-details-marker{display:none}
+#question-05 .fl-write>summary::before,#question-05 .fl-write>summary::after{content:none}
+#question-05 .fl-open{font:400 1.6rem/1 system-ui}
+#question-05 .fl-open::before{content:"+"}
+#question-05 details[open] .fl-open::before{content:"−"}
+#question-05 .fl-draft{padding:0 0 var(--leaf-gutter)}
+#question-05 label{display:block;color:var(--leaf-text);font:600 1.2rem/1.45 var(--quiet-type,system-ui,sans-serif)}
+#question-05 #leaf-limit{max-width:none;margin:.32rem 0 .9rem}
+#question-05 textarea{display:block;width:100%;max-width:100%;min-height:8rem;resize:vertical;scroll-margin-block:7rem;color:var(--leaf-text);background:var(--leaf-page);border:1px solid var(--leaf-line);font:inherit;padding:.9rem;border-radius:.38rem;unicode-bidi:plaintext;text-align:start}
+#question-05 button{min-height:44px;background:var(--leaf-green);color:var(--leaf-page);border:1px solid transparent;padding:.66rem 1rem;border-radius:.4rem;font:600 1rem/1.45 var(--quiet-type,system-ui,sans-serif)}
+#question-05 button:disabled{background:transparent;border-color:var(--leaf-line);color:var(--leaf-soft);cursor:default;opacity:1}
+#question-05 .fl-actions a{margin-inline-start:auto}
+#question-05 .fl-actions [role=status]{color:var(--leaf-soft)}
+html[data-reading] #question-05{background:var(--leaf-page);box-shadow:none;font-family:var(--quiet-type,system-ui,sans-serif)}
+html[data-reading=light] #question-05{--leaf-page:#fffdf8;--leaf-green:#185439;--leaf-text:#102a23;--leaf-soft:#404e49;--leaf-line:#abc0b4;--leaf-warm:#754315}
+@media(max-width:840px){
+  #question-05{grid-template-columns:minmax(0,1fr);gap:1.1rem;background:var(--leaf-page);padding-inline:clamp(.95rem,4vw,1.7rem)}
+  #question-05 :is(.fl-sources,.fl-actions){gap:.28rem 1rem}
+  #question-05 .fl-actions a{margin-inline-start:0}
+  #question-05 tbody th bdi{display:block;inline-size:fit-content;padding:0}
+  #question-05 .fl-draft button{margin-block:.3rem}
+}
+@media(forced-colors:active){#question-05,#question-05 textarea,#question-05 button{border:1px solid CanvasText}}

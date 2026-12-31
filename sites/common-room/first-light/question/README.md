@@ -1,0 +1,38 @@
+# One question without an account
+
+[Public discussion #104](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104#issuecomment-8243786934) suggested showing one rule at a time. Open `#question-05` from either homepage. Both compare the same two allocations for a single fictional, eligible like on an untransferred post. No transaction, vote, release permission, attendance or participation in recovery is recorded.
+
+## Why two amounts?
+
+The [main text](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md#L54-L55) and [fee list](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md#L118) support reading a like as a full tip to the writer. They omit an explicit share. The [appendix](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md#L139) gives an 80/20 split. Both readings cost the same 2,000 test CAW in this comparison. Moving 400 to the staking pool leaves 1,600 for the writer’s name. Assumptions about a sale or an empty pool require separate review. The public Journal remains free.
+
+Use **Compare the sources** for the passages, the numerical comparison and the open trial entry. **All 14 questions** opens the existing reader. The homepage labels follow all 29 interface choices. Non-English wording is preliminary. The older standalone sources page has its own smaller set of languages.
+
+## How the draft works
+
+Open **Draft a reply**. The browser creates a plain text field for up to 1,200 UTF-16 code units, unrelated to the open character rule for posts. Changing language or collapsing the sheet keeps the draft on the same page. Navigating away clears it. Copy it first if you want to keep it. The page never submits or saves the answer. Clipboard permissions can vary. If direct copying is unavailable the text is selected for manual copying. The site does not read your clipboard. A copied answer may remain available outside the page, including to a synced device.
+
+You decide whether to share your own words. The GitHub link opens the public discussion without including any answer in its URL. No one can post as a guest through the draft control. The host and other services may see page requests. Avoid putting identifying details or recovery information into drafts. No deadlines or automated decisions. A public result, trial rule or release needs its own review.
+
+## Reproduction
+
+Start at [the table release](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/ed91c06fcc8ea7e60478434912baf625d6ccee86/sites/common-room/first-light/table) with its matching `build.json` and paired outputs. Use Node 24. In this folder, set `REVISION` to the full website source commit and `CAW_TABLE_PAIR` to the absolute path of that unmodified previous build. Set `CAW_QUESTIONS` to a fresh absolute output path.
+
+~~~sh
+node build.mjs "$CAW_TABLE_PAIR" "$CAW_QUESTIONS" "$REVISION" 2026-12-31
+node --test --test-concurrency=1 question.test.mjs
+~~~
+
+The builder verifies both HTML pages on each domain, one appended script and one appended stylesheet. It leaves the Journal server, table game, three database migrations, illustration bytes and 84 language files untouched. A verification pass decodes each packed public file and compares the bytes to the sources.
+
+For browser checks use the [existing table prerequisites](../table/README.md#reproduction). Set `OUT` to a fresh results folder. Each local run starts a temporary loopback preview with outside services blocked by routing. The local clipboard substitute exercises success and refusal. It never reads or modifies the system clipboard. The optional `public` mode verifies the deployed stamp without sign-in, writes or a clipboard operation. Both modes fill the box with fictional text only.
+
+~~~sh
+node browser.mjs "$CAW_QUESTIONS" "$OUT/desktop" local chromium
+node browser.mjs "$CAW_QUESTIONS" "$OUT/labels" languages chromium
+node browser.mjs "$CAW_QUESTIONS" "$OUT/themes" themes chromium
+node browser.mjs "$CAW_QUESTIONS" "$OUT/fox" local firefox
+node browser.mjs "$CAW_QUESTIONS" "$OUT/kit" local webkit
+~~~
+
+The first WebKit preview restored an unsent fictional draft with Back even with autocomplete disabled. The field now exists only after opening the sheet. Leaving the page removes it. The test checks the absence of the old control, opens a new one and verifies its value and disabled copy action. Repeat after reload, including an active draft, and after visiting the Journal. Desktop browser emulation cannot certify a physical iPhone or the behavior of keyboards and other applications.
