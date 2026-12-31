@@ -129,3 +129,25 @@ test('no user paths in public downloader or command line selectors on the privat
 test('the public gap case requires both complete readers and is never a pass for the checkpoint',async()=>{
   await assert.rejects(verifyReturn({...initial,mode:'historical',one,two}),{code:'BOTH_GAPS'});
 });
+
+test('optional public hold keeps original receipt, rejects future, mixed or short waits and never admits private use',async()=>{
+  for(const p of [one,two]){
+    const arrived=stamp(Number(p.update.data.signature_slot))+2;
+    const poll=async(url,{body}={})=>body?{jsonrpc:'2.0',id:1,result:body.method==='eth_getProof'?p.proof:p.execution}:
+      url.endsWith('finality_update')?p.update:url.includes('updates?')?p.steps:p.tip;
+    const at=(...t)=>()=>t.shift();
+    const sample=(start,wait)=>gatherWindow(p.label,poll,at(start,start,start+wait,start+wait+1),async()=>{});
+    const held=await sample(arrived,16);
+    const check=(q,mode)=>chronology(q,p.label,fresh,mark,15,clock(),mode);
+    assert.equal(check(held,'public-example').slot,slot);
+    assert.throws(()=>check(held,'outside'));
+    for(const f of [x=>x.arrived++,x=>x.arrived=x.began-1,x=>x.seen=x.arrived+31,x=>x.schema=p.schema]){
+      assert.throws(()=>check(mutated(held,f),'public-example'));
+    }
+    await assert.rejects(sample(arrived-3,16),/future/);
+    for(const wait of [15,31])await assert.rejects(sample(arrived,wait),/hold/);
+    await assert.rejects(gatherWindow(p.label,poll,at(arrived,arrived)),/clock bound/);
+    const pair=p===one?{one:held,two}:{one,two:held};
+    await assert.rejects(verifyReturn({...initial,mode:'historical',...pair}),/records disagree/);
+  }
+});

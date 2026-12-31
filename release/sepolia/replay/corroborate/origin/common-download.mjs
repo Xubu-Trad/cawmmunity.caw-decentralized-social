@@ -1,6 +1,7 @@
 // This process accepts no checkpoint, path, participant data or query options.
 // Its output files contain public chain data. No browser profile or wallet.
 import assert from 'node:assert/strict';
+import {setTimeout as pause} from 'node:timers/promises';
 import {X509Certificate} from 'node:crypto';
 import {request} from 'node:https';
 import {rootCertificates,checkServerIdentity} from 'node:tls';
@@ -69,14 +70,28 @@ async function publicReference(mode){
   return {schema:'caw/sepolia/window-public-example/1',chain,mode,error:15,began,at,one,two,header,bootstrap};
 }
 
-export async function gatherWindow(label,get=read,time=now){
+// Optional separate public-example mode. Preserve the original arrival and
+// wait for the clock margin to pass BEFORE using the head to request proofs.
+// This never retimes an earlier observation, changes the cutoff or sleeps
+// until a future-dated update becomes plausible.
+async function dwell(){
+  const start=process.hrtime.bigint();
+  await pause(16200);
+  assert(process.hrtime.bigint()-start>=16000000000n,'short dwell');
+}
+export async function gatherWindow(label,get=read,time=now,hold=null){
   assert(Object.hasOwn(routes,label));
   const [consensus,rpc]=routes[label],began=time();
   const light=path=>get(consensus+'/eth/v1/beacon/light_client/'+path);
-  const update=await light('finality_update'),seen=time();
+  const update=await light('finality_update'),arrived=time();
   const target=update.data.finalized_header;
   const slot=Number(target.beacon.slot),s=Number(update.data.signature_slot);
-  assert(age(slot,began,seen,15)&&Number.isSafeInteger(s)&&seen-15>=stamp(s),'public update time');
+  assert(age(slot,began,arrived,15)&&Number.isSafeInteger(s)&&stamp(s)<=arrived,'future or stale response');
+  if(hold)await hold();
+  const seen=hold?time():arrived;
+  if(hold)assert(seen-arrived>=16&&seen-arrived<=30,'invalid hold');
+  assert(age(slot,began,seen,15),'public head outside age bound');
+  assert(Number.isSafeInteger(s)&&seen-15>=stamp(s),'public signature age below clock bound at '+label+', '+(seen-stamp(s))+' seconds');
   const root=tree(target.beacon),blockHash=target.execution_block_hash;
   assert(beacon(blockHash)&&period(s)===period(slot)&&period(slot)===period(Math.floor((seen-stamp(0))/12)),
     'unsupported period boundary');
@@ -94,7 +109,8 @@ export async function gatherWindow(label,get=read,time=now){
   const {transactions,uncles,withdrawals,totalDifficulty,size,...execution}=block;
   const end=time();
   assert(age(slot,began,end,15)&&seen<=end&&slots(slot).length===4,'clock or history');
-  return {schema:'caw/sepolia/window-download/1',chain,label,began,seen,end,update,tip,execution,proof,steps};
+  const kind=hold?{schema:'caw/sepolia/window-public-hold/1',arrived}:{schema:'caw/sepolia/window-download/1'};
+  return {...kind,chain,label,began,seen,end,update,tip,execution,proof,steps};
 }
 
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
@@ -107,8 +123,9 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
       console.log(JSON.stringify({scope:'PUBLIC_EXAMPLE_ONLY',mode:v.mode,digest,slot:+v.header.data.header.message.slot,
         at:v.at,stored:now(),independentCustody:false}));
     }else{
-      assert(process.argv[2]==='public-window');
-      const [a,b]=await Promise.all(['publicnode','lodestar'].map(k=>gatherWindow(k)));
+      const hold=process.argv[2]==='held-public-window'?dwell:null;
+      assert(hold||process.argv[2]==='public-window');
+      const [a,b]=await Promise.all(['publicnode','lodestar'].map(k=>gatherWindow(k,read,now,hold)));
       const slot=+a.update.data.finalized_header.beacon.slot;
       assert(tree(a.update.data.finalized_header.beacon)===tree(b.update.data.finalized_header.beacon),'different finalized heads');
       const pins=[save('publicnode.json',a),save('lodestar.json',b)];

@@ -67,14 +67,17 @@ function update(u,full){
   shape(u.data,delivery+(full?' next_sync_committee next_sync_committee_branch':''));
 }
 
-export function chronology(pack,label,ref,mark,e,now){
-  shape(pack,'schema chain label began seen end update tip execution proof steps');
-  assert(pack.schema==='caw/sepolia/window-download/1'&&pack.chain===chain&&pack.label===label,'route');
+export function chronology(pack,label,ref,mark,e,now,method='outside'){
+  const held=method==='public-example'&&pack.schema==='caw/sepolia/window-public-hold/1';
+  shape(pack,'schema chain label began seen end update tip execution proof steps'+(held?' arrived':''));
+  assert((held||pack.schema==='caw/sepolia/window-download/1')&&pack.chain===chain&&pack.label===label,'route');
   update(pack.update,false);
   assert(Array.isArray(pack.steps)&&pack.steps.length===2,'two transitions required');
   for(const step of pack.steps)update(step,true);
   const {began,seen,end}=pack,u=pack.update.data;
   const slot=Number(u.finalized_header.beacon.slot),sig=Number(u.signature_slot),att=Number(u.attested_header.beacon.slot);
+  if(held)assert(e===15&&uint(pack.arrived)&&began<=pack.arrived&&stamp(sig)<=pack.arrived&&
+    seen-pack.arrived>=16&&seen-pack.arrived<=30,'invalid public hold');
   assert(uint(now)&&uint(seen)&&uint(sig)&&uint(att)&&age(slot,began,end,e)&&before(mark,began,e)&&
     began<=seen&&seen<=end&&end<=now&&mark+e<stamp(att)&&slot<=att&&att<sig&&stamp(sig)<=seen-e,
     'clock uncertainty or stale signature');
@@ -156,8 +159,9 @@ export async function verifyReturn({mode,policy,older,reference,mark,one,two}){
   assert(mode==='current'||mode==='historical','explicit use required');
   const started=clock(),e=policy.error;
   const ref=outsideCheck(reference,policy,older,mark,started);
-  const a=chronology(one,'publicnode',ref,mark,e,started);
-  const b=chronology(two,'lodestar',ref,mark,e,started);
+  const a=chronology(one,'publicnode',ref,mark,e,started,policy.method);
+  const b=chronology(two,'lodestar',ref,mark,e,started,policy.method);
+  same(one.schema,two.schema);
   same(a,b);
   const first=Math.min(one.began,two.began),last=Math.max(one.end,two.end);
   assert(last-first<=90,'widely separated downloads');
