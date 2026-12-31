@@ -10,6 +10,8 @@ Two witness entries can agree with each other while one differs from the reply a
 
 **[Second accounting calculation · 31 December](SECOND-LEDGER.md).** A Python calculation checks both names against the frozen JavaScript replay, including equal balances with a different final holder. Fictional review only. No change to the held exercise or requests for participants.
 
+**[Compare a separately held observation](SEPARATE.md).** An optional local example checks all eleven files before any witness log exists. A different mode verifies the whole recorded sequence against separate earlier and later inputs. No one needs to identify themselves, change a held copy or send a result. This does not demonstrate independent custody.
+
 ## Reproduce without joining a trial
 
 Use a disposable, isolated Linux environment with only loopback visible, private temporary storage and Python 3.10 or newer. Run from this directory. Do not use a holder's machine or point this test at personal material. No remote calls or installed packages are required by Python.

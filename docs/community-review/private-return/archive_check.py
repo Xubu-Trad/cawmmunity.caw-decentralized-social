@@ -101,7 +101,7 @@ def inventory(folder, files, earlier, packets=None):
         return rows
 
 
-def verify(reader, *, replay=None, references=None):
+def verify(reader, *, replay=None, references=None, late_fd=None):
     # Default is still a streaming byte check. For the optional proof check,
     # keep the exact first read in memory until all comparisons have passed.
     packets = [] if replay is not None else None
@@ -111,20 +111,27 @@ def verify(reader, *, replay=None, references=None):
     def digest(*fields):
         return sha(encode(list(fields)))
 
+    # The earlier CLI keeps one references directory. The optional separate
+    # check reads the two later receipts from their own directory instead.
+    last = 3 if late_fd is None else late_fd
+
     def retained():
-        refs = {k: read(3, k) for k in PRIOR + LATER}
+        refs = {k: read(3, k) for k in PRIOR}
+        refs.update((k, read(last, k)) for k in LATER)
         for raw in refs.values():
             require(re.fullmatch(b"[0-9a-f]{64}\n", raw))
         return refs
 
     # Check all reference bytes independently of the candidate. Neither a
     # self-consistent replacement directory nor its internal pins suffice.
-    outside = directory(3)
+    outside, later = directory(3), directory(last)
+    if late_fd is not None:
+        require(later[:2] != outside[:2])
     refs = retained()
     if references is not None:
         require(refs == references)
     with subdir(None, ".") as home:
-        require(directory(home)[:2] != outside[:2])
+        require(directory(home)[:2] not in (outside[:2], later[:2]))
         files = reader["snapshot"]()
         for name in ("original.pin", "inventory.pin"):
             files[name] = read(home, name)
@@ -191,7 +198,7 @@ def verify(reader, *, replay=None, references=None):
             require(files[name] == read(home, name))
         for name, expected in (("card", outer), ("original", initial), ("inventory", final)):
             require(sha(read(home, name)) == expected)
-        require(refs == retained() and outside == directory(3))
+        require(refs == retained() and outside == directory(3) and later == directory(last))
     if replay is not None:
         expected = [refs[key] for key in ("card.pin", "original.pin", "inventory.pin")]
         replay(tuple(expected + packets))

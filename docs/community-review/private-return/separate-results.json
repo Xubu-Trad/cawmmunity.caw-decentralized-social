@@ -1,0 +1,68 @@
+{
+  "scope": "SINGLE_OPERATOR_FICTIONAL_SOFTWARE_CHECK",
+  "dateUTC": "2026-12-31",
+  "frozen": "8a90899caae23809bcbf53d13bddfd853a092549",
+  "verifiedReaderAndFixtureFiles": 55,
+  "base": "712c705400c60fbd548823d31c8c1abc1d7e18b4",
+  "verifiedBaseFiles": 24,
+  "changedProgramSHA256": {
+    "check_separate.py": "e120e53bd4f9219be0d1cf61678c3adffa775758cf701e4354a2217d2bef42e9",
+    "separate_example.mjs": "f3fb4bb2b738d78e4f6fee1ab1a9b667335465917488cd935b229698e139bea6",
+    "replay_interop.mjs": "4f3f76822d692de2532c93d6d1c6c8c93138bd20b9bbd1fcacf0ae3d47bc2ac9",
+    "archive_check.py": "28868a671fea586990d657e9213371eb4e8f3b08dd635614c89d50dd9026a328"
+  },
+  "platform": {
+    "system": "Linux amd64",
+    "network": "isolated, loopback only",
+    "temporaryFiles": "private tmpfs",
+    "node": "24.20.0",
+    "go": "1.27.5",
+    "python": "3.10.12"
+  },
+  "checkpoints": [
+    20,
+    21,
+    23,
+    24,
+    27,
+    28,
+    30
+  ],
+  "receiptCount": 30,
+  "posts": 4,
+  "writerTransfers": 3,
+  "inMemoryComparisons": [
+    "proof replay",
+    "JavaScript and Python local ledgers",
+    "Go post IDs"
+  ],
+  "archiveOnly": {
+    "matches": 4,
+    "stops": 66,
+    "stopGroups": {
+      "modesOrMissingInputs": 8,
+      "missingFiles": 17,
+      "modifiedOrDisagreeing": 21,
+      "fileSafety": 6,
+      "matchingFileReceiptsButWrongHistory": 14
+    }
+  },
+  "witnessRecord": {
+    "matches": 6,
+    "stops": 30,
+    "stopGroups": {
+      "existingHistoryChecks": 19,
+      "separateObservationOrMode": 6,
+      "missingAliasedOrExchangedLaterEvidence": 5
+    }
+  },
+  "limits": {
+    "originalSaveConfirmed": false,
+    "outsideOriginAuthenticated": false,
+    "distinctCustodyProved": false,
+    "actualWitness": false,
+    "builderOutageObserved": false,
+    "publicSepoliaFinality": false,
+    "releaseAuthorized": false
+  }
+}

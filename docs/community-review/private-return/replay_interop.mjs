@@ -10,9 +10,10 @@ import {fictional} from './replay-example.mjs';
 
 assert.equal(process.platform,'linux');
 assert.deepEqual(readdirSync('/sys/class/net'),['lo']);
-assert(process.argv.length===3||process.argv.length===4&&['--second-ledger','--post-ids'].includes(process.argv[3]));
+assert(process.argv.length===3||process.argv.length===4&&['--second-ledger','--post-ids','--witness-record'].includes(process.argv[3]));
 const secondLedger=process.argv.length===4;
 const postIds=process.argv[3]==='--post-ids';
+const separate=process.argv[3]==='--witness-record';
 const revision='8a90899caae23809bcbf53d13bddfd853a092549';
 const checkout=resolve(process.argv[2]);
 const base=resolve(checkout,'release/sepolia/replay/block-range/logbook');
@@ -40,7 +41,7 @@ const hash=(...v)=>digest([tag,...v]);
 const shorten=b=>Buffer.from(b.toString('utf8').trimEnd().split('\n').slice(1).join('\n')+'\n');
 const count={matched:0,stopped:0,retainedOnly:0};
 
-function build(id,sample,change=''){
+function build(id,sample,change='',clockOffset=0){
   const root=sub(tmp.path,id),log=sub(root,'log');
   const session=fixed('session');
   let card=sample.inputs.card;
@@ -94,8 +95,20 @@ function build(id,sample,change=''){
   const pins=sides.map(s=>s.prior);
   const lines=[session,outside,...pins].map(onDisk);
   const both=onDisk(bytes(Buffer.concat(lines)));
+  if(separate){
+    const source=sub(root,'observation');
+    put(source,'card.pin',onDisk(outside));
+    for(const [i,side] of sides.entries()){
+      side.source=source;
+      side.later=sub(root,'later-'+i);
+      // Keep the six early values separate and complete before any witness
+      // step. This directory receives no writes after this point.
+      const early=[lines[0],lines[1],onDisk(orig),onDisk(inv),onDisk(pins[i]),both];
+      for(const [j,data] of early.entries())put(side.retained,refs[j],data);
+    }
+  }
   const inputs=sides.map((s,i)=>put(root,'return'+i,encode(s.item)));
-  let prev='-',now=1800000000000;
+  let prev='-',now=1800000000000+clockOffset;
   function step(name,...fields){
     const result=witness([name,log,prev,'100',...fields],()=>now+=1000,edges);
     prev=result.nextPin??result.finalPin;
@@ -123,24 +136,43 @@ function build(id,sample,change=''){
     put(holder,'issued.pin',onDisk(issued));
     put(holder,'final.pin',onDisk(finalPin));
     put(holder,'answer',encode(answers[i]));
-    // A second directory simulates a previously saved reference. Both
-    // folders originate here. It is not separate custody or authentication.
-    for(const key of refs)put(retained,key,readFileSync(join(holder,key)));
+    // These folders all originate here. Even in the separated test they
+    // cannot establish custody or origin. The byte-only negative controls
+    // still require the old eight-value directory.
+    if(separate){
+      const side=sides[i];
+      put(side.later,'issued.pin',onDisk(issued));
+      put(side.later,'final.pin',onDisk(finalPin));
+      if(change)side.combined=sub(root,'all-'+i);
+    }
+    if(!separate||change){
+      const target=separate?sides[i].combined:retained;
+      for(const key of refs)put(target,key,readFileSync(join(holder,key)));
+    }
   }
   return sides;
 }
 
-function check({holder,retained},ok,byteOnly=false,source=checkout){
-  const fd=retained?openSync(retained,constants.O_DIRECTORY|constants.O_RDONLY|constants.O_NOFOLLOW):null;
+function check({holder,retained,source:observation,later,combined},ok,byteOnly=false,source=checkout,mode='--witness-record'){
+  const dir=separate&&byteOnly?combined:retained;
+  const open=d=>openSync(d,constants.O_DIRECTORY|constants.O_RDONLY|constants.O_NOFOLLOW);
+  const fd=dir?open(dir):null;
+  let separateFd,laterFd;
   try{
-    const file=join(import.meta.dirname,byteOnly?'archive_check.py':secondLedger?'cross_check.py':'replay_check.py');
+    if(separate&&!byteOnly){
+      if(observation)separateFd=open(observation);
+      if(later)laterFd=open(later);
+    }
+    const file=join(import.meta.dirname,byteOnly?'archive_check.py':separate?'check_separate.py':secondLedger?'cross_check.py':'replay_check.py');
     const args=['-I','-B',file,...(byteOnly?[]:[source])];
     if(postIds&&!byteOnly)args.push('--post-ids');
+    if(separate&&!byteOnly)args.push(mode);
     const result=spawnSync('python3',args,{cwd:holder,encoding:'utf8',timeout:75000,
-      stdio:['ignore','pipe','pipe',fd??'ignore']});
+      stdio:['ignore','pipe','pipe',fd??'ignore',separateFd??'ignore',laterFd??'ignore']});
     assert.equal(result.status,ok?0:2);
     assert.equal(result.stderr,'');
     const wanted=byteOnly?'PRACTICE ONLY. Eleven file digests match retained records. No replay, custody or outage proved.\n':
+      separate?'PRACTICE RECORD ONLY. Proofs, two ledgers and four post IDs agree. Original save unconfirmed. No origin, custody, witness, outage or finality proved.\n':
       postIds?'PRACTICE ONLY. Proof replay, two local ledgers and all four post IDs agree. No custody, outage or public finality proved.\n':
       secondLedger?'PRACTICE ONLY. Proof replay and two local ledgers agree. No custody, outage or public finality proved.\n':
       'PRACTICE ONLY. Files and reconstructed history agree. No custody, outage or public finality proved.\n';
@@ -148,7 +180,11 @@ function check({holder,retained},ok,byteOnly=false,source=checkout){
     if(byteOnly)count.retainedOnly++;
     else if(ok)count.matched++;
     else count.stopped++;
-  }finally{if(fd!==null)closeSync(fd)}
+  }finally{
+    if(fd!==null)closeSync(fd);
+    if(separateFd!==undefined)closeSync(separateFd);
+    if(laterFd!==undefined)closeSync(laterFd);
+  }
 }
 
 try{
@@ -178,7 +214,33 @@ try{
   }
   check(a,true);
   assert.deepEqual(count,{matched:4,stopped:19,retainedOnly:14});
-  console.log('Synthetic checks only. Four matched replays, nineteen stops including fourteen byte-only matches.');
+  if(separate){
+    // Each alternative already passed against its own references. Keep all
+    // eight local values intact but exchange only the separate observation.
+    check({...other,source:a.source},false);
+    check({...a,source:other.source},false);
+    check({...a,source:a.retained},false);
+    check({...a,source:a.holder},false);
+    check({...a,source:null},false);
+    check(a,false,false,checkout,'--archive-only');
+    check({...a,later:null},false);
+    check({...a,later:a.retained},false);
+    check({...a,later:a.source},false);
+    // Same history and all six prior bytes, different issued challenge.
+    const [repeat]=build('again',first,'',15000);
+    for(const k of refs.slice(0,6))
+      assert(readFileSync(join(a.retained,k)).equals(readFileSync(join(repeat.retained,k))));
+    for(const k of refs.slice(6))
+      assert(!readFileSync(join(a.later,k)).equals(readFileSync(join(repeat.later,k))));
+    check(repeat,true);
+    check({...a,later:repeat.later},false);
+    check({...repeat,later:a.later},false);
+    check(a,true);
+    assert.deepEqual(count,{matched:6,stopped:30,retainedOnly:14});
+    console.log('Synthetic witness records only. Six matches, thirty stops including fourteen byte-only matches.');
+  }else{
+    console.log('Synthetic checks only. Four matched replays, nineteen stops including fourteen byte-only matches.');
+  }
 }finally{
   tmp.remove();
 }
