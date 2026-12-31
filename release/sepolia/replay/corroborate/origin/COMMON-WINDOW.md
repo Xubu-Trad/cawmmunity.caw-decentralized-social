@@ -73,8 +73,8 @@ This optional path connects the existing [operator checks](operator.mjs) to the 
 
 1. On a trusted Linux machine with a checked clock (error at most 15 seconds), use a new empty 0700 directory. Run `node /path/to/common-source.mjs observe 5052` only if 5052 is the node's actual local API port. No discovery or remote fallback. The tool asks for genesis, sync state, finalized headers, the two-epoch lookback header, head finality checkpoints and the current bootstrap. It repeats the operator checks after the bootstrap. On an unsupported schema, changing finality, missing lookback, optimism, stale head or unknown origin, stop.
 2. Keep `source.json` and `reference.json` local. Retain `separate.txt` on separate offline storage before any later delivery. It is a salted file pin. Never paste the line into a shell argument, chat, issue or form. An editable pin next to a file cannot prove earlier possession. No output from this tool proves a trustworthy clock, an operator's identity, separate custody or the authenticity of a starting root.
-3. Offline in a private directory containing only the two JSON files, run `node /path/to/common-source.mjs current < /separate/offline/location/separate.txt`. Verify the exact retained bytes and bounds. Only then use the unchanged reference with the earlier independently held period boundary and private procedure above. The reader must establish the expected root and control relationships independently. Historical comparison uses the explicit `historical` mode and never grants current status. Stop on any uncertainty.
-4. To reproduce the software checks, enable only loopback in an otherwise disconnected disposable Linux namespace. Run `node --test --test-concurrency=1 common-source.test.mjs`. The four cases use **simulated** loopback status and published headers. They check the handoff, changed and stale data, exact request scope and private refusal output. No operator or rehearsal evidence is requested.
+3. Offline in a private directory containing only the two JSON files, run `node /path/to/common-source.mjs current < /separate/offline/location/separate.txt`. Verify the exact retained bytes and bounds. Only then use the unchanged reference with the earlier independently held period boundary and private procedure above. The [optional preparation step](#checking-two-separate-notes-offline) can calculate the policy without copying digests by hand. The reader must establish the expected root and control relationships independently. Historical comparison uses the explicit `historical` mode and never grants current status. Stop on any uncertainty.
+4. To reproduce the software checks, enable only loopback in an otherwise disconnected disposable Linux namespace. Run `node --test --test-concurrency=1 common-source.test.mjs`. These cases use **simulated** loopback status and published headers. They check the handoff, changed and stale data, exact request scope and private refusal output. No operator or rehearsal evidence is requested.
 
 The project continues to hold collection. No archive, name, private route, contact detail, device identity, exact observation time, screenshot or participant-specific pin should be sent to a developer.
 
@@ -108,3 +108,33 @@ Both paths returned the same signature for slot **11912931** and the same finali
 * `node common-example.mjs historical linked` must exit 2 with `BOTH_GAPS`. At or after 04:02:33 UTC on 31 December 2026, `node common-example.mjs current linked` must exit 2 for expiry before using those older responses as a current return.
 
 The original seven changes and two further committee checks are relative to the retained example. One operator observed overlapping public sources. There is no witness, externally authenticated starting point, archive custody result or release decision here.
+
+## Checking two separate notes offline
+
+This is optional research for an operator who already has suitable material. It does **not** reopen the funded-archive exercise or change its instructions. Do not solicit personal information, new files or confirmation in an issue. No return is possible without independent trust established outside the reader.
+
+[The preparation step](common-prepare.mjs) checks the local node export alongside two observations kept outside the working folder. The earlier note constrains the old bootstrap. The recent note supplies an expected finalized slot and root independently of both the local node and either later delivery. The separately retained local file pin binds the exact local observation. The computer calculates the bootstrap digest and the entire reference digest separately. An archive operator cannot supply every input and have the result count as independent.
+
+Requirements for this optional path on disconnected Linux:
+
+1. Verify control, the clock bound (15 seconds), storage and the origin of each record separately. If either note, the local node or the prior boundary came from a shared or unknown dependency, stop. Printed fingerprints and local timestamps cannot establish provenance. No person or server is enrolled as an authority.
+2. Use a fresh owner-only directory with exactly four private regular files, `source.json`, `reference.json`, `prior.json` and `controls.json`. Keep the original files safe separately. Use the shapes above, with at least two distinct random dependency labels in `fresh` for the local source and outside observation. Preserve all common dependencies in the assessment. Never invent labels to clear a conflict.
+3. Retain three private regular files elsewhere. All files must be single-link, owned by the reader and inaccessible to other users. Use compact UTF-8 JSON with one final LF for the two notes. `heldAt` and `observedAt` are integer Unix seconds.
+   * Standard input is a note with exactly `schema` = `caw/sepolia/retained-boundary/1`, `chain` = 11155111, `heldAt` and `prior` (the earlier slot, root and bootstrap digest as above). Use the independently held record from the first hour of the old period.
+   * File descriptor 3 is the unchanged `separate.txt` from the local source, one lowercase SHA-256 line. It is different from the later reservation pin.
+   * File descriptor 4 is a note with exactly `schema` = `caw/sepolia/outside-recent/1`, `chain` = 11155111, `observedAt`, `slot` and `root`. Use a separately authenticated reading of the **same** recent finalized epoch. Do not derive this from the other files.
+4. Using private local paths and ordinary shell redirection, run the following command. No root, name, label or digest is a program argument. Nothing is printed except a fixed status. No network calls.
+
+```sh
+node /path/to/common-prepare.mjs < /apart/boundary.json 3< /retained/separate.txt 4< /outside/recent.json
+```
+
+Only an exit code of zero with `LOCAL POLICY ONLY` permits the next local step. Keep `source.json` separate and copy the other three inputs together with the new `policy.json` to a new offline folder for `common-private.mjs reserve` **before** later downloads. If preparation fails, do not use any output in that directory. The tool neither rewrites earlier notes nor grants initial trust. No observation, path, pin, local result, identity or clock reading should be posted.
+
+`node --test --test-concurrency=1 common-source.test.mjs` covers a fictional file handoff with a simulated clock, altered pins, crossed roots, shared controls, time limits and fixed refusal output. An exact simulated pass confirms file handling only. It cannot establish that a person held any particular data.
+
+## Public source stop at 03:53 UTC
+
+One final public example on 31 December 2026 stopped before a bootstrap or later download. At [the tested revision](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/c10c3c14c45e6db16f90bf453ee35d827b7f0730) the message `different checkpoint services` covered an optimistic response, different finalized epochs or different roots. No observation file was saved. The exact cause is unknown. There was no substitute source or retry.
+
+The revised public comparison reports invalid data, execution optimism, different epochs and different roots at the same epoch separately. It stops in all four cases. A public service discrepancy alone cannot establish a fork. The private program continues to return a fixed generic error without any such details.

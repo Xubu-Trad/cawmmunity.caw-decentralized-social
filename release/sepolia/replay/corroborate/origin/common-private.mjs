@@ -119,3 +119,6 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   try{assert.equal(process.argv.length,3);await execute(process.argv[2])}
   catch{console.error('INCOMPLETE. Keep local inputs apart. No acceptance.');process.exitCode=2}
 }
+
+// Shared only by the optional offline policy preparation step.
+export {isolate,strict,only,save};

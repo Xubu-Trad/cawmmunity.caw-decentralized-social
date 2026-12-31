@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {clock,hash,encode,stamp} from './collect.mjs';
 import {example,downloads,lateParents} from './common-example.mjs';
-import {slots,keys,age,chain,historyAddress} from './common-window.mjs';
+import {slots,keys,age,chain,historyAddress,checkPublicHead} from './common-window.mjs';
 import {gatherWindow} from './common-download.mjs';
 import {controls,commitLocal,reopenLocal,stableDownloads} from './common-private.mjs';
 import {chronology,outsideCheck,reopenWindow,verifyReturn,parentLink} from './common-reader.mjs';
@@ -340,4 +340,18 @@ test('captured parents and a matching selected root cannot rescue an older fourt
   await assert.rejects(verifyReturn({...base,...pair,mode:'historical'}),{code:record.reason});
   if(clock()>=record.expiresExclusive)
     await assert.rejects(verifyReturn({...base,...pair,mode:'current'}),/expired before checking/);
+});
+
+test('separate public epoch, same-epoch root and optimism refusals without a replacement source',()=>{
+  const data=reference.two,run=x=>checkPublicHead(x,fresh);
+  run(data);
+  run({...data,execution_optimistic:false});
+  for(const flag of [true,'false',null,0])assert.throws(()=>run({...data,execution_optimistic:flag}),/execution status/);
+  for(const delta of [-1,1])assert.throws(()=>run(mutated(data,x=>{
+    x.data.finalized.epoch=String(fresh.slot/32+delta);
+  })),/epochs differ/);
+  assert.throws(()=>run(mutated(data,x=>x.data.finalized.root=other)),/same public epoch/);
+  for(const f of [x=>delete x.data.finalized,x=>x.data.finalized.root='0x'+tag('0'),
+    x=>x.data.finalized.epoch=+x.data.finalized.epoch,x=>x.data.finalized.epoch='0'+x.data.finalized.epoch])
+    assert.throws(()=>run(mutated(data,f)),/malformed public reference/);
 });

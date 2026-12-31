@@ -10,7 +10,7 @@ import {fields,tree,readHeader} from '../../beacon/header.mjs';
 import {decode} from '../../independent/anchor.mjs';
 import {clock,encode,hash,stamp,digest,beacon} from './collect.mjs';
 import {direct} from './cold-holder.mjs';
-import {slots,keys,chain,age,historyAddress,period,boundary,uint} from './common-window.mjs';
+import {slots,keys,chain,age,historyAddress,period,boundary,uint,checkPublicHead} from './common-window.mjs';
 
 const historyCode='0xf57acd40259872606d76197ef052f3d35588dadf919ee1f0e3cb9b62d3f4b02c';
 const before=(a,b,e)=>uint(a)&&uint(b)&&a+e<b-e;
@@ -52,10 +52,7 @@ export function outsideCheck(row,policy,older,mark,now){
   }else{
     assert(row.schema==='caw/sepolia/window-public-example/1'&&
       (row.mode==='public-example'||row.mode==='overlap-example'&&row.one===null),'example mode');
-    for(const v of row.mode==='public-example'?[row.one,row.two]:[row.two]){
-      assert((!Object.hasOwn(v,'execution_optimistic')||v.execution_optimistic===false)&&
-        v.data.finalized.epoch===String(slot/32)&&v.data.finalized.root===root,'public comparison differs');
-    }
+    for(const v of row.mode==='public-example'?[row.one,row.two]:[row.two])checkPublicHead(v,{root,slot});
   }
   return {slot,root};
 }

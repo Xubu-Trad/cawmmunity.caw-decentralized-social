@@ -12,7 +12,7 @@ import {readHeader,tree} from '../../beacon/header.mjs';
 import {outsidePeers} from './outside-return.mjs';
 import {routes} from './public-committee.mjs';
 import {hash,stamp,clock,beacon,encode} from './collect.mjs';
-import {slots,keys,chain,age,historyAddress,period} from './common-window.mjs';
+import {slots,keys,chain,age,historyAddress,period,checkPublicHead} from './common-window.mjs';
 const now=clock;
 async function read(url,{pin,body}={}){
   const u=new URL(url);
@@ -60,10 +60,7 @@ async function publicReference(mode){
     gather(b,'states/head/finality_checkpoints'),gather(c,'headers/finalized')
   ]);
   const {root,slot}=readHeader(header);
-  for(const v of mode==='public-example'?[one,two]:[two]){
-    assert(v.execution_optimistic!==true&&v.data.finalized.epoch===String(slot/32)&&
-      v.data.finalized.root===root,'different checkpoint services');
-  }
+  for(const v of mode==='public-example'?[one,two]:[two])checkPublicHead(v,{root,slot});
   const bootstrap=await read(c[0]+consensus+'light_client/bootstrap/'+root,{pin:c[1]});
   const at=now();
   assert(age(slot,began,at,15)&&tree(bootstrap.data.header.beacon)===root,'reference age or header');

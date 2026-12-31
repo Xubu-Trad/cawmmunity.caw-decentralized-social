@@ -1,6 +1,6 @@
 // Public traffic follows the latest signed head, never a reader's private slot.
 import assert from 'node:assert/strict';
-import {stamp} from './collect.mjs';
+import {stamp,beacon} from './collect.mjs';
 import {word} from '../../../observer/state.mjs';
 
 export const chain=11155111;
@@ -21,4 +21,16 @@ export function keys(slot){
 export function age(slot,began,end,error){
   return boundary(slot)&&[began,end,error].every(uint)&&error<=60&&
     began<=end&&end-began<=90&&began-error>=stamp(slot)&&end+error<stamp(slot)+1800;
+}
+
+// Diagnostics only for the explicit public integration samples. Some
+// endpoints omit optimism. Never promote these examples to a private source.
+export function checkPublicHead(record,{root,slot}){
+  const f=record?.data?.finalized;
+  assert(boundary(slot)&&beacon(root)&&f&&typeof f.epoch==='string'&&
+    /^[1-9][0-9]{0,9}$/.test(f.epoch)&&beacon(f.root),'malformed public reference');
+  assert(!Object.hasOwn(record,'execution_optimistic')||record.execution_optimistic===false,
+    'optimistic or invalid execution status');
+  assert(f.epoch===String(slot/32),'public finalized epochs differ');
+  assert(f.root===root,'different roots at the same public epoch');
 }
