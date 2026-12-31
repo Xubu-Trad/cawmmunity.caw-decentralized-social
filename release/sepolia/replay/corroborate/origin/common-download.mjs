@@ -12,7 +12,7 @@ import {readHeader,tree} from '../../beacon/header.mjs';
 import {outsidePeers} from './outside-return.mjs';
 import {routes} from './public-committee.mjs';
 import {hash,stamp,clock,beacon,encode} from './collect.mjs';
-import {slots,keys,chain,age,historyAddress,period,checkPublicHead} from './common-window.mjs';
+import {slots,keys,chain,age,historyAddress,period,checkPublicHead,boundary,uint} from './common-window.mjs';
 const now=clock;
 export async function read(url,{pin,body}={}){
   const u=new URL(url);
@@ -76,30 +76,72 @@ export async function dwell(){
   await pause(16200);
   assert(process.hrtime.bigint()-start>=16000000000n,'short dwell');
 }
-export async function gatherWindow(label,get=read,time=now,hold=null,linked=false){
-  assert(typeof linked==='boolean');
-  assert(Object.hasOwn(routes,label));
+// Only fixed explanations reach the console. Do not interpolate remote
+// strings, signatures, routes, machine times or selections in these messages.
+class Stopped extends Error {}
+const need=(ok,reason)=>{if(!ok)throw new Stopped(reason)};
+export const publicReason=e=>e instanceof Stopped?e.message:null;
+
+function verifyArrival(raw,signature,began,arrived){
+  const decimal=n=>typeof n==='string'&&/^[1-9][0-9]{0,9}$/.test(n);
+  need(decimal(raw),'invalid finalized slot');
+  need(decimal(signature),'invalid signature slot');
+  const slot=Number(raw),s=Number(signature);
+  need(boundary(slot),'finalized slot outside supported boundaries');
+  need(uint(began)&&uint(arrived),'invalid arrival clock');
+  need(began<=arrived,'clock reversed during public read');
+  need(arrived-began<=90,'public read exceeded 90 seconds');
+  need(stamp(slot)<=began-15,'finalized slot too recent at start');
+  need(arrived+15<stamp(slot)+1800,'finalized slot expired at arrival');
+  // Keep the original shared policy authoritative, even if it changes.
+  need(age(slot,began,arrived,15),'public head outside age bound');
+  need(Number.isSafeInteger(s)&&stamp(s)<=arrived,'future signature at arrival');
+  need(s>slot&&period(s)===period(slot),'signature outside finalized period');
+  return {slot,s};
+}
+
+export async function firstHead(label,get,time,hold,linked){
+  assert(typeof linked==='boolean'&&Object.hasOwn(routes,label));
   const [consensus,rpc]=routes[label],began=time();
   const light=path=>get(consensus+'/eth/v1/beacon/light_client/'+path);
   const update=await light('finality_update'),arrived=time();
-  const target=update.data.finalized_header;
-  const slot=Number(target.beacon.slot),s=Number(update.data.signature_slot);
-  assert(age(slot,began,arrived,15)&&Number.isSafeInteger(s)&&stamp(s)<=arrived,'future or stale response');
+  const target=update?.data?.finalized_header;
+  const {slot,s}=verifyArrival(target?.beacon?.slot,update?.data?.signature_slot,began,arrived);
+  const root=tree(target.beacon),blockHash=target.execution_block_hash,parent=target.beacon.parent_root;
+  need(beacon(blockHash)&&(!linked||beacon(parent)),'missing execution or parent link');
   if(hold)await hold();
   const seen=hold?time():arrived;
-  if(hold)assert(seen-arrived>=16&&seen-arrived<=30,'invalid hold');
-  assert(age(slot,began,seen,15),'public head outside age bound');
-  assert(Number.isSafeInteger(s)&&seen-15>=stamp(s),'public signature age below clock bound at '+label+', '+(seen-stamp(s))+' seconds');
-  const root=tree(target.beacon),blockHash=target.execution_block_hash;
-  assert(beacon(blockHash)&&period(s)===period(slot)&&period(slot)===period(Math.floor((seen-stamp(0))/12)),
-    'unsupported period boundary');
+  if(hold)need(seen-arrived>=16&&seen-arrived<=30,'invalid hold');
+  need(age(slot,began,seen,15),'public head outside age bound');
+  need(stamp(s)<=seen-15,'public signature age below clock bound');
+  need(period(slot)===period(Math.floor((seen-stamp(0))/12)),'unsupported period boundary');
+  return {label,get,time,hold,linked,consensus,rpc,began,light,update,arrived,slot,seen,root,blockHash,parent};
+}
+
+// Both routes must pass before either route asks for another object.
+// Never wait for a future signature to become valid. Keep original clocks.
+export async function pairedHeads(get,time,hold,linked){
+  const pair=await Promise.all(['publicnode','lodestar'].map(k=>firstHead(k,get,time,hold,linked)));
+  const [a,b]=pair;
+  need(a.root===b.root&&a.slot===b.slot&&a.blockHash===b.blockHash&&a.parent===b.parent,'different finalized heads');
+  need(Math.max(a.seen,b.seen)-Math.min(a.began,b.began)<=90,'public pair exceeded 90 seconds');
+  return pair;
+}
+
+export async function gatherWindow(label,get=read,time=now,hold=null,linked=false){
+  return finishWindow(await firstHead(label,get,time,hold,linked));
+}
+export async function gatherWindows(get=read,time=now,hold=null,linked=false){
+  const pair=await pairedHeads(get,time,hold,linked);
+  return Promise.all(pair.map(finishWindow));
+}
+async function finishWindow(head){
+  const {label,get,time,hold,linked,consensus,rpc,began,light,update,arrived,slot,seen,root,blockHash,parent}=head;
   const fn=async(method,params)=>{
     const r=await get(rpc,{body:{id:1,jsonrpc:'2.0',method,params}});
     assert(r.jsonrpc==='2.0'&&r.id===1&&r.result&&!Object.hasOwn(r,'error'),'public response incomplete');
     return r.result;
   };
-  const parent=target.beacon.parent_root;
-  assert(!linked||beacon(parent),'public parent required');
   const [steps,tip,block,proof,preceding]=await Promise.all([
     light('updates?start_period='+(period(slot)-2)+'&count=2'),
     light('bootstrap/'+root),
@@ -132,7 +174,7 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
       const command=process.argv[2];
       assert(['public-window','held-public-window','linked-window','held-linked-window'].includes(command));
       const hold=command.startsWith('held-')?dwell:null;
-      const [a,b]=await Promise.all(['publicnode','lodestar'].map(k=>gatherWindow(k,read,now,hold,command.endsWith("linked-window"))));
+      const [a,b]=await gatherWindows(read,now,hold,command.endsWith('linked-window'));
       const slot=+a.update.data.finalized_header.beacon.slot;
       assert(tree(a.update.data.finalized_header.beacon)===tree(b.update.data.finalized_header.beacon),'different finalized heads');
       const pins=[save('publicnode.json',a),save('lodestar.json',b)];
@@ -141,7 +183,7 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
       console.log(JSON.stringify({scope:'UNVERIFIED_PUBLIC_DOWNLOADS',pins,slot,stored,independentCustody:false}));
     }
   }catch(e){
-    console.error('INCOMPLETE. '+(e.code==='ERR_ASSERTION'?e.message.split('\n')[0].slice(0,75):e.code||'check services and files'));
+    console.error('INCOMPLETE. '+(publicReason(e)??(e.code==='ERR_ASSERTION'?e.message.split('\n')[0].slice(0,75):e.code||'check services and files')));
     process.exitCode=2;
   }
 }

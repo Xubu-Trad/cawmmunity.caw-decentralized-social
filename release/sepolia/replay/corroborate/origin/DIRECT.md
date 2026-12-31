@@ -6,6 +6,8 @@ A newly supplied bootstrap can be internally consistent. This check asks whether
 
 The [independent recovery hold](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) is unchanged. No new instructions for holders, no collection, no meeting and no request for a public or private reply. All files under `direct-example` are public chain material or local measurements. Never replace them with a participant's files.
 
+**Later observation on 31 December.** [With the original bootstrap absent](rejoin/README.md), the first live point at 11,918,368 verified against the previously retained public receipt. The later read for 11,918,432 stopped before saving a packet. The exact reason is unknown. The [separate historical proof](rejoin/README.md#what-the-later-signed-state-shows) showed the selected slot was skipped. No substitute was accepted. The earlier 21:17 comparison below keeps its original scope.
+
 ## What establishes trust
 
 A returning reader has to authenticate the earlier root outside this code and retain its commitment before receiving newer evidence. A newcomer needs authenticated outside information from a separately controlled source. Copying the example, trusting its Git publication time, downloading from two servers or making two copies of one archive cannot supply that information. If the trusted starting point, its age, its custody, clock quality, or control of any required path is uncertain, stop. A conflicting finalized root needs investigation. There is no majority vote among URLs.
