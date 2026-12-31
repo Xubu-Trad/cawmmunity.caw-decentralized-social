@@ -11,7 +11,7 @@
   "reference": {
     "slot": 11912800,
     "root": "0x1d1446a197d0598bd769495fd93990c7401e6e40d1a07a7249ffe159fb5abbad",
-    "digest": "bec9244e3ee1da713a33512577649986874317ceefc53085cdf36ad22ca31c23"
+    "digest": "9d0f2e65013b78ad2a2c1b150e9a69b1a4c2174d9ece209487827d76bf4a297e"
   },
   "observation": {
     "scope": "PUBLIC_EXAMPLE_ONLY",
@@ -44,5 +44,7 @@
   "fixedOffset": 64,
   "earlierResult": "REFUSED_LATE_SUPPLEMENT_HISTORICAL_ONLY",
   "requireParentAtCapture": true,
-  "maximumImmediateParentDistance": 2
+  "maximumImmediateParentDistance": 2,
+  "corrects": "357ea9db82497ff342c7d86d7da4356ad4a32e70",
+  "correction": "PRE_DOWNLOAD_BOOTSTRAP_DIGEST_ONLY"
 }
