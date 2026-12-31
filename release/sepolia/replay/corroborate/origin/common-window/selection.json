@@ -1,0 +1,42 @@
+{
+  "schema": "caw/sepolia/four-epochs/public-example/1",
+  "chain": 11155111,
+  "scope": "PUBLIC_EXAMPLE_ONLY",
+  "priorRevision": "fe6c8ac3b41a1301f42bba41984459c4acf6f7fe",
+  "held": {
+    "slot": 11894784,
+    "root": "0x73e512af1a4c2d914a122540fedaf45c41a7faf2013407329dcfdeb8e7853e90",
+    "digest": "c13ce29626bcb2227427c0f24a8143f2e373323be88b1ee377563b884546408b"
+  },
+  "reference": {
+    "slot": 11912416,
+    "root": "0xbb1eb7975bc5790b7e73d31d280637886adda649448d9cb1fe9788b4c88f73e3",
+    "digest": "3834552b1ac74426ec3970cb538a07babfc3fc0b571e97c79a8c708f89533b47"
+  },
+  "observation": {
+    "scope": "PUBLIC_EXAMPLE_ONLY",
+    "mode": "overlap-example",
+    "digest": "be1d10f5c78cb4db23d445d1e1a4fcc339426bec5ed165e902e58846af871ef7",
+    "slot": 11912416,
+    "at": 1798683730,
+    "stored": 1798683730,
+    "independentCustody": false
+  },
+  "clockUncertaintySeconds": 15,
+  "requireLaterAttestation": true,
+  "requireSamePublicWindow": true,
+  "historyOffsets": [
+    32,
+    64,
+    96,
+    128
+  ],
+  "maxTargetAgeSeconds": 1800,
+  "maxReferenceAgeSeconds": 3600,
+  "overlappingSources": true,
+  "threeSourceCheck": "STOPPED_HTTPS_KEY_DIFFERENCE",
+  "participantsRequested": 0,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "releaseEnabled": false
+}
