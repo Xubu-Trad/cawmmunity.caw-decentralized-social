@@ -180,6 +180,7 @@ function checkedOutput(inputs,outputs,verify){
   store(warning,caution);
   const guard=lstatSync(warning,{bigint:true});
   syncDirectory();
+  let warningRemoved=false;
   const entries=outputs.map(([name,data])=>({name,data,pending:name+'.pending'}));
   const same=(v,f)=>{
     const t=lstatSync(f,{bigint:true});
@@ -208,10 +209,14 @@ function checkedOutput(inputs,outputs,verify){
     inspect('name');
     assert(same(guard,warning));
     unlinkSync(warning);
+    warningRemoved=true;
     syncDirectory();
   }catch{
-    // On an observed failure, including the last clock read, remove only
-    // our own staged or final links. Unknown files and the warning stay.
+    // The final directory sync can fail after unlink. Try to restore the
+    // caution exclusively, never replacing a file that appeared in its place.
+    // Recovery and withdrawal can both fail. An unmarked file proves nothing.
+    if(warningRemoved)try{store(warning,caution);syncDirectory()}catch{}
+    // Withdraw only names that still identify files from this attempt.
     for(const e of entries)if(e.id){
       for(const path of e.linked?[e.pending,e.name]:[e.pending]){
         try{if(same(e.id,path))unlinkSync(path)}catch{}

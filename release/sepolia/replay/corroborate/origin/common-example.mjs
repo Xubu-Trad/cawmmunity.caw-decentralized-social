@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url';
 import {readPoint} from './outside-return.mjs';
 import {compareReturn} from './entry-crossing/continued.mjs';
 import {verifyReturn,outsideCheck} from './common-reader.mjs';
-import {hash,clock} from './collect.mjs';
+import {hash,clock,stamp} from './collect.mjs';
 import {decode} from '../../independent/anchor.mjs';
 
 // Only these exact preselected fixtures can be opened. The marks are local
@@ -61,6 +61,19 @@ export async function publicParentHistory(){
   // Reproduce the specific old stop first. An unavailable tool or a
   // different refusal must not appear as evidence for this explanation.
   await assert.rejects(verifyReturn(base),{message:'wrong finalized execution'});
+  // The refusal text covers more than one condition. Report the actual
+  // timing discrepancy from both pinned inputs, without relaxing verification.
+  const timing=p=>{
+    const finalizedSlot=Number(p.update.data.finalized_header.beacon.slot);
+    const expectedSlot=finalizedSlot-1,expectedTimestamp=stamp(expectedSlot);
+    const observedTimestamp=Number(p.execution.timestamp);
+    const observedSlot=(observedTimestamp-stamp(0))/(stamp(1)-stamp(0));
+    assert(Number.isSafeInteger(observedSlot)&&observedSlot===expectedSlot-1);
+    return {finalizedSlot,expectedSlot,expectedTimestamp,observedSlot,observedTimestamp,
+      secondsEarly:expectedTimestamp-observedTimestamp};
+  };
+  const executionTiming=timing(one);
+  assert.deepEqual(timing(two),executionTiming);
   const extra=file('parents','fixed');
   assert.equal(hash(extra),publicPacket.parents);
   const check=await verifyReturn({...base,lateParents:decode(extra)});
@@ -72,6 +85,7 @@ export async function publicParentHistory(){
     selectionSha256:records.get('fixed')[2],referenceSha256:first.policy.referencePin,
     original:{routeDigests:digests,parentsInDownloads:false,
       replay:'REFUSED',reason:'wrong finalized execution'},
+    executionTiming,
     supplement:{file:'parents.json',sha256:hash(extra),included:'SEPARATELY_SUPPLIED',
       originalPossessionEstablished:false,acquisitionTimeAuthenticated:false},
     historical:{verified:check,priorChanges:rotations,totalChanges:rotations+check.changes.length},

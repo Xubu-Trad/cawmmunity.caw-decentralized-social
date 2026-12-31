@@ -340,7 +340,8 @@ test('captured parents and a matching selected root cannot rescue an older fourt
     assert.equal(record.missing.slot,11912736);
     assert.equal(+downloads('fixed').one.update.data.finalized_header.beacon.slot,record.missing.slot);
     assert.equal(record.missing.requiredTimestamp,stamp(11912737));
-    assert.equal(check[6],BigInt(stamp(11904545+1)));
+    assert.equal(record.missing.olderSlot,11904545);
+    assert.equal(check[6],BigInt(stamp(record.missing.olderSlot+1)));
     assert.equal(Number(check[6]),record.missing.storedTimestamp);
     assert.equal(stamp(info.slot-128+1),record.missing.requiredTimestamp);
     assert.notEqual(check[6],BigInt(record.missing.requiredTimestamp));
@@ -453,6 +454,15 @@ test('the historical supplement keeps the original refusal and never dates the p
   assert.deepEqual(result.original,{routeDigests:downloads('fixed').digests,
     parentsInDownloads:false,replay:'REFUSED',reason:'wrong finalized execution'});
   const read=name=>readFileSync(new URL('./common-window/fixed/'+name+'.json',import.meta.url));
+  const saved=JSON.parse(read('verification')).original;
+  assert.deepEqual(result.executionTiming,{finalizedSlot:11912736,
+    expectedSlot:saved.expectedSlot,expectedTimestamp:1798686420,
+    observedSlot:saved.observedSlot,observedTimestamp:1798686408,secondsEarly:12});
+  for(const label of ['publicnode','lodestar']){
+    const sample=JSON.parse(read(label));
+    assert.equal(Number(sample.execution.timestamp),result.executionTiming.observedTimestamp);
+    assert.equal(Number(sample.update.data.finalized_header.beacon.slot),result.executionTiming.finalizedSlot);
+  }
   assert.equal(result.selectionSha256,hash(read('selection')));
   assert.equal(result.referenceSha256,hash(read('reference')));
   assert.equal(result.supplement.sha256,hash(read('parents')));
