@@ -6,7 +6,7 @@ Use a disposable checkout of a reviewed revision. Install trusted dependencies d
 
 ## What was counted
 
-The unit is a registered Node test, including test cases that invoke Go. The file pattern is **both** `*.test.mjs` and `origin/*.test.mjs` under this directory, with loopback for local fixtures. Counts include parameterized tests.
+The unit is a registered Node test, including test cases that invoke Go. Use all three file patterns below for the 31 December revision. The older counts predate `origin/entry-crossing/*.test.mjs` or describe a named subset. Use loopback only for local fixtures. Counts include parameterized tests.
 
 | Revision | Files | Tests | Evidence |
 | --- | ---: | ---: | --- |
@@ -21,6 +21,33 @@ The unit is a registered Node test, including test cases that invoke Go. The fil
 | [7d79c137](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/7d79c13754dd10a1a5fbe349d386d8843fa292f8) | 41 | 206 | [WD-27](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8094480274) ran 182 passing and 24 failing without Go. The full isolated rerun here with Node 24.20.0 and Go 1.27.5 passed 206/206 including both readers. |
 | [Retained checkpoint](origin/ROTATION-FIVE.md) | 44 | 214 | Eight additional tests check the inventory, the prior observation and the exact end of both retained paths. The [rotation example](origin/rotation-record.test.mjs) rejects an older 16-observation output. |
 | [Clock bounds](origin/ROTATION-FIVE.md#when-can-an-observer-use-a-signed-update) | 44 | 220 | Six new tests cover the lower time bound, actual observation times and the earlier ambiguous record. The old positive fixture is retained as a refusal. |
+| [fe6c8ac3b4](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/fe6c8ac3b41a1301f42bba41984459c4acf6f7fe) | 51 | 289 | Local full repeat on 29 December, with the three nested entry test files. |
+| [90f0e279c8](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/90f0e279c8c32e2157e472f2591b968523661a38) | 53 | 315 | Local run on 31 December. Includes 18 [window checks](origin/common-window.test.mjs) and 8 [local source and file checks](origin/common-source.test.mjs). |
+
+**31 December 2026 UTC · Results from one machine.** 315 passed, 0 failed, 0 cancelled, 0 skipped and 0 marked todo. Node 24.20.0 and Go 1.27.5 on Linux, offline with loopback only. All 1,054 tracked inputs in the staged test copy matched the GitHub tree at [90f0e279c8](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/90f0e279c8c32e2157e472f2591b968523661a38). The 18 pinned packages are separate. Fourteen test files are here, 36 are in `origin` and three in `origin/entry-crossing`. Omitting the last three leaves out 16 tests. The prerequisite check and the separate clock example contribute zero to the total. These checks use available public examples and simulated controls, with no independent period archive. [Four public comparisons and limitations](origin/COMMON-WINDOW.md) include refusals that passing tests must reproduce. The only complete nine-change example required a later historical supplement. Keep the [recovery hold](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) in place. No participation or new setup requested.
+
+### Which outcome should these four examples produce?
+
+Use the [offline preparation](#reproduce) below. The inputs contain no participant data. From this directory, after all four deadlines, run the following in the same disconnected environment.
+
+~~~bash
+cd origin
+node common-example.mjs historical parent
+node --input-type=module <<'JS'
+import {example,downloads,lateParents} from './common-example.mjs';
+import {verifyReturn} from './common-reader.mjs';
+import assert from 'node:assert/strict';
+for(const key of [false,true,'fixed','linked']){
+  await assert.rejects(verifyReturn({...example(key),...downloads(key),mode:'current'}),
+    /expired before checking/);
+}
+await assert.rejects(verifyReturn({...example('fixed'),...downloads('fixed'),
+  lateParents:lateParents(),mode:'current'}),/historical only/);
+console.log('Four expired. Historical supplement refused for current use.');
+JS
+~~~
+
+On 31 December at 04:04 UTC the reader rejected all four as expired with the actual clock. The last example also stopped for expiry through the complete `node common-example.mjs current linked` command. Its earlier current run stopped for a stale entry. With the later parent headers added only in historical mode, the third example reproduced the stored [nine-change result](origin/common-window/fixed/verification.json) exactly. These are separate reproductions and do not increase the test count.
 
 **Correction, 26 December.** Thank you to WD-27 for catching the stale count. The previous last row carried 175 forward after three tests were added to an existing file. At `aabaa71c` WD-27 used a clean Git archive on Linux/WSL with Node 24.20.0, network isolation, loopback enabled and test concurrency one. The prerequisite check located the JS library and exited 2 because Go was absent. The filtered group below passed 8/8 and the separate policy file passed 8/8. Both groups are already part of the 178. The additional failures are consistent with the stricter unavailable-reader checks. There is no independent Go result here. Short example, actual restart, historical exercise and live two-client observation were unrun.
 
@@ -30,7 +57,7 @@ WD-27 also reported 11/12 for the short test list and 8/11 for the new pair. The
 
 Some prior negative tests accepted any thrown error when invoking a second reader. An absent executable could satisfy such an assertion without checking the supplied proof. The direct refusal controls for held windows, changed proofs and committee packets now require the expected program diagnostic, no output, no signal or spawn error and exit status 1. Build errors and missing tools remain failures. A program diagnostic still cannot tell which internal condition stopped that reader. Keep the valid-packet controls and the independent JavaScript checks.
 
-The [two parent walks](origin/PARENTS.md) add one file with four registered tests after `aabaa71c`. The expected total for this addition alone is 182 across 33 files. The new CLI transport exercise is a separate command. There is no new full Linux count yet.
+The [two parent walks](origin/PARENTS.md) add one file with four registered tests after `aabaa71c`. The expected total for this addition alone is 182 across 33 files. The new CLI transport exercise is a separate command. The historical row counts that change alone. See the dated results above for later full runs.
 
 ### What a reviewer can check without Go
 
@@ -53,7 +80,7 @@ unshare -rn bash -ec '
   ip link set lo up
   export GOTOOLCHAIN=local GOWORK=off GOPROXY=off CGO_ENABLED=0 GOFLAGS=""
   node review-check.mjs
-  node --test --test-concurrency=1 *.test.mjs origin/*.test.mjs
+  node --test --test-concurrency=1 *.test.mjs origin/*.test.mjs origin/entry-crossing/*.test.mjs
   bash origin/reopened-example.sh uncertain
 '
 ~~~
