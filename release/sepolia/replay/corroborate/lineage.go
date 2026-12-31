@@ -572,11 +572,13 @@ type epochHistory struct {
 	Tip       light
 	Previous  beaconHeader
 	Execution json.RawMessage
-	Proof     struct {
-		historyProof
-		Balance *hexutil.Big
-		Nonce   *hexutil.Uint64
-	}
+	Proof     epochProof
+}
+
+type epochProof struct {
+	historyProof
+	Balance *hexutil.Big
+	Nonce   *hexutil.Uint64
 }
 
 type epochRow struct {
@@ -593,7 +595,33 @@ func (in epochHistory) check() []epochRow {
 	need(h.Time == sepoliaGenesis+12*parent.Slot)
 	need(h.ParentBeaconRoot != nil && *h.ParentBeaconRoot == parent.Parent)
 
-	p := in.Proof
+	return in.Proof.rows(h, tip)
+}
+
+// Derive the lookup positions from the execution header alone. This
+// entry point has no field for a beacon root, bootstrap or committee.
+// The caller must already have authenticated a finalized execution hash.
+type executionRows struct {
+	Hash      common.Hash
+	Height    uint64
+	Execution json.RawMessage
+	Proof     epochProof
+}
+
+func (in executionRows) check() []epochRow {
+	need(in.Hash != (common.Hash{}))
+	h := executionHeader(in.Execution, in.Hash)
+	need(h.Number.Uint64() == in.Height)
+	slot := (h.Time - sepoliaGenesis) / 12
+	need(slot >= 353024*32)
+	// Gloas commits to the previous payload. Only the two distances
+	// supported by the signed parent reader can be considered here.
+	tip := (slot/32 + 1) * 32
+	need(tip-slot == 1 || tip-slot == 2)
+	return in.Proof.rows(h, tip)
+}
+
+func (p epochProof) rows(h types.Header, tip uint64) []epochRow {
 	need(p.Address == rootsStore && p.CodeHash == rootsCode && len(p.StorageProof) == 8)
 	var account types.StateAccount
 	need(rlp.DecodeBytes(leaf(h.Root, rootsStore[:], p.AccountProof), &account) == nil)
@@ -640,6 +668,13 @@ func main() {
 	b, err := io.ReadAll(io.LimitReader(os.Stdin, limit+1))
 	need(err == nil && len(b) <= limit)
 	dec := json.NewDecoder(bytes.NewReader(b))
+	if len(os.Args) == 2 && os.Args[1] == "--execution-parents" {
+		var in executionRows
+		dec.DisallowUnknownFields()
+		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)
+		need(json.NewEncoder(os.Stdout).Encode(in.check()) == nil)
+		return
+	}
 	if len(os.Args) == 2 && os.Args[1] == "--checkpoint-history" {
 		var in epochHistory
 		dec.DisallowUnknownFields()

@@ -143,6 +143,17 @@ function fromParent(peer,bootstrap,p,e,link){
   return {...value(s),signatureSlot:s.signatureSlot,participants:s.participants,rotations:0};
 }
 
+// First-use comparisons have no old receipt. Both readers must follow
+// the committee proved by the separately supplied starting root. This
+// checks one same-period link only. It cannot grant trust in either input.
+export function linkedFromStart(point,bootstrap,p){
+  offline();
+  const end=fromParent(point,bootstrap,p,15,p.preceding);
+  confirmSpan(point,bootstrap,p,{finalizedSlot:end.slot,finalizedBeaconRoot:end.root,
+    signatureSlot:end.signatureSlot,participants:end.participants},false);
+  return end;
+}
+
 function fromEarlier(p,old,earlier,e,link){
   let active=startCommittee(old.root,earlier);
   const changes=[];
