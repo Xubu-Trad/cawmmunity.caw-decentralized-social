@@ -49,6 +49,10 @@ function retained(bootstrap,slot,expected,next){
   return b;
 }
 
+// Optional offline turnover check. It does not use the network routes.
+export {retained as retainedRoster};
+export const rosterRoot=c=>hex(roster(c));
+
 export const routes=Object.freeze({
   publicnode:Object.freeze(['https://ethereum-sepolia-beacon-api.publicnode.com','https://ethereum-sepolia-rpc.publicnode.com']),
   lodestar:Object.freeze(['https://lodestar-sepolia.chainsafe.io','https://sepolia.gateway.tenderly.co'])

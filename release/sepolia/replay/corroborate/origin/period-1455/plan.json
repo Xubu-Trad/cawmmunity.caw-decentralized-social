@@ -1,0 +1,32 @@
+{
+  "scope": "PUBLIC_SEPOLIA_TURNOVER_ONLY",
+  "chain": 11155111,
+  "source": "cb9ff3657345b13849cbb9fe64dc644dd7a2c872",
+  "marked": 1798760899,
+  "priorSlots": [
+    11918368,
+    11918816
+  ],
+  "outgoingPin": "dab0163078da98520e681804619bf06dc533a80b338de94b36ccc6cb355629cb",
+  "committeeRoots": [
+    "0x9b25c83f6952ec5d236394f0dcbdd3a7235eb797cfadcbcfabdb38565aab65b3",
+    "0x92f1c6560350741e8531133d79fea89e9f668106e4aafacb434820ac1fd92775"
+  ],
+  "transitionPeriod": 1455,
+  "slot": 11919360,
+  "returnSlot": 11919424,
+  "error": 15,
+  "expiresExclusive": 1798767705,
+  "firstSource": "ChainSafe finalized beacon state",
+  "laterSource": "dRPC finalized execution twice",
+  "proofSources": [
+    "publicnode",
+    "lodestar"
+  ],
+  "batch": "Both routes verify four parent headers and every occupied bootstrap. No skipped start or substitution.",
+  "attempts": 1,
+  "recoveryExercise": false,
+  "independentCustody": false,
+  "initialTrustEstablished": false,
+  "releaseEnabled": false
+}
