@@ -948,6 +948,121 @@
       "kind": "alternative",
       "earlier": 8246366016,
       "note": "A layout proposal starts with one question and its sources, offers an optional reason and hides other responses by default. The mock's browser-based guest count and sample numbers are proposals only. No public ballot, tally or policy change."
+    },
+    {
+      "id": 8254307184,
+      "by": "ahdmesh",
+      "at": "2026-12-31T12:43:35Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/112#issuecomment-8254307184",
+      "sha256": "694d0214ca10476264c9610c124e5a7d212b304e382c08464a884852de2e37ae",
+      "rows": [
+        "10",
+        "12",
+        "14"
+      ],
+      "kind": "check",
+      "earlier": 8250478066,
+      "note": "R-02 at 7c09dbaf separated missing and different answers from completion in the fictional example. Replaying a retained note cannot establish its original time or prove both sides checked their inputs before disclosure."
+    },
+    {
+      "id": 8254656348,
+      "by": "WD-27",
+      "at": "2026-12-31T12:59:55Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107#issuecomment-8254656348",
+      "sha256": "7df506407db7f1b93286b0102058ee4b06e05f5f9d9b62af4b7a6a644ef4e942",
+      "rows": [
+        "05",
+        "14"
+      ],
+      "kind": "process",
+      "earlier": 8252139300,
+      "note": "The follow-up concerns an optional, untracked draft where people can correct reasons and objections they agree to share. No participant count or authority to decide the rule."
+    },
+    {
+      "id": 8255385970,
+      "by": "ahdmesh",
+      "at": "2026-12-31T13:32:52Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8255385970",
+      "sha256": "23a409419ae55f64bd85ccc9d11d942d207be165964c44106ab07a0af9b44418",
+      "rows": [
+        "12",
+        "14"
+      ],
+      "kind": "check",
+      "earlier": 8249729942,
+      "note": "R-02 and R-03 checked deadlines, the late historical supplement and what a local observer requests. An interrupted operation could leave usable-looking files. Synthetic acceptance did not establish a fresh starting root."
+    },
+    {
+      "id": 8255906199,
+      "by": "ahdmesh",
+      "at": "2026-12-31T13:56:32Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/112#issuecomment-8255906199",
+      "sha256": "f5b1a2debd32a159209fb68b18bed37a734e1c6bb9a60525cb272ee005d1ffd0",
+      "rows": [
+        "10",
+        "12",
+        "14"
+      ],
+      "kind": "check",
+      "earlier": 8254307184,
+      "note": "R-03 at c15c3438 checked contradictory observations, the limit of 256 notes and separate pin verification. Matching records without final observations still cannot demonstrate completion or independent custody."
+    },
+    {
+      "id": 8256207665,
+      "by": "WD-27",
+      "at": "2026-12-31T14:09:50Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107#issuecomment-8256207665",
+      "sha256": "1bdabfc0b837a41a2314b83a957beb2e9c6b0b4703e76d655b1c98e898846144",
+      "rows": [
+        "05",
+        "14"
+      ],
+      "kind": "alternative",
+      "earlier": 8254656348,
+      "note": "Reading one question at a time worked, but the English originals still left a gap for Japanese readers. Suggested keeping the English and adding a reference translation under each passage."
+    },
+    {
+      "id": 8257669144,
+      "by": "ahdmesh",
+      "at": "2026-12-31T15:09:24Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8257669144",
+      "sha256": "af51710763e5ea489e44cc4a8d62e1e01379d7465426921c73b87719f1623bfd",
+      "rows": [
+        "12",
+        "14"
+      ],
+      "kind": "check",
+      "earlier": 8255385970,
+      "note": "R-04 at e713275c found that even a caught sync error after warning removal can leave complete files with no warning. Check the original exit and report together. Reproduced nine historical changes with later inputs. Acquisition time remains unknown."
+    },
+    {
+      "id": 8258273905,
+      "by": "WD-27",
+      "at": "2026-12-31T15:33:05Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107#issuecomment-8258273905",
+      "sha256": "f7f9dd25efbecf55d22aa09ffb8b1ddeff5a613e9744154aaf2e860a00ebf61d",
+      "rows": [
+        "04",
+        "09",
+        "14"
+      ],
+      "kind": "reading",
+      "earlier": 8256207665,
+      "note": "The Japanese draft displayed reference translations for all 49 excerpts. At L138, a bare 100 can read as a flat charge. A proposed reading takes it as the full amount. The English lacks a percent sign and the allocation remains open."
+    },
+    {
+      "id": 8258417760,
+      "by": "ahdmesh",
+      "at": "2026-12-31T15:37:52Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8258417760",
+      "sha256": "228d2029f16b3dd190880249857aca6b26605c0eb3158d7d2fcfec37028ffff4",
+      "rows": [
+        "12",
+        "14"
+      ],
+      "kind": "check",
+      "earlier": null,
+      "note": "R-05 at a5dcae9d found a matching fictional Journal after an interrupted save. The same bytes can appear after success. One reader mistook a contents match for completion on a phone-sized view. File checks cannot establish original success or archive custody."
     }
   ]
 }

@@ -133,3 +133,28 @@ test('four outside observations add context without adopting a fee or an archive
     change(data);assert.throws(()=>inventory({data,previous:current}));
   }
 });
+
+test('reviewing a match, an interrupted save or a translation never certifies completion or adopts a rule',()=>{
+  const before={count:63,head:'65c5de7bb4819ebd9707514694a469d94d33f57ac75283fdb1513871bc76340f'};
+  const current={count:71,head:'b06390514d849ab84e1d22144209e195f658c8eeb958551c0ccd7c036fd84dae'};
+  for(const previous of [before,current]){
+    const result=inventory({previous});
+    assert.equal(result.priorChecked,true);
+    assert.equal(result.questions,14);
+    assert.equal(result.conflictsOpen,16);
+    for(const field of ['sourceIdentityAuthenticated','operatorIndependenceProved',
+      'trialAgreement','permanentAgreement','releaseAuthorized'])assert.equal(result[field],false);
+  }
+  const records=readings.events.slice(63,71);
+  assert.deepEqual(records.map(x=>x.id),[8254307184,8254656348,8255385970,8255906199,
+    8256207665,8257669144,8258273905,8258417760]);
+  assert.deepEqual(records[6].rows,['04','09','14']);
+  assert.equal(records[6].earlier,records[4].id);
+  for(const change of [d=>d.events.splice(68,1),d=>d.events[69].note='The fee rule is now settled.',
+    d=>d.events[70].note='A matching file establishes a completed save.',
+    d=>d.events[63].note='Independent custody is proven by the witness log.']){
+    const data=structuredClone(readings);
+    change(data);
+    assert.throws(()=>inventory({data,previous:current}));
+  }
+});
