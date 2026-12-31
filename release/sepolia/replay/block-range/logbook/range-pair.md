@@ -28,7 +28,7 @@ After checking both the outside freeze pin and the witness's retained freeze, `w
 
 | Private outcome | What it establishes |
 | --- | --- |
-| `opening-unavailable` | At least one file was absent under a checked directory at this attempt. No conclusion about a person's actions. |
+| `opening-unavailable` | At least one file was absent at the supplied path. A typo in the filename can give this result even after delivery. No conclusion about a person's actions. |
 | `invalid-opening` | At least one supplied file or the pair failed the checks. An incorrect path or permission can also cause this. |
 | `unavailable-and-invalid` | One file was absent and the other could not be validated. |
 | `different-results` | Both openings matched the frozen commitments, but the results differed. Stop. The note cannot say who was correct. |
@@ -41,6 +41,30 @@ The command uses exclusive creation with a single local writer. It checks the ch
 ### Reproduction on 31 December
 
 With external networking disabled, Node 24.20.0 and bubblewrap 0.6.1, 18 tests passed across the pair, private-note and range-reader files. The Go outside-reader tests passed. Three complete synthetic runs used an isolated loopback network. Each matched the original published [aggregate](range-two-example.json) byte for byte (SHA-256 `60159b88853adf37dadbdd385242553d55e5659516522f2463399be963287e90`). The extended drill also tried different freeze pins before either release, then an absent and a malformed opening before a valid comparison. The deliberate two-answer disagreement is a separate constructed test. One environment supplied every role. Neither actual custody, a real reboot, absence of the builder nor external checkpoint authentication follows.
+
+### Returning to the records after [R-02](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/112#issuecomment-8254307184)
+
+At `7c09dbaf` the reviewer independently reproduced 18 focused checks and the fictional aggregate. In their additional controls 16 attempts recorded matching openings. Only 11 completed. The five other notes remain observations. Neither a file at the wrong path nor an absent file can establish whether someone responded. A second review by the same testing operator is still software evidence only.
+
+A returning witness can now re-read the records **without writing, asking either holder to reopen, or disclosing a name**. Use only on a quiet, isolated copy of the draft example. Stop all writers first. The `witness` function below supplies the original context and the existing clock-bound argument. This command makes no new time observation. Keep the retained pins in private directories outside the witness directory, obtained independently of the copy under review.
+
+~~~bash
+# If neither final file exists
+witness review "$RETAINED_FREEZE_PIN"
+
+# If both compare.json and compare.pin exist
+witness review "$RETAINED_FREEZE_PIN" "$RETAINED_COMPARE_PIN"
+~~~
+
+* `review-notes` indicates the freeze and note sequence were read. It always reports zero completed matches, even if the last note records matching answers.
+* `review-log` requires both outside pins, both local final files, the same frozen prefix and a full replay of the six recorded stages, including both openings. This rechecks the witness record. It does not run the archive readers or authenticate the pins.
+* A partial pair, absent required pin, damaged chain or change between reads stops the check. Missing evidence stays missing. Never recreate a retained pin from the files it is supposed to check.
+* During comparison or review, a generic **PRIVATE REVIEW** warning means to preserve the evidence and examine the notes locally. It appears for incompatible match and disagreement observations under one freeze, a completed log missing its expected last matching note, or the last eight slots of the 256-note limit. It prints no reason, outcome, role, filename or digest. A local warning cannot overturn a valid comparison or decide which record to trust. Resolve any inconsistency independently before relying on it. A consistent-looking replacement history can still go undetected.
+* At the limit no further attempt will be written, even if valid files arrive later. Avoid polling with `compare`. Review is read-only. Do not delete, rename or restart a record to force success.
+
+**What stays unknown.** A completed log alone cannot show whether *either* holder ran the optional checks, whether both checked the same reference or where either copy came from. Checking two consistent copies supplied by one source cannot resolve conflicting views across holders. No new receipts, identities, contact or participation are requested.
+
+The additional focused controls invoke both holder commands on disposable stations, change a pin after a successful check, preserve the earlier fictional path, distinguish a failed comparison with a matching note, simulate conflicting histories in both directions and cover exhaustion and read-only review. The synthetic holders and all pins share one operator. At this revision **27 of 27** focused tests and the Go outside-reader checks passed. Each of three new runs matched the published 12-block, 17-receipt aggregate byte for byte. These checks do not establish an independently witnessed return.
 
 ## Repeat the test
 
@@ -119,7 +143,7 @@ holder open-checked "$FROZEN_LOG" "$FREEZE_PIN" "$SEPARATE_PIN"
 witness compare "$W/freeze.json" "$FREEZE_PIN" "$OPENING_A" "$OPENING_B"
 ~~~
 
-The optional spelling comparison is a local byte check before invoking the reader. It assumes two different, protected, ordinary files with the same line ending. Two identical typos still match. No dictionary, provider or third party sees the spelling. The recovery reader itself still finishes the full replay before reading the request. Preserve partial records on failure.
+The optional spelling comparison is a local byte check before invoking the reader. It assumes two different, protected, ordinary files with the same line ending. **Check the actual spelling before proceeding.** Two identical typos still match. An incorrect selection can consume the one attempt for this round even when the intended selection would have worked. No dictionary, provider or third party sees the spelling. The recovery reader itself still finishes the full replay before reading the request. Preserve partial records on failure.
 
 **Two paths to one freeze.** The first pin must already be retained independently of the supplied log. The separate pin must come from a common record outside that delivery route which both holders can authenticate independently. Neither holder needs the other's identity, records or contact details. Use an already trusted private path. Stop if the common record, both confirmations, its custody or its independence cannot be established. Different paths on disk are necessary here but two copies from one source can still pass. The software cannot authenticate a route or prove anyone else checked. A colluding witness and holder remain a risk. The older `open` command is retained for older fictional controls and does not require a second pin. Never treat it as an equivalent check.
 

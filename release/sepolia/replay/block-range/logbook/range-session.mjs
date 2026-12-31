@@ -11,7 +11,7 @@ import {privateResult,selection} from '../state/state.mjs';
 import {need} from '../state/trie.mjs';
 import {one,pin,privateDir,put,bytes,encode} from './range-reader.mjs';
 import {digest} from './custody-visit.mjs';
-import {retainAttempt} from './range-progress.mjs';
+import {retainAttempt,reviewAttempts} from './range-progress.mjs';
 import {context,same,fields,attend,reopen,stages as names,stage as append,recordPin,audit,mine,answer,reveal} from './range-pair.mjs';
 
 const room=fileURLToPath(new URL('range-room.py',import.meta.url));
@@ -36,13 +36,17 @@ function counter(n){
   need(typeof n==='string'&&/^[1-9][0-9]{0,7}$/.test(n),'counter');
   return Number(n);
 }
-function observed(stage,mode,rev,dir,n,round,ref,bound,...args){
+function observed(warn,stage,mode,rev,dir,n,round,ref,bound,...args){
   const plan=context(mode,rev,counter(n),pin(round),pin(ref));
   privateDir(dir);
+  if(stage==='review'){
+    need(counter(bound)<=86400000,'local bound');
+    return reviewAttempts(dir,plan,args,read,warn);
+  }
   const idx=names.indexOf(stage);
   need(idx>=0&&args.length===[2,4,3,2,4,4][idx],'witness command');
   const prior=idx?audit(read(args.shift()),plan,pin(args.shift()),names[idx-1]):[];
-  const data=stage==='compare'?retainAttempt(dir,prior,args,read):
+  const data=stage==='compare'?retainAttempt(dir,prior,args,read,warn):
     idx===3?random():idx===2?pin(args[0]):args.map(read);
   const row=append(prior,plan,Date.now(),counter(bound),data);
   const all=audit([...prior,row],plan,recordPin(row),stage);
@@ -125,22 +129,25 @@ function holder(op,mode,rev,who,dir,...args){
   return op;
 }
 
-export function ceremony([role,...args]){
+export function ceremony([role,...args],warn=()=>{}){
   need(process.platform==='linux'&&Object.values(networkInterfaces()).flat().every(i=>i.internal),
     'disconnect for this comparison');
   process.umask(0o077);
   need(role==='holder'||role==='witness','role');
-  const event=role==='witness'?observed(...args):holder(...args);
+  const event=role==='witness'?observed(warn,...args):holder(...args);
   return {scope:'LOCAL_RANGE_COMPARISON_ONLY',mode:args[1],event,
-    privateCommitmentsMatched:event==='compare'?2:0,
+    privateCommitmentsMatched:event==='compare'||event==='review-log'?2:0,
     independentCustody:false,builderOutageProved:false,initialTrustEstablished:false,
     authenticatedClock:false,eligibleForWitness:false,signingEnabled:false,
     publicTransactions:false};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
-  try{privateResult(ceremony(process.argv.slice(2)))}
+  let check=false;
+  try{privateResult(ceremony(process.argv.slice(2),()=>{check=true}))}
   catch{
     console.error('INCOMPLETE. Stop and check the ordered private records, reboot, time bounds and isolated replay.');
     process.exitCode=2;
+  }finally{
+    if(check)console.error('PRIVATE REVIEW. Preserve the earlier notes. Check their consistency and remaining capacity locally.');
   }
 }
