@@ -18,7 +18,9 @@
     "copy": "Copy draft",
     "discuss": "Public discussion on GitHub",
     "copied": "Copied",
-    "selected": "Text selected. Choose Copy on your device."
+    "selected": "Text selected. Choose Copy on your device.",
+    "context": "Likes are free here. In this example, stakers are people who set aside some of their test CAW.",
+    "practice": "Try a name and see what a like would cost. No real money or signing."
   },
   "ja": {
     "mode": "検討中の問い",
@@ -39,7 +41,9 @@
     "copy": "下書きをコピー",
     "discuss": "GitHubでの公開討論",
     "copied": "コピーしました",
-    "selected": "選択した文章を端末のメニューからコピーしてください。"
+    "selected": "選択した文章を端末のメニューからコピーしてください。",
+    "context": "このサイトでは「いいね」は無料です。この例でいうステーキング参加者は、テスト用のCAWの一部を預けた人です。",
+    "practice": "練習用の名前を登録して「いいね」の費用を確認できます。実際のお金も署名も必要ありません。"
   },
   "es": {
     "mode": "Pregunta abierta",
@@ -60,7 +64,9 @@
     "copy": "Copiar borrador",
     "discuss": "Debate público en GitHub",
     "copied": "Copiado",
-    "selected": "Texto seleccionado. Elige Copiar en tu dispositivo."
+    "selected": "Texto seleccionado. Elige Copiar en tu dispositivo.",
+    "context": "Aquí los «me gusta» son gratis. En este ejemplo, quienes participan en el staking apartan una parte de sus CAW de prueba.",
+    "practice": "Prueba un nombre y mira cuánto costaría un «me gusta». Sin dinero real ni firmas."
   },
   "fa": {
     "mode": "پرسش باز",
@@ -81,7 +87,9 @@
     "copy": "کپی پیش‌نویس",
     "discuss": "گفت‌وگوی عمومی در GitHub",
     "copied": "کپی شد",
-    "selected": "متن انتخاب شد. گزینهٔ کپی را در دستگاه خود بزنید."
+    "selected": "متن انتخاب شد. گزینهٔ کپی را در دستگاه خود بزنید.",
+    "context": "اینجا پسندیدن رایگان است. در این مثال، سپرده‌گذاران کسانی هستند که بخشی از CAW آزمایشی خود را کنار گذاشته‌اند.",
+    "practice": "یک نام را امتحان کنید و هزینهٔ فرضی هر پسند را ببینید. پول واقعی یا امضا لازم نیست."
   },
   "ar": {
     "mode": "سؤال مفتوح",
@@ -102,7 +110,9 @@
     "copy": "نسخ المسودة",
     "discuss": "نقاش عام على GitHub",
     "copied": "تم النسخ",
-    "selected": "تم تحديد النص. اختر نسخ على جهازك."
+    "selected": "تم تحديد النص. اختر نسخ على جهازك.",
+    "context": "الإعجابات هنا مجانية. في هذا المثال، أصحاب الأرصدة المجمّدة هم من خصّصوا جزءًا من رصيد CAW التجريبي لهذا الغرض.",
+    "practice": "جرّب اسمًا واعرف التكلفة المفترضة للإعجاب. لا حاجة إلى أموال حقيقية أو توقيع."
   },
   "zh-Hans": {
     "mode": "待讨论问题",
@@ -123,7 +133,9 @@
     "copy": "复制草稿",
     "discuss": "GitHub 公开讨论",
     "copied": "已复制",
-    "selected": "已选中文字。请在设备上选择“复制”。"
+    "selected": "已选中文字。请在设备上选择“复制”。",
+    "context": "在这里点赞是免费的。例子中的质押者是把一部分测试 CAW 拿出来质押的人。",
+    "practice": "试用一个用户名，看看点一次赞要花多少。无需真金白银或签名。"
   },
   "zh-Hant": {
     "mode": "待討論問題",
@@ -144,7 +156,9 @@
     "copy": "複製草稿",
     "discuss": "GitHub 公開討論",
     "copied": "已複製",
-    "selected": "已選取文字。請在裝置上選擇「複製」。"
+    "selected": "已選取文字。請在裝置上選擇「複製」。",
+    "context": "在這裡按讚是免費的。範例中的質押者是把一部分測試 CAW 拿來質押的人。",
+    "practice": "試用一個使用者名稱，看看按一次讚要花多少。不用真錢，也不必簽署交易。"
   },
   "ko": {
     "mode": "열린 질문",
@@ -165,7 +179,9 @@
     "copy": "초안 복사",
     "discuss": "GitHub 공개 토론",
     "copied": "복사했습니다",
-    "selected": "텍스트를 선택했습니다. 기기에서 복사를 누르세요."
+    "selected": "텍스트를 선택했습니다. 기기에서 복사를 누르세요.",
+    "context": "여기서 ‘좋아요’는 무료입니다. 이 예시에서 스테이킹 참여자는 테스트용 CAW의 일부를 따로 맡긴 사람입니다.",
+    "practice": "이름을 하나 등록해 보고 ‘좋아요’ 비용이 얼마일지 확인하세요. 실제 돈이나 서명은 필요 없습니다."
   },
   "ru": {
     "mode": "Открытый вопрос",
@@ -186,7 +202,9 @@
     "copy": "Скопировать черновик",
     "discuss": "Открытое обсуждение на GitHub",
     "copied": "Скопировано",
-    "selected": "Текст выделен. Выберите «Копировать» на устройстве."
+    "selected": "Текст выделен. Выберите «Копировать» на устройстве.",
+    "context": "Здесь лайки бесплатны. В этом примере участники стейкинга откладывают часть своих тестовых CAW.",
+    "practice": "Попробуйте выбрать имя и узнайте, сколько стоил бы лайк. Без настоящих денег и подписей."
   },
   "tr": {
     "mode": "Açık soru",
@@ -207,7 +225,9 @@
     "copy": "Taslağı kopyala",
     "discuss": "GitHub’da herkese açık tartışma",
     "copied": "Kopyalandı",
-    "selected": "Metin seçildi. Cihazınızdan Kopyala’yı seçin."
+    "selected": "Metin seçildi. Cihazınızdan Kopyala’yı seçin.",
+    "context": "Burada beğeniler ücretsizdir. Bu örnekte stake edenler, test CAW bakiyelerinin bir kısmını ayıran kişilerdir.",
+    "practice": "Bir ad deneyin ve bir beğeninin kaça mal olacağını görün. Gerçek para veya imza gerekmez."
   },
   "pt": {
     "mode": "Questão em aberto",
@@ -228,7 +248,9 @@
     "copy": "Copiar rascunho",
     "discuss": "Discussão pública no GitHub",
     "copied": "Copiado",
-    "selected": "Texto selecionado. Escolha Copiar no seu dispositivo."
+    "selected": "Texto selecionado. Escolha Copiar no seu dispositivo.",
+    "context": "Aqui as curtidas são gratuitas. Neste exemplo, quem faz staking separa uma parte dos seus CAW de teste.",
+    "practice": "Experimente um nome e veja quanto custaria uma curtida. Sem dinheiro real nem assinaturas."
   },
   "fr": {
     "mode": "Question ouverte",
@@ -249,7 +271,9 @@
     "copy": "Copier le brouillon",
     "discuss": "Discussion publique sur GitHub",
     "copied": "Copié",
-    "selected": "Texte sélectionné. Choisissez Copier sur votre appareil."
+    "selected": "Texte sélectionné. Choisissez Copier sur votre appareil.",
+    "context": "Ici, les « J’aime » sont gratuits. Dans cet exemple, les participants au staking mettent de côté une partie de leurs CAW de test.",
+    "practice": "Essayez un nom et voyez combien coûterait un « J’aime ». Aucun argent réel ni aucune signature."
   },
   "de": {
     "mode": "Offene Frage",
@@ -270,7 +294,9 @@
     "copy": "Entwurf kopieren",
     "discuss": "Öffentliche Diskussion auf GitHub",
     "copied": "Kopiert",
-    "selected": "Text ausgewählt. Wähle „Kopieren“ auf deinem Gerät."
+    "selected": "Text ausgewählt. Wähle „Kopieren“ auf deinem Gerät.",
+    "context": "Likes sind hier kostenlos. In diesem Beispiel legen Staker einen Teil ihrer Test-CAW beiseite.",
+    "practice": "Probiere einen Namen aus und sieh nach, was ein Like kosten würde. Ohne echtes Geld oder Signatur."
   },
   "it": {
     "mode": "Questione aperta",
@@ -291,7 +317,9 @@
     "copy": "Copia bozza",
     "discuss": "Discussione pubblica su GitHub",
     "copied": "Copiato",
-    "selected": "Testo selezionato. Scegli Copia sul tuo dispositivo."
+    "selected": "Testo selezionato. Scegli Copia sul tuo dispositivo.",
+    "context": "Qui i «Mi piace» sono gratuiti. In questo esempio, chi fa staking mette da parte una quota dei propri CAW di prova.",
+    "practice": "Prova un nome e scopri quanto costerebbe un «Mi piace». Niente denaro reale né firme."
   },
   "hi": {
     "mode": "खुला सवाल",
@@ -312,7 +340,9 @@
     "copy": "मसौदा कॉपी करें",
     "discuss": "GitHub पर सार्वजनिक चर्चा",
     "copied": "कॉपी हो गया",
-    "selected": "टेक्स्ट चुना गया। अपने डिवाइस पर कॉपी चुनें।"
+    "selected": "टेक्स्ट चुना गया। अपने डिवाइस पर कॉपी चुनें।",
+    "context": "यहाँ लाइक मुफ़्त हैं। इस उदाहरण में स्टेक करने वाले वे लोग हैं जिन्होंने अपने कुछ टेस्ट CAW अलग रखे हैं।",
+    "practice": "एक नाम आज़माएँ और देखें कि एक लाइक की कीमत क्या होगी। असली पैसे या हस्ताक्षर की ज़रूरत नहीं है।"
   },
   "ur": {
     "mode": "کھلا سوال",
@@ -333,7 +363,9 @@
     "copy": "مسودہ کاپی کریں",
     "discuss": "GitHub پر عوامی گفتگو",
     "copied": "کاپی ہو گیا",
-    "selected": "متن منتخب ہے۔ اپنے آلے پر کاپی کا اختیار چنیں۔"
+    "selected": "متن منتخب ہے۔ اپنے آلے پر کاپی کا اختیار چنیں۔",
+    "context": "یہاں لائک مفت ہے۔ اس مثال میں اسٹیک کرنے والے وہ لوگ ہیں جنہوں نے اپنے کچھ ٹیسٹ CAW الگ رکھے ہیں۔",
+    "practice": "ایک نام آزمائیں اور دیکھیں کہ ایک لائک کی قیمت کیا ہوگی۔ اصل رقم یا دستخط کی ضرورت نہیں۔"
   },
   "bn": {
     "mode": "খোলা প্রশ্ন",
@@ -354,7 +386,9 @@
     "copy": "খসড়া কপি করুন",
     "discuss": "GitHub-এ প্রকাশ্য আলোচনা",
     "copied": "কপি করা হয়েছে",
-    "selected": "লেখা নির্বাচন করা হয়েছে। আপনার ডিভাইসে কপি বেছে নিন।"
+    "selected": "লেখা নির্বাচন করা হয়েছে। আপনার ডিভাইসে কপি বেছে নিন।",
+    "context": "এখানে লাইক দিতে খরচ নেই। এই উদাহরণে যাঁরা স্টেক করেন তাঁরা নিজেদের পরীক্ষামূলক CAW থেকে কিছু অংশ আলাদা করে রাখেন।",
+    "practice": "একটি নাম বেছে নিয়ে দেখুন একটি লাইক দিতে কত খরচ হতো। আসল টাকা বা স্বাক্ষর লাগবে না।"
   },
   "id": {
     "mode": "Pertanyaan terbuka",
@@ -375,7 +409,9 @@
     "copy": "Salin draf",
     "discuss": "Diskusi publik di GitHub",
     "copied": "Disalin",
-    "selected": "Teks dipilih. Pilih Salin di perangkat Anda."
+    "selected": "Teks dipilih. Pilih Salin di perangkat Anda.",
+    "context": "Di sini, memberi tanda suka itu gratis. Dalam contoh ini, peserta staking menyisihkan sebagian CAW uji coba mereka.",
+    "practice": "Coba satu nama dan lihat perkiraan biaya satu tanda suka. Tanpa uang sungguhan atau tanda tangan."
   },
   "vi": {
     "mode": "Câu hỏi mở",
@@ -396,7 +432,9 @@
     "copy": "Sao chép bản nháp",
     "discuss": "Thảo luận công khai trên GitHub",
     "copied": "Đã sao chép",
-    "selected": "Đã chọn văn bản. Chọn Sao chép trên thiết bị của bạn."
+    "selected": "Đã chọn văn bản. Chọn Sao chép trên thiết bị của bạn.",
+    "context": "Ở đây, lượt thích hoàn toàn miễn phí. Trong ví dụ này, người tham gia staking dành riêng một phần CAW thử nghiệm của mình.",
+    "practice": "Thử một tên và xem chi phí giả định của một lượt thích. Không cần tiền thật hay chữ ký."
   },
   "th": {
     "mode": "คำถามที่ยังเปิดอยู่",
@@ -417,7 +455,9 @@
     "copy": "คัดลอกร่าง",
     "discuss": "การสนทนาสาธารณะบน GitHub",
     "copied": "คัดลอกแล้ว",
-    "selected": "เลือกข้อความแล้ว แตะคัดลอกบนอุปกรณ์ของคุณ"
+    "selected": "เลือกข้อความแล้ว แตะคัดลอกบนอุปกรณ์ของคุณ",
+    "context": "กดถูกใจที่นี่ได้ฟรี ในตัวอย่างนี้ผู้ที่สเตกคือคนที่กัน CAW ทดสอบส่วนหนึ่งไว้",
+    "practice": "ลองตั้งชื่อแล้วดูว่าการกดถูกใจหนึ่งครั้งจะมีค่าใช้จ่ายเท่าไร ไม่ใช้เงินจริงหรือการลงนาม"
   },
   "fil": {
     "mode": "Bukas na tanong",
@@ -438,7 +478,9 @@
     "copy": "Kopyahin ang burador",
     "discuss": "Pampublikong talakayan sa GitHub",
     "copied": "Nakopya na",
-    "selected": "Napili na ang teksto. Pindutin ang Kopyahin sa iyong device."
+    "selected": "Napili na ang teksto. Pindutin ang Kopyahin sa iyong device.",
+    "context": "Libre ang pag-like rito. Sa halimbawang ito, ang mga nag-stake ay naglaan ng bahagi ng kanilang test CAW.",
+    "practice": "Sumubok ng pangalan at alamin kung magkano ang isang like. Walang totoong pera o pirma."
   },
   "uk": {
     "mode": "Відкрите питання",
@@ -459,7 +501,9 @@
     "copy": "Копіювати чернетку",
     "discuss": "Публічне обговорення на GitHub",
     "copied": "Скопійовано",
-    "selected": "Текст виділено. Виберіть «Копіювати» на пристрої."
+    "selected": "Текст виділено. Виберіть «Копіювати» на пристрої.",
+    "context": "Тут вподобання безкоштовні. У цьому прикладі учасники стейкінгу відкладають частину своїх тестових CAW.",
+    "practice": "Спробуйте вибрати ім’я й дізнайтеся, скільки коштувало б одне вподобання. Без справжніх грошей і підписів."
   },
   "nl": {
     "mode": "Open vraag",
@@ -480,7 +524,9 @@
     "copy": "Concept kopiëren",
     "discuss": "Openbare discussie op GitHub",
     "copied": "Gekopieerd",
-    "selected": "Tekst geselecteerd. Kies Kopiëren op je apparaat."
+    "selected": "Tekst geselecteerd. Kies Kopiëren op je apparaat.",
+    "context": "Likes zijn hier gratis. In dit voorbeeld zetten stakers een deel van hun test-CAW opzij.",
+    "practice": "Probeer een naam uit en kijk wat een like zou kosten. Geen echt geld of handtekening nodig."
   },
   "pl": {
     "mode": "Pytanie otwarte",
@@ -501,7 +547,9 @@
     "copy": "Kopiuj szkic",
     "discuss": "Publiczna dyskusja na GitHubie",
     "copied": "Skopiowano",
-    "selected": "Tekst zaznaczony. Wybierz Kopiuj na urządzeniu."
+    "selected": "Tekst zaznaczony. Wybierz Kopiuj na urządzeniu.",
+    "context": "Tutaj polubienia są bezpłatne. W tym przykładzie stakujący odkładają część swoich testowych CAW.",
+    "practice": "Wypróbuj nazwę i sprawdź, ile kosztowałoby polubienie. Bez prawdziwych pieniędzy i podpisów."
   },
   "el": {
     "mode": "Ανοιχτό ερώτημα",
@@ -522,7 +570,9 @@
     "copy": "Αντιγραφή",
     "discuss": "Δημόσια συζήτηση στο GitHub",
     "copied": "Αντιγράφηκε",
-    "selected": "Το κείμενο επιλέχθηκε. Επιλέξτε Αντιγραφή στη συσκευή σας."
+    "selected": "Το κείμενο επιλέχθηκε. Επιλέξτε Αντιγραφή στη συσκευή σας.",
+    "context": "Εδώ τα «μου αρέσει» είναι δωρεάν. Σε αυτό το παράδειγμα, όσοι κάνουν staking κρατούν στην άκρη μέρος των δοκιμαστικών τους CAW.",
+    "practice": "Δοκίμασε ένα όνομα και δες πόσο θα κόστιζε ένα «μου αρέσει». Χωρίς πραγματικά χρήματα ή υπογραφή."
   },
   "he": {
     "mode": "שאלה פתוחה",
@@ -543,7 +593,9 @@
     "copy": "העתקת הטיוטה",
     "discuss": "דיון ציבורי ב־GitHub",
     "copied": "הועתק",
-    "selected": "הטקסט מסומן. בחרו בהעתקה במכשיר שלכם."
+    "selected": "הטקסט מסומן. בחרו בהעתקה במכשיר שלכם.",
+    "context": "הלייקים כאן בחינם. בדוגמה הזו, משתתפי סטייקינג מקצים לשם כך חלק ממטבעות ה־CAW שלהם לניסוי.",
+    "practice": "אפשר לנסות שם ולראות כמה היה עולה לייק. אין צורך בכסף אמיתי או בחתימה."
   },
   "ro": {
     "mode": "Întrebare deschisă",
@@ -564,7 +616,9 @@
     "copy": "Copiază schița",
     "discuss": "Discuție publică pe GitHub",
     "copied": "Copiat",
-    "selected": "Textul e selectat. Alege Copiază pe dispozitiv."
+    "selected": "Textul e selectat. Alege Copiază pe dispozitiv.",
+    "context": "Aici aprecierile sunt gratuite. În acest exemplu, participanții la staking pun deoparte o parte din CAW de test.",
+    "practice": "Încearcă un nume și vezi cât ar costa o apreciere. Fără bani reali sau semnături."
   },
   "ms": {
     "mode": "Soalan terbuka",
@@ -585,7 +639,9 @@
     "copy": "Salin draf",
     "discuss": "Perbincangan awam di GitHub",
     "copied": "Disalin",
-    "selected": "Teks dipilih. Pilih Salin pada peranti anda."
+    "selected": "Teks dipilih. Pilih Salin pada peranti anda.",
+    "context": "Tanda suka di sini percuma. Dalam contoh ini, peserta staking mengetepikan sebahagian daripada CAW ujian mereka.",
+    "practice": "Cuba satu nama dan lihat anggaran kos satu tanda suka. Tiada wang sebenar atau tandatangan diperlukan."
   },
   "sw": {
     "mode": "Swali la wazi",
@@ -606,6 +662,8 @@
     "copy": "Nakili rasimu",
     "discuss": "Majadiliano ya umma kwenye GitHub",
     "copied": "Imenakiliwa",
-    "selected": "Maandishi yamechaguliwa. Chagua Nakili kwenye kifaa chako."
+    "selected": "Maandishi yamechaguliwa. Chagua Nakili kwenye kifaa chako.",
+    "context": "Kubofya «napenda» hapa ni bure. Katika mfano huu, wanaoweka CAW kwenye staking hutenga sehemu ya CAW zao za majaribio.",
+    "practice": "Jaribu jina uone gharama ya kubofya «napenda» mara moja. Huhitaji pesa halisi wala saini."
   }
 }

@@ -6,9 +6,9 @@
   --leaf-line:color-mix(in srgb,var(--leaf-green) 34%,var(--leaf-page));
   --leaf-gutter:clamp(1.15rem,3.3vw,2.85rem);
   display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
-  align-items:center;gap:1.15rem clamp(1.6rem,5vw,4.4rem);
+  align-items:center;gap:.8rem clamp(1.6rem,5vw,4.4rem);
   padding:var(--leaf-gutter) var(--leaf-gutter) 0;
-  margin:clamp(1rem,2vw,1.6rem) 0 0;box-sizing:border-box;
+  margin:clamp(1rem,2vw,1.6rem) 0 1.4rem;box-sizing:border-box;
   color:var(--leaf-text);scroll-margin-top:7rem;
   background:radial-gradient(ellipse at 8% 20%,color-mix(in srgb,var(--leaf-green) 8%,transparent),transparent 62%),
     linear-gradient(115deg,transparent 56%,#fff1 56.15%,transparent 56.23%),var(--leaf-page);
@@ -29,7 +29,9 @@
   color:var(--leaf-text);letter-spacing:normal;text-transform:none;margin:.55rem 0 .65rem
 }
 #question-05 p{font:inherit;margin:0;color:var(--leaf-soft);max-width:49ch}
-#question-05 .fl-sources,#question-05 .fl-actions{display:flex;flex-wrap:wrap;gap:.22rem 1.5rem;align-items:center;margin-top:.55rem}
+#question-05 .fl-sources{grid-column:1/-1;margin:0}
+#question-05 p.fl-no-fee{color:var(--leaf-warm);font-size:.94rem;margin-bottom:.55rem}
+#question-05 .fl-sources,#question-05 .fl-actions{display:flex;flex-wrap:wrap;gap:.22rem 1.5rem;align-items:center;margin-top:0}
 #question-05 a{display:inline-flex;align-items:center;font-family:inherit;line-height:1.5;font-size:.96rem;font-weight:600;color:var(--leaf-green);min-height:44px;text-underline-offset:.23em;text-decoration:underline;text-decoration-color:var(--leaf-line);padding:.35rem 0}
 #question-05 a:hover{text-decoration-color:currentColor}
 #question-05 :is(a,button,summary,textarea):focus-visible{outline:3px solid var(--leaf-green);outline-offset:3px}
@@ -87,3 +89,116 @@ html[data-reading=light] #question-05{--leaf-page:#fffdf8;--leaf-green:#185439;-
   #question-05 thead th{font-size:.84rem}
 }
 @media(forced-colors:active){#question-05,#question-05 textarea,#question-05 button{border:1px solid CanvasText}}
+
+/* The three entrances use the active theme and keep links in reading order.
+   Settings and rule examples are separate from the first choice. */
+#main :is(.fl-start,.fl-settings){
+  --path-base:#080e11;--path-ink:#f9f6ef;--path-body:#c9d4d2;
+  --path-metal:color-mix(in srgb,var(--gold,#d5b77a) 70%,white);
+  --path-link:color-mix(in srgb,var(--neon,#39ff77) 56%,white);
+  --path-line:color-mix(in srgb,var(--path-metal) 31%,transparent);
+  --path-glow:color-mix(in srgb,var(--path-link) 8%,transparent);
+  --path-type:var(--quiet-type,system-ui,sans-serif);
+  --path-book:var(--quiet-serif,"Iowan Old Style",Baskerville,Georgia,serif);
+  color:var(--path-ink);
+  font:400 1rem/1.5 var(--path-type);text-align:start;overflow-wrap:anywhere;
+  scroll-margin-block-start:6rem;
+}
+html[data-reading=light] #main :is(.fl-start,.fl-settings){
+  --path-base:#fffcf6;--path-ink:#102a23;--path-body:#374c49;
+  --path-metal:#784618;--path-link:#15583d;--path-line:#b2c0b7
+}
+#main:not(.reading) .fl-start.welcome{
+  display:block;box-sizing:border-box;padding:0;margin-block:clamp(1rem,2.25vw,2.3rem) 1.3rem;
+  background:none;border:0;border-radius:0;box-shadow:none
+}
+#main .fl-start:is(.near,.lit)::before,#main .fl-start::after{content:none}
+#main .fl-start *{min-width:0;box-sizing:border-box}
+#main .fl-start>.fl-opening{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.4rem;
+  padding:0 0 .9rem;margin:0;border:0;border-radius:0;box-shadow:none;background:none
+}
+#main .fl-start .fl-opening::before,#main .fl-start .fl-opening::after{content:none}
+#main .fl-start .fl-opening h2{
+  color:var(--path-ink);font:500 clamp(1.8rem,3.25vw,2.75rem)/1.15 var(--path-book);
+  margin:0;margin-inline-end:auto;letter-spacing:normal;text-transform:none;text-wrap:balance
+}
+#main .fl-start>.fl-opening .details-row{margin:0;padding:0}
+#main .fl-start .fl-choices{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+  padding:0;margin:0;list-style:none;border:1px solid var(--path-line);
+  border-radius:.5rem;background:linear-gradient(132deg,var(--path-glow),transparent 46%),var(--path-base)
+}
+#main .fl-start .fl-choices>li{
+  display:grid;grid-template-columns:2rem minmax(0,1fr);
+  grid-template-rows:auto 1fr auto;align-items:center;align-content:start;
+  gap:.55rem .85rem;position:relative;padding:clamp(1rem,2vw,1.85rem);
+  margin:0;border:0;text-align:start;background:none;list-style:none
+}
+#main .fl-start .fl-choices>li+li{border-inline-start:1px solid var(--path-line)}
+#main .fl-start .fl-choices>li::before{content:none}
+#main .fl-start .fl-choices>li:is(:hover,:focus-within){background:var(--path-glow)}
+#main .fl-choices>li>svg{display:block;width:2rem;height:2rem;color:var(--path-metal)}
+#main .fl-start .fl-choices h3{
+  margin:0;padding:0;line-height:1.15;letter-spacing:normal;text-align:start;text-transform:none
+}
+#main .fl-start .fl-choices p{
+  display:block;grid-column:1/-1;align-self:start;margin:0;padding:0;
+  font:400 1rem/1.52 var(--path-type);color:var(--path-body);max-inline-size:52ch;text-wrap:pretty
+}
+#main .fl-start .fl-sub{
+  display:flex;align-items:center;flex-wrap:wrap;grid-column:1/-1;gap:0 1.15rem;
+  margin:0;padding:0;background:none;border:0
+}
+#main :is(.fl-start,.fl-settings) a{
+  display:inline-flex;align-items:center;max-width:100%;min-height:44px;
+  font:600 .96rem/1.4 var(--path-type);color:var(--path-link);
+  letter-spacing:normal;text-transform:none;white-space:normal;
+  padding-block:.4rem;margin:0;text-decoration:underline;text-underline-offset:.22em;
+  text-decoration-color:var(--path-line);overflow-wrap:anywhere
+}
+#main .fl-start .fl-choices h3 a{
+  display:flex;gap:.72rem;justify-content:space-between;
+  font:500 clamp(1.2rem,1.76vw,1.58rem)/1.2 var(--path-book);
+  padding:0;text-decoration:none;color:var(--path-ink);text-wrap:balance
+}
+#main .fl-choices .fl-arrow{color:var(--path-link);font:400 1.45rem/1 system-ui;flex:none;direction:ltr}
+[dir=rtl] #main .fl-choices .fl-arrow{transform:scaleX(-1)}
+#main :is(.fl-start,.fl-settings) a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em;text-decoration-color:currentColor}
+#main :is(.fl-start,.fl-settings) :is(a,select,button):focus-visible{outline:3px solid var(--path-link);outline-offset:3px}
+#main:not(.reading) .fl-settings{
+  display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1rem;
+  border-block:1px solid var(--path-line);margin-block:1.6rem;padding:1rem 0
+}
+#main .fl-settings p{flex:1 1 26ch;align-self:center;color:var(--path-body);font:inherit;font-size:.93rem;margin:0;max-width:60ch}
+#main .fl-settings label{font:600 .95rem/1.4 var(--path-type);margin:0;color:var(--path-ink)}
+#main .fl-settings #reading-mode{max-width:100%;min-width:0;min-height:44px;width:auto;color:var(--path-ink);background:var(--path-base);appearance:auto;border:1px solid var(--path-line);border-radius:.35rem;padding:.4rem;font:inherit}
+#main .fl-settings a{margin-inline-start:auto}
+#main .fl-settings .fl-pick{min-width:0;max-width:100%;flex:0 1 12rem}
+#main:not(.reading) .fl-settings+#shortcuts{margin-block:0 1.2rem;border:0}
+#main .fl-settings{margin-bottom:.25rem}
+#main :is(#architecture,#evidence,#sources,#project,#verify,#status){scroll-margin-block-start:6rem}
+html[data-reading] #main .fl-start .fl-choices{background:var(--path-base)}
+@media(max-width:875px){
+  #main .fl-start .fl-choices{grid-template-columns:minmax(0,1fr)}
+  #main .fl-start .fl-choices>li{
+    padding:.9rem clamp(.95rem,3vw,1.6rem) .5rem;grid-template-rows:auto auto auto;
+    grid-template-columns:1.8rem minmax(0,1fr);gap:.15rem .68rem
+  }
+  #main .fl-start .fl-choices>li+li{border-inline-start:0;border-block-start:1px solid var(--path-line)}
+  #main .fl-start .fl-choices h3 a{font-size:1.4rem}
+  #main .fl-start .fl-choices p{max-inline-size:none;font-size:.97rem;line-height:1.5}
+  #main .fl-start .fl-opening h2{font-size:1.75rem}
+  #main .fl-start>.fl-opening{gap:0 .6rem;padding-bottom:.5rem}
+  #main .fl-start .fl-sub{gap:0 .95rem}
+  #main .fl-choices>li>svg{width:1.75rem;height:1.75rem}
+  #main .fl-settings p{flex-basis:100%}
+  #main .fl-settings a{margin-inline-start:0}
+}
+@media(min-width:560px) and (max-width:875px){
+  #main .fl-start .fl-choices p,#main .fl-start .fl-sub{grid-column:2}
+}
+@media(forced-colors:active){
+  #main .fl-start .fl-choices>li{border:1px solid CanvasText}
+  #main .fl-start .fl-choices h3 a,#main .fl-start .fl-choices a{color:LinkText}
+}

@@ -2,6 +2,14 @@
 
 [Public discussion #104](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104#issuecomment-8243786934) suggested showing one rule at a time. Open `#question-05` from either homepage. Both compare the same two allocations for a single fictional, eligible like on an untransferred post. No transaction, vote, release permission, attendance or participation in recovery is recorded.
 
+## Where to begin
+
+Reading 17.4.17 puts choices before the rule example. The public homepage has a direct link to the Journal and another to the developer guide. Below the artwork a visitor can read a discussion, try a simulated balance, or inspect the proposal. The guide opens with ways to join the conversation, run a local build or check the evidence. There is no required sequence or account to open these pages.
+
+In `entrance.mjs` the first choice follows the artwork in the document itself. On the public site the project, trial limits and open questions come before the comparison. On the guide, local setup, checks and the rules under review come first. The link in the last choice jumps straight to [the like example](https://cawmmunity.tech/#question-05). Shared links and links in the release notes keep working. The comparison starts by explaining that a like here is free and who the stakers are. It shows both amounts before the sources or the draft. It leaves both readings open.
+
+Keep the original reading control and help tools available. The phone Journal reuses the shortcut bar below the feed. Moving it into a closed homepage disclosure would hide those tools in the Journal. The regular home, Journal, Boards and comparison are different views.
+
 ## Why two amounts?
 
 The [main text](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md#L54-L55) and [fee list](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md#L118) support reading a like as a full tip to the writer. They omit an explicit share. The [appendix](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md#L139) gives an 80/20 split. Both readings cost the same 2,000 test CAW in this comparison. Moving 400 to the staking pool leaves 1,600 for the writer’s name. Assumptions about a sale or an empty pool require separate review. The public Journal remains free.
@@ -34,6 +42,8 @@ node browser.mjs "$CAW_QUESTIONS" "$OUT/themes" themes chromium
 node browser.mjs "$CAW_QUESTIONS" "$OUT/fox" local firefox
 node browser.mjs "$CAW_QUESTIONS" "$OUT/kit" local webkit
 ~~~
+
+In local and public modes each visit to a shared question link has a separate first visit in a clean browser context. Verify the version, language, visible order, keyboard navigation, practice wallet, fee examples, help panel, setup, receipt, glossary and jump to question 05. The language and theme tests check relative positions and clipping down to 320 pixels. They use the existing theme and reading preferences. The local test also opens the Journal, Boards and General discussion. Screenshots of starting choices use the `-start.png` suffix. The `-home.png` files show the whole first screen. Review both alongside `-card.png`, including right-to-left text and dark and light reading modes.
 
 The first WebKit preview restored an unsent fictional draft with Back even with autocomplete disabled. The field now exists only after opening the sheet. Leaving the page removes it. The test checks the absence of the old control, opens a new one and verifies its value and disabled copy action. Repeat after reload, including an active draft, and after visiting the Journal. Desktop browser emulation cannot certify a physical iPhone or the behavior of keyboards and other applications.
 

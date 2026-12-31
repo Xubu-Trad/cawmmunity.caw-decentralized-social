@@ -17,12 +17,12 @@ const html=source('question.html');
 test('each site language covers the complete comparison, prompt and copy states',()=>{
   const expected=Object.keys(JSON.parse(source('../table/lang.json'))).sort();
   assert.equal(expected.length,29);assert.deepEqual(Object.keys(labels).sort(),expected);
-  const keys=[...html.matchAll(/data-q5="([a-z]+)"/g)].map(m=>m[1]).concat('copied','selected').sort();
+  const keys=[...html.matchAll(/data-q5="([a-z]+)"/g)].map(m=>m[1]).concat('copied','selected','practice').sort();
   assert.deepEqual(keys,Object.keys(labels.en).sort());
   for(const [lang,row]of Object.entries(labels)){
     assert.deepEqual(Object.keys(row).sort(),keys,lang);
     for(const v of Object.values(row))assert.doesNotMatch(v,/[<>\u0000-\u001f\u007f\u202A-\u202E\u2066-\u2069]/u);
-    if(lang!=='en')assert.notEqual(row.privacy,labels.en.privacy);
+    if(lang!=='en')for(const key of ['privacy','practice','context'])assert.notEqual(row[key],labels.en[key]);
   }
 });
 test('column widths respect the whole translated word and keep each amount together',()=>{
@@ -70,7 +70,7 @@ for(const zone of ['tech','codes'])test('only the agreed public surfaces changed
   assert(current&&prev,'set both build directories');
   const now=JSON.parse(text(current,'build.json')),last=JSON.parse(text(prev,'build.json'));
   assert.equal(now.before,last.after);assert.equal(last.revision,'ed91c06fcc8ea7e60478434912baf625d6ccee86');
-  assert(now.after.startsWith('Reading 17.4.16 · First Light · '+now.revision.slice(0,10)));
+  assert(now.after.startsWith('Reading 17.4.17 · First Light · '+now.revision.slice(0,10)));
   const ap='cawmmunity.'+zone;
   const a=last.builds[zone],b=now.builds[zone];
   assert.deepEqual(Object.keys(a.files).sort(),Object.keys(b.files).sort());
@@ -99,4 +99,47 @@ for(const zone of ['tech','codes'])test('only the agreed public surfaces changed
       for(const n of list)assert.equal(sha(file(next,name,n)),sha(file(old,'drizzle',n)));
     }
   }
+});
+
+test('the two answers precede the source links and the optional draft in reading order',()=>{
+  const steps=['id="leaf-question"','data-q5="context"','data-q5="ask"',
+    '<table','L55','L139','</table>','class="fl-sources"','class="fl-write"'];
+  let at=-1;
+  for (const text of steps){
+    const found=html.indexOf(text);
+    assert(found>at,text);
+    at=found;
+  }
+  assert.match(html,/<div class="fee-leaf" id="question-05" tabindex="-1"/);
+});
+for(const tech of [true,false])test('choose a path before comparing fees on '+(tech?'the Journal':'the guide'),()=>{
+  const root=tech?'cawmmunity.tech':'cawmmunity.codes';
+  const here=text(current,root,'public','index.html');
+  const prior=text(prev,root,'public','index.html');
+  const start=tech?'welcome':'quickstart';
+  const main=here.split('<main id="main"')[1].split('</main>')[0];
+  const intro=main.slice(main.indexOf('class="welcome fl-start"'),main.indexOf('class="availability"'));
+  assert(main.indexOf('class="welcome fl-start"')>0);
+  assert(intro.includes('id="'+start+'"'));
+  assert.equal(intro.split('<h3>').length,4);
+  assert(!intro.includes('sign-in?')&&!intro.includes('<form'));
+  assert(intro.includes('href="#question-05"'));
+  assert.equal(main.split('id="reading-mode"').length,2);
+  assert.equal(main.split('id="shortcuts"').length,2);
+  assert(main.indexOf('id="shortcuts"')>main.indexOf('class="fl-settings"'));
+  assert.equal(here.split('id="question-05"').length,2);
+  for(const id of tech?['journal','boards','journal/general','wallet','status','explore','project']:['verify','architecture','words','sources']){
+    assert(intro.includes('href="#'+id+'"'),id);
+  }
+  const end=main.indexOf('id="question-05"');
+  assert(end>main.indexOf('class="availability"'));
+  assert(main.lastIndexOf('</details>',end)>main.indexOf('class="availability"'));
+  for(const id of tech?['project','status']:['architecture','evidence','sources']){
+    const i=main.indexOf('id="'+id+'"');assert(i>main.indexOf('class="availability"')&&i<end,id);
+  }
+  assert.equal(here.match(/<img data-scene-art[^>]*>/)?.[0],prior.match(/<img data-scene-art[^>]*>/)?.[0]);
+  assert.match(here,/data-fl-news/);
+  assert(here.includes(tech?'href="codes.html" data-cross':'href="tech.html#journal" data-cross'));
+  assert.equal(here.match(/<meta http-equiv="Content-Security-Policy"[^>]*>/)?.[0],
+    prior.match(/<meta http-equiv="Content-Security-Policy"[^>]*>/)?.[0]);
 });
