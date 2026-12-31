@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import {Agent,request} from 'node:http';
 import {pathToFileURL} from 'node:url';
-import {constants,closeSync,fsyncSync,fstatSync,readSync,lstatSync,openSync,readdirSync,realpathSync} from 'node:fs';
+import {constants,closeSync,fsyncSync,fstatSync,readSync,lstatSync,openSync,readdirSync,realpathSync,linkSync,unlinkSync} from 'node:fs';
 import {randomBytes} from 'node:crypto';
 import {networkInterfaces} from 'node:os';
 import {fields,readHeader} from '../../beacon/header.mjs';
@@ -109,6 +109,13 @@ const fixedPaths=Object.freeze([
 ]);
 const fixedSchema='caw/sepolia/local-outside-view/1';
 const outsideError=15;
+// Integer monotonic time matters even if the wall clock rounds down.
+export function checkSampleTime(began,previous,at,elapsedNs){
+  assert([began,previous,at].every(uint)&&began<=previous&&previous<=at&&at-began<=45,'sampling clock');
+  assert(typeof elapsedNs==='bigint'&&elapsedNs>=0n&&elapsedNs<=45_000_000_000n,'sampling clock');
+  const drift=BigInt(at-began)*1_000_000_000n-elapsedNs;
+  assert(drift>=-2_000_000_000n&&drift<=2_000_000_000n,'sampling clock');
+}
 export async function observeOutside(port){
   const began=clock(),observations=[],times=[];
   const start=process.hrtime.bigint();
@@ -116,8 +123,7 @@ export async function observeOutside(port){
   for(const path of fixedPaths){
     observations.push(await localGet(port,path,true));
     const at=clock();
-    const elapsed=Number(process.hrtime.bigint()-start)/1e9;
-    assert(at>=previous&&at-began<=45&&elapsed<=45&&Math.abs(at-began-elapsed)<=2,'sampling clock');
+    checkSampleTime(began,previous,at,process.hrtime.bigint()-start);
     times.push(at);previous=at;
   }
   const view=encode({schema:fixedSchema,chain,began,times,observations,salt:randomBytes(32).toString('hex')});
@@ -164,17 +170,71 @@ function syncDirectory(){
   const dir=openSync('.',constants.O_RDONLY|constants.O_DIRECTORY|constants.O_NOFOLLOW);
   try{fsyncSync(dir)}finally{closeSync(dir)}
 }
+// Single writer, fresh private local directory. No deletion of inputs.
+// Until validation finishes, keep a durable warning next to the pending
+// files. This cannot certify a successful process exit after a crash.
+function checkedOutput(inputs,outputs,verify){
+  const warning='UNCONFIRMED.txt';
+  const caution=Buffer.from('Unconfirmed local files. Do not use or share them. Start in a new private directory.\n');
+  owned(inputs);
+  store(warning,caution);
+  const guard=lstatSync(warning,{bigint:true});
+  syncDirectory();
+  const entries=outputs.map(([name,data])=>({name,data,pending:name+'.pending'}));
+  const same=(v,f)=>{
+    const t=lstatSync(f,{bigint:true});
+    return t.isFile()&&t.dev===v.dev&&t.ino===v.ino;
+  };
+  const inspect=key=>{
+    owned([...inputs,warning,...entries.map(e=>e[key])]);
+    assert(same(guard,warning)&&loadLocal(warning).equals(caution));
+    for(const e of entries)assert(same(e.id,e[key])&&loadLocal(e[key]).equals(e.data));
+    verify();
+  };
+  try{
+    for(const e of entries){
+      store(e.pending,e.data);
+      e.id=lstatSync(e.pending,{bigint:true});
+    }
+    syncDirectory();
+    inspect('pending');
+    for(const e of entries){
+      // A hard link cannot replace any file that appeared at the destination.
+      linkSync(e.pending,e.name);
+      e.linked=true;
+      unlinkSync(e.pending);
+    }
+    syncDirectory();
+    inspect('name');
+    assert(same(guard,warning));
+    unlinkSync(warning);
+    syncDirectory();
+  }catch{
+    // On an observed failure, including the last clock read, remove only
+    // our own staged or final links. Unknown files and the warning stay.
+    for(const e of entries)if(e.id){
+      for(const path of e.linked?[e.pending,e.name]:[e.pending]){
+        try{if(same(e.id,path))unlinkSync(path)}catch{}
+      }
+    }
+    try{syncDirectory()}catch{}
+    throw Error('unconfirmed output');
+  }
+}
 async function fixedCommand(mode,port){
   if(mode==='observe-outside'){
     assert(process.argv.length===4);
     owned([]);
     const raw=await observeOutside(port);
-    owned([]);
     const pin=Buffer.from(hash(raw)+'\n');
-    store(viewFile,raw);store(viewPin,pin);
-    syncDirectory();owned([viewFile,viewPin]);
-    assert(raw.equals(loadLocal(viewFile))&&pin.equals(loadLocal(viewPin)));
-    outsideNote(raw,pin,clock());
+    let previous=clock();
+    outsideNote(raw,pin,previous);
+    checkedOutput([],[[viewFile,raw],[viewPin,pin]],()=>{
+      const finish=clock();
+      assert(finish>=previous);
+      outsideNote(raw,pin,finish);
+      previous=finish;
+    });
     return 'LOCAL OUTSIDE VIEW ONLY. Retain the pin separately. No trust claim.';
   }
   assert(process.argv.length===3&&mode==='extract-outside');
@@ -182,17 +242,16 @@ async function fixedCommand(mode,port){
   away();owned([viewFile]);
   const start=clock(),pin=readSeparate(),view=loadLocal(viewFile);
   const note=outsideNote(view,pin,start);
-  function unchanged(names){
-    away();owned(names);
+  let previous=start;
+  function unchanged(){
+    away();
     assert(readSeparate().equals(pin)&&loadLocal(viewFile).equals(view));
     const end=clock();
-    assert(end>=start&&outsideNote(view,pin,end).equals(note));
+    assert(end>=previous&&outsideNote(view,pin,end).equals(note));
+    previous=end;
   }
-  unchanged([viewFile]);
-  store(noteFile,note);
-  syncDirectory();
-  assert(loadLocal(noteFile).equals(note));
-  unchanged([viewFile,noteFile]);
+  unchanged();
+  checkedOutput([viewFile],[[noteFile,note]],unchanged);
   return 'LOCAL NOTE ONLY. No sender, origin or custody authenticated.';
 }
 

@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {clock,hash,encode,stamp} from './collect.mjs';
 import {tree} from '../../beacon/header.mjs';
 import {data,hash as keccak,rlp,tableWitness} from '../../block-range/state/trie.mjs';
-import {example,downloads,lateParents} from './common-example.mjs';
+import {example,downloads,lateParents,publicParentHistory,run as publicRun} from './common-example.mjs';
 import {slots,keys,age,chain,historyAddress,checkPublicHead} from './common-window.mjs';
 import {gatherWindow} from './common-download.mjs';
 import {controls,commitLocal,reopenLocal,stableDownloads} from './common-private.mjs';
@@ -335,6 +335,11 @@ test('captured parents and a matching selected root cannot rescue an older fourt
     assert.equal(check[2],BigInt(stamp(ref.slot+1)));
     assert.equal(check[3],BigInt(ref.root));
     assert.equal(info.slot-128,record.missing.slot);
+    // missing.slot labels the parent-root query. The required timestamp
+    // is for the following slot, not proof that the query slot was empty.
+    assert.equal(record.missing.slot,11912736);
+    assert.equal(+downloads('fixed').one.update.data.finalized_header.beacon.slot,record.missing.slot);
+    assert.equal(record.missing.requiredTimestamp,stamp(11912737));
     assert.equal(check[6],BigInt(stamp(11904545+1)));
     assert.equal(Number(check[6]),record.missing.storedTimestamp);
     assert.equal(stamp(info.slot-128+1),record.missing.requiredTimestamp);
@@ -438,4 +443,31 @@ test('synthetic timely return checks both sides of the start and finish deadline
     await assert.rejects(read(last,stop),/clock reversed or expired/);
   }
   await assert.rejects(read(last,last-1),/clock reversed or expired/);
+});
+
+// The original two public downloads and an invented contemporaneous pair
+// yield identical historical fields. Keep their different inputs visible.
+test('the historical supplement keeps the original refusal and never dates the parent headers',async()=>{
+  const result=await publicParentHistory();
+  assert.equal(result.scope,'HISTORICAL_ONLY');
+  assert.deepEqual(result.original,{routeDigests:downloads('fixed').digests,
+    parentsInDownloads:false,replay:'REFUSED',reason:'wrong finalized execution'});
+  const read=name=>readFileSync(new URL('./common-window/fixed/'+name+'.json',import.meta.url));
+  assert.equal(result.selectionSha256,hash(read('selection')));
+  assert.equal(result.referenceSha256,hash(read('reference')));
+  assert.equal(result.supplement.sha256,hash(read('parents')));
+  assert.equal(result.supplement.included,'SEPARATELY_SUPPLIED');
+  assert.equal(result.supplement.originalPossessionEstablished,false);
+  assert.equal(result.supplement.acquisitionTimeAuthenticated,false);
+  assert.equal(result.originalOutcomeChanged,false);
+  assert.equal(result.releaseEnabled,false);
+  const {use}=await syntheticDownload();
+  assert(use.one.preceding&&use.two.preceding);
+  assert.notEqual(hash(encode(use.one)),result.original.routeDigests[0]);
+  assert.notEqual(hash(encode(use.two)),result.original.routeDigests[1]);
+  assert.deepEqual(await verifyReturn(use),result.historical.verified);
+  const {priorChanges,totalChanges,digests,...earlier}=JSON.parse(read('verification')).lateSupplement;
+  assert.deepEqual(result.historical,{verified:earlier,priorChanges,totalChanges});
+  assert.deepEqual(digests,result.original.routeDigests);
+  await assert.rejects(publicRun('provenance','linked'),/public packet only/);
 });

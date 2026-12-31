@@ -6,8 +6,8 @@ import {fileURLToPath} from 'node:url';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync,spawn} from 'node:child_process';
-import {mkdtempDisposableSync,writeFileSync,linkSync,unlinkSync,openSync,closeSync,existsSync,readFileSync,mkdirSync} from 'node:fs';
-import {observe,compareLocal,examine,observeOutside,outsideNote} from './common-source.mjs';
+import {mkdtempDisposableSync,writeFileSync,linkSync,unlinkSync,openSync,closeSync,existsSync,readFileSync,mkdirSync,readdirSync} from 'node:fs';
+import {observe,compareLocal,examine,observeOutside,outsideNote,checkSampleTime} from './common-source.mjs';
 import {preparePolicy} from './common-prepare.mjs';
 import {commitLocal} from './common-private.mjs';
 import {example,downloads} from './common-example.mjs';
@@ -393,4 +393,100 @@ test('fixed capture and offline extraction are quiet, owner-only, one-use files 
     const keep=notes();keep[2]=readFileSync(result);
     assert.deepEqual(preparePolicy(files(),keep,at+3),preparePolicy(files(),notes(),at+3));
   }finally{tmp.remove()}
+});
+
+// R-03 controls. Clocks and interruptions are simulated in this file or
+// a disposable test child only. No production flag can select these cases.
+test('monotonic sampling stops one nanosecond after 45 seconds even with the same integer wall time',()=>{
+  for(const [wall,elapsed] of [[0,0n],[44,44_000_000_000n],[45,45_000_000_000n],[43,45_000_000_000n]])
+    checkSampleTime(at,at,at+wall,elapsed);
+  for(const [wall,elapsed] of [[45,45_000_000_001n],[45,45_020_000_000n],[46,45_000_000_000n],
+    [46,46_000_000_000n],[42,45_000_000_000n],[45,42_000_000_000n],[0,-1n],[45,45]])
+    assert.throws(()=>checkSampleTime(at,at,at+wall,elapsed),/sampling clock/);
+  assert.throws(()=>checkSampleTime(at,at+2,at+1,1_000_000_000n),/sampling clock/);
+});
+
+const warning='UNCONFIRMED.txt';
+const command=fileURLToPath(new URL('./common-source.mjs',import.meta.url));
+const expiry=stamp(other.slot)+1785;
+async function interruptAt(cwd,args,trigger,action,fd='ignore'){
+  const code=[
+    "import {mock} from 'node:test';import {pathToFileURL} from 'node:url';",
+    "import {existsSync,writeFileSync,renameSync} from 'node:fs';",
+    "const trigger="+JSON.stringify(trigger)+",action="+JSON.stringify(action)+";",
+    "mock.method(Date,'now',()=>{",
+    " if(!existsSync(trigger))return "+String(at*1000)+";",
+    " if(!existsSync('UNCONFIRMED.txt'))process.exit(81);",
+    " if(action==='exit')process.exit(42);",
+    " if(action==='marker'){renameSync('UNCONFIRMED.txt','retained');writeFileSync('UNCONFIRMED.txt','reserved',{flag:'wx',mode:0o600});}",
+    " if(action==='race')writeFileSync('recent.json','reserved',{flag:'wx',mode:0o600});",
+    " if(action==='switch'){renameSync('recent.json','moved');writeFileSync('recent.json','other',{flag:'wx',mode:0o600});}",
+    " return action==='race'||action==='marker'?"+String(at*1000)+":action==='back'?"+String((at-1)*1000)+":"+String(expiry*1000)+";",
+    "});await import(pathToFileURL(process.argv[1]).href);"
+  ].join('\n');
+  const status=await new Promise((resolve,reject)=>{
+    const c=spawn(process.execPath,['--input-type=module','-e',code,command,...args],{
+      cwd,timeout:18000,stdio:[fd,'pipe','pipe']});
+    let out='',err='';
+    c.stdout.on('data',b=>out+=b);c.stderr.on('data',b=>err+=b);
+    c.on('error',reject);c.on('close',status=>resolve({out,err,status}));
+  });
+  assert.deepEqual(status,action==='exit'?{out:'',err:'',status:42}:
+    {out:'',err:'INCOMPLETE. Keep records local. No confirmation.\n',status:2});
+  if(action==='marker')assert.equal(readFileSync(join(cwd,warning),'utf8'),'reserved');
+  else assert.match(readFileSync(join(cwd,warning),'utf8'),/^Unconfirmed local files/);
+}
+
+test('outside capture leaves a warning on staged or final clock failures, and on abrupt exit',async()=>{
+  await localPeer(async(port,log)=>{
+    for(const [trigger,action] of [['keep-apart.txt.pending','expired'],['keep-apart.txt','expired'],
+      ['keep-apart.txt','back'],['keep-apart.txt','exit']]){
+      const tmp=mkdtempDisposableSync(join(tmpdir(),'local-view-'));
+      try{
+        log.length=0;
+        await interruptAt(tmp.path,['observe-outside',port],trigger,action);
+        assert.equal(log.length,6);
+        const names=action==='exit'?[warning,'keep-apart.txt','outside-view.json']:[warning];
+        assert.deepEqual(readdirSync(tmp.path).sort(),names.sort());
+        if(action==='exit'){
+          const v=readFileSync(join(tmp.path,'outside-view.json'));
+          assert.deepEqual(identity(v),readFileSync(join(tmp.path,'keep-apart.txt')));
+        }
+      }finally{tmp.remove()}
+    }
+  });
+});
+
+test('extraction preserves the view, separate pin and unrelated files on rejection or interruption',async()=>{
+  for(const [trigger,action] of [['recent.json.pending','expired'],['recent.json','expired'],
+    ['recent.json','back'],['recent.json.pending','race'],['recent.json','switch'],['recent.json','marker'],['recent.json','exit']]){
+    const tmp=mkdtempDisposableSync(join(tmpdir(),'local-note-'));
+    try{
+      const dir=join(tmp.path,'read'),pin=join(tmp.path,'pin');
+      mkdirSync(dir,{mode:0o700});
+      const bytes=encode(fixedData()),original=join(dir,'outside-view.json');
+      writeFileSync(original,bytes,{mode:0o600});
+      writeFileSync(pin,identity(bytes),{mode:0o600});
+      const fd=openSync(pin,'r');
+      try{await interruptAt(dir,['extract-outside'],trigger,action,fd)}finally{closeSync(fd)}
+      assert.deepEqual(readFileSync(original),bytes);
+      assert.deepEqual(readFileSync(pin),identity(bytes));
+      const note=join(dir,'recent.json');
+      if(action==='exit')assert.deepEqual(readFileSync(note),encode(other));
+      else if(action==='race')assert.equal(readFileSync(note,'utf8'),'reserved');
+      else if(action==='switch')assert.equal(readFileSync(note,'utf8'),'other');
+      else if(action==='marker')assert.deepEqual(readdirSync(dir).sort(),[warning,'outside-view.json','retained'].sort());
+      else assert.deepEqual(readdirSync(dir).sort(),[warning,'outside-view.json'].sort());
+      // A retained warning must block a retry even under a valid clock.
+      const live=openSync(pin,'r');
+      try{
+        const cmd="import {mock} from 'node:test';import {pathToFileURL} from 'node:url';"+
+          "mock.method(Date,'now',()=>"+String(at*1000)+");await import(pathToFileURL(process.argv[1]).href);";
+        const check=spawnSync(process.execPath,['--input-type=module','-e',cmd,command,'extract-outside'],
+          {cwd:dir,timeout:18000,encoding:'utf8',stdio:[live,'pipe','pipe']});
+        assert.equal(check.status,2);
+        assert.equal(check.stdout,'');
+      }finally{closeSync(live)}
+    }finally{tmp.remove()}
+  }
 });

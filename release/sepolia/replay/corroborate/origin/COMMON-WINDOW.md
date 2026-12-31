@@ -119,13 +119,23 @@ With that extra historical input, the two readers agreed on execution block 1244
 
 Offline, run `node common-example.mjs historical fixed` (original refusal, exit 2), then `node common-example.mjs historical parent` (compare with [the supplement](common-window/fixed/verification.json)). `current parent` is forbidden even if the clock would permit the original packet. Do not use the supplement to qualify an archive or start a new reader. Never change an old packet or its clock to manufacture a timely result.
 
+### What arrived later?
+
+[Review R-02](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8255385970) found that the historical result for the supplemented packet is identical to a hypothetical result in which the parent headers travelled inside both downloads. **If all you kept was the result, you cannot tell the two histories apart.**
+
+For this public example only, run `node common-example.mjs provenance` offline. It reopens the pinned selection, reference and two original downloads. It must reproduce the specific finalized execution refusal **before** reading the separate parent file. It verifies that file, reopens the public inputs and reports the historical result alongside the original refusal and the digest of each input. A missing tool, other error, changed digest or changed original outcome stops this command. The original `historical parent` output is unchanged.
+
+Keep the raw packets, later supplements and any independent evidence of receipt separate. A digest lets another reader compare files. It promises nothing about when a file arrived. A deadline refusal today also gives no explanation of what happened in the original interval. Dates in this example have no independent attestation. Do not put private material in this public diagnostic.
+
 ## Fourth selection with the immediate parents included · refused
 
 The first [selection file](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/357ea9db82497ff342c7d86d7da4356ad4a32e70) repeated the full observation digest in the bootstrap field. The check stopped before download. The [correction](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/4b34364bfb24ae680c43a5171dd655275e0ef2df) changed the bootstrap digest and recorded that mistake. It retained the same slot, root, complete observation digest, 64-slot separation and limits. The corrected file was read back at 03:37:06 UTC, before the public downloads at 03:46 UTC.
 
 For `linked-window` each route asks for the immediate beacon parent by the public finalized header's parent root, regardless of which epoch a reader is checking. The same signed parent commitment and all eight storage words must verify. A late parent file cannot override this. `held-linked-window` also keeps the 16-second public hold from the second example. The private reader refuses both public hold formats. It now checks that the two download files still contain the same bytes after offline verification.
 
-Both paths returned the same signature for slot **11912931** and the same finalized slot **11912864**. The immediate parent was at **11912863** and the execution block was **12446722**. The selected reference **11912800** matched on both paths. Both states still contained time **1798588152** for the fourth pair, corresponding to **11904545**, where **1798686444** for **11912736** was required. The current comparison stopped with `BOTH_GAPS` before expiry. No replacement epoch or late supplement.
+Both paths returned the same signature for slot **11912931** and the same finalized slot **11912864**. The immediate parent was at **11912863** and the execution block was **12446722**. The selected reference **11912800** matched on both paths. The fourth pair still held timestamp **1798588152** for slot **11904546**. The required timestamp was **1798686444** for slot **11912737**. The current comparison stopped with `BOTH_GAPS` before expiry. No replacement epoch or late supplement.
+
+The field `missing.slot: 11912736` labels the candidate parent in this lookup. The [history contract](https://eips.ethereum.org/EIPS/eip-4788#specification) is queried at the **following** slot’s timestamp. Slot 11912736 itself was finalized in the third example. The gap concerns the entry for timestamp 1798686444. It cannot establish that 11912736 was skipped.
 
 * [Retained selection](common-window/linked/selection.json) and [result including exact file digests](common-window/linked/verification.json).
 * Inputs for offline reproduction · [reference](common-window/linked/reference.json), [PublicNode](common-window/linked/publicnode.json), [Lodestar](common-window/linked/lodestar.json).
@@ -148,11 +158,17 @@ Why a second command? The normal `observe` command above needs a bootstrap by ro
 
 See the [Beacon API](https://github.com/ethereum/beacon-APIs/blob/master/beacon-node-oapi.yaml), [sync status](https://github.com/ethereum/beacon-APIs/blob/master/apis/node/syncing.yaml) and [finality checkpoints](https://github.com/ethereum/beacon-APIs/blob/master/apis/beacon/states/finality_checkpoints.yaml). Only use a non-forwarding local service on IPv4 loopback. A proxy may send requests elsewhere. The host can see request times and a failed observation may stop early. No discovery, redirects, network fallback, retries, selection lookup or bootstrap fetch. A different port number does not establish independence.
 
+**What the service can infer.** A fixed query conceals the reader’s earlier choice on this path. The service already knows the finalized root and slot it supplied, the connection and the timing. If the sixth request and the reader’s last observation fall in the same clock second, the service may be able to reproduce every byte of `recent.json`. It cannot tell from those requests whether offline extraction succeeded. Treat the note as potentially linkable. Never post it, its hash, the view, the pin, screenshots or exact observation times. No anonymity guarantee follows from the six reads.
+
 **Optional local steps for a trusted operator**
 
 1. Use a private Linux account with a separately checked clock accurate within 15 seconds, a trusted working directory and Node 24. In an empty 0700 folder, run `node /path/to/common-source.mjs observe-outside 5052` only if 5052 is the chosen local API port. Require a successful exit and the local-only status. Keep the 0600 `outside-view.json` private. Retain `keep-apart.txt` separately before relying on the view. It binds the exact bytes and a random salt. It cannot authenticate itself.
 2. In a disconnected Linux environment, prepare a different 0700 directory containing only the original `outside-view.json`. Keep the other file outside that directory on separate trusted storage. Run `node /path/to/common-source.mjs extract-outside < /apart/keep-apart.txt`. Input files must be owner-only regular files with just one link. Use only `recent.json` produced after a zero exit and `LOCAL NOTE ONLY`. It contains schema, chain, observation time, slot and root. Never forward the raw view or its pin. Keep even the smaller note off public channels. If any check or write fails, keep the materials private and disregard that output.
 3. Only use this note in the existing preparation step **if** provenance, independent custody, startup trust, continuity and the time bound have been checked separately. A single reader running both commands against the same node fails this requirement. If a separately authenticated route is missing, stop. These files cannot distinguish two operators from one or detect a false local clock on their own.
+
+**If a command stops.** A directory containing `UNCONFIRMED.txt` or a `.pending` file is unusable. Keep it private and use fresh inputs in a different empty working location. Never remove just the warning or salvage a matching file. The two outside commands write and sync the warning first, stage new files exclusively, check time and content again, link without replacement, then check the final names. A caught failure attempts to withdraw only links from this attempt that still identify the same files. A forced stop can leave valid-looking data beside the warning.
+
+Even without a warning, **require the original successful exit and status**. A process can die between removing the warning and reporting completion. A copied file omits directory context. Single-writer local storage, hard links and directory sync are required. A hostile host, actual power loss, a changed clock or a forged origin cannot be ruled out this way.
 
 **What is checked**
 
@@ -160,7 +176,17 @@ The reader checks Sepolia genesis, sync and execution status, forward head movem
 
 For a reproduction with no live data, run `node --test --test-concurrency=1 common-source.test.mjs operator.test.mjs` from this folder in a Linux environment with only loopback active. The controls construct two different headers behind the same six paths, reject the disagreeing note in the unchanged intake, exercise the exact expiry second and check file protections and terminal output. They establish program behavior alone. A compromised client could supply an internally consistent fabrication. These tests cannot supply a recent independently authenticated starting root.
 
-**31 December 2026 UTC.** In a disconnected Linux test environment with loopback, all 16 focused checks and the full set of 322 checks in 53 files passed under Node 24.20.0. The separate clock control refused a 14-second observation with a 15-second bound. No external node, separately held observation or live recovery was involved in these results.
+**31 December 2026 UTC, before the R-02/R-03 follow-up.** In a disconnected Linux test environment with loopback, all 16 focused checks and the full set of 322 checks in 53 files passed under Node 24.20.0. The separate clock control refused a 14-second observation with a 15-second bound. No external node, separately held observation or live recovery was involved in these results.
+
+### Rechecking the interruption and history findings
+
+**31 December 2026 UTC.** After [ahdmesh’s review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8255385970), all 19 focused checks above and all 22 checks in `common-window.test.mjs` passed. Both sets are included in the 326 checks across 53 files that passed together on Linux with only loopback enabled, Node 24.20.0 and Go 1.27.5. The separate 14-second clock example still stopped with a 15-second bound.
+
+* Exactly 45 seconds of monotonic sampling is within the limit. One additional nanosecond fails, even when the wall clock still shows the same second.
+* The interruption tests force clock errors on staged and linked files, simulate an abrupt exit and preserve unrelated data. Test files are fictional. Failure to observe the final exit still means **stop**.
+* The third historical packet refuses without the parents. Running `node common-example.mjs provenance` shows the original refusal, then records the separate supplement and the nine historical transitions. It cannot establish when someone held a file.
+
+These are local results. There is no new live root, external custody or change to the hold.
 
 ## Checking two separate notes offline
 

@@ -45,7 +45,44 @@ export function downloads(second=false){
   return {one:decode(a),two:decode(b),digests:[hash(a),hash(b)]};
 }
 export const lateParents=()=>decode(file('parents','fixed'));
+// This diagnostic describes the public third packet only. Its byte digests
+// describe what was checked. They cannot date a file or prove possession.
+const publicPacket=Object.freeze({
+  publicnode:'d77d925d1803b69adf985d4eeac27273bd0e2a0211560ebe6a9e67e0a7df5928',
+  lodestar:'d2fb055e883109593063071280066a5ab8a5cd7a92c9e4adccbe70f18c3b93fc',
+  parents:'f2b9be079e3856fed57fc46329ea20fe37a09a6ee19714a8c9ab2cde32fe4b67'
+});
+export async function publicParentHistory(){
+  const {first,rotations}=await earlier('fixed');
+  const {one,two,digests}=downloads('fixed');
+  assert.deepEqual(digests,[publicPacket.publicnode,publicPacket.lodestar]);
+  assert(!Object.hasOwn(one,'preceding')&&!Object.hasOwn(two,'preceding'));
+  const base={mode:'historical',...first,one,two};
+  // Reproduce the specific old stop first. An unavailable tool or a
+  // different refusal must not appear as evidence for this explanation.
+  await assert.rejects(verifyReturn(base),{message:'wrong finalized execution'});
+  const extra=file('parents','fixed');
+  assert.equal(hash(extra),publicPacket.parents);
+  const check=await verifyReturn({...base,lateParents:decode(extra)});
+  assert.equal(check.scope,'HISTORICAL_ONLY');
+  for(const [name,expected] of Object.entries(publicPacket))
+    assert.equal(hash(file(name,'fixed')),expected);
+  return {
+    schema:'caw/sepolia/public-parent-history/1',scope:check.scope,
+    selectionSha256:records.get('fixed')[2],referenceSha256:first.policy.referencePin,
+    original:{routeDigests:digests,parentsInDownloads:false,
+      replay:'REFUSED',reason:'wrong finalized execution'},
+    supplement:{file:'parents.json',sha256:hash(extra),included:'SEPARATELY_SUPPLIED',
+      originalPossessionEstablished:false,acquisitionTimeAuthenticated:false},
+    historical:{verified:check,priorChanges:rotations,totalChanges:rotations+check.changes.length},
+    originalOutcomeChanged:false,initialTrustEstablished:false,releaseEnabled:false
+  };
+}
 export async function run(mode,second=false,late=false){
+  if(mode==='provenance'){
+    assert(second===false&&late===false,'public packet only');
+    return publicParentHistory();
+  }
   if(late)assert(mode==='historical'&&second==='fixed','historical diagnostic only');
   const {first,rotations}=await earlier(second);
   if(mode==='prior')return {scope:'HISTORICAL_ONLY',rotations,externalConfirmations:0};
