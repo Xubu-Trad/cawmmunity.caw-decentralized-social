@@ -1,0 +1,212 @@
+{
+  "release": "Reading 17.4.16 · First Light",
+  "revision": "d70894123dd02fa9b801de7fc5afa4d2d24cc7dd",
+  "prior": "8baf0e6e7f086830cb9695dc980db44fce2371f5",
+  "sites": [
+    {
+      "url": "https://cawmmunity.codes",
+      "access": "public",
+      "version": 60,
+      "sourceCommit": "e120f90ac7da924a0a769d5eac9217e74e17fdca",
+      "rollback": 59,
+      "deployedUTC": "2026-12-31T05:00:18.691957+00:00",
+      "published": "succeeded",
+      "workerBytes": 33267877,
+      "workerSHA256": "9326af3b44b1141af0709c984bb7ace80b2714236ee6ed876e94d0a6110da461"
+    },
+    {
+      "url": "https://cawmmunity.tech",
+      "access": "public",
+      "version": 56,
+      "sourceCommit": "6dcf072026e4ba71bd72705bd28bd64fa26cee37",
+      "rollback": 55,
+      "deployedUTC": "2026-12-31T05:00:42.833558+00:00",
+      "published": "succeeded",
+      "workerBytes": 33402349,
+      "workerSHA256": "02f3871e924894501e258062c621a3caf71e9b1095697de343aa328ccf44d7a2"
+    }
+  ],
+  "rollback": [
+    {
+      "url": "https://cawmmunity.codes",
+      "access": "public",
+      "version": 59,
+      "sourceCommit": "a2e2e3ee587c96093bddd3f616788e374e1abe1d",
+      "rollback": 58,
+      "deployedUTC": "2026-12-31T04:42:05.766056+00:00",
+      "published": "succeeded",
+      "workerBytes": 33267729,
+      "workerSHA256": "8ff0bba07f8f8f0a5f7e341219d435edba927fcd9c2b30ce473c473bc29e2e1f"
+    },
+    {
+      "url": "https://cawmmunity.tech",
+      "access": "public",
+      "version": 55,
+      "sourceCommit": "4bb97cd8c8da4f472080ab9c958f10c164a94a6b",
+      "rollback": 54,
+      "deployedUTC": "2026-12-31T04:42:44.873736+00:00",
+      "published": "succeeded",
+      "workerBytes": 33402209,
+      "workerSHA256": "7b92eec0a87328333d5d1414a0f918539789e698b9a9ec24e4df8c2a139dcff5"
+    }
+  ],
+  "tests": {
+    "existing": 107,
+    "table": 15,
+    "question": 7,
+    "passed": 129,
+    "failed": 0,
+    "skipped": 0
+  },
+  "labelChecks": [
+    {
+      "engine": "chromium",
+      "version": "159.0.4402.78",
+      "source": "d70894123dd02fa9b801de7fc5afa4d2d24cc7dd",
+      "languages": 29,
+      "views": 20,
+      "comparisons": 580,
+      "overflow": 0,
+      "brokenCheckedWords": 0,
+      "brokenAmounts": 0
+    },
+    {
+      "engine": "firefox",
+      "version": "146.0.1",
+      "source": "d70894123dd02fa9b801de7fc5afa4d2d24cc7dd",
+      "languages": 29,
+      "views": 20,
+      "comparisons": 580,
+      "overflow": 0,
+      "brokenCheckedWords": 0,
+      "brokenAmounts": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "source": "d70894123dd02fa9b801de7fc5afa4d2d24cc7dd",
+      "languages": 29,
+      "views": 20,
+      "comparisons": 580,
+      "overflow": 0,
+      "brokenCheckedWords": 0,
+      "brokenAmounts": 0
+    }
+  ],
+  "localQuestion": {
+    "client": "edge",
+    "version": "159.0.4402.78",
+    "mode": "local",
+    "visits": 8,
+    "startVisible": 8,
+    "codes": 4,
+    "tech": 4
+  },
+  "fictionalMembers": {
+    "client": "edge",
+    "version": "159.0.4402.78",
+    "mode": "members",
+    "visits": 1,
+    "checks": {
+      "members": 2,
+      "fictional": true,
+      "chatBothDirections": true,
+      "steps": [
+        "preflop",
+        "preflop",
+        "flop",
+        "flop",
+        "turn",
+        "turn",
+        "river",
+        "river"
+      ],
+      "showdown": true,
+      "secondHand": true,
+      "leave": true,
+      "reopen": true,
+      "separateChat": true,
+      "quickMatch": true,
+      "unread": true
+    }
+  },
+  "signedOutChecks": [
+    {
+      "subject": "question",
+      "client": "edge",
+      "version": "159.0.4402.78",
+      "mode": "public",
+      "visits": 8,
+      "siteWrites": 0,
+      "startVisible": 8,
+      "codes": 4,
+      "tech": 4
+    },
+    {
+      "subject": "game",
+      "client": "edge",
+      "version": "159.0.4402.78",
+      "mode": "public",
+      "visits": 8,
+      "siteWrites": 0,
+      "home": 2,
+      "guide": 2,
+      "practice": 4
+    },
+    {
+      "subject": "question",
+      "client": "firefox",
+      "version": "146.0.1",
+      "mode": "public",
+      "visits": 8,
+      "siteWrites": 0,
+      "startVisible": 8,
+      "codes": 4,
+      "tech": 4
+    },
+    {
+      "subject": "game",
+      "client": "firefox",
+      "version": "146.0.1",
+      "mode": "public",
+      "visits": 8,
+      "siteWrites": 0,
+      "home": 2,
+      "guide": 2,
+      "practice": 4
+    },
+    {
+      "subject": "question",
+      "client": "webkit",
+      "version": "26.0",
+      "mode": "public",
+      "visits": 8,
+      "siteWrites": 0,
+      "startVisible": 8,
+      "codes": 4,
+      "tech": 4
+    },
+    {
+      "subject": "game",
+      "client": "webkit",
+      "version": "26.0",
+      "mode": "public",
+      "visits": 8,
+      "siteWrites": 0,
+      "home": 2,
+      "guide": 2,
+      "practice": 4
+    }
+  ],
+  "limits": {
+    "hostedSignedInPair": false,
+    "physicalSafari": false,
+    "physicalAndroid": false,
+    "translationSignOff": false,
+    "custody": false,
+    "newcomerTrust": false,
+    "feeAgreement": false,
+    "trialAgreement": false,
+    "protocolRelease": false
+  }
+}
