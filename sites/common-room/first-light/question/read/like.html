@@ -1,0 +1,491 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-tNeFpc7vpQYkqWgzI3+KmdLsVMG+WM38JP8ZHaNxMYU='; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Community.CAW · 05 / 14</title><style>:root {
+  color-scheme: dark;
+  --ink:#f5f1e7;
+  --quiet:#bdcac7;
+  --a:#96f4bb;
+  --b:#f0ca86;
+  --rule:#384640;
+  --panel:#0b1716;
+  font: 1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 50% 10%,#10201e,transparent 86%),#070e11;min-height:100vh}
+main{max-width:47rem;margin:auto;padding:clamp(1rem,4vw,3rem) clamp(1rem,4vw,1.65rem) 3rem}
+article,nav{display:none}
+#en,:target{display:block}
+:target~#en{display:none}
+article,nav{overflow-wrap:anywhere;scroll-margin-block-start:4rem;outline-offset:.6rem}
+header,.key,.stamp,.parts{display:flex;align-items:center;gap:.45rem .85rem;flex-wrap:wrap}
+header{padding-block-end:.65rem;border-block-end:1px solid var(--rule);justify-content:space-between}
+.key{font:600 1.05rem/1.3 Georgia,serif;letter-spacing:.03em;color:var(--ink);direction:ltr}
+.key svg{inline-size:1.65rem;stroke:var(--a);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+a{color:var(--a);text-underline-offset:.24em;text-decoration-thickness:1px}
+header a{gap:.4rem}
+header a,.grid a,.refs a{display:inline-flex;align-items:center;justify-content:center;min-height:2.8rem;border:1px solid var(--rule);border-radius:.4rem;padding:.4rem .9rem;text-decoration:none}
+a:hover,summary:hover{color:#fff;background-color:#1b352d}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.stamp{color:var(--b);margin:clamp(1rem,4vw,2.25rem) 0 .4rem;font-size:.82rem;font-weight:650}
+.stamp bdi{font: .84rem/1 ui-monospace,monospace;letter-spacing:.05em}
+.stamp .status{margin-inline-start:auto;color:var(--quiet);font-weight:400}
+h1,h2,p,figure{margin:0}
+h1{font:normal clamp(2rem,5.2vw,3.25rem)/1.17 Georgia,"Yu Mincho","Hiragino Mincho ProN",serif;text-wrap:balance}
+:lang(ja) h1,:lang(zh) h1,:lang(ko) h1{font-size:clamp(1.47rem,5.8vw,2.65rem);line-height:1.4}
+.lead{color:var(--quiet);margin-block-start:.8rem}
+.ask{font-size:clamp(1.02rem,3vw,1.22rem);margin-block:.95rem 1.2rem;text-wrap:pretty}
+figure{border:1px solid #435951;border-radius:.75rem;padding:.6rem clamp(.6rem,3vw,1.4rem) .55rem;background:linear-gradient(116deg,#112821,transparent 74%),var(--panel)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:start;color:var(--quiet);font-size:.94rem;padding:.3rem 0 .5rem}
+caption bdi{font:600 1.02rem ui-monospace,monospace;color:var(--ink);white-space:nowrap}
+th,td{text-align:end;vertical-align:middle;padding:.7rem 0 .7rem .45rem;padding-inline:.45rem 0;border-block-start:1px solid var(--rule)}
+thead th{font-size:.92rem;font-weight:550;vertical-align:bottom;hyphens:auto;line-height:1.25;padding-block:.55rem}
+th:first-child{padding-inline:0 .2rem;text-align:start;width:29%}
+tbody th{font:600 1.1rem/1.2 ui-monospace,monospace}
+tbody td{font-size:clamp(1.05rem,3.2vw,1.38rem);font-weight:630;white-space:nowrap}
+tr>:nth-child(2){color:var(--a)}
+tr>:nth-child(3){color:var(--b)}
+.parts{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-block-start:.35rem;max-width:6rem}
+.parts i{height:.34rem;border-radius:.08rem;background:var(--a)}
+.split i:last-child{background:var(--b)}
+h2{font-size:1.17rem;line-height:1.35;color:var(--a);margin:1.35rem 0 .35rem;text-wrap:pretty}
+.note{color:var(--quiet);font-size:.96rem}
+details[open] summary{margin-block-end:.7rem}
+details{border-block-start:1px solid var(--rule);margin-top:1.1rem;color:var(--quiet)}
+summary{padding:.85rem .3rem;cursor:pointer;font-weight:580;color:var(--ink);min-height:3rem}
+.refs{padding:0;margin:1rem 0 0;list-style:none}
+.refs li{display:grid;grid-template-columns:minmax(10rem,1fr) 2fr;gap:.4rem 1rem;align-items:center;margin-block-end:.6rem}
+.refs a{gap:.4rem;padding-inline:.72rem;flex-wrap:wrap}
+.refs q{color:var(--ink);font-family:Georgia,serif;font-size:1.06rem;line-height:1.4}
+@media(max-width:38rem){
+  .refs li{display:flex;align-items:start;flex-direction:column;gap:.3rem;margin-block-end:.9rem}
+}
+.refs bdi{font: .85rem ui-monospace,monospace;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.4rem),1fr));gap:.6rem;margin-top:1.4rem}
+.grid a{font-size:1.05rem;text-align:center;padding:.65rem .45rem;min-height:3.15rem}
+@media(max-width:30rem){
+  .lead,.note{font-size:.95rem}.stamp{gap:.45rem}
+  .stamp .status{margin-inline-start:0}.ask{margin-block:.72rem .88rem}
+  th:first-child{width:21%}thead th{font-size:.845rem}
+  th,td{padding-block:.6rem}header a{padding-inline:.62rem}
+  .key{gap:.4rem}h2{margin-block-start:1rem}
+}
+@media(prefers-contrast:more){:root{--quiet:white;--rule:white}}
+@media(forced-colors:active){.parts{display:none}}
+@media print{
+  :root{--ink:#101410;--quiet:#151515;--a:#123729;--b:#582d12;--rule:#454545}
+  body,figure{background:none}
+  main{padding:0}
+  header a,.parts{display:none}
+  figure,details{break-inside:avoid}
+  h1{font-size:1.8rem}
+}</style></head>
+<body><main><nav id="languages" tabindex="-1" aria-label="Language"><header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><bdi>29</bdi></header>
+<div class="grid"><a lang="en" dir="ltr" href="#en">English</a>
+<a lang="ja" dir="ltr" href="#ja">日本語</a>
+<a lang="es" dir="ltr" href="#es">Español</a>
+<a lang="fa" dir="rtl" href="#fa">فارسی</a>
+<a lang="ar" dir="rtl" href="#ar">العربية</a>
+<a lang="zh-Hans" dir="ltr" href="#zh-Hans">简体中文</a>
+<a lang="zh-Hant" dir="ltr" href="#zh-Hant">繁體中文</a>
+<a lang="ko" dir="ltr" href="#ko">한국어</a>
+<a lang="ru" dir="ltr" href="#ru">Русский</a>
+<a lang="tr" dir="ltr" href="#tr">Türkçe</a>
+<a lang="pt" dir="ltr" href="#pt">Português</a>
+<a lang="fr" dir="ltr" href="#fr">Français</a>
+<a lang="de" dir="ltr" href="#de">Deutsch</a>
+<a lang="it" dir="ltr" href="#it">Italiano</a>
+<a lang="hi" dir="ltr" href="#hi">हिन्दी</a>
+<a lang="ur" dir="rtl" href="#ur">اردو</a>
+<a lang="bn" dir="ltr" href="#bn">বাংলা</a>
+<a lang="id" dir="ltr" href="#id">Bahasa Indonesia</a>
+<a lang="vi" dir="ltr" href="#vi">Tiếng Việt</a>
+<a lang="th" dir="ltr" href="#th">ไทย</a>
+<a lang="fil" dir="ltr" href="#fil">Filipino</a>
+<a lang="uk" dir="ltr" href="#uk">Українська</a>
+<a lang="nl" dir="ltr" href="#nl">Nederlands</a>
+<a lang="pl" dir="ltr" href="#pl">Polski</a>
+<a lang="el" dir="ltr" href="#el">Ελληνικά</a>
+<a lang="he" dir="rtl" href="#he">עברית</a>
+<a lang="ro" dir="ltr" href="#ro">Română</a>
+<a lang="ms" dir="ltr" href="#ms">Bahasa Melayu</a>
+<a lang="sw" dir="ltr" href="#sw">Kiswahili</a></div></nav>
+<article tabindex="-1" lang="ja" dir="ltr" id="ja" aria-labelledby="title-ja">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="言語 · 日本語">日本語 <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">検討中の問い <bdi dir="ltr">05 / 14</bdi><span class="status">翻訳確認中</span></div>
+<h1 id="title-ja">「いいね」の報酬は誰に？</h1>
+<p class="lead">このサイトでは「いいね」は無料です。この例でいうステーキング参加者は、テスト用のCAWの一部を預けた人です。</p>
+<p class="ask">「いいね」1件にテスト用の2,000 CAWがかかるとしたら、投稿者が全額を受け取るべきでしょうか。それともステーキング参加者と分けますか？</p>
+<figure><table aria-describedby="note-ja"><caption><bdi dir="ltr">2,000 tCAW</bdi> · 試算例</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">投稿者</th><th scope="col">ステーキング参加者</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2,000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1,600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>どちらがよいと思いますか？その理由もお聞かせください。</h2><p class="note" id="note-ja">別の配分案も歓迎します。投票や支払いはありません。</p>
+<details><summary>原文を読み比べる</summary><p>本文には投稿者が受け取るとありますが、割合は明記されていません。Aは一つの解釈です。付録にはBの配分が明記されています。ここでは投稿者が今もその名前を所有し、分配対象の参加者がいると仮定します。</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">本文 <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">マニフェスト <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">付録 <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="es" dir="ltr" id="es" aria-labelledby="title-es">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Idioma · Español">Español <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Pregunta abierta <bdi dir="ltr">05 / 14</bdi><span class="status">Traducción en revisión</span></div>
+<h1 id="title-es">¿Quién cobra por un «me gusta»?</h1>
+<p class="lead">Aquí los «me gusta» son gratis. En este ejemplo, quienes participan en el staking apartan una parte de sus CAW de prueba.</p>
+<p class="ask">Si cada «me gusta» costara 2.000 CAW de prueba, ¿debería recibirlos todos el autor o compartirlos con quienes tienen CAW en staking?</p>
+<figure><table aria-describedby="note-es"><caption><bdi dir="ltr">2.000 tCAW</bdi> · Solo un ejemplo</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">Autor</th><th scope="col">Participantes en staking</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2.000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1.600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>¿Qué elegirías y por qué?</h2><p class="note" id="note-es">Basta una pregunta. Aquí no se vota ni se paga.</p>
+<details><summary>Comparar las fuentes</summary><p>El texto principal menciona al autor sin indicar un porcentaje. A es una interpretación posible. El apéndice indica el reparto B. Se supone que el autor conserva el nombre y que hay participantes con derecho al reparto.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Texto principal <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Manifiesto <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Anexo <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="fa" dir="rtl" id="fa" aria-labelledby="title-fa">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="زبان · فارسی">فارسی <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">پرسش باز <bdi dir="ltr">05 / 14</bdi><span class="status">پیش‌نویس ترجمه</span></div>
+<h1 id="title-fa">سهم هر پسند به چه کسی می‌رسد؟</h1>
+<p class="lead">اینجا پسندیدن رایگان است. در این مثال، سپرده‌گذاران کسانی هستند که بخشی از CAW آزمایشی خود را کنار گذاشته‌اند.</p>
+<p class="ask">اگر هر پسند ۲٬۰۰۰ واحد آزمایشی CAW هزینه داشته باشد، همهٔ آن به نویسنده برسد یا بخشی هم به سپرده‌گذاران؟</p>
+<figure><table aria-describedby="note-fa"><caption><bdi dir="ltr">۲٬۰۰۰ tCAW</bdi> · فقط یک نمونه</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">نویسنده</th><th scope="col">سپرده‌گذاران</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">۲٬۰۰۰</bdi></td><td><bdi dir="ltr">۰</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">۱٬۶۰۰</bdi></td><td><bdi dir="ltr">۴۰۰</bdi></td></tr></tbody></table></figure>
+<h2>کدام را انتخاب می‌کنید و چرا؟</h2><p class="note" id="note-fa">یک پرسش کافی است. رأی‌گیری یا پرداختی در کار نیست.</p>
+<details><summary>مقایسهٔ منابع</summary><p>در متن اصلی از نویسنده نام برده شده اما سهم او مشخص نشده است. گزینهٔ A یکی از برداشت‌هاست. پیوست تقسیم گزینهٔ B را مشخص می‌کند. فرض می‌کنیم نویسنده هنوز مالک نام است و افرادی واجد شرایط دریافت سهم هستند.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">متن اصلی <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">بیانیه <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">پیوست <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="ar" dir="rtl" id="ar" aria-labelledby="title-ar">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="اللغة · العربية">العربية <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">سؤال مفتوح <bdi dir="ltr">05 / 14</bdi><span class="status">مسودة ترجمة</span></div>
+<h1 id="title-ar">من يحصل على رسوم الإعجاب؟</h1>
+<p class="lead">الإعجابات هنا مجانية. في هذا المثال، أصحاب الأرصدة المجمّدة هم من خصّصوا جزءًا من رصيد CAW التجريبي لهذا الغرض.</p>
+<p class="ask">لو كلّف الإعجاب ٢٬٠٠٠ وحدة CAW تجريبية، فهل يحصل الكاتب عليها كلها أم يتقاسمها مع من جمّدوا أرصدتهم؟</p>
+<figure><table aria-describedby="note-ar"><caption><bdi dir="ltr">٢٬٠٠٠ tCAW</bdi> · مثال فقط</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">الكاتب</th><th scope="col">أصحاب الأرصدة المجمّدة</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">٢٬٠٠٠</bdi></td><td><bdi dir="ltr">٠</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">١٬٦٠٠</bdi></td><td><bdi dir="ltr">٤٠٠</bdi></td></tr></tbody></table></figure>
+<h2>ماذا تختار ولماذا؟</h2><p class="note" id="note-ar">يكفي سؤال واحد. لا تصويت ولا دفع هنا.</p>
+<details><summary>قارن المصادر</summary><p>يذكر النص الأساسي الكاتب دون تحديد حصته. الخيار A تفسير محتمل. يحدد الملحق التوزيع في الخيار B. نفترض أن الكاتب لا يزال يملك الاسم وأن هناك مشاركين مستحقين لحصة.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">النص الرئيسي <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">البيان <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">الملحق <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="zh-Hans" dir="ltr" id="zh-Hans" aria-labelledby="title-zh-Hans">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="语言 · 简体中文">简体中文 <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">待讨论问题 <bdi dir="ltr">05 / 14</bdi><span class="status">翻译草稿</span></div>
+<h1 id="title-zh-Hans">点赞费该归谁？</h1>
+<p class="lead">在这里点赞是免费的。例子中的质押者是把一部分测试 CAW 拿出来质押的人。</p>
+<p class="ask">如果每次点赞需要 2,000 个测试 CAW，是全部给原作者，还是由作者和质押者分享？</p>
+<figure><table aria-describedby="note-zh-Hans"><caption><bdi dir="ltr">2,000 tCAW</bdi> · 仅为示例</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">原作者</th><th scope="col">质押者</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2,000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1,600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>你会怎么选？为什么？</h2><p class="note" id="note-zh-Hans">讨论一题就够了。这里不投票，也不付款。</p>
+<details><summary>对照原文</summary><p>正文提到作者，但没有写明比例。A 是一种理解。附录明确给出了 B 的分配比例。这里假设作者仍然拥有该用户名，且有人符合分配条件。</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">正文 <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">宣言 <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">附录 <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="zh-Hant" dir="ltr" id="zh-Hant" aria-labelledby="title-zh-Hant">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="語言 · 繁體中文">繁體中文 <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">待討論問題 <bdi dir="ltr">05 / 14</bdi><span class="status">翻譯草稿</span></div>
+<h1 id="title-zh-Hant">按讚費該歸誰？</h1>
+<p class="lead">在這裡按讚是免費的。範例中的質押者是把一部分測試 CAW 拿來質押的人。</p>
+<p class="ask">如果每次按讚需要 2,000 個測試 CAW，是全部給原作者，還是由作者和質押者分享？</p>
+<figure><table aria-describedby="note-zh-Hant"><caption><bdi dir="ltr">2,000 tCAW</bdi> · 僅為範例</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">原作者</th><th scope="col">質押者</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2,000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1,600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>你會怎麼選？為什麼？</h2><p class="note" id="note-zh-Hant">討論一題就夠了。這裡沒有投票，也不用付款。</p>
+<details><summary>對照原文</summary><p>正文提到作者，但沒有寫明比例。A 是一種解讀。附錄明確列出了 B 的分配比例。這裡假設作者仍持有該使用者名稱，且有人符合分配條件。</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">正文 <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">宣言 <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">附錄 <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="ko" dir="ltr" id="ko" aria-labelledby="title-ko">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="언어 · 한국어">한국어 <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">열린 질문 <bdi dir="ltr">05 / 14</bdi><span class="status">번역 초안</span></div>
+<h1 id="title-ko">‘좋아요’ 수수료는 누구에게 돌아갈까요?</h1>
+<p class="lead">여기서 ‘좋아요’는 무료입니다. 이 예시에서 스테이킹 참여자는 테스트용 CAW의 일부를 따로 맡긴 사람입니다.</p>
+<p class="ask">‘좋아요’ 한 번에 테스트용 CAW 2,000개가 든다면 작성자가 전부 받아야 할까요, 스테이킹 참여자와 나눠야 할까요?</p>
+<figure><table aria-describedby="note-ko"><caption><bdi dir="ltr">2,000 tCAW</bdi> · 계산 예시</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">작성자</th><th scope="col">스테이킹 참여자</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2,000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1,600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>어느 쪽을 선택하시겠어요? 이유도 알려주세요.</h2><p class="note" id="note-ko">한 질문만 살펴봐도 좋습니다. 투표나 결제는 없습니다.</p>
+<details><summary>원문 비교</summary><p>본문은 작성자를 언급하지만 비율을 정하지 않습니다. A는 가능한 해석 중 하나입니다. 부록은 B의 배분 비율을 명시합니다. 작성자가 여전히 이름을 보유하고 보상을 받을 자격이 있는 참여자가 있다고 가정합니다.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">본문 <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">선언문 <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">부록 <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="ru" dir="ltr" id="ru" aria-labelledby="title-ru">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Язык · Русский">Русский <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Открытый вопрос <bdi dir="ltr">05 / 14</bdi><span class="status">Черновик перевода</span></div>
+<h1 id="title-ru">Кому достанется плата за лайк?</h1>
+<p class="lead">Здесь лайки бесплатны. В этом примере участники стейкинга откладывают часть своих тестовых CAW.</p>
+<p class="ask">Если лайк стоит 2 000 тестовых CAW, отдать всё автору или поделить с участниками стейкинга?</p>
+<figure><table aria-describedby="note-ru"><caption><bdi dir="ltr">2 000 tCAW</bdi> · Только пример</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">Автор</th><th scope="col">Участники стейкинга</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2 000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1 600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>Что бы вы выбрали и почему?</h2><p class="note" id="note-ru">Достаточно одного вопроса. Голосования и оплаты нет.</p>
+<details><summary>Сравнить источники</summary><p>В основном тексте указан автор, но его доля не уточняется. A — одно из возможных прочтений. В приложении прямо указано распределение B. Допустим, автор по-прежнему владеет именем и есть участники, которым полагается доля.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Основной текст <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Манифест <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Приложение <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="tr" dir="ltr" id="tr" aria-labelledby="title-tr">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Dil · Türkçe">Türkçe <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Açık soru <bdi dir="ltr">05 / 14</bdi><span class="status">Çeviri taslağı</span></div>
+<h1 id="title-tr">Beğeni ücreti kime gitmeli?</h1>
+<p class="lead">Burada beğeniler ücretsizdir. Bu örnekte stake edenler, test CAW bakiyelerinin bir kısmını ayıran kişilerdir.</p>
+<p class="ask">Bir beğeni 2.000 test CAW tutsa, tamamını yazar mı almalı, yoksa tutarı stake edenlerle mi paylaşmalı?</p>
+<figure><table aria-describedby="note-tr"><caption><bdi dir="ltr">2.000 tCAW</bdi> · Yalnızca örnek</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">Yazar</th><th scope="col">Stake edenler</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2.000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1.600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>Hangisini seçerdiniz, neden?</h2><p class="note" id="note-tr">Bir soru yeterli. Burada oylama veya ödeme yok.</p>
+<details><summary>Kaynakları karşılaştır</summary><p>Ana metin yazarı belirtir ama payını belirtmez. A olası bir yorumdur. Ek, B seçeneğindeki dağılımı verir. Yazarın adı hâlâ elinde tuttuğunu ve pay almaya hak kazanan katılımcılar olduğunu varsayıyoruz.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Ana metin <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Manifesto <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Ek <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="pt" dir="ltr" id="pt" aria-labelledby="title-pt">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Idioma · Português">Português <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Questão em aberto <bdi dir="ltr">05 / 14</bdi><span class="status">Tradução provisória</span></div>
+<h1 id="title-pt">Quem recebe por uma curtida?</h1>
+<p class="lead">Aqui as curtidas são gratuitas. Neste exemplo, quem faz staking separa uma parte dos seus CAW de teste.</p>
+<p class="ask">Se uma curtida custasse 2.000 CAW de teste, o autor deveria receber tudo ou dividir com quem faz staking?</p>
+<figure><table aria-describedby="note-pt"><caption><bdi dir="ltr">2.000 tCAW</bdi> · Apenas um exemplo</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">Autor</th><th scope="col">Quem faz staking</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2.000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1.600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>O que você escolheria e por quê?</h2><p class="note" id="note-pt">Uma pergunta basta. Aqui não há votação nem pagamento.</p>
+<details><summary>Comparar as fontes</summary><p>O texto principal menciona o autor sem definir a porcentagem. A é uma interpretação possível. O apêndice especifica a divisão em B. Supomos que o autor ainda seja dono do nome e que haja participantes com direito a uma parte.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Texto principal <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Manifesto <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Apêndice <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="fr" dir="ltr" id="fr" aria-labelledby="title-fr">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Langue · Français">Français <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Question ouverte <bdi dir="ltr">05 / 14</bdi><span class="status">Traduction provisoire</span></div>
+<h1 id="title-fr">À qui revient le prix d’un « J’aime » ?</h1>
+<p class="lead">Ici, les « J’aime » sont gratuits. Dans cet exemple, les participants au staking mettent de côté une partie de leurs CAW de test.</p>
+<p class="ask">Si un « J’aime » coûtait 2 000 CAW de test, l’auteur devrait-il tout recevoir ou partager avec les participants au staking ?</p>
+<figure><table aria-describedby="note-fr"><caption><bdi dir="ltr">2 000 tCAW</bdi> · Exemple uniquement</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">Auteur</th><th scope="col">Participants au staking</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2 000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1 600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>Que choisiriez-vous et pourquoi ?</h2><p class="note" id="note-fr">Une question suffit. Aucun vote ni paiement ici.</p>
+<details><summary>Comparer les sources</summary><p>Le texte principal nomme l’auteur sans fixer sa part. A est une interprétation possible. L’annexe précise la répartition B. On suppose que l’auteur possède toujours le nom et que des participants ont droit à une part.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Texte principal <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Manifeste <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Annexe <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="de" dir="ltr" id="de" aria-labelledby="title-de">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Sprache · Deutsch">Deutsch <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Offene Frage <bdi dir="ltr">05 / 14</bdi><span class="status">Übersetzungsentwurf</span></div>
+<h1 id="title-de">Wer verdient an einem Like?</h1>
+<p class="lead">Likes sind hier kostenlos. In diesem Beispiel legen Staker einen Teil ihrer Test-CAW beiseite.</p>
+<p class="ask">Wenn ein Like 2.000 Test-CAW kostet, soll der ganze Betrag an den Verfasser gehen oder mit den Stakern geteilt werden?</p>
+<figure><table aria-describedby="note-de"><caption><bdi dir="ltr">2.000 tCAW</bdi> · Nur ein Beispiel</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">Verfasser</th><th scope="col">Staker</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2.000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1.600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>Wie würdest du entscheiden und warum?</h2><p class="note" id="note-de">Eine Frage reicht. Hier gibt es keine Abstimmung oder Zahlung.</p>
+<details><summary>Quellen vergleichen</summary><p>Der Haupttext nennt den Autor, ohne seinen Anteil festzulegen. A ist eine mögliche Lesart. Der Anhang nennt die Aufteilung B. Wir nehmen an, dass der Name weiterhin dem Autor gehört und es berechtigte Teilnehmer gibt.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Haupttext <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Manifest <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Anhang <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="it" dir="ltr" id="it" aria-labelledby="title-it">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Lingua · Italiano">Italiano <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Questione aperta <bdi dir="ltr">05 / 14</bdi><span class="status">Bozza di traduzione</span></div>
+<h1 id="title-it">A chi va il costo di un «Mi piace»?</h1>
+<p class="lead">Qui i «Mi piace» sono gratuiti. In questo esempio, chi fa staking mette da parte una quota dei propri CAW di prova.</p>
+<p class="ask">Se un «Mi piace» costasse 2.000 CAW di prova, l’autore dovrebbe ricevere tutto o dividere la somma con chi fa staking?</p>
+<figure><table aria-describedby="note-it"><caption><bdi dir="ltr">2.000 tCAW</bdi> · Solo un esempio</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">Autore</th><th scope="col">Chi fa staking</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2.000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1.600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>Cosa sceglieresti e perché?</h2><p class="note" id="note-it">Basta una domanda. Qui non si vota né si paga.</p>
+<details><summary>Confronta le fonti</summary><p>Il testo principale cita l’autore senza indicarne la quota. A è una possibile lettura. L’appendice specifica la ripartizione B. Si suppone che l’autore possieda ancora il nome e che ci siano partecipanti aventi diritto.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Testo principale <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Manifesto <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Appendice <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="hi" dir="ltr" id="hi" aria-labelledby="title-hi">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="भाषा · हिन्दी">हिन्दी <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">खुला सवाल <bdi dir="ltr">05 / 14</bdi><span class="status">अनुवाद का मसौदा</span></div>
+<h1 id="title-hi">लाइक की रकम किसे मिले?</h1>
+<p class="lead">यहाँ लाइक मुफ़्त हैं। इस उदाहरण में स्टेक करने वाले वे लोग हैं जिन्होंने अपने कुछ टेस्ट CAW अलग रखे हैं।</p>
+<p class="ask">अगर एक लाइक की कीमत 2,000 टेस्ट CAW हो, तो पूरी रकम लेखक को मिले या स्टेक करने वालों को भी हिस्सा मिले?</p>
+<figure><table aria-describedby="note-hi"><caption><bdi dir="ltr">2,000 tCAW</bdi> · केवल उदाहरण</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">लेखक</th><th scope="col">स्टेक करने वाले</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2,000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1,600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>आप क्या चुनेंगे और क्यों?</h2><p class="note" id="note-hi">एक सवाल ही काफ़ी है। यहाँ कोई मतदान या भुगतान नहीं होता।</p>
+<details><summary>स्रोतों की तुलना करें</summary><p>मुख्य पाठ में लेखक का ज़िक्र है, लेकिन हिस्सा तय नहीं है। A एक संभावित व्याख्या है। परिशिष्ट में B का बँटवारा दिया गया है। मान लें कि नाम अब भी लेखक के पास है और कुछ लोग हिस्सा पाने के पात्र हैं।</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">मुख्य पाठ <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">घोषणापत्र <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">परिशिष्ट <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="ur" dir="rtl" id="ur" aria-labelledby="title-ur">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="زبان · اردو">اردو <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">کھلا سوال <bdi dir="ltr">05 / 14</bdi><span class="status">ترجمے کا مسودہ</span></div>
+<h1 id="title-ur">لائک کی رقم کس کو ملے؟</h1>
+<p class="lead">یہاں لائک مفت ہے۔ اس مثال میں اسٹیک کرنے والے وہ لوگ ہیں جنہوں نے اپنے کچھ ٹیسٹ CAW الگ رکھے ہیں۔</p>
+<p class="ask">اگر ایک لائک کی قیمت 2,000 ٹیسٹ CAW ہو تو پوری رقم مصنف کو ملے یا اسٹیک کرنے والوں کو بھی حصہ ملے؟</p>
+<figure><table aria-describedby="note-ur"><caption><bdi dir="ltr">2,000 tCAW</bdi> · صرف مثال</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">مصنف</th><th scope="col">اسٹیک کرنے والے</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2,000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1,600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>آپ کیا منتخب کریں گے اور کیوں؟</h2><p class="note" id="note-ur">ایک سوال کافی ہے۔ یہاں ووٹ یا ادائیگی نہیں ہوتی۔</p>
+<details><summary>اصل عبارتوں کا موازنہ</summary><p>اصل متن میں مصنف کا ذکر ہے لیکن حصہ مقرر نہیں کیا گیا۔ A ایک ممکنہ تشریح ہے۔ ضمیمے میں B کی تقسیم دی گئی ہے۔ فرض کریں کہ نام اب بھی مصنف کے پاس ہے اور کچھ شرکا حصہ لینے کے اہل ہیں۔</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">اصل متن <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">منشور <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">ضمیمہ <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="bn" dir="ltr" id="bn" aria-labelledby="title-bn">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="ভাষা · বাংলা">বাংলা <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">খোলা প্রশ্ন <bdi dir="ltr">05 / 14</bdi><span class="status">অনুবাদের খসড়া</span></div>
+<h1 id="title-bn">লাইকের মূল্য কে পাবেন?</h1>
+<p class="lead">এখানে লাইক দিতে খরচ নেই। এই উদাহরণে যাঁরা স্টেক করেন তাঁরা নিজেদের পরীক্ষামূলক CAW থেকে কিছু অংশ আলাদা করে রাখেন।</p>
+<p class="ask">একটি লাইকের দাম ২,০০০ পরীক্ষামূলক CAW হলে লেখক কি সবটা পাবেন, নাকি যাঁরা স্টেক করেন তাঁরাও ভাগ পাবেন?</p>
+<figure><table aria-describedby="note-bn"><caption><bdi dir="ltr">২,০০০ tCAW</bdi> · কেবল উদাহরণ</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">লেখক</th><th scope="col">যাঁরা স্টেক করেন</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">২,০০০</bdi></td><td><bdi dir="ltr">০</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">১,৬০০</bdi></td><td><bdi dir="ltr">৪০০</bdi></td></tr></tbody></table></figure>
+<h2>আপনি কী বেছে নেবেন এবং কেন?</h2><p class="note" id="note-bn">একটি প্রশ্নই যথেষ্ট। এখানে ভোট বা লেনদেন হয় না।</p>
+<details><summary>মূল পাঠ মিলিয়ে দেখুন</summary><p>মূল লেখায় লেখকের কথা থাকলেও তাঁর ভাগ নির্দিষ্ট করা নেই। A একটি সম্ভাব্য ব্যাখ্যা। পরিশিষ্টে B-এর বণ্টন দেওয়া আছে। ধরে নিচ্ছি নামটি এখনও লেখকের এবং কিছু অংশগ্রহণকারী ভাগ পাওয়ার যোগ্য।</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">মূল পাঠ <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">ইশতেহার <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">পরিশিষ্ট <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="id" dir="ltr" id="id" aria-labelledby="title-id">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Bahasa · Bahasa Indonesia">Bahasa Indonesia <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Pertanyaan terbuka <bdi dir="ltr">05 / 14</bdi><span class="status">Draf terjemahan</span></div>
+<h1 id="title-id">Siapa yang menerima biaya suka?</h1>
+<p class="lead">Di sini, memberi tanda suka itu gratis. Dalam contoh ini, peserta staking menyisihkan sebagian CAW uji coba mereka.</p>
+<p class="ask">Jika satu suka bernilai 2.000 CAW uji coba, apakah penulis menerima semuanya atau berbagi dengan peserta staking?</p>
+<figure><table aria-describedby="note-id"><caption><bdi dir="ltr">2.000 tCAW</bdi> · Hanya contoh</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">Penulis</th><th scope="col">Peserta staking</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2.000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1.600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>Apa pilihan Anda dan mengapa?</h2><p class="note" id="note-id">Satu pertanyaan saja cukup. Tidak ada pemungutan suara atau pembayaran.</p>
+<details><summary>Bandingkan sumber</summary><p>Naskah utama menyebut penulis tanpa menentukan bagiannya. A adalah salah satu penafsiran. Lampiran menetapkan pembagian B. Anggap penulis masih memiliki nama tersebut dan ada peserta yang berhak mendapat bagian.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Teks utama <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Manifesto <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Lampiran <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="vi" dir="ltr" id="vi" aria-labelledby="title-vi">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Ngôn ngữ · Tiếng Việt">Tiếng Việt <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Câu hỏi mở <bdi dir="ltr">05 / 14</bdi><span class="status">Bản dịch nháp</span></div>
+<h1 id="title-vi">Ai nhận phí lượt thích?</h1>
+<p class="lead">Ở đây, lượt thích hoàn toàn miễn phí. Trong ví dụ này, người tham gia staking dành riêng một phần CAW thử nghiệm của mình.</p>
+<p class="ask">Nếu mỗi lượt thích tốn 2.000 CAW thử nghiệm, tác giả nên nhận hết hay chia cho người tham gia staking?</p>
+<figure><table aria-describedby="note-vi"><caption><bdi dir="ltr">2.000 tCAW</bdi> · Chỉ là ví dụ</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">Tác giả</th><th scope="col">Người staking</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2.000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1.600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>Bạn chọn cách nào và tại sao?</h2><p class="note" id="note-vi">Một câu hỏi là đủ. Ở đây không bỏ phiếu hay thanh toán.</p>
+<details><summary>Đối chiếu nguồn</summary><p>Văn bản chính nêu tác giả nhưng không ấn định tỷ lệ. A là một cách hiểu. Phụ lục nêu rõ cách chia B. Giả sử tác giả vẫn sở hữu tên và có người đủ điều kiện nhận phần chia.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Nội dung chính <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Tuyên ngôn <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Phụ lục <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="th" dir="ltr" id="th" aria-labelledby="title-th">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="ภาษา · ไทย">ไทย <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">คำถามที่ยังเปิดอยู่ <bdi dir="ltr">05 / 14</bdi><span class="status">คำแปลฉบับร่าง</span></div>
+<h1 id="title-th">ใครควรได้รับค่ากดถูกใจ?</h1>
+<p class="lead">กดถูกใจที่นี่ได้ฟรี ในตัวอย่างนี้ผู้ที่สเตกคือคนที่กัน CAW ทดสอบส่วนหนึ่งไว้</p>
+<p class="ask">ถ้าการกดถูกใจหนึ่งครั้งมีค่าใช้จ่าย 2,000 CAW ทดสอบ ผู้เขียนควรได้ทั้งหมดหรือแบ่งให้ผู้ที่สเตกด้วย?</p>
+<figure><table aria-describedby="note-th"><caption><bdi dir="ltr">2,000 tCAW</bdi> · ตัวอย่างเท่านั้น</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">ผู้เขียน</th><th scope="col">ผู้ที่สเตก</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2,000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1,600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>คุณจะเลือกแบบไหน เพราะอะไร?</h2><p class="note" id="note-th">ตอบเพียงข้อเดียวก็ได้ ไม่มีการโหวตหรือชำระเงิน</p>
+<details><summary>เปรียบเทียบต้นฉบับ</summary><p>เนื้อหาหลักระบุผู้เขียนแต่ไม่ได้กำหนดสัดส่วน ข้อ A เป็นการตีความแบบหนึ่ง ส่วนภาคผนวกระบุการแบ่งแบบ B ในที่นี้สมมติว่าผู้เขียนยังเป็นเจ้าของชื่อและมีผู้มีสิทธิ์รับส่วนแบ่ง</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">เนื้อหาหลัก <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">แถลงการณ์ <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">ภาคผนวก <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="fil" dir="ltr" id="fil" aria-labelledby="title-fil">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Wika · Filipino">Filipino <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Bukas na tanong <bdi dir="ltr">05 / 14</bdi><span class="status">Burador ng salin</span></div>
+<h1 id="title-fil">Kanino mapupunta ang bayad sa like?</h1>
+<p class="lead">Libre ang pag-like rito. Sa halimbawang ito, ang mga nag-stake ay naglaan ng bahagi ng kanilang test CAW.</p>
+<p class="ask">Kung 2,000 test CAW ang isang like, dapat bang makuha ng may-akda ang lahat o may bahagi rin ang mga nag-stake?</p>
+<figure><table aria-describedby="note-fil"><caption><bdi dir="ltr">2,000 tCAW</bdi> · Halimbawa lang</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">May-akda</th><th scope="col">Mga nag-stake</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2,000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1,600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>Ano ang pipiliin mo at bakit?</h2><p class="note" id="note-fil">Sapat na ang isang tanong. Walang botohan o bayad dito.</p>
+<details><summary>Ihambing ang mga sanggunian</summary><p>Binanggit sa pangunahing teksto ang may-akda pero walang tinukoy na bahagi. Isang posibleng pagbasa ang A. Nasa apendise ang hatian sa B. Ipagpalagay na hawak pa ng may-akda ang pangalan at may mga kalahok na karapat-dapat sa bahagi.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Pangunahing teksto <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Manipesto <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Apendise <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="uk" dir="ltr" id="uk" aria-labelledby="title-uk">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Мова · Українська">Українська <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Відкрите питання <bdi dir="ltr">05 / 14</bdi><span class="status">Чернетка перекладу</span></div>
+<h1 id="title-uk">Хто отримає плату за вподобання?</h1>
+<p class="lead">Тут вподобання безкоштовні. У цьому прикладі учасники стейкінгу відкладають частину своїх тестових CAW.</p>
+<p class="ask">Якщо вподобання коштує 2 000 тестових CAW, чи варто віддати все автору або поділити з учасниками стейкінгу?</p>
+<figure><table aria-describedby="note-uk"><caption><bdi dir="ltr">2 000 tCAW</bdi> · Лише приклад</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">Автор</th><th scope="col">Учасники стейкінгу</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2 000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1 600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>Що б ви обрали та чому?</h2><p class="note" id="note-uk">Достатньо одного питання. Тут немає голосування чи оплати.</p>
+<details><summary>Порівняти джерела</summary><p>В основному тексті названо автора, але його частку не визначено. A — одне з можливих тлумачень. У додатку вказано розподіл B. Припустімо, що автор досі володіє ім’ям і є учасники, які мають право на частку.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Основний текст <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Маніфест <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Додаток <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="nl" dir="ltr" id="nl" aria-labelledby="title-nl">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Taal · Nederlands">Nederlands <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Open vraag <bdi dir="ltr">05 / 14</bdi><span class="status">Voorlopige vertaling</span></div>
+<h1 id="title-nl">Wie verdient aan een like?</h1>
+<p class="lead">Likes zijn hier gratis. In dit voorbeeld zetten stakers een deel van hun test-CAW opzij.</p>
+<p class="ask">Als een like 2.000 test-CAW kost, krijgt de schrijver dan alles of delen de stakers mee?</p>
+<figure><table aria-describedby="note-nl"><caption><bdi dir="ltr">2.000 tCAW</bdi> · Alleen een voorbeeld</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">Schrijver</th><th scope="col">Stakers</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2.000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1.600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>Wat zou je kiezen en waarom?</h2><p class="note" id="note-nl">Eén vraag is genoeg. Hier stem of betaal je niet.</p>
+<details><summary>Bronnen vergelijken</summary><p>De hoofdtekst noemt de schrijver zonder een aandeel vast te leggen. A is een mogelijke lezing. De bijlage geeft de verdeling van B. We gaan ervan uit dat de naam nog van de schrijver is en dat er deelnemers recht hebben op een deel.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Hoofdtekst <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Manifest <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Bijlage <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="pl" dir="ltr" id="pl" aria-labelledby="title-pl">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Język · Polski">Polski <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Pytanie otwarte <bdi dir="ltr">05 / 14</bdi><span class="status">Wstępne tłumaczenie</span></div>
+<h1 id="title-pl">Kto zarabia na polubieniu?</h1>
+<p class="lead">Tutaj polubienia są bezpłatne. W tym przykładzie stakujący odkładają część swoich testowych CAW.</p>
+<p class="ask">Jeśli polubienie kosztuje 2 000 testowych CAW, czy całość powinna trafić do autora, czy część do osób stakujących?</p>
+<figure><table aria-describedby="note-pl"><caption><bdi dir="ltr">2 000 tCAW</bdi> · Tylko przykład</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">Autor</th><th scope="col">Stakujący</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2 000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1 600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>Co wybierasz i dlaczego?</h2><p class="note" id="note-pl">Wystarczy jedno pytanie. Nie ma tu głosowania ani płatności.</p>
+<details><summary>Porównaj źródła</summary><p>Tekst główny wskazuje autora, ale nie określa jego udziału. A to jedna z interpretacji. Dodatek podaje podział B. Zakładamy, że autor nadal ma nazwę i są uczestnicy uprawnieni do udziału.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Tekst główny <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Manifest <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Dodatek <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="el" dir="ltr" id="el" aria-labelledby="title-el">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Γλώσσα · Ελληνικά">Ελληνικά <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Ανοιχτό ερώτημα <bdi dir="ltr">05 / 14</bdi><span class="status">Προσχέδιο μετάφρασης</span></div>
+<h1 id="title-el">Ποιος κερδίζει από ένα «μου αρέσει»;</h1>
+<p class="lead">Εδώ τα «μου αρέσει» είναι δωρεάν. Σε αυτό το παράδειγμα, όσοι κάνουν staking κρατούν στην άκρη μέρος των δοκιμαστικών τους CAW.</p>
+<p class="ask">Αν ένα «μου αρέσει» κόστιζε 2.000 δοκιμαστικά CAW, θα έπρεπε να τα πάρει όλα ο συντάκτης ή να τα μοιραστεί με όσους κάνουν staking;</p>
+<figure><table aria-describedby="note-el"><caption><bdi dir="ltr">2.000 tCAW</bdi> · Μόνο παράδειγμα</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">Συντάκτης</th><th scope="col">Όσοι κάνουν staking</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2.000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1.600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>Τι θα επιλέγατε και γιατί;</h2><p class="note" id="note-el">Αρκεί μία ερώτηση. Εδώ δεν γίνεται ψηφοφορία ή πληρωμή.</p>
+<details><summary>Σύγκριση πηγών</summary><p>Το κυρίως κείμενο αναφέρει τον συντάκτη χωρίς να ορίζει ποσοστό. Το A είναι μια πιθανή ερμηνεία. Το παράρτημα δίνει την κατανομή B. Υποθέτουμε ότι ο συντάκτης κατέχει ακόμη το όνομα και υπάρχουν δικαιούχοι μεριδίου.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Κύριο κείμενο <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Μανιφέστο <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Παράρτημα <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="he" dir="rtl" id="he" aria-labelledby="title-he">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="שפה · עברית">עברית <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">שאלה פתוחה <bdi dir="ltr">05 / 14</bdi><span class="status">טיוטת תרגום</span></div>
+<h1 id="title-he">מי מקבל את התשלום על לייק?</h1>
+<p class="lead">הלייקים כאן בחינם. בדוגמה הזו, משתתפי סטייקינג מקצים לשם כך חלק ממטבעות ה־CAW שלהם לניסוי.</p>
+<p class="ask">אם לייק יעלה 2,000 מטבעות CAW לניסוי, האם כל הסכום יגיע לכותב או שחלקו יגיע למשתתפים בסטייקינג?</p>
+<figure><table aria-describedby="note-he"><caption><bdi dir="ltr">2,000 tCAW</bdi> · דוגמה בלבד</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">הכותב</th><th scope="col">משתתפי סטייקינג</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2,000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1,600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>במה הייתם בוחרים ולמה?</h2><p class="note" id="note-he">די בשאלה אחת. אין כאן הצבעה או תשלום.</p>
+<details><summary>השוואת המקורות</summary><p>הטקסט הראשי מזכיר את הכותב בלי לקבוע את חלקו. אפשרות A היא פרשנות אחת. בנספח מצוינת החלוקה שבאפשרות B. נניח שהשם עדיין שייך לכותב ויש משתתפים שזכאים לחלק.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">גוף הטקסט <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">מניפסט <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">נספח <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="ro" dir="ltr" id="ro" aria-labelledby="title-ro">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Limbă · Română">Română <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Întrebare deschisă <bdi dir="ltr">05 / 14</bdi><span class="status">Traducere provizorie</span></div>
+<h1 id="title-ro">Cine câștigă dintr-o apreciere?</h1>
+<p class="lead">Aici aprecierile sunt gratuite. În acest exemplu, participanții la staking pun deoparte o parte din CAW de test.</p>
+<p class="ask">Dacă o apreciere ar costa 2.000 CAW de test, ar trebui autorul să primească tot sau să împartă suma cu cei care fac staking?</p>
+<figure><table aria-describedby="note-ro"><caption><bdi dir="ltr">2.000 tCAW</bdi> · Doar un exemplu</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">Autor</th><th scope="col">Participanți la staking</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2.000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1.600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>Ce ai alege și de ce?</h2><p class="note" id="note-ro">Ajunge o întrebare. Aici nu se votează și nu se plătește.</p>
+<details><summary>Compară sursele</summary><p>Textul principal menționează autorul fără a preciza cota sa. A este o interpretare posibilă. Anexa precizează împărțirea B. Presupunem că autorul încă deține numele și există participanți îndreptățiți la o parte.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Text principal <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Manifest <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Anexă <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="ms" dir="ltr" id="ms" aria-labelledby="title-ms">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Bahasa · Bahasa Melayu">Bahasa Melayu <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Soalan terbuka <bdi dir="ltr">05 / 14</bdi><span class="status">Draf terjemahan</span></div>
+<h1 id="title-ms">Siapa menerima bayaran tanda suka?</h1>
+<p class="lead">Tanda suka di sini percuma. Dalam contoh ini, peserta staking mengetepikan sebahagian daripada CAW ujian mereka.</p>
+<p class="ask">Jika satu tanda suka berharga 2,000 CAW ujian, patutkah penulis menerima semuanya atau berkongsi dengan peserta staking?</p>
+<figure><table aria-describedby="note-ms"><caption><bdi dir="ltr">2,000 tCAW</bdi> · Contoh sahaja</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">Penulis</th><th scope="col">Peserta staking</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2,000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1,600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>Apa pilihan anda dan mengapa?</h2><p class="note" id="note-ms">Satu soalan sudah cukup. Tiada undian atau bayaran di sini.</p>
+<details><summary>Bandingkan sumber</summary><p>Teks utama menyebut penulis tanpa menetapkan bahagiannya. A ialah satu tafsiran yang mungkin. Lampiran menyatakan pembahagian B. Andaikan penulis masih memiliki nama tersebut dan ada peserta yang layak menerima bahagian.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Teks utama <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Manifesto <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Lampiran <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="sw" dir="ltr" id="sw" aria-labelledby="title-sw">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Lugha · Kiswahili">Kiswahili <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Swali la wazi <bdi dir="ltr">05 / 14</bdi><span class="status">Rasimu ya tafsiri</span></div>
+<h1 id="title-sw">Nani analipwa mtu akibofya «napenda»?</h1>
+<p class="lead">Kubofya «napenda» hapa ni bure. Katika mfano huu, wanaoweka CAW kwenye staking hutenga sehemu ya CAW zao za majaribio.</p>
+<p class="ask">Ikiwa kubofya «napenda» kungegharimu CAW 2,000 za majaribio, je, mwandishi apate zote au agawane na walioweka CAW kwenye staking?</p>
+<figure><table aria-describedby="note-sw"><caption><bdi dir="ltr">2,000 tCAW</bdi> · Mfano tu</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">Mwandishi</th><th scope="col">Wanaoweka CAW</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2,000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1,600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>Ungechagua nini na kwa nini?</h2><p class="note" id="note-sw">Swali moja linatosha. Hakuna kura wala malipo hapa.</p>
+<details><summary>Linganisha vyanzo</summary><p>Maandishi makuu yanamtaja mwandishi bila kubainisha sehemu yake. A ni tafsiri moja inayowezekana. Kiambatisho kinabainisha mgawanyo wa B. Tunachukulia kuwa mwandishi bado anamiliki jina na kuna washiriki wanaostahili kupata sehemu.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Matini kuu <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Ilani <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Kiambatisho <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+<article tabindex="-1" lang="en" dir="ltr" id="en" aria-labelledby="title-en">
+<header><span class="key" dir="ltr"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><path d="M18 26 9.7 17.5C5.8 12.5 12.4 6.2 18 12.2 23.6 6.2 30.2 12.5 26.3 17.5ZM18 22l-4-4M18 4v3M18 29v3M4 18h2M30 18h2"/></svg>Community.CAW</span><a href="#languages" aria-label="Language · English">English <span aria-hidden="true">⌄</span></a></header>
+<div class="stamp">Open question <bdi dir="ltr">05 / 14</bdi></div>
+<h1 id="title-en">Who earns a like?</h1>
+<p class="lead">Likes in the public Journal are free. In this example, stakers are people who set aside some of their test CAW.</p>
+<p class="ask">If a like cost 2,000 test CAW, should the writer get it all or share it with stakers?</p>
+<figure><table aria-describedby="note-en"><caption><bdi dir="ltr">2,000 tCAW</bdi> · Example only</caption>
+<thead><tr><th scope="col"><bdi dir="ltr">A / B</bdi></th><th scope="col">Writer</th><th scope="col">Stakers</th></tr></thead>
+<tbody><tr><th scope="row"><bdi dir="ltr">A</bdi><span aria-hidden="true" class="parts"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">2,000</bdi></td><td><bdi dir="ltr">0</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">B</bdi><span aria-hidden="true" class="parts split"><i></i><i></i><i></i><i></i><i></i></span></th><td><bdi dir="ltr">1,600</bdi></td><td><bdi dir="ltr">400</bdi></td></tr></tbody></table></figure>
+<h2>What would you choose and why?</h2><p class="note" id="note-en">You can propose a different split too. There is no vote or payment.</p>
+<details><summary>Compare the sources</summary><p>The main text names the writer without specifying a share. A is one possible reading. The appendix gives the split in B. Assume the writer still holds the name and some stakers qualify.</p>
+<ul class="refs"><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L54-L55">Main text <bdi dir="ltr">L54–55</bdi></a><q lang="en" dir="ltr">directly sent to the OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L118">Manifesto <bdi dir="ltr">L118</bdi></a><q lang="en" dir="ltr">sent to OP</q></li><li><a rel="noreferrer noopener" href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/4cf410c87dbffa1def5233d2b76cca84082c0922/sources/primary/manifesto-pinned.md?plain=1#L139">Appendix <bdi dir="ltr">L139</bdi></a><q lang="en" dir="ltr">paid 80/20 to account and stakepool</q></li></ul></details>
+</article>
+</main></body></html>

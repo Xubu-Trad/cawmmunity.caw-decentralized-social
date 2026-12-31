@@ -1,0 +1,205 @@
+{
+  "en": {
+    "name": "English",
+    "dir": "ltr",
+    "language": "Language",
+    "status": "Source language",
+    "basis": "The main text names the writer without specifying a share. A is one possible reading. The appendix gives the split in B. Assume the writer still holds the name and some stakers qualify."
+  },
+  "fa": {
+    "name": "فارسی",
+    "dir": "rtl",
+    "language": "زبان",
+    "status": "پیش‌نویس ترجمه",
+    "basis": "در متن اصلی از نویسنده نام برده شده اما سهم او مشخص نشده است. گزینهٔ A یکی از برداشت‌هاست. پیوست تقسیم گزینهٔ B را مشخص می‌کند. فرض می‌کنیم نویسنده هنوز مالک نام است و افرادی واجد شرایط دریافت سهم هستند."
+  },
+  "es": {
+    "name": "Español",
+    "dir": "ltr",
+    "language": "Idioma",
+    "status": "Traducción en revisión",
+    "basis": "El texto principal menciona al autor sin indicar un porcentaje. A es una interpretación posible. El apéndice indica el reparto B. Se supone que el autor conserva el nombre y que hay participantes con derecho al reparto."
+  },
+  "ja": {
+    "name": "日本語",
+    "dir": "ltr",
+    "language": "言語",
+    "status": "翻訳確認中",
+    "basis": "本文には投稿者が受け取るとありますが、割合は明記されていません。Aは一つの解釈です。付録にはBの配分が明記されています。ここでは投稿者が今もその名前を所有し、分配対象の参加者がいると仮定します。"
+  },
+  "ar": {
+    "name": "العربية",
+    "dir": "rtl",
+    "language": "اللغة",
+    "status": "مسودة ترجمة",
+    "basis": "يذكر النص الأساسي الكاتب دون تحديد حصته. الخيار A تفسير محتمل. يحدد الملحق التوزيع في الخيار B. نفترض أن الكاتب لا يزال يملك الاسم وأن هناك مشاركين مستحقين لحصة."
+  },
+  "zh-Hans": {
+    "name": "简体中文",
+    "dir": "ltr",
+    "language": "语言",
+    "status": "翻译草稿",
+    "basis": "正文提到作者，但没有写明比例。A 是一种理解。附录明确给出了 B 的分配比例。这里假设作者仍然拥有该用户名，且有人符合分配条件。"
+  },
+  "zh-Hant": {
+    "name": "繁體中文",
+    "dir": "ltr",
+    "language": "語言",
+    "status": "翻譯草稿",
+    "basis": "正文提到作者，但沒有寫明比例。A 是一種解讀。附錄明確列出了 B 的分配比例。這裡假設作者仍持有該使用者名稱，且有人符合分配條件。"
+  },
+  "ko": {
+    "name": "한국어",
+    "dir": "ltr",
+    "language": "언어",
+    "status": "번역 초안",
+    "basis": "본문은 작성자를 언급하지만 비율을 정하지 않습니다. A는 가능한 해석 중 하나입니다. 부록은 B의 배분 비율을 명시합니다. 작성자가 여전히 이름을 보유하고 보상을 받을 자격이 있는 참여자가 있다고 가정합니다."
+  },
+  "ru": {
+    "name": "Русский",
+    "dir": "ltr",
+    "language": "Язык",
+    "status": "Черновик перевода",
+    "basis": "В основном тексте указан автор, но его доля не уточняется. A — одно из возможных прочтений. В приложении прямо указано распределение B. Допустим, автор по-прежнему владеет именем и есть участники, которым полагается доля."
+  },
+  "tr": {
+    "name": "Türkçe",
+    "dir": "ltr",
+    "language": "Dil",
+    "status": "Çeviri taslağı",
+    "basis": "Ana metin yazarı belirtir ama payını belirtmez. A olası bir yorumdur. Ek, B seçeneğindeki dağılımı verir. Yazarın adı hâlâ elinde tuttuğunu ve pay almaya hak kazanan katılımcılar olduğunu varsayıyoruz."
+  },
+  "pt": {
+    "name": "Português",
+    "dir": "ltr",
+    "language": "Idioma",
+    "status": "Tradução provisória",
+    "basis": "O texto principal menciona o autor sem definir a porcentagem. A é uma interpretação possível. O apêndice especifica a divisão em B. Supomos que o autor ainda seja dono do nome e que haja participantes com direito a uma parte."
+  },
+  "fr": {
+    "name": "Français",
+    "dir": "ltr",
+    "language": "Langue",
+    "status": "Traduction provisoire",
+    "basis": "Le texte principal nomme l’auteur sans fixer sa part. A est une interprétation possible. L’annexe précise la répartition B. On suppose que l’auteur possède toujours le nom et que des participants ont droit à une part."
+  },
+  "de": {
+    "name": "Deutsch",
+    "dir": "ltr",
+    "language": "Sprache",
+    "status": "Übersetzungsentwurf",
+    "basis": "Der Haupttext nennt den Autor, ohne seinen Anteil festzulegen. A ist eine mögliche Lesart. Der Anhang nennt die Aufteilung B. Wir nehmen an, dass der Name weiterhin dem Autor gehört und es berechtigte Teilnehmer gibt."
+  },
+  "it": {
+    "name": "Italiano",
+    "dir": "ltr",
+    "language": "Lingua",
+    "status": "Bozza di traduzione",
+    "basis": "Il testo principale cita l’autore senza indicarne la quota. A è una possibile lettura. L’appendice specifica la ripartizione B. Si suppone che l’autore possieda ancora il nome e che ci siano partecipanti aventi diritto."
+  },
+  "hi": {
+    "name": "हिन्दी",
+    "dir": "ltr",
+    "language": "भाषा",
+    "status": "अनुवाद का मसौदा",
+    "basis": "मुख्य पाठ में लेखक का ज़िक्र है, लेकिन हिस्सा तय नहीं है। A एक संभावित व्याख्या है। परिशिष्ट में B का बँटवारा दिया गया है। मान लें कि नाम अब भी लेखक के पास है और कुछ लोग हिस्सा पाने के पात्र हैं।"
+  },
+  "ur": {
+    "name": "اردو",
+    "dir": "rtl",
+    "language": "زبان",
+    "status": "ترجمے کا مسودہ",
+    "basis": "اصل متن میں مصنف کا ذکر ہے لیکن حصہ مقرر نہیں کیا گیا۔ A ایک ممکنہ تشریح ہے۔ ضمیمے میں B کی تقسیم دی گئی ہے۔ فرض کریں کہ نام اب بھی مصنف کے پاس ہے اور کچھ شرکا حصہ لینے کے اہل ہیں۔"
+  },
+  "bn": {
+    "name": "বাংলা",
+    "dir": "ltr",
+    "language": "ভাষা",
+    "status": "অনুবাদের খসড়া",
+    "basis": "মূল লেখায় লেখকের কথা থাকলেও তাঁর ভাগ নির্দিষ্ট করা নেই। A একটি সম্ভাব্য ব্যাখ্যা। পরিশিষ্টে B-এর বণ্টন দেওয়া আছে। ধরে নিচ্ছি নামটি এখনও লেখকের এবং কিছু অংশগ্রহণকারী ভাগ পাওয়ার যোগ্য।"
+  },
+  "id": {
+    "name": "Bahasa Indonesia",
+    "dir": "ltr",
+    "language": "Bahasa",
+    "status": "Draf terjemahan",
+    "basis": "Naskah utama menyebut penulis tanpa menentukan bagiannya. A adalah salah satu penafsiran. Lampiran menetapkan pembagian B. Anggap penulis masih memiliki nama tersebut dan ada peserta yang berhak mendapat bagian."
+  },
+  "vi": {
+    "name": "Tiếng Việt",
+    "dir": "ltr",
+    "language": "Ngôn ngữ",
+    "status": "Bản dịch nháp",
+    "basis": "Văn bản chính nêu tác giả nhưng không ấn định tỷ lệ. A là một cách hiểu. Phụ lục nêu rõ cách chia B. Giả sử tác giả vẫn sở hữu tên và có người đủ điều kiện nhận phần chia."
+  },
+  "th": {
+    "name": "ไทย",
+    "dir": "ltr",
+    "language": "ภาษา",
+    "status": "คำแปลฉบับร่าง",
+    "basis": "เนื้อหาหลักระบุผู้เขียนแต่ไม่ได้กำหนดสัดส่วน ข้อ A เป็นการตีความแบบหนึ่ง ส่วนภาคผนวกระบุการแบ่งแบบ B ในที่นี้สมมติว่าผู้เขียนยังเป็นเจ้าของชื่อและมีผู้มีสิทธิ์รับส่วนแบ่ง"
+  },
+  "fil": {
+    "name": "Filipino",
+    "dir": "ltr",
+    "language": "Wika",
+    "status": "Burador ng salin",
+    "basis": "Binanggit sa pangunahing teksto ang may-akda pero walang tinukoy na bahagi. Isang posibleng pagbasa ang A. Nasa apendise ang hatian sa B. Ipagpalagay na hawak pa ng may-akda ang pangalan at may mga kalahok na karapat-dapat sa bahagi."
+  },
+  "uk": {
+    "name": "Українська",
+    "dir": "ltr",
+    "language": "Мова",
+    "status": "Чернетка перекладу",
+    "basis": "В основному тексті названо автора, але його частку не визначено. A — одне з можливих тлумачень. У додатку вказано розподіл B. Припустімо, що автор досі володіє ім’ям і є учасники, які мають право на частку."
+  },
+  "nl": {
+    "name": "Nederlands",
+    "dir": "ltr",
+    "language": "Taal",
+    "status": "Voorlopige vertaling",
+    "basis": "De hoofdtekst noemt de schrijver zonder een aandeel vast te leggen. A is een mogelijke lezing. De bijlage geeft de verdeling van B. We gaan ervan uit dat de naam nog van de schrijver is en dat er deelnemers recht hebben op een deel."
+  },
+  "pl": {
+    "name": "Polski",
+    "dir": "ltr",
+    "language": "Język",
+    "status": "Wstępne tłumaczenie",
+    "basis": "Tekst główny wskazuje autora, ale nie określa jego udziału. A to jedna z interpretacji. Dodatek podaje podział B. Zakładamy, że autor nadal ma nazwę i są uczestnicy uprawnieni do udziału."
+  },
+  "el": {
+    "name": "Ελληνικά",
+    "dir": "ltr",
+    "language": "Γλώσσα",
+    "status": "Προσχέδιο μετάφρασης",
+    "basis": "Το κυρίως κείμενο αναφέρει τον συντάκτη χωρίς να ορίζει ποσοστό. Το A είναι μια πιθανή ερμηνεία. Το παράρτημα δίνει την κατανομή B. Υποθέτουμε ότι ο συντάκτης κατέχει ακόμη το όνομα και υπάρχουν δικαιούχοι μεριδίου."
+  },
+  "he": {
+    "name": "עברית",
+    "dir": "rtl",
+    "language": "שפה",
+    "status": "טיוטת תרגום",
+    "basis": "הטקסט הראשי מזכיר את הכותב בלי לקבוע את חלקו. אפשרות A היא פרשנות אחת. בנספח מצוינת החלוקה שבאפשרות B. נניח שהשם עדיין שייך לכותב ויש משתתפים שזכאים לחלק."
+  },
+  "ro": {
+    "name": "Română",
+    "dir": "ltr",
+    "language": "Limbă",
+    "status": "Traducere provizorie",
+    "basis": "Textul principal menționează autorul fără a preciza cota sa. A este o interpretare posibilă. Anexa precizează împărțirea B. Presupunem că autorul încă deține numele și există participanți îndreptățiți la o parte."
+  },
+  "ms": {
+    "name": "Bahasa Melayu",
+    "dir": "ltr",
+    "language": "Bahasa",
+    "status": "Draf terjemahan",
+    "basis": "Teks utama menyebut penulis tanpa menetapkan bahagiannya. A ialah satu tafsiran yang mungkin. Lampiran menyatakan pembahagian B. Andaikan penulis masih memiliki nama tersebut dan ada peserta yang layak menerima bahagian."
+  },
+  "sw": {
+    "name": "Kiswahili",
+    "dir": "ltr",
+    "language": "Lugha",
+    "status": "Rasimu ya tafsiri",
+    "basis": "Maandishi makuu yanamtaja mwandishi bila kubainisha sehemu yake. A ni tafsiri moja inayowezekana. Kiambatisho kinabainisha mgawanyo wa B. Tunachukulia kuwa mwandishi bado anamiliki jina na kuna washiriki wanaostahili kupata sehemu."
+  }
+}
