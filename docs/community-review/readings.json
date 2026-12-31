@@ -891,6 +891,63 @@
       "kind": "status",
       "earlier": 8243957407,
       "note": "The homepage comparison of lines 55 and 139 is available. Drafting sends nothing. Relaying a response needs permission for wording and attribution. No clock has started and the choice of fee remains open."
+    },
+    {
+      "id": 8246366016,
+      "by": "WD-27",
+      "at": "2026-12-31T06:24:39Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107#issuecomment-8246366016",
+      "sha256": "64cc59c290ca13fcda842a850e942291da2ca7be00a78176b76129e1b4f5f485",
+      "rows": [
+        "05",
+        "14"
+      ],
+      "kind": "question",
+      "earlier": null,
+      "note": "A reviewer reported the language prompt covered the question for new readers and that the game's presence discouraged sharing the link. The concern was about presentation and trust, not a decision on fees."
+    },
+    {
+      "id": 8249729942,
+      "by": "ahdmesh",
+      "at": "2026-12-31T09:10:50Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8249729942",
+      "sha256": "eb7a773519fdefb70cf6b8544f640d402fc9526903f601b80fd98aa65686da6e",
+      "rows": [
+        "12",
+        "14"
+      ],
+      "kind": "check",
+      "earlier": null,
+      "note": "R-01 at a6ee99af reproduced 315 offline checks and the nine historical committee changes with late parents. An unselected earlier parent may occupy a valid timestamp. Asked for a controlled current success and expiry boundaries. No fresh independently trusted checkpoint."
+    },
+    {
+      "id": 8250478066,
+      "by": "ahdmesh",
+      "at": "2026-12-31T09:45:58Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/112#issuecomment-8250478066",
+      "sha256": "cafd4745f26ad0cb7e2dbf81857606b42be44add1ec3a59954c3d5e7cd2aa3cc",
+      "rows": [
+        "10",
+        "12",
+        "14"
+      ],
+      "kind": "check",
+      "earlier": null,
+      "note": "R-01 at 1c7127dc repeated six tests and a fictional 12-block comparison. A constructed disagreement left the same witness stage as a missing answer. Different frozen views and common sources remain risks. No separate custody proved."
+    },
+    {
+      "id": 8252139300,
+      "by": "WD-27",
+      "at": "2026-12-31T11:02:41Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107#issuecomment-8252139300",
+      "sha256": "d88364388ae999838f348410a3b8ac9d696bfbf7be2c13ce876519a16741ab2a",
+      "rows": [
+        "05",
+        "14"
+      ],
+      "kind": "alternative",
+      "earlier": 8246366016,
+      "note": "A layout proposal starts with one question and its sources, offers an optional reason and hides other responses by default. The mock's browser-based guest count and sample numbers are proposals only. No public ballot, tally or policy change."
     }
   ]
 }

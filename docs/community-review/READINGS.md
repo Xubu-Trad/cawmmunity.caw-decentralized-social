@@ -1,6 +1,6 @@
 # What people tested, what they challenged and what remains open
 
-**31 December 2026 UTC.** [59 public records](readings.json) refer to different revisions. They connect [the 14 questions](round.json) to concrete examples without changing the candidate. This is a selected record of the discussion. It cannot establish identities, independence or consent. **All trial and permanent decisions are open.** A passing test does not give the person who ran it a deciding vote.
+**31 December 2026 UTC.** [63 public records](readings.json) refer to different revisions. They connect [the 14 questions](round.json) to concrete examples without changing the candidate. This is a selected record of the discussion. It cannot establish identities, independence or consent. **All trial and permanent decisions are open.** A passing test does not give the person who ran it a deciding vote.
 
 ## What would seven quiet days mean?
 
@@ -11,6 +11,12 @@ On 31 December [WD-27 proposed](https://github.com/Xubu-Trad/cawmmunity.caw-dece
 [The outreach suggestion](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104#issuecomment-8243786934) uses one example on the front page, a Journal thread for each question and a short account of the discussion here. Guest posting was optional. [The published example](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104#issuecomment-8244492067) appears on the [Journal site](https://cawmmunity.tech/#question-05) and [guide](https://cawmmunity.codes/#question-05) with a local draft. It sends no answer. A reader can consider [question 05](README.md#living-decision-map) without taking a public role. For a like costing 2,000 test CAW, compare a full payment to the writer with 1,600 for the writer’s name and 400 for stakers. Assume no change of owner and an eligible stake. Neither amount determines the separate question of who receives a payment after a transfer.
 
 Only relay words, a summary, a translation or attribution with permission for that version. Preserve the original objection and offer a correction path. Do not infer how a silent reader feels. Nothing here starts collection under [#103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103).
+
+## What changed after the 31 December reviews
+
+- **Questions 10, 12 and 14.** [The witness review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/112#issuecomment-8250478066) showed how a missing file could look like two different results. The [draft response](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/112#issuecomment-8253345515) distinguishes both from an invalid file. The local checks can expose a difference. They cannot decide who is right or demonstrate separate custody.
+- **Questions 12 and 14.** [The checkpoint review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8249729942) distinguished a parent recorded at a timestamp from a block produced in that slot. [The reply](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8253690120) separates a controlled test of the deadline from the late historical records. The four real examples still fail as current starting points.
+- **Questions 05 and 14.** [A first-visit report](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107#issuecomment-8246366016) led to a [one-question layout](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107#issuecomment-8252139300). The [offline experiment](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/13315853212c5328ca20db702bd4064808373f7e/sites/common-room/first-light/question/read/compare/README.md) lets people write without signing in. The [reply](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/107#issuecomment-8254073762) explains why shared devices and repeated visits would make browser counts misleading. Any published reasons need consent. There is no guest tally or agreement.
 
 ## What to check before calling a recovery complete
 
@@ -53,16 +59,16 @@ Run locally with Node 24 in this directory. The verifier rechecks the pinned sou
 
 ~~~sh
 node --test readings.test.mjs
-node readings.mjs --prior 54 15002f301e71c805c6a03658adac9a70f90a1b5eeee91ccf5ebfa24f2eeba514
+node readings.mjs --prior 59 c702e45048c12fc9d558bb073b8dc31cf8080c0c0588318af411cafc1aec5e02
 node readings.mjs --urls
 ~~~
 
-The first check of the record on December 26 included a second read of all 22 GitHub issue and comment bodies. The in-memory JavaScript checks compared each public URL, handle, creation time and text hash. The three test groups included 20 expected refusals. A second comparison re-read all 24 public objects, kept that 22-entry prefix and checked the two additions. The third comparison checked all 33 bodies with a 24-entry starting record. The fourth comparison verified 43 bodies and the 33-entry prefix. On 30 December we compared all 54 bodies and verified the earlier 43 entries in their original order. On 31 December the comparison checked 57 public bodies against GitHub and the unchanged 54-entry prefix. The two subsequent comments brought the total to 59. Both the 54-entry and the 57-entry order and text digests matched. The [aggregate](readings.checked.json) records this scope. The verifier alone does not visit GitHub, so **bodiesCompared** is zero without files.
+The first check of the record on December 26 included a second read of all 22 GitHub issue and comment bodies. The in-memory JavaScript checks compared each public URL, handle, creation time and text hash. The three test groups included 20 expected refusals. A second comparison re-read all 24 public objects, kept that 22-entry prefix and checked the two additions. The third comparison checked all 33 bodies with a 24-entry starting record. The fourth comparison verified 43 bodies and the 33-entry prefix. On 30 December we compared all 54 bodies and verified the earlier 43 entries in their original order. On 31 December the comparison checked 57 public bodies against GitHub and the unchanged 54-entry prefix. The two subsequent comments brought the total to 59. Both the 54-entry and the 57-entry order and text digests matched. The latest comparison added four public reports through 11:02:41 UTC on 31 December, checked all 63 source texts and confirmed the previous 59 in order. The [aggregate](readings.checked.json) records this scope. The verifier alone does not visit GitHub, so **bodiesCompared** is zero without files.
 
 To confirm the text yourself, save the public REST JSON objects from the printed URLs in that order as 001.json, 002.json and so on in a private directory. Each record needs html_url, user.login, created_at and body. Exclude cookies, credentials and unrelated metadata. Use a local export or an ordinary public GET. Line endings become LF before hashing. Do not edit white space, including the final newline.
 
 ~~~bash
-node readings.mjs --prior 54 15002f301e71c805c6a03658adac9a70f90a1b5eeee91ccf5ebfa24f2eeba514 --records "$DIR"/[0-9][0-9][0-9].json
+node readings.mjs --prior 59 c702e45048c12fc9d558bb073b8dc31cf8080c0c0588318af411cafc1aec5e02 --records "$DIR"/[0-9][0-9][0-9].json
 ~~~
 
 If a comment changes or disappears, preserve the earlier digest and record the discrepancy. Never silently replace a reading. The links between entries reflect changes in a participant’s account of a test or preference. They do not retract another person's position. [Formal review](README.md#a-proposed-public-decision-procedure) remains separate. No reply is treated as acceptance.
