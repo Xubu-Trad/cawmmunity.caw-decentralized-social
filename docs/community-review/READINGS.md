@@ -1,6 +1,16 @@
 # What people tested, what they challenged and what remains open
 
-**30 December 2026 UTC.** [54 public records](readings.json) refer to different revisions. They connect [the 14 questions](round.json) to concrete examples without changing the candidate. This is a selected record of the discussion. It cannot establish identities, independence or consent. **All trial and permanent decisions are open.** A passing test does not give the person who ran it a deciding vote.
+**31 December 2026 UTC.** [59 public records](readings.json) refer to different revisions. They connect [the 14 questions](round.json) to concrete examples without changing the candidate. This is a selected record of the discussion. It cannot establish identities, independence or consent. **All trial and permanent decisions are open.** A passing test does not give the person who ran it a deciding vote.
+
+## What would seven quiet days mean?
+
+On 31 December [WD-27 proposed](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104#issuecomment-8243645555) reviewing one question at a time, with translations, 14 days of notice and extensions up to 30 days for a reason. Each objection should receive a change or a written answer. At least two people besides the author would check the responses. There would be no wallet count. A question with no replies would stay open.
+
+**How the proposal changed.** WD-27 initially suggested a trial if seven days passed after discussion without a new reason. [The reply](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104#issuecomment-8243957407) proposed writing a summary at that point and still requiring explicit agreement for the trial. In a [follow-up](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104#issuecomment-8244383386), WD-27 agreed that a quiet week should prompt the written summary and that even a trial needs explicit agreement. The wider community has yet to decide the process. Checking that someone replied does not settle the objection. A missing second check or an unresolved safety objection leaves the question open. There is no agreed deadline, quorum or appeal process. No review clock has started.
+
+[The outreach suggestion](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104#issuecomment-8243786934) uses one example on the front page, a Journal thread for each question and a short account of the discussion here. Guest posting was optional. [The published example](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/104#issuecomment-8244492067) appears on the [Journal site](https://cawmmunity.tech/#question-05) and [guide](https://cawmmunity.codes/#question-05) with a local draft. It sends no answer. A reader can consider [question 05](README.md#living-decision-map) without taking a public role. For a like costing 2,000 test CAW, compare a full payment to the writer with 1,600 for the writer’s name and 400 for stakers. Assume no change of owner and an eligible stake. Neither amount determines the separate question of who receives a payment after a transfer.
+
+Only relay words, a summary, a translation or attribution with permission for that version. Preserve the original objection and offer a correction path. Do not infer how a silent reader feels. Nothing here starts collection under [#103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103).
 
 ## What to check before calling a recovery complete
 
@@ -43,16 +53,16 @@ Run locally with Node 24 in this directory. The verifier rechecks the pinned sou
 
 ~~~sh
 node --test readings.test.mjs
-node readings.mjs --prior 43 953fd3a70b2fb5c49b9f9dae0797193072cddd55392858f6cc770cfa320322f4
+node readings.mjs --prior 54 15002f301e71c805c6a03658adac9a70f90a1b5eeee91ccf5ebfa24f2eeba514
 node readings.mjs --urls
 ~~~
 
-The first check of the record on December 26 included a second read of all 22 GitHub issue and comment bodies. The in-memory JavaScript checks compared each public URL, handle, creation time and text hash. The three test groups included 20 expected refusals. A second comparison re-read all 24 public objects, kept that 22-entry prefix and checked the two additions. The third comparison checked all 33 bodies with a 24-entry starting record. The fourth comparison verified 43 bodies and the 33-entry prefix. On 30 December we compared all 54 bodies and verified the earlier 43 entries in their original order. The [aggregate](readings.checked.json) records this scope. The verifier alone does not visit GitHub, so **bodiesCompared** is zero without files.
+The first check of the record on December 26 included a second read of all 22 GitHub issue and comment bodies. The in-memory JavaScript checks compared each public URL, handle, creation time and text hash. The three test groups included 20 expected refusals. A second comparison re-read all 24 public objects, kept that 22-entry prefix and checked the two additions. The third comparison checked all 33 bodies with a 24-entry starting record. The fourth comparison verified 43 bodies and the 33-entry prefix. On 30 December we compared all 54 bodies and verified the earlier 43 entries in their original order. On 31 December the comparison checked 57 public bodies against GitHub and the unchanged 54-entry prefix. The two subsequent comments brought the total to 59. Both the 54-entry and the 57-entry order and text digests matched. The [aggregate](readings.checked.json) records this scope. The verifier alone does not visit GitHub, so **bodiesCompared** is zero without files.
 
 To confirm the text yourself, save the public REST JSON objects from the printed URLs in that order as 001.json, 002.json and so on in a private directory. Each record needs html_url, user.login, created_at and body. Exclude cookies, credentials and unrelated metadata. Use a local export or an ordinary public GET. Line endings become LF before hashing. Do not edit white space, including the final newline.
 
 ~~~bash
-node readings.mjs --prior 43 953fd3a70b2fb5c49b9f9dae0797193072cddd55392858f6cc770cfa320322f4 --records "$DIR"/[0-9][0-9][0-9].json
+node readings.mjs --prior 54 15002f301e71c805c6a03658adac9a70f90a1b5eeee91ccf5ebfa24f2eeba514 --records "$DIR"/[0-9][0-9][0-9].json
 ~~~
 
 If a comment changes or disappears, preserve the earlier digest and record the discrepancy. Never silently replace a reading. The links between entries reflect changes in a participant’s account of a test or preference. They do not retract another person's position. [Formal review](README.md#a-proposed-public-decision-procedure) remains separate. No reply is treated as acceptance.
