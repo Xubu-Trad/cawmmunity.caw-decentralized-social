@@ -1,0 +1,1261 @@
+{
+  "schema": "caw/reading-17414/1",
+  "date": "2026-12-31",
+  "scope": "HOSTED_ALPHA",
+  "revision": "ed91c06fcc8ea7e60478434912baf625d6ccee86",
+  "publication": [
+    {
+      "url": "https://cawmmunity.codes",
+      "access": "public",
+      "version": 58,
+      "sourceCommit": "da71631e5d624829b1caf7f4bc49c68d00326642",
+      "rollback": 57,
+      "deployedUTC": "2026-12-31T03:23:57.867115+00:00",
+      "published": "succeeded",
+      "workerBytes": 33245797,
+      "workerSHA256": "420a698e5a0bf6ecbc5d0505a9da2b0dd7f33946d60ba925363ff63a0921a0dd"
+    },
+    {
+      "url": "https://cawmmunity.tech",
+      "access": "public",
+      "version": 54,
+      "sourceCommit": "671945eaf637414ebb62e5f542eed65233c119ee",
+      "rollback": 53,
+      "deployedUTC": "2026-12-31T03:26:25.831912+00:00",
+      "published": "succeeded",
+      "workerBytes": 33380273,
+      "workerSHA256": "6bf0280128a0b6eff2db3827e804fe237ac61ce4841b43af3da2b74a6fb15acb"
+    }
+  ],
+  "priorSources": [
+    "415cdc25ff589e557190ec29e02710705b802e63",
+    "357a3e3d8415e38f74e221c18fde1c30e928e7fc"
+  ],
+  "observedAdditiveTable": true,
+  "liveDatabaseRowsInspected": 0,
+  "publicChecks": [
+    {
+      "mode": "public",
+      "engine": "chromium",
+      "browser": "159.0.4402.78",
+      "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31",
+      "revision": "ed91c06fcc8ea7e60478434912baf625d6ccee86",
+      "rows": [
+        {
+          "w": 1366,
+          "h": 900,
+          "lang": "en",
+          "theme": "vale",
+          "entry": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "play": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "flop": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "access": [
+            "journal",
+            "seal"
+          ],
+          "member": false
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "ja",
+          "theme": "king",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ja"},
+          "play": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ja"},
+          "flop": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ja"},
+          "access": [
+            "journal",
+            "seal"
+          ],
+          "member": false
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "lang": "fa",
+          "theme": "ryoshi",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"fa"},
+          "play": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"fa"},
+          "flop": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"fa"},
+          "access": [
+            "journal",
+            "seal"
+          ],
+          "member": false
+        },
+        {
+          "w": 375,
+          "h": 667,
+          "lang": "es",
+          "theme": "punk",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"es"},
+          "play": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"es"},
+          "flop": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"es"},
+          "access": [
+            "journal",
+            "seal"
+          ],
+          "member": false
+        },
+        {
+          "site": "tech",
+          "section": "home",
+          "w": 390,
+          "h": 844,
+          "lang": "ja",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"xubu","lang":"ja"}
+        },
+        {
+          "site": "tech",
+          "section": "home",
+          "w": 1366,
+          "h": 900,
+          "lang": "en",
+          "entry": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"}
+        },
+        {
+          "site": "codes",
+          "w": 390,
+          "h": 844,
+          "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31"
+        },
+        {
+          "site": "codes",
+          "w": 1366,
+          "h": 900,
+          "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31"
+        }
+      ],
+      "writes": 0
+    },
+    {
+      "mode": "public",
+      "engine": "firefox",
+      "browser": "146.0.1",
+      "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31",
+      "revision": "ed91c06fcc8ea7e60478434912baf625d6ccee86",
+      "rows": [
+        {
+          "w": 1366,
+          "h": 900,
+          "lang": "en",
+          "theme": "vale",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "play": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "flop": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "access": [
+            "journal",
+            "seal"
+          ],
+          "member": false
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "ja",
+          "theme": "king",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ja"},
+          "play": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ja"},
+          "flop": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ja"},
+          "access": [
+            "journal",
+            "seal"
+          ],
+          "member": false
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "lang": "fa",
+          "theme": "ryoshi",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"fa"},
+          "play": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"fa"},
+          "flop": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"fa"},
+          "access": [
+            "journal",
+            "seal"
+          ],
+          "member": false
+        },
+        {
+          "w": 375,
+          "h": 667,
+          "lang": "es",
+          "theme": "punk",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"es"},
+          "play": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"es"},
+          "flop": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"es"},
+          "access": [
+            "journal",
+            "seal"
+          ],
+          "member": false
+        },
+        {
+          "site": "tech",
+          "section": "home",
+          "w": 390,
+          "h": 844,
+          "lang": "ja",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"xubu","lang":"ja"}
+        },
+        {
+          "site": "tech",
+          "section": "home",
+          "w": 1366,
+          "h": 900,
+          "lang": "en",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"}
+        },
+        {
+          "site": "codes",
+          "w": 390,
+          "h": 844,
+          "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31"
+        },
+        {
+          "site": "codes",
+          "w": 1366,
+          "h": 900,
+          "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31"
+        }
+      ],
+      "writes": 0
+    },
+    {
+      "mode": "public",
+      "engine": "webkit",
+      "browser": "26.0",
+      "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31",
+      "revision": "ed91c06fcc8ea7e60478434912baf625d6ccee86",
+      "rows": [
+        {
+          "w": 1366,
+          "h": 900,
+          "lang": "en",
+          "theme": "vale",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "play": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "flop": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "access": [
+            "journal",
+            "seal"
+          ],
+          "member": false
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "ja",
+          "theme": "king",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ja"},
+          "play": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ja"},
+          "flop": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ja"},
+          "access": [
+            "journal",
+            "seal"
+          ],
+          "member": false
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "lang": "fa",
+          "theme": "ryoshi",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"fa"},
+          "play": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"fa"},
+          "flop": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"fa"},
+          "access": [
+            "journal",
+            "seal"
+          ],
+          "member": false
+        },
+        {
+          "w": 375,
+          "h": 667,
+          "lang": "es",
+          "theme": "punk",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"es"},
+          "play": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"es"},
+          "flop": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"es"},
+          "access": [
+            "journal",
+            "seal"
+          ],
+          "member": false
+        },
+        {
+          "site": "tech",
+          "section": "home",
+          "w": 390,
+          "h": 844,
+          "lang": "ja",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"xubu","lang":"ja"}
+        },
+        {
+          "site": "tech",
+          "section": "home",
+          "w": 1366,
+          "h": 900,
+          "lang": "en",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"}
+        },
+        {
+          "site": "codes",
+          "w": 390,
+          "h": 844,
+          "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31"
+        },
+        {
+          "site": "codes",
+          "w": 1366,
+          "h": 900,
+          "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31"
+        }
+      ],
+      "writes": 0
+    }
+  ],
+  "localTwoProfiles": [
+    {
+      "mode": "members",
+      "engine": "chromium",
+      "browser": "159.0.4402.78",
+      "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31",
+      "revision": "ed91c06fcc8ea7e60478434912baf625d6ccee86",
+      "rows": [
+        {
+          "members": 2,
+          "fictional": true,
+          "chatBothDirections": true,
+          "steps": [
+            "preflop",
+            "preflop",
+            "flop",
+            "flop",
+            "fourth",
+            "fourth",
+            "river",
+            "river"
+          ],
+          "showdown": true,
+          "secondHand": true,
+          "leave": true,
+          "reopen": true,
+          "separateChat": true,
+          "quickMatch": true,
+          "unread": true
+        }
+      ],
+      "writes": 48
+    },
+    {
+      "mode": "members",
+      "engine": "firefox",
+      "browser": "146.0.1",
+      "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31",
+      "revision": "ed91c06fcc8ea7e60478434912baf625d6ccee86",
+      "rows": [
+        {
+          "members": 2,
+          "fictional": true,
+          "chatBothDirections": true,
+          "steps": [
+            "preflop",
+            "preflop",
+            "flop",
+            "flop",
+            "fourth",
+            "fourth",
+            "river",
+            "river"
+          ],
+          "showdown": true,
+          "secondHand": true,
+          "leave": true,
+          "reopen": true,
+          "separateChat": true,
+          "quickMatch": true,
+          "unread": true
+        }
+      ],
+      "writes": 51
+    },
+    {
+      "mode": "members",
+      "engine": "webkit",
+      "browser": "26.0",
+      "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31",
+      "revision": "ed91c06fcc8ea7e60478434912baf625d6ccee86",
+      "rows": [
+        {
+          "members": 2,
+          "fictional": true,
+          "chatBothDirections": true,
+          "steps": [
+            "preflop",
+            "preflop",
+            "flop",
+            "flop",
+            "fourth",
+            "fourth",
+            "river",
+            "river"
+          ],
+          "showdown": true,
+          "secondHand": true,
+          "leave": true,
+          "reopen": true,
+          "separateChat": true,
+          "quickMatch": true,
+          "unread": true
+        }
+      ],
+      "writes": 63
+    }
+  ],
+  "localLayout": {
+    "local-phones": {
+      "mode": "small",
+      "engine": "chromium",
+      "browser": "159.0.4402.78",
+      "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31",
+      "revision": "ed91c06fcc8ea7e60478434912baf625d6ccee86",
+      "rows": [
+        {
+          "w": 320,
+          "h": 640,
+          "lang": "en",
+          "theme": "herring",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"en"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"en"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"en"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"en"}
+        },
+        {
+          "w": 320,
+          "h": 568,
+          "lang": "de",
+          "theme": "herring",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"de"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"de"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"de"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"de"}
+        },
+        {
+          "w": 360,
+          "h": 640,
+          "lang": "fa",
+          "theme": "herring",
+          "plain": "",
+          "dir": "rtl",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"fa"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"fa"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"fa"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"fa"}
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "ja",
+          "theme": "herring",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"ja"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"ja"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"ja"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"ja"}
+        },
+        {
+          "w": 414,
+          "h": 896,
+          "lang": "el",
+          "theme": "herring",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"el"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"el"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"el"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"el"}
+        },
+        {
+          "w": 768,
+          "h": 1024,
+          "lang": "ar",
+          "theme": "herring",
+          "plain": "",
+          "dir": "rtl",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"ar"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"ar"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"ar"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"ar"}
+        },
+        {
+          "w": 1024,
+          "h": 768,
+          "lang": "zh-Hant",
+          "theme": "herring",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"zh-Hant"},
+          "deal": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"zh-Hant"},
+          "chat": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"zh-Hant"},
+          "result": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"zh-Hant"}
+        }
+      ],
+      "writes": 0
+    },
+    "local-presets": {
+      "mode": "looks",
+      "engine": "chromium",
+      "browser": "159.0.4402.78",
+      "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31",
+      "revision": "ed91c06fcc8ea7e60478434912baf625d6ccee86",
+      "rows": [
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "theme": "vale",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"}
+        },
+        {
+          "w": 1400,
+          "h": 780,
+          "lang": "en",
+          "theme": "xubu",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"xubu","lang":"en"},
+          "deal": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"xubu","lang":"en"},
+          "chat": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"xubu","lang":"en"},
+          "result": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"xubu","lang":"en"}
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "lang": "en",
+          "theme": "shiba",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"shiba","lang":"en"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"shiba","lang":"en"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"shiba","lang":"en"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"shiba","lang":"en"}
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "theme": "eileen",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"eileen","lang":"en"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"eileen","lang":"en"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"eileen","lang":"en"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"eileen","lang":"en"}
+        },
+        {
+          "w": 1400,
+          "h": 780,
+          "lang": "en",
+          "theme": "ryoshi",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"en"},
+          "deal": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"en"},
+          "chat": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"en"},
+          "result": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"en"}
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "lang": "en",
+          "theme": "cipher",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"cipher","lang":"en"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"cipher","lang":"en"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"cipher","lang":"en"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"cipher","lang":"en"}
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "theme": "gilgamesh",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"gilgamesh","lang":"en"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"gilgamesh","lang":"en"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"gilgamesh","lang":"en"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"gilgamesh","lang":"en"}
+        },
+        {
+          "w": 1400,
+          "h": 780,
+          "lang": "en",
+          "theme": "king",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"en"},
+          "deal": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"en"},
+          "chat": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"en"},
+          "result": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"en"}
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "lang": "en",
+          "theme": "enkidu",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"enkidu","lang":"en"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"enkidu","lang":"en"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"enkidu","lang":"en"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"enkidu","lang":"en"}
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "theme": "dream",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"dream","lang":"en"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"dream","lang":"en"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"dream","lang":"en"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"dream","lang":"en"}
+        },
+        {
+          "w": 1400,
+          "h": 780,
+          "lang": "en",
+          "theme": "hunter",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"hunter","lang":"en"},
+          "deal": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"hunter","lang":"en"},
+          "chat": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"hunter","lang":"en"},
+          "result": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"hunter","lang":"en"}
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "lang": "en",
+          "theme": "punk",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"en"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"en"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"en"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"en"}
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "theme": "herring",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"en"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"en"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"en"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"en"}
+        },
+        {
+          "w": 1400,
+          "h": 780,
+          "lang": "en",
+          "theme": "arcade",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"arcade","lang":"en"},
+          "deal": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"arcade","lang":"en"},
+          "chat": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"arcade","lang":"en"},
+          "result": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"arcade","lang":"en"}
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "lang": "en",
+          "theme": "rail",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"rail","lang":"en"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"rail","lang":"en"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"rail","lang":"en"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"rail","lang":"en"}
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "theme": "orbit",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"orbit","lang":"en"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"orbit","lang":"en"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"orbit","lang":"en"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"orbit","lang":"en"}
+        },
+        {
+          "w": 1400,
+          "h": 780,
+          "lang": "en",
+          "theme": "tide",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"tide","lang":"en"},
+          "deal": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"tide","lang":"en"},
+          "chat": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"tide","lang":"en"},
+          "result": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"tide","lang":"en"}
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "lang": "en",
+          "theme": "roseglass",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"roseglass","lang":"en"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"roseglass","lang":"en"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"roseglass","lang":"en"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"roseglass","lang":"en"}
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "theme": "northlight",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"northlight","lang":"en"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"northlight","lang":"en"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"northlight","lang":"en"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"northlight","lang":"en"}
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "theme": "king",
+          "plain": "light",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":false,"plain":"light","theme":"king","lang":"en"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":false,"plain":"light","theme":"king","lang":"en"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":false,"plain":"light","theme":"king","lang":"en"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":false,"plain":"light","theme":"king","lang":"en"}
+        },
+        {
+          "w": 1280,
+          "h": 800,
+          "lang": "en",
+          "theme": "king",
+          "plain": "light",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":false,"plain":"light","theme":"king","lang":"en"},
+          "deal": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":false,"plain":"light","theme":"king","lang":"en"},
+          "chat": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":false,"plain":"light","theme":"king","lang":"en"},
+          "result": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":false,"plain":"light","theme":"king","lang":"en"}
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "en",
+          "theme": "king",
+          "plain": "dark",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":false,"plain":"dark","theme":"king","lang":"en"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":false,"plain":"dark","theme":"king","lang":"en"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":false,"plain":"dark","theme":"king","lang":"en"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":false,"plain":"dark","theme":"king","lang":"en"}
+        },
+        {
+          "w": 1280,
+          "h": 800,
+          "lang": "en",
+          "theme": "king",
+          "plain": "dark",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":false,"plain":"dark","theme":"king","lang":"en"},
+          "deal": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":false,"plain":"dark","theme":"king","lang":"en"},
+          "chat": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":false,"plain":"dark","theme":"king","lang":"en"},
+          "result": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":false,"plain":"dark","theme":"king","lang":"en"}
+        }
+      ],
+      "writes": 0
+    },
+    "local-languages": {
+      "mode": "langs",
+      "engine": "chromium",
+      "browser": "159.0.4402.78",
+      "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31",
+      "revision": "ed91c06fcc8ea7e60478434912baf625d6ccee86",
+      "rows": [
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "en",
+          "theme": "vale",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "fa",
+          "theme": "xubu",
+          "plain": "",
+          "dir": "rtl",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"xubu","lang":"fa"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"xubu","lang":"fa"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"xubu","lang":"fa"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"xubu","lang":"fa"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "es",
+          "theme": "shiba",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"shiba","lang":"es"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"shiba","lang":"es"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"shiba","lang":"es"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"shiba","lang":"es"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "ja",
+          "theme": "eileen",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"eileen","lang":"ja"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"eileen","lang":"ja"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"eileen","lang":"ja"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"eileen","lang":"ja"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "ar",
+          "theme": "ryoshi",
+          "plain": "",
+          "dir": "rtl",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"ar"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"ar"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"ar"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"ar"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "zh-Hans",
+          "theme": "cipher",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"cipher","lang":"zh-Hans"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"cipher","lang":"zh-Hans"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"cipher","lang":"zh-Hans"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"cipher","lang":"zh-Hans"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "zh-Hant",
+          "theme": "gilgamesh",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"gilgamesh","lang":"zh-Hant"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"gilgamesh","lang":"zh-Hant"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"gilgamesh","lang":"zh-Hant"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"gilgamesh","lang":"zh-Hant"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "ko",
+          "theme": "king",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ko"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ko"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ko"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ko"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "ru",
+          "theme": "enkidu",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"enkidu","lang":"ru"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"enkidu","lang":"ru"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"enkidu","lang":"ru"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"enkidu","lang":"ru"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "tr",
+          "theme": "dream",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"dream","lang":"tr"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"dream","lang":"tr"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"dream","lang":"tr"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"dream","lang":"tr"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "pt",
+          "theme": "hunter",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"hunter","lang":"pt"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"hunter","lang":"pt"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"hunter","lang":"pt"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"hunter","lang":"pt"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "fr",
+          "theme": "punk",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"fr"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"fr"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"fr"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"fr"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "de",
+          "theme": "herring",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"de"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"de"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"de"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"herring","lang":"de"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "it",
+          "theme": "arcade",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"arcade","lang":"it"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"arcade","lang":"it"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"arcade","lang":"it"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"arcade","lang":"it"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "hi",
+          "theme": "rail",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"rail","lang":"hi"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"rail","lang":"hi"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"rail","lang":"hi"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"rail","lang":"hi"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "ur",
+          "theme": "orbit",
+          "plain": "",
+          "dir": "rtl",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"orbit","lang":"ur"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"orbit","lang":"ur"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"orbit","lang":"ur"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"orbit","lang":"ur"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "bn",
+          "theme": "tide",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"tide","lang":"bn"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"tide","lang":"bn"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"tide","lang":"bn"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"tide","lang":"bn"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "id",
+          "theme": "roseglass",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"roseglass","lang":"id"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"roseglass","lang":"id"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"roseglass","lang":"id"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"roseglass","lang":"id"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "vi",
+          "theme": "northlight",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"northlight","lang":"vi"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"northlight","lang":"vi"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"northlight","lang":"vi"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"northlight","lang":"vi"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "th",
+          "theme": "vale",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"th"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"th"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"th"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"th"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "fil",
+          "theme": "xubu",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"xubu","lang":"fil"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"xubu","lang":"fil"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"xubu","lang":"fil"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"xubu","lang":"fil"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "uk",
+          "theme": "shiba",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"shiba","lang":"uk"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"shiba","lang":"uk"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"shiba","lang":"uk"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"shiba","lang":"uk"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "nl",
+          "theme": "eileen",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"eileen","lang":"nl"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"eileen","lang":"nl"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"eileen","lang":"nl"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"eileen","lang":"nl"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "pl",
+          "theme": "ryoshi",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"pl"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"pl"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"pl"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"pl"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "el",
+          "theme": "cipher",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"cipher","lang":"el"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"cipher","lang":"el"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"cipher","lang":"el"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"cipher","lang":"el"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "he",
+          "theme": "gilgamesh",
+          "plain": "",
+          "dir": "rtl",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"gilgamesh","lang":"he"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"gilgamesh","lang":"he"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"gilgamesh","lang":"he"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"gilgamesh","lang":"he"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "ro",
+          "theme": "king",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ro"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ro"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ro"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ro"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "ms",
+          "theme": "enkidu",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"enkidu","lang":"ms"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"enkidu","lang":"ms"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"enkidu","lang":"ms"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"enkidu","lang":"ms"}
+        },
+        {
+          "w": 360,
+          "h": 780,
+          "lang": "sw",
+          "theme": "dream",
+          "plain": "",
+          "dir": "ltr",
+          "lobby": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"dream","lang":"sw"},
+          "deal": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"dream","lang":"sw"},
+          "chat": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"dream","lang":"sw"},
+          "result": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"dream","lang":"sw"}
+        }
+      ],
+      "writes": 0
+    },
+    "signed-out": {
+      "mode": "local",
+      "engine": "chromium",
+      "browser": "159.0.4402.78",
+      "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31",
+      "revision": "ed91c06fcc8ea7e60478434912baf625d6ccee86",
+      "rows": [
+        {
+          "w": 1366,
+          "h": 900,
+          "lang": "en",
+          "theme": "vale",
+          "entry": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "play": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "flop": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"},
+          "access": [
+            "journal",
+            "seal"
+          ],
+          "member": false
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "lang": "ja",
+          "theme": "king",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ja"},
+          "play": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ja"},
+          "flop": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"king","lang":"ja"},
+          "access": [
+            "journal",
+            "seal"
+          ],
+          "member": false
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "lang": "fa",
+          "theme": "ryoshi",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"fa"},
+          "play": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"fa"},
+          "flop": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"ryoshi","lang":"fa"},
+          "access": [
+            "journal",
+            "seal"
+          ],
+          "member": false
+        },
+        {
+          "w": 375,
+          "h": 667,
+          "lang": "es",
+          "theme": "punk",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"es"},
+          "play": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"es"},
+          "flop": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"punk","lang":"es"},
+          "access": [
+            "journal",
+            "seal"
+          ],
+          "member": false
+        },
+        {
+          "site": "tech",
+          "section": "home",
+          "w": 390,
+          "h": 844,
+          "lang": "ja",
+          "entry": {"overflow":0,"page":0,"outside":false,"collisions":0,"art":true,"plain":"","theme":"xubu","lang":"ja"}
+        },
+        {
+          "site": "tech",
+          "section": "home",
+          "w": 1366,
+          "h": 900,
+          "lang": "en",
+          "entry": {"overflow":0,"page":-15,"outside":false,"collisions":0,"art":true,"plain":"","theme":"vale","lang":"en"}
+        },
+        {
+          "site": "codes",
+          "w": 390,
+          "h": 844,
+          "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31"
+        },
+        {
+          "site": "codes",
+          "w": 1366,
+          "h": 900,
+          "label": "Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31"
+        }
+      ],
+      "writes": 0
+    }
+  },
+  "automated": {
+    "existing": 107,
+    "table": 15
+  },
+  "liveMemberGameTested": false,
+  "physicalSafariTested": false,
+  "independentCustody": false,
+  "signingEnabled": false,
+  "realFunds": false
+}
