@@ -341,7 +341,12 @@ function localReview(run){
       const dir=dest('.');
       const frozen=join(away.path,'one.pin'),done=join(away.path,'two.pin');
       put(frozen,readFileSync(dest('freeze.pin')));
-      const snapshot=()=>[dir,away.path].map(d=>readdirSync(d).map(k=>[k,readFileSync(join(d,k))]));
+      const snapshot=()=>[dir,away.path].map(d=>readdirSync(d).sort().map(k=>{
+        const path=join(d,k);
+        const {dev,ino,mode,nlink,size,mtimeNs,ctimeNs}=lstatSync(path,{bigint:true});
+        // Leave atime out. Reading the files can change it.
+        return [k,dev,ino,mode,nlink,size,mtimeNs,ctimeNs,readFileSync(path)];
+      }));
       const review=(items,event='',warn=false)=>{
         const before=snapshot();
         const p=spawnSync(process.execPath,[cmd,'witness','review','practice',rev,dir,'12',
@@ -361,8 +366,9 @@ function localReview(run){
         assert.equal(report.event,event);
         assert.equal(report.privateCommitmentsMatched,event==='review-log'?2:0);
         assert(!report.eligibleForWitness&&!report.independentCustody&&!report.builderOutageProved);
+        return log;
       };
-      run({trial,dest,answers,review,frozen,done,name,note});
+      run({trial,dest,answers,review,frozen,done,name,note,away:away.path});
     });
   }finally{away.remove()}
 }
@@ -413,4 +419,71 @@ test('a partial final record is never silently downgraded to a notes-only review
       review([frozen]);review([frozen,done]);
     });
   }
+});
+
+// R-03. Removing files from a disposable working copy cannot erase the
+// obligation to check a pin already held elsewhere. Move rather than destroy
+// the fictional pair so we can check the original again.
+test('missing both final files stays unresolved when a separate comparison pin was retained',()=>{
+  localReview(({trial,dest,answers,review,frozen,done,away})=>{
+    put(dest('two'),encode(answers[1]));
+    trial('matching-openings',true);
+    put(done,readFileSync(dest('compare.pin')));
+    const before=review([frozen,done],'review-log');
+    for(const k of ['compare.json','compare.pin'])renameSync(dest(k),join(away,k));
+    review([frozen,done]);
+    const notes=review([frozen],'review-notes');
+    assert.notEqual(notes,before);
+    for(const k of ['compare.json','compare.pin'])renameSync(join(away,k),dest(k));
+    assert.equal(review([frozen,done],'review-log'),before);
+  });
+});
+
+test('quiet early refusal cannot clear a conflicting private history',()=>{
+  localReview(({trial,dest,answers,review,frozen,done,name,note})=>{
+    put(dest('two'),encode(answers[1]));
+    trial('matching-openings',true);
+    put(done,readFileSync(dest('compare.pin')));
+    const first=note(1);
+    put(dest(name(2)),encode({attempt:2,previous:digest('private comparison attempt/1',first),
+      outcome:'different-results'}));
+    review([frozen]); // Required comparison pin absent. Stops before warning.
+    trial(null);     // Already compared. No new record or warning.
+    review([frozen,done],'review-log',true);
+    assert.equal(note(2).outcome,'different-results');
+  });
+});
+
+test('notes-only output does not tell a bystander whether a matching or different result was observed',()=>{
+  localReview(({trial,dest,answers,review,frozen,name,note})=>{
+    trial('opening-unavailable');
+    const waiting=review([frozen],'review-notes');
+    put(dest('two'),encode(answers[1]));
+    trial('matching-openings',false,'two','outside',false,'0');
+    assert.equal(review([frozen],'review-notes'),waiting);
+    // Artificial replacement of the last note. It has no separately held
+    // successor. A quiet review cannot prove earlier notes were preserved.
+    const tail=note(2);
+    writeFileSync(dest(name(2)),encode({...tail,outcome:'different-results'}));
+    assert.equal(review([frozen],'review-notes'),waiting);
+    assert.equal(note(2).outcome,'different-results');
+  });
+});
+
+test('a completed comparison may use note 256 and still needs the pins on return',()=>{
+  localReview(({trial,dest,answers,review,frozen,done,name,note})=>{
+    trial('opening-unavailable');
+    let previous=digest('private comparison attempt/1',note(1));
+    for(let i=2;i<=255;i++){
+      const row={attempt:i,previous,outcome:'opening-unavailable'};
+      put(dest(name(i)),encode(row));
+      previous=digest('private comparison attempt/1',row);
+      if(i===248||i===249)review([frozen],'review-notes',i===249);
+    }
+    put(dest('two'),encode(answers[1]));
+    trial('matching-openings',true,'two','outside',true);
+    put(done,readFileSync(dest('compare.pin')));
+    assert.equal(note(256).outcome,'matching-openings');
+    review([frozen,done],'review-log',true);
+  });
 });

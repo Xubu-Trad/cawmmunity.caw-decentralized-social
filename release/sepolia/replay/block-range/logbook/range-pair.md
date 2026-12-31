@@ -48,23 +48,41 @@ At `7c09dbaf` the reviewer independently reproduced 18 focused checks and the fi
 
 A returning witness can now re-read the records **without writing, asking either holder to reopen, or disclosing a name**. Use only on a quiet, isolated copy of the draft example. Stop all writers first. The `witness` function below supplies the original context and the existing clock-bound argument. This command makes no new time observation. Keep the retained pins in private directories outside the witness directory, obtained independently of the copy under review.
 
-~~~bash
-# If neither final file exists
-witness review "$RETAINED_FREEZE_PIN"
+**Start with what you remember retaining separately.** The contents of the working folder alone cannot tell you whether a comparison ever finished. [R-03](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/112#issuecomment-8255906199) demonstrated this by setting aside both final files on a fictional copy.
 
-# If both compare.json and compare.pin exist
+| What you have | What to conclude |
+| --- | --- |
+| A previously retained comparison pin or independent reason to expect a completed record | Require both outside pins and both local final files. If any are missing, record **unresolved missing evidence** privately. Stop. A notes-only result cannot substitute for the missing comparison. |
+| Just one local final file | The pair is incomplete. Preserve it and stop. |
+| Neither local final file and no evidence of earlier completion | You can check the retained notes alone. Completion is unknown. If unsure whether a pin ever existed, keep that question open. |
+
+~~~bash
+# When checking a completed comparison, always supply both outside pins.
 witness review "$RETAINED_FREEZE_PIN" "$RETAINED_COMPARE_PIN"
+
+# Only to inspect notes when no completed record is expected.
+witness review "$RETAINED_FREEZE_PIN"
 ~~~
 
 * `review-notes` indicates the freeze and note sequence were read. It always reports zero completed matches, even if the last note records matching answers.
 * `review-log` requires both outside pins, both local final files, the same frozen prefix and a full replay of the six recorded stages, including both openings. This rechecks the witness record. It does not run the archive readers or authenticate the pins.
 * A partial pair, absent required pin, damaged chain or change between reads stops the check. Missing evidence stays missing. Never recreate a retained pin from the files it is supposed to check.
 * During comparison or review, a generic **PRIVATE REVIEW** warning means to preserve the evidence and examine the notes locally. It appears for incompatible match and disagreement observations under one freeze, a completed log missing its expected last matching note, or the last eight slots of the 256-note limit. It prints no reason, outcome, role, filename or digest. A local warning cannot overturn a valid comparison or decide which record to trust. Resolve any inconsistency independently before relying on it. A consistent-looking replacement history can still go undetected.
-* At the limit no further attempt will be written, even if valid files arrive later. Avoid polling with `compare`. Review is read-only. Do not delete, rename or restart a record to force success.
+* The warning starts at note 249. Note 256 can finish a valid comparison. If it records an unavailable opening instead, a later attempt cannot complete the round. Avoid polling with `compare`. Review is read-only. Do not delete, rename or restart a record to force success.
+
+**Read the notes privately.** The same generic `review-notes` output can follow unavailable openings, different answers or matching answers. It cannot show that everyone agreed. An `INCOMPLETE` result may stop before a warning can appear. Silence establishes nothing about consistency. The review covers the freeze, numbered notes, supplied pins and any required final comparison. Other files and intermediate work in the directory are outside that conclusion. Keep all files, hashes, roles and paths private.
 
 **What stays unknown.** A completed log alone cannot show whether *either* holder ran the optional checks, whether both checked the same reference or where either copy came from. Checking two consistent copies supplied by one source cannot resolve conflicting views across holders. No new receipts, identities, contact or participation are requested.
 
 The additional focused controls invoke both holder commands on disposable stations, change a pin after a successful check, preserve the earlier fictional path, distinguish a failed comparison with a matching note, simulate conflicting histories in both directions and cover exhaustion and read-only review. The synthetic holders and all pins share one operator. At this revision **27 of 27** focused tests and the Go outside-reader checks passed. Each of three new runs matched the published 12-block, 17-receipt aggregate byte for byte. These checks do not establish an independently witnessed return.
+
+### R-03 follow-up · 31 December 2026 UTC
+
+The independent reviewer reproduced all 27 checks at `c15c3438` and reported 169 additional synthetic command operations. Their second execution used the same operator. They did not repeat participant-side recovery. The [full account](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/112#issuecomment-8255906199) covers the missing-pair ambiguity and what the warnings do and do not reveal.
+
+Four new [regression checks](range-progress.test.mjs) exercise the unchanged witness commands on disposable records. They set aside and restore both final files, show a refusal that occurs before a warning, compare intentionally indistinguishable terminal output for three different histories, and complete a valid comparison on note 256. The review test compares file bytes, device and inode, mode, link count, size and modification and change times before and after. It excludes access times, which a read may change.
+
+Locally all **31** focused checks passed twice on Node 24.20.0 with external networking disabled. The Go outside-reader tests passed and one 12-block fictional run reproduced [the same aggregate](range-two-example.json) byte for byte. Its SHA-256 was `60159b88853adf37dadbdd385242553d55e5659516522f2463399be963287e90`. The 179 other exercise inputs matched `c15c3438`. This change is confined to the guide and tests. [The hold](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) continues. There is no new schedule, participation request, independently witnessed outage or custody result.
 
 ## Repeat the test
 
