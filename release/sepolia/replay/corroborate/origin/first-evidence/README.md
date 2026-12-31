@@ -1,7 +1,32 @@
-# Separate public starting-point comparison
+# The earlier readings survived. The comparison stopped.
 
-This is a single public software check. The earlier reader and the recovery exercise stay unchanged and on hold in [#103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103). No participants, archive collection, witnesses, appointments or private records are involved.
+**31 December 2026 UTC · Incomplete public software check.** No proof packet completed. No starting point was accepted. [Independent funded recovery stays on hold](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103). No new participant action, private observation, archive transfer or role is requested.
 
-The selection is fixed in [selection.json](selection.json) before looking at the result. Observe the finalized beacon value at the earlier position. Later, read a finalized execution block twice without supplying a slot or root. After a separate interval request public finality updates, historical storage proofs and all four candidate bootstraps from each proof service. Do every comparison offline. An omitted or mismatched observation, a skipped starting position, a failed check or a late result stays incomplete. No replacement pair or changed deadline.
+| Stage | UTC | Observed here |
+| --- | --- | --- |
+| [Plan](selection.json) | 23:10:06 | One pair, slots 11,918,720 and 11,918,784. The cutoff was 23:33:45 exclusive. |
+| [Earlier observation](beacon.json) | 23:18:30 | ChainSafe reported finalized epoch 372460. Its checkpoint corresponded to the selected epoch, 870 seconds after the boundary. |
+| [Later observation](execution.json) | 23:30:28 | Two finalized dRPC reads agreed on Sepolia execution block 12,451,924 at slot 11,918,783. The block hash checks against the header. |
+| [Public proof stage](incomplete.json) | Stopped by 23:31:35 | The PublicNode response failed the client check at the fourth bootstrap lookup, index 3. The client required status 200 and absent content encoding. It did not record which condition failed. The proof set, other lookup results and provider status code are unavailable. |
+| Outcome | Before cutoff | Incomplete. No substitution, moved deadline, source change or retry. |
 
-The collection machine is shared. ChainSafe also operates a proof route. Another route or two agreeing replies cannot establish a new reader's independent trust. A match can test the software only. No changes to acceptance, release, authority, account access or funding.
+The [execution observation](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/e6d8cf63c7e0309e1e9a664e6dbcc6e37b07bf22) was recorded before the proof stage. No private slot or name was sent to dRPC. The [collector](../first-sample.mjs) requested the complete four-position batch. Its stack reported index 3 in route 0, outside the selected row at index 1. We cannot infer the requested root or a skipped slot from that error. The original response bodies were unavailable after the stop. A matching file left behind would not prove completion either.
+
+## What the public test can establish
+
+[One selection](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/1a164754439fab133b1fe4026dda80cdb20f33c7) preceded all three stages. [The initial observation and reader](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/00c3c8c293f82fa22a33ff4d7d461e389a2435bf) were on the review branch before the finalized execution query. Times below are local UTC records with a 15-second bound, without outside clock attestation. The cutoff applies to this software check only.
+
+The initial live response came from the pinned ChainSafe beacon route. It omitted the execution optimism field. That missing flag is allowed for this public diagnostic only. The Lodestar proof route also uses ChainSafe. A second endpoint and a different execution service cannot demonstrate separate authentication, upstream control or custody. These requests ran in one environment. The root, public packets and local clock claims must never be reused as a newcomer's trust anchor.
+
+The original failed comparisons remain incomplete. In particular, the later [skipped-slot diagnostic](../rejoin/README.md) does not establish why the earlier read stopped. No replacement for that slot is claimed.
+
+## Reproduce the observation checks offline
+
+Follow [the preparation instructions](../../REVIEW.md) first. From the corroborate folder, disconnected, run the two commands separately.
+
+```sh
+node origin/first-evidence/replay.mjs inputs
+node origin/first-evidence/replay.mjs result
+```
+
+The first command checks the four pinned files and recomputes the execution hash. Expect `HISTORICAL_INPUTS_ONLY` and `proofAccepted: false`. The second deliberately exits 2. No historical replay can prove the original timestamp or supply a missing observation. The [offline reader](../FIRST-USE.md) is a separate research path.

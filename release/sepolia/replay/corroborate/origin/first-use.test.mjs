@@ -9,6 +9,8 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {chain} from './common-window.mjs';
+import {readHeader} from '../../beacon/header.mjs';
+import {routes} from './public-committee.mjs';
 import {encode,stamp} from './collect.mjs';
 import {inputWindow,arrival,inspectStart,executionParents,onTime} from './first-use.mjs';
 import {publicBeacon,publicExecution,lookupRoots,publicProofs} from './first-sample.mjs';
@@ -218,4 +220,70 @@ test('offline command discloses no readings, accepts only six distinct protected
     assert.deepEqual(files.map(f=>readFileSync(f)),before);
     writeFileSync(files[1],encode({...v.witness,note:'fictional-only'}));attempt();
   }finally{rmSync(base,{recursive:true,force:true})}
+});
+
+// Never pass a privately chosen root to the network helper. All inputs here
+// come from the same old public sample. Neighbour headers stand in only
+// for the three discarded responses on each route.
+test('both public clients request four roots from their own records without any selection signal',async()=>{
+  const v=sample(),rows=json('headers');
+  const expected=lookupRoots(v.packets[0]);
+  async function run(changed){
+    let tick=Math.max(...v.packets.map(p=>p.arrived)),holds=0;
+    const requests=[[],[]],proofs=[0,0];
+    const get=async(url,options)=>{
+      const i=labels.findIndex(k=>routes[k].some(base=>url===base||url.startsWith(base+'/')));
+      assert(i>=0);
+      const p=v.packets[i],label=labels[i];
+      if(url===routes[label][1]){
+        assert(['eth_getBlockByHash','eth_getProof'].includes(options.body.method));
+        const proof=options.body.method==='eth_getProof';
+        if(proof)proofs[i]++;
+        return {id:1,jsonrpc:'2.0',result:proof?p.proof:p.execution};
+      }
+      if(url.endsWith('finality_update'))return p.update;
+      if(url.includes('updates?start_period='))return p.steps;
+      if(url.includes('/headers/'))return p.preceding;
+      assert(url.includes('/light_client/bootstrap/'));
+      const root=url.split('/').at(-1);
+      const row=rows[label].find(h=>h.data.root===root);
+      if(!row)return p.tip;
+      requests[i].push(root);
+      if(root===expected[1])return changed&&i===1?{...v.bootstrap,different:true}:v.bootstrap;
+      return {data:{header:{beacon:row.data.header.message}}};
+    };
+    const data=await publicProofs(get,()=>tick,async()=>{if(++holds===2)tick+=17});
+    assert.deepEqual(proofs,[1,1]);
+    assert.deepEqual(requests,[expected,expected]);
+    assert.deepEqual(data.notice.queried,requests);
+    assert.equal(data.notice.hashes[0][1],data.notice.hashes[1][1]);
+    assert.deepEqual(data.bootstrap,v.bootstrap);
+  }
+  await run(false);
+  await assert.rejects(run(true));
+});
+
+test('a period crossing cannot be silently treated as a fresh start',()=>{
+  const v=fiction(),slot=8192*(Math.floor(v.first.slot/8192)+1)-32;
+  v.first.slot=slot;
+  v.first.observedAt=stamp(slot)+800;
+  v.witness.observedAt=stamp(slot+64)+800;
+  assert.throws(()=>inputWindow(v.first,v.witness,v.groups,v.witness.observedAt+32),
+    /observation age or period/);
+});
+
+test('a skipped epoch boundary in an authentic later history still has no occupied start there',()=>{
+  const read=name=>JSON.parse(readFileSync(new URL('rejoin/'+name+'-diagnostic.json',import.meta.url)));
+  const pairs=JSON.parse(readFileSync(new URL('rejoin/after-cutoff.json',import.meta.url))).rows;
+  for(const label of labels){
+    const {packet:p,proof}=read(label);
+    const header=readHeader(pairs.find(r=>r.label===label).parent);
+    const b={height:Number(p.execution.number),hash:p.execution.hash};
+    const rows=executionParents(b,p.execution,proof);
+    assert.equal(header.root,rows[0].root);
+    assert.equal(header.slot,11918431);
+    assert.equal(rows[0].slot,11918432);
+    assert.equal(rows[0].root,'0x05ffca0f6075f086ce38a2f025599d70ab2f7c3dfa6f675afdb489a10a16dbda');
+    assert.equal(Number(p.update.data.finalized_header.beacon.slot),11918464);
+  }
 });
