@@ -5,9 +5,9 @@ import {createServer} from 'node:http';
 import {fileURLToPath} from 'node:url';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {spawnSync} from 'node:child_process';
+import {spawnSync,spawn} from 'node:child_process';
 import {mkdtempDisposableSync,writeFileSync,linkSync,unlinkSync,openSync,closeSync,existsSync,readFileSync,mkdirSync} from 'node:fs';
-import {observe,compareLocal,examine} from './common-source.mjs';
+import {observe,compareLocal,examine,observeOutside,outsideNote} from './common-source.mjs';
 import {preparePolicy} from './common-prepare.mjs';
 import {commitLocal} from './common-private.mjs';
 import {example,downloads} from './common-example.mjs';
@@ -232,4 +232,165 @@ test('synthetic offline file handoff writes the exact policy and no control labe
     assert.deepEqual(commitLocal([read,records[2],records[1],records[3]],at+6,tag('7')).ref,
       {root:other.root,slot:other.slot});
   }finally{open.forEach(fd=>closeSync(fd));tmp.remove()}
+});
+
+// Fixed-path outside evidence is optional. These controls assign a test clock
+// and either a published header or a different fictional one to the same API.
+const paths=['/eth/v1/beacon/genesis','/eth/v1/node/syncing','/eth/v1/beacon/headers/finalized',
+  '/eth/v1/beacon/states/head/finality_checkpoints','/eth/v1/beacon/headers/finalized','/eth/v1/node/syncing'];
+function fixedData(){
+  return JSON.parse(JSON.stringify({schema:'caw/sepolia/local-outside-view/1',chain:11155111,
+    began:at,times:Array(6).fill(at),observations:[chain,before,header,state,header,before],salt:tag('e')}));
+}
+function changedTip(x){
+  const [, ,h,r]=x.observations;
+  h.data.header.message.body_root='0x'+tag('c');
+  const old=h.data.root;
+  h.data.root=tree(h.data.header.message);
+  assert.notEqual(h.data.root,old);
+  for(const entry of Object.values(r.data))if(entry.root===old)entry.root=h.data.root;
+  x.observations[4]=structuredClone(h);
+}
+const identity=raw=>Buffer.from(hash(raw)+'\n');
+const derive=(data,now=at)=>{
+  const raw=encode(data);
+  return outsideNote(raw,identity(raw),now);
+};
+test('fixed view yields the existing five-field outside note and zero new authority',()=>{
+  const raw=derive(fixedData());
+  assert.deepEqual(raw,encode(other));
+  const marks=notes();
+  marks[2]=raw;
+  const base=preparePolicy(files(),marks,at+3);
+  assert.deepEqual(base,preparePolicy(files(),notes(),at+3));
+  const alternate=fixedData();
+  changedTip(alternate);
+  const different=derive(alternate);
+  assert.notDeepEqual(raw,different);
+  assert.throws(()=>preparePolicy(files(),[...marks.slice(0,2),different],at+3),/separate recent observation/);
+  assert.throws(()=>outsideNote(encode(alternate),identity(encode(fixedData())),at),/outside bytes/);
+  const expires=stamp(other.slot)+1800-15;
+  assert.deepEqual(derive(fixedData(),expires-1),raw);
+  assert.throws(()=>derive(fixedData(),expires),/outside age/);
+  assert.throws(()=>derive(fixedData(),expires+1));
+  assert.throws(()=>derive(fixedData(),at-1));
+});
+test('fixed view rejects changed finality, optimistic or stale status, metadata and noncanonical input',()=>{
+  const mistakes=[
+    x=>x.observations[0].data.genesis_time='123',x=>x.observations[1].data.is_syncing=true,
+    x=>x.observations[1].data.sync_distance='1',x=>x.observations[5].data.el_offline=true,
+    x=>x.observations[5].data.is_optimistic=true,x=>x.observations[1].data.head_slot='1',
+    x=>x.observations[5].data.head_slot=String(+before.data.head_slot-1),
+    x=>x.observations[1].operator='synthetic',x=>x.observations[2].data.canonical=false,
+    x=>x.observations[2].execution_optimistic=true,x=>x.observations[3].data.finalized.root=selected.data.root,
+    x=>x.observations[3].data.finalized.epoch='1',x=>x.observations[3].execution_optimistic=true,
+    x=>x.observations[4].finalized=false,x=>x.observations[4]=selected,
+    x=>x.observations[4].data.header.signature='0x'+'cf'.repeat(96),
+    x=>x.observations.reverse(),x=>x.observations.pop(),x=>x.times.push(at),x=>x.times[2]--,
+    x=>x.times[2]=String(at),x=>x.began-=46,x=>x.times[5]+=1,x=>x.chain=1,
+    x=>x.schema+='bad',x=>x.selector='synthetic',x=>x.salt=tag('0')
+  ];
+  for(const mutate of mistakes){
+    const value=fixedData();
+    mutate(value);assert.throws(()=>derive(value),String(mutate));
+  }
+  const raw=encode(fixedData());
+  for(const v of [Buffer.concat([raw,Buffer.from(' ')]),Buffer.from('{"data":0,"data":1}'),Buffer.alloc(65537)])
+    assert.throws(()=>outsideNote(v,identity(v),at));
+  assert.throws(()=>outsideNote(raw,Buffer.from(hash(raw)),at));
+});
+
+async function localPeer(callback){
+  const log=[];
+  let options={data:fixedData(),fail:''};
+  const server=createServer((req,res)=>{
+    const i=log.length%paths.length;
+    log.push([req.method,req.url,req.headers.authorization,req.headers.cookie,req.headers.referer]);
+    const payload=options.data.observations[i];
+    if(!payload){res.writeHead(404);res.end();return}
+    if(i===2&&options.fail==='redirect'){res.writeHead(302,{location:'/unlisted'});res.end();return}
+    res.setHeader('Content-Type',i===2&&options.fail==='type'?'text/html':'application/json');
+    if(i===2){
+      if(options.fail==='headers')res.setHeader('X-Field','x'.repeat(8192));
+      if(options.fail==='ambiguous')res.setHeader('Content-Type',['application/json','text/html']);
+      if(options.fail==='compressed')res.setHeader('Content-Encoding','gzip');
+      if(options.fail==='overflow'){res.end('x'.repeat(8193));return}
+      if(options.fail==='bom'){res.end('\ufeff'+JSON.stringify(payload));return}
+    }
+    res.end(JSON.stringify(payload));
+  });
+  await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
+  try{await callback(String(server.address().port),log,options)}
+  finally{server.closeAllConnections();await new Promise(done=>server.close(done))}
+}
+test('two different targets produce identical fixed GETs without root, slot, token, bootstrap or fallback',async t=>{
+  t.mock.method(Date,'now',()=>at*1000);
+  await localPeer(async(port,log,options)=>{
+    for(const value of ['80','5052/a','127.0.0.1','https://example.invalid','65536',null])
+      await assert.rejects(observeOutside(value));
+    assert.equal(log.length,0);
+    const expected=paths.map(p=>['GET',p,undefined,undefined,undefined]);
+    const primary=await observeOutside(port);
+    assert.deepEqual(log,expected);
+    changedTip(options.data);
+    const alternate=await observeOutside(port);
+    assert.deepEqual(log.slice(6),expected);
+    assert.notDeepEqual(outsideNote(primary,identity(primary),at),outsideNote(alternate,identity(alternate),at));
+    for(const failure of ['redirect','overflow','type','headers','ambiguous','compressed','bom']){
+      log.length=0;options.fail=failure;
+      await assert.rejects(observeOutside(port));
+      assert.deepEqual(log,expected.slice(0,3));
+    }
+  });
+});
+
+test('fixed capture and offline extraction are quiet, owner-only, one-use files with a separate pin',async()=>{
+  const tmp=mkdtempDisposableSync(join(tmpdir(),'outside-test-'));
+  const dir=join(tmp.path,'observe'),extract=join(tmp.path,'read');
+  const command=fileURLToPath(new URL('./common-source.mjs',import.meta.url));
+  const invoke=(cwd,args,fd='ignore',s=at)=>new Promise((resolve,reject)=>{
+    const code="import {mock} from 'node:test';import {pathToFileURL} from 'node:url';"+
+      "mock.method(Date,'now',()=>"+String(s*1000)+");await import(pathToFileURL(process.argv[1]).href);";
+    const c=spawn(process.execPath,['--input-type=module','-e',code,command,...args],{
+      cwd,timeout:18000,stdio:[fd,'pipe','pipe']});
+    let out='',err='';
+    c.stdout.on('data',b=>out+=b);c.stderr.on('data',b=>err+=b);
+    c.on('error',reject);c.on('close',status=>resolve({out,err,status}));
+  });
+  const failure=r=>assert.deepEqual(r,{out:'',err:'INCOMPLETE. Keep records local. No confirmation.\n',status:2});
+  try{
+    mkdirSync(dir,{mode:0o700});mkdirSync(extract,{mode:0o700});
+    await localPeer(async(port,log)=>{
+      assert.deepEqual(await invoke(dir,['observe-outside',port]),{out:
+        'LOCAL OUTSIDE VIEW ONLY. Retain the pin separately. No trust claim.\n',err:'',status:0});
+      assert.equal(log.length,6);
+      failure(await invoke(dir,['observe-outside',port]));assert.equal(log.length,6);
+    });
+    const view=readFileSync(join(dir,'outside-view.json')),pin=join(dir,'keep-apart.txt');
+    assert.deepEqual(readFileSync(pin),identity(view));
+    const read=(where=extract,s=at,path=pin,extra=[])=>{
+      const fd=openSync(path,'r');
+      return invoke(where,['extract-outside',...extra],fd,s).finally(()=>closeSync(fd));
+    };
+    failure(await read(dir));
+    const path=join(extract,'outside-view.json'),result=join(extract,'recent.json');
+    writeFileSync(path,view,{mode:0o600});
+    failure(await read(extract,at,pin,['unexpected']));
+    failure(await read(extract,at-1));failure(await read(extract,stamp(other.slot)+1785));
+    const tampered=join(tmp.path,'different.txt');
+    writeFileSync(tampered,tag('9')+'\n',{mode:0o600});
+    failure(await read(extract,at,tampered));
+    const second=join(tmp.path,'linked');linkSync(pin,second);
+    failure(await read());unlinkSync(second);
+    linkSync(path,second);failure(await read());unlinkSync(second);
+    assert(!existsSync(result));
+    assert.deepEqual(await read(extract,at+1),{out:
+      'LOCAL NOTE ONLY. No sender, origin or custody authenticated.\n',err:'',status:0});
+    assert.deepEqual(readFileSync(result),encode(other));
+    failure(await read());
+    assert.deepEqual(readFileSync(result),encode(other));
+    assert.deepEqual(readFileSync(path),view);
+    const keep=notes();keep[2]=readFileSync(result);
+    assert.deepEqual(preparePolicy(files(),keep,at+3),preparePolicy(files(),notes(),at+3));
+  }finally{tmp.remove()}
 });

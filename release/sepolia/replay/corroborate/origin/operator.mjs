@@ -14,7 +14,7 @@ const genesis={genesis_time:'1655733600',
   genesis_validators_root:'0xd8ea171f3c94aea21ebc42a1ed61052acf3f9209c00e4efbaaddac09ed9b8078',
   genesis_fork_version:'0x90000069'};
 const local='127.0.0.1';
-function synced(row,now){
+export function synced(row,now){
   const d=row?.data;
   assert(fields(d,'head_slot sync_distance is_syncing is_optimistic el_offline')&&
     d.is_syncing===false&&d.sync_distance==='0'&&d.el_offline===false&&d.is_optimistic===false,

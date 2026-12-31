@@ -4,12 +4,13 @@
 import assert from 'node:assert/strict';
 import {Agent,request} from 'node:http';
 import {pathToFileURL} from 'node:url';
-import {constants,closeSync,fsyncSync,lstatSync,openSync,readdirSync,realpathSync} from 'node:fs';
+import {constants,closeSync,fsyncSync,fstatSync,readSync,lstatSync,openSync,readdirSync,realpathSync} from 'node:fs';
 import {randomBytes} from 'node:crypto';
 import {networkInterfaces} from 'node:os';
 import {fields,readHeader} from '../../beacon/header.mjs';
 import {decode} from '../../independent/anchor.mjs';
-import {collect,inspect} from './operator.mjs';
+import {genesis} from './parent-line.mjs';
+import {collect,inspect,synced} from './operator.mjs';
 import {beacon,clock,digest,encode,hash,stamp,store} from './collect.mjs';
 import {chain,age,uint} from './common-window.mjs';
 import {bootstrapPin} from './common-reader.mjs';
@@ -19,28 +20,33 @@ const local='127.0.0.1',limit=131072;
 const format='caw/sepolia/local-source/1';
 const checkpoints='/eth/v1/beacon/states/head/finality_checkpoints';
 const bootstrap='/eth/v1/beacon/light_client/bootstrap/';
-async function localGet(port,path){
+async function localGet(port,path,fixed=false){
   assert(typeof port==='string'&&/^[1-9][0-9]{3,4}$/.test(port)&&+port>=1024&&+port<65536);
-  assert(path===checkpoints||path.startsWith(bootstrap)&&beacon(path.slice(bootstrap.length)));
+  assert(fixed?fixedPaths.includes(path):path===checkpoints||path.startsWith(bootstrap)&&beacon(path.slice(bootstrap.length)));
   const agent=new Agent({keepAlive:false,proxyEnv:{}});
   let res;
   try{
     res=await new Promise((resolve,reject)=>{
-      const req=request({host:local,port:+port,method:'GET',agent,path,signal:AbortSignal.timeout(6000),
+      const req=request({host:local,port:+port,method:'GET',agent,path,...(fixed?{maxHeaderSize:8192}:{}),
+        signal:AbortSignal.timeout(6000),
         headers:{accept:'application/json','accept-encoding':'identity','cache-control':'no-store'}},resolve);
       req.on('error',reject);req.end();
     });
-    assert(res.socket.remoteAddress===local&&res.statusCode===200&&
+    assert(res.socket.remoteAddress===local&&res.socket.remotePort===+port&&res.statusCode===200&&
       /^application\/json(?:\s*;|$)/i.test(res.headers['content-type']||'')&&
       (res.headers['content-encoding']??'identity')==='identity','local response');
+    if(fixed)assert(res.headersDistinct['content-type']?.length===1&&
+      (res.headersDistinct['content-encoding']?.length??0)<=1,'ambiguous local response');
     const parts=[];let size=0;
     for await(const chunk of res){
       size+=chunk.length;
-      assert(size<=(path===checkpoints?8192:limit),'record too large');
+      assert(size<=(fixed||path===checkpoints?8192:limit),'record too large');
       parts.push(chunk);
     }
     assert(res.complete,'incomplete response');
-    return decode(Buffer.concat(parts));
+    const bytes=Buffer.concat(parts);
+    if(fixed)assert(!bytes.subarray(0,3).equals(Buffer.from([0xef,0xbb,0xbf])),'unexpected byte order mark');
+    return decode(bytes);
   }finally{res?.destroy();agent.destroy()}
 }
 
@@ -92,6 +98,104 @@ export async function observe(port){
   return value;
 }
 
+// An outside reader who already independently trusts a different local
+// client can observe it without requesting ANY root, slot or bootstrap.
+// The same six ordinary reads cover every possible successful result.
+// This does not alter observe(port), public examples, or finality checks.
+const fixedPaths=Object.freeze([
+  '/eth/v1/beacon/genesis','/eth/v1/node/syncing',
+  '/eth/v1/beacon/headers/finalized',checkpoints,
+  '/eth/v1/beacon/headers/finalized','/eth/v1/node/syncing'
+]);
+const fixedSchema='caw/sepolia/local-outside-view/1';
+const outsideError=15;
+export async function observeOutside(port){
+  const began=clock(),observations=[],times=[];
+  const start=process.hrtime.bigint();
+  let previous=began;
+  for(const path of fixedPaths){
+    observations.push(await localGet(port,path,true));
+    const at=clock();
+    const elapsed=Number(process.hrtime.bigint()-start)/1e9;
+    assert(at>=previous&&at-began<=45&&elapsed<=45&&Math.abs(at-began-elapsed)<=2,'sampling clock');
+    times.push(at);previous=at;
+  }
+  const view=encode({schema:fixedSchema,chain,began,times,observations,salt:randomBytes(32).toString('hex')});
+  outsideNote(view,Buffer.from(hash(view)+'\n'),clock());
+  return view;
+}
+
+// No historical override. A pin binds bytes, never origin or custody.
+export function outsideNote(view,pin,now){
+  assert(Buffer.isBuffer(view)&&view.length>0&&view.length<=65536&&uint(now));
+  assert(Buffer.isBuffer(pin)&&pin.equals(Buffer.from(hash(view)+'\n')),'outside bytes');
+  const row=decode(view);
+  assert(encode(row).equals(view)&&fields(row,'schema chain began times observations salt')&&
+    row.schema===fixedSchema&&row.chain===chain&&digest(row.salt)&&uint(row.began));
+  const {began,times,observations}=row;
+  assert(Array.isArray(times)&&Array.isArray(observations)&&
+    times.length===fixedPaths.length&&observations.length===fixedPaths.length);
+  const end=times.at(-1);
+  assert(times.every((t,i)=>uint(t)&&t>=(i?times[i-1]:began))&&end<=now&&end-began<=45);
+  const [origin,before,first,state,last,after]=observations;
+  assert.deepEqual(origin,{data:genesis},'outside chain');
+  assert(fields(before,'data')&&fields(after,'data'));
+  const a=synced(before,times[1]),b=synced(after,end);
+  const tip=readHeader(first),repeat=readHeader(last);
+  assert(a>=tip.slot&&b>=a&&tip.root===repeat.root&&tip.slot===repeat.slot,'outside history changed');
+  assert.deepEqual(first.data.header,last.data.header,'outside header changed');
+  matches(state,tip);
+  assert(age(tip.slot,began,end,outsideError)&&now+outsideError<stamp(tip.slot)+1800,'outside age');
+  return encode({schema:'caw/sepolia/outside-recent/1',chain,observedAt:end,slot:tip.slot,root:tip.root});
+}
+
+const viewFile='outside-view.json',viewPin='keep-apart.txt',noteFile='recent.json';
+const readSeparate=()=>{
+  const status=()=>fstatSync(0,{bigint:true});
+  const f=status();
+  assert(f.isFile()&&f.nlink===1n&&f.size===65n&&f.uid===BigInt(process.getuid())&&(f.mode&0o077n)===0n);
+  const bytes=Buffer.alloc(65);
+  assert(readSync(0,bytes,0,65,0)===65);
+  const after=status();
+  for(const key of ['dev','ino','mode','uid','nlink','size','mtimeNs','ctimeNs'])assert(f[key]===after[key]);
+  return bytes;
+};
+function syncDirectory(){
+  const dir=openSync('.',constants.O_RDONLY|constants.O_DIRECTORY|constants.O_NOFOLLOW);
+  try{fsyncSync(dir)}finally{closeSync(dir)}
+}
+async function fixedCommand(mode,port){
+  if(mode==='observe-outside'){
+    assert(process.argv.length===4);
+    owned([]);
+    const raw=await observeOutside(port);
+    owned([]);
+    const pin=Buffer.from(hash(raw)+'\n');
+    store(viewFile,raw);store(viewPin,pin);
+    syncDirectory();owned([viewFile,viewPin]);
+    assert(raw.equals(loadLocal(viewFile))&&pin.equals(loadLocal(viewPin)));
+    outsideNote(raw,pin,clock());
+    return 'LOCAL OUTSIDE VIEW ONLY. Retain the pin separately. No trust claim.';
+  }
+  assert(process.argv.length===3&&mode==='extract-outside');
+  const away=()=>assert(Object.values(networkInterfaces()).flat().every(x=>x.internal));
+  away();owned([viewFile]);
+  const start=clock(),pin=readSeparate(),view=loadLocal(viewFile);
+  const note=outsideNote(view,pin,start);
+  function unchanged(names){
+    away();owned(names);
+    assert(readSeparate().equals(pin)&&loadLocal(viewFile).equals(view));
+    const end=clock();
+    assert(end>=start&&outsideNote(view,pin,end).equals(note));
+  }
+  unchanged([viewFile]);
+  store(noteFile,note);
+  syncDirectory();
+  assert(loadLocal(noteFile).equals(note));
+  unchanged([viewFile,noteFile]);
+  return 'LOCAL NOTE ONLY. No sender, origin or custody authenticated.';
+}
+
 const book='source.json',file='reference.json',receipt='separate.txt';
 function owned(expected){
   const info=lstatSync('.');
@@ -113,6 +217,7 @@ export function compareLocal(bytes,reference,separate,at,mode){
 }
 async function main([mode,port]){
   process.umask(0o077);
+  if(mode==='observe-outside'||mode==='extract-outside')return fixedCommand(mode,port);
   if(mode==='observe'){
     assert(process.argv.length===4);
     owned([]);
@@ -123,8 +228,7 @@ async function main([mode,port]){
     store(book,bytes);
     store(file,encode(data.reference));
     store(receipt,Buffer.from(hash(bytes)+'\n'));
-    const dir=openSync('.',constants.O_RDONLY|constants.O_DIRECTORY|constants.O_NOFOLLOW);
-    try{fsyncSync(dir)}finally{closeSync(dir)}
+    syncDirectory();
     owned([book,file,receipt]);
     compareLocal(loadLocal(book),loadLocal(file),loadLocal(receipt),clock(),'current');
     return 'OBSERVATION ONLY. Keep the pin separately. Do not send files to the project.';

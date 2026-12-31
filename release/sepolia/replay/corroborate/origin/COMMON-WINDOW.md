@@ -133,6 +133,35 @@ Both paths returned the same signature for slot **11912931** and the same finali
 
 The original seven changes and two further committee checks are relative to the retained example. One operator observed overlapping public sources. There is no witness, externally authenticated starting point, archive custody result or release decision here.
 
+## Outside observation without a lookup by root or slot
+
+This optional reader is for someone who **already** has a separate, independently authenticated Sepolia node and a checked clock. It creates the five-field recent note for file descriptor 4 below. There is no participant request, collection, new ceremony or release authorization. [The recovery hold](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) continues.
+
+Why a second command? The normal `observe` command above needs a bootstrap by root and a lookback by slot to check a local export. An outside observer only needs to check a current finalized point. The new `observe-outside` command never receives the reader's choice, a target root, a name or an archive. Every successful observation makes the following six GET requests in this order.
+
+1. `/eth/v1/beacon/genesis`
+2. `/eth/v1/node/syncing`
+3. `/eth/v1/beacon/headers/finalized`
+4. `/eth/v1/beacon/states/head/finality_checkpoints`
+5. `/eth/v1/beacon/headers/finalized`
+6. `/eth/v1/node/syncing`
+
+See the [Beacon API](https://github.com/ethereum/beacon-APIs/blob/master/beacon-node-oapi.yaml), [sync status](https://github.com/ethereum/beacon-APIs/blob/master/apis/node/syncing.yaml) and [finality checkpoints](https://github.com/ethereum/beacon-APIs/blob/master/apis/beacon/states/finality_checkpoints.yaml). Only use a non-forwarding local service on IPv4 loopback. A proxy may send requests elsewhere. The host can see request times and a failed observation may stop early. No discovery, redirects, network fallback, retries, selection lookup or bootstrap fetch. A different port number does not establish independence.
+
+**Optional local steps for a trusted operator**
+
+1. Use a private Linux account with a separately checked clock accurate within 15 seconds, a trusted working directory and Node 24. In an empty 0700 folder, run `node /path/to/common-source.mjs observe-outside 5052` only if 5052 is the chosen local API port. Require a successful exit and the local-only status. Keep the 0600 `outside-view.json` private. Retain `keep-apart.txt` separately before relying on the view. It binds the exact bytes and a random salt. It cannot authenticate itself.
+2. In a disconnected Linux environment, prepare a different 0700 directory containing only the original `outside-view.json`. Keep the other file outside that directory on separate trusted storage. Run `node /path/to/common-source.mjs extract-outside < /apart/keep-apart.txt`. Input files must be owner-only regular files with just one link. Use only `recent.json` produced after a zero exit and `LOCAL NOTE ONLY`. It contains schema, chain, observation time, slot and root. Never forward the raw view or its pin. Keep even the smaller note off public channels. If any check or write fails, keep the materials private and disregard that output.
+3. Only use this note in the existing preparation step **if** provenance, independent custody, startup trust, continuity and the time bound have been checked separately. A single reader running both commands against the same node fails this requirement. If a separately authenticated route is missing, stop. These files cannot distinguish two operators from one or detect a false local clock on their own.
+
+**What is checked**
+
+The reader checks Sepolia genesis, sync and execution status, forward head movement or a stable head, and two matching canonical finalized headers. It recomputes their message roots and compares the finalized epoch and root against the intervening state. A skipped boundary, changed header, optimistic state, ambiguous or oversized response, uncertain time or mismatched file stops the read. Sampling allows at most 45 seconds. The timestamp in the output is the last sync read. The full sample and extraction must fall inside the existing age policy, strictly before 30 minutes from the finalized slot including the 15-second error allowance. Extraction has no historical override. Later preparation still requires the held earlier boundary, a matching independent local reference and the existing checks on shared dependencies. The finality readers and committee rotation checks remain necessary.
+
+For a reproduction with no live data, run `node --test --test-concurrency=1 common-source.test.mjs operator.test.mjs` from this folder in a Linux environment with only loopback active. The controls construct two different headers behind the same six paths, reject the disagreeing note in the unchanged intake, exercise the exact expiry second and check file protections and terminal output. They establish program behavior alone. A compromised client could supply an internally consistent fabrication. These tests cannot supply a recent independently authenticated starting root.
+
+**31 December 2026 UTC.** In a disconnected Linux test environment with loopback, all 16 focused checks and the full set of 322 checks in 53 files passed under Node 24.20.0. The separate clock control refused a 14-second observation with a 15-second bound. No external node, separately held observation or live recovery was involved in these results.
+
 ## Checking two separate notes offline
 
 This is optional research for an operator who already has suitable material. It does **not** reopen the funded-archive exercise or change its instructions. Do not solicit personal information, new files or confirmation in an issue. No return is possible without independent trust established outside the reader.
