@@ -1,5 +1,7 @@
 // No private inputs. No committee listed here grants authority to a release.
 import test from 'node:test';
+import {readFileSync} from 'node:fs';
+import {bootstrapPin} from './common-reader.mjs';
 import assert from 'node:assert/strict';
 import {beforeHandover} from './turnover-download.mjs';
 import {verifyRetained,readRetained,inspectPrior,crossCheck} from './turnover-guard.mjs';
@@ -83,4 +85,49 @@ test('outgoing requests are fixed, limited to two public answers per route and s
   await assert.rejects(beforeHandover(get,()=>stamp(1455*8192)-15));
   assert.equal(seen.length,4);
   await assert.rejects(beforeHandover(async()=>[],()=>s.began));
+});
+
+// Reuse older, expired signed bytes to exercise the transition before the
+// new one occurs. Fabricated times and duplicated paths test logic only.
+function oldTransition(){
+  const file=s=>JSON.parse(readFileSync(new URL(s+'.json',import.meta.url)));
+  const held=['outside-return/first-start','public-committee/target'].map(path=>{
+    const bootstrap=file(path);
+    const {slot,root}=bootstrapPin(bootstrap);
+    return {slot,root,bootstrap};
+  });
+  const {start:base,step}=file('crossing/turn-first-step');
+  const {execution,update}=file('entry-crossing/prior-return-1451');
+  const tip=file('entry-crossing/prior-return-1451-start');
+  const seen=stamp(Number(update.data.signature_slot))+18;
+  const labels=['publicnode','lodestar'];
+  const began=stamp(held[1].slot)+65;
+  const set={scope:'OUTGOING_PUBLIC_RECORD_ONLY',chain:11155111,period:1450,
+    began,end:began+10,answers:labels.map(label=>({label,step,base}))};
+  const packets=labels.map(label=>({label,began:seen-16,seen,tip,execution,
+    update:structuredClone(update),steps:[null,structuredClone(step)]}));
+  const {slot,root}=bootstrapPin(tip);
+  const expected={slot,root,hash:execution.hash,height:Number(execution.number),stateRoot:execution.stateRoot};
+  return {held,set,expected,packets};
+}
+
+test('a past transition reopens through both retained starts and a different final state is refused',()=>{
+  const {held,set,expected,packets}=oldTransition();
+  const [first,second]=crossCheck(held,set,expected,packets);
+  assert.equal(first.slot,11887936);
+  assert.deepEqual(first,second);
+  assert.equal(first.signatureSlot,11888001);
+  assert(first.participants>=342);
+  for(const alter of [
+    (p,e)=>e.root=e.hash,
+    (p,e)=>e.height++,
+    (p,e)=>e.stateRoot=e.root,
+    p=>p[0].steps[1].data.signature_slot='11878469',
+    p=>p[0].update.data.sync_aggregate.sync_committee_signature='0x'+'00'.repeat(96),
+    p=>p[1].seen=p[1].began-1
+  ]){
+    const {packets,expected}=oldTransition();
+    alter(packets,expected);
+    assert.throws(()=>crossCheck(held,set,expected,packets));
+  }
 });

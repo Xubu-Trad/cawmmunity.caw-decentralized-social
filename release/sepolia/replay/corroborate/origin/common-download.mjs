@@ -31,7 +31,7 @@ export async function read(url,{pin,body}={}){
     req.end(body?JSON.stringify(body):undefined);
   });
   try{
-    assert(res.statusCode===200&&!res.headers['content-encoding'],'HTTP status or encoding at '+u.hostname);
+    checkHttp(res.statusCode,res.headers['content-encoding']);
     const chunks=[];let length=0;
     for await(const b of res){length+=b.length;assert(length<=1048576,'response too large');chunks.push(b)}
     assert(res.complete,'partial response');
@@ -81,6 +81,13 @@ export async function dwell(){
 class Stopped extends Error {}
 const need=(ok,reason)=>{if(!ok)throw new Stopped(reason)};
 export const publicReason=e=>e instanceof Stopped?e.message:null;
+// Report only a bounded status number or a fixed category. Never reflect
+// an endpoint, status text, redirect, headers or the error response body.
+export function checkHttp(status,encoding){
+  need(Number.isSafeInteger(status)&&status>=100&&status<=599,'invalid HTTP status');
+  need(status===200,'HTTP '+status);
+  need(encoding===undefined,'unexpected content encoding');
+}
 
 function verifyArrival(raw,signature,began,arrived){
   const decimal=n=>typeof n==='string'&&/^[1-9][0-9]{0,9}$/.test(n);

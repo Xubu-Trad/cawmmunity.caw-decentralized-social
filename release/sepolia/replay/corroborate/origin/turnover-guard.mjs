@@ -91,17 +91,21 @@ export function inspectPrior(held,set){
 // Recompute the predecessor from the retained pair on every use. The next
 // light-client update must also verify through Geth from each old root.
 // The historical transition is only a key proof, never an accepted tip.
-export function crossCheck(held,set,first,packets){
+export function crossCheck(held,set,expected,packets){
   const rows=inspectPrior(held,set);
-  assert(packets.length===2&&period(first.slot)===set.period+1);
+  assert(packets.length===2&&boundary(expected.slot)&&period(expected.slot)===set.period+1);
+  assert(beacon(expected.root)&&beacon(expected.hash)&&beacon(expected.stateRoot)&&uint(expected.height));
   const results=rows.map(({keys,roots},i)=>{
     const p=packets[i],{step,label}=set.answers[i];
     assert(p.label===label&&p.began>set.end+30&&p.steps.length===2);
     assert.deepEqual(p.steps.at(-1),step);
+    assert(uint(p.seen)&&uint(p.began)&&p.began<=p.seen&&p.seen-p.began<=90);
     const now=p.seen-15;
     // The separately supplied steps must agree on the proved successor.
     const t=keys.verify(p.update,p.execution,now);
-    assert(t.finalizedSlot===first.slot+64&&t.signatureSlot>t.finalizedSlot&&
+    assert(t.finalizedSlot===expected.slot&&t.finalizedBeaconRoot===expected.root&&
+      t.executionHash===expected.hash&&t.executionBlock===expected.height&&
+      t.stateRoot===expected.stateRoot&&t.signatureSlot>t.finalizedSlot&&
       period(t.finalizedSlot)===set.period+1&&t.participants>=342);
     const end=bootstrapPin(p.tip);
     assert(end.slot===t.finalizedSlot&&end.root===t.finalizedBeaconRoot);
