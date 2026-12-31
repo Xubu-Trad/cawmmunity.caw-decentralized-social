@@ -2,7 +2,7 @@
 
 31 December 2026 UTC · [Checkpoint research #115](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115) · Read only.
 
-A newly supplied bootstrap can be internally consistent. This check asks whether the committee reached from a **previously retained** Sepolia root also finalized that exact header. The committee in the proposed bootstrap supplies no votes to this decision. The current light client can still refuse to use the result.
+A newly supplied bootstrap can be internally consistent. This check asks whether the committee reached from a **previously retained** Sepolia root also finalized that exact header. The verifier derives the voting keys from that earlier root before comparing them with the committee in the proposed bootstrap. The current light client can still refuse to use the result.
 
 The [independent recovery hold](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) is unchanged. No new instructions for holders, no collection, no meeting and no request for a public or private reply. All files under `direct-example` are public chain material or local measurements. Never replace them with a participant's files.
 
@@ -49,6 +49,24 @@ One signature slot was earlier than the reference observation. It authenticates 
 
 The [two local reports](direct-example/measurements.json) preserve the original times. After expiry, reproduce the signed inputs with `node direct-follow.mjs historical`. Historical results have null check times. The Git selection and measurement files cannot prove a wall clock, ownership or real-time completion.
 
+## What was verified after the deadline?
+
+[The original evidence](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/60231f48e50de3c73c24413c00c5d734e08e856a) used JavaScript for the eight storage entries and Geth for execution headers. In the [later, offline repeat](direct-example/recheck.json), [Geth](../lineage.go) also verified the two storage proofs from the pinned files. The historical command reports no observation time. Running the expired example as current stopped.
+
+For each path the [second storage reader](direct-history.mjs) starts at the finalized header already verified by both light clients. It recomputes the parent link and execution header, then checks the [EIP-4788](https://eips.ethereum.org/EIPS/eip-4788) account proof, including its code, storage root, nonce and balance. It verifies eight unique keys against the trie and decodes them independently of the JavaScript storage reader. Each expected timestamp uses the slot after the desired beacon root. A missing or overwritten timestamp stops both readers. The slot of a block cannot in general be inferred from the time of its child.
+
+All four ordered timestamps and roots matched on each path. Input order can vary. A valid target alone is insufficient when a neighbor, account proof, height, committee change or parent is wrong. The two programs use the **same public data**. This adds a software check, with zero additional witnesses. It leaves the four previous refusals unchanged.
+
+### Was there actually a block in each slot?
+
+The parent of a block at slot S+1 can predate slot S if the latter was empty. A valid storage proof and matching timestamps alone cannot settle that question. The selected root already has its own finalized header. To check all four slots, a [separate public replay](direct-headers.mjs) reopens [eight header responses](direct-example/headers.json) collected **after expiry** from the same two service routes. The collector asked for every public root using `GET /eth/v1/beacon/headers/{root}`. This supplement has no current or private mode.
+
+Each response must be canonical, finalized and non-optimistic. Check the SSZ root derived from the five header fields against the corresponding proved root, then compare the actual slot inside that header with the expected slot. Both routes matched all four. An invented missed-slot case fails even if both records agree on the earlier root. The verification trusts the signed execution state's commitment to the root. It makes no separate proposer-signature claim. The supplemental files do not backdate the observation or change any earlier decision.
+
+## What if the earlier bootstrap file is lost?
+
+[Recovering the older file](BOUNDARY-RESTORE.md) now works from two fresh public deliveries **if the reader retained the earlier authenticated receipt separately**. The recorded test omitted the original bootstrap and historical crossing files. It verified the last two transitions and both finalized points. Its starting receipt was this operator's earlier public example. The separate-custody requirement stays open.
+
 ## Reproducing the public check
 
 Use the [complete checkout and dependency preparation](../REVIEW.md). This path uses Linux, Node 24.20.0 and Go 1.27.5, both pinned Go module caches and the installed `integration/local-console` lock. Disconnect external networking and leave only loopback before running anything below from this directory. No node, API key, live account or participant record is required.
@@ -57,7 +75,10 @@ Use the [complete checkout and dependency preparation](../REVIEW.md). This path 
 export GOPROXY=off GOTOOLCHAIN=local GOWORK=off CGO_ENABLED=0
 node ../review-check.mjs
 node direct-example.mjs historical
-node --test --test-concurrency=1 direct-finality.test.mjs
+node direct-follow.mjs historical
+node direct-headers.mjs
+node boundary-example.mjs
+node --test --test-concurrency=1 direct-finality.test.mjs direct-history.test.mjs boundary-restore.test.mjs public-pair.test.mjs
 ```
 
 The original four examples retain their outcomes. The earlier public result and later check have separate commands. Failure to load a dependency or a different error is inconclusive. Do not change the clock to replay a current check. The test suite uses a simulated clock only in explicitly labeled tests.
@@ -66,7 +87,7 @@ The original four examples retain their outcomes. The earlier public result and 
 
 The normal recovery steps, frozen code and schedules have not changed. This is an optional offline research check with no output files. Nobody has to send anyone any notes. Do not use public example data as a private trust source.
 
-* The common public download machine can run `node /path/to/direct-download.mjs` in an empty disposable folder. The two routes always start from the public finality update. The only further requests are the preceding period pair, the public head's bootstrap, its execution header by hash and its immediate beacon parent. There is no account selector, history proof request or retained root input. The service can still observe the machine's network address and timing. Someone seeking anonymity should obtain the same public data offline, independently of the custodian. No direct request from a holder is necessary.
+* The common public download machine can run `node /path/to/direct-download.mjs` in an empty disposable folder. Require exit 0 and the [matching report](BOUNDARY-RESTORE.md#what-counts-as-a-completed-download) before using the files. The two routes always start from the public finality update. The only further requests are the preceding period pair, the public head's bootstrap, its execution header by hash and its immediate beacon parent. There is no account selector, history proof request or retained root input. The service can still observe the machine's network address and timing. Someone seeking anonymity should obtain the same public data offline, independently of the custodian. No direct request from a holder is necessary.
 * For a private comparison use a trusted offline system. After [the existing local preparation](COMMON-WINDOW.md#checking-two-separate-notes-offline), leave only `source.json`, `prior.json`, `reference.json`, `controls.json` and `policy.json` in the owner's private directory. Use the same separately retained earlier receipt, local source pin and minimal outside note. Both earlier observations must already exist before the public downloads. Source control and the earlier trust decision must be checked separately. Never send or publish paths, contact details, logs, station labels, commitments or times.
 * From that directory pass already retained regular files through read-only descriptors. The example names below stand for local paths outside the working directory. Private inputs must be owner-only files. Keep them separate from the implementation and the public download machine.
 
@@ -77,3 +98,19 @@ node /trusted/checkout/release/sepolia/replay/corroborate/origin/direct-private.
 ```
 
 Require exit 0 **and** the single line `Earlier committee matches the observed checkpoint. Origin and custody remain unconfirmed.` Any other outcome, changed inputs, missing output or interrupted observation means stop. This program does not create a receipt, promote an anchor, renew trust, identify a person or activate a write path. A later check must use the exact same prior and reference. Even a successful comparison cannot tell who controlled a machine, prove a clock, or show that an earlier save finished. No user or record from the funded recovery exercise was involved.
+
+### One private return using the same earlier observations
+
+Optional software path only. The public data above cannot be used to authenticate a private source. The private test uses fictional control groups, simulated delivery times and a test clock.
+
+A reader who already completed the earlier check can use the existing [reservation](common-private.mjs) in a separate private working copy containing only the same `policy.json`, `prior.json`, `reference.json` and `controls.json`. A complete reservation must predate both later downloads. Keep its `keep-apart.txt` separately. Losing it or regenerating it later invalidates the comparison. The pin binds those **four files**. It cannot prove when a file was saved or who held it. Keep the original source and early packets separately as well.
+
+For a return, the five files used by the earlier command must be present unchanged alongside `receipt.json`, `publicnode.json` and `lodestar.json`. The two standard later packets must contain their immediate parents at collection. Public hold examples and historical supplements are refused. Supply the separately held reservation pin on descriptor 7. Inputs stay on a trusted, disconnected system.
+
+```sh
+node /trusted/checkout/release/sepolia/replay/corroborate/origin/direct-private.mjs --return \
+  < "$EARLIER_RECEIPT" 3< "$LOCAL_SOURCE_PIN" 4< "$OUTSIDE_NOTE" \
+  5< "$PUBLICNODE_EARLY" 6< "$LODESTAR_EARLY" 7< "$RESERVATION_PIN"
+```
+
+This reruns the earlier comparison from the retained root, applies the earlier of the two deadlines and checks all four later entries with both storage readers. Require exit 0 and the single line `Earlier checkpoint and later history agree. Origin and custody remain unconfirmed.` Any other result is inconclusive. The tool has no option to renew the clock or fall back to an earlier check. A historical reply, a copied pin and a locally matching file set cannot establish separate custody or prove a human witnessed an outage. No change to the independent recovery exercise follows from these tests.

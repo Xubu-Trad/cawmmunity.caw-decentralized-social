@@ -3,10 +3,10 @@ import {read,dwell} from './common-download.mjs';
 import {routes} from './public-committee.mjs';
 import {tree,readHeader} from '../../beacon/header.mjs';
 import {period,age,chain} from './common-window.mjs';
-import {stamp,clock,beacon,encode,store} from './collect.mjs';
+import {stamp,clock,beacon} from './collect.mjs';
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
-import {readFileSync} from 'node:fs';
+import {checkEmpty,writePublicPair} from './public-pair.mjs';
 export async function gatherStart(label,get=read,time=clock,margin=dwell){
   assert(Object.hasOwn(routes,label));
   const [consensus,rpc]=routes[label],began=time();
@@ -33,19 +33,16 @@ export async function gatherStart(label,get=read,time=clock,margin=dwell){
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   try{
+    process.umask(0o077);
     assert(process.argv.length===2);
+    checkEmpty();
     const pair=await Promise.all(['publicnode','lodestar'].map(n=>gatherStart(n)));
     const [a,b]=pair.map(p=>tree(p.update.data.finalized_header.beacon));
     assert(a===b);
-    const pins=pair.map(p=>{
-      const name=p.label+'-early.json',bytes=encode(p);
-      assert(bytes.length<=1048576);
-      const digest=store(name,bytes);
-      assert(readFileSync(name).equals(bytes));
-      return digest;
-    });
+    const saved=writePublicPair('early',pair);
     const slot=Number(pair[0].update.data.finalized_header.beacon.slot);
-    assert(age(slot,Math.min(...pair.map(p=>p.began)),clock(),15));
-    console.log(JSON.stringify({scope:'UNVERIFIED_PUBLIC_EARLY',pins,slot,stored:clock()}));
-  }catch(e){console.error('INCOMPLETE. Discard this pair. '+(e.code==='ERR_ASSERTION'?'inconsistent public data':e.code||'check services'));process.exitCode=2}
+    const stored=clock();
+    assert(stored>=Math.max(...pair.map(p=>p.end))&&age(slot,Math.min(...pair.map(p=>p.began)),stored,15));
+    console.log(JSON.stringify({scope:'UNVERIFIED_PUBLIC_EARLY',...saved,slot,stored}));
+  }catch(e){console.error('INCOMPLETE. Do not use this pair. '+(e.code==='ERR_ASSERTION'?'inconsistent public data':e.code||'check services'));process.exitCode=2}
 }

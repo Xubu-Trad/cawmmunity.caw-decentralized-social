@@ -2,6 +2,8 @@
 
 31 December 2026 · Research in [#115](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115). The builder-offline exercise in [#103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) and [#116](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/116) remains on hold. No volunteers, private records, meeting or cutoff are requested here.
 
+**Later on 31 December.** [The next direct comparison](DIRECT.md) finished at 21:17:44 UTC with 97 seconds left on its local clock. All four earlier refusals below stand. A [separate historical test](BOUNDARY-RESTORE.md) repeated the last two committee changes after omitting the older bootstrap file. That test still required a previously held receipt. Neither check establishes who controlled an earlier source or supplies an independent witness.
+
 ## What a reader can check
 
 A provider sees the same query for all four candidate checkpoints at a given finalized head. The download process takes no slot, receipt or name. A disconnected reader checks a choice it retained earlier. A matching answer from both servers is insufficient.

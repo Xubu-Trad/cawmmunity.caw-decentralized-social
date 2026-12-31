@@ -12,6 +12,7 @@ import {tree} from '../../beacon/header.mjs';
 import {encode,hash,stamp} from './collect.mjs';
 import {example} from './common-example.mjs';
 import {checkStart} from './direct-finality.mjs';
+import {commitLocal} from './common-private.mjs';
 import {preparePolicy} from './common-prepare.mjs';
 import {gatherStart} from './direct-download.mjs';
 import {routes} from './public-committee.mjs';
@@ -174,6 +175,86 @@ test('disconnected command checks all records, writes nothing and does not print
     }
     assert.deepEqual(readdirSync(dir).sort(),[...names].sort());
     names.forEach((f,i)=>assert(files[i].equals(readFileSync(join(dir,f)))));
+    paths.forEach((f,i)=>assert(held[i].equals(readFileSync(f))));
+  }finally{temp.remove()}
+});
+
+test('joined private return with the previous file missing still needs its earlier pin, outside observation and two complete packets',()=>{
+  const temp=mkdtempDisposableSync(join(tmpdir(),'private-return-'));
+  const dir=join(temp.path,'offline'),safe={mode:0o600};
+  const command=fileURLToPath(new URL('./direct-private.mjs',import.meta.url));
+  const names=['source.json','reference.json','prior.json','controls.json','policy.json',
+    'receipt.json','publicnode.json','lodestar.json'];
+  const {files,held}=privateExample();
+  const makeReceipt=at=>encode(commitLocal([files[4],files[2],files[1],files[3]],at,'7'.repeat(64)).receipt);
+  const rec=makeReceipt(mark);
+  // Simulate ordinary deliveries using historical chain bytes, invented
+  // local observations and a test clock. Never convert the saved evidence.
+  const simulated=['publicnode','lodestar'].map(name=>{
+    const {arrived,...delivery}=read(name);
+    delivery.schema='caw/sepolia/window-linked/1';
+    delivery.began=delivery.seen;
+    return encode(delivery);
+  });
+  files.push(rec,...simulated);
+  held.push(Buffer.from(hash(rec)+'\n'));
+  const paths=held.map((_,i)=>join(temp.path,'local'+i));
+  const run=(options={})=>{
+    const handles=paths.map((path,i)=>openSync(path,i===options.rw?'r+':'r'));
+    try{
+      const mock="import {mock} from 'node:test';import {pathToFileURL} from 'node:url';"+
+        "mock.method(Date,'now',()=>"+String((options.now??1798751864)*1000)+");"+
+        "await import(pathToFileURL(process.argv[1]).href);";
+      return spawnSync(process.execPath,['--input-type=module','-e',mock,command,...(options.args||['--return'])],{
+        cwd:dir,timeout:180000,encoding:'utf8',stdio:[handles[0],'pipe','pipe',...handles.slice(1)]});
+    }finally{handles.forEach(fd=>closeSync(fd))}
+  };
+  const stop=r=>{
+    assert.equal(r.status,2,r.stderr);assert.equal(r.stdout,'');
+    assert.equal(r.stderr,'INCOMPLETE. No checkpoint confirmed. Keep the records private.\n');
+  };
+  try{
+    mkdirSync(dir,{mode:0o700});
+    const path=i=>join(dir,names[i]);
+    files.forEach((data,i)=>writeFileSync(path(i),data,safe));
+    held.forEach((data,i)=>writeFileSync(paths[i],data,safe));
+    const success=run();
+    assert.equal(success.status,0,success.stderr);assert.equal(success.stderr,'');
+    assert.equal(success.stdout,'Earlier checkpoint and later history agree. Origin and custody remain unconfirmed.\n');
+    stop(run({args:[]}));stop(run({args:['--return','historical']}));stop(run({rw:5}));
+    stop(run({now:limit}));stop(run({now:mark}));
+    writeFileSync(paths[5],Buffer.from('c'.repeat(64)+'\n'));stop(run());
+    writeFileSync(paths[5],held[5]);
+    for(const i of [5,6,7]){
+      unlinkSync(path(i));stop(run());writeFileSync(path(i),files[i],safe);
+    }
+    const changed=decode(files[7]);
+    changed.proof.storageProof[7].value=changed.proof.storageProof[3].value;
+    for(const [i,bytes] of [[5,makeReceipt(mark+1)],[6,encode(read('publicnode'))],[7,files[6]],[7,encode(changed)]]){
+      writeFileSync(path(i),bytes,safe);stop(run());writeFileSync(path(i),files[i],safe);
+    }
+    // Simulate receipt of public boundary files before the private check.
+    // Only the test clock changes. The real refetch happened after expiry.
+    const oldPair=['publicnode','lodestar'].map(name=>{
+      const p=read('boundary-'+name);
+      return encode({...p,began:mark-49,end:mark-47});
+    });
+    oldPair.forEach((data,i)=>{
+      const f=join(temp.path,'boundary-'+i);
+      writeFileSync(f,data,safe);paths.push(f);
+    });
+    const fromPair={args:['--return','--from-pair']};
+    stop(run(fromPair)); // replacement is forbidden while the file is present
+    unlinkSync(path(2));stop(run());
+    const matched=run(fromPair);
+    assert.equal(matched.status,0,matched.stderr);
+    assert.equal(matched.stdout,success.stdout);assert.equal(matched.stderr,'');
+    assert(!readdirSync(dir).includes('prior.json'));
+    stop(run({...fromPair,rw:7}));
+    writeFileSync(paths.at(-1),oldPair[0],safe);stop(run(fromPair));
+    paths.splice(-2);writeFileSync(path(2),files[2],safe);
+    assert.deepEqual(readdirSync(dir).sort(),[...names].sort());
+    names.forEach((_,i)=>assert(files[i].equals(readFileSync(path(i)))));
     paths.forEach((f,i)=>assert(held[i].equals(readFileSync(f))));
   }finally{temp.remove()}
 });

@@ -565,6 +565,70 @@ func checkArchive(in heldWindow, advance, local bool) map[string]any {
 	return report
 }
 
+// Check all four EIP-4788 entries from the signed execution state.
+// This is a second reading of the same packet, never an outside observation.
+type epochHistory struct {
+	Signed    pin
+	Tip       light
+	Previous  beaconHeader
+	Execution json.RawMessage
+	Proof     struct {
+		historyProof
+		Balance *hexutil.Big
+		Nonce   *hexutil.Uint64
+	}
+}
+
+type epochRow struct {
+	Slot uint64      `json:"slot"`
+	Root common.Hash `json:"root"`
+}
+
+func (in epochHistory) check() []epochRow {
+	need(in.Tip.binding() == in.Signed)
+	tip, parent := in.Signed.Slot, in.Previous
+	need(parent.Slot < tip && tip-parent.Slot <= 2 && parent.Slot >= 353024*32)
+	need(parent.root() == in.Tip.Beacon.Parent && parent.Parent != (common.Hash{}))
+	h := executionHeader(in.Execution, in.Tip.Parent)
+	need(h.Time == sepoliaGenesis+12*parent.Slot)
+	need(h.ParentBeaconRoot != nil && *h.ParentBeaconRoot == parent.Parent)
+
+	p := in.Proof
+	need(p.Address == rootsStore && p.CodeHash == rootsCode && len(p.StorageProof) == 8)
+	var account types.StateAccount
+	need(rlp.DecodeBytes(leaf(h.Root, rootsStore[:], p.AccountProof), &account) == nil)
+	need(account.Root == p.StorageHash && bytes.Equal(account.CodeHash, rootsCode[:]))
+	need(p.Nonce != nil && account.Nonce == uint64(*p.Nonce))
+	need(p.Balance != nil && account.Balance != nil && account.Balance.ToBig().Cmp(p.Balance.ToInt()) == 0)
+
+	values := make(map[uint64]common.Hash)
+	for _, item := range p.StorageProof {
+		key := item.Key.Big()
+		need(key.IsUint64() && key.Uint64() < 2*interval)
+		n := key.Uint64()
+		_, duplicate := values[n]
+		need(!duplicate && item.Value != nil)
+		got := wordAt(account.Root, n, item.Proof)
+		need(got.Big().Cmp(item.Value.ToInt()) == 0)
+		values[n] = got
+	}
+
+	seen := make(map[common.Hash]bool)
+	rows := make([]epochRow, 0, 4)
+	for back := uint64(32); back <= 128; back += 32 {
+		slot := tip - back
+		ts := sepoliaGenesis + 12*(slot+1)
+		i := ts % interval
+		v := values[i].Big()
+		need(v.IsUint64() && v.Uint64() == ts)
+		root := values[i+interval]
+		need(root != (common.Hash{}) && !seen[root])
+		seen[root] = true
+		rows = append(rows, epochRow{slot, root})
+	}
+	return rows
+}
+
 func main() {
 	defer func() {
 		if recover() != nil {
@@ -576,6 +640,13 @@ func main() {
 	b, err := io.ReadAll(io.LimitReader(os.Stdin, limit+1))
 	need(err == nil && len(b) <= limit)
 	dec := json.NewDecoder(bytes.NewReader(b))
+	if len(os.Args) == 2 && os.Args[1] == "--checkpoint-history" {
+		var in epochHistory
+		dec.DisallowUnknownFields()
+		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)
+		need(json.NewEncoder(os.Stdout).Encode(in.check()) == nil)
+		return
+	}
 	if len(os.Args) == 2 && (os.Args[1] == "--advance-local" || os.Args[1] == "--advance-control") {
 		var in heldWindow
 		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)
