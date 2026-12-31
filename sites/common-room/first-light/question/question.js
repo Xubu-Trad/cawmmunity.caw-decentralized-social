@@ -55,6 +55,20 @@
       status.textContent=words().selected;
     }
   });
+  // Plain view changes the height of everything above a shared question.
+  // Keep a visible heading in view once, without following people who left it.
+  const heading=document.getElementById('leaf-question');
+  function readingHere(){
+    const r=heading.getBoundingClientRect();
+    return r.height>0&&r.top>=0&&r.bottom<innerHeight;
+  }
+  document.addEventListener('change',e=>{
+    if(e.target.id!=='reading-mode'||location.hash!=='#question-05'||!readingHere())return;
+    requestAnimationFrame(()=>{
+      if(location.hash==='#question-05'&&!readingHere()&&!edit.contains(document.activeElement))
+        section.scrollIntoView({block:'start',behavior:'instant'});
+    });
+  },true);
   window.addEventListener('pagehide',clear);
   window.addEventListener('hashchange',()=>{
     if(/^#(?:journal|boards|board|profile)(?:\/|$)/.test(location.hash))clear();

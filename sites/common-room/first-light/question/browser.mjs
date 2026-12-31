@@ -160,6 +160,17 @@ async function visit(site,url,w,h,lang,theme,plain,full,firstVisit=false){
     await p.waitForFunction(()=>location.hash==='#question-05'&&document.getElementById('leaf-question').getBoundingClientRect().top>=0&&document.getElementById('leaf-question').getBoundingClientRect().bottom<innerHeight);
     assert.equal(await p.locator(q+' h2').textContent(),words[lang].title);
     await frame('jump');seen.push('question-05');
+    if(local&&w===1366){
+      // Reading mode changes must not pull someone back to an old fragment.
+      const stayed=await p.evaluate(async()=>{
+        window.scrollTo({top:0,behavior:'instant'});
+        const select=document.getElementById('reading-mode');
+        select.value='dark';select.dispatchEvent(new Event('change',{bubbles:true}));
+        await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+        return scrollY<10;
+      });
+      assert(stayed,'keep the reader at the top');
+    }
     assert.deepEqual(errors,[]);assert.equal(record.writes,0);
     record.entrances.push({tag,seen,mode:info.mode});save();console.log(tag,'first visit ok');
   }
@@ -184,8 +195,12 @@ async function visit(site,url,w,h,lang,theme,plain,full,firstVisit=false){
     assert.equal(await p.locator('[data-q5-news] a').getAttribute('href'),q);
     assert.deepEqual(await p.locator(q+' td bdi').allTextContents(),['2,000','0','1,600','400']);
     assert.equal(await p.locator(q+' form').count(),0);
+    if(full)await p.waitForFunction(()=>{
+      const r=document.querySelector('#leaf-question').getBoundingClientRect();
+      return r.top>0&&r.bottom<innerHeight;
+    },null,{timeout:4500});
     const arrival=await p.locator(q+' h2').evaluate(el=>{const r=el.getBoundingClientRect();return r.top>0&&r.bottom<innerHeight});
-    if(!arrival&&full)console.log(tag,'check starting position');
+    if(full)assert(arrival,'shared question should land on its heading');
     await focus();
     const view=await frame('layout');
     assert.equal(view.plain,plain);assert.equal(view.theme,theme);
