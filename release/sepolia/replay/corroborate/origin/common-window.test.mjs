@@ -151,3 +151,28 @@ test('optional public hold keeps original receipt, rejects future, mixed or shor
     await assert.rejects(verifyReturn({...initial,mode:'historical',...pair}),/records disagree/);
   }
 });
+
+test('the second preselected epoch matches but both complete paths reject another stale neighbor',async()=>{
+  const base=example(true),pair=downloads(true);
+  const {one:a,two:b}=pair;
+  const ref={slot:base.policy.recent.slot,root:base.policy.recent.root};
+  assert.equal(ref.slot,11912544);
+  for(const p of [a,b]){
+    const info=chronology(p,p.label,ref,base.mark,15,clock(),'public-example');
+    assert.equal(info.slot,11912640);
+    assert.throws(()=>chronology(p,p.label,ref,base.mark,15,clock(),'outside'));
+    const rows=new Map(p.proof.storageProof.map(v=>[BigInt(v.key),BigInt(v.value)]));
+    const check=keys(info.slot).map(k=>rows.get(BigInt(k)));
+    assert.equal(check[2],1798586232n);
+    assert.notEqual(check[2],BigInt(stamp(info.slot-64+1)));
+    assert.equal(check[4],BigInt(stamp(ref.slot+1)));
+    assert.equal(check[5],BigInt(ref.root));
+    const t={finalizedSlot:info.slot,executionHash:p.execution.hash,stateRoot:p.execution.stateRoot};
+    await assert.rejects(reopenWindow(t,p.proof,ref),{code:'HISTORY_GAP'});
+  }
+  const use={...base,one:a,two:b};
+  await assert.rejects(verifyReturn({...use,mode:'historical'}),{code:'BOTH_GAPS'});
+  if(clock()>=stamp(11912640)+1785)await assert.rejects(verifyReturn({...use,mode:'current'}),/expired before checking/);
+  await assert.rejects(verifyReturn({...use,mode:'historical',one:mutated(a,v=>v.update.data.finality_branch[0]=other)}),
+    e=>e.code!=='BOTH_GAPS');
+});

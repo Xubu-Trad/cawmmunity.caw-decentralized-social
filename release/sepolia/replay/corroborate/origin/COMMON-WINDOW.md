@@ -54,3 +54,15 @@ There is no connection to the Journal, sign-in or recovery coordination. A third
 The [next selection](common-window/return/selection.json) at slot 11912544 was published in `59d59c37b6e002453b8f24fa6d297eb10da13707` before another head was read. Immediate public reads stopped at the time checks, including signatures observed only two and three seconds into a slot. No failed read was saved as a valid observation.
 
 A separate public example command `held-public-window` records **both** actual arrival and the time the packet is first used. Reject any signature dated after the original arrival. Hold a new response in memory for at least 16 elapsed seconds on a monotonic timer. Require 16–30 seconds of wall time as well. Apply the original 15-second margin before requesting any further evidence, retaining the original 90-second total, preselection, interval and expiry. Never backdate or repair a refused packet. The held format is excluded from private verification and cannot be combined with the immediate format. These times are local assertions for testing, never independent time evidence.
+
+### Outcome at 03:01 UTC · refused again
+
+The separate method was published in `23a2d673c4897298ea77ee74957428d65b188486` before retrieving these two new later responses. Both arrived at 1798686080 and were held until 1798686096. Each route verified the committee transitions, finality and execution header before the history comparison failed. For finalized slot 11912640 the chosen root at 11912544 matches. But the timestamp for slot 11912576 is 1798586232 instead of 1798684524. The all-four rule therefore rejects both packets. A stale cell alone cannot establish why the expected write was absent. No attempt to substitute a neighbor or promote either sample.
+
+| File | SHA-256 |
+| --- | --- |
+| [reference](common-window/return/reference.json) | `ef3f0515c7ce47043e53a7707a2c0973e837b4f8303553b7ccd780d1eeadd767` |
+| [publicnode](common-window/return/publicnode.json) | `d1a0cbbe2a2e4505b8b709b25b2df8e4082126960599eae8d49b915cc110e5c0` |
+| [lodestar](common-window/return/lodestar.json) | `9ba82ff2ed54a3fca14244732ebc8139822d451da91c8ccd8431145e826c658d` |
+
+Run `node common-example.mjs historical return` in the same offline environment. Expect exit 2 and `BOTH_GAPS`. A fresh run after expiry should stop earlier in `current` mode. Separate custody, the independent starting point and funded history remain unverified.
