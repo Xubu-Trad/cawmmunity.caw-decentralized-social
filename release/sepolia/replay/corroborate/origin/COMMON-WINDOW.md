@@ -77,3 +77,20 @@ This optional path connects the existing [operator checks](operator.mjs) to the 
 4. To reproduce the software checks, enable only loopback in an otherwise disconnected disposable Linux namespace. Run `node --test --test-concurrency=1 common-source.test.mjs`. The four cases use **simulated** loopback status and published headers. They check the handoff, changed and stale data, exact request scope and private refusal output. No operator or rehearsal evidence is requested.
 
 The project continues to hold collection. No archive, name, private route, contact detail, device identity, exact observation time, screenshot or participant-specific pin should be sent to a developer.
+
+## Third selection and a skipped slot
+
+[Selection before the later observation](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/2f2e0cc0a134e53e126eaa441d902e970fe711ba) fixed the root at 11912672 and required finality at exactly 11912736. The unmodified current run **refused**. Its one-slot rule expected execution at 11912735. Both downloads reported 11912734. Preserve this refusal, including when replaying the original packet after expiry.
+
+A separate, **historical only** diagnostic obtained the two immediate parent headers later by public root. Each header has slot 11912734. JavaScript and Go separately recompute its SSZ root, compare it with the signed finalized header’s parent, bind the exact execution hash to the proven branch, and require both the time for 11912734 and the exact preceding beacon root in that execution header. Limit this path to an immediate parent one or two slots earlier. Arbitrary slack, a nearest block and an execution block from a different beacon branch are all unacceptable. The original direct and private readers keep their earlier bounds.
+
+With that extra historical input, the two readers agreed on execution block 12446611, all four timestamp/root entries and two further committee changes after the earlier seven. Both routes returned the **same** signature at slot 11912801 with 407 participants. This counts as one observed update. The two data routes overlap. It gives no proof of initial trust, elapsed time or independent operators.
+
+| File | SHA-256 |
+| --- | --- |
+| [reference](common-window/fixed/reference.json) | `bc63b99328d9a29cf78c49798209345840e8139aeeae79ab7d6302fd3c957f5f` |
+| [publicnode](common-window/fixed/publicnode.json) | `d77d925d1803b69adf985d4eeac27273bd0e2a0211560ebe6a9e67e0a7df5928` |
+| [lodestar](common-window/fixed/lodestar.json) | `d2fb055e883109593063071280066a5ab8a5cd7a92c9e4adccbe70f18c3b93fc` |
+| [parents](common-window/fixed/parents.json) | `f2b9be079e3856fed57fc46329ea20fe37a09a6ee19714a8c9ab2cde32fe4b67` |
+
+Offline, run `node common-example.mjs historical fixed` (original refusal, exit 2), then `node common-example.mjs historical parent` (compare with [the supplement](common-window/fixed/verification.json)). `current parent` is forbidden even if the clock would permit the original packet. Do not use the supplement to qualify an archive or start a new reader. Never change an old packet or its clock to manufacture a timely result.

@@ -121,7 +121,28 @@ function confirmSpan(held,bootstrap,packet,tip,span){
     g.Participants===tip.participants&&g.Rotations===(span?2:0),'held span disagreement');
 }
 
-async function verifyPacket(p,old,earlier,ref,e){
+// An actual parent header, never a numeric allowance. Its SSZ hash must
+// be the finalized beacon header's parent. Both clients also bind the
+// earlier execution block's timestamp and its own parentBeaconBlockRoot.
+export function parentLink(header,tip,execution){
+  const previous=readHeader(header),f=Number(tip.slot),s=previous.slot;
+  assert(Number.isSafeInteger(f)&&s<f&&f-s<=2&&s>=353024*32&&
+    previous.root===tip.parent_root&&execution.executionTime===stamp(s)&&
+    execution.parentBeaconBlockRoot===previous.message.parent_root,'wrong parent link');
+  return {previousSlot:s,previousRoot:previous.root,parentOfPrevious:previous.message.parent_root};
+}
+
+function fromParent(peer,bootstrap,p,e,link){
+  const s=startCommittee(peer.root,bootstrap).verify(p.update,p.execution,p.seen-e);
+  same(parentLink(link,p.update.data.finalized_header.beacon,s),
+    {previousSlot:s.executionTime===stamp(s.finalizedSlot-1)?s.finalizedSlot-1:s.finalizedSlot-2,
+      previousRoot:p.update.data.finalized_header.beacon.parent_root,parentOfPrevious:s.parentBeaconBlockRoot});
+  assert(s.finalizedSlot%32===0&&s.finalizedSlot>peer.slot&&s.signatureSlot>s.finalizedSlot&&
+    period(s.signatureSlot)===period(peer.slot)&&s.participants>=342&&s.participants<=512,'linked return');
+  return {...value(s),signatureSlot:s.signatureSlot,participants:s.participants,rotations:0};
+}
+
+async function verifyPacket(p,old,earlier,ref,e,link){
   let active=startCommittee(old.root,earlier);
   const changes=[];
   for(const u of p.steps){
@@ -135,26 +156,34 @@ async function verifyPacket(p,old,earlier,ref,e){
   }
   const t=active.verify(p.update,p.execution,p.seen-e);
   const end=value(t),final=bootstrapPin(p.tip);
-  assert(t.executionTime===stamp(end.slot-1)&&final.slot===end.slot&&final.root===end.root&&
+  const previous=link?parentLink(link,p.update.data.finalized_header.beacon,t):null;
+  assert((previous||t.executionTime===stamp(end.slot-1))&&final.slot===end.slot&&final.root===end.root&&
     p.tip.data.header.execution_block_hash===end.hash,'wrong finalized execution');
   same(p.tip.data.current_sync_committee,p.steps.at(-1).data.next_sync_committee);
   same(p.tip.data.current_sync_committee,ref.bootstrap.data.current_sync_committee);
   const point={root:ref.header.data.root,slot:Number(ref.header.data.header.message.slot)};
   const f={at:p.seen,tip:p.update,execution:p.execution};
-  const x=direct(point,ref.bootstrap,f,[]);
+  const x=previous?fromParent(point,ref.bootstrap,p,e,link):direct(point,ref.bootstrap,f,[]);
   same(x,{...end,signatureSlot:t.signatureSlot,participants:t.participants,rotations:0});
   confirmSpan(old,earlier,p,t,true);
   confirmSpan(point,ref.bootstrap,p,t,false);
-  const h=decode(execFileSync('go',['run','-mod=readonly',fileURLToPath(new URL('../lineage.go',import.meta.url)),'--signed-execution'],{
+  const h=decode(execFileSync('go',['run','-mod=readonly',fileURLToPath(new URL('../lineage.go',import.meta.url)),previous?'--linked-execution':'--signed-execution'],{
     cwd:fileURLToPath(new URL('../../geth/',import.meta.url)),timeout:150000,killSignal:'SIGKILL',maxBuffer:65536,
-    input:encode({signed:{slot:x.slot,root:x.root},tip:p.update.data.finalized_header,execution:p.execution}),
+    input:encode({signed:{slot:x.slot,root:x.root},tip:p.update.data.finalized_header,execution:p.execution,
+      ...(previous?{previous:link.data.header.message}:{})}),
     stdio:['pipe','pipe','pipe'],env:{...process.env,GOTOOLCHAIN:'local',GOPROXY:'off',GOWORK:'off',GOFLAGS:'',CGO_ENABLED:'0'}}));
-  same(h,{slot:x.slot,parent:x.hash,number:x.height,stateRoot:x.stateRoot});
+  same(h,{slot:x.slot,parent:x.hash,number:x.height,stateRoot:x.stateRoot,...previous});
   const anchors=await reopenWindow(t,p.proof,point);
-  return {common:{changes,end,anchors},votes:t.participants,signature:t.signatureSlot};
+  return {common:{changes,end,anchors,...(previous?{previous}:{})},votes:t.participants,signature:t.signatureSlot};
 }
 
-export async function verifyReturn({mode,policy,older,reference,mark,one,two}){
+export async function verifyReturn({mode,policy,older,reference,mark,one,two,lateParents}){
+  if(lateParents!==undefined){
+    assert(mode==='historical'&&policy.method==='public-example','late parent is historical only');
+    shape(lateParents,'schema scope one two');
+    assert(lateParents.schema==='caw/sepolia/late-parents/1'&&lateParents.scope==='HISTORICAL_ONLY'&&
+      lateParents.one&&lateParents.two,'two historical parents required');
+  }
   offline();
   assert(mode==='current'||mode==='historical','explicit use required');
   const started=clock(),e=policy.error;
@@ -169,11 +198,11 @@ export async function verifyReturn({mode,policy,older,reference,mark,one,two}){
   // Both paths are required even when a single service appears adequate.
   // In the public integration case only, check that both authenticated
   // states actually reproduce the gap rather than counting a tool failure.
-  const inspect=async p=>{
-    try{return await verifyPacket(p,policy.prior,older,reference,e)}
+  const inspect=async (p,parent)=>{
+    try{return await verifyPacket(p,policy.prior,older,reference,e,parent)}
     catch(err){if(policy.method==='public-example'&&err.code==='HISTORY_GAP')return null;throw err}
   };
-  const left=await inspect(one),right=await inspect(two);
+  const left=await inspect(one,lateParents?.one),right=await inspect(two,lateParents?.two);
   if(!left&&!right)throw Object.assign(Error('incomplete history on both routes'),{code:'BOTH_GAPS'});
   assert(left&&right,'history unavailable on a route');
   same(left.common,right.common);

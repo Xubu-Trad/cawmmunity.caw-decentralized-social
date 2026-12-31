@@ -1,0 +1,40 @@
+{
+  "schema": "caw/sepolia/late-parents/1",
+  "scope": "HISTORICAL_ONLY",
+  "one": {
+    "execution_optimistic": false,
+    "finalized": true,
+    "data": {
+      "root": "0x8cd588edc59fde50df5681b21a4544a3b34a5636a7cb64a992cb4909d99b6b88",
+      "canonical": true,
+      "header": {
+        "message": {
+          "slot": "11912734",
+          "proposer_index": "1908",
+          "parent_root": "0xb447f23064dfe7b028df0b381068624bfc91ece1ef9b825b5db4ef40e5f36d3a",
+          "state_root": "0x2681f7b29c3ee5e7005346f1ca54191db58845360cc6e807fe3fcc2f8e5b5535",
+          "body_root": "0xe2750fb10087773f3d1d4646b508f34be2793317fe869bcebadf3abd00453c66"
+        },
+        "signature": "0xb0e147c4a98033c9e873af993890332adba6795368631d9042cd590fa2831f4d782e3fae6ca8945a4993c0bfd4a2dbe30a187f466d76d347cfce14a23d196b6565049c87790d4e8ec377f4e5157d6dc9a3ab3a838306fdb56a2c6664b3d4fbb3"
+      }
+    }
+  },
+  "two": {
+    "data": {
+      "root": "0x8cd588edc59fde50df5681b21a4544a3b34a5636a7cb64a992cb4909d99b6b88",
+      "canonical": true,
+      "header": {
+        "message": {
+          "slot": "11912734",
+          "proposer_index": "1908",
+          "parent_root": "0xb447f23064dfe7b028df0b381068624bfc91ece1ef9b825b5db4ef40e5f36d3a",
+          "state_root": "0x2681f7b29c3ee5e7005346f1ca54191db58845360cc6e807fe3fcc2f8e5b5535",
+          "body_root": "0xe2750fb10087773f3d1d4646b508f34be2793317fe869bcebadf3abd00453c66"
+        },
+        "signature": "0xb0e147c4a98033c9e873af993890332adba6795368631d9042cd590fa2831f4d782e3fae6ca8945a4993c0bfd4a2dbe30a187f466d76d347cfce14a23d196b6565049c87790d4e8ec377f4e5157d6dc9a3ab3a838306fdb56a2c6664b3d4fbb3"
+      }
+    },
+    "execution_optimistic": false,
+    "finalized": true
+  }
+}

@@ -582,6 +582,29 @@ func main() {
 		need(json.NewEncoder(os.Stdout).Encode(checkArchive(in, true, os.Args[1] == "--advance-local")) == nil)
 		return
 	}
+	if len(os.Args) == 2 && os.Args[1] == "--linked-execution" {
+		// Use the immediate beacon parent committed by signed finality.
+		// A different elapsed time alone is never permission to skip a slot.
+		var in struct {
+			Signed    pin
+			Tip       light
+			Previous  beaconHeader
+			Execution json.RawMessage
+		}
+		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)
+		need(in.Tip.binding() == in.Signed)
+		tip, p := in.Signed.Slot, in.Previous
+		need(p.Slot < tip && tip-p.Slot <= 2 && p.Slot >= 353024*32)
+		need(p.root() == in.Tip.Beacon.Parent && p.Parent != (common.Hash{}))
+		h := executionHeader(in.Execution, in.Tip.Parent)
+		need(h.Time == sepoliaGenesis+12*p.Slot)
+		need(h.ParentBeaconRoot != nil && *h.ParentBeaconRoot == p.Parent)
+		need(json.NewEncoder(os.Stdout).Encode(map[string]any{
+			"slot": tip, "parent": in.Tip.Parent, "number": h.Number.Uint64(), "stateRoot": h.Root,
+			"previousRoot": p.root(), "previousSlot": p.Slot, "parentOfPrevious": p.Parent,
+		}) == nil)
+		return
+	}
 	if len(os.Args) == 2 && os.Args[1] == "--signed-execution" {
 		var in struct {
 			Signed    pin

@@ -3,11 +3,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {clock,hash,encode,stamp} from './collect.mjs';
-import {example,downloads} from './common-example.mjs';
+import {example,downloads,lateParents} from './common-example.mjs';
 import {slots,keys,age,chain,historyAddress} from './common-window.mjs';
 import {gatherWindow} from './common-download.mjs';
 import {controls,commitLocal,reopenLocal} from './common-private.mjs';
-import {chronology,outsideCheck,reopenWindow,verifyReturn} from './common-reader.mjs';
+import {chronology,outsideCheck,reopenWindow,verifyReturn,parentLink} from './common-reader.mjs';
 
 const initial=example(),{one,two}=downloads(),{policy,older,reference,mark}=initial;
 const fresh={slot:policy.recent.slot,root:policy.recent.root};
@@ -175,4 +175,69 @@ test('the second preselected epoch matches but both complete paths reject anothe
   if(clock()>=stamp(11912640)+1785)await assert.rejects(verifyReturn({...use,mode:'current'}),/expired before checking/);
   await assert.rejects(verifyReturn({...use,mode:'historical',one:mutated(a,v=>v.update.data.finality_branch[0]=other)}),
     e=>e.code!=='BOTH_GAPS');
+});
+
+test('supplementary historical parents seal four timestamps without changing either original refusal',async()=>{
+  const base=example('fixed'),{one,two}=downloads('fixed');
+  const {policy}=base,slot=Number(one.update.data.finalized_header.beacon.slot);
+  const tip={finalizedSlot:slot,executionHash:one.execution.hash,stateRoot:one.execution.stateRoot};
+  const ref={slot:policy.recent.slot,root:policy.recent.root};
+  const rows=await reopenWindow(tip,one.proof,ref);
+  assert.deepEqual(rows.map(v=>v.slot),slots(slot));
+  for(const x of rows)assert.deepEqual(await reopenWindow(tip,two.proof,x),rows);
+  await assert.rejects(reopenWindow(tip,one.proof,{...ref,root:other}));
+  for(const p of [one,two]){
+    const wrong=mutated(p.proof,x=>x.storageProof[2].value='0x123');
+    await assert.rejects(reopenWindow(tip,wrong,ref));
+    await assert.rejects(reopenWindow(tip,p.proof,{slot:slot-160,root:ref.root}));
+  }
+  const use={...base,mode:'historical',one,two,lateParents:lateParents()};
+  await assert.rejects(verifyReturn({...use,lateParents:undefined}),/wrong finalized execution/);
+  await assert.rejects(verifyReturn({...use,mode:'current'}),/historical only/);
+  const verified=await verifyReturn(use);
+  assert.deepEqual(verified.anchors,rows);
+  assert.equal(verified.end.slot,slot);
+  assert.equal(verified.previous.previousSlot,11912734);
+  assert.equal(verified.previous.previousRoot,one.update.data.finalized_header.beacon.parent_root);
+  assert.equal(verified.changes.length,2);
+  assert.equal(verified.checkedAt,null);
+  assert.equal(verified.scope,'HISTORICAL_ONLY');
+  for(const name of ['independentCustody','initialTrustEstablished','sourceIndependenceEstablished',
+    'timestampAuthenticated','completeBlockHistory','signingEnabled','publicTransactions','releaseEnabled'])
+    assert.equal(verified[name],false);
+  if(clock()>=verified.expiresExclusive)
+    await assert.rejects(verifyReturn({...use,mode:'current',lateParents:undefined}),/expired before checking/);
+  await assert.rejects(verifyReturn({...use,two:downloads().two}));
+});
+test('missing committee data, substituted finality branches and wrong execution fail before an accepted return',async()=>{
+  const use={...example('fixed'),...downloads('fixed'),mode:'historical',lateParents:lateParents()};
+  for(const f of [
+    p=>p.steps[0].data.next_sync_committee.pubkeys.reverse(),
+    p=>p.steps[1].data.next_sync_committee_branch[0]=other,
+    p=>p.update.data.finality_branch[0]=other,
+    p=>p.update.data.sync_aggregate.sync_committee_signature='0x'+'0'.repeat(192),
+    p=>p.execution.stateRoot=other,p=>p.tip.data.header.beacon.state_root=other
+  ]){
+    await assert.rejects(verifyReturn({...use,one:mutated(use.one,f)}),e=>e.code!=='BOTH_GAPS');
+  }
+});
+test('immediate beacon parent is a commitment, never a wall-clock tolerance',async()=>{
+  const sample=lateParents(),{one,two}=downloads('fixed');
+  const tip=one.update.data.finalized_header.beacon;
+  const t={executionTime:Number(one.execution.timestamp),parentBeaconBlockRoot:one.execution.parentBeaconBlockRoot};
+  const p=parentLink(sample.one,tip,t);
+  assert.equal(p.previousSlot,+tip.slot-2);
+  assert.deepEqual(parentLink(sample.two,tip,t),p);
+  for(const bad of [
+    ()=>parentLink(sample.one,{...tip,parent_root:other},t),
+    ()=>parentLink(sample.one,{...tip,slot:String(+tip.slot+1)},t),
+    ()=>parentLink(sample.one,tip,{...t,executionTime:t.executionTime+12}),
+    ()=>parentLink(sample.one,tip,{...t,parentBeaconBlockRoot:other}),
+    ()=>parentLink(mutated(sample.one,x=>x.data.header.message.slot=String(+tip.slot-1)),tip,t),
+    ()=>parentLink({...sample.one,execution_optimistic:true},tip,t)
+  ])assert.throws(bad);
+  for(const bad of [{...sample,two:null},{...sample,scope:'current'}, {...sample,extra:true}])
+    await assert.rejects(verifyReturn({...example('fixed'),one,two,mode:'historical',lateParents:bad}));
+  await assert.rejects(verifyReturn({...example('fixed'),one,two,mode:'historical',
+    policy:{...example('fixed').policy,method:'outside'},lateParents:sample}),/historical only/);
 });
