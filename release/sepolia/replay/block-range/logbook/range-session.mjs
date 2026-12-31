@@ -11,6 +11,7 @@ import {privateResult,selection} from '../state/state.mjs';
 import {need} from '../state/trie.mjs';
 import {one,pin,privateDir,put,bytes,encode} from './range-reader.mjs';
 import {digest} from './custody-visit.mjs';
+import {retainAttempt} from './range-progress.mjs';
 import {context,same,fields,attend,reopen,stages as names,stage as append,recordPin,audit,mine,answer,reveal} from './range-pair.mjs';
 
 const room=fileURLToPath(new URL('range-room.py',import.meta.url));
@@ -41,7 +42,8 @@ function observed(stage,mode,rev,dir,n,round,ref,bound,...args){
   const idx=names.indexOf(stage);
   need(idx>=0&&args.length===[2,4,3,2,4,4][idx],'witness command');
   const prior=idx?audit(read(args.shift()),plan,pin(args.shift()),names[idx-1]):[];
-  const data=idx===3?random():idx===2?pin(args[0]):args.map(read);
+  const data=stage==='compare'?retainAttempt(dir,prior,args,read):
+    idx===3?random():idx===2?pin(args[0]):args.map(read);
   const row=append(prior,plan,Date.now(),counter(bound),data);
   const all=audit([...prior,row],plan,recordPin(row),stage);
   save(join(dir,stage+'.json'),all);
@@ -67,9 +69,10 @@ function isolated(mode,args,dir){
 }
 function holder(op,mode,rev,who,dir,...args){
   privateDir(dir);
-  need(['arrive','restart','hold','open'].includes(op)&&['a','b'].includes(who),'holder command');
-  const records=['hold','open'].includes(op);
-  need(args.length===(records?9:7),'holder inputs');
+  const checked=op==='check-freeze'||op==='open-checked';
+  need((checked||['arrive','restart','hold','open'].includes(op))&&['a','b'].includes(who),'holder command');
+  const count=checked?10:op==='hold'||op==='open'?9:7;
+  need(args.length===count,'holder inputs');
   const inputs=args.slice(0,7);
   const [height,,,round,ref,,receipt]=inputs;
   const h=k=>join(dir,k);
@@ -113,7 +116,11 @@ function holder(op,mode,rev,who,dir,...args){
   const local=read(h('answer.private.json'));
   need(same(local.held,read(h('sealed.json'))),'changed frozen answer');
   verify();
+  // The second copy must come through an independent route. Checking
+  // two files can reject a split view but cannot authenticate their source.
+  if(checked)need(args[8]!==args[9]&&pin(args[9])===recordPin(rows[4]),'separate freeze record');
   const opening=reveal(rows,card,local);
+  if(op==='check-freeze')return op;
   save(h('opening.json'),opening);
   return op;
 }

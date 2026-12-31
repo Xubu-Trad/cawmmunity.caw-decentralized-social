@@ -72,16 +72,30 @@ export function disclosed(ready,order,result,mask){
   const opening={type:'private-opening',who,result,mask};
   return {held,opening};
 }
-function agree(rows,open){
+// Operate only on a separately audited freeze. Undefined means the opening
+// was unavailable locally. Present but unreadable input must use null.
+// Never infer that someone refused, who was correct, or why a file is absent.
+export function openingStatus(rows,open){
   both(open);
   const [,ready,,challenge,freeze]=rows;
-  for(const [i,r] of open.entries()){
-    fields(r,'type who result mask');
-    const {opening,held}=disclosed(ready.data[i],recordPin(challenge),r.result,r.mask);
-    need(same(r,opening)&&same(held,freeze.data[i]),'different answer after freeze');
+  let missing=false,invalid=false;
+  for(let i=0;i<2;i++){
+    const r=open[i];
+    if(r===undefined){missing=true;continue}
+    try{
+      fields(r,'type who result mask');
+      const {opening,held}=disclosed(ready.data[i],recordPin(challenge),r.result,r.mask);
+      need(same(r,opening)&&same(held,freeze.data[i]),'different answer after freeze');
+      distinct([r.mask,challenge.data,...freeze.data.map(v=>v.seal)]);
+    }catch{invalid=true}
   }
-  distinct([open[0].mask,open[1].mask,challenge.data,...freeze.data.map(v=>v.seal)]);
-  need(same(open[0].result,open[1].result),'different independent answers');
+  if(invalid)return missing?'unavailable-and-invalid':'invalid-opening';
+  if(missing)return 'opening-unavailable';
+  if(open[0].mask===open[1].mask)return 'invalid-opening';
+  return same(open[0].result,open[1].result)?'matching-openings':'different-results';
+}
+function agree(rows,open){
+  need(openingStatus(rows,open)==='matching-openings','both openings must validate and agree');
 }
 export const recordPin=r=>hash('record',r);
 export function stage(log,plan,at,error,data){

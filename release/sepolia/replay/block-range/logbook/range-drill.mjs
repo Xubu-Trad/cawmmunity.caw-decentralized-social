@@ -122,8 +122,34 @@ async function exercise(sample,go,observer){
     privateStep(holder('hold','b',...log('challenge')),local);
     privateStep(witness('freeze',...log('challenge'),...pair('sealed').reverse()),'',true);
     privateStep(witness('freeze',...log('challenge'),...pair('sealed')));
-    for(const d of sides)privateStep(holder('open',d,...log('freeze')));
-    const report=privateStep(witness('compare',...log('freeze'),...pair('opening')));
+    // Cover a split freeze, an unavailable opening and a bad opening
+    // without publishing a participant label or changing the public result.
+    const crossed=d=>h(d,'outside-freeze');
+    const wrong=h('w','other-freeze');
+    put(wrong,Buffer.from(rnd()));
+    for(const d of sides){
+      put(crossed(d),readFileSync(h('w','freeze.pin')));
+      for(const step of ['check-freeze','open-checked']){
+        privateStep(holder(step,d,...log('freeze'),wrong),'',true);
+        privateStep(holder(step,d,...log('freeze'),h('w','freeze.pin')),'',true);
+      }
+      privateStep(holder('check-freeze',d,...log('freeze'),crossed(d)));
+      assert(!existsSync(h(d,'station','opening.json')));
+    }
+    const compare=(right=pair('opening')[1])=>witness('compare',...log('freeze'),pair('opening')[0],right);
+    const note=i=>JSON.parse(readFileSync(h('w','comparison-000'+i+'.json')));
+    privateStep(holder('open-checked','a',...log('freeze'),crossed('a')));
+    privateStep(compare(),'',true);
+    assert.equal(note(1).outcome,'opening-unavailable');
+    assert(!existsSync(h('w','compare.json')));
+    privateStep(compare(wrong),'',true);
+    assert.equal(note(2).outcome,'invalid-opening');
+    assert(!existsSync(h('w','compare.json')));
+    privateStep(holder('open-checked','b',...log('freeze'),crossed('b')));
+    const report=privateStep(compare());
+    assert.equal(note(3).outcome,'matching-openings');
+    privateStep(compare(),'',true);
+    assert(!existsSync(h('w','comparison-0004.json')));
     assert.equal(report.privateCommitmentsMatched,2);
     assert.equal(receiptRows[0][0],receiptRows[1][0]);
     assert.equal(receiptRows[1][0],receiptRows[1][1]);

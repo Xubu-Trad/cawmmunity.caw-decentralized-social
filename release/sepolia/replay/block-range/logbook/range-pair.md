@@ -16,18 +16,46 @@ I used one machine. A read receipts by block and B looked them up individually, 
 
 One early repeat of the larger practice stopped before producing a report. The cause remains unknown. I kept that failure separate and moved each recorder to a new process with an empty environment. The final command now identifies the last practice step on failure. I ran the final version three times on each input. The per-input aggregate files matched byte for byte. Each run stopped an attempt to open A's result before B had sealed an answer, a changed backup receipt at B, swapped answers and a same-boot restart in the reboot-required mode. The comparison includes the whole book, the same selected account, activity, its original writer and a funded transfer with positive credit, stake, direct earnings, staking rewards and pending income. These last three are checks on the record, not extra amounts to add to the balance. A single comparison result never qualifies as proof of independent custody. Neither a real reboot nor an independently observed cutoff was tested here.
 
+## What changed after the [independent review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/112#issuecomment-8250478066)
+
+The reviewer reproduced the six comparison tests and the 12-block output at `1c7127dc20a0feb33418101b8d38696131e5eca9`. They demonstrated an ambiguity with constructed inputs. Previously, the last witness record for a missing opening and for two different valid openings was the same freeze. Their independent check was of the software on fictional data.
+
+**This is draft software for local rehearsal.** [The hold in #103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) stands. No new procedure, contact, timing or collection is being requested. Do not send these files to the builder or to a public thread.
+
+### What the witness can now tell apart
+
+After checking both the outside freeze pin and the witness's retained freeze, `witness compare` adds a new 0600 file inside the private witness directory. Read `comparison-0001.json` and subsequent numbered notes only there. Console output remains generic on failure. Existing archives, packets, published aggregates and the six-stage log format are unchanged.
+
+| Private outcome | What it establishes |
+| --- | --- |
+| `opening-unavailable` | At least one file was absent under a checked directory at this attempt. No conclusion about a person's actions. |
+| `invalid-opening` | At least one supplied file or the pair failed the checks. An incorrect path or permission can also cause this. |
+| `unavailable-and-invalid` | One file was absent and the other could not be validated. |
+| `different-results` | Both openings matched the frozen commitments, but the results differed. Stop. The note cannot say who was correct. |
+| `matching-openings` | Both matched and agreed. This alone does not mean the comparison finished. Require the ordinary completed comparison log, its separately retained pin and the usual checks. |
+
+Each note contains only its sequence number, a digest linking to the previous note or freeze, and its outcome. No spelling, role, raw answer, opening, timestamp, account field, boot identifier, network information or error message is copied into it. Never publish these notes, their hashes, identifiers or filesystem metadata. They can still be linked to the same private session.
+
+The command uses exclusive creation with a single local writer. It checks the chain before adding a note and stops on a gap, a broken link, a damaged file, an existing final comparison or the 256-note cap. A damaged or incomplete write is a stop, never an invitation to erase a record. These files are append-only **through the tool**. They cannot exclude a dishonest local custodian rewriting the tail, fabricating input, deleting a directory or showing different records to different people. Keep independent evidence if that distinction matters. A missing opening can arrive later under the same freeze. Never replace an earlier answer or change the challenge to obtain a match.
+
+### Reproduction on 31 December
+
+With external networking disabled, Node 24.20.0 and bubblewrap 0.6.1, 18 tests passed across the pair, private-note and range-reader files. The Go outside-reader tests passed. Three complete synthetic runs used an isolated loopback network. Each matched the original published [aggregate](range-two-example.json) byte for byte (SHA-256 `60159b88853adf37dadbdd385242553d55e5659516522f2463399be963287e90`). The extended drill also tried different freeze pins before either release, then an absent and a malformed opening before a valid comparison. The deliberate two-answer disagreement is a separate constructed test. One environment supplied every role. Neither actual custody, a real reboot, absence of the builder nor external checkpoint authentication follows.
+
 ## Repeat the test
 
-For the six offline comparison tests, use Node 24 in this directory. For the rest follow [the Linux setup](range.md#reproduce-the-public-exercise), including the local **tools** directory and **isolated** shell function. Do not replace missing bubblewrap with an unrestricted launch.
+For the offline tests, use Node 24 in this directory. For the rest follow [the Linux setup](range.md#reproduce-the-public-exercise), including the local **tools** directory and **isolated** shell function. Do not replace missing bubblewrap with an unrestricted launch.
 
 ~~~bash
-unshare -rn node --test range-pair.test.mjs
+unshare -rn node --test --test-concurrency=1 range-pair.test.mjs range-progress.test.mjs range-reader.test.mjs
 isolated range-drill.mjs example "$tools/ordinary" "$tools/outside" | cmp - range-two-example.json
 # Only for an operator with both sets of reconstructed practice records
 # isolated range-drill.mjs derived "$tools/ordinary" "$tools/outside" "$DERIVED" | cmp - range-two-derived.json
 ~~~
 
 ## Private procedure for a separate source
+
+**Before volunteering.** The holder steps can run in sequence. The software checks order with clock error and sets no general upper response deadline. Starting at check-in, each holder must stay on the same boot through commitment and opening. A second reboot, losing state or being unable to keep that environment private means stop. No one needs to stay online or disclose a schedule. Do not weaken isolation to keep the machine available.
 
 Use only an agreed, disposable, compatible local trial. Keep each station private and single-writer. In every role, first review the exact same 40-digit **REV**, independently choose the chain and four program identities, and agree the terminal height **N**. Refuse a checkout, pin or witness selected solely by the archive. No scripts supplied by the source should run on the holder machines.
 
@@ -74,14 +102,26 @@ The witness must separately establish who controls the trial source and both hol
 4. Only after the cutoff, privately select the same previously undisclosed test name for both holders. Each holder receives the ordered challenge log and a separately authenticated challenge pin. Put the spelling only into a protected local file (1–64 lowercase ASCII letters or digits) and use standard input. Keep any filename unrelated to its contents. The isolated program verifies the whole book before it reads the spelling.
 
 ~~~bash
+# Optional local typo check before hold creates any new output.
+# Independently enter the spelling a second time in a different protected file.
+# Do not put either spelling in a filename, shell argument or terminal history.
+test ! "$LOCAL_REQUEST" -ef "$LOCAL_CONFIRMATION" || exit 1
+cmp -s -- "$LOCAL_REQUEST" "$LOCAL_CONFIRMATION" || exit 1
 holder hold "$CHALLENGE_LOG" "$CHALLENGE_PIN" < "$LOCAL_REQUEST"
 # Each participant sends only sealed.json privately to the witness.
 witness freeze "$W/challenge.json" "$CHALLENGE_PIN" "$SEALED_A" "$SEALED_B"
-# Each participant checks the independently held freeze pin and their own seal.
-holder open "$FROZEN_LOG" "$FREEZE_PIN"
+# Each holder first checks the same separate reference without releasing a file.
+holder check-freeze "$FROZEN_LOG" "$FREEZE_PIN" "$SEPARATE_PIN"
+# Wait until the two independent checks against one common record are confirmed.
+# Each rechecks the pins at release. Never switch to a weaker path on failure.
+holder open-checked "$FROZEN_LOG" "$FREEZE_PIN" "$SEPARATE_PIN"
 # Each sends only opening.json to the witness, using the original channel.
 witness compare "$W/freeze.json" "$FREEZE_PIN" "$OPENING_A" "$OPENING_B"
 ~~~
+
+The optional spelling comparison is a local byte check before invoking the reader. It assumes two different, protected, ordinary files with the same line ending. Two identical typos still match. No dictionary, provider or third party sees the spelling. The recovery reader itself still finishes the full replay before reading the request. Preserve partial records on failure.
+
+**Two paths to one freeze.** The first pin must already be retained independently of the supplied log. The separate pin must come from a common record outside that delivery route which both holders can authenticate independently. Neither holder needs the other's identity, records or contact details. Use an already trusted private path. Stop if the common record, both confirmations, its custody or its independence cannot be established. Different paths on disk are necessary here but two copies from one source can still pass. The software cannot authenticate a route or prove anyone else checked. A colluding witness and holder remain a risk. The older `open` command is retained for older fictional controls and does not require a second pin. Never treat it as an equivalent check.
 
 The commands above alternate between the witness machine and the two holders. Never put the other holder's data on a recovery machine. New files cannot replace earlier records. If a process stops midway, preserve the partial evidence privately. Do not reissue a challenge into that round or combine evidence from separate rounds. Repeat from fresh inputs and swap the receipt collection routes.
 
