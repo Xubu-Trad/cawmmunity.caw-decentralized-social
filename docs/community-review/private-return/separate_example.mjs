@@ -8,7 +8,8 @@ import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {fictional} from './replay-example.mjs';
 
-assert.equal(process.argv.length,3);
+const countCalls=process.argv.length===4&&process.argv[3]==='--privacy-test';
+assert(countCalls||process.argv.length===3);
 assert.equal(process.platform,'linux');
 assert.deepEqual(readdirSync('/sys/class/net'),['lo']);
 const root=resolve(process.argv[2]);
@@ -16,6 +17,8 @@ const base=join(root,'release/sepolia/replay/block-range/logbook');
 const {names,bytes,encode,digest,limits,commitment}=await import(pathToFileURL(join(base,'range-reader.mjs')).href);
 const tool=join(import.meta.dirname,'check_separate.py');
 const tmp=mkdtempDisposableSync('/dev/shm/caw-precheck-');
+const audit=countCalls?(await import('./private_counts.mjs')).measure(tmp.path,'archive'):null;
+const runReader=audit?.run??spawnSync;
 const heights=[20,21,23,24,27,28,30];
 const keys=[...names.map(n=>'ordinary/'+n),...heights.slice(0,-1).map(n=>'earlier/slots-'+n+'.ndjson')];
 const results={matches:0,excluded:0,missing:0,resealed:0,disagree:0,unsafe:0};
@@ -74,7 +77,7 @@ function check({history,outside,receipts},kind,source=root,extra=['--archive-onl
   const handles=[];
   try{
     for(const d of [receipts,outside])handles.push(d?openSync(d,constants.O_RDONLY|constants.O_DIRECTORY|constants.O_NOFOLLOW):'ignore');
-    const r=spawnSync('python3',['-I','-B',tool,source,...extra],{cwd:history,encoding:'utf8',
+    const r=runReader('python3',['-I','-B',tool,source,...extra],{cwd:history,encoding:'utf8',
       stdio:['ignore','pipe','pipe',...handles],timeout:90000});
     const ok=kind==='matches';
     assert.equal(r.status,ok?0:2,kind+' '+results[kind]);
@@ -140,5 +143,6 @@ try{
   }
   check(a,'matches');
   assert.deepEqual(results,{matches:4,excluded:8,missing:17,resealed:14,disagree:21,unsafe:6});
+  audit?.report();
   console.log('Fictional, one operator. No witness or custody evidence.',JSON.stringify(results));
 }finally{tmp.remove()}

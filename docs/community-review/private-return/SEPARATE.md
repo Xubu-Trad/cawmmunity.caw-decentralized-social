@@ -6,6 +6,8 @@ Two histories can agree on the first stop and every balance yet assign the name 
 
 **[The hold in #103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) stays in place.** No one needs to announce a role, install a tool, repeat a step, share a record or send a private message. The [agreed instructions](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/d41d2e45282447b8243b7864f6cde68ff22af8af/release/sepolia/replay/block-range/logbook/WITNESS-DAY.md), reader and source preparation remain pinned. The code below is outside that procedure. No live archive was collected and no outage took place.
 
+[Can the readers finish without network connections?](PRIVACY-TEST.md) The optional software check uses only invented records. It leaves the ordinary commands unchanged.
+
 ## What can be checked alone?
 
 The [local reader](check_separate.py) takes the observation through its own read-only directory handle. It never creates a replacement observation. The holder's earlier references stay apart from later witness material. A failed witness check cannot automatically turn into a successful archive-only result.

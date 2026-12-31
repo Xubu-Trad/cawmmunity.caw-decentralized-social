@@ -1,0 +1,48 @@
+{
+  "scope": "fictional kernel restriction test",
+  "day": "2026-12-31",
+  "frozen": "8a90899caae23809bcbf53d13bddfd853a092549",
+  "previousReviewRevision": "d410bcd80ddaf2b811ae59b4206f226c046dd74e",
+  "platform": {
+    "os": "Linux x86-64",
+    "node": "24.20.0",
+    "python": "3.10.12",
+    "go": "1.27.5",
+    "libseccomp": "2.5.3"
+  },
+  "mode": "disconnected, loopback visible, tmpfs",
+  "cases": [
+    {
+      "kind": "witness",
+      "attempts": 50,
+      "full": 6,
+      "refusals": 30,
+      "byteOnly": 14,
+      "fixtureChanges": 0,
+      "socketControlsDenied": 150,
+      "syntheticOnly": true,
+      "independentCustody": false
+    },
+    {
+      "kind": "archive",
+      "attempts": 70,
+      "full": 4,
+      "refusals": 66,
+      "byteOnly": 0,
+      "fixtureChanges": 0,
+      "socketControlsDenied": 210,
+      "syntheticOnly": true,
+      "independentCustody": false
+    }
+  ],
+  "limitations": {
+    "syscallTraceClaim": false,
+    "filesComparedBeforeAndAfter": true,
+    "identifyingTesterInput": false,
+    "independentRecovery": false,
+    "contactRequested": false,
+    "claimOfAnonymity": false,
+    "changesToPinnedReader": false,
+    "release": false
+  }
+}

@@ -10,7 +10,8 @@ import {fictional} from './replay-example.mjs';
 
 assert.equal(process.platform,'linux');
 assert.deepEqual(readdirSync('/sys/class/net'),['lo']);
-assert(process.argv.length===3||process.argv.length===4&&['--second-ledger','--post-ids','--witness-record'].includes(process.argv[3]));
+const countCalls=process.argv.length===5&&process.argv[3]==='--witness-record'&&process.argv[4]==='--privacy-test';
+assert(countCalls||process.argv.length===3||process.argv.length===4&&['--second-ledger','--post-ids','--witness-record'].includes(process.argv[3]));
 const secondLedger=process.argv.length===4;
 const postIds=process.argv[3]==='--post-ids';
 const separate=process.argv[3]==='--witness-record';
@@ -36,6 +37,8 @@ const heights=[20,21,23,24,27,28,30], counts=[37,37,40,40,40,40,43];
 const refs=['session','card.pin','original.pin','inventory.pin','keep','both.pin','issued.pin','final.pin'];
 const onDisk=x=>Buffer.from(x+'\n');
 const tmp=mkdtempDisposableSync('/dev/shm/caw-verified-example-');
+const audit=countCalls?(await import('./private_counts.mjs')).measure(tmp.path,'witness'):null;
+const runReader=audit?.run??spawnSync;
 const fixed=label=>digest(['local test',label]);
 const hash=(...v)=>digest([tag,...v]);
 const shorten=b=>Buffer.from(b.toString('utf8').trimEnd().split('\n').slice(1).join('\n')+'\n');
@@ -167,7 +170,7 @@ function check({holder,retained,source:observation,later,combined},ok,byteOnly=f
     const args=['-I','-B',file,...(byteOnly?[]:[source])];
     if(postIds&&!byteOnly)args.push('--post-ids');
     if(separate&&!byteOnly)args.push(mode);
-    const result=spawnSync('python3',args,{cwd:holder,encoding:'utf8',timeout:75000,
+    const result=runReader('python3',args,{cwd:holder,encoding:'utf8',timeout:75000,
       stdio:['ignore','pipe','pipe',fd??'ignore',separateFd??'ignore',laterFd??'ignore']});
     assert.equal(result.status,ok?0:2);
     assert.equal(result.stderr,'');
@@ -237,6 +240,7 @@ try{
     check({...repeat,later:a.later},false);
     check(a,true);
     assert.deepEqual(count,{matched:6,stopped:30,retainedOnly:14});
+    audit?.report();
     console.log('Synthetic witness records only. Six matches, thirty stops including fourteen byte-only matches.');
   }else{
     console.log('Synthetic checks only. Four matched replays, nineteen stops including fourteen byte-only matches.');
