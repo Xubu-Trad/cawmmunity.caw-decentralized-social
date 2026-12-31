@@ -1,0 +1,752 @@
+{
+  "release": "Reading 17.4.18 · First Light · 184f5ac48a · 2026-12-31",
+  "revision": "184f5ac48a041ba8b53359d74ebba5b74f4b6c2c",
+  "assets": {
+    "tech": {
+      "index.html": "b6996668f4da543e1081587ff88253893c957cbf3884b6b73c057e7d0e5d6688",
+      "main": "018505fadfe78610e6ea4eeeddaf38324fd2d6eed0e48bf0e30a68c7bde66e80",
+      "reading.css": "a83f36c40afe25f65feb95367b9f59f91ed074976003fad4778a3505db900779",
+      "i-social.js": "bbbf859e9734e67eac7031f79ce4581b991f6ea471ce21687fb48be5c6bf97f0"
+    },
+    "codes": {
+      "index.html": "dc3f46ca653118d873608be4a83666d1ebfcb95d340fd414ca8ea9cf389a8605",
+      "main": "3b52bedc293a811d41b9dc7ccb4666451a4ca6be036ea29cf0dc93345ab80b29",
+      "reading.css": "a83f36c40afe25f65feb95367b9f59f91ed074976003fad4778a3505db900779",
+      "i-social.js": "bbbf859e9734e67eac7031f79ce4581b991f6ea471ce21687fb48be5c6bf97f0"
+    }
+  },
+  "limits": {
+    "published": false,
+    "physicalSafari": false,
+    "physicalAndroid": false,
+    "liveMemberPairing": false,
+    "nativeReview": false,
+    "independentCustody": false,
+    "independentCheckpoint": false,
+    "releaseAgreement": false,
+    "financialActivation": false
+  },
+  "sourceBeforeNumberCorrection": "4c49c7e0eebfe6ba0397bbbbc40aa46c3f77f6af",
+  "localFiles": {
+    "codes": {
+      "bytes": 33277133,
+      "sha256": "d223bf62f67cc7b4f7b5c06dc470c8c789ef182ae37a39f42b5ca95bdc952537",
+      "workerPlusPublicFilesChanged": 4,
+      "keepWorkerBindings": true,
+      "webp": 837,
+      "previousSitesVersion": 61
+    },
+    "tech": {
+      "bytes": 33411601,
+      "sha256": "d6f3ef8eff0a9d53d646dd1444a15791984c2172e542ee78c1f27ed315738a63",
+      "workerPlusPublicFilesChanged": 4,
+      "keepWorkerBindings": true,
+      "webp": 837,
+      "previousSitesVersion": 57
+    }
+  },
+  "automated": {
+    "earlier": 107,
+    "table": 15,
+    "question": 14,
+    "passed": 136,
+    "failed": 0,
+    "skipped": 0
+  },
+  "transport": {
+    "mode": "local",
+    "checked": 29,
+    "issues": 0
+  },
+  "home": [
+    {
+      "client": "edge",
+      "version": "159.0.4402.78",
+      "mode": "local",
+      "visits": 8,
+      "startVisible": 8,
+      "freshHome": 8,
+      "routeActions": 52,
+      "codes": 4,
+      "tech": 4
+    },
+    {
+      "client": "firefox",
+      "version": "146.0.1",
+      "mode": "local",
+      "visits": 8,
+      "startVisible": 8,
+      "freshHome": 8,
+      "routeActions": 52,
+      "codes": 4,
+      "tech": 4
+    },
+    {
+      "client": "webkit",
+      "version": "26.0",
+      "mode": "local",
+      "visits": 8,
+      "startVisible": 8,
+      "freshHome": 8,
+      "routeActions": 52,
+      "codes": 4,
+      "tech": 4
+    }
+  ],
+  "languages": {
+    "client": "edge",
+    "version": "159.0.4402.78",
+    "mode": "languages",
+    "visits": 58,
+    "languageCount": 29,
+    "codes": 29,
+    "tech": 29
+  },
+  "styles": {
+    "client": "edge",
+    "version": "159.0.4402.78",
+    "mode": "themes",
+    "visits": 42,
+    "presetCount": 19,
+    "codes": 21,
+    "tech": 21
+  },
+  "labels": [
+    {
+      "engine": "chromium",
+      "version": "159.0.4402.78",
+      "source": "184f5ac48a041ba8b53359d74ebba5b74f4b6c2c",
+      "languages": 29,
+      "views": 20,
+      "comparisons": 580,
+      "overflow": 0,
+      "brokenCheckedWords": 0,
+      "brokenAmounts": 0
+    },
+    {
+      "engine": "firefox",
+      "version": "146.0.1",
+      "source": "184f5ac48a041ba8b53359d74ebba5b74f4b6c2c",
+      "languages": 29,
+      "views": 20,
+      "comparisons": 580,
+      "overflow": 0,
+      "brokenCheckedWords": 0,
+      "brokenAmounts": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "source": "184f5ac48a041ba8b53359d74ebba5b74f4b6c2c",
+      "languages": 29,
+      "views": 20,
+      "comparisons": 580,
+      "overflow": 0,
+      "brokenCheckedWords": 0,
+      "brokenAmounts": 0
+    }
+  ],
+  "member": {
+    "client": "edge",
+    "version": "159.0.4402.78",
+    "mode": "members",
+    "visits": 1,
+    "checks": {
+      "members": 2,
+      "fictional": true,
+      "chatBothDirections": true,
+      "steps": [
+        "preflop",
+        "preflop",
+        "flop",
+        "flop",
+        "turn",
+        "turn",
+        "river",
+        "river"
+      ],
+      "showdown": true,
+      "secondHand": true,
+      "leave": true,
+      "reopen": true,
+      "separateChat": true,
+      "quickMatch": true,
+      "unread": true
+    }
+  },
+  "timings": [
+    {
+      "engine": "chromium",
+      "version": "159.0.4402.78",
+      "source": "184f5ac48a041ba8b53359d74ebba5b74f4b6c2c",
+      "mode": "local",
+      "visits": [
+        {
+          "site": "tech",
+          "target": "question-05",
+          "style": "light",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 193,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 193,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "tech",
+          "target": "welcome",
+          "style": "light",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 128,
+              "bottom": 159,
+              "height": 730
+            },
+            {
+              "top": 128,
+              "bottom": 159,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "light",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "light",
+          "delay": 450,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 259,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 259,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "light",
+          "delay": 450,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "light",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "dark",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "quickstart",
+          "style": "light",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 128,
+              "bottom": 160,
+              "height": 730
+            },
+            {
+              "top": 128,
+              "bottom": 160,
+              "height": 730
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "writes": 0
+    },
+    {
+      "engine": "firefox",
+      "version": "146.0.1",
+      "source": "184f5ac48a041ba8b53359d74ebba5b74f4b6c2c",
+      "mode": "local",
+      "visits": [
+        {
+          "site": "tech",
+          "target": "question-05",
+          "style": "light",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "tech",
+          "target": "welcome",
+          "style": "light",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 128,
+              "bottom": 159,
+              "height": 730
+            },
+            {
+              "top": 128,
+              "bottom": 159,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "light",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "light",
+          "delay": 450,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "light",
+          "delay": 450,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "light",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "dark",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "quickstart",
+          "style": "light",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 128,
+              "bottom": 159,
+              "height": 730
+            },
+            {
+              "top": 128,
+              "bottom": 159,
+              "height": 730
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "writes": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "26.0",
+      "source": "184f5ac48a041ba8b53359d74ebba5b74f4b6c2c",
+      "mode": "local",
+      "visits": [
+        {
+          "site": "tech",
+          "target": "question-05",
+          "style": "light",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 193,
+              "bottom": 257,
+              "height": 730
+            },
+            {
+              "top": 193,
+              "bottom": 257,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "tech",
+          "target": "welcome",
+          "style": "light",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 128,
+              "bottom": 159,
+              "height": 730
+            },
+            {
+              "top": 128,
+              "bottom": 159,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "light",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "light",
+          "delay": 450,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "light",
+          "delay": 450,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "light",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "question-05",
+          "style": "dark",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            },
+            {
+              "top": 194,
+              "bottom": 258,
+              "height": 730
+            }
+          ],
+          "visible": true
+        },
+        {
+          "site": "codes",
+          "target": "quickstart",
+          "style": "light",
+          "delay": 0,
+          "positions": [
+            {
+              "top": 128,
+              "bottom": 159,
+              "height": 730
+            },
+            {
+              "top": 128,
+              "bottom": 159,
+              "height": 730
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "writes": 0
+    }
+  ],
+  "earlierPublicRelease": {
+    "reading": "17.4.17",
+    "revision": "4345ed46988082f823810bb44fee7a033208d2e3",
+    "initial": {
+      "planned": 72,
+      "passed": 70,
+      "failed": 1,
+      "didNotRun": 1
+    },
+    "skippedPageRetest": {
+      "engine": "webkit",
+      "version": "26.0",
+      "source": "4345ed46988082f823810bb44fee7a033208d2e3",
+      "mode": "public",
+      "visits": [],
+      "entrances": [
+        {
+          "tag": "codes-375-es-punk-light",
+          "seen": [
+            "architecture",
+            "verify",
+            "words",
+            "sources",
+            "question-05"
+          ],
+          "mode": "down"
+        }
+      ],
+      "writes": 0
+    },
+    "totalDistinctPassed": 71,
+    "stillFailing": "codes Spanish Plain Light first direct link to question-05 in WebKit at 375 x 730"
+  }
+}

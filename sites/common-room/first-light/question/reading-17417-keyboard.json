@@ -1,0 +1,173 @@
+{
+  "engine": "chromium",
+  "version": "159.0.4402.78",
+  "expectedReading": "17.4.17",
+  "mode": "public",
+  "writes": 0,
+  "visits": [
+    {
+      "zone": "tech",
+      "width": 1366,
+      "height": 880,
+      "language": "en",
+      "reading": "Reading 17.4.17 · First Light · 4345ed4698 · 2026-12-31",
+      "paths": [
+        "#project",
+        "#journal",
+        "#boards",
+        "#journal/general",
+        "#wallet",
+        "#explore",
+        "https://cawmmunity.codes/",
+        "#status",
+        "#question-05"
+      ],
+      "steps": 13,
+      "roleChecks": true,
+      "returned": true
+    },
+    {
+      "zone": "tech",
+      "width": 390,
+      "height": 844,
+      "language": "ja",
+      "reading": "Reading 17.4.17 · First Light · 4345ed4698 · 2026-12-31",
+      "paths": [
+        "#project",
+        "#journal",
+        "#boards",
+        "#journal/general",
+        "#wallet",
+        "#explore",
+        "https://cawmmunity.codes/",
+        "#status",
+        "#question-05"
+      ],
+      "steps": 13,
+      "roleChecks": true,
+      "returned": true
+    },
+    {
+      "zone": "tech",
+      "width": 375,
+      "height": 730,
+      "language": "es",
+      "reading": "Reading 17.4.17 · First Light · 4345ed4698 · 2026-12-31",
+      "paths": [
+        "#project",
+        "#journal",
+        "#boards",
+        "#journal/general",
+        "#wallet",
+        "#explore",
+        "https://cawmmunity.codes/",
+        "#status",
+        "#question-05"
+      ],
+      "steps": 13,
+      "roleChecks": true,
+      "returned": true
+    },
+    {
+      "zone": "tech",
+      "width": 820,
+      "height": 1180,
+      "language": "fa",
+      "reading": "Reading 17.4.17 · First Light · 4345ed4698 · 2026-12-31",
+      "paths": [
+        "#project",
+        "#journal",
+        "#boards",
+        "#journal/general",
+        "#wallet",
+        "#explore",
+        "https://cawmmunity.codes/",
+        "#status",
+        "#question-05"
+      ],
+      "steps": 13,
+      "roleChecks": true,
+      "returned": true
+    },
+    {
+      "zone": "codes",
+      "width": 1366,
+      "height": 880,
+      "language": "en",
+      "reading": "Reading 17.4.17 · First Light · 4345ed4698 · 2026-12-31",
+      "paths": [
+        "#words",
+        "https://cawmmunity.tech/#journal",
+        "https://cawmmunity.tech/#journal/general",
+        "#architecture",
+        "technical.html#architecture",
+        "#verify",
+        "#sources",
+        "#question-05"
+      ],
+      "steps": 13,
+      "roleChecks": true,
+      "returned": true
+    },
+    {
+      "zone": "codes",
+      "width": 390,
+      "height": 844,
+      "language": "ja",
+      "reading": "Reading 17.4.17 · First Light · 4345ed4698 · 2026-12-31",
+      "paths": [
+        "#words",
+        "https://cawmmunity.tech/#journal",
+        "https://cawmmunity.tech/#journal/general",
+        "#architecture",
+        "technical.html#architecture",
+        "#verify",
+        "#sources",
+        "#question-05"
+      ],
+      "steps": 13,
+      "roleChecks": true,
+      "returned": true
+    },
+    {
+      "zone": "codes",
+      "width": 375,
+      "height": 730,
+      "language": "es",
+      "reading": "Reading 17.4.17 · First Light · 4345ed4698 · 2026-12-31",
+      "paths": [
+        "#words",
+        "https://cawmmunity.tech/#journal",
+        "https://cawmmunity.tech/#journal/general",
+        "#architecture",
+        "technical.html#architecture",
+        "#verify",
+        "#sources",
+        "#question-05"
+      ],
+      "steps": 13,
+      "roleChecks": true,
+      "returned": true
+    },
+    {
+      "zone": "codes",
+      "width": 820,
+      "height": 1180,
+      "language": "fa",
+      "reading": "Reading 17.4.17 · First Light · 4345ed4698 · 2026-12-31",
+      "paths": [
+        "#words",
+        "https://cawmmunity.tech/#journal",
+        "https://cawmmunity.tech/#journal/general",
+        "#architecture",
+        "technical.html#architecture",
+        "#verify",
+        "#sources",
+        "#question-05"
+      ],
+      "steps": 13,
+      "roleChecks": true,
+      "returned": true
+    }
+  ]
+}
