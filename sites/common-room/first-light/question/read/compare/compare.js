@@ -1,7 +1,7 @@
 // No form, cookies, device identifiers, telemetry, clipboard access or submit path.
 'use strict';
 (()=>{
-  const {revision,questions,labels}=JSON.parse(document.getElementById('copy').textContent);
+  const {revision,questions,labels,referenceJa}=JSON.parse(document.getElementById('copy').textContent);
   const has=(o,k)=>Object.hasOwn(o,k);
   const root=document.querySelector('main'),language=document.getElementById('language');
   const url='https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/'+revision+'/';
@@ -32,6 +32,11 @@
       const path=type==='r2'?'r2-message.txt':'manifesto-pinned.md';
       const a=link(url+'sources/primary/'+path+'#L'+n,(type==='r2'?'R2':'Manifesto')+' · L'+n+' ↗');
       const b=make('blockquote',quote);b.lang='en';refs.append(a,b);
+      if(lang==='ja'){
+        const gloss=make('p',null,'gloss');gloss.lang='ja';
+        gloss.append(make('strong',t.gloss),make('span',referenceJa[type][n]));
+        refs.append(gloss);
+      }
     }
     return block;
   }
@@ -143,7 +148,9 @@
   }
   language.addEventListener('change',()=>{
     if(!has(labels,language.value))return;
+    const open=[...root.querySelectorAll('details')].map(e=>e.open);
     lang=language.value;show(view,false);
+    root.querySelectorAll('details').forEach((e,i)=>{e.open=!!open[i]});
   });
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&!e.isComposing&&view!=='question'){

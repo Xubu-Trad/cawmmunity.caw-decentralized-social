@@ -32,7 +32,8 @@
     "confirmDiscard": "Clear this answer?",
     "private": "No account needed",
     "reviewNote": "A draft is not a vote. No reply is posted.",
-    "index": "Question list"
+    "index": "Question list",
+    "gloss": "Reference translation"
   },
   "ja": {
     "lang": "言語",
@@ -44,7 +45,7 @@
     "why": "そう考えた理由",
     "optional": "任意",
     "placeholder": "原文のどこが気になりましたか？",
-    "read": "原文と行番号を見る",
+    "read": "原文・日本語の参考訳・行番号を見る",
     "about": "まだ決まっていないこと",
     "about2": "提案と異論をGitHubで読む（英語）",
     "notice": "下書きはこのページを離れるか再読み込みすると消えます。送信はしません。残したい文章はコピーしてください。",
@@ -59,7 +60,7 @@
     "select": "文章を選択",
     "selected": "文章を選択しました。端末のコピー機能をお使いください。",
     "drafted": "下書きあり",
-    "original": "英語の原文",
+    "original": "英語が原文です。日本語は確認中の参考訳です。「…」は文の一部を示します。",
     "sources": "リンクを開くとGitHubに移動します。",
     "choose": "どの案がよいと思いますか？",
     "discussion": "14問すべて検討中です。公開についての合意はまだありません。",
@@ -67,6 +68,7 @@
     "confirmDiscard": "この回答を消しますか？",
     "private": "ログイン不要",
     "reviewNote": "投票ではありません。返信も投稿されません。",
-    "index": "問いの一覧"
+    "index": "問いの一覧",
+    "gloss": "参考訳"
   }
 }

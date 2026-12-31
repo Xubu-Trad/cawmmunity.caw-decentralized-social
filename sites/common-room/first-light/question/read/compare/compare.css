@@ -47,6 +47,11 @@ summary::after{float:inline-end;content:"+";font-size:1.04em}
 details[open] summary::after{content:"−"}
 .refs{border-radius:6px;padding:.68rem 1rem;background:#081410;color:#e3f1ea;overflow-wrap:anywhere}
 .refs a{font-size:.9rem}
+.gloss{margin:.35rem 0 1rem;padding:.68rem .8rem;border-radius:.33rem;background:#10251e;color:var(--ink);font-size:.98rem;line-height:1.75;line-break:strict}
+.gloss strong{display:block;font-size:.8rem;letter-spacing:.06em;color:var(--gold)}
+.gloss:last-child{margin-bottom:.35rem}
+.gloss+a{display:flex;align-items:center;max-width:100%;width:fit-content}
+:lang(ja) summary{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
 blockquote{margin:0 0 .7rem;padding-inline-start:.85rem;border-inline-start:2px solid #799c82;font:1.04rem/1.5 Georgia,serif}
 nav{display:grid;gap:.44rem;margin-top:.8rem}
 nav button{display:flex;align-items:center;gap:.9rem;min-height:48px;text-align:start;color:var(--ink);line-height:1.35}

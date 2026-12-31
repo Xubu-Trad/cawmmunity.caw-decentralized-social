@@ -10,6 +10,9 @@ export const revision='6cd8a7959b380c0a61f3aa3a4475960eef8b09f7';
 export function render(){
   const css=read('compare.css'),js=read('compare.js'),labels=JSON.parse(read('labels.json'));
   const data=JSON.parse(read('questions.json'));
+  const referenceJa=JSON.parse(read('reference-ja.json'));
+  assert.deepEqual(Object.keys(referenceJa),['manifesto','r2']);
+  const expected={manifesto:new Set(),r2:new Set()};
   assert.equal(data.revision,revision);
   assert.deepEqual(Object.keys(labels),['en','ja']);
   assert.deepEqual(Object.keys(labels.en),Object.keys(labels.ja));
@@ -19,11 +22,17 @@ export function render(){
     for(const key of Object.keys(labels))
       assert(row[key].length===4&&row[key].every(s=>typeof s==='string'&&s.trim()));
     assert(row.sources.length>0);
-    for(const [type,n,text] of row.sources)
+    for(const [type,n,text] of row.sources){
       assert(['manifesto','r2'].includes(type)&&Number.isSafeInteger(n)&&n>0&&typeof text==='string'&&text.trim());
+      expected[type].add(String(n));
+      const gloss=referenceJa[type][n];
+      assert(typeof gloss==='string'&&gloss.trim()===gloss&&/[ぁ-んァ-ン]/u.test(gloss),row.id+' '+type+' '+n);
+    }
   }
+  for(const [type,lines] of Object.entries(expected))
+    assert.deepEqual(new Set(Object.keys(referenceJa[type])),lines,type);
   assert(!/<\/script/i.test(js)&&!/<\/style/i.test(css));
-  const bundle=JSON.stringify({...data,labels}).replaceAll('<','\\u003c');
+  const bundle=JSON.stringify({...data,labels,referenceJa}).replaceAll('<','\\u003c');
   const policy=["default-src 'none'","base-uri 'none'","connect-src 'none'",
     "form-action 'none'","object-src 'none'","img-src data:","style-src "+digest(css),"script-src "+digest(js)].join('; ');
   return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n'+

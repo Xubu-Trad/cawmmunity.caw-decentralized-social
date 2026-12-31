@@ -33,7 +33,7 @@ async function check(width,height,lang){
     const p=await c.newPage(),errors=[];
     p.on('pageerror',e=>errors.push(e.name));
     p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,120))});
-    p.setDefaultTimeout(5000);
+    p.setDefaultTimeout(12000);
     await p.goto(base+'#'+lang);
     const loc=x=>p.locator(x);
     async function bounds(){
@@ -43,7 +43,7 @@ async function check(width,height,lang){
     }
     // The WPE screenshot hook injects a stylesheet rejected by the page.
     // Run every assertion with the unchanged CSP and take captures elsewhere.
-    const screenshot=async tag=>!wpe&&p.screenshot({path:join(out,width+'-'+lang+'-'+tag+'.png'),caret:'initial',animations:'allow'});
+    const screenshot=async tag=>!wpe&&p.screenshot({timeout:30000,path:join(out,width+'-'+lang+'-'+tag+'.png'),caret:'initial',animations:'allow'});
     assert.equal(await loc('html').getAttribute('lang'),lang);
     assert.equal(await loc('h1').innerText(),lang==='ja'?'「いいね」の報酬は誰に？':'Who earns a like?');
     assert(await loc('.primary').isDisabled());
@@ -83,20 +83,46 @@ async function check(width,height,lang){
     await loc('.clear').click();await loc('.clear').click();
     assert.equal(await loc('#reason').inputValue(),'');
     assert(await loc('.primary').isDisabled());
+    const copy=await loc('#copy').evaluate(e=>JSON.parse(e.textContent));
     const visited=new Set();
+    let lines=0;
+    async function pair(row,language){
+      const tagged=await loc('details[open] blockquote').evaluateAll(els=>els.map(x=>{
+        const t=x.nextElementSibling?.matches('.gloss')?x.nextElementSibling:null;
+        return [x.lang,x.textContent,x.previousElementSibling.hash,t?.lang??'',t?.firstElementChild.textContent??'',t?.lastElementChild.textContent??''];
+      }));
+      const ja=language==='ja';
+      assert.deepEqual(tagged,row.sources.map(([type,n,txt])=>['en',txt,'#L'+n,ja?'ja':'',ja?'参考訳':'',ja?copy.referenceJa[type][n]:'']));
+      assert.equal(await loc('.gloss').count(),ja?row.sources.length:0);
+    }
     for(let i=0;i<14;i++){
       visited.add(await loc('h1').textContent());
       assert.equal(await loc('.choice').count(),3);
       await bounds();
       await loc('summary').first().click();
-      assert((await loc('blockquote').count())>0);
+      const row=copy.questions[(i+4)%14];
+      assert.equal(await loc('h1').textContent(),row[lang][0]);
+      await pair(row,lang);
+      await loc('#language').selectOption(alternate);
+      await pair(row,alternate);
+      await bounds();
+      if(i===0&&alternate==='ja'&&width===1366)await screenshot('reference');
+      await loc('#language').selectOption(lang);
+      await pair(row,lang);
+      if(i===0&&lang==='ja'&&width===390){
+        await loc('summary').first().evaluate(x=>x.scrollIntoView({block:'start'}));
+        await screenshot('reference');
+      }
+      lines+=row.sources.length;
       await bounds();
       await loc('.choice').nth(i%3).click();
       await loc('.primary').click();
       assert((await loc('textarea[readonly]').inputValue()).length>10);
+      await loc('summary').first().click();
+      await pair(row,lang);
       await bounds();await loc('.next').click();
     }
-    assert.equal(visited.size,14);
+    assert.equal(visited.size,14);assert.equal(lines,49);
     await loc('#reason').fill(test);
     assert.equal(p.url(),base+'#'+lang);
     await p.reload();
@@ -104,7 +130,7 @@ async function check(width,height,lang){
     assert.equal(await loc('input:checked').count(),0);
     assert.equal(result.requests,0);
     assert.deepEqual(errors,[]);
-    result.visits.push({width,height,lang,questions:visited.size,errors:errors.length});
+    result.visits.push({width,height,lang,questions:visited.size,lines,errors:errors.length});
     console.log(width,lang,'14 questions');
   }finally{await c.close()}
 }

@@ -76,3 +76,32 @@ test('all excerpts agree with the two pinned plaintext sources at their stated l
   }
   assert.equal(count,49);
 });
+
+test('each printed English line has one matching Japanese gloss, including shared lines',()=>{
+  const reference=JSON.parse(load('reference-ja.json'));
+  const all=JSON.parse(html.split('<script type="application/json" id="copy">')[1].split('</script>')[0]);
+  assert.deepEqual(all.questions,data.questions);
+  assert.deepEqual(all.referenceJa,reference);
+  assert.equal(labels.ja.gloss,'参考訳');
+  assert.match(labels.ja.original,/確認中/);
+  const seen=new Set();
+  for(const [type,line,en] of data.questions.flatMap(q=>q.sources)){
+    const ja=reference[type][line];
+    assert(ja&&/[ぁ-んァ-ン]/u.test(ja)&&!/[<>]/.test(ja)&&ja!==en);
+    seen.add(type+'-'+line);
+  }
+  assert.equal(seen.size,43);
+  assert.equal(Object.keys(reference.manifesto).length,39);
+  assert.equal(Object.keys(reference.r2).length,4);
+  assert.equal(new Set(Object.values(reference).flatMap(x=>Object.values(x))).size,43);
+});
+
+test('draft glosses preserve conflicting directions and source placeholders',()=>{
+  const {manifesto:m,r2}=JSON.parse(load('reference-ja.json'));
+  for(const [n,terms] of [[36,['0x0']],[32,['420']],[55,['直接','元の投稿者']],[118,['元の投稿者']],
+    [139,['アカウント','80対20','2,000']],[138,['xxx','100','5,000']],[140,['50対50','4,000']]])
+    for(const word of terms)assert(m[n].includes(word),n+' '+word);
+  assert(!/100[%％]/.test(m[138]));
+  assert(!m[139].includes('投稿者'));
+  assert(r2[7].includes('合意')&&r2[11].includes('裏口')&&r2[11].includes('マルチシグ'));
+});

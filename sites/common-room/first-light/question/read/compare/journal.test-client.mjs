@@ -95,6 +95,10 @@ async function visit(width,height,lang){
       assert.equal(await q.locator('html').getAttribute('lang'),lang);
       assert(await q.evaluate(()=>!window.opener&&!document.referrer));
       assert.equal(await q.locator('h1').innerText(),lang==='ja'?'「いいね」の報酬は誰に？':'Who earns a like?');
+      await q.locator('summary').first().click();
+      assert.equal(await q.locator('blockquote[lang=en]').count(),4);
+      assert.equal(await q.locator('.gloss[lang=ja]').count(),lang==='ja'?4:0);
+      await q.locator('summary').first().click();
       await q.locator('.choice').first().click();
       await q.locator('#reason').fill('Local test words');
       await q.locator('.primary').click();
