@@ -112,3 +112,24 @@ test('a revised proposal supersedes its earlier wording without settling a fee',
     change(data);assert.throws(()=>inventory({data,previous:held}));
   }
 });
+
+test('four outside observations add context without adopting a fee or an archive',()=>{
+  const held={count:59,head:'c702e45048c12fc9d558bb073b8dc31cf8080c0c0588318af411cafc1aec5e02'};
+  const current={count:63,head:'65c5de7bb4819ebd9707514694a469d94d33f57ac75283fdb1513871bc76340f'};
+  for(const previous of [held,current]){
+    const view=inventory({previous});
+    assert.equal(view.questions,14);
+    assert.equal(view.conflictsOpen,16);
+    for(const key of ['operatorIndependenceProved','sourceIdentityAuthenticated','trialAgreement',
+      'permanentAgreement','releaseAuthorized'])assert.equal(view[key],false);
+  }
+  const rows=readings.events.slice(59,63);
+  assert.deepEqual(rows.map(x=>x.id),[8246366016,8249729942,8250478066,8252139300]);
+  assert.equal(rows[3].earlier,rows[0].id);
+  assert.deepEqual(rows.map(x=>x.kind),['question','check','check','alternative']);
+  for(const change of [d=>d.events.splice(61,1),d=>d.events[60].note='A current starting point is confirmed.',
+    d=>d.events[61].note='Independent custody has been demonstrated.',d=>d.events[62].kind='status']){
+    const data=structuredClone(readings);
+    change(data);assert.throws(()=>inventory({data,previous:current}));
+  }
+});

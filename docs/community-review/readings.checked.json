@@ -1,9 +1,9 @@
 {
   "scope": "PUBLIC_CONTEXT_ONLY",
   "round": "9de0f40c10143465d45448921d918582e30676ac2fcd156484b70f0effafeef8",
-  "count": 59,
-  "head": "c702e45048c12fc9d558bb073b8dc31cf8080c0c0588318af411cafc1aec5e02",
-  "bodiesCompared": 59,
+  "count": 63,
+  "head": "65c5de7bb4819ebd9707514694a469d94d33f57ac75283fdb1513871bc76340f",
+  "bodiesCompared": 63,
   "priorChecked": true,
   "questions": 14,
   "conflictsOpen": 16,
