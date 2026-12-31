@@ -10,8 +10,9 @@ import {fictional} from './replay-example.mjs';
 
 assert.equal(process.platform,'linux');
 assert.deepEqual(readdirSync('/sys/class/net'),['lo']);
-assert(process.argv.length===3||process.argv.length===4&&process.argv[3]==='--second-ledger');
+assert(process.argv.length===3||process.argv.length===4&&['--second-ledger','--post-ids'].includes(process.argv[3]));
 const secondLedger=process.argv.length===4;
+const postIds=process.argv[3]==='--post-ids';
 const revision='8a90899caae23809bcbf53d13bddfd853a092549';
 const checkout=resolve(process.argv[2]);
 const base=resolve(checkout,'release/sepolia/replay/block-range/logbook');
@@ -134,11 +135,13 @@ function check({holder,retained},ok,byteOnly=false,source=checkout){
   try{
     const file=join(import.meta.dirname,byteOnly?'archive_check.py':secondLedger?'cross_check.py':'replay_check.py');
     const args=['-I','-B',file,...(byteOnly?[]:[source])];
+    if(postIds&&!byteOnly)args.push('--post-ids');
     const result=spawnSync('python3',args,{cwd:holder,encoding:'utf8',timeout:75000,
       stdio:['ignore','pipe','pipe',fd??'ignore']});
     assert.equal(result.status,ok?0:2);
     assert.equal(result.stderr,'');
     const wanted=byteOnly?'PRACTICE ONLY. Eleven file digests match retained records. No replay, custody or outage proved.\n':
+      postIds?'PRACTICE ONLY. Proof replay, two local ledgers and all four post IDs agree. No custody, outage or public finality proved.\n':
       secondLedger?'PRACTICE ONLY. Proof replay and two local ledgers agree. No custody, outage or public finality proved.\n':
       'PRACTICE ONLY. Files and reconstructed history agree. No custody, outage or public finality proved.\n';
     assert.equal(result.stdout,ok?wanted:'INCONCLUSIVE. Keep records local. Stop and review privately.\n');

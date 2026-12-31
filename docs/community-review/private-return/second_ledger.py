@@ -76,11 +76,12 @@ class Name:
 
 
 class Trial:
-    def __init__(self, roles):
+    def __init__(self, roles, *, with_publications=False):
         self.asset, self.registry, self.pool, self.wallet = [fixed(v[0], 20) for v in roles]
         need(len({self.asset, self.registry, self.pool, self.wallet, ZERO}) == 5)
         self.accounts, self.balances, self.posts = {}, {}, {}
         self.transfers, self.changes, self.actions = [], [], []
+        self.publications = [] if with_publications else None
         self.receipts = self.failed = self.applied = self.moves = 0
         self.deposits = self.withdrawals = self.surplus = self.issued = 0
 
@@ -129,6 +130,10 @@ class Trial:
         content = payload[:length]
         content.decode("utf-8")
         need(t[1] not in self.posts and len(self.posts) < 4)
+        # Exact token and ABI bytes only. The optional Go process never
+        # receives the topic containing the answer or a claimed sequence.
+        if self.publications is not None:
+            self.publications.append((bytes.fromhex(token[2:]), bytes.fromhex(body[2:])))
         a.writers.append((a.owner, epoch))
         self.posts[t[1]] = [len(self.posts)+1, n, t[1], token, a.owner, str(epoch),
                             hashlib.sha256(content).hexdigest()]
@@ -260,11 +265,11 @@ class Trial:
                 [[k, str(v)] for k, v in sorted(self.balances.items())], accounts]
 
 
-def project(card, batches):
+def project(card, batches, *, with_publications=False):
     need(0 < len(card) <= 4096 and 0 < len(batches) <= 8 << 20)
     cfg = decode(card)
     need(cfg["schema"] == "caw/local-funded-edges/1" and cfg["last"][0] == 30)
-    model = Trial(cfg["roles"])
+    model = Trial(cfg["roles"], with_publications=with_publications)
     by_height, states = {}, []
     raw = batches.split(b"\n")
     need(len(raw) <= 64)
@@ -288,4 +293,8 @@ def project(card, batches):
     posts = [p + [model.accounts[p[3]].owner] for p in model.posts.values()]
     actions = [a + [model.accounts[a[3]].owner, model.accounts[a[7]].owner if a[7] else None]
                for a in model.actions]
-    return ["caw/private-ledger/1", states, model.transfers, model.changes, posts, actions]
+    ledger = ["caw/private-ledger/1", states, model.transfers, model.changes, posts, actions]
+    if with_publications:
+        need(len(model.publications) == 4)
+        return ledger, bytes.fromhex(model.pool[2:]), model.publications
+    return ledger

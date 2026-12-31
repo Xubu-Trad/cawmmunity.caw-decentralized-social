@@ -3,6 +3,9 @@ import copy
 import json
 import runpy
 import sys
+import os
+import subprocess
+import tempfile
 import shutil
 from unittest.mock import patch
 import unittest
@@ -46,6 +49,98 @@ class Checks(unittest.TestCase):
             ledger["unpack"](b'{"result":[],"jsonrpc":"2.0","error":"unavailable"}')
         with self.assertRaises(ValueError):
             ledger["Trial"]([["0x" + "a"*40]]*4)
+
+
+# Optional checks against the independently built, private Go helper.
+# Every byte below comes from synthetic-run.mjs. No outside history is used.
+def invented_ids(samples):
+    check = helper["compare_ids"]
+    original, pool, events = project(*samples[0], with_publications=True)
+    posts = original[4]
+    count = 0
+
+    def stop(rows=posts, account=pool, raw=events):
+        nonlocal count
+        try:
+            check(rows, account, raw)
+        except ValueError:
+            count += 1
+            return
+        raise AssertionError("unexpected identifier agreement")
+
+    def alter(b, i):
+        out = bytearray(b)
+        out[i] ^= 1
+        return bytes(out)
+
+    for sample in samples:
+        view, address, entries = project(*sample, with_publications=True)
+        check(view[4], address, entries)
+
+    # Change both the ID and all its references. Looking up the changed
+    # topic in the Python ledger alone is still internally consistent.
+    card, batches = samples[0]
+    for i, row in enumerate(posts):
+        old = row[2][2:].encode("ascii")
+        new = alter(bytes.fromhex(row[2][2:]), 0).hex().encode("ascii")
+        changed = batches.replace(old, new)
+        view, address, entries = project(card, changed, with_publications=True)
+        if view[4][i][2] == row[2] or entries != events:
+            raise AssertionError("unchanged fictional substitution")
+        stop(view[4], address, entries)
+    stop(account=alter(pool, 0))
+    stop(raw=events[:-1])
+    stop(raw=events + events[:1])
+    # Keep claimed topic and token internally aligned, change only the token.
+    token, event = events[0]
+    other = alter(token, 31)
+    rows = copy.deepcopy(posts)
+    rows[0][3] = "0x" + other.hex()
+    stop(rows=rows, raw=[(other, event)] + events[1:])
+    stop(raw=[(token, alter(event, 31))] + events[1:])  # epoch
+    text = events[-1][1]
+    if not text[96:].startswith(b"A second keeper."):
+        raise AssertionError("unexpected synthetic text")
+    stop(raw=events[:-1] + [(events[-1][0], alter(text, 96))])
+    rows = copy.deepcopy(posts[::-1])
+    for i, row in enumerate(rows, 1):
+        row[0] = i
+    stop(rows=rows, raw=events[::-1])
+
+    # An earlier successful response, a failed exit with the right bytes
+    # and an unexpected diagnostic must all stop. No expected ID is sent.
+    run = subprocess.run
+    seen = []
+
+    def record(*args, **kwargs):
+        b = kwargs["input"]
+        if any(bytes.fromhex(row[2][2:]) in b for row in posts):
+            raise AssertionError("answer entered the request")
+        ans = run(*args, **kwargs)
+        seen.append(ans.stdout)
+        return ans
+
+    with patch.object(subprocess, "run", side_effect=record):
+        check(posts, pool, events)
+        check(posts, pool, events)
+    if len(seen) != 2 or seen[0] == seen[1]:
+        raise AssertionError("reused comparison")
+    with patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0, seen[0], b"")):
+        stop()
+
+    def interrupted(*args, **kwargs):
+        ans = run(*args, **kwargs)
+        if ans.returncode != 0 or ans.stderr or len(ans.stdout) != 32:
+            raise AssertionError("fixture failed")
+        return subprocess.CompletedProcess([], code, ans.stdout, diagnostic)
+
+    for code, diagnostic in ((2, b""), (0, b"unexpected")):
+        with patch.object(subprocess, "run", side_effect=interrupted):
+            stop()
+    check(posts, pool, events)
+    if count != 14:
+        raise AssertionError("missing controls")
+    print("Fictional post IDs only. Four linked replacements and ten other controls refused.")
 
 
 # Exercises input from synthetic-run.mjs only. The shared results must
@@ -154,12 +249,20 @@ def synthetic():
     event[8] = event[-1]
     check(wrong_payee)
     check()
+    if sys.argv[3:] == ["--post-ids"]:
+        cwd = Path.cwd()
+        with tempfile.TemporaryDirectory(dir="/dev/shm") as directory:
+            try:
+                os.chdir(directory)
+                invented_ids([a, b])
+            finally:
+                os.chdir(cwd)
     print("Fictional only.", count, "changed scalar comparisons and",
           len(rows) + 7, "receipt changes refused. Three ledger disagreements refused. Both untouched inputs reopened.")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "--invented":
+    if len(sys.argv) >= 3 and sys.argv[1] == "--invented" and sys.argv[3:] in ([], ["--post-ids"]):
         synthetic()
     else:
         unittest.main()
