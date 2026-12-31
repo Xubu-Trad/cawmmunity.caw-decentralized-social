@@ -1,0 +1,510 @@
+{
+  "release": "Reading 17.4.18 · First Light · 184f5ac48a · 2026-12-31",
+  "revision": "184f5ac48a041ba8b53359d74ebba5b74f4b6c2c",
+  "reportedUTC": "2026-12-31",
+  "scope": "SIGNED_OUT_WEBSITE_ONLY",
+  "sites": [
+    {
+      "domain": "cawmmunity.codes",
+      "status": "succeeded",
+      "atUTC": "2026-12-31T18:07:56.159334+00:00",
+      "access": "public",
+      "current": 62,
+      "commit": "1e67b8a3647b85bec923bf4f5237a85bf0d9075f",
+      "rollback": 61,
+      "rollbackCommit": "b0043eb4209441bb348ad57ce98b8473a39274e7",
+      "workerBytes": 33277133,
+      "webpFiles": 837
+    },
+    {
+      "domain": "cawmmunity.tech",
+      "status": "succeeded",
+      "atUTC": "2026-12-31T18:09:15.554154+00:00",
+      "access": "public",
+      "current": 58,
+      "commit": "7cd9b8733871d58dab885a1eb4251506e6adab46",
+      "rollback": 57,
+      "rollbackCommit": "62171df2a59c27d79d63e6e8bea229590b00b564",
+      "workerBytes": 33411601,
+      "webpFiles": 837
+    }
+  ],
+  "files": [
+    {
+      "site": "codes",
+      "checkedUTC": "2026-12-31T18:34:11.944Z",
+      "sameWholeHTML": false,
+      "sameMain": true,
+      "order": true,
+      "peerRedirect": true,
+      "styles": true,
+      "script": true
+    },
+    {
+      "site": "tech",
+      "checkedUTC": "2026-12-31T18:34:12.593Z",
+      "sameWholeHTML": false,
+      "sameMain": true,
+      "order": true,
+      "peerRedirect": true,
+      "styles": true,
+      "script": true
+    }
+  ],
+  "wholePageNote": "Unmodified HTML differs outside main on both sites. In a second check, excluding one delivery-layer challenge script reproduced each expected hash. Strict comparison still fails.",
+  "approvedBuildFiles": {
+    "tech": {
+      "index.html": "b6996668f4da543e1081587ff88253893c957cbf3884b6b73c057e7d0e5d6688",
+      "main": "018505fadfe78610e6ea4eeeddaf38324fd2d6eed0e48bf0e30a68c7bde66e80",
+      "reading.css": "a83f36c40afe25f65feb95367b9f59f91ed074976003fad4778a3505db900779",
+      "i-social.js": "bbbf859e9734e67eac7031f79ce4581b991f6ea471ce21687fb48be5c6bf97f0"
+    },
+    "codes": {
+      "index.html": "dc3f46ca653118d873608be4a83666d1ebfcb95d340fd414ca8ea9cf389a8605",
+      "main": "3b52bedc293a811d41b9dc7ccb4666451a4ca6be036ea29cf0dc93345ab80b29",
+      "reading.css": "a83f36c40afe25f65feb95367b9f59f91ed074976003fad4778a3505db900779",
+      "i-social.js": "bbbf859e9734e67eac7031f79ce4581b991f6ea471ce21687fb48be5c6bf97f0"
+    }
+  },
+  "results": [
+    {
+      "browser": "edge",
+      "version": "159.0.4402.78",
+      "writes": 0,
+      "direct": [
+        {
+          "tag": "tech-1366-en-vale",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "tech-390-ja-king",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "tech-820-fa-ryoshi",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "tech-375-es-punk-light",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "codes-1366-en-vale",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "codes-390-ja-king",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "codes-820-fa-ryoshi",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "codes-375-es-punk-light",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        }
+      ],
+      "firstVisit": [
+        "tech-1366-en-vale",
+        "tech-390-ja-king",
+        "tech-820-fa-ryoshi",
+        "tech-375-es-punk-light",
+        "codes-1366-en-vale",
+        "codes-390-ja-king",
+        "codes-820-fa-ryoshi",
+        "codes-375-es-punk-light"
+      ],
+      "gameOrGuide": [
+        [
+          "tech",
+          1366,
+          900,
+          "en"
+        ],
+        [
+          "tech",
+          390,
+          844,
+          "ja"
+        ],
+        [
+          "tech",
+          820,
+          1180,
+          "fa"
+        ],
+        [
+          "tech",
+          375,
+          667,
+          "es"
+        ],
+        [
+          "tech",
+          390,
+          844,
+          "ja"
+        ],
+        [
+          "tech",
+          1366,
+          900,
+          "en"
+        ],
+        [
+          "codes",
+          390,
+          844,
+          "en"
+        ],
+        [
+          "codes",
+          1366,
+          900,
+          "en"
+        ]
+      ],
+      "crossDomain": [
+        {
+          "lang": "en",
+          "width": 1366,
+          "height": 800,
+          "guide": true,
+          "journal": true
+        },
+        {
+          "lang": "ja",
+          "width": 390,
+          "height": 844,
+          "guide": true,
+          "journal": true
+        },
+        {
+          "lang": "fa",
+          "width": 820,
+          "height": 1100,
+          "guide": true,
+          "journal": true
+        }
+      ],
+      "keyboardStops": 104,
+      "keyboardVisits": 8
+    },
+    {
+      "browser": "firefox",
+      "version": "146.0.1",
+      "writes": 0,
+      "direct": [
+        {
+          "tag": "tech-1366-en-vale",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "tech-390-ja-king",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "tech-820-fa-ryoshi",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "tech-375-es-punk-light",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "codes-1366-en-vale",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "codes-390-ja-king",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "codes-820-fa-ryoshi",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "codes-375-es-punk-light",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        }
+      ],
+      "firstVisit": [
+        "tech-1366-en-vale",
+        "tech-390-ja-king",
+        "tech-820-fa-ryoshi",
+        "tech-375-es-punk-light",
+        "codes-1366-en-vale",
+        "codes-390-ja-king",
+        "codes-820-fa-ryoshi",
+        "codes-375-es-punk-light"
+      ],
+      "gameOrGuide": [
+        [
+          "tech",
+          1366,
+          900,
+          "en"
+        ],
+        [
+          "tech",
+          390,
+          844,
+          "ja"
+        ],
+        [
+          "tech",
+          820,
+          1180,
+          "fa"
+        ],
+        [
+          "tech",
+          375,
+          667,
+          "es"
+        ],
+        [
+          "tech",
+          390,
+          844,
+          "ja"
+        ],
+        [
+          "tech",
+          1366,
+          900,
+          "en"
+        ],
+        [
+          "codes",
+          390,
+          844,
+          "en"
+        ],
+        [
+          "codes",
+          1366,
+          900,
+          "en"
+        ]
+      ],
+      "crossDomain": [
+        {
+          "lang": "en",
+          "width": 1366,
+          "height": 800,
+          "guide": true,
+          "journal": true
+        },
+        {
+          "lang": "ja",
+          "width": 390,
+          "height": 844,
+          "guide": true,
+          "journal": true
+        },
+        {
+          "lang": "fa",
+          "width": 820,
+          "height": 1100,
+          "guide": true,
+          "journal": true
+        }
+      ],
+      "keyboardStops": 104,
+      "keyboardVisits": 8
+    },
+    {
+      "browser": "webkit",
+      "version": "26.0",
+      "writes": 0,
+      "direct": [
+        {
+          "tag": "tech-1366-en-vale",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "tech-390-ja-king",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "tech-820-fa-ryoshi",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "tech-375-es-punk-light",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "codes-1366-en-vale",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "codes-390-ja-king",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "codes-820-fa-ryoshi",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        },
+        {
+          "tag": "codes-375-es-punk-light",
+          "visibleOnArrival": true,
+          "overflow": 0,
+          "clipped": 0
+        }
+      ],
+      "firstVisit": [
+        "tech-1366-en-vale",
+        "tech-390-ja-king",
+        "tech-820-fa-ryoshi",
+        "tech-375-es-punk-light",
+        "codes-1366-en-vale",
+        "codes-390-ja-king",
+        "codes-820-fa-ryoshi",
+        "codes-375-es-punk-light"
+      ],
+      "gameOrGuide": [
+        [
+          "tech",
+          1366,
+          900,
+          "en"
+        ],
+        [
+          "tech",
+          390,
+          844,
+          "ja"
+        ],
+        [
+          "tech",
+          820,
+          1180,
+          "fa"
+        ],
+        [
+          "tech",
+          375,
+          667,
+          "es"
+        ],
+        [
+          "tech",
+          390,
+          844,
+          "ja"
+        ],
+        [
+          "tech",
+          1366,
+          900,
+          "en"
+        ],
+        [
+          "codes",
+          390,
+          844,
+          "en"
+        ],
+        [
+          "codes",
+          1366,
+          900,
+          "en"
+        ]
+      ],
+      "crossDomain": [
+        {
+          "lang": "en",
+          "width": 1366,
+          "height": 800,
+          "guide": true,
+          "journal": true
+        },
+        {
+          "lang": "ja",
+          "width": 390,
+          "height": 844,
+          "guide": true,
+          "journal": true
+        },
+        {
+          "lang": "fa",
+          "width": 820,
+          "height": 1100,
+          "guide": true,
+          "journal": true
+        }
+      ],
+      "keyboardStops": 104,
+      "keyboardVisits": 8,
+      "keyboardObservation": {
+        "initial": "Stopped in the second visit at the Japanese Journal draft. The field was focused but not yet in view.",
+        "repeat": "Eight routes repeated in new sessions after allowing two animation frames. Only 38 of the 130 CSS pixels were visible after scroll. This does not pass a full field visibility requirement.",
+        "phone": [
+          390,
+          844
+        ],
+        "fieldTop": 806,
+        "fieldBottom": 936
+      }
+    }
+  ],
+  "limits": {
+    "privateAccountsChecked": false,
+    "physicalDevicesChecked": false,
+    "liveMultiplayerChecked": false,
+    "translationSignOff": false,
+    "proofOfCustody": false,
+    "checkpointTrust": false,
+    "protocolEnabled": false
+  }
+}
