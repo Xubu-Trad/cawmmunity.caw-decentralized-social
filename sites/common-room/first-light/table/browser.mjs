@@ -7,10 +7,13 @@ import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
-const [pair,folder,mode,engine='chromium']=process.argv.slice(2);
+const [pair,folder,mode,engine='chromium',partner]=process.argv.slice(2);
 const local=mode!=='public';
 assert(['local','public','members','looks','langs','small'].includes(mode));
-assert(['chromium','firefox','webkit'].includes(engine));
+const supported=['chromium','firefox','webkit'];
+assert(supported.includes(engine));
+if(partner)assert(mode==='members'&&supported.includes(partner)&&partner!==engine,
+  'second engine only for fictional members on loopback');
 const build=JSON.parse(readFileSync(join(pair,'build.json')));
 const lib=createRequire(import.meta.url)(process.env.CAW_PLAYWRIGHT||'playwright');
 const browser=await lib[engine].launch({headless:true,executablePath:process.env.CAW_BROWSER||undefined,
@@ -22,7 +25,7 @@ const desk='#lantern-game',id=n=>'[data-lt="'+n+'"]';
 const act=(p,name)=>p.locator(desk+' '+id(name)).click();
 const path=f=>fileURLToPath(new URL(f,import.meta.url));
 const mark=(p,file)=>p.screenshot({path:join(folder,file+'.png'),animations:'disabled',caret:'hide'});
-let server,origin;
+let server,origin,second;
 async function start(site){
   if(!local){origin='https://cawmmunity.'+site;return}
   server=spawn(process.execPath,['--import',new URL('../local-reader/fixture-files.mjs',import.meta.url).href,
@@ -37,8 +40,9 @@ async function stop(){
 }
 async function load(w,h,lang='en',theme='vale',member='',where='#journal'){
   assert(!member||(mode==='members'&&origin.startsWith('http://127.0.0.1:')));
-  const ctx=await browser.newContext({viewport:{width:w,height:h},locale:lang,hasTouch:w<1000,
-    serviceWorkers:'block',isMobile:w<1000&&engine!=='firefox',deviceScaleFactor:1,acceptDownloads:false,reducedMotion:'reduce'});
+  const other=!!second&&member==='willowink';
+  const ctx=await (other?second:browser).newContext({viewport:{width:w,height:h},locale:lang,hasTouch:w<1000,
+    serviceWorkers:'block',isMobile:w<1000&&(other?partner:engine)!=='firefox',deviceScaleFactor:1,acceptDownloads:false,reducedMotion:'reduce'});
   assert.equal((await ctx.cookies()).length,0);
   const p=await ctx.newPage();p.setDefaultTimeout(local?12000:34000);
   const bad=[];
@@ -151,6 +155,14 @@ async function members(){
     assert.equal(await x.locator('.lt-other .lt-text').first().textContent(),'よろしくお願いします');
     await act(x,'wave');await y.locator('.lt-other .lt-text').first().waitFor();
     assert.equal(await y.locator('.lt-other .lt-text').first().textContent(),'こんにちは');
+    assert.equal((await fit(x,'English table with chat')).theme,'vale');
+    assert.equal((await fit(y,'Japanese table with chat')).theme,'king');
+    // Each client learns two cards about itself. Neither sees the other
+    // pair, even after chat has carried messages each way.
+    for(const p of [x,y]){
+      assert.equal(await p.locator('.lt-back').count(),2);
+      assert.equal(await p.locator('.lt-card').count(),2);
+    }
     await mark(y,'paired-chat-mobile');await mark(x,'paired-chat-wide');
     await act(y,'mute');assert.equal(await y.locator('.lt-log bdi').count(),0);
     await act(y,'mute');
@@ -166,7 +178,9 @@ async function members(){
       await act(p,'call');
       await p.waitForFunction(step=>!document.querySelector('[data-lt=call]')||
         document.querySelector('.lt-table')?.dataset.step!==step,previous);
-      steps.push(previous);
+      // The UI key for the fourth community card avoids the separate
+      // 'your turn' label. Compare the actual poker streets.
+      steps.push(previous==='fourth'?'turn':previous);
     }
     for(const p of [x,y]){
       await p.locator(id('next')).waitFor();
@@ -174,6 +188,12 @@ async function members(){
       assert.equal(await p.locator('.lt-back').count(),0);
       await fit(p,'showdown');
     }
+    assert.deepEqual(steps,['preflop','preflop','flop','flop','turn','turn','river','river']);
+    const board=p=>p.locator('.lt-board .lt-card').allTextContents();
+    const hands=p=>p.locator('.lt-card').allTextContents().then(cards=>cards.sort());
+    assert.equal((await board(x)).length,5);
+    assert.deepEqual(await board(x),await board(y));
+    assert.deepEqual(await hands(x),await hands(y));
     await mark(y,'paired-showdown-mobile');await mark(x,'paired-showdown-wide');
     await act(x,'next');
     await y.waitForTimeout(4700);
@@ -280,7 +300,14 @@ async function matrix(){
 }
 try{
   await start('tech');
-  if(mode==='members')await members();
+  if(mode==='members'){
+    if(partner){
+      second=await lib[partner].launch({headless:true,executablePath:process.env.CAW_SECOND_BROWSER||undefined,
+        ...(partner==='chromium'?{args:['--no-first-run','--disable-background-networking']}:{})});
+      run.partner=partner;run.partnerBrowser=second.version();
+    }
+    await members();
+  }
   else if(['looks','langs','small'].includes(mode))await matrix();
   else{
     for(const row of [[1366,900,'en','vale'],[390,844,'ja','king'],[820,1180,'fa','ryoshi'],[375,667,'es','punk']])await guest(...row);
@@ -298,4 +325,4 @@ try{
     }
   }
   if(!local)assert.equal(run.writes,0);
-}finally{save();await browser.close();await stop()}
+}finally{save();await Promise.all([second?.close(),browser.close(),stop()])}

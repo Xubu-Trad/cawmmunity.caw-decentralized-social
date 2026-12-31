@@ -1,0 +1,77 @@
+{
+  "scope": "LOCAL_FICTIONAL_PROFILES",
+  "liveSignedIn": false,
+  "physicalSafari": false,
+  "protocolEvidence": false,
+  "source": "ed91c06fcc8ea7e60478434912baf625d6ccee86",
+  "deck": {
+    "scope": "five-card combinations only",
+    "hands": 2598960,
+    "scores": 7462,
+    "rows": {
+      "high": 1302540,
+      "pair": 1098240,
+      "two": 123552,
+      "three": 54912,
+      "straight": 10200,
+      "flush": 5108,
+      "full": 3744,
+      "four": 624,
+      "straightFlush": 40
+    }
+  },
+  "paired": [
+    {
+      "desktop": "firefox",
+      "desktopVersion": "146.0.1",
+      "phoneViewport": "webkit",
+      "phoneViewportVersion": "26.0",
+      "members": 2,
+      "fictional": true,
+      "chatBothDirections": true,
+      "steps": [
+        "preflop",
+        "preflop",
+        "flop",
+        "flop",
+        "turn",
+        "turn",
+        "river",
+        "river"
+      ],
+      "showdown": true,
+      "secondHand": true,
+      "leave": true,
+      "reopen": true,
+      "separateChat": true,
+      "quickMatch": true,
+      "unread": true
+    },
+    {
+      "desktop": "webkit",
+      "desktopVersion": "26.0",
+      "phoneViewport": "firefox",
+      "phoneViewportVersion": "146.0.1",
+      "members": 2,
+      "fictional": true,
+      "chatBothDirections": true,
+      "steps": [
+        "preflop",
+        "preflop",
+        "flop",
+        "flop",
+        "turn",
+        "turn",
+        "river",
+        "river"
+      ],
+      "showdown": true,
+      "secondHand": true,
+      "leave": true,
+      "reopen": true,
+      "separateChat": true,
+      "quickMatch": true,
+      "unread": true
+    }
+  ]
+}

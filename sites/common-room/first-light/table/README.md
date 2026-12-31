@@ -35,3 +35,22 @@ done
 ```
 
 The member test uses two independent fictional profiles and an in-memory Journal on loopback. It checks invitation, reconnection, two-way chat, localized greetings, showdown, a new hand, exit, a fresh quick match and an unread message. The separate `public` mode checks signed-out pages and practice. It blocks logins and writes. A local paired test is not a public two-member test or evidence of a physical device check.
+
+## Extended checks of Reading 17.4.14
+
+To check the hand ranking independently of the deal, run `node check-deck.mjs`. The published production evaluator is unchanged. The check enumerates every unordered set of five distinct cards. For each category it compares the number of distinct scores, the number of suit assignments for every score and the order of categories against combinatorial counts.
+
+The local run on Node 24.22.3 accounted for 2,598,960 hands and 7,462 different hand strengths. It covered 1,302,540 high cards, 1,098,240 pairs, 123,552 two pairs, 54,912 three of a kind, 10,200 straights, 5,108 flushes, 3,744 full houses, 624 four of a kind and 40 straight flushes including the four royals. This count alone cannot demonstrate the fairness of a hosted deal.
+
+To put both fictional members at **the same table in different browser engines**, add a second engine after the first. The last argument is accepted only in the local `members` case. With the other browser prerequisites above and both engines installed, run
+
+```sh
+node browser.mjs "$NEW_PAIR" "$OUT/mixed" members firefox webkit
+node browser.mjs "$NEW_PAIR" "$OUT/reverse" members webkit firefox
+```
+
+Use `CAW_BROWSER` for the first executable and `CAW_SECOND_BROWSER` for the second if using custom local paths. Keep both sessions, SQLite and the server in the same loopback-only disposable environment. The first seat uses English at 1380 × 940 in Moonlit Vale. The second uses Japanese at 390 × 844 in The Old King. The test checks two-way chat, a localized quick greeting, mute, hidden hands, rejoining, all eight turns, matching boards and revealed cards, a second hand, leaving, a separate quick match and its unread message.
+
+The first mixed run reached showdown but the test expected the internal UI label `turn`. The renderer uses `fourth` to distinguish that card from a player's turn. The test now maps that UI label to the poker street, and still checks the exact eight actions. The application and the release did not change.
+
+Both directions passed locally on 31 December using Firefox 146.0.1 and Linux WebKit 26.0 against the build at [ed91c06fcc](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/ed91c06fcc8ea7e60478434912baf625d6ccee86/sites/common-room/first-light/table). See [aggregate results](checks.json). These sessions used no production accounts. A phone viewport in WebKit does not establish how a physical iPhone behaves.
