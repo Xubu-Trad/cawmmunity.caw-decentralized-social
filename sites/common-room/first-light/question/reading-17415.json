@@ -1,0 +1,281 @@
+{
+  "release": "Reading 17.4.15 · First Light",
+  "revision": "8baf0e6e7f086830cb9695dc980db44fce2371f5",
+  "prior": "ed91c06fcc8ea7e60478434912baf625d6ccee86",
+  "publicSites": [
+    {
+      "url": "https://cawmmunity.codes",
+      "access": "public",
+      "version": 59,
+      "sourceCommit": "a2e2e3ee587c96093bddd3f616788e374e1abe1d",
+      "rollback": 58,
+      "deployedUTC": "2026-12-31T04:42:05.766056+00:00",
+      "published": "succeeded",
+      "workerBytes": 33267729,
+      "workerSHA256": "8ff0bba07f8f8f0a5f7e341219d435edba927fcd9c2b30ce473c473bc29e2e1f"
+    },
+    {
+      "url": "https://cawmmunity.tech",
+      "access": "public",
+      "version": 55,
+      "sourceCommit": "4bb97cd8c8da4f472080ab9c958f10c164a94a6b",
+      "rollback": 54,
+      "deployedUTC": "2026-12-31T04:42:44.873736+00:00",
+      "published": "succeeded",
+      "workerBytes": 33402209,
+      "workerSHA256": "7b92eec0a87328333d5d1414a0f918539789e698b9a9ec24e4df8c2a139dcff5"
+    }
+  ],
+  "previous": [
+    {
+      "url": "https://cawmmunity.codes",
+      "access": "public",
+      "version": 58,
+      "sourceCommit": "da71631e5d624829b1caf7f4bc49c68d00326642",
+      "rollback": 57,
+      "deployedUTC": "2026-12-31T03:23:57.867115+00:00",
+      "published": "succeeded",
+      "workerBytes": 33245797,
+      "workerSHA256": "420a698e5a0bf6ecbc5d0505a9da2b0dd7f33946d60ba925363ff63a0921a0dd"
+    },
+    {
+      "url": "https://cawmmunity.tech",
+      "access": "public",
+      "version": 54,
+      "sourceCommit": "671945eaf637414ebb62e5f542eed65233c119ee",
+      "rollback": 53,
+      "deployedUTC": "2026-12-31T03:26:25.831912+00:00",
+      "published": "succeeded",
+      "workerBytes": 33380273,
+      "workerSHA256": "6bf0280128a0b6eff2db3827e804fe237ac61ce4841b43af3da2b74a6fb15acb"
+    }
+  ],
+  "automated": {
+    "files": 17,
+    "existing": 107,
+    "table": 15,
+    "question": 6,
+    "passed": 128,
+    "failed": 0,
+    "skipped": 0
+  },
+  "offlineQuestion": [
+    {
+      "client": "edge",
+      "version": "159.0.4402.78",
+      "mode": "local",
+      "visits": 8,
+      "startVisible": 8,
+      "codes": 4,
+      "tech": 4
+    },
+    {
+      "client": "webkit",
+      "version": "26.0",
+      "mode": "local",
+      "visits": 8,
+      "startVisible": 8,
+      "codes": 4,
+      "tech": 4
+    },
+    {
+      "client": "firefox",
+      "version": "146.0.1",
+      "mode": "local",
+      "visits": 8,
+      "startVisible": 8,
+      "codes": 4,
+      "tech": 4
+    }
+  ],
+  "offlineGame": [
+    {
+      "client": "edge",
+      "version": "159.0.4402.78",
+      "mode": "members",
+      "visits": 1,
+      "checks": {
+        "members": 2,
+        "fictional": true,
+        "chatBothDirections": true,
+        "steps": [
+          "preflop",
+          "preflop",
+          "flop",
+          "flop",
+          "turn",
+          "turn",
+          "river",
+          "river"
+        ],
+        "showdown": true,
+        "secondHand": true,
+        "leave": true,
+        "reopen": true,
+        "separateChat": true,
+        "quickMatch": true,
+        "unread": true
+      }
+    },
+    {
+      "client": "webkit",
+      "version": "26.0",
+      "mode": "members",
+      "visits": 1,
+      "checks": {
+        "members": 2,
+        "fictional": true,
+        "chatBothDirections": true,
+        "steps": [
+          "preflop",
+          "preflop",
+          "flop",
+          "flop",
+          "turn",
+          "turn",
+          "river",
+          "river"
+        ],
+        "showdown": true,
+        "secondHand": true,
+        "leave": true,
+        "reopen": true,
+        "separateChat": true,
+        "quickMatch": true,
+        "unread": true
+      }
+    },
+    {
+      "client": "firefox",
+      "version": "146.0.1",
+      "mode": "members",
+      "visits": 1,
+      "checks": {
+        "members": 2,
+        "fictional": true,
+        "chatBothDirections": true,
+        "steps": [
+          "preflop",
+          "preflop",
+          "flop",
+          "flop",
+          "turn",
+          "turn",
+          "river",
+          "river"
+        ],
+        "showdown": true,
+        "secondHand": true,
+        "leave": true,
+        "reopen": true,
+        "separateChat": true,
+        "quickMatch": true,
+        "unread": true
+      }
+    }
+  ],
+  "extraLocalLayouts": [
+    {
+      "client": "edge",
+      "version": "159.0.4402.78",
+      "mode": "languages",
+      "visits": 58,
+      "languageCount": 29,
+      "codes": 29,
+      "tech": 29
+    },
+    {
+      "client": "edge",
+      "version": "159.0.4402.78",
+      "mode": "themes",
+      "visits": 42,
+      "presetCount": 19,
+      "codes": 21,
+      "tech": 21
+    },
+    {
+      "client": "edge",
+      "version": "159.0.4402.78",
+      "mode": "local",
+      "visits": 8,
+      "home": 2,
+      "guide": 2,
+      "practice": 4
+    }
+  ],
+  "signedOutQuestion": [
+    {
+      "client": "edge",
+      "version": "159.0.4402.78",
+      "mode": "public",
+      "visits": 8,
+      "siteWrites": 0,
+      "startVisible": 8,
+      "codes": 4,
+      "tech": 4
+    },
+    {
+      "client": "webkit",
+      "version": "26.0",
+      "mode": "public",
+      "visits": 8,
+      "siteWrites": 0,
+      "startVisible": 8,
+      "codes": 4,
+      "tech": 4
+    },
+    {
+      "client": "firefox",
+      "version": "146.0.1",
+      "mode": "public",
+      "visits": 8,
+      "siteWrites": 0,
+      "startVisible": 8,
+      "codes": 4,
+      "tech": 4
+    }
+  ],
+  "signedOutTable": [
+    {
+      "client": "edge",
+      "version": "159.0.4402.78",
+      "mode": "public",
+      "visits": 8,
+      "siteWrites": 0,
+      "home": 2,
+      "guide": 2,
+      "practice": 4
+    },
+    {
+      "client": "webkit",
+      "version": "26.0",
+      "mode": "public",
+      "visits": 8,
+      "siteWrites": 0,
+      "home": 2,
+      "guide": 2,
+      "practice": 4
+    },
+    {
+      "client": "firefox",
+      "version": "146.0.1",
+      "mode": "public",
+      "visits": 8,
+      "siteWrites": 0,
+      "home": 2,
+      "guide": 2,
+      "practice": 4
+    }
+  ],
+  "startVisibleMeaning": "The heading was visible after language choice and before centering the card. Plain mode changes layout. The test centers the card before screenshots.",
+  "scope": {
+    "memberChecks": "Two fictional profiles on local copies. No real player or message used.",
+    "hostedMemberPair": false,
+    "physicalSafari": false,
+    "physicalAndroid": false,
+    "languageSignoff": false,
+    "agreement": false,
+    "independentRecovery": false,
+    "startingTrust": false
+  }
+}
