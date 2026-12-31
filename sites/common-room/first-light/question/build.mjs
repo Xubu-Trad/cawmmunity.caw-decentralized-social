@@ -20,7 +20,7 @@ const make=p=>{mkdirSync(p);return p};
 const prior=JSON.parse(read(join(before,'build.json')));
 assert.equal(prior.after,'Reading 17.4.14 · First Light · ed91c06fcc · 2026-12-31');
 assert.equal(prior.revision,'ed91c06fcc8ea7e60478434912baf625d6ccee86');
-const result={before:prior.after,after:'Reading 17.4.15 · First Light · '+revision.slice(0,10)+' · '+date,
+const result={before:prior.after,after:'Reading 17.4.16 · First Light · '+revision.slice(0,10)+' · '+date,
   revision,translations:prior.translations,builds:{}};
 make(target);
 

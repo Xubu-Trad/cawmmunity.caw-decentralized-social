@@ -33,11 +33,14 @@
 #question-05 a{display:inline-flex;align-items:center;font-family:inherit;line-height:1.5;font-size:.96rem;font-weight:600;color:var(--leaf-green);min-height:44px;text-underline-offset:.23em;text-decoration:underline;text-decoration-color:var(--leaf-line);padding:.35rem 0}
 #question-05 a:hover{text-decoration-color:currentColor}
 #question-05 :is(a,button,summary,textarea):focus-visible{outline:3px solid var(--leaf-green);outline-offset:3px}
-#question-05 table{border-collapse:collapse;border:0;width:100%;margin:0;table-layout:fixed;background:none}
+#question-05 table{border-collapse:collapse;border:0;width:100%;margin:0;table-layout:auto;background:none}
 #question-05 caption{text-align:start;text-transform:none;padding:0 0 .45rem}
 #question-05 caption bdi{color:var(--leaf-green);margin-inline-end:.55rem;font-size:1.2rem}
 #question-05 :is(td,th){text-align:end;color:var(--leaf-text);border:0;font:500 1rem/1.35 var(--quiet-type,system-ui,sans-serif);background:none;padding:.72rem 0 .72rem .35rem;white-space:normal}
-#question-05 tr>:first-child{width:43%;text-align:start;padding-inline:0 .48rem}
+#question-05 tr>:first-child{width:35%;text-align:start;padding-inline:0 .25rem}
+/* Let intrinsic widths account for translated words before line breaking. */
+#question-05 th{overflow-wrap:break-word}
+#question-05 td bdi,#question-05 tbody bdi{white-space:nowrap}
 #question-05 thead th{font-size:.89rem;color:var(--leaf-soft);vertical-align:bottom;padding-block:.48rem}
 #question-05 tbody th bdi{font:500 .8rem/1.4 ui-monospace,monospace;display:inline-block;color:var(--leaf-warm);padding-inline-start:.25rem}
 #question-05 td{font-variant-numeric:tabular-nums;font-size:1.12rem;vertical-align:middle;position:relative}
@@ -73,5 +76,14 @@ html[data-reading=light] #question-05{--leaf-page:#fffdf8;--leaf-green:#185439;-
   #question-05 .fl-actions a{margin-inline-start:0}
   #question-05 tbody th bdi{display:block;inline-size:fit-content;padding:0}
   #question-05 .fl-draft button{margin-block:.3rem}
+}
+@media(max-width:430px){
+  #question-05 thead th,#question-05 td{padding-inline:.16rem 0}
+  #question-05 tbody th{font-size:.94rem}
+}
+@media(max-width:360px){
+  #question-05{padding-inline:.6rem}
+  #question-05 tbody th{font-size:.875rem}
+  #question-05 thead th{font-size:.84rem}
 }
 @media(forced-colors:active){#question-05,#question-05 textarea,#question-05 button{border:1px solid CanvasText}}

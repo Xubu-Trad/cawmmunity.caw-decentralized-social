@@ -36,3 +36,17 @@ node browser.mjs "$CAW_QUESTIONS" "$OUT/kit" local webkit
 ~~~
 
 The first WebKit preview restored an unsent fictional draft with Back even with autocomplete disabled. The field now exists only after opening the sheet. Leaving the page removes it. The test checks the absence of the old control, opens a new one and verifies its value and disabled copy action. Repeat after reload, including an active draft, and after visiting the Journal. Desktop browser emulation cannot certify a physical iPhone or the behavior of keyboards and other applications.
+
+## Keep names and amounts readable at phone width
+
+A 375-pixel Firefox screenshot of Reading 17.4.15 showed a Spanish heading breaking inside a word. A check for horizontal overflow alone missed it. Reading 17.4.16 uses intrinsic table widths, keeps numeric values on one line and reuses the Bengali question’s wording for people who stake. The same changes apply to both sites. Neither reading nor the amounts changed.
+
+Run the following checks on a fresh paired build with the same browser prerequisites as above.
+
+~~~sh
+node measure-table.mjs "$CAW_QUESTIONS" "$OUT/edge-widths.json" chromium
+node measure-table.mjs "$CAW_QUESTIONS" "$OUT/firefox-widths.json" firefox
+node measure-table.mjs "$CAW_QUESTIONS" "$OUT/webkit-widths.json" webkit
+~~~
+
+The offline fixture checks both copies of the shipped style, labels and comparison markup before laying out each of the 29 translations at ten widths in two modes. Each case checks table bounds, amounts and line references. Text ranges check internal breaks in Latin, Greek, Hebrew and Cyrillic words. Other scripts have distinct line-breaking rules. These tests do not validate translations, every system font or physical devices. Use the separate `browser.mjs` checks for full pages and controls.

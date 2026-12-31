@@ -25,6 +25,16 @@ test('each site language covers the complete comparison, prompt and copy states'
     if(lang!=='en')assert.notEqual(row.privacy,labels.en.privacy);
   }
 });
+test('column widths respect the whole translated word and keep each amount together',()=>{
+  const style=source('question.css');
+  assert.match(style,/table-layout:auto/);
+  assert.doesNotMatch(style,/table-layout:fixed/);
+  assert.match(style,/th\{overflow-wrap:break-word\}/);
+  assert.match(style,/td bdi,[^{]+\{white-space:nowrap\}/);
+  assert(labels.bn.ask.includes(labels.bn.stakers));
+  assert.equal(labels.es.stakers,'Participantes en staking');
+});
+
 test('the two readings conserve 2,000 and neither grants a vote or collects a response',()=>{
   const amounts=[...html.matchAll(/<td[^>]*><bdi dir="ltr">([0-9,]+)<\/bdi>/g)].map(m=>Number(m[1].replace(',','')));
   assert.deepEqual(amounts,[2000,0,1600,400]);
@@ -60,7 +70,7 @@ for(const zone of ['tech','codes'])test('only the agreed public surfaces changed
   assert(current&&prev,'set both build directories');
   const now=JSON.parse(text(current,'build.json')),last=JSON.parse(text(prev,'build.json'));
   assert.equal(now.before,last.after);assert.equal(last.revision,'ed91c06fcc8ea7e60478434912baf625d6ccee86');
-  assert(now.after.startsWith('Reading 17.4.15 · First Light · '+now.revision.slice(0,10)));
+  assert(now.after.startsWith('Reading 17.4.16 · First Light · '+now.revision.slice(0,10)));
   const ap='cawmmunity.'+zone;
   const a=last.builds[zone],b=now.builds[zone];
   assert.deepEqual(Object.keys(a.files).sort(),Object.keys(b.files).sort());
