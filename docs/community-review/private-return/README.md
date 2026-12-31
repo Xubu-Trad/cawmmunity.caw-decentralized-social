@@ -8,6 +8,8 @@ Two witness entries can agree with each other while one differs from the reply a
 
 **[Optional history check](REPLAY.md).** The linked check reconstructs the history from the same retained bytes. It rejected fourteen fictional inputs that matched their file receipts. This uses the frozen reader and makes no change to anyone’s rehearsal instructions.
 
+**[Second accounting calculation · 31 December](SECOND-LEDGER.md).** A Python calculation checks both names against the frozen JavaScript replay, including equal balances with a different final holder. Fictional review only. No change to the held exercise or requests for participants.
+
 ## Reproduce without joining a trial
 
 Use a disposable, isolated Linux environment with only loopback visible, private temporary storage and Python 3.10 or newer. Run from this directory. Do not use a holder's machine or point this test at personal material. No remote calls or installed packages are required by Python.
