@@ -35,6 +35,36 @@ The [source check](check_software.py) compares 24 review files with SHA-256 valu
 
 The [self-test](test_check_software.py) passed with two clean matches and 56 refusals, including one change in each of the 50 files, a missing input, file and directory links, extra Go code and bad invocations. In a separate temporary copy the older helper stopped before any records opened, and restoring the exact file passed. The corrected local repeat of the original two examples reproduced the 120 outcomes above. The guard rejected 360 socket controls and found no changes to the fictional input trees. Neither run required real participant data.
 
+## Repeat both fictional checks from source
+
+**1 January 2027 UTC · Optional, one operator.** No one has to run this, keep a participation log, identify themselves or reply. No data collection or change to the held exercise. This checks whether the same public software reproduces the examples without a connection. It cannot show who kept a pre-outage archive.
+
+A clean copy of the 26 reader dependencies was sufficient for reading, but the test that *creates* the examples stopped on a missing `photo-example.mjs`. Including the extra modules still left the sample data missing. The [launcher](run_examples.py) now checks the earlier source checker against its pinned bytes. It copies **24 review files, 26 frozen reader files, six example modules and five published fictional data files** to a new temporary directory. Those eleven additions are only for creating examples. A directory outside the list stays outside the copy. No existing file needs replacing.
+
+Use a trusted, disposable offline Linux x86-64 environment as [described below](#how-to-repeat-the-test), with only loopback visible. Use a private tmpfs for `/dev/shm` that permits the Go tests to execute. If the system prohibits this, stop and keep the system policy. Use trusted Python, Node, Go, libseccomp and [previously checked local Go modules](SECOND-LEDGER.md). Inspect this copy separately. From this directory on the **software-only** checkout, before building anything, set `FROZEN` to the clean [8a90899c checkout](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/8a90899caae23809bcbf53d13bddfd853a092549) as above and `GOMODCACHE` to the absolute path of that offline module cache. Never supply someone’s archive.
+
+```sh
+set -eu
+umask 077
+ulimit -c 0
+export GOMODCACHE
+python3 -I -B test_run_examples.py 3< "$FROZEN" </dev/null
+python3 -I -B run_examples.py 3< "$FROZEN" </dev/null
+```
+
+Require exit zero and each exact line in order.
+
+```text
+Fictional controls passed. No custody or recovery result.
+Fictional cases only. 10 full matches, 96 expected stops and 14 file-only matches. No custody verified.
+```
+
+- The [controls](test_run_examples.py) changed each extra file, removed one, replaced it with a link and checked that an unlisted marker stayed behind. Altered, repeated or truncated messages, error output and a failed child after printing a result all stopped the comparison.
+- Five more local invocations stopped with exit 2 and the same generic message. These used a missing directory handle, an extra argument, non-isolated Python, a relative cache path or the wrong source tree. No attempt involved a participant.
+- After those checks, the clean build verified the modules, ran the Go tests and reproduced all 120 outcomes in the table above. This repeats the same cases. It adds no independent confirmations.
+
+The outer filter applies before staging, Go verification, compilation and the examples. Node needs anonymous local [socket pairs](https://man7.org/linux/man-pages/man2/socketpair.2.html) for child communication. The outer process allows these pairs and route queries while blocking internet sockets, named local service connections and listening. Each actual reader still uses the stricter filter below. Private temporary storage can be monitored or swapped. These checks cannot guarantee host safety, anonymity, secure deletion, the absence of logs or the authenticity of an outside observation. A stopped or interrupted run is inconclusive.
+
 ## How to repeat the test
 
 Use the [existing offline setup](SEPARATE.md#reproduce-on-disposable-inputs) through the Go build. Use a disposable Linux x86-64 system with only loopback visible, private memory-backed `/dev/shm`, no core files and trusted dependencies already installed. The optional test uses the system's `/usr/bin/python3` and [libseccomp 2](https://www.man7.org/linux/man-pages/man3/seccomp_rule_add.3.html). No network installer or account is required during the test. Use the examples only. Never point diagnostics at a participant folder.
