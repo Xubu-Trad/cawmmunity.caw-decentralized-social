@@ -586,7 +586,7 @@ type epochRow struct {
 	Root common.Hash `json:"root"`
 }
 
-func (in epochHistory) check() []epochRow {
+func (in epochHistory) header() types.Header {
 	need(in.Tip.binding() == in.Signed)
 	tip, parent := in.Signed.Slot, in.Previous
 	need(parent.Slot < tip && tip-parent.Slot <= 2 && parent.Slot >= 353024*32)
@@ -595,7 +595,11 @@ func (in epochHistory) check() []epochRow {
 	need(h.Time == sepoliaGenesis+12*parent.Slot)
 	need(h.ParentBeaconRoot != nil && *h.ParentBeaconRoot == parent.Parent)
 
-	return in.Proof.rows(h, tip)
+	return h
+}
+
+func (in epochHistory) check() []epochRow {
+	return in.Proof.rows(in.header(), in.Signed.Slot)
 }
 
 // Paired execution history under a later, already verified finalized hash.
@@ -649,7 +653,7 @@ func (in executionRows) check() []epochRow {
 	return in.Proof.rows(h, tip)
 }
 
-func (p epochProof) rows(h types.Header, tip uint64) []epochRow {
+func (p epochProof) values(h types.Header) map[uint64]common.Hash {
 	need(p.Address == rootsStore && p.CodeHash == rootsCode && len(p.StorageProof) == 8)
 	var account types.StateAccount
 	need(rlp.DecodeBytes(leaf(h.Root, rootsStore[:], p.AccountProof), &account) == nil)
@@ -669,6 +673,11 @@ func (p epochProof) rows(h types.Header, tip uint64) []epochRow {
 		values[n] = got
 	}
 
+	return values
+}
+
+func (p epochProof) rows(h types.Header, tip uint64) []epochRow {
+	values := p.values(h)
 	seen := make(map[common.Hash]bool)
 	rows := make([]epochRow, 0, 4)
 	for back := uint64(32); back <= 128; back += 32 {
@@ -685,6 +694,49 @@ func (p epochProof) rows(h types.Header, tip uint64) []epochRow {
 	return rows
 }
 
+// The public history reader never receives the privately held point.
+// Derive the same 32 lookups from the supplied signed tip on every run.
+// A stale timestamp is a gap. Never return the older value as a match.
+type epochRange struct {
+	First epochHistory
+	Pages []epochProof
+}
+
+type lookup struct {
+	Slot uint64       `json:"slot"`
+	Root *common.Hash `json:"root"`
+}
+
+func (in epochRange) check() []lookup {
+	need(len(in.Pages) == 7)
+	h := in.First.header()
+	tip := in.First.Signed.Slot
+	rows := make([]lookup, 0, 32)
+	seen := make(map[common.Hash]bool)
+	for _, page := range append([]epochProof{in.First.Proof}, in.Pages...) {
+		values := page.values(h)
+		for j := 0; j < 4; j++ {
+			tip -= 32
+			ts := sepoliaGenesis + (tip+1)*12
+			i := ts % interval
+			v, tPresent := values[i]
+			r, rPresent := values[i+interval]
+			need(tPresent && rPresent && r != (common.Hash{}))
+			t := v.Big()
+			need(t.IsUint64() && t.Uint64() >= sepoliaGenesis && t.Uint64() <= ts)
+			need((ts-t.Uint64())%(12*interval) == 0)
+			row := lookup{Slot: tip}
+			if t.Uint64() == ts {
+				need(!seen[r])
+				seen[r] = true
+				row.Root = &r
+			}
+			rows = append(rows, row)
+		}
+	}
+	return rows
+}
+
 func main() {
 	defer func() {
 		if recover() != nil {
@@ -696,6 +748,13 @@ func main() {
 	b, err := io.ReadAll(io.LimitReader(os.Stdin, limit+1))
 	need(err == nil && len(b) <= limit)
 	dec := json.NewDecoder(bytes.NewReader(b))
+	if len(os.Args) == 2 && os.Args[1] == "--epoch-range" {
+		var in epochRange
+		dec.DisallowUnknownFields()
+		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)
+		need(json.NewEncoder(os.Stdout).Encode(in.check()) == nil)
+		return
+	}
 	if len(os.Args) == 2 && os.Args[1] == "--observed-execution" {
 		var in observedExecution
 		dec.DisallowUnknownFields()
