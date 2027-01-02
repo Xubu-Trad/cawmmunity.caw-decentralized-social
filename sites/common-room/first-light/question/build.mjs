@@ -10,7 +10,9 @@ import {unpackArt} from '../packed-art.mjs';
 import {originalLanguage} from '../paired-catalogs.mjs';
 import {page,client,source} from './insert.mjs';
 
-const [folder,out,revision,date]=process.argv.slice(2);
+const [folder,out,revision,date,mode,...extra]=process.argv.slice(2);
+assert(!extra.length&&(!mode||mode==='--preferences'),'unexpected build option');
+const preview=mode?await import('../preferences/patch.mjs'):null;
 assert(/^[0-9a-f]{40}$/.test(revision)&&/^20\d\d-\d\d-\d\d$/.test(date));
 const before=realpathSync(folder),target=resolve(out);
 assert(!existsSync(target)&&target!==before,'use a new destination');
@@ -22,6 +24,10 @@ assert.equal(prior.after,'Reading 17.4.14 · First Light · ed91c06fcc · 2026-1
 assert.equal(prior.revision,'ed91c06fcc8ea7e60478434912baf625d6ccee86');
 const result={before:prior.after,after:'Reading 17.4.19 · First Light · '+revision.slice(0,10)+' · '+date,
   revision,translations:prior.translations,builds:{}};
+if(preview){
+  result.after+=' · Local alpha preview';
+  result.previewOnly=true;
+}
 make(target);
 
 function packed(file,pub){
@@ -60,7 +66,8 @@ for(const z of ['codes','tech']){
   const home=['index.html',z==='codes'?'tech.html':'codes.html'];
   const names=readdirSync(from).sort();
   assert.deepEqual(names,Object.keys(baseline.files).sort());
-  const allowed=new Set([...home,'i-social.js','reading.css']);
+  const allowed=new Set([...home,'i-social.js','reading.css',...preview?.files||[]]);
+  for(const name of allowed)assert(names.includes(name),name);
   for(const name of names){
     const original=read(join(from,name));assert.equal(hash(original),baseline.files[name],name);
     let body=original;
@@ -70,6 +77,10 @@ for(const z of ['codes','tech']){
     }
     if(name==='i-social.js'){body=client(original.toString());new Script(body)}
     if(name==='reading.css')body=original.toString()+'\n'+source('question.css');
+    if(preview?.files.includes(name)){
+      body=preview.update(name,body.toString());
+      if(name.endsWith('.js'))new Script(body);
+    }
     assert.equal(hash(body)!==hash(original),allowed.has(name),name);
     put(join(pub,name),body);
   }
@@ -89,7 +100,8 @@ for(const z of ['codes','tech']){
   result.builds[z]={...next,...verified};
   console.log(apex,verified.size,'bytes',Object.keys(verified.files).length,'verified entries');
 }
-for(const f of ['i-social.js','reading.css'])assert.equal(result.builds.tech.files[f],result.builds.codes.files[f]);
+for(const f of new Set(['i-social.js','reading.css',...preview?.files||[]]))
+  assert.equal(result.builds.tech.files[f],result.builds.codes.files[f]);
 put(join(target,'build.json'),JSON.stringify(result,null,2)+'\n');
 execFileSync(process.execPath,[join(import.meta.dirname,'../../transport/check.mjs'),'local',
   ...['codes','tech'].map(z=>join(target,'cawmmunity.'+z)),'86400',join(target,'local-transport.json')],{stdio:'inherit'});
