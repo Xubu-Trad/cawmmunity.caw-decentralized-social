@@ -1,0 +1,22 @@
+/* Keep the existing Lantern palette, type choices, safe areas and dialog. */
+.caw-parts{display:grid;gap:.75rem;min-width:0;max-width:100%;margin-block:1rem;color:inherit;--thread-ink:var(--lf-green,#39ff77)}
+.caw-parts[hidden],.caw-parts [hidden],.writing-desk [data-act=publish][hidden]{display:none!important}
+.caw-parts .parts-signal{font-size:.9375rem;line-height:1.55;margin:0;color:inherit}
+.caw-parts :is(button,input){font:inherit;font-size:.9375rem;min-height:44px;min-width:44px;max-width:100%;text-transform:none;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation}
+.caw-parts :is(button,input):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.caw-parts :is(button.parts-open,button.parts-approve){display:block;width:100%;font-weight:700;border:1px solid var(--thread-ink);background:#0b2019;color:#f6fff9;padding:.65rem 1rem;border-radius:.48rem}
+.caw-parts button.parts-approve{margin-block-start:1rem;background:var(--thread-ink);color:#06150e}
+.caw-parts button:disabled{opacity:.48}
+.caw-parts .parts-proof{scroll-margin-block:6rem 2rem;outline:0}
+.caw-parts .parts-bar,.caw-parts .parts-line{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.caw-parts .parts-bar{margin-block-end:.85rem}
+.caw-parts .parts-bar strong{margin-inline-end:auto}
+.caw-parts .parts-line{justify-content:space-between;letter-spacing:.02em;color:var(--thread-ink);font:600 .9rem/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.caw-parts .parts-card{background:linear-gradient(135deg,rgba(28,80,60,.27),rgba(6,18,17,.15));border:1px solid color-mix(in srgb,var(--thread-ink) 44%,transparent);padding:clamp(.8rem,2vw,1.15rem);border-radius:.55rem;min-width:0}
+.caw-parts .parts-card+.parts-card{margin-block-start:.7rem}
+.caw-parts .parts-card p{font-size:1rem;line-height:1.68;white-space:pre-wrap;overflow-wrap:anywhere;margin:.6rem 0 0;user-select:text;unicode-bidi:plaintext;color:inherit}
+.caw-parts .parts-break{display:grid;align-items:center;grid-template-columns:44px minmax(0,1fr) 44px;gap:0 .65rem;padding-block:.45rem .3rem}
+.caw-parts .parts-break span{font:500 .9rem/1.5 system-ui,sans-serif;grid-column:1/-1;text-align:center;overflow-wrap:anywhere}
+.caw-parts .parts-break input{display:block;accent-color:var(--thread-ink);width:100%;min-width:0;height:44px;margin:0;border:0;background:transparent;padding:0;direction:ltr}
+.caw-parts .parts-shift{display:grid;place-items:center;padding:0;font-size:1.25rem}
+@media (forced-colors:active){.caw-parts .parts-card{border:1px solid CanvasText}}

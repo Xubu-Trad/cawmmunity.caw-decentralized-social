@@ -1,0 +1,7 @@
+.fl-start>.trail-purpose{grid-column:1/-1;margin:0 0 .88rem;max-inline-size:54ch;line-height:1.55;font-size:clamp(1.1rem,1vw + .45rem,1.4rem);color:var(--snow,#f5f5eb);text-wrap:pretty;overflow-wrap:anywhere}
+#main .fl-start li.trail-thread{padding-block-start:0;border:0}
+#main .fl-start li.trail-thread p{margin:0}
+#main .fl-start .trail-thread>bdi{opacity:.85}
+#main .fl-choices .trail-en{font-size:.75em;align-self:center;letter-spacing:.04em}
+#main .fl-start .trail [data-tour-text="11"]{display:block;margin-block-start:.4rem}
+#main .trail-news a{text-underline-offset:.18em}

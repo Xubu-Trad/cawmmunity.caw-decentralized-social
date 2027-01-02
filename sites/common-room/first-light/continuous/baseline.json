@@ -1,0 +1,29 @@
+{
+  "tech": {
+    "public/index.html": "39aa81e9cf6da2ebba74d521218faa7842fd1ff93aeb0f8a84e3e47b5d840d9c",
+    "public/codes.html": "e3441a789ee3002d53f7c3470ec9656f3709bc38993a845efe2cfa56736025ed",
+    "public/technical.html": "361b546f8f1785ad8346869859e7f2e9ff30586a8aab284248d1b4d26650ffff",
+    "public/reference.html": "44b1881830dcd169014b467c259206b8ab7ed0403d93bc8df398f6b65888f2e6",
+    "public/tours.js": "f3cfbb464bfe8f9515d7cb00e4937d3bc11de0870ae0ea6e7646ceaa5474cd27",
+    "public/tours.css": "9e142f732012c86284410779ebc82a9e1481a4e59464a50deaf44b0b520d6202",
+    "public/reading.js": "2019f56a29d0a2cdae6483a7563c3400737b0d2cda095899f7bb6bac029d2c99",
+    "build-worker.mjs": "ffa4a5f2416625e651b3444250f664b7a272b4ee36ed8b44f4d0241711dd34e7",
+    "flock-api.mjs": "74046f50342e906e87391c3a727a674aac18179dbe1968b0d671fdb37e2ac327",
+    "public/i-social.js": "d1cbaf44a23d496b62480c7dd7e68f4796f631ff61b3bd46e36419167c145e57",
+    "public/i-veil.js": "eb63ff556bab59425ca3b1b5b2c04194d1b1fdd72cd2cd8a1a03870bba43375b",
+    "public/room.js": "5574dfc70a3b793ca53e69ff19f96bc7b4c4760d6739b0fed86aa3d402a54637",
+    "drizzle/0000_flock.sql": "fcf7f9898aa39d15987d0b7a5b01be2adb213c0b12f1706db0edd51aa36313dd",
+    "drizzle/0001_note_photos.sql": "cf31439f76a722e3faf82c0ed74e2fe297791ce38b743c9632d743e568f9d4c5",
+    "drizzle/0002_lantern_tables.sql": "b12cd38bfd01d45e8f0bbe0c62a9a4ba9c17189cfca4b0e8ccc0be6aa7862b8b"
+  },
+  "codes": {
+    "public/index.html": "0904afa3825a8f4c71cf318314e8ad75ec1647f2d14f50665dd73ff7e7eac1ae",
+    "public/tech.html": "04f1148740500e022f7ab3724ff5164bbbcfef79c58966fc8fbfe94f83b001c0",
+    "public/technical.html": "e9cfe8def98ef63c96bdf504c6fd60526a883527b45f49f98ccd3789bee0aa50",
+    "public/reference.html": "3eb6f0b07f082059f1acf59d547ef577e5e704203f28936e3d966067ed039702",
+    "public/tours.js": "f3cfbb464bfe8f9515d7cb00e4937d3bc11de0870ae0ea6e7646ceaa5474cd27",
+    "public/tours.css": "9e142f732012c86284410779ebc82a9e1481a4e59464a50deaf44b0b520d6202",
+    "public/reading.js": "2019f56a29d0a2cdae6483a7563c3400737b0d2cda095899f7bb6bac029d2c99",
+    "build-worker.mjs": "a4c1e6727f4d8419f6f391ce7ac7698ce4e5fcba55c8b6acceb59c82e76b54bf"
+  }
+}
