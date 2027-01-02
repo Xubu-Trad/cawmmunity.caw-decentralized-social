@@ -67,18 +67,44 @@ witness() {
 
 The **itinerary** identifies the agreed stops in the history. A **freeze pin** identifies a particular witness record after both holders have sealed their answers. The first cannot tell you which seals were frozen. Each holder needs the ordered log, an independently kept **FREEZE_PIN** for that log and a **SEPARATE_PIN** of the same freeze obtained outside its delivery route. Both holders must be able to authenticate that common reference and the confirmations privately.
 
-The separate check reads the station and writes no opening. A successful check grants no authority. Only after both private confirmations could `open-checked` read and validate everything again, including the separate pin, before writing the single opening. A refusal is final for this attempt. Never switch to the historical `open` command to get past a stop. It only checks the first pin.
+**Priority 1 independent recovery remains on hold.** These are separate decisions in a proposed procedure. Do not run the held exercise. A successful local check gives no authority to disclose.
+
+**Seal privately.** In a disposable example, keep the request local. Only the seal would go to the witness.
 
 ~~~bash
 holder hold "$CHALLENGE_LOG" "$CHALLENGE_PIN" < "$LOCAL_REQUEST"
-# Wait for the freeze and both independently obtained pin files.
+~~~
+
+Wait for the frozen log and the two independently obtained pin files. Two matching files from one source cannot establish independent control.
+
+**Verify without opening.** Each holder checks their own station. This command writes no opening.
+
+~~~bash
 holder check-freeze "$FROZEN_LOG" "$FREEZE_PIN" "$SEPARATE_PIN"
-# Stop unless both holders have confirmed the same independently kept record.
+~~~
+
+**STOP. Both holders must independently check and privately confirm the same frozen record before either decides to proceed.** Use the agreed separate, authenticated route without exchanging identities, names or openings. The software cannot tell whether either holder ran this check, confirmed it or received the pins independently. Each holder can decline. Silence, uncertainty, a missing confirmation or a failed check ends the attempt. Keep the original files private. Never switch to the historical `open` command after a stop. It only checks one pin.
+
+<details>
+<summary>Separate decision to disclose after mutual confirmation</summary>
+
+Only after both confirmations and your own decision to disclose would you run the following. This command rechecks both supplied pins and **writes an opening** without pausing to ask again.
+
+~~~bash
 holder open-checked "$FROZEN_LOG" "$FREEZE_PIN" "$SEPARATE_PIN"
-# Only opening.json would go privately to the witness.
-# Wait for compare.
+~~~
+
+If it succeeds, only `opening.json` would go privately to the witness. Wait for the comparison and its independently retained pin.
+
+</details>
+
+**Check the comparison separately.** A missing or disputed comparison is incomplete.
+
+~~~bash
 holder check "$COMPARE_LOG" "$COMPARE_PIN"
 ~~~
+
+To check that these copyable steps stay separate, run `node --test mixed-instructions.test.mjs` in this directory. It only reads this guide.
 
 ## Keep failures visible
 
