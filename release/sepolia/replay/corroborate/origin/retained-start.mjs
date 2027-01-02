@@ -147,12 +147,12 @@ async function check(){
   isolate();
   only([]);
   onTime(start,clock(),until,process.hrtime.bigint()-tick);
-  if(terminal)return 'History agrees with the earlier and later headers and execution view. Original saves, origin and custody remain unconfirmed.';
+  if(terminal)return '3 observations checked. History agrees with the earlier and later headers and execution view. Original saves, origin and custody remain unconfirmed.';
   return onlySources
-    ?'Input bytes agree. Original saves unconfirmed. No history read or origin established.'
-    :'History agrees with both input files. Original saves, origin and custody remain unconfirmed.';
+    ?'2 observations checked. No later header or history checked. Original saves and origin unconfirmed.'
+    :'2 observations checked. History agrees with both inputs. No later header checked. Original saves, origin and custody remain unconfirmed.';
 }
 
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
-  await reportCompletion(check,'INCOMPLETE. No starting point accepted.');
+  await reportCompletion(check,'INCOMPLETE. No starting point accepted. Keep the original records private. Stop before trying another path.');
 }

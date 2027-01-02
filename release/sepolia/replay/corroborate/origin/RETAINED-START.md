@@ -2,6 +2,10 @@
 
 **Priority 1 · [Independent recovery remains on hold](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) / not yet independently witnessed.** No setup, observation, role, log, upload or reply is being requested. The pinned recovery instructions are unchanged. The tests use fictional observations around public Sepolia headers. They cannot establish control by separate people.
 
+**2 January 2027 UTC · [R-07 and S-01](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8305451423).** Each execution read must still pass its own time check. The age can change by one second while the verified header stays identical. Only that derived age is excluded from the identity comparison. All time windows, header bytes, roots and the independent implementation check still apply.
+
+The success line now counts observations. Two covers the earlier beacon and execution observations only, even if another file is available. Only `outside-tip` checks the third observation. The number says nothing about whether the sources are independent. A stop preserves ambiguity between a missing input and disagreement. Keep the original files private and pause. Never retry with fewer inputs to turn a refusal into a pass.
+
 For a newcomer the first question is who controlled the observations **before** seeing this archive. Authenticate a recent finalized beacon reading independently of the builder and proposed archive. A later, separately controlled execution view must have a distinct route and known dependencies. If those conditions, order or the clock cannot be established, stop before reading the proposed history. Local disagreement stays private. Never use this check to replace earlier records.
 
 The reader checks two sets of original observations **before parsing the archive**. A service could supply a perfectly consistent history, two invented observations and receipts for both. The check is useful only when the reader has already authenticated the sources and kept each receipt separately from the offered material. A returning reader must preserve and check [their earlier records](HELD-ORIGIN.md). Never discard a contradiction or use first-time setup to bypass one.
@@ -68,7 +72,7 @@ The disconnected reader accepts only owner-only, distinct, regular, read-only fi
 | 7 | Starting bootstrap |
 | 8, 9 | Two complete linked proofs in the order specified in [first use](FIRST-USE.md) |
 
-Require exit zero and the exact stage message. `Input bytes agree. Original saves unconfirmed. No history read or origin established.` covers observations alone. `History agrees with both input files. Original saves, origin and custody remain unconfirmed.` covers the full check. Treat any missing, interrupted or different outcome as incomplete.
+Require exit zero and the exact stage message. `2 observations checked. No later header or history checked. Original saves and origin unconfirmed.` covers observations alone. `2 observations checked. History agrees with both inputs. No later header checked. Original saves, origin and custody remain unconfirmed.` covers the full check. Treat any missing, interrupted or different outcome as incomplete.
 
 ## Optional check against a later observation
 
@@ -83,7 +87,7 @@ For review of the disconnected interface, `node retained-start.mjs outside-tip` 
 * Both repeated header readings must give the same root at exactly two epochs after the earlier occupied boundary. The execution header must still be one or two slots earlier than that target. Geth checks the earlier pair and the terminal pair in distinct modes. The original mode still advances the earlier slot by 64.
 * The reader checks all observations before decoding offered files. It binds the later beacon root, the **epoch sibling** in each signed finality proof and the matching terminal bootstrap to that view. It then requires both existing full verifications, including the actual execution parent link. [Public negative controls and the boundary of this check](alignment/README.md).
 
-Only the exact final line `History agrees with the earlier and later headers and execution view. Original saves, origin and custody remain unconfirmed.` with exit zero reports consistency. It never grants trust. A replacement observation with its own matching receipt can pass both header calculators but fail this history check. An obsolete, altered or missing inventory must itself be detected outside the reader. Never ask a participant to share it.
+Only the exact final line `3 observations checked. History agrees with the earlier and later headers and execution view. Original saves, origin and custody remain unconfirmed.` with exit zero reports consistency. It never grants trust. A replacement observation with its own matching receipt can pass both header calculators but fail this history check. An obsolete, altered or missing inventory must itself be detected outside the reader. Never ask a participant to share it.
 
 ## Remaining trust boundary
 

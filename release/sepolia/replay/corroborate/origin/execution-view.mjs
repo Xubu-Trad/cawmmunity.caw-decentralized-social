@@ -91,7 +91,10 @@ export function executionNote(view,pin,now){
     else if(methods[i]==='eth_syncing')assert.equal(value,false);
     else{
       assert(bodyOnly.every(k=>!Object.hasOwn(value,k)));
-      const header=verifySepoliaHeader(value,{now:times[i],maxAgeSeconds:1785,maxFutureSeconds:0});
+      // Each read must pass its own clock check. Only the elapsed age is
+      // observer-relative. Compare every verified header field including RLP.
+      const {ageSeconds,...header}=verifySepoliaHeader(value,{now:times[i],maxAgeSeconds:1785,maxFutureSeconds:0});
+      assert.equal(ageSeconds,times[i]-header.timestamp);
       const slot=Number(value.slotNumber),target=32*(Math.floor(slot/32)+1);
       assert([1,2].includes(target-slot)&&age(target,began,end,15)&&now+15<stamp(target)+1800);
       if(previous)assert.deepEqual(header,previous,'finalized execution changed');

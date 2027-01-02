@@ -125,6 +125,31 @@ test('native observations derive the two expected notes without reading the prop
   assert.deepEqual(Object.keys(report).sort(),['first','groups','until','witness']);
 });
 
+test('an identical finalized execution block remains stable across a clock tick',()=>{
+  const v=sample();
+  const old=v.e.times[2];
+  v.e.times.fill(old+1,5);
+  const {witness}=check(v);
+  assert.equal(witness.observedAt,old+1);
+  assert.equal(witness.hash,v.e.entries[2].value.hash);
+  v.e.entries[5].value={...v.e.entries[5].value,hash:'0x'+id('9')};
+  assert.throws(()=>check(v));
+});
+
+test('the second read cannot reuse the first read’s freshness',()=>{
+  const v=sample(),e=v.e;
+  const at=Number(e.entries[2].value.timestamp)+1785;
+  e.began=at;
+  e.times.fill(at);
+  function note(now){
+    const bytes=encode(e);
+    return executionNote(bytes,pin(bytes),now);
+  }
+  assert.equal(JSON.parse(note(at)).height,12451322);
+  e.times.fill(at+1,5);
+  assert.throws(()=>note(at+1),/AGE/);
+});
+
 test('substituted retained bytes stop even when the replacement is self-consistent',()=>{
   for(const which of [1,3]){
     const v=sample(),files=sources(v),item=JSON.parse(files[which]);
@@ -278,7 +303,7 @@ test('owner-only offline check separates preflight and verified history without 
         encoding:'utf8',cwd:empty,timeout:150000,stdio:[fds[0],'pipe','pipe',...fds.slice(1)]});
       assert.equal(r.status,expected?0:2);
       assert.equal(r.stdout,expected);
-      assert.equal(r.stderr,expected?'':'INCOMPLETE. No starting point accepted.\n');
+      assert.equal(r.stderr,expected?'':'INCOMPLETE. No starting point accepted. Keep the original records private. Stop before trying another path.\n');
       assert.deepEqual(readdirSync(empty),[]);
     }finally{fds.forEach(fd=>closeSync(fd))}
   }
@@ -288,7 +313,7 @@ test('owner-only offline check separates preflight and verified history without 
       const path=join(base.path,'strict'+i);writeFileSync(path,buf,{mode:0o600});return path;
     });
     const mode=['outside-tip'];
-    attempt({paths:strict,mode,expected:'History agrees with the earlier and later headers and execution view. Original saves, origin and custody remain unconfirmed.\n'});
+    attempt({paths:strict,mode,expected:'3 observations checked. History agrees with the earlier and later headers and execution view. Original saves, origin and custody remain unconfirmed.\n'});
     attempt({paths:strict});
     attempt({paths:strict.slice(0,-1),mode});
     attempt({paths:strict,mode,edit:9});
@@ -310,8 +335,12 @@ test('owner-only offline check separates preflight and verified history without 
     });
     attempt({paths:[...strict.slice(0,-2),...badTip],mode});
     attempt({paths:files.slice(0,5),mode:['observations'],
-      expected:'Input bytes agree. Original saves unconfirmed. No history read or origin established.\n'});
-    attempt({expected:'History agrees with both input files. Original saves, origin and custody remain unconfirmed.\n'});
+      expected:'2 observations checked. No later header or history checked. Original saves and origin unconfirmed.\n'});
+    // These extra, conflicting terminal files are outside the first mode.
+    // The message must say so and must not imply three observations passed.
+    attempt({paths:[...files,...badTip],mode:['observations'],
+      expected:'2 observations checked. No later header or history checked. Original saves and origin unconfirmed.\n'});
+    attempt({expected:'2 observations checked. History agrees with both inputs. No later header checked. Original saves, origin and custody remain unconfirmed.\n'});
     attempt({paths:files.slice(0,5)});
     attempt({mode:['historical']});
     attempt({when:stamp(slot)+1785});
