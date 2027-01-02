@@ -1,7 +1,7 @@
 // Offline mixed-format holder. The witness uses range-session.mjs
 // and range-window.mjs with the identical mixed-* mode and terminal point.
 import {randomBytes} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import {lstatSync,readFileSync} from 'node:fs';
 import {networkInterfaces} from 'node:os';
 import {dirname,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -89,9 +89,12 @@ export function station(args){
   }
   if(step==='ticket')return ticket(levels,points,last,...more);
   const [mode,revision,who,agreed,folder,record,retained,dir,...log]=more;
-  const started=['arrive','restart','hold','open','check'].indexOf(step);
+  // Both checked commands start with a sealed station. Neither trusts
+  // the success of an earlier check or adds a new witness stage.
+  const checked=step==='check-freeze'||step==='open-checked';
+  const started=checked?3:['arrive','restart','hold','open','check'].indexOf(step);
   const cold=step==='restore';
-  need((cold||started>=0)&&log.length===(cold?3:started>=2?2:0)&&['a','b'].includes(who),'holder operation');
+  need((cold||started>=0)&&log.length===(cold||checked?3:started>=2?2:0)&&['a','b'].includes(who),'holder operation');
   different([points,last,agreed,folder,record,retained,dir,...log]);
   const planFiles=['private.json','arrival.json','ready.json','commit.private.json',
     'sealed.json','opening.json'];
@@ -155,9 +158,18 @@ export function station(args){
   const outside=pin(log[1]);
   const rows=audit(read(log[0]),plan,outside,['challenge','freeze','compare'][started-2]);
   const index=mine(rows,ready);
+  // audit has bound outside to this log, both seals, revision and itinerary.
+  // Distinct files cannot establish who actually retained either reference.
+  const second=()=>{
+    if(!checked)return;
+    const [a,b]=log.slice(1).map(p=>lstatSync(p,{bigint:true}));
+    need((a.dev!==b.dev||a.ino!==b.ino)&&pin(log[2])===outside,'separate freeze record');
+  };
+  second();
   const finish=()=>{
     unchanged();
     need(pin(log[1])===outside&&same(read(log[0]),rows),'witness changed');
+    second();
   };
   if(step==='hold'){
     const value=account.hold(rows,outside,ready,selection,random());
@@ -169,10 +181,16 @@ export function station(args){
   need(same(read(path('sealed.json')),value.held),'local commitment changed');
   const opening=reveal(rows.slice(0,5),ready,value);
   finish();
-  if(step==='open')write(path('opening.json'),opening);
-  else need(same(opening,read(path('opening.json')))&&
-    same(rows[5].data[index],opening),'observed opening differs');
-  return {...outcome,compared:step==='check'};
+  if(step==='check'){
+    need(same(opening,read(path('opening.json')))&&
+      same(rows[5].data[index],opening),'observed opening differs');
+    return {...outcome,compared:true};
+  }
+  // The legacy 'open' remains available to replay historical fixtures.
+  // Never fall back to it after a checked refusal.
+  const openingWritten=step!=='check-freeze';
+  if(openingWritten)write(path('opening.json'),opening);
+  return {...outcome,compared:false,secondFreezePinChecked:checked,openingWritten};
 }
 
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){

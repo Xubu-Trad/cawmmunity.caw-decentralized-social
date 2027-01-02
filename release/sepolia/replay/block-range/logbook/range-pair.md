@@ -9,26 +9,41 @@ This draft compares [the separate witness changes](https://github.com/Xubu-Trad/
 - A missing opening can mean a wrong path. A malformed opening is a separate outcome. A substantive difference requires **both** openings to match the earlier commitments. Never infer who withheld something or which answer is right.
 - The command keeps failure text generic. Only the caller inside the private reader can learn which of book, account and activity disagree, after both openings validate. The local record still distinguishes missing, invalid, differing and matching submissions. It never contains either answer or the categories that differed.
 - A full holder uses seven archive arguments and a linked holder uses ten. A separate freeze pin follows the stage log and its pin in either layout. The reader checks it again before releasing an opening. A changed pin stops the checked path. Two filenames cannot prove two operators.
-- A mixed witness binds the same itinerary when reopening. A notes-only review never counts as the completed return. A matching note cannot replace the final log, its separately retained pin or a witness.
+- A [mixed holder](MIXED.md#before-disclosing-an-opening) checks the agreed heights **and** the independently retained freeze. These identify different things. The mixed witness binds the same itinerary when reopening. A notes-only review never counts as the completed return. A matching note cannot replace the final log, its separately retained pin or a witness.
+
+| Holder command | Original or linked history | Mixed stores |
+| --- | --- | --- |
+| `check-freeze` | Reads a separate pin without writing the opening | Same check on top of the itinerary |
+| `open-checked` | Rechecks both pins before writing | Rechecks both pins and the itinerary before writing |
+| `open` | Older one-pin control | Older one-pin control with itinerary |
+
+Use `range-session.mjs holder` for original and linked stores. Use `mixed-station.mjs` for mixed stores. A separate **file** alone cannot prove separate custody. A prior check never substitutes for rechecking at release. Never use the older control as a fallback. The flags on the mixed holder are local diagnostics only. None of these commands authenticates a clock, a starting checkpoint or another operator.
 
 A safe rehearsal also needs prior agreement on the complete records, separate control, route, clock uncertainty, timing, witness and stop conditions. If any are uncertain, stay stopped. No failed step may be retried using a weaker mode. The historical commands below document earlier trials. They do not authorize the held exercise.
 
 ### Local checks on this draft
 
-Use a full clean copy of this tree. Run from this directory on Linux with the [reviewed dependencies and isolated shell](range.md#reproduce-the-public-exercise), Node 24, Python 3 and bubblewrap. None of these commands calls for an external participant. Do not use any real records.
+**2 January 2027 · Mixed holder revision. Priority 1 independent recovery remains on hold.** On one isolated Linux machine the two commands below passed **51/51** and **19/19** with zero skips. The extra case keeps the historical control separate from the checked path. Both fictional stores stopped on missing, aliased, wrong or changed second pins. The precheck left the station contents unchanged. Changing the retained file after a good precheck prevented the opening. Fresh disposable controls completed the two replacement reads. All inputs and channels were under one operator. This says nothing about actual independence. Earlier results and the first reported failure remain below.
+
+Use a full clean copy of this tree. Run from this directory on Linux with the [reviewed dependencies and isolated shell](range.md#reproduce-the-public-exercise), Node 24, Python 3, bubblewrap and `ip` from iproute2 on PATH. None of these commands calls for an external participant. Do not use any real records.
+
+The second group needs a local listener. A new network namespace starts with loopback down. Enable **only** loopback inside that new namespace. If isolation or this initialization fails, stop and keep the first result. Never rerun on an externally connected network. The [independent review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/139#issuecomment-8301866512) at `6fb0d680e3` observed **17/18** with the earlier command and a separate successful diagnostic with loopback up. The earlier 18/18 local observation below used loopback. It cannot replace the reviewer's result.
 
 ~~~sh
 unshare -rn node --test --test-concurrency=1 range-pair.test.mjs range-progress.test.mjs \
   range-reader.test.mjs mixed-reader.test.mjs range-diagnose.test.mjs return-lab/one-name.test.mjs
-unshare -rn node --test --test-concurrency=1 replacement-core.test.mjs associated-reader.test.mjs \
-  reading-gaps.test.mjs reading-model.test.mjs mixed-disk.test.mjs transfer-station.test.mjs
+unshare -rn sh -ec '
+  ip link set dev lo up
+  exec node --test --test-concurrency=1 replacement-core.test.mjs associated-reader.test.mjs \
+    reading-gaps.test.mjs reading-model.test.mjs mixed-disk.test.mjs transfer-station.test.mjs
+'
 # After preparing both local Go tools as described in range.md
 set -o pipefail
 isolated range-drill.mjs example "$tools/ordinary" "$tools/outside" | cmp - range-two-example.json
 isolated replacement-drill.mjs "$tools/ordinary" "$tools/outside"
 ~~~
 
-An initial partial export loaded only 38 passing cases and two failed suites. The full clean export passed **51/51** and **18/18** on Node 24.20.0. Go 1.27.5 outside-reader tests passed. The 12-block trial with 17 receipts matched the existing JSON exactly. The [replacement trial](REPLACEMENT.md) restored identical Journal HTML twice using different local response directories, three matching comparison values and no prior station inputs in the restore directory. Four controls stopped before a Journal was written. They used a changed receipt reference, a duplicated or altered comparison value and a different name.
+**Earlier integration at `6fb0d680e3`.** An initial partial export loaded only 38 passing cases and two failed suites. The full clean export passed **51/51** and **18/18** on Node 24.20.0. Go 1.27.5 outside-reader tests passed. The 12-block trial with 17 receipts matched the existing JSON exactly. The [replacement trial](REPLACEMENT.md) restored identical Journal HTML twice using different local response directories, three matching comparison values and no prior station inputs in the restore directory. Four controls stopped before a Journal was written. They used a changed receipt reference, a duplicated or altered comparison value and a different name.
 
 One operator controlled the original data, two directories, comparison values and clock. There was no real reboot, authenticated outside observation, external holder or witnessed outage. The linked holder and mixed witness cases use constructed inputs for argument and validation checks. No new linked transaction history or signatures were produced. A passed local check never lifts the hold.
 

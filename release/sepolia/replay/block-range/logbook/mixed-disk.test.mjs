@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {mkdtempDisposableSync,mkdirSync,readFileSync,existsSync} from 'node:fs';
+import {mkdtempDisposableSync,mkdirSync,readFileSync,existsSync,readdirSync,writeFileSync,symlinkSync} from 'node:fs';
 import {tmpdir,networkInterfaces} from 'node:os';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -23,6 +23,7 @@ function run(file,args,input='',reject=false){
   assert.equal(r.status,reject?2:0);
   if(reject){
     assert.match(r.stderr,/^INCOMPLETE\./);
+    assert.doesNotMatch(r.stderr,/mist|fern|0x|[0-9a-f]{64}|\//i);
     assert.equal(r.stdout,'');return;
   }
   assert.equal(r.stderr,'');
@@ -31,7 +32,7 @@ function run(file,args,input='',reject=false){
   assert.equal(report.release??report.publicTransactions,false);
   return report;
 }
-async function play(root){
+async function play(root,legacy=false){
   const path=k=>join(root,k);
   const dir=k=>{const d=path(k);mkdirSync(d,{mode:0o700});return d};
   const write=(name,raw)=>{const s=path(name);put(s,raw);return s};
@@ -78,7 +79,42 @@ async function play(root){
   run(cmd,['open',...args('b'),...stage('challenge')],'',true);
   assert.ok(!existsSync(join(B,'opening.json')));
   await witness('freeze',...stage('challenge'),...entries('sealed'));
-  both('open',stage('freeze'));
+  if(legacy){
+    const out=both('open',stage('freeze'));
+    assert.ok(out.every(x=>x.openingWritten&&!x.secondFreezePinChecked&&!x.compared));
+  }else{
+    // One process made these copies. The test establishes no independence.
+    const [log,reported]=stage('freeze'),correct=readFileSync(reported);
+    const alias=path('alias');
+    symlinkSync(reported,alias);
+    for(const [i,id] of ['a','b'].entries()){
+      const station=[A,B][i],other=write(id+'.retained',correct);
+      const argsFor=(op,...pins)=>[op,...args(id),log,reported,...pins];
+      const snapshot=()=>readdirSync(station).sort().map(name=>[name,bytes(readFileSync(join(station,name)))]);
+      const before=snapshot();
+      for(const op of ['check-freeze','open-checked']){
+        for(const bad of [[],[path('absent')],[reported],[alias],[stop],[other,other]])
+          run(cmd,argsFor(op,...bad),'',true);
+        run(cmd,[op,...args(id),...stage('challenge'),other],'',true);
+        run(cmd,argsFor(op,other).with(7,stop),'',true);
+      }
+      const r=run(cmd,argsFor('check-freeze',other));
+      assert.equal(r.event,'check-freeze');
+      assert.ok(r.secondFreezePinChecked&&!r.openingWritten&&!r.compared&&!r.selectedNameRequested);
+      // A previous success must not be cached. Change the same file in place.
+      writeFileSync(other,readFileSync(stop));
+      run(cmd,argsFor('open-checked',other),'',true);
+      assert.deepEqual(snapshot(),before);
+      assert.ok(!existsSync(join(station,'opening.json')));
+      // Disposable positive control only. Never repair a real refusal.
+      const fresh=write(id+'.control',correct);
+      const out=run(cmd,argsFor('open-checked',fresh));
+      assert.ok(out.secondFreezePinChecked&&out.openingWritten&&!out.compared&&!out.selectedNameRequested);
+      const saved=readFileSync(join(station,'opening.json'));
+      run(cmd,argsFor('open-checked',fresh),'',true);
+      assert.deepEqual(readFileSync(join(station,'opening.json')),saved);
+    }
+  }
   await witness('compare',...stage('freeze'),...entries('opening'));
   assert.ok(both('check',stage('compare')).every(x=>x.compared));
   run(cmd,['check',...args('b'),stage('compare')[0],stage('freeze')[1]],'',true);
@@ -117,9 +153,10 @@ async function play(root){
     for(const p of entries(f))assert.doesNotMatch(readFileSync(p,'utf8'),/mist|fern|0x|posts|image:|rewards/i);
 }
 
-test('mixed practice CLI, two private stores and a six-step witness with refusal controls',async()=>{
+for(const legacy of [false,true])test(legacy?'mixed historical open reports no separate pin check':
+  'mixed checked opening for both stores refuses missing, aliased, wrong and changed second pins',async()=>{
   assert.equal(process.platform,'linux');
   assert.ok(Object.values(networkInterfaces()).flat().every(i=>i.internal));
   const temp=mkdtempDisposableSync(join(resolve(tmpdir()),'mixed-disk-'));
-  try{await play(temp.path)}finally{temp.remove()}
+  try{await play(temp.path,legacy)}finally{temp.remove()}
 });

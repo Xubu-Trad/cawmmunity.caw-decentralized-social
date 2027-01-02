@@ -4,7 +4,9 @@
 
 [Input for A](COLUMNS.md) · [Input for B](SOURCES.md) · [Reader](mixed-reader.mjs) · [Offline station](mixed-station.mjs) · [Witness](range-pair.md) · [Readiness](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103)
 
-**Additional private exercise. External run open.** Two holders may have different answers to “what did you keep before the outage?” A kept all the blocks and receipts with final storage. B has separate runs of blocks with storage proofs at each stop. Neither has to copy the other's archive. Both must reconstruct the same accounts, balances and public activity **at the agreed heights**, then recover the selected name. There is no remote name lookup. Use disposable local records only.
+**Priority 1 independent recovery is on hold / not yet independently witnessed.** No collection, booking, delivery, restart or cutoff. This is a fictional software test. No participant, sign-up or public report is needed. Leave any existing records alone. The procedure below is for reading and testing, not an invitation to run the held exercise.
+
+Two holders can keep different ordinary records. A keeps blocks and receipts with final storage. B keeps separate runs of blocks with storage proofs at each stop. Both must reconstruct the same accounts, balances and public activity **at the agreed heights**, then recover the selected name. There is no remote name lookup. Use disposable local records only.
 
 A checks the account values at intermediate stops by replaying receipts. B independently checks storage at every stop. Both compare the terminal state. A's earlier values remain inferences. The comparison does not prove signed transaction association, network gas, execution, current Sepolia finality, a physical outage or the independence of either party. It cannot replace the [two-point policy](TWO-PROOFS.md) or [full transaction comparison](ASSOCIATED.md).
 
@@ -21,7 +23,7 @@ The [invented history](INTERVALS.md) has 17 blocks, 24 receipts including a reve
 
 The [reader controls](mixed-reader.test.mjs) cover a different complete branch, a lost receipt, damaged intermediate storage, changed stop list, missing transfer boundary, early request, mismatched commitments and an unfunded selection. The [command test](mixed-disk.test.mjs) is a same-boot practice run. Copying these files to two machines is useful rehearsal only.
 
-## Prepare a new round
+## How a hypothetical round would be prepared
 
 1. Use a compatible, separately operated disposable history agreed in advance. The witness chooses the block before and the block of each fully funded writer transfer plus the final height. The trial requires a positive credit, stake, direct earnings, staking rewards and pending income at each qualifying transfer, a post from an earlier block in that ownership period, and one change of holder of that name at the transfer height. No claim about storage inside a block. If the heights cannot be agreed without disclosing a name to the source, stop.
 2. Agree on the exact reviewed 40-digit software revision **REV** and **MODE**. Use `mixed-reopened` with separate guest restarts. Use `mixed-practice` for a dry run. Each participant independently obtains the private chain identity, role bindings and 2–8 increasing reference points. The [interval layout](INTERVALS.md) for **POINTS** contains only `parent`, `roles.json` and one `N.round` and `N.ref` for each height in **LEVELS** (comma separated, 5–4096). **LAST** is the separately held terminal reference file. Do not ask either store for the trusted values.
@@ -59,18 +61,31 @@ witness() {
 
 * Before any cutoff, each runs `holder arrive` and sends only `arrival.json` privately. After the witness retains the arrival record, restart independently and reopen the exact same store. Restore the variables and function. Run `holder restart`. Send **ready.json** for the witness ready step. Do not repeat arrival.
 * The witness checks the pre-outage records from both people before recording the cutoff and issuing a new challenge. Never interrupt a public service. The witness must observe what was disconnected, who controlled it and what other routes remained available. Only now agree on the same private test selection, outside the provider. Each participant uses local standard input from a private file with an unrelated filename.
-* Alternate the holder commands below with the witness steps. After hold, send only `sealed.json`. After **both** seals have been frozen, open and send only `opening.json`. After the witness compares, both holders check the final log against the separate comparison pin. Each log is the full private log up to that stage. Recheck the ordinary responses and pins at every step.
+* After hold, only `sealed.json` is needed for the freeze. Before releasing an opening, both holders must be able to confirm the same freeze through a separate trusted path. They do not need to contact one another or disclose identities. A log and a pin packaged with it are insufficient. If any path, agreement or confirmation is missing, stop.
+
+### Before disclosing an opening
+
+The **itinerary** identifies the agreed stops in the history. A **freeze pin** identifies a particular witness record after both holders have sealed their answers. The first cannot tell you which seals were frozen. Each holder needs the ordered log, an independently kept **FREEZE_PIN** for that log and a **SEPARATE_PIN** of the same freeze obtained outside its delivery route. Both holders must be able to authenticate that common reference and the confirmations privately.
+
+The separate check reads the station and writes no opening. A successful check grants no authority. Only after both private confirmations could `open-checked` read and validate everything again, including the separate pin, before writing the single opening. A refusal is final for this attempt. Never switch to the historical `open` command to get past a stop. It only checks the first pin.
 
 ~~~bash
 holder hold "$CHALLENGE_LOG" "$CHALLENGE_PIN" < "$LOCAL_REQUEST"
-# Wait for freeze.
-holder open "$FROZEN_LOG" "$FREEZE_PIN"
+# Wait for the freeze and both independently obtained pin files.
+holder check-freeze "$FROZEN_LOG" "$FREEZE_PIN" "$SEPARATE_PIN"
+# Stop unless both holders have confirmed the same independently kept record.
+holder open-checked "$FROZEN_LOG" "$FREEZE_PIN" "$SEPARATE_PIN"
+# Only opening.json would go privately to the witness.
 # Wait for compare.
 holder check "$COMPARE_LOG" "$COMPARE_PIN"
 ~~~
 
 ## Keep failures visible
 
-On any refusal preserve the first failure and stop. Never fix a mismatch by taking the other holder's copy or replacing a pin. If two valid openings differ, the witness reports only the differing groups. **book** covers the whole terminal reconstruction, **account** the selected history, **activity** the selected activity, Journal view and all accounts at the agreed stops. These groups overlap. A changed opening is a different failure. It must not be treated as a valid disagreement. Keep failed packets and the cause private until redacted and reviewed.
+On any refusal preserve the first failure privately and stop. A failed write might leave a partial file. Never send it, replace a pin or take the other holder's copy. On success the local display distinguishes `secondFreezePinChecked` from `openingWritten`. Neither flag proves where a file came from, that anyone else checked, or that a comparison completed. Two files copied from the same source can still match. Do not publish either digest.
 
-Report the revision, mode, counts, collection routes, clock bounds, missing media or references, dissent, first refusal, shared dependencies and which steps were observed independently. Never publish prompts, names, addresses, private logs, file digests, raw posts, challenge material or openings. Record unknowns as **INCOMPLETE** and unattempted checks as **NOT RUN**. No two matching files or reports can authorize a release.
+The witness command prints a generic failure. If it reached the private note stage, the note records an attempt number, a link to the preceding record and an outcome. It distinguishes unavailable or invalid submissions from two valid but different results. It does **not** name a party or retain an answer or a differing category. The internal comparison can distinguish book, account and activity after validation. These groups overlap and the command does not expose them. A witness with only the note cannot tell which group differed, why it differed, which answer was correct or who was responsible. Do not ask anyone to publish an opening to answer these questions.
+
+A matching note is insufficient. Preserve the final comparison pin through a separate trusted route. With only the freeze pin and both formal completion files missing, a later read can report zero completions for either an unfinished comparison or a lost record. Treat completion as unknown. See [the limits of witness review](range-pair.md).
+
+No report is required. If a fictional check needs discussion, give only the public revision, aggregate outcome and first failing step. Keep prompts, contact details, timestamps, routes, names, addresses, private logs, file digests, raw posts, challenges and openings private. Record unknowns as **INCOMPLETE** and unattempted checks as **NOT RUN**. No two matching files or reports can authorize a release.
