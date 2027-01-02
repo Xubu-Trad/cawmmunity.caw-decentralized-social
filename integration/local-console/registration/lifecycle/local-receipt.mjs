@@ -4,6 +4,7 @@ import {setTimeout as pause} from 'node:timers/promises';
 import {performance} from 'node:perf_hooks';
 
 const stop=reason=>new Error('INCOMPLETE. '+reason+
+  ' This action may already have been submitted. Do not submit it again.'+
   ' No transaction was retried. Stop this disposable run. Check local Anvil before starting a fresh example.'+
   ' Keep the first result private. Priority 1 independent recovery remains on hold.');
 

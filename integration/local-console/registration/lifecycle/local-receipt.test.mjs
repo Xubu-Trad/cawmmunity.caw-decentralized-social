@@ -59,3 +59,38 @@ test('invalid hash and extended or unbounded wait policies stop before lookup',a
   await assert.rejects(waitLocalReceipt(read,'bad',policy),/Invalid local/);
   exact(calls,0);
 });
+
+test('the default policy stops after 40 lookups even if read 41 would succeed',async()=>{
+  const {read,calls}=readings(...Array(40).fill(null),mined);
+  await assert.rejects(waitLocalReceipt(read,tx),e=>{
+    assert.match(e.message,/missing after 40 checks/);
+    assert.match(e.message,/may already have been submitted\. Do not submit it again\./);
+    assert(!e.message.includes(tx));
+    return true;
+  });
+  exact(calls,40);
+});
+
+test('the default five-second budget is shared across partial waits',async t=>{
+  const {performance}=await import('node:perf_hooks');
+  let clock=1234;
+  t.mock.method(performance,'now',()=>clock);
+  const {read,calls}=readings(null,mined);
+  const delayed=(method,params)=>{
+    clock+=2500; // Neither lookup takes five seconds, but together they reach it.
+    return read(method,params);
+  };
+  await assert.rejects(waitLocalReceipt(delayed,tx),/Timed out.*Do not submit it again/);
+  exact(calls,2);
+});
+
+test('a late answer cannot restart a stopped wait',async()=>{
+  let finish;
+  const {read,calls}=readings(new Promise(resolve=>{finish=resolve}),mined);
+  const stopped=waitLocalReceipt(read,tx,{timeout:25});
+  await assert.rejects(stopped,/Timed out/);
+  finish(null);
+  await new Promise(resolve=>setImmediate(resolve));
+  await assert.rejects(stopped,/Timed out/);
+  exact(calls,1);
+});

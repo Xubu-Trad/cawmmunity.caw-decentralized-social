@@ -44,6 +44,8 @@ Require a clean exit, the hold notice, every row, five selected actions, two tra
 
 Only this disposable lesson uses [the bounded reader](local-receipt.mjs). It sends each action once. It repeats only the receipt lookup for that same hash, only on a null reply. It stops at 40 reads or five seconds, whichever comes first, with 50 ms between attempts. A stalled lookup also has a deadline. A transport failure, malformed answer, failed status, wrong hash or unexpected sender stops the example. No retry through another provider. No sender, hash, account or endpoint is needed in a report.
 
+**Priority 1 independent recovery is on hold.** [The second review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/137#issuecomment-8302357243) closed the original lookup issue in its tested scope. The five seconds apply to the entire wait. With instant empty responses the 39 pauses add up to about 1.95 seconds. The original delay is still unknown. Expiry ends local waiting and discards a late response. It cannot undo an action or cancel a request already in the provider. Do not submit the action again. The example shuts down its local provider and node on exit.
+
 If you see **INCOMPLETE**, keep the first result private. A missing receipt cannot tell you whether the local action happened. Stop that disposable run. Do not replay a transaction. Check the local tool versions, isolation and that Anvil starts, then use a fresh example if you wish. No one needs to identify themselves or send a log.
 
 ### 2 January 2027 UTC · Local evidence
