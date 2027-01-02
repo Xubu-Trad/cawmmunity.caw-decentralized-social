@@ -1,0 +1,56 @@
+/* Local alpha. Quiet dividers use the current social theme, including plain modes. */
+#trial .coin-demo{align-self:start;min-height:44px;width:fit-content;font-size:.95rem}
+#trial .coin-stops{display:flex;flex-wrap:wrap;gap:.5rem}
+#trial .coin-stops button{min-block-size:44px;flex:1 1 auto;font-size:.92rem;white-space:normal}
+#trial .coin-stops [aria-current="step"]{outline:2px solid currentColor;outline-offset:2px;font-weight:700}
+#trial .coin-tour h3{scroll-margin-block-start:9rem}
+.rule-picker,.coin-attribution,.coin-handoff{
+  display:grid;gap:.55rem;min-inline-size:0;
+  padding:.85rem;margin-block:.75rem;border:1px solid currentColor;
+  border-color:color-mix(in srgb,currentColor 30%,transparent);
+  background:color-mix(in srgb,currentColor 4%,transparent);border-radius:.6rem;
+}
+.source-rules summary,.room-return a,.rule-picker select{min-block-size:44px}
+.source-rules summary{cursor:pointer;padding-block:.65rem;line-height:1.4;display:flex;gap:.75rem;align-items:center}
+.source-rules summary::after{margin-inline-start:auto}
+.rule-picker label{display:grid;gap:.4rem;min-width:0;font-weight:600}
+.rule-picker select{min-width:0;width:100%;max-width:100%;font:inherit;font-size:1rem}
+.rule-picker small,.public-reader .lang-route{font-size:.9rem;line-height:1.5}
+.rule-status,.room-return,.activity-reasons{display:flex;gap:.45rem .85rem;align-items:center;flex-wrap:wrap}
+.rule-status{justify-content:space-between;border-block-start:1px solid currentColor;padding-block-start:.6rem}
+.lang-route,.rule-status span,.coin-row bdi,.room-return a{overflow-wrap:anywhere}
+.lang-route bdi{unicode-bidi:isolate}
+.public-reader>.lang-route{display:block;flex-basis:100%;margin-block:.35em .5em;font-weight:600;color:inherit}
+.public-reader>.lang-route bdi{font-weight:600}
+.public-reader details[open] .lang-route{display:block;padding-block:.35rem}
+.room-return{margin-block:.35rem .85rem}
+.room-return a,.activity-reasons>span{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .65rem;
+  border-radius:.45rem;border:1px solid color-mix(in srgb,currentColor 36%,transparent);
+  line-height:1.45;font-size:.94rem
+}
+.room-return .return-to-boards{margin:0}
+.activity-reasons{margin-block-end:.7rem}
+.activity-reasons:empty{display:none}
+.activity-reasons i{font-style:normal}
+.signin-steps>.door-picker,.signin-steps>.support-route{
+  display:block;margin-block-start:.9em;padding-inline-start:.8em;
+  border-inline-start:2px solid currentColor;overflow-wrap:anywhere
+}
+.coin-receipt :is(.coin-attribution,.coin-handoff) h5{
+  font-family:inherit;font-size:1rem;font-weight:650;margin:.2rem 0;letter-spacing:.015em;
+}
+#trial .coin-handoff .coin-row,#trial .coin-attribution .coin-row{
+  display:flex;gap:.4rem .75rem;flex-wrap:wrap;align-items:baseline;
+}
+#trial .coin-receipt .coin-row bdi{min-inline-size:0;max-inline-size:100%;white-space:normal;word-break:normal}
+#trial .coin-attribution .coin-row bdi{word-break:keep-all}
+#trial .coin-receipt :is(.coin-handoff,.coin-attribution) .coin-row bdi{margin-inline-start:auto}
+@media(max-width:520px){
+  #trial .coin-receipt :is(.coin-handoff,.coin-attribution){padding:.55rem;margin-inline:0}
+  #trial .coin-receipt .coin-row{grid-template-columns:minmax(0,1fr);row-gap:.15rem}
+  #trial .coin-receipt .coin-row bdi{font-variant-numeric:tabular-nums;text-align:start;max-width:100%}
+  #trial .coin-handoff .coin-row bdi,#trial .coin-attribution .coin-row bdi{font-size:.94rem}
+  #trial .coin-receipt :is(.coin-handoff,.coin-attribution) .coin-row{display:grid;grid-template-columns:minmax(0,1fr)}
+  #trial .coin-receipt :is(.coin-handoff,.coin-attribution) .coin-row bdi{margin-inline-start:0;text-align:start;max-width:100%}
+}
