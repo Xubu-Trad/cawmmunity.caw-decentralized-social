@@ -1,8 +1,10 @@
 # Which Community.CAW review needs help?
 
-**27 December 2026 UTC** · [Work order](../ROADMAP.md#current-priorities) · [Open decisions](README.md#living-decision-map) · [Offer one role](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103)
+**2 January 2027 UTC · Priority 1 independent recovery is on hold / not yet independently witnessed.** [Work order](../ROADMAP.md#current-priorities) · [Open decisions](README.md#living-decision-map) · [Shared hold](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103)
 
-Start with [#116](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116). Can two people reopen their own archives, reconstruct a funded test name with the builder out of reach and report where their histories differ? No independent result yet. The next review is the starting checkpoint in [#115](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115).
+For a private software check, [try one fictional name](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/05a6e4114f2a8b6fdf185510de2722a2534ecab0/release/sepolia/replay/block-range/logbook/return-lab/ONE-NAME.md). No new collection, booking, delivery, restart, cutoff or public replies requested. The held revisions have not changed. The [latest local checks](JANUARY-CHECKS.md) include [#137](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/137), a disposable ledger comparison based on #116. It is separate from the original review count and cannot establish custody. [#138](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/138) is an opt-in website preview on its own branch. It changes neither the public release nor the recovery terms.
+
+[#139](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/139) is a separate compatibility draft for the two conflicting files between #116 and #112. The original branches still need review. Keep the frozen reader and procedure unchanged. The [local comparison](JANUARY-CHECKS.md#check-the-history-reader-with-the-private-witness-records) used one operator and fictional records.
 
 ## Current queue
 
@@ -10,8 +12,8 @@ Start with [#116](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-soci
 
 | Order | Threads | What would change the result |
 | --- | --- | --- |
-| 1 | [#116](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116) with [#103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) | [Stopped before collection](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8119715669). A and B had offered their time. Find a source with [complete responses](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/52516b3de2b805625334b741611f94bf6015de22/release/sepolia/replay/block-range/logbook/STORED-SOURCE.md) and a witness who can establish the independent reference. Record both commitments, reopens, cutoff and returns. |
-| 2 | [#115](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115) | Review the [committee change](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/3a0e9a96b69c37c79f1b5e7ef91a865392b232cd/release/sepolia/replay/corroborate/origin/CROSSING.md). Obtain the starting point from a separately controlled client and disclose any overlap in sources. Reopening historical examples does not establish a fresh root. |
+| 1 | [#116](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116) with [#103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) | Stopped before collection. Only a separately witnessed return from two complete ordinary archives held before an outage can answer the first question. An outside reference, separate control, safe private route and common terms remain unconfirmed. |
+| 2 | [#115](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115) | A newcomer needs a recent, independently authenticated origin. A returning reader must keep earlier records even if a check fails. [Two retained points](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/0385deab6361b9b1fccf95e318cf6a35c2b4dc62/release/sepolia/replay/corroborate/origin/HELD-ORIGIN.md) leave gaps. |
 | Shared prerequisite | [#112](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/112) | Check that neither return can depend on seeing the other reader’s answer first. |
 | Experimental evidence | [#82](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/82), [#88](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/88), [#96](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/96) | Preserve the original outside observation, absence tests and missing-reference refusals. Carry forward the disagreements before considering integration. |
 
@@ -43,7 +45,7 @@ For a research merge, compare the second parent with the tip in column one, then
 
 ## Three active reviews
 
-Use the same shared prerequisite for both tasks. Put the next fresh field report in [#116](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116).
+The shared prerequisites still apply. Keep individual returns private. Only a consented, non-identifying summary belongs alongside technical objections in [#116](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116).
 
 | Review and original revision | Evidence and limit | Disposition |
 | --- | --- | --- |

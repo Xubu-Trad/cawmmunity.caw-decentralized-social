@@ -1063,6 +1063,20 @@
       "kind": "check",
       "earlier": null,
       "note": "R-05 at a5dcae9d found a matching fictional Journal after an interrupted save. The same bytes can appear after success. One reader mistook a contents match for completion on a phone-sized view. File checks cannot establish original success or archive custody."
+    },
+    {
+      "id": 8271634188,
+      "by": "ahdmesh",
+      "at": "2027-01-01T02:59:28Z",
+      "url": "https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115#issuecomment-8271634188",
+      "sha256": "0d5f0fd632fa233469547d52af2021fa9408b0a029886c64b931f4b70e94f165",
+      "rows": [
+        "12",
+        "14"
+      ],
+      "kind": "check",
+      "earlier": 8257669144,
+      "note": "R-05 and R-06 at 3022450b checked two retained points. Only 13 of 32 boundaries were confirmed occupied. A broken output pipe could return zero. Keep earlier records when a check stops. Source labels, even if distinct, cannot establish control, custody or a complete history."
     }
   ]
 }
