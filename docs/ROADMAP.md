@@ -8,7 +8,7 @@ Can another person recover a funded name and its history if the first builder di
 
 **Priority 1 · Independent recovery is on hold / not yet independently witnessed.** The next protocol milestone is a witnessed return from two archives held before the builder goes offline. Keep participant details, schedules and individual confirmations private. Use #103 for the shared hold or any agreed change in procedure, and #116 for technical objections.
 
-**2 January · Work that needs no handoff.** The [one-name example](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/60d2b10dd7174b0657cc4a19d89bda7f4aa01c12/release/sepolia/replay/block-range/logbook/return-lab/ONE-NAME.md) uses a fictional public sample without a meeting. A separate [local ledger comparison](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/137) follows two transfers. The [latest results and failed attempts](community-review/JANUARY-CHECKS.md#guide-and-reader-update) do not establish custody. [All 14 decisions](community-review/README.md#living-decision-map) remain open. Both sites show [Reading 17.4.20](#website-release).
+**2 January · Work that needs no handoff.** The [one-name example](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/60d2b10dd7174b0657cc4a19d89bda7f4aa01c12/release/sepolia/replay/block-range/logbook/return-lab/ONE-NAME.md) uses a fictional public sample without a meeting. A separate [local ledger comparison](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/137) follows two transfers. The [latest results and failed attempts](community-review/JANUARY-CHECKS.md#follow-up-on-2-january) do not establish custody. [All 14 decisions](community-review/README.md#living-decision-map) remain open. Both sites show [Reading 17.4.21](#website-release).
 
 ### 1. Recover a funded name with the builder offline
 
@@ -92,7 +92,7 @@ The [30 December review record](https://github.com/Xubu-Trad/cawmmunity.caw-dece
 
 ### 2. Authenticate the starting checkpoint
 
-**2 January · Still open.** A [third, separately retained observation](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/28b887675b25fdd0bf47e174ea3ba9ccad174825/release/sepolia/replay/corroborate/origin/alignment/README.md) can reject a different ending epoch or root. The eight public comparisons were incomplete. One crossed a three-slot parent gap and another had only 11 seconds of signature age against a 15-second minimum. Two services agreeing cannot establish who supplied a starting point.
+**2 January · Still open.** A [third, separately retained observation](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/28b887675b25fdd0bf47e174ea3ba9ccad174825/release/sepolia/replay/corroborate/origin/alignment/README.md) can reject a different ending epoch or root. The eight public comparisons were incomplete. One crossed a three-slot parent gap and another had only 11 seconds of signature age against a 15-second minimum. Two services agreeing cannot establish who supplied a starting point. [The new comparison](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/commit/e4dd575b54161235fbebbd56519412901102d43c) checks the age of each read before comparing stable header fields. In the local suite 422 checks passed and the separate 14-second control stopped at a 15-second minimum. No independently authenticated recent root was obtained.
 
 Keep this in [#115](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/115), using [#112](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/112) for the shared recovery steps. A returning reader must be able to disqualify an old but self-consistent archive. A newcomer must establish a recent starting point under separate custody outside the archive. Two responses can share an origin.
 
@@ -180,6 +180,14 @@ The hosted website remains a separate public alpha. While waiting for outside re
 </details>
 
 ## Website release
+
+**[Reading 17.4.21 · First Light](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/143) · 2 January 2027 UTC.** Priority 1 independent recovery remains on hold. [The Journal v61](https://cawmmunity.tech/#first-steps) opens with a reading invitation. [The guide v65](https://cawmmunity.codes/#first-steps) introduces the like example before the optional computer exercise. The Japanese guidance distinguishes reading a conversation from writing a reply, identifies public Whispers and marks the English walkthrough. Translations are drafts.
+
+**One discussion per draft.** Journal, Boards and replies accept up to 12 reviewed parts of 420 code points each. Use **Review splits**, adjust breaks if needed, then **Approve splits** before posting publicly. Approval alone sends nothing. Guests can practise without publishing. [The hosted source at `81750f735b`](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/81750f735b7ffa4e8aa4bbd5fab9d1d41caa7322/sites/common-room/first-light/continuous) keeps the text and approved lengths in one record. The existing rate limit counts each part. Earlier individual messages keep their addresses. This does not decide what a protocol character or action costs.
+
+**Checks and rollback.** [Results, including earlier timeouts](community-review/JANUARY-CHECKS.md#continuous-posts). If an application rollback is necessary, use guide v64 and Journal v60. Keep the existing database and its added nullable column, authentication, audience and assets. Older readers can display the text, but the older app lacks split-aware rate counting and export. No wallet, payment, signing or protocol change.
+
+### Earlier reading · 17.4.20
 
 **[Reading 17.4.20 · First Light](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/141) · 2 January 2027 UTC.** Priority 1 independent recovery remains on hold. The [first visit on .tech v60](https://cawmmunity.tech/#first-steps) covers reading, finding a board and trying the practice wallet. The [developer guide on .codes v64](https://cawmmunity.codes/#first-steps) links directly to the [local demo](https://cawmmunity.codes/technical.html#quickstart), a [different offline exercise](https://cawmmunity.codes/technical.html#one-name) and a [sample file check](https://cawmmunity.codes/technical.html#verify). Keep the two revisions in separate folders. The walkthroughs in English are marked EN. Other languages are drafts.
 
