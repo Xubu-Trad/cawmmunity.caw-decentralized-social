@@ -2,6 +2,19 @@
 
 **2 January 2027 UTC · Priority 1 independent recovery is on hold / not yet independently witnessed.** No collection, booking, delivery, restart or cutoff. No participation request. No new operator, outside source, authenticated recent root, witness or outage is established here. Public Sepolia, financial wallet connections, signing, payments, funded NFT actions and staking stay off. [All 14 trial questions](README.md#living-decision-map) remain open.
 
+## Guide and reader update
+
+**Priority 1 independent recovery stays on hold.** [The shared notice](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) and frozen procedures are unchanged. No one needs to identify themselves, supply files or repeat a rehearsal.
+
+| What changed | How to check it | What remains unknown |
+| --- | --- | --- |
+| [Private lesson](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/60d2b10dd7174b0657cc4a19d89bda7f4aa01c12/release/sepolia/replay/block-range/logbook/return-lab/ONE-NAME.md) | In a different folder from the website demo, check the 4,000 increase at blocks 14–15 and the 6,000 decrease at 12–15. Keep the original receipt. | The lesson supplies its own expected answer. |
+| [Mixed holders](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/8155f70493db12b03c52321e4302b079285033c4/release/sepolia/replay/block-range/logbook/MIXED.md#before-disclosing-an-opening) | Only in the #139 draft, `check-freeze` writes no opening and `open-checked` checks the separate pin again. Both fictional stores stopped on a changed pin. The isolated groups passed 51/51 and 19/19 with only local loopback enabled where needed. | The [first independent attempt](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/139#issuecomment-8301866512) remains 17/18. A matching file cannot prove separate control. The older `open` has weaker checks. |
+| [Local transaction receipts](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/137#issuecomment-8301804839) | The same transaction is looked up again after an empty response. Six controls and three fresh local runs passed. Nothing is resubmitted. | No public transaction or independently held history. |
+| [Outside checkpoint](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/28b887675b25fdd0bf47e174ea3ba9ccad174825/release/sepolia/replay/corroborate/origin/alignment/README.md) | The local reader binds the later root and epoch. All eight public comparisons were incomplete. The local suite passed 420 checks. | No authenticated recent start from separate custody. |
+
+[Reading 17.4.20](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/141) is public. [First visit](https://cawmmunity.tech/#first-steps) and [new developer](https://cawmmunity.codes/#first-steps) are separate paths. The opt-in translation and payment trace in #138 are outside this release. The older results below keep their original revisions and outcomes.
+
 ## Start with one fictional name
 
 Use [the public sample at 05a6e4114f](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/05a6e4114f2a8b6fdf185510de2722a2534ecab0/release/sepolia/replay/block-range/logbook/return-lab/ONE-NAME.md) in a clean disposable directory. Disconnect networking and use Node 24. No dependency installation, provider, name input or identity is needed. From the revision root run the following.
@@ -90,4 +103,4 @@ bash origin/reopened-example.sh uncertain
 
 [Compare the five Anvil states](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/8cb394d71f2d35a1a743cdb8a318a1f398ea972f/integration/local-console/registration/lifecycle/COMPARE-LESSON.md) using the described pinned versions in a disconnected local environment. For the decision record on this branch, run `node --test --test-isolation=none docs/community-review/*.test.mjs` and `npm test` at the root. The [cross-implementation notes](IMPLEMENTATION-NOTES.md) are questions for reviewers. No borrowed code, authority, provider or fee decision was added.
 
-The public [Journal](https://cawmmunity.tech/) and [guide](https://cawmmunity.codes/) still identified themselves as Reading 17.4.19, source prefix `41c42b34b2`, on 2 January. No publication or protocol activation was part of these checks.
+Before the guide release, the public [Journal](https://cawmmunity.tech/) and [guide](https://cawmmunity.codes/) still identified themselves as Reading 17.4.19, source prefix `41c42b34b2`, on 2 January. No publication or protocol activation was part of these checks.
