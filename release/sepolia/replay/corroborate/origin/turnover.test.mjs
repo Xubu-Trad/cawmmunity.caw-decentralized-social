@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {bootstrapPin} from './common-reader.mjs';
 import assert from 'node:assert/strict';
 import {beforeHandover} from './turnover-download.mjs';
+import {refusedByRoster} from '../reader-failure.mjs';
 import {verifyRetained,readRetained,inspectPrior,crossCheck} from './turnover-guard.mjs';
 import {supplied,savedPair,verifyEarlier} from './period-1455/earlier.mjs';
 import {stamp} from './collect.mjs';
@@ -43,8 +44,7 @@ test('JS and Geth each veto an altered held state, wrong period, stale order or 
   ]){
     const held=savedPair(),next=expected();edit(held,next);
     assert.throws(()=>verifyRetained(held,next));
-    assert.throws(()=>readRetained(held,next),e=>e.status===1&&
-      String(e.stderr).includes('INCOMPLETE. Check retained committee evidence.'));
+    assert.throws(()=>readRetained(held,next),refusedByRoster);
   }
 });
 

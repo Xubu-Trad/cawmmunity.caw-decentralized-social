@@ -1,5 +1,6 @@
 // Synthetic local responses around public testnet headers. This is not an operator return.
 import test from 'node:test';
+import {finalSync,finalCases,pairCases} from './final-sync.fixture.mjs';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {fileURLToPath} from 'node:url';
@@ -101,7 +102,7 @@ test('offline comparison echoes no roots, user labels or pins and rejects linked
     assert.equal(history.stdout,'HISTORICAL_ONLY. No independent trust or custody claim.\n');
     const bad=result=>{
       assert.equal(result.status,2);assert.equal(result.stdout,'');
-      assert.equal(result.stderr,'INCOMPLETE. Keep records local. No confirmation.\n');
+      assert.equal(result.stderr,'INCOMPLETE. Keep records private. Complete-looking files may remain. Do not use them without confirmation.\n');
     };
     bad(check('historical','f'.repeat(64)+'\n'));bad(check('historical',pin+'\nextra'));
     if(Date.now()/1000>=stamp(policy.recent.slot)+1785)bad(check('current'));
@@ -357,7 +358,7 @@ test('fixed capture and offline extraction are quiet, owner-only, one-use files 
     c.stdout.on('data',b=>out+=b);c.stderr.on('data',b=>err+=b);
     c.on('error',reject);c.on('close',status=>resolve({out,err,status}));
   });
-  const failure=r=>assert.deepEqual(r,{out:'',err:'INCOMPLETE. Keep records local. No confirmation.\n',status:2});
+  const failure=r=>assert.deepEqual(r,{out:'',err:'INCOMPLETE. Keep records private. Complete-looking files may remain. Do not use them without confirmation.\n',status:2});
   try{
     mkdirSync(dir,{mode:0o700});mkdirSync(extract,{mode:0o700});
     await localPeer(async(port,log)=>{
@@ -432,7 +433,7 @@ async function interruptAt(cwd,args,trigger,action,fd='ignore'){
     c.on('error',reject);c.on('close',status=>resolve({out,err,status}));
   });
   assert.deepEqual(status,action==='exit'?{out:'',err:'',status:42}:
-    {out:'',err:'INCOMPLETE. Keep records local. No confirmation.\n',status:2});
+    {out:'',err:'INCOMPLETE. Keep records private. Complete-looking files may remain. Do not use them without confirmation.\n',status:2});
   if(action==='marker')assert.equal(readFileSync(join(cwd,warning),'utf8'),'reserved');
   else assert.match(readFileSync(join(cwd,warning),'utf8'),/^Unconfirmed local files/);
 }
@@ -491,76 +492,13 @@ test('extraction preserves the view, separate pin and unrelated files on rejecti
   }
 });
 
-// R-04. Interpose at exactly the final directory sync in a disposable child.
-// No failure switch or alternative clock is available in the real command.
-const finalCases=['complete','sync','withdraw','unmarked','occupied','killed','lost'];
-async function finalSync(cwd,args,outputs,scenario,fd='ignore'){
-  const script=[
-    "import fs from 'node:fs';import {mock} from 'node:test';",
-    "import {syncBuiltinESMExports} from 'node:module';import {pathToFileURL} from 'node:url';",
-    "const scenario="+JSON.stringify(scenario)+",outputs="+JSON.stringify(outputs)+";",
-    "const sync=fs.fsyncSync,unlink=fs.unlinkSync,open=fs.openSync;",
-    "let reached=false;const marker='UNCONFIRMED.txt';",
-    "mock.method(Date,'now',()=>"+String(at*1000)+");",
-    "mock.method(fs,'fsyncSync',fd=>{",
-    " if(!reached&&fs.fstatSync(fd).isDirectory()&&!fs.existsSync(marker)&&outputs.every(f=>fs.existsSync(f))){",
-    "  reached=true;",
-    "  if(scenario==='killed')process.kill(process.pid,'SIGKILL');",
-    "  if(scenario==='occupied')fs.writeFileSync(marker,'reserved',{mode:0o600,flag:'wx'});",
-    "  if(!['complete','lost'].includes(scenario))throw Error('final sync');",
-    " }",
-    " return sync(fd);",
-    "});",
-    "mock.method(fs,'unlinkSync',f=>{",
-    " if(reached&&outputs.includes(f)&&['withdraw','unmarked'].includes(scenario))throw Error('withdrawal');",
-    " return unlink(f);",
-    "});",
-    "mock.method(fs,'openSync',(f,...args)=>{",
-    " if(reached&&f===marker&&scenario==='unmarked')throw Error('warning');",
-    " return open(f,...args);",
-    "});",
-    "syncBuiltinESMExports();process.on('exit',()=>{if(!reached)process.exitCode=81});",
-    "await import(pathToFileURL(process.argv[1]).href);"
-  ].join('\n');
-  const outcome=await new Promise((resolve,reject)=>{
-    const proc=spawn(process.execPath,['--input-type=module','-e',script,command,...args],
-      {cwd,timeout:18000,stdio:[fd,scenario==='lost'?'ignore':'pipe','pipe']});
-    let out='',err='';
-    proc.stdout?.on('data',x=>out+=x);
-    proc.stderr.on('data',x=>err+=x);
-    proc.on('error',reject);
-    proc.on('close',(status,signal)=>resolve({status,signal,out,err}));
-  });
-  const report=args[0]==='observe-outside'
-    ?'LOCAL OUTSIDE VIEW ONLY. Retain the pin separately. No trust claim.\n'
-    :'LOCAL NOTE ONLY. No sender, origin or custody authenticated.\n';
-  const exited=['complete','lost'].includes(scenario),killed=scenario==='killed';
-  assert.deepEqual(outcome,{
-    status:killed?null:exited?0:2,signal:killed?'SIGKILL':null,
-    out:scenario==='complete'?report:'',
-    err:exited||killed?'':'INCOMPLETE. Keep records local. No confirmation.\n'
-  },scenario);
-  const marked=['sync','withdraw','occupied'].includes(scenario);
-  const left=exited||killed||scenario==='withdraw'||scenario==='unmarked';
-  const inputs=args[0]==='extract-outside'?['outside-view.json']:[];
-  assert.deepEqual(readdirSync(cwd).sort(),[
-    ...inputs,...(left?outputs:[]),...(marked?[warning]:[])
-  ].sort(),scenario);
-  if(marked){
-    const text=readFileSync(join(cwd,warning),'utf8');
-    if(scenario==='occupied')assert.equal(text,'reserved');
-    else assert.match(text,/^Unconfirmed local files/);
-  }
-  return left;
-}
-
 test('final sync of the six-request outside view requires both process observations',async()=>{
   await localPeer(async(port,log)=>{
-    for(const scenario of finalCases){
+    for(const scenario of pairCases){
       const tmp=mkdtempDisposableSync(join(tmpdir(),'view-sync-'));
       try{
         log.length=0;
-        const left=await finalSync(tmp.path,['observe-outside',port],['outside-view.json','keep-apart.txt'],scenario);
+        const left=await finalSync(at,tmp.path,['observe-outside',port],['outside-view.json','keep-apart.txt'],scenario);
         assert.equal(log.length,6);
         if(left){
           const raw=readFileSync(join(tmp.path,'outside-view.json'));
@@ -586,7 +524,7 @@ test('final sync of an extracted note can leave identical bytes even without a w
       writeFileSync(apart,pin,{mode:0o600,flag:'wx'});
       const fd=openSync(apart,'r');
       let left;
-      try{left=await finalSync(dir,['extract-outside'],['recent.json'],scenario,fd)}finally{closeSync(fd)}
+      try{left=await finalSync(at,dir,['extract-outside'],['recent.json'],scenario,fd)}finally{closeSync(fd)}
       assert.deepEqual(readFileSync(original),view);
       assert.deepEqual(readFileSync(apart),pin);
       if(left){

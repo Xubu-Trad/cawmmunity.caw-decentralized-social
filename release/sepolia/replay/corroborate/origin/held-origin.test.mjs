@@ -103,14 +103,16 @@ test('the private check returns one fixed line, rechecks inputs, refuses aliases
   const url=new URL('./held-origin.mjs',import.meta.url);
   const v=fixture(),items=[v.record,v.note,v.groups,...v.boots,null,...v.pair];
   const files=items.map((_,i)=>join(base,'example-'+i));
-  const ok='Records agree relative to the held inputs. Origin and custody remain unconfirmed.\n';
-  const bad='INCOMPLETE. No checkpoint accepted.\n';
+  const ok='Two retained points agree with the proposed history. Full continuity, origin and custody remain unconfirmed.\n';
+  const bad='INCOMPLETE. No checkpoint accepted. Keep your existing records. Do not restart through the first-use procedure.\n';
   mkdirSync(cwd,{mode:0o700});
   function run({paths=files,extra=false,positive=false,edit=-1,expired=false}={}){
     const fds=paths.map((p,i)=>openSync(p,i===edit?'r+':'r'));
     try{
       const clock=expired?stamp(slot)+1785:v.now;
-      const script='const real=Date.now,t=real();Date.now=()=>'+clock*1000+'+real()-t;'+
+      // Advance the fictional calendar using elapsed time. A host wall-clock
+      // correction must not move a historical positive-control fixture.
+      const script='const tick=process.hrtime.bigint,t=tick();Date.now=()=>'+clock*1000+'+Number((tick()-t)/1000000n);'+
         'process.argv=[process.execPath,'+JSON.stringify(fileURLToPath(url))+(extra?', "dummy"':'')+'];'+
         'await import('+JSON.stringify(url.href)+');';
       const result=spawnSync(process.execPath,['--input-type=module','-e',script],{

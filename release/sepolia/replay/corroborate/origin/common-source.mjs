@@ -2,6 +2,7 @@
 // control labels or visitor identifier. This process never contacts an archive.
 // It cannot prove that a node, its startup root or its clock is independent.
 import assert from 'node:assert/strict';
+import {report as reportCompletion} from './completion.mjs';
 import {Agent,request} from 'node:http';
 import {pathToFileURL} from 'node:url';
 import {constants,closeSync,fsyncSync,fstatSync,readSync,lstatSync,openSync,readdirSync,realpathSync,linkSync,unlinkSync} from 'node:fs';
@@ -281,6 +282,20 @@ export function compareLocal(bytes,reference,separate,at,mode){
 }
 async function main([mode,port]){
   process.umask(0o077);
+  if(mode==='observe-execution'){
+    assert(process.argv.length===4);
+    owned([]);
+    const {observeExecution,executionNote}=await import('./execution-view.mjs');
+    const bytes=await observeExecution(port),pin=Buffer.from(hash(bytes)+'\n');
+    let at=clock();
+    const original=executionNote(bytes,pin,at);
+    checkedOutput([],[['execution-view.json',bytes],[viewPin,pin]],()=>{
+      const next=clock();
+      assert(next>=at&&executionNote(bytes,pin,next).equals(original));
+      at=next;
+    });
+    return 'LOCAL EXECUTION VIEW ONLY. Retain the pin separately. No trust claim.';
+  }
   if(mode==='observe-outside'||mode==='extract-outside')return fixedCommand(mode,port);
   if(mode==='observe'){
     assert(process.argv.length===4);
@@ -307,8 +322,9 @@ async function main([mode,port]){
   if(mode==='current')assert(clock()+15<stamp(status.recent.slot)+1800);
   return status.scope+'. No independent trust or custody claim.';
 }
-if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)
-  main(process.argv.slice(2)).then(s=>console.log(s)).catch(()=>{
-    console.error('INCOMPLETE. Keep records local. No confirmation.');
-    process.exitCode=2;
-  });
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+  // execution-view imports the source validator. Finish module evaluation
+  // before awaiting its dynamic import. An abandoned run must not exit 0.
+  process.exitCode=2;
+  void reportCompletion(()=>main(process.argv.slice(2)),'INCOMPLETE. Keep records private. Complete-looking files may remain. Do not use them without confirmation.');
+}

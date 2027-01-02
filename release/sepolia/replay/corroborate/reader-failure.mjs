@@ -11,3 +11,5 @@ function rejected(p,message){
 export const refusedByCommittee=p=>rejected(p,consensus);
 export const refusedByExecution=p=>rejected(p,execution);
 export const refusedByReader=p=>refusedByCommittee(p)||refusedByExecution(p);
+export const refusedByRoster=p=>rejected(p,'INCOMPLETE. Check retained committee evidence.');
+export const refusedByNative=p=>rejected(p,'INCOMPLETE. No header comparison.');

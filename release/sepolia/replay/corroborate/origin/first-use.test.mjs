@@ -122,6 +122,14 @@ test('a coherent old archive expires at the first boundary even with a later exe
     assert.throws(()=>onTime(args[0],args[1],expires,args[2]));
 });
 
+test('a clock correction in either direction stops a real-time check even before expiry',()=>{
+  const start=1700000000,until=start+180;
+  for(const finish of [start+6,start+10])
+    assert.throws(()=>onTime(start,finish,until,8000000000n),/wall clock changed/);
+  onTime(start,start+8,until,8000000000n);
+  assert.throws(()=>onTime(start,start+90,until,90000000000n),/deadline/);
+});
+
 test('wrong chain, extra private fields, malformed pins or identical observations cannot qualify',()=>{
   for(const alter of [v=>v.first.chain=1,v=>v.witness.chain=1,v=>v.first.user='fixture',
     v=>v.witness.identity='fixture',v=>v.witness.hash=v.first.root,v=>v.first.root='0x'+token('0'),
@@ -196,7 +204,9 @@ test('offline command discloses no readings, accepts only six distinct protected
       // Only this child inside the fictional test has a simulated wall clock.
       // The distributed CLI accepts no clock, slot, identity or path arguments.
       const when=expired?stamp(v.first.slot)+1785:later(v)+1;
-      const script='const real=Date.now,t=real();Date.now=()=>'+when*1000+'+real()-t;'+
+      // Advance the fictional calendar using elapsed time. A host wall-clock
+      // correction must not move a historical positive-control fixture.
+      const script='const tick=process.hrtime.bigint,t=tick();Date.now=()=>'+when*1000+'+Number((tick()-t)/1000000n);'+
         'process.argv=[process.execPath,'+JSON.stringify(fileURLToPath(url))+(extra?', "dummy"':'')+'];'+
         'await import('+JSON.stringify(url.href)+');';
       const r=spawnSync(process.execPath,['--input-type=module','-e',script],

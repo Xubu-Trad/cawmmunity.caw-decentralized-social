@@ -2,6 +2,7 @@
 // earlier roots. No service receives those roots, a requested lookup or
 // the proposed current root. A match does not confer initial trust.
 import assert from 'node:assert/strict';
+import {report as reportCompletion} from './completion.mjs';
 import {fstatSync,readFileSync} from 'node:fs';
 import {networkInterfaces} from 'node:os';
 import {pathToFileURL} from 'node:url';
@@ -184,11 +185,8 @@ export async function checkLocal(){
 }
 
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
-  try{
+  await reportCompletion(async()=>{
     await checkLocal();
-    console.log('Records agree relative to the held inputs. Origin and custody remain unconfirmed.');
-  }catch{
-    console.error('INCOMPLETE. No checkpoint accepted.');
-    process.exitCode=2;
-  }
+    return 'Two retained points agree with the proposed history. Full continuity, origin and custody remain unconfirmed.';
+  },'INCOMPLETE. No checkpoint accepted. Keep your existing records. Do not restart through the first-use procedure.');
 }

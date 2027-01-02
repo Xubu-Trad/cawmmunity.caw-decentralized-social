@@ -2,6 +2,7 @@
 // earlier committee file required. Neither a proof nor this program can
 // determine whether the two external readings were independently obtained.
 import assert from 'node:assert/strict';
+import {report as reportCompletion} from './completion.mjs';
 import {execFileSync} from 'node:child_process';
 import {fstatSync,readFileSync} from 'node:fs';
 import {networkInterfaces} from 'node:os';
@@ -170,11 +171,8 @@ export async function readOnly(){
 }
 
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
-  try{
+  await reportCompletion(async()=>{
     await readOnly();
-    console.log('Records agree. Independent origin and custody remain unconfirmed.');
-  }catch{
-    console.error('INCOMPLETE. No starting point accepted.');
-    process.exitCode=2;
-  }
+    return 'Records agree. Independent origin and custody remain unconfirmed.';
+  },'INCOMPLETE. No starting point accepted.');
 }

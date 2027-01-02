@@ -9,6 +9,8 @@ import {savedPair} from './period-1455/earlier.mjs';
 import {ordinaryRange} from './history-range-download.mjs';
 import {gethRange,javascriptRange,compareHeld,checkPages} from './history-range.mjs';
 import {replayRange,rangeSample,bothRoutes,publicRows} from './range-replay.mjs';
+import {readFileSync} from 'node:fs';
+import {readLater} from './first-cross.mjs';
 
 const fixed=()=>{
   const {packet,pages}=rangeSample('publicnode');
@@ -28,6 +30,43 @@ test('two readers reproduce two selected public points without accepting a spars
   assert.equal(result.originalOutcome,'INCOMPLETE');
   for(const k of ['wholeHistoryEstablished','initialTrustEstablished','timestampAuthenticated',
     'custodyEstablished','acceptedCheckpoint','releaseEnabled'])assert.equal(result[k],false);
+});
+
+test('a parent lookup is not proof that its boundary was occupied',async()=>{
+  // Fixed historical material only. Do not fetch headers by selected root.
+  const labels=['publicnode','lodestar'],held=savedPair()[1];
+  const mark=Math.max(...labels.map(label=>readLater(label).end));
+  const views=[];
+  for(const label of labels)views.push(await publicRows(rangeSample(label),label,held,mark));
+  const rows=bothRoutes(...views);
+  const file=name=>JSON.parse(readFileSync(new URL(name+'.json',import.meta.url)));
+  const message=h=>h.data.header.message;
+  const headers=new Map();
+  const remember=h=>headers.set(tree(h),Number(h.slot));
+  for(const packet of [readLater('lodestar').packet,file('rejoin/lodestar-diagnostic').packet]){
+    remember(packet.update.data.attested_header.beacon);
+    remember(packet.update.data.finalized_header.beacon);
+  }
+  for(const h of file('first-evidence/historical').reports[0].headers)remember(message(h));
+  remember(message(file('rejoin/after-cutoff').rows[0].parent));
+  remember(message(file('rejoin/reference').header));
+  remember(file('direct-example/lodestar').update.data.finalized_header.beacon);
+  for(const h of file('direct-example/headers').publicnode)remember(message(h));
+  const occupied=[],preceding=[],missing=[],unknown=[];
+  for(const [i,{slot,root}] of rows.entries()){
+    assert.equal(slot,11918944-32*(i+1));
+    if(root===null)missing.push(i+1);
+    else if(!headers.has(root))unknown.push(i+1);
+    else if(headers.get(root)===slot)occupied.push(i+1);
+    else{
+      assert.equal(headers.get(root),slot-1);
+      preceding.push([i+1,slot,headers.get(root)]);
+    }
+  }
+  assert.deepEqual(occupied,[2,4,6,7,8,13,15,18,26,27,28,29,30]);
+  assert.deepEqual(preceding,[[9,11918656,11918655],[16,11918432,11918431]]);
+  assert.deepEqual(missing,[1,22]);
+  assert.equal(unknown.length,15);
 });
 
 test('an old timestamp makes the parent unavailable, including a selected point',async()=>{
