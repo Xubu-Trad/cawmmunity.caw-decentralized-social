@@ -110,7 +110,8 @@ export async function reopenWindow(tip,proof,ref){
   return anchors;
 }
 
-function confirmSpan(held,bootstrap,packet,tip,span){
+export function confirmSpan(held,bootstrap,packet,tip,span){
+  offline();
   const input=Buffer.concat([Buffer.from(held.slot+'\n'+held.root+'\n'),...[bootstrap.data,...(span?packet.steps:[]).map(x=>x.data),packet.update.data].map(encode)]);
   assert(input.length<2**20);
   const g=decode(execFileSync('go',['run','-mod=readonly','.',span?'--stdin-span':'--stdin-root'],{
@@ -173,14 +174,18 @@ function fromEarlier(p,old,earlier,e,link){
     p.tip.data.header.execution_block_hash===end.hash,'wrong finalized execution');
   same(p.tip.data.current_sync_committee,p.steps.at(-1).data.next_sync_committee);
   confirmSpan(old,earlier,p,t,true);
-  const x=end;
+  confirmExecution(end,p,previous,link);
+  return {t,end,changes,previous};
+}
+
+export function confirmExecution(x,p,previous=null,link=null){
+  offline();
   const h=decode(execFileSync('go',['run','-mod=readonly',fileURLToPath(new URL('../lineage.go',import.meta.url)),previous?'--linked-execution':'--signed-execution'],{
     cwd:fileURLToPath(new URL('../../geth/',import.meta.url)),timeout:150000,killSignal:'SIGKILL',maxBuffer:65536,
     input:encode({signed:{slot:x.slot,root:x.root},tip:p.update.data.finalized_header,execution:p.execution,
       ...(previous?{previous:link.data.header.message}:{})}),
     stdio:['pipe','pipe','pipe'],env:{...process.env,GOTOOLCHAIN:'local',GOPROXY:'off',GOWORK:'off',GOFLAGS:'',CGO_ENABLED:'0'}}));
   same(h,{slot:x.slot,parent:x.hash,number:x.height,stateRoot:x.stateRoot,...previous});
-  return {t,end,changes,previous};
 }
 
 // Authenticate the observed point itself before using its committee to

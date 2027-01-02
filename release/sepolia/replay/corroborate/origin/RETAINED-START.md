@@ -14,7 +14,7 @@ After [preparing the existing dependencies](../REVIEW.md#reproduce), use a dispo
 node --test --test-concurrency=1 origin/retained-start.test.mjs
 ```
 
-The [tests](retained-start.test.mjs) create their own two views, receipts, control labels, clock and temporary listener. The public historical beacon and execution identifiers come from [one earlier example](direct-example/reference.json). The command makes no public network request. The ten tests include an actual expired header, an offline two-reader comparison and local server fixtures. The first draft of the test read a field before decoding the bytes. The first Geth build used the execution-only module, which lacked the beacon dependencies. The corrected version uses the existing pinned consensus module at `replay/onboard/chain`. A missing cache or a port restriction leaves the affected check untested. Do not open a network connection to make the test pass.
+The [tests](retained-start.test.mjs) create their own views, receipts, control labels, clock and temporary listener. The public historical beacon and execution identifiers come from [one earlier example](direct-example/reference.json). The command makes no public network request. The twelve tests include an actual expired header, an offline two-reader comparison and local server fixtures. The first draft of the test read a field before decoding the bytes. The first Geth build used the execution-only module, which lacked the beacon dependencies. The corrected version uses the existing pinned consensus module at `replay/onboard/chain`. A missing cache or a port restriction leaves the affected check untested. Do not open a network connection to make the test pass.
 
 | Case | Expected outcome |
 | --- | --- |
@@ -69,6 +69,21 @@ The disconnected reader accepts only owner-only, distinct, regular, read-only fi
 | 8, 9 | Two complete linked proofs in the order specified in [first use](FIRST-USE.md) |
 
 Require exit zero and the exact stage message. `Input bytes agree. Original saves unconfirmed. No history read or origin established.` covers observations alone. `History agrees with both input files. Original saves, origin and custody remain unconfirmed.` covers the full check. Treat any missing, interrupted or different outcome as incomplete.
+
+## Optional check against a later observation
+
+**Priority 1 remains on hold / not yet independently witnessed.** This is an additional refusal condition for reviewing an offered history. It changes no recovery appointment, archive format or previously agreed reader.
+
+An archive can show the same old block to both readers. If you already have a later beacon view from outside that history, you can also ask whether both signed proofs reach the **exact checkpoint you saw later**. Fix this requirement in advance. A missing view, different answer or expired window ends the check. Do not fall back to the original two views or silently choose an older epoch.
+
+For review of the disconnected interface, `node retained-start.mjs outside-tip` requires all eight inputs above plus the following.
+
+* Descriptor 6 uses `caw/sepolia/terminal-control/1` and a fourth group, `terminal`. Its random local control labels must be disjoint from all earlier, execution and excluded labels, including any shared upstream. Neither of the two earlier modes accepts this inventory.
+* Descriptors 10 and 11 hold the separate receipt and matching original beacon observation from a third independently authenticated control path. Both later views begin more than 30 seconds after the earlier one ends. They can overlap each other. Each must finish more than 30 seconds before either proposed proof begins.
+* Both repeated header readings must give the same root at exactly two epochs after the earlier occupied boundary. The execution header must still be one or two slots earlier than that target. Geth checks the earlier pair and the terminal pair in distinct modes. The original mode still advances the earlier slot by 64.
+* The reader checks all observations before decoding offered files. It binds the later beacon root, the **epoch sibling** in each signed finality proof and the matching terminal bootstrap to that view. It then requires both existing full verifications, including the actual execution parent link. [Public negative controls and the boundary of this check](alignment/README.md).
+
+Only the exact final line `History agrees with the earlier and later headers and execution view. Original saves, origin and custody remain unconfirmed.` with exit zero reports consistency. It never grants trust. A replacement observation with its own matching receipt can pass both header calculators but fail this history check. An obsolete, altered or missing inventory must itself be detected outside the reader. Never ask a participant to share it.
 
 ## Remaining trust boundary
 

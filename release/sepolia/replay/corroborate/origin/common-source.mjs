@@ -51,7 +51,7 @@ async function localGet(port,path,fixed=false){
   }finally{res?.destroy();agent.destroy()}
 }
 
-function matches(data,tip){
+export function matches(data,tip){
   assert(fields(data,'execution_optimistic finalized data')&&data.execution_optimistic===false&&
     typeof data.finalized==='boolean'&&fields(data.data,'previous_justified current_justified finalized'));
   for(const c of Object.values(data.data))assert(fields(c,'epoch root')&&beacon(c.root)&&

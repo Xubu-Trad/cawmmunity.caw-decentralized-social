@@ -16,7 +16,8 @@ import {executionNote,observeExecution} from './execution-view.mjs';
 import {tree,readHeader} from '../../beacon/header.mjs';
 import {age,chain} from './common-window.mjs';
 import {refusedByNative} from '../reader-failure.mjs';
-import {beforeArchive,readNative} from './retained-start.mjs';
+import {beforeArchive,readNative,outsideTip} from './retained-start.mjs';
+import {bindOutside} from './alignment/epoch.mjs';
 
 const json=name=>JSON.parse(readFileSync(new URL('direct-example/'+name+'.json',import.meta.url)));
 const id=s=>s.repeat(64),pin=b=>Buffer.from(hash(b)+'\n');
@@ -51,6 +52,65 @@ function sources({a,e,groups}){
   return [pin(left),left,pin(right),right,encode(groups)];
 }
 function check(x){return beforeArchive(sources(x),x.now)}
+
+// A third view uses the real terminal beacon fields. The response wrapper,
+// identities and timestamps are invented test data, never an observation.
+function external(v){
+  const later=structuredClone(v.a),at=v.e.began;
+  later.began=at;
+  later.times.fill(at);
+  later.salt=id('c');
+  const [,,first,state]=later.observations;
+  const message=structuredClone(v.packets[0].update.data.finalized_header.beacon);
+  const point={slot:Number(message.slot),root:tree(message),observedAt:at};
+  first.data.root=point.root;
+  first.data.header.message=message;
+  later.observations[4]=structuredClone(first);
+  for(const k of [1,5])later.observations[k].data.head_slot=String(Math.floor((at-stamp(0))/12));
+  for(const k of Object.keys(state.data))state.data[k]={root:point.root,epoch:String(point.slot/32)};
+  const policy={...v.groups,schema:'caw/sepolia/terminal-control/1',terminal:[id('4')]};
+  const inputs=sources(v);inputs[4]=encode(policy);
+  const bytes=encode(later);
+  return {later,point,policy,inputs,extra:[pin(bytes),bytes]};
+}
+
+test('an outside ending checkpoint is mandatory when its independent control inventory is selected',()=>{
+  const v=sample(),{point,inputs,extra,policy,later}=external(v);
+  const r=outsideTip(inputs,extra,v.now);
+  assert.deepEqual(r.terminal,{...r.first,...point});
+  bindOutside(r.terminal,v.packets);
+  assert.throws(()=>beforeArchive(inputs,v.now));
+  assert.throws(()=>outsideTip(sources(v),extra,v.now));
+  assert.throws(()=>outsideTip(inputs,extra.slice(1),v.now));
+  for(const terminal of [[],policy.earlier,policy.fresh,policy.excluded,[id('4'),id('4')]]){
+    assert.throws(()=>outsideTip([...inputs.slice(0,4),encode({...policy,terminal})],extra,v.now));
+  }
+  assert.throws(()=>outsideTip(inputs,[inputs[0],extra[1]],v.now));
+  const shared=encode({...later,salt:v.a.salt});
+  assert.throws(()=>outsideTip(inputs,[pin(shared),shared],v.now));
+  const stale=encode({...v.a,salt:id('c')});
+  assert.throws(()=>outsideTip(inputs,[pin(stale),stale],v.now));
+});
+
+test('freeze both epoch and root and check both routes even if a service reports a different newest epoch',()=>{
+  const v=sample(),{point}=external(v);
+  bindOutside(point,v.packets);
+  for(const i of [0,1]){
+    for(const edit of [
+      p=>p.began=point.observedAt+30,
+      p=>p.update.data.finality_branch[0]='0x'+id('0'),
+      p=>p.update.data.finality_branch[0]=p.update.data.finality_branch[0].slice(0,-1)+'1',
+      p=>p.update.data.finalized_header.beacon.slot=String(point.slot-32),
+      p=>p.tip.data.header.beacon.body_root='0x'+id('1')
+    ]){
+      const changed=structuredClone(v.packets);edit(changed[i]);
+      assert.throws(()=>bindOutside(point,changed));
+    }
+  }
+  assert.throws(()=>bindOutside({...point,root:'0x'+id('8')},v.packets));
+  assert.throws(()=>bindOutside({...point,slot:point.slot+32},v.packets));
+  assert.throws(()=>bindOutside(point,[v.packets[0]]));
+});
 
 test('native observations derive the two expected notes without reading the proposed history',()=>{
   const v=sample();
@@ -223,6 +283,32 @@ test('owner-only offline check separates preflight and verified history without 
     }finally{fds.forEach(fd=>closeSync(fd))}
   }
   try{
+    const {inputs,extra,later}=external(v);
+    const strict=[...inputs,...input.slice(5),...extra].map((buf,i)=>{
+      const path=join(base.path,'strict'+i);writeFileSync(path,buf,{mode:0o600});return path;
+    });
+    const mode=['outside-tip'];
+    attempt({paths:strict,mode,expected:'History agrees with the earlier and later headers and execution view. Original saves, origin and custody remain unconfirmed.\n'});
+    attempt({paths:strict});
+    attempt({paths:strict.slice(0,-1),mode});
+    attempt({paths:strict,mode,edit:9});
+    attempt({paths:[...strict.slice(0,-1),strict[1]],mode});
+    attempt({paths:strict,mode,when:stamp(slot)+1785});
+    // A replacement control can invent a self-consistent second header,
+    // including both observations and its own receipt. Neither signed
+    // history commits to it. No replacement may be written to disk by CLI.
+    const end=later.observations;
+    end[2].data.header.message.body_root='0x'+id('7');
+    end[2].data.root=tree(end[2].data.header.message);
+    end[4]=structuredClone(end[2]);
+    for(const c of Object.values(end[3].data))c.root=end[2].data.root;
+    const replacement=encode(later),amended=[pin(replacement),replacement];
+    const forged=outsideTip(inputs,amended,v.now);
+    assert.throws(()=>bindOutside(forged.terminal,v.packets),/different finalized header/);
+    const badTip=amended.map((b,i)=>{
+      const path=join(base.path,'conflict'+i);writeFileSync(path,b,{mode:0o600});return path;
+    });
+    attempt({paths:[...strict.slice(0,-2),...badTip],mode});
     attempt({paths:files.slice(0,5),mode:['observations'],
       expected:'Input bytes agree. Original saves unconfirmed. No history read or origin established.\n'});
     attempt({expected:'History agrees with both input files. Original saves, origin and custody remain unconfirmed.\n'});
@@ -288,6 +374,8 @@ test('Geth independently reconstructs both native identifiers with the two claim
     return raw;
   });
   const [first,second,third,fourth]=readNative(b,e);
+  assert.throws(()=>readNative(b,e,true),refusedByNative);
+  assert.throws(()=>readNative(b.slice(0,1),[],true),refusedByNative);
   assert.deepEqual(first,second);assert.deepEqual(third,fourth);
   assert.equal(first.hash,v.a.observations[2].data.root);
   assert.equal(third.hash,v.packets[0].execution.hash);

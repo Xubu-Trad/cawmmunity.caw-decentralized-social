@@ -64,6 +64,8 @@ func main() {
 	require(reader.Decode(&data) == nil && reader.Decode(new(any)) == io.EOF)
 	// A single public header is useful only for the standalone old-root check.
 	one := len(data.Beacon) == 1 && len(data.Execution) == 0
+	terminal := len(os.Args) == 2 && os.Args[1] == "--terminal"
+	require(len(os.Args) == 1 || terminal && !one)
 	require(one || len(data.Beacon) == 2 && len(data.Execution) == 2)
 	var rows []summary
 	for _, h := range data.Beacon {
@@ -76,6 +78,10 @@ func main() {
 	if !one {
 		require(rows[0] == rows[1] && rows[2] == rows[3])
 		target := rows[0].Slot + 64
+		if terminal {
+			// This independent observation is at the end of the span.
+			target = rows[0].Slot
+		}
 		require(target == rows[2].Slot+1 || target == rows[2].Slot+2)
 		require(target/8192 == rows[0].Slot/8192)
 	}
