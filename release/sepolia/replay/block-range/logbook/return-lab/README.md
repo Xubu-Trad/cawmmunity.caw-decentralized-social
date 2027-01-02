@@ -1,5 +1,7 @@
 # Check a recovery on your own time
 
+**Priority 1 · Independent funded recovery is on hold / not yet independently witnessed.** [Start with one fictional name](ONE-NAME.md) to see what each transfer carried. No schedule, files or public response needed.
+
 You can help [without joining the live rehearsal](../role-report/README.md). Can two folders still open the same history after the local source stops? Can you tell which folder lost a proof?
 
 Use a reviewed, disposable copy of this revision. All records and reference values here are invented. **Keep real archives, names, private delivery routes, keys and witness files away from this check.** No chain, account, wallet, deposit, package installation or meeting is needed. Stop if the tools or isolation are unavailable.
