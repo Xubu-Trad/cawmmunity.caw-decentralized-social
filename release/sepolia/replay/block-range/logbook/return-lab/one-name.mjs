@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {pathToFileURL} from 'node:url';
-import {bytes} from '../range-reader.mjs';
+import {bytes,limits} from '../range-reader.mjs';
+import {rangeAtStops} from '../recover.mjs';
 import {timeline} from './account-timeline.mjs';
 
 export const pins=Object.freeze({
@@ -28,9 +29,43 @@ export function unpack(raw){
 }
 const name=()=>'mist';
 export const hold='Priority 1: independent recovery on hold / not yet independently witnessed.';
+// The five storage comparisons do not bracket block 15 on their own.
+// Re-read the pinned receipts between the two edges. Do not infer one
+// action from the difference in total balances across several blocks.
+function attribution(input,points,payment){
+  const {origin,roles,last}=JSON.parse(input.card);
+  const settings=limits(String(last[0]),origin.slice(2),roles);
+  const {views}=rangeAtStops(input.ordinary.slice(1,4),
+    {...settings,tip:'0x'+last[1]},[12,13,14,15,17]);
+  const at=(height,id)=>views.get(height).records.get(id);
+  const name=payment.recipient,payer=payment.actor;
+  assert.notEqual(name,payer);
+  for(const p of points.filter(p=>views.has(p.height))){
+    const r=at(p.height,name);
+    assert.deepEqual([r.owner,r.Epoch,r.Credit,r.Stake,r.Direct,r.Rewards,r.Pending],
+      [p.owner,p.epoch,p.credit,p.stake,p.direct,p.rewards,p.pending]);
+  }
+  const delta=(key,id)=>BigInt(at(15,id)[key])-BigInt(at(14,id)[key]);
+  const direct=delta('Direct',name),rewards=delta('Rewards',name);
+  const credit=delta('Credit',name),charge=BigInt(payment.charge);
+  assert.equal(payment.height,15);
+  assert.equal(views.get(15).receipts-views.get(14).receipts,1);
+  assert.equal(views.get(15).applied-views.get(14).applied,1);
+  assert.equal(direct,BigInt(payment.direct));
+  assert.equal(rewards,BigInt(payment.pool));
+  assert.equal(delta('Pending',name),rewards);
+  assert.equal(delta('Rewards',payer),0n);
+  assert.equal(delta('Credit',payer),-charge);
+  assert.equal(credit,direct+rewards);
+  assert.equal(credit,charge);
+  assert.equal(delta('Stake',name),0n);
+  assert.equal(delta('Stake',payer),0n);
+  return {before:at(14,name).Credit,after:at(15,name).Credit,credit,rewards};
+}
 export function lesson(){
   const raw=sample();
-  const story=timeline(unpack(raw),pins,name);
+  const input=unpack(raw);
+  const story=timeline(input,pins,name);
   const {scope:s,current,handoffs,points,actions,posts}=story;
   assert.deepEqual([s.through,s.names,s.receipts,s.posts],[17,2,24,3]);
   assert.deepEqual(s.heights,[11,12,15,16,17]);
@@ -43,6 +78,7 @@ export function lesson(){
   assert.equal(payment.recipientNow,current.owner);
   assert.equal(new Set([payment.writer,payment.recipientAtAction,current.owner]).size,3);
   assert.ok(payment.creditedToSelection);
+  const effect=attribution(input,points,payment);
   const gap=unpack(raw);
   gap.proofs.delete(12);
   assert.throws(()=>timeline(gap,pins,name),{message:'wrong supplement size'});
@@ -63,6 +99,10 @@ export function lesson(){
     'Block 15 reCAW of post at 8: written in period '+payment.writerPeriod+
       ', name credited in period '+payment.recipientEpoch+', now held in period '+current.epoch+'.',
     'Charge '+units(payment.charge)+' = '+units(payment.direct)+' to name + '+units(payment.pool)+' to pool.',
+    'Here all '+units(effect.rewards)+' from the pool also accrue to that name as rewards.',
+    'Receipt replay, blocks 14 -> 15: credit '+units(effect.before)+' -> '+units(effect.after)+' (+'+units(effect.credit)+
+      ' total). This is one fictional action, not profit or proof of withdrawal.',
+    'A matching display cannot identify a holder or authenticate a history.',
     'Missing proof and wrong outside reference both stopped. Original save unconfirmed.',
     'END / FICTIONAL CHECK ONLY / ON HOLD'
   ].join('\n')+'\n';

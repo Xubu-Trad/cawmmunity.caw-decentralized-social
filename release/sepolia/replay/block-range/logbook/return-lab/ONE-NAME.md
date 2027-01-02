@@ -12,7 +12,22 @@ node --permission --allow-fs-read=. release/sepolia/replay/block-range/logbook/r
 
 Read the five rows as snapshots of the same fictional username. Compare blocks 11 → 12 and 15 → 16. The holder changes each time. Credit, stake, cumulative direct income, cumulative staking rewards and pending rewards travel unchanged across each transfer. An action in between can change them. At block 17 the name has 75,900 test units of credit **including** 8,000 pending, plus 100 staked. Never add the two earnings counters to credit.
 
-The first holder wrote the post at 8. The second held the name when a reCAW at 15 credited the name with 2,000 of a 4,000 test charge. The remaining 2,000 went to the pool. The third holds the name at the end. Authorship stays with the writer. This illustrates one open fee interpretation.
+The first holder wrote the post at block 8. The second held the name when someone else reCAWed it at block 15. The third holds it now. The writer stays the same.
+
+### Who got the 4,000?
+
+The reCAW cost the other name 4,000 test units. It sent 2,000 directly to the selected name and 2,000 to the pool. **In this example only**, all 2,000 from the pool also accrued to the selected name as pending stake rewards. Its credit went up by **4,000 in total**. Do not add the pending amount again.
+
+| Block | What changed for the selected name | Credit after the block |
+|---|---|---:|
+| 12 | First transfer | 51,900 |
+| 13 | Deposit 2,500 and pay 5,000 for a post | 49,400 |
+| 14 | Withdraw 7,500 | 41,900 |
+| 15 | Receive 2,000 directly and 2,000 in rewards | 45,900 |
+
+Blocks 13 and 14 come from replaying receipts. The five storage checks do not include those two heights. From block 12 to 15 the net change was **−6,000**. Only the last step was **+4,000**. The stakes stayed in place for that step. This says nothing about personal profit, who signed or whether anyone could withdraw real funds. The fee rule remains open.
+
+Two different holders can produce the same table. A fictional replacement history matched its own replacement references and showed the same numbers with a different final holder. Keeping even one of the earlier three references stopped that replacement. Never use this display as an identity check or take fresh references from the archive you are checking.
 
 Require exit zero **and** the final line `END / FICTIONAL CHECK ONLY / ON HOLD` in the same run. A missing proof and a different reference must both be refused. An error, unexpected output or interruption is incomplete. Keep the first failure, even after a retry. Save completion cannot be inferred later from a set of files.
 

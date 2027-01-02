@@ -1,6 +1,29 @@
 # Can a holder rebuild the Journal offline?
 
+**Priority 1 · Independent recovery is on hold / not yet independently witnessed.**
+
 **One operator, two local archive copies, no meeting or new instructions.** The [common notice](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) still applies. Both source and observer are invented here. This developer test never consumes a volunteer archive, a live endpoint or a private operator report. It does not establish independent custody.
+
+## 2 January 2027 UTC · Two distinct questions
+
+[R-06](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8300445187) reproduced the **fictional** 32-file lesson at `05a6e411` and its five tests. The reviewer distinguished a personal reading of Japanese from supplementary AI-assisted comparison of English. The browser observations have setup and isolation limits explained in the review. This is useful independent feedback about software. It provides no pre-outage custody or witnessed recovery.
+
+* **Does the file match?** The page compares the selected practice file with the fixed length and SHA-256 on the page. The displayed name of the file is irrelevant. A complete copy can remain after an interruption.
+* **Did saving finish?** The only relevant terminal is the one that ran `save-example.mjs` to create that file. The same run must have produced both the exact message below and exit status zero. If you just received a file, this remains unknown. Keep it unopened. Do not ask anyone to send a log.
+* **Does matching output establish ownership?** No. Two fictional histories with different final holders show the same amounts. Replacing both a history and its references can make the new pair agree. The original references continue to reject that replacement. [The fee walkthrough](ONE-NAME.md#who-got-the-4000) separates the direct payment, the pool allocation and the net change in credit.
+
+### Local recheck of the wording and the receipt breakdown
+
+**Priority 1 · Independent recovery is on hold / not yet independently witnessed.** One operator used only the published fictional records. The input and the 32-file list are unchanged. No collection, booking, delivery, restart or cutoff is scheduled.
+
+| Check | Result in this revision |
+|---|---|
+| Node 24.20.0, offline 32-file copy | Expected last line and exit zero. All 32 file hashes unchanged. The example still ran with no supplied name. |
+| Full checkout, one-name tests and reader | 5/5 and 37/37. A changed final holder produced the same five rows of amounts using substituted references. Retaining any one of the three old references stopped the substitution. |
+| Normal and interrupted command runs | Same local answer. The resumed copy reused six proof groups. Neither source received the name. Neither run demonstrates a physical outage. |
+| Browser exercise in English and Japanese | Edge 159 and Firefox 146 used file mode. WebKit 26 used the local intercepted route. Each checked 390×664, 390×844, 820×1180, 1440×900, 320×720 and 844×390. No additional page requests, script errors or dialogs were observed. |
+
+The browser input was the 57,308-byte practice page rendered from the fixed records and checked against the published digest. This run did **not** observe the original save. A restricted Edge launch stopped before opening the page. The standalone rerun completed. These checks cover wording, result visibility, totals, empty files, altered bytes, read failure, reset and language changes. They are not a human translation sign-off, physical device trial, browser isolation audit or power-loss test. The earlier file handoff procedure and frozen reader remain unchanged.
 
 ## 29 December 2026 UTC · Can the person actually read the result?
 
@@ -63,7 +86,7 @@ Use an unprivileged account with a private local home. Keep release keys, actual
 1. Keep the original inputs. Only use this exercise with the **public fictional example**. The main [hold](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) stays in effect.
 2. Watch the save finish. Require both exit zero and **SAVED AND REOPENED**. If the command was interrupted, failed or nobody saw it finish, disregard the result. A complete file cannot tell you the exit status of an earlier process. A fresh run in a new empty directory can establish a new result.
 3. From a separately checked copy of this revision, open [check-example.html](check-example.html) locally. Choose the fictional `read.html` saved below. 日本語 switches the instructions to draft Japanese. The checker reads bytes locally, never runs the selected file and offers no upload. If the browser cannot check the digest, stop.
-4. **Contents match the example** and **Original save unconfirmed** appear together. Use the same run's exit status (0) and exact terminal message, `SAVED AND REOPENED. The fictional Journal matches. No independent recovery claim.` A matching copy alone cannot confirm the save. If either observation is missing, leave that file unopened, keep that run unconfirmed and repeat only the fictional test in a fresh empty directory. A new result cannot certify a past run. Check the displayed 75,900 available, 100 staked, two posts and two transfers. The checker cannot tell whether someone actually ran the exercise, whether the source was trustworthy or who held the records. Do not use a checker and a digest supplied solely by the same untrusted archive.
+4. **Contents match** and **Save of this file unconfirmed** appear together. Use the same run's exit status (0) and exact terminal message, `SAVED AND REOPENED. The fictional Journal matches. No independent recovery claim.` A matching copy alone cannot confirm the save. If either observation is missing, leave that file unopened, keep that run unconfirmed and repeat only the fictional test in a fresh empty directory. A new result cannot certify a past run. Check the displayed 75,900 available, 100 staked, two posts and two transfers. The checker cannot tell whether someone actually ran the exercise, whether the source was trustworthy or who held the records. Do not use a checker and a digest supplied solely by the same untrusted archive.
 
 Expected length is 57,308 bytes. The SHA-256 digest is `c1fa441fa29373e51477f590bd64e13d84ed5e8311e2efae39a9eeb804aee65b`.
 

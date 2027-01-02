@@ -53,7 +53,11 @@ test('never ask for the spelling if a file, proof or retained reference is missi
 test('a coherent replacement passes its own invented pins and fails all three earlier pins separately',()=>{
   const other=unpack(invented('b'));
   const own={outside:bytes(other.card),original:bytes(other.original),inventory:bytes(other.inventory)};
-  assert.notEqual(timeline(other,own,name).current.owner,timeline(open(),pins,name).current.owner);
+  const second=timeline(other,own,name),first=timeline(open(),pins,name);
+  assert.notEqual(second.current.owner,first.current.owner);
+  const amounts=r=>r.points.map(({height,epoch,credit,stake,direct,rewards,pending})=>
+    [height,epoch,credit,stake,direct,rewards,pending]);
+  assert.deepEqual(amounts(first),amounts(second));
   for(const key of Object.keys(pins)){
     const refs={...own,[key]:pins[key]};
     assert.throws(()=>timeline(other,refs,name));
@@ -61,6 +65,9 @@ test('a coherent replacement passes its own invented pins and fails all three ea
 });
 test('report exposes no address, selector or post text and keeps the hold explicit',()=>{
   const text=lesson();
+  assert.match(text,/Here all 2000 from the pool also accrue to that name as rewards/);
+  assert.ok(text.includes('blocks 14 -> 15: credit 41900 -> 45900 (+4000 total)'));
+  assert.match(text,/matching display cannot identify a holder/);
   assert.ok(text.startsWith(hold));
   assert.match(text,/END \/ FICTIONAL CHECK ONLY \/ ON HOLD\n$/);
   assert.doesNotMatch(text,/0x|mist|fern|lantern|[a-f0-9]{40}/i);

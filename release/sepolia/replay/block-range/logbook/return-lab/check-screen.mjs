@@ -52,25 +52,35 @@ try{
         assert.equal(await loc('totals').isVisible(),matched);
         if(kind!=='idle'){
           const japanese=await p.locator('html').getAttribute('lang')==='ja';
-          const heading={match:['Contents match the example','内容は見本と一致しています'],mismatch:['Contents differ','内容が見本と異なります'],error:['Unable to check contents','照合できませんでした']}[kind];
+          const heading={match:['Contents match','内容が一致しました'],mismatch:['Contents differ','内容が一致しませんでした'],error:['Unable to check contents','照合できませんでした']}[kind];
           assert.equal(await loc('signal-title').textContent(),heading[Number(japanese)]);
           const result=loc('result');
           assert.equal(await result.getAttribute('role'),'status');
           assert.equal(await result.getAttribute('aria-live'),'polite');
           assert.equal(await result.getAttribute('aria-atomic'),'true');
           const warning=result.locator('#completion');
-          assert.equal(await warning.textContent(),japanese?'元の保存処理の完了は未確認です':'Original save unconfirmed');
+          assert.equal(await warning.textContent(),japanese?'このファイルの保存が完了したかは未確認です':'Save of this file unconfirmed');
           assert(await warning.isVisible());
           if(justShown)assert(await result.evaluate(el=>{
             const box=el.getBoundingClientRect();
             return box.top>=-1&&box.bottom<=innerHeight+1&&box.left>=0&&box.right<=innerWidth+1
           }),'result including next action should be visible immediately at '+width+'x'+height);
-          if(!matched)assert.match(await loc('message').innerText(),japanese?/開かずに保管/:/unopened/);
+          const message=await loc('message').innerText();
+          if(!matched)assert.match(message,japanese?/開かずに保管/:/unopened/);
+          if(kind==='mismatch'){
+            assert.match(message,japanese?/復元には使わない/:/Do not use it for recovery/);
+            assert.match(message,japanese?/ファイル名や保存場所/:/file name and folder/);
+          }
+          if(matched)assert.match(message,japanese?/内容だけ/:/contents only/);
         }else assert.equal(await loc('completion').isVisible(),false);
         const totals=await p.locator('#totals dd').allTextContents();
         assert.deepEqual(totals,matched?['75,900','100','2','2']:['','','','']);
         const text=await p.locator('body').innerText();
         assert(!text.includes('synthetic-input')&&!text.includes('window.parent.executed'));
+        const ja=await p.locator('html').getAttribute('lang')==='ja';
+        assert.doesNotMatch(text,/サンプル|見本|元の保存処理|original save|sample file/i);
+        assert.equal(await loc('choose').innerText(),ja?'練習用ファイルを選ぶ':'Choose practice file');
+        assert.match(text,ja?/保留中/:/on hold/);
         assert.equal(await loc('sample').inputValue(),'');
         assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&
           !window.executed&&!document.querySelector('iframe,object,embed,img,a,form')));
