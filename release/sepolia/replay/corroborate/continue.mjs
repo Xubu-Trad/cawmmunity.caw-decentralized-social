@@ -81,7 +81,13 @@ export function reading(result,at){
 // this traversal, before the last segment, never from a saved report.
 export function resume(argv){return replay(argv,false)}
 export function successive(argv){return replay(argv,true)}
-async function replay(argv,pair){
+// A later catch-up can only extend a freshly verified full prefix. Its
+// private context never comes from a summary of an earlier run.
+export function checkedPrefix(argv){
+  assert(argv[0]==='verify','historical prefix required');
+  return replay(argv,false,true);
+}
+async function replay(argv,pair,contextOnly=false){
   const {base,steps,history,mode,total,previous}=parse(argv);
   if(pair)assert(total>=9&&mode!=='--online','two retained steps');
   const context=await pairedContext(base);
@@ -139,6 +145,7 @@ async function replay(argv,pair){
       last=current;
       lastPath=folder;
     }
+    if(contextOnly)return {report:result(),last,lastPath,original};
     return pair?[prefix,result()]:result();
   }finally{work.remove()}
 }

@@ -1,0 +1,252 @@
+{
+  "schema": "caw/sepolia/crossing/1",
+  "network": 11155111,
+  "scope": "TIMELY_RELATIVE_CHECK_ONLY",
+  "checkedAt": 1798373680,
+  "latestUseExclusive": 1798374489,
+  "deadlineMargin": 809,
+  "announcementMarginToFinalizedSlot": 264,
+  "priorStateRoot": "0x4be98bc6bb334826822f2cc4705cf3a49cc2dd036a1b074ad17cd84b247106c3",
+  "priorVotes": 487,
+  "retained": {
+    "schema": "caw/sepolia/outside-return/1",
+    "scope": "TIMELY_RELATIVE_CHECK_ONLY",
+    "network": 11155111,
+    "uncertaintySeconds": 15,
+    "previous": {
+      "slot": 11884544,
+      "root": "0x684809ea414c5c50f04693b4fa24e8e4b32838a7e5f63bf3a7bc855f7aef3b0f",
+      "hash": "0xb9630558733517a0c4516ee5f511dc1009b51e2a5ba12eb8965ee07b3ab4b325",
+      "height": 12421117
+    },
+    "first": {
+      "root": "0x29d7616346016e2e85a9155d369322fdbe948add94c2f3fec0691173a2e90c5f",
+      "slot": 11886496,
+      "signature": 11886561,
+      "ageAtCapture": 818,
+      "participants": 487,
+      "height": 12422933,
+      "hash": "0x98a6bf6cef393c28112318dc969ed9ac13b8244037feb2cfd20b16d982f92ed0",
+      "stateRoot": "0x467aedd695484c380c310b120d05cc8fcc3ef2e792136cb608ad60fa50691c84"
+    },
+    "later": {
+      "root": "0x3df26074b531ee86c51669061b09acb2615fa4dee082bf504eccf4630f30eee6",
+      "slot": 11886592,
+      "signature": 11886657,
+      "ageAtCapture": 867,
+      "participants": 485,
+      "height": 12423025,
+      "hash": "0x44b1379bbcb05dab0386044362592fd38c00bd4e429690de1c887ce23778142a",
+      "stateRoot": "0xab74635f613393f3cead76681bf9078119e70b9af2f9c7fd8be2dcad9a340963"
+    },
+    "firstDigest": "2e02dc51d410d23c1de0f86f853153968c564ccce1c0d086df963fe8d6db1a18",
+    "firstEnded": 1798372370,
+    "announcement": 1798372425,
+    "laterBegan": 1798373567,
+    "laterEnded": 1798373571,
+    "secondsBeforeNextSignature": 1044,
+    "latestUseExclusive": 1798374489,
+    "checkedAt": 1798373653,
+    "rotations": [
+      {
+        "from": 1450,
+        "to": 1451,
+        "signatureSlot": 11878467,
+        "participants": 487,
+        "finalizedSlot": 11878400,
+        "finalizedRoot": "0xa19bbdd9a2918b8143dc2271ddff91a79bd304cc06588bf98385c01160a51cb7"
+      }
+    ],
+    "reusedProvedPeriodStart": {
+      "slot": 11878400,
+      "root": "0xa19bbdd9a2918b8143dc2271ddff91a79bd304cc06588bf98385c01160a51cb7",
+      "execution": 12415308,
+      "executionHash": "0x6629e96ac605c59c60fe875765be349aef448c3553fd12de18f9edb5b3880b33",
+      "rotation": {
+        "from": 1450,
+        "to": 1451,
+        "signatureSlot": 11878467,
+        "participants": 487,
+        "finalizedSlot": 11878400,
+        "finalizedRoot": "0xa19bbdd9a2918b8143dc2271ddff91a79bd304cc06588bf98385c01160a51cb7"
+      },
+      "bothHistoryContractsChecked": true
+    },
+    "reopenedAgainstPriorAndFirst": false,
+    "historyContractsVerifiedAtBothStops": true,
+    "additionalIndependentConfirmations": 0,
+    "initialTrustEstablished": false,
+    "independentCustody": false,
+    "timestampAuthenticated": false,
+    "offlineProofOfTLS": false,
+    "releaseEnabled": false
+  },
+  "downloads": {
+    "schema": "caw/sepolia/public-committee-comparison/1",
+    "network": 11155111,
+    "scope": "TIMELY_RELATIVE_CHECK_ONLY",
+    "outside": {
+      "error": 15,
+      "first": 11840320,
+      "firstRoot": "0x199adaecfb34c93cdb2dd1be2f07166cdc7e1395be0b7df13a13212ea57a4ca1",
+      "second": 11840384,
+      "secondRoot": "0x64272bad7a53d0f4c8389cd60d1b95e52341de9f1fe4ca8b888b4f648bff5305",
+      "blockHash": "0x6c132d9c5f347e911df11205c9f128a7b7db2f872ec0f878d4ee5e27fe82e7b7",
+      "known": 1797824934,
+      "target": 11886592,
+      "targetRoot": "0x3df26074b531ee86c51669061b09acb2615fa4dee082bf504eccf4630f30eee6",
+      "seen": 1798373524,
+      "count": 6,
+      "until": 1798374489
+    },
+    "olderAgeAtPublication": 7494,
+    "targetAgeAtSelection": 820,
+    "method": "period",
+    "selection": "0daac46bc085612a2a7865f056e59ec3b12c66f8f3437fb60045fe45d8242ba8",
+    "corroboratedNext": "0x4b6a0b5fa1f2e014423fb17114a1e8c71bc323b22945e70314dc8c392b529eac",
+    "earlierRoster": "0x31f3edf4e7bec99fb53a81cc4b2c9d039de1caac4b5de15d732046ce230bd6bb",
+    "agreedRotations": [
+      {
+        "from": 1445,
+        "to": 1446,
+        "finalizedSlot": 11837440,
+        "finalizedRoot": "0x3cb04f02fea95b78d639290adef4cac0e648447d436b0b030286aff6714d864a",
+        "nextRoot": "0x12885db0b83755b738ce945800ced0acd9f82ecbcebba4b67f879f57030fa653"
+      },
+      {
+        "from": 1446,
+        "to": 1447,
+        "finalizedSlot": 11845632,
+        "finalizedRoot": "0x4e16b15bb3edb9ac4efb92a9c2de9e863358d890adc5ba08eff627f1c07714e0",
+        "nextRoot": "0x5a98a51f55d28f9819b28a0f117a9bf2023c586482fa916bc739256e8e2845f8"
+      },
+      {
+        "from": 1447,
+        "to": 1448,
+        "finalizedSlot": 11854400,
+        "finalizedRoot": "0xfd65da14c96a20f3f94aba254d180160d4f99f6bf91882a5c6b1c095c16edc28",
+        "nextRoot": "0xae35e5f16907b8742e97552ff832275354785b581e99f7181f177a0cc47e48cb"
+      },
+      {
+        "from": 1448,
+        "to": 1449,
+        "finalizedSlot": 11862016,
+        "finalizedRoot": "0x23978475fc67e5d89d479366fc350dbd4bbb268ba268b35bf3d5a41bd19803d5",
+        "nextRoot": "0xd5570cecac7d6d442072aabd0f4d070eaee5cb5c694616421ba889e0bf7d7724"
+      },
+      {
+        "from": 1449,
+        "to": 1450,
+        "finalizedSlot": 11870208,
+        "finalizedRoot": "0xdef9e519e13e1d8f33de32fbf2bff4b5da0e6accc018bda448c42ed8928c8ad0",
+        "nextRoot": "0x6632bf1f54e17da2adf9ba31dce8691475d982e07ae53c619f1b38bb6dc391c0"
+      },
+      {
+        "from": 1450,
+        "to": 1451,
+        "finalizedSlot": 11878400,
+        "finalizedRoot": "0xa19bbdd9a2918b8143dc2271ddff91a79bd304cc06588bf98385c01160a51cb7",
+        "nextRoot": "0x278f14f27687394a90dd154649b374074937afde138d8fb59da3aedffa39661d"
+      }
+    ],
+    "end": {
+      "slot": 11886592,
+      "root": "0x3df26074b531ee86c51669061b09acb2615fa4dee082bf504eccf4630f30eee6",
+      "height": 12423025,
+      "hash": "0x44b1379bbcb05dab0386044362592fd38c00bd4e429690de1c887ce23778142a",
+      "stateRoot": "0xab74635f613393f3cead76681bf9078119e70b9af2f9c7fd8be2dcad9a340963"
+    },
+    "observations": [
+      {
+        "route": "publicnode",
+        "digest": "1b818bf13a47412ff5e7d7a664b120b6b4276c03f342073fc12c0e62623156aa",
+        "began": 1798373567,
+        "observed": 1798373568,
+        "end": 1798373568,
+        "age": 864,
+        "signature": 11886657,
+        "voters": 485,
+        "signatureMargin": 69,
+        "updates": [
+          [
+            11837505,
+            485
+          ],
+          [
+            11845697,
+            478
+          ],
+          [
+            11854466,
+            478
+          ],
+          [
+            11862085,
+            480
+          ],
+          [
+            11870273,
+            481
+          ],
+          [
+            11878467,
+            487
+          ]
+        ]
+      },
+      {
+        "route": "lodestar",
+        "digest": "70e9fe459c8f03a67d86b4b522e87f5340ccc406ffafa7e8790344bce62cff41",
+        "began": 1798373567,
+        "observed": 1798373568,
+        "end": 1798373570,
+        "age": 866,
+        "signature": 11886657,
+        "voters": 485,
+        "signatureMargin": 69,
+        "updates": [
+          [
+            11837505,
+            485
+          ],
+          [
+            11845697,
+            478
+          ],
+          [
+            11854466,
+            478
+          ],
+          [
+            11862085,
+            480
+          ],
+          [
+            11870273,
+            481
+          ],
+          [
+            11878467,
+            487
+          ]
+        ]
+      }
+    ],
+    "checkedAt": 1798373680,
+    "priorBuilderPacketsRequired": 0,
+    "provesContinuousBlockHistory": false,
+    "sourceIndependenceEstablished": false,
+    "initialTrustEstablished": false,
+    "timestampAuthenticated": false,
+    "offlineProofOfTLS": false,
+    "independentCustody": false,
+    "releaseEnabled": false
+  },
+  "additionalIndependentConfirmations": 0,
+  "sourceIndependenceEstablished": false,
+  "initialTrustEstablished": false,
+  "timestampAuthenticated": false,
+  "independentCustody": false,
+  "provesContinuousBlockHistory": false,
+  "releaseEnabled": false
+}

@@ -1,0 +1,132 @@
+{
+  "schema": "caw/sepolia/reopened-after-gap/1",
+  "network": 11155111,
+  "scope": "HISTORICAL_ONLY",
+  "previous": 13,
+  "start": "308957ede7013e982fcc720c02e46ebf51e36cdeae8a34ef3e1fb1fca5040741",
+  "intermediate": {
+    "pin": "dfac365c617c4b3e6ae7d397a3373bb9db71d6da30a93d4db3137af49cc9c54d",
+    "slot": 11875552,
+    "observedAt": 1798241087,
+    "signedSlot": 11875552,
+    "root": "0x71b731e4f345018e47ff52dea5c2a41b6dbc65ed911a9ed066517e897eee0733",
+    "participants": 481,
+    "signatureSlot": 11875617,
+    "execution": 12412659,
+    "route": [
+      12412659,
+      12404468,
+      12396277,
+      12388086,
+      12382889
+    ],
+    "rotations": 4,
+    "fromGeth": 347
+  },
+  "checked": [
+    {
+      "pin": "25c9961c85753a58d4c8d7c46c01d019ef48712d2e66123a66d178de68baf8a8",
+      "slot": 11875648,
+      "observedAt": 1798242173,
+      "signedSlot": 11875648,
+      "root": "0x826cc52d34499634dab877d7e778a0f32c691ce4938d631f810f0d84cd26f705",
+      "participants": 481,
+      "signatureSlot": 11875713,
+      "execution": 12412752,
+      "route": [
+        12412752,
+        12412661
+      ],
+      "rotations": 0,
+      "fromGeth": 347,
+      "storage": "5dabce72f1e63277cd3edf050f35a9ad3b36d23f94f4339dc367d541d6da86c7"
+    },
+    {
+      "pin": "3b6457c25fb0e56f1d2f0a0645bb8bf48b3149404bbc37e05e4331eb8810df4e",
+      "slot": 11875744,
+      "observedAt": 1798243525,
+      "signedSlot": 11875744,
+      "root": "0x5e247c378af4590888e40211f13f3c00fcad14e2feca872dc53c45616161e579",
+      "participants": 481,
+      "signatureSlot": 11875810,
+      "execution": 12412842,
+      "route": [
+        12412842,
+        12412754
+      ],
+      "rotations": 0,
+      "fromGeth": 347,
+      "storage": "dfe9903afd41f6aea7a794d5bc2b877dbca153ea48e10b76237a5fc77be474e0"
+    },
+    {
+      "pin": "c58ff796261e06e405daad490ebab01d14bfac97e2d21126de2dd8aa5b89ba2f",
+      "slot": 11880512,
+      "observedAt": 1798300766,
+      "signedSlot": 11880512,
+      "root": "0x1bb9aba5b91155330479302d3008beb7d0960cdfd00c130c9d73b5858a4fc74c",
+      "participants": 487,
+      "signatureSlot": 11880578,
+      "execution": 12417300,
+      "route": [
+        12417300,
+        12412844
+      ],
+      "rotations": 1,
+      "fromGeth": 348,
+      "storage": "f0ac20507313d68f27ac390ca5cb3a4430ebbe78d07fc4f80c312808d0a3c3cc"
+    },
+    {
+      "pin": "fdafeea9b3e5ae53874ebc9591c01133a781f3c801d5cbdffaa8fb3561be79a9",
+      "slot": 11880544,
+      "observedAt": 1798301077,
+      "signedSlot": 11880544,
+      "root": "0xfe42cd84e74b49c4b98b94f3177506cf3b2dbd075c67aa2d264125ed778b1317",
+      "participants": 487,
+      "signatureSlot": 11880611,
+      "execution": 12417332,
+      "route": [
+        12417332,
+        12417302
+      ],
+      "rotations": 0,
+      "fromGeth": 348,
+      "storage": "7b8e9a4aec7ec9eeb20b57cb4c64e47b480652be6989246542771d64b67e2abb"
+    }
+  ],
+  "checkpoints": 18,
+  "latest": {
+    "schema": "caw/sepolia/two-rings-by-hash/1",
+    "checkpoint": "fdafeea9b3e5ae53874ebc9591c01133a781f3c801d5cbdffaa8fb3561be79a9",
+    "slot": 11880544,
+    "observedAt": 1798301116,
+    "header": "0x97857ec1c0d6eaf4d1b21e51499e752d55f0788c2d45d493ae78f7a9996b7e21",
+    "height": 12417332,
+    "stateRoot": "0x4268a984e5db8e3db4b8681d573b248dd6f338769e2121d559da84eeee7e0b02",
+    "earlierSlot": 11880512,
+    "earlierRoot": "0x1bb9aba5b91155330479302d3008beb7d0960cdfd00c130c9d73b5858a4fc74c",
+    "child": 12417302,
+    "childHash": "0x383a83bebea5ac57f9fd29976c44a8fb4025b30d84a498a2425dad08aada65da",
+    "timestamp": 1798299756,
+    "proofs": 4,
+    "storageWordsPerSource": 3,
+    "providers": [
+      "publicnode",
+      "tenderly"
+    ],
+    "previousStateQueries": 0,
+    "readersAgree": true,
+    "priorCustodyProved": false,
+    "offlineProofOfTLS": false,
+    "initialTrustEstablished": false,
+    "publicTransactions": false,
+    "scope": "HISTORICAL_ONLY",
+    "proofSha256": "7b8e9a4aec7ec9eeb20b57cb4c64e47b480652be6989246542771d64b67e2abb"
+  },
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "distinctOperatorsProved": false,
+  "offlineProofOfTLS": false,
+  "fundedDeployment": false,
+  "signingEnabled": false,
+  "publicTransactions": false
+}

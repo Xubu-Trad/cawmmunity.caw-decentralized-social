@@ -1,0 +1,41 @@
+{
+  "schema": "caw/sepolia/public-window-refusal/1",
+  "chain": 11155111,
+  "scope": "LOCAL_PUBLIC_EXAMPLE_ONLY",
+  "preselectionRevision": "4b34364bfb24ae680c43a5171dd655275e0ef2df",
+  "selectionSha256": "582ac3426d8cf6422da316a1584e0d5bc20be651327bc197bb90920fd27cc702",
+  "markedAt": 1798688226,
+  "outcome": "REFUSED",
+  "reason": "BOTH_GAPS",
+  "observedBeforeExpiry": true,
+  "expiresExclusive": 1798689753,
+  "priorChanges": 7,
+  "additionalCommitteeChangesChecked": 2,
+  "referenceSlot": 11912800,
+  "finalizedSlot": 11912864,
+  "parentSlot": 11912863,
+  "executionBlock": 12446722,
+  "signatureSlot": 11912931,
+  "sameSignature": true,
+  "referenceMatchedOnBoth": true,
+  "missing": {
+    "slot": 11912736,
+    "requiredTimestamp": 1798686444,
+    "storedTimestamp": 1798588152,
+    "olderSlot": 11904545
+  },
+  "digestByFile": {
+    "reference.json": "bec9244e3ee1da713a33512577649986874317ceefc53085cdf36ad22ca31c23",
+    "publicnode.json": "3776b172f41b1ffd5ef2c42d841b57f1bb5a0dcfb5092b90c3bcc7784b054c14",
+    "lodestar.json": "30d3d3414dc988d0d9a517620911ed0a96f5fea3835638ea12f44d591dd75ecf"
+  },
+  "externalConfirmations": 0,
+  "sourceIndependenceEstablished": false,
+  "initialTrustEstablished": false,
+  "timestampAuthenticated": false,
+  "independentCustody": false,
+  "completeBlockHistory": false,
+  "signingEnabled": false,
+  "publicTransactions": false,
+  "releaseEnabled": false
+}

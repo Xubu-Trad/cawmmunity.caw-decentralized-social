@@ -1,0 +1,23 @@
+{
+  "schema": "caw/sepolia/public-observation-stop/1",
+  "scope": "INCOMPLETE",
+  "chain": 11155111,
+  "source": "37f2ec2b568025833800725b5cd4e48ea8facf2d",
+  "selectionCommit": "4a9191c7dc2a13f1160027b7049a08d3b6b615d7",
+  "observedGitReadback": "2026-12-31T22:09:51Z",
+  "attemptDuringUTCMinute": "2026-12-31T22:20Z",
+  "selectedSlot": 11918368,
+  "returnSlot": 11918432,
+  "command": "common-download.mjs held-linked-window",
+  "message": "INCOMPLETE. future or stale response",
+  "exitCode": 2,
+  "savedLaterPackets": 0,
+  "rawRejectedResponseAvailable": false,
+  "exactCause": null,
+  "attempts": 1,
+  "earlierObservationOnly": true,
+  "historyCheckCompleted": false,
+  "externalConfirmations": 0,
+  "externalTrust": false,
+  "releaseEnabled": false
+}

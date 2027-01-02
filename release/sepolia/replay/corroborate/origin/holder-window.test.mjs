@@ -1,3 +1,4 @@
+import {refusedByExecution} from '../reader-failure.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -38,7 +39,7 @@ for(const field of ['root','signedRoot','hash','height']){
     const p={...peer,[field]:field==='height'?peer.height-1:'0x'+'f1'.repeat(32)};
     const copy={...row,holder:hash(encode(p))};
     await assert.rejects(proof(p,copy));
-    assert.throws(()=>withGeth(p,head,copy,point));
+    assert.throws(()=>withGeth(p,head,copy,point),refusedByExecution);
   });
 }
 
@@ -63,7 +64,7 @@ for(const [label,mutate] of [
     const copy=structuredClone(row);
     mutate(copy);
     await assert.rejects(proof(peer,copy));
-    assert.throws(()=>withGeth(peer,head,copy,point));
+    assert.throws(()=>withGeth(peer,head,copy,point),refusedByExecution);
   });
 }
 

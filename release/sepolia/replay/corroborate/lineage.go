@@ -565,6 +565,178 @@ func checkArchive(in heldWindow, advance, local bool) map[string]any {
 	return report
 }
 
+// Check all four EIP-4788 entries from the signed execution state.
+// This is a second reading of the same packet, never an outside observation.
+type epochHistory struct {
+	Signed    pin
+	Tip       light
+	Previous  beaconHeader
+	Execution json.RawMessage
+	Proof     epochProof
+}
+
+type epochProof struct {
+	historyProof
+	Balance *hexutil.Big
+	Nonce   *hexutil.Uint64
+}
+
+type epochRow struct {
+	Slot uint64      `json:"slot"`
+	Root common.Hash `json:"root"`
+}
+
+func (in epochHistory) header() types.Header {
+	need(in.Tip.binding() == in.Signed)
+	tip, parent := in.Signed.Slot, in.Previous
+	need(parent.Slot < tip && tip-parent.Slot <= 2 && parent.Slot >= 353024*32)
+	need(parent.root() == in.Tip.Beacon.Parent && parent.Parent != (common.Hash{}))
+	h := executionHeader(in.Execution, in.Tip.Parent)
+	need(h.Time == sepoliaGenesis+12*parent.Slot)
+	need(h.ParentBeaconRoot != nil && *h.ParentBeaconRoot == parent.Parent)
+
+	return h
+}
+
+func (in epochHistory) check() []epochRow {
+	return in.Proof.rows(in.header(), in.Signed.Slot)
+}
+
+// Paired execution history under a later, already verified finalized hash.
+// Derived from the public block heights. No selected name or receipt input.
+type observedExecution struct {
+	FinalHash common.Hash
+	Final     json.RawMessage
+	Earlier   json.RawMessage
+	Next      json.RawMessage
+	Height    uint64
+	Proof     epochProof
+}
+
+func (in observedExecution) check() []common.Hash {
+	tip := executionHeader(in.Final, in.FinalHash)
+	last, n := tip.Number.Uint64(), in.Height
+	need(n > 0 && n < last && last-n > 1 && last-n <= interval)
+	p := in.Proof
+	stack := p.historyProof.words(tip.Root, blockStore, blockCode, n%interval, (n+1)%interval)
+	var a types.StateAccount
+	need(rlp.DecodeBytes(leaf(tip.Root, blockStore[:], p.AccountProof), &a) == nil)
+	need(p.Nonce != nil && a.Nonce == uint64(*p.Nonce))
+	need(p.Balance != nil && a.Balance != nil && a.Balance.ToBig().Cmp(p.Balance.ToInt()) == 0)
+	earlier := executionHeader(in.Earlier, stack[0])
+	next := executionHeader(in.Next, stack[1])
+	need(earlier.Number.Uint64() == n && next.Number.Uint64() == n+1)
+	need(earlier.Time < next.Time && next.Time < tip.Time && next.ParentHash == stack[0])
+	return stack[:]
+}
+
+// Derive the lookup positions from the execution header alone. This
+// entry point has no field for a beacon root, bootstrap or committee.
+// The caller must already have authenticated a finalized execution hash.
+type executionRows struct {
+	Hash      common.Hash
+	Height    uint64
+	Execution json.RawMessage
+	Proof     epochProof
+}
+
+func (in executionRows) check() []epochRow {
+	need(in.Hash != (common.Hash{}))
+	h := executionHeader(in.Execution, in.Hash)
+	need(h.Number.Uint64() == in.Height)
+	slot := (h.Time - sepoliaGenesis) / 12
+	need(slot >= 353024*32)
+	// Gloas commits to the previous payload. Only the two distances
+	// supported by the signed parent reader can be considered here.
+	tip := (slot/32 + 1) * 32
+	need(tip-slot == 1 || tip-slot == 2)
+	return in.Proof.rows(h, tip)
+}
+
+func (p epochProof) values(h types.Header) map[uint64]common.Hash {
+	need(p.Address == rootsStore && p.CodeHash == rootsCode && len(p.StorageProof) == 8)
+	var account types.StateAccount
+	need(rlp.DecodeBytes(leaf(h.Root, rootsStore[:], p.AccountProof), &account) == nil)
+	need(account.Root == p.StorageHash && bytes.Equal(account.CodeHash, rootsCode[:]))
+	need(p.Nonce != nil && account.Nonce == uint64(*p.Nonce))
+	need(p.Balance != nil && account.Balance != nil && account.Balance.ToBig().Cmp(p.Balance.ToInt()) == 0)
+
+	values := make(map[uint64]common.Hash)
+	for _, item := range p.StorageProof {
+		key := item.Key.Big()
+		need(key.IsUint64() && key.Uint64() < 2*interval)
+		n := key.Uint64()
+		_, duplicate := values[n]
+		need(!duplicate && item.Value != nil)
+		got := wordAt(account.Root, n, item.Proof)
+		need(got.Big().Cmp(item.Value.ToInt()) == 0)
+		values[n] = got
+	}
+
+	return values
+}
+
+func (p epochProof) rows(h types.Header, tip uint64) []epochRow {
+	values := p.values(h)
+	seen := make(map[common.Hash]bool)
+	rows := make([]epochRow, 0, 4)
+	for back := uint64(32); back <= 128; back += 32 {
+		slot := tip - back
+		ts := sepoliaGenesis + 12*(slot+1)
+		i := ts % interval
+		v := values[i].Big()
+		need(v.IsUint64() && v.Uint64() == ts)
+		root := values[i+interval]
+		need(root != (common.Hash{}) && !seen[root])
+		seen[root] = true
+		rows = append(rows, epochRow{slot, root})
+	}
+	return rows
+}
+
+// The public history reader never receives the privately held point.
+// Derive the same 32 lookups from the supplied signed tip on every run.
+// A stale timestamp is a gap. Never return the older value as a match.
+type epochRange struct {
+	First epochHistory
+	Pages []epochProof
+}
+
+type lookup struct {
+	Slot uint64       `json:"slot"`
+	Root *common.Hash `json:"root"`
+}
+
+func (in epochRange) check() []lookup {
+	need(len(in.Pages) == 7)
+	h := in.First.header()
+	tip := in.First.Signed.Slot
+	rows := make([]lookup, 0, 32)
+	seen := make(map[common.Hash]bool)
+	for _, page := range append([]epochProof{in.First.Proof}, in.Pages...) {
+		values := page.values(h)
+		for j := 0; j < 4; j++ {
+			tip -= 32
+			ts := sepoliaGenesis + (tip+1)*12
+			i := ts % interval
+			v, tPresent := values[i]
+			r, rPresent := values[i+interval]
+			need(tPresent && rPresent && r != (common.Hash{}))
+			t := v.Big()
+			need(t.IsUint64() && t.Uint64() >= sepoliaGenesis && t.Uint64() <= ts)
+			need((ts-t.Uint64())%(12*interval) == 0)
+			row := lookup{Slot: tip}
+			if t.Uint64() == ts {
+				need(!seen[r])
+				seen[r] = true
+				row.Root = &r
+			}
+			rows = append(rows, row)
+		}
+	}
+	return rows
+}
+
 func main() {
 	defer func() {
 		if recover() != nil {
@@ -576,10 +748,61 @@ func main() {
 	b, err := io.ReadAll(io.LimitReader(os.Stdin, limit+1))
 	need(err == nil && len(b) <= limit)
 	dec := json.NewDecoder(bytes.NewReader(b))
+	if len(os.Args) == 2 && os.Args[1] == "--epoch-range" {
+		var in epochRange
+		dec.DisallowUnknownFields()
+		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)
+		need(json.NewEncoder(os.Stdout).Encode(in.check()) == nil)
+		return
+	}
+	if len(os.Args) == 2 && os.Args[1] == "--observed-execution" {
+		var in observedExecution
+		dec.DisallowUnknownFields()
+		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)
+		need(json.NewEncoder(os.Stdout).Encode(in.check()) == nil)
+		return
+	}
+	if len(os.Args) == 2 && os.Args[1] == "--execution-parents" {
+		var in executionRows
+		dec.DisallowUnknownFields()
+		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)
+		need(json.NewEncoder(os.Stdout).Encode(in.check()) == nil)
+		return
+	}
+	if len(os.Args) == 2 && os.Args[1] == "--checkpoint-history" {
+		var in epochHistory
+		dec.DisallowUnknownFields()
+		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)
+		need(json.NewEncoder(os.Stdout).Encode(in.check()) == nil)
+		return
+	}
 	if len(os.Args) == 2 && (os.Args[1] == "--advance-local" || os.Args[1] == "--advance-control") {
 		var in heldWindow
 		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)
 		need(json.NewEncoder(os.Stdout).Encode(checkArchive(in, true, os.Args[1] == "--advance-local")) == nil)
+		return
+	}
+	if len(os.Args) == 2 && os.Args[1] == "--linked-execution" {
+		// Use the immediate beacon parent committed by signed finality.
+		// A different elapsed time alone is never permission to skip a slot.
+		var in struct {
+			Signed    pin
+			Tip       light
+			Previous  beaconHeader
+			Execution json.RawMessage
+		}
+		need(dec.Decode(&in) == nil && dec.Decode(new(any)) == io.EOF)
+		need(in.Tip.binding() == in.Signed)
+		tip, p := in.Signed.Slot, in.Previous
+		need(p.Slot < tip && tip-p.Slot <= 2 && p.Slot >= 353024*32)
+		need(p.root() == in.Tip.Beacon.Parent && p.Parent != (common.Hash{}))
+		h := executionHeader(in.Execution, in.Tip.Parent)
+		need(h.Time == sepoliaGenesis+12*p.Slot)
+		need(h.ParentBeaconRoot != nil && *h.ParentBeaconRoot == p.Parent)
+		need(json.NewEncoder(os.Stdout).Encode(map[string]any{
+			"slot": tip, "parent": in.Tip.Parent, "number": h.Number.Uint64(), "stateRoot": h.Root,
+			"previousRoot": p.root(), "previousSlot": p.Slot, "parentOfPrevious": p.Parent,
+		}) == nil)
 		return
 	}
 	if len(os.Args) == 2 && os.Args[1] == "--signed-execution" {

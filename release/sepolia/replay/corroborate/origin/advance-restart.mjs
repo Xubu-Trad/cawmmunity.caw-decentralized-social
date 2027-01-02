@@ -47,7 +47,7 @@ export function restart(args){
   const reading=direct(s,bootstrap,early,transitions);
   assert(reading.root===s.signedRoot&&reading.slot===s.finalized&&reading.hash===s.hash&&
     reading.height===s.height,'changed execution or beacon history');
-  second(s,bootstrap,early,transitions,reading);
+  second(s,bootstrap,early,transitions,reading,+margin);
   const checkedAt=clock();
   assert(checkedAt>=started,'clock moved back');
   inspect(checkedAt);

@@ -1,0 +1,37 @@
+{
+  "scope": "PUBLIC_CHECKPOINT_SOFTWARE_ONLY",
+  "chain": 11155111,
+  "attempt": 1,
+  "cutoff": 1798760025,
+  "stage": "batched public light client bootstraps",
+  "failure": "HTTP_STATUS_OR_CONTENT_ENCODING",
+  "source": "publicnode",
+  "index": 3,
+  "httpStatus": null,
+  "encoding": null,
+  "selectedPosition": 1,
+  "selectedFourRootsSaved": false,
+  "completedPacketsSaved": 0,
+  "readCompleted": false,
+  "verifiedBeforeExpiry": false,
+  "independentCustody": false,
+  "initialTrustEstablished": false,
+  "externalConfirmations": 0,
+  "recoveryExercise": false,
+  "releaseEnabled": false,
+  "originalOutcome": "INCOMPLETE",
+  "inputs": {
+    "selection": "a7451214df6bcd4879df0293249b981d8361d2609070ce796e7bbaa3724287fa",
+    "beacon": "ba86f10186f2e68730f6b358c8c2ce4450cdce816a69ef52b404aaf86ccedd23",
+    "execution": "32632a9a6cca59029384fcb72e84858ab46775c639c17f269f2a5bb2f4d86369"
+  },
+  "observation": {
+    "firstAt": 1798759110,
+    "blockAt": 1798759828,
+    "committedBlockAt": 1798759851,
+    "proofRequestAt": null,
+    "failedBy": 1798759895,
+    "independentClock": false
+  },
+  "notes": "Caller observed a stop. The client did not reveal the exact HTTP status or encoding. No proof route result can be inferred from files left behind. No substitution or current rerun."
+}

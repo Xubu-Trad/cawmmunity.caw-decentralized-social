@@ -1,5 +1,13 @@
 # Recent Sepolia checkpoint from a separately chosen ancestor
 
+[Check every parent across both starts](origin/PARENTS.md) · Both operators can follow the later finalized root through all six retained points. A missing parent or conflicting observation stops the comparison. External capture remains open.
+
+[Reopen both starts after a restart](origin/COLD-STARTS.md) · Each holder checks both starting packets before and after a reboot. One missing confirmation stops the comparison. External custody remains open.
+
+[Two different starting records](origin/SEPARATE.md) · A stricter operator exercise with four local checks, a common reservation and two distinct finality updates. External run pending.
+
+[Setup and exact test counts](REVIEW.md) · Install dependencies in `integration/local-console` before opening the checkpoint tests. A missing Go reader leaves the comparison incomplete.
+
 [Find a starting root outside the archive](origin/README.md). Two pinned execution endpoints and a separate canonical beacon header led to the same signed head as a nine-observation replay through 343 committee transitions. The saved sample is historical. Outside trust remains open.
 
 This read-only companion to [the archive operator](../operator/README.md) checks whether a new finalized execution parent descends from a root an operator chose independently. The normal archive reader still requires its own chain, checkpoint and target checks. There is no wallet, signing, contract, private messaging or testnet activation in this tool.

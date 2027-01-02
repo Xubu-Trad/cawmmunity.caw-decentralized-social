@@ -1,0 +1,22 @@
+{
+  "scope": "PUBLIC_CHECKPOINT_SOFTWARE_ONLY",
+  "chain": 11155111,
+  "predecessor": "b8943dff80287e7de628b46f4411388b8f47f29e",
+  "marked": 1798758606,
+  "slot": 11918720,
+  "returnSlot": 11918784,
+  "error": 15,
+  "expiresExclusive": 1798760025,
+  "firstSource": "ChainSafe beacon state",
+  "witnessSource": "dRPC finalized execution",
+  "proofSources": [
+    "publicnode",
+    "lodestar"
+  ],
+  "attempts": 1,
+  "substitution": false,
+  "recoveryExercise": false,
+  "independentCustody": false,
+  "initialTrustEstablished": false,
+  "releaseEnabled": false
+}

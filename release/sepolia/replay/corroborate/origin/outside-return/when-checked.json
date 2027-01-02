@@ -1,0 +1,50 @@
+{
+  "schema": "caw/sepolia/outside-return/1",
+  "scope": "TIMELY_RELATIVE_CHECK_ONLY",
+  "network": 11155111,
+  "uncertaintySeconds": 15,
+  "previous": {
+    "slot": 11880544,
+    "root": "0xfe42cd84e74b49c4b98b94f3177506cf3b2dbd075c67aa2d264125ed778b1317",
+    "hash": "0x97857ec1c0d6eaf4d1b21e51499e752d55f0788c2d45d493ae78f7a9996b7e21",
+    "height": 12417332
+  },
+  "first": {
+    "root": "0xb72bb040f6d043169139287b5776fe89b3f5dcb1b6dfd2f44b0def2b4e03dd2c",
+    "slot": 11884512,
+    "signature": 11884577,
+    "ageAtCapture": 984,
+    "participants": 487,
+    "height": 12421086,
+    "hash": "0xc30c42ada80569d4731484a0666778f7c7b936ae6f9f1064aa4c069d576bc3a9",
+    "stateRoot": "0x06300373d73dd85e62e3fbe5b23ad57a612e83b23ea5b958b33b4d8275751faf"
+  },
+  "later": {
+    "root": "0x684809ea414c5c50f04693b4fa24e8e4b32838a7e5f63bf3a7bc855f7aef3b0f",
+    "slot": 11884544,
+    "signature": 11884609,
+    "ageAtCapture": 817,
+    "participants": 487,
+    "height": 12421117,
+    "hash": "0xb9630558733517a0c4516ee5f511dc1009b51e2a5ba12eb8965ee07b3ab4b325",
+    "stateRoot": "0x4be98bc6bb334826822f2cc4705cf3a49cc2dd036a1b074ad17cd84b247106c3"
+  },
+  "firstDigest": "8d9733048c3248431e7340d0b7ba0288f3053c85c3397e6e06640737638ada90",
+  "firstEnded": 1798348728,
+  "announcement": 1798348778,
+  "laterBegan": 1798348942,
+  "laterEnded": 1798348945,
+  "secondsBeforeNextSignature": 115,
+  "latestUseExclusive": 1798349913,
+  "checkedAt": 1798349511,
+  "rotations": [],
+  "reusedProvedPeriodStart": null,
+  "reopenedAgainstPriorAndFirst": true,
+  "historyContractsVerifiedAtBothStops": true,
+  "additionalIndependentConfirmations": 0,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "timestampAuthenticated": false,
+  "offlineProofOfTLS": false,
+  "releaseEnabled": false
+}

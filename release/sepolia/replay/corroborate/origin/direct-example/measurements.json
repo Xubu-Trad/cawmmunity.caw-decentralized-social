@@ -1,0 +1,193 @@
+{
+  "scope": "SINGLE_OPERATOR_PUBLIC_SOFTWARE_CHECK",
+  "preselection": "5a66cf5e6c470ab0ffed54b03d939bbe05d64bf5",
+  "readBack": 1798751302,
+  "earlier": {
+    "scope": "TIMELY_RELATIVE_CHECK_ONLY",
+    "changes": [
+      {
+        "from": 1452,
+        "to": 1453,
+        "slot": 11894784,
+        "root": "0x73e512af1a4c2d914a122540fedaf45c41a7faf2013407329dcfdeb8e7853e90",
+        "keys": "60fd34faff2946ff325caef76f3732a161bdded5c3785495d295df8334a6c68c"
+      },
+      {
+        "from": 1453,
+        "to": 1454,
+        "slot": 11902976,
+        "root": "0xc910a0f9d1d44dd452a805e27c02374fbca68ac45313c25e8159af858cf450c3",
+        "keys": "ab70ebca1064bae456ac38163d913888ce42c63f540400a4cac231d4d10cce21"
+      }
+    ],
+    "end": {
+      "slot": 11918048,
+      "root": "0x3db86cf3fc6852f2a9290b5f008035d9563db3d4c61ec86cfad2e1b11cb5b263",
+      "hash": "0x01e8597e19014c554f2eba1ffe7eb3c0ff160c56d4b262ee523882d66c337808",
+      "height": 12451262,
+      "stateRoot": "0x981de22eca049dadcf0f22c46383ffa47b27fcc602337e13792904201d5d5b99"
+    },
+    "previous": {
+      "previousSlot": 11918047,
+      "previousRoot": "0x082b7a57055dead80fd567201498acb497ab143615091216400dfd1595b099b1",
+      "parentOfPrevious": "0x0619810824d3eea38306015a538dd7f7233b99a081d265a26e85cc8a8834719a"
+    },
+    "checkedAt": 1798751433,
+    "expiresExclusive": 1798751961,
+    "signatures": [
+      11918132,
+      11918113
+    ],
+    "votes": [
+      454,
+      454
+    ],
+    "priorRotations": 2,
+    "readerPaths": 2,
+    "externalConfirmations": 0,
+    "sourceIndependenceEstablished": false,
+    "initialTrustEstablished": false,
+    "independentCustody": false,
+    "timestampAuthenticated": false,
+    "releaseEnabled": false,
+    "previousTransitions": 7,
+    "totalTransitions": 9
+  },
+  "later": {
+    "earlier": {
+      "scope": "TIMELY_RELATIVE_CHECK_ONLY",
+      "changes": [
+        {
+          "from": 1452,
+          "to": 1453,
+          "slot": 11894784,
+          "root": "0x73e512af1a4c2d914a122540fedaf45c41a7faf2013407329dcfdeb8e7853e90",
+          "keys": "60fd34faff2946ff325caef76f3732a161bdded5c3785495d295df8334a6c68c"
+        },
+        {
+          "from": 1453,
+          "to": 1454,
+          "slot": 11902976,
+          "root": "0xc910a0f9d1d44dd452a805e27c02374fbca68ac45313c25e8159af858cf450c3",
+          "keys": "ab70ebca1064bae456ac38163d913888ce42c63f540400a4cac231d4d10cce21"
+        }
+      ],
+      "end": {
+        "slot": 11918048,
+        "root": "0x3db86cf3fc6852f2a9290b5f008035d9563db3d4c61ec86cfad2e1b11cb5b263",
+        "hash": "0x01e8597e19014c554f2eba1ffe7eb3c0ff160c56d4b262ee523882d66c337808",
+        "height": 12451262,
+        "stateRoot": "0x981de22eca049dadcf0f22c46383ffa47b27fcc602337e13792904201d5d5b99"
+      },
+      "previous": {
+        "previousSlot": 11918047,
+        "previousRoot": "0x082b7a57055dead80fd567201498acb497ab143615091216400dfd1595b099b1",
+        "parentOfPrevious": "0x0619810824d3eea38306015a538dd7f7233b99a081d265a26e85cc8a8834719a"
+      },
+      "checkedAt": 1798751855,
+      "expiresExclusive": 1798751961,
+      "signatures": [
+        11918132,
+        11918113
+      ],
+      "votes": [
+        454,
+        454
+      ],
+      "priorRotations": 2,
+      "readerPaths": 2,
+      "externalConfirmations": 0,
+      "sourceIndependenceEstablished": false,
+      "initialTrustEstablished": false,
+      "independentCustody": false,
+      "timestampAuthenticated": false,
+      "releaseEnabled": false
+    },
+    "return": {
+      "schema": "caw/sepolia/common-window/1",
+      "chain": 11155111,
+      "scope": "TIMELY_RELATIVE_CHECK_ONLY",
+      "method": "public-example",
+      "changes": [
+        {
+          "from": 1452,
+          "to": 1453,
+          "slot": 11894784,
+          "root": "0x73e512af1a4c2d914a122540fedaf45c41a7faf2013407329dcfdeb8e7853e90",
+          "keys": "60fd34faff2946ff325caef76f3732a161bdded5c3785495d295df8334a6c68c"
+        },
+        {
+          "from": 1453,
+          "to": 1454,
+          "slot": 11902976,
+          "root": "0xc910a0f9d1d44dd452a805e27c02374fbca68ac45313c25e8159af858cf450c3",
+          "keys": "ab70ebca1064bae456ac38163d913888ce42c63f540400a4cac231d4d10cce21"
+        }
+      ],
+      "end": {
+        "slot": 11918112,
+        "root": "0x2709e040ed4339aa4857fc41821a123bab5d692801907ea8ae9e1aa1f37ab70c",
+        "hash": "0x072d35a0e5644711c83f93aeff89ace753ff446fb1a1c660063f6007d9f636d7",
+        "height": 12451322,
+        "stateRoot": "0x623e93ae0ad333b98b232b3c2a12264840565cef4d70ca1220dc7d7d1a03e631"
+      },
+      "anchors": [
+        {
+          "slot": 11918080,
+          "root": "0x75d335ab3a328dfa7f04778ad5659ac53b9d74c3e4152c89773985d7c6b4638c"
+        },
+        {
+          "slot": 11918048,
+          "root": "0x3db86cf3fc6852f2a9290b5f008035d9563db3d4c61ec86cfad2e1b11cb5b263"
+        },
+        {
+          "slot": 11918016,
+          "root": "0x6029ffbd658e1928b50efa4c48ce90fdbcac4f22eab732ba8f3ad27a5c7eecd1"
+        },
+        {
+          "slot": 11917984,
+          "root": "0xe4914516a7b9a1a8195299f79aa4d4bac17f121892558dc612d0ea419e540b0d"
+        }
+      ],
+      "previous": {
+        "previousSlot": 11918111,
+        "previousRoot": "0x73ea8dacd4fdece7a633e3c642d55347689ed90d685aebeb64784163e3c4b2ec",
+        "parentOfPrevious": "0x30843d0d91067689584dec75c29007a5be9267f6e554dcccb8a0974512b70eac"
+      },
+      "expiresExclusive": 1798752729,
+      "checkedAt": 1798751864,
+      "signatures": [
+        11918178,
+        11918178
+      ],
+      "votes": [
+        454,
+        454
+      ],
+      "readerPaths": 2,
+      "verifiedEarlierRoots": 4,
+      "externalConfirmations": 0,
+      "sourceIndependenceEstablished": false,
+      "initialTrustEstablished": false,
+      "timestampAuthenticated": false,
+      "independentCustody": false,
+      "completeBlockHistory": false,
+      "signingEnabled": false,
+      "publicTransactions": false,
+      "releaseEnabled": false
+    },
+    "inputs": [
+      "de61d25a5fe2edcdad17cb7b85175857e694a0684a343676b2eb3ee87d1d08ed",
+      "1cb0c15ac07311f4f6a659ae65eed800fbe09c0c3eb4a693d08d4f295f413250"
+    ],
+    "previousTransitions": 7,
+    "totalTransitions": 9,
+    "checkedAt": 1798751864
+  },
+  "limits": {
+    "independentTrust": false,
+    "observedOutage": false,
+    "independentCustody": false,
+    "release": false
+  }
+}

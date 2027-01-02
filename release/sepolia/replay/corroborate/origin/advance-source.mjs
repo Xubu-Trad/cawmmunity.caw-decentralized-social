@@ -25,7 +25,7 @@ const privateSources=['holder-a','holder-b'];
 const id=ref=>hash(encode(ref));
 const positive=n=>Number.isSafeInteger(n)&&n>0;
 
-function local(port){
+export function local(port){
   assert(portOK(port),'explicit loopback port');
   const agent=new Agent({keepAlive:false,proxyEnv:{}});
   let next=0;

@@ -1,0 +1,176 @@
+{
+  "scope": "HISTORICAL_ONLY",
+  "priority1": "ON HOLD",
+  "independentCustody": false,
+  "initialTrustEstablished": false,
+  "items": [
+    {
+      "id": "A",
+      "sha256": "e840e703eeea3a15845d02bd2c7e53242e8a5833aa38afe38014af88d159a9f9",
+      "epoch": 372750,
+      "slot": 11928000,
+      "executionSlot": 11927997,
+      "signatureAges": [
+        13,
+        194
+      ],
+      "intervals": [
+        [
+          1798870585,
+          1798870585
+        ],
+        [
+          1798870585,
+          1798870586
+        ]
+      ]
+    },
+    {
+      "id": "B",
+      "sha256": "9cb3976104b852b56c00c1d4af428c9768d4f3e871944a253238c0fb6f54b6bb",
+      "epoch": 372750,
+      "slot": 11928000,
+      "executionSlot": 11927997,
+      "signatureAges": [
+        23,
+        276
+      ],
+      "intervals": [
+        [
+          1798870667,
+          1798870667
+        ],
+        [
+          1798870667,
+          1798870668
+        ]
+      ]
+    },
+    {
+      "id": "C",
+      "sha256": "026b896fa217c3a5efccfb7be93b0257cf0146dc0fbb6cd1e94cf066ea7fde53",
+      "epoch": 372751,
+      "slot": 11928030,
+      "executionSlot": 11928029,
+      "signatureAges": [
+        8,
+        116
+      ],
+      "intervals": [
+        [
+          1798870879,
+          1798870880
+        ],
+        [
+          1798870879,
+          1798870881
+        ]
+      ]
+    },
+    {
+      "id": "D",
+      "sha256": "56dc2465424da1afac45de2018baf8016ae328764324166f5aac0ce3a585b6bb",
+      "epoch": 372752,
+      "slot": 11928063,
+      "executionSlot": 11928062,
+      "signatureAges": [
+        2,
+        26
+      ],
+      "intervals": [
+        [
+          1798871173,
+          1798871174
+        ],
+        [
+          1798871173,
+          1798871175
+        ]
+      ]
+    },
+    {
+      "id": "E",
+      "sha256": "7084c1ae2a14f32b3bcc81ffcf8c6c894c15a1983d5b382edf04e609ac61d51d",
+      "epoch": 372753,
+      "slot": 11928096,
+      "executionSlot": 11928095,
+      "signatureAges": [
+        10,
+        23
+      ],
+      "intervals": [
+        [
+          1798871566,
+          1798871567
+        ],
+        [
+          1798871566,
+          1798871568
+        ]
+      ]
+    },
+    {
+      "id": "F",
+      "sha256": "8444afbaf2e88066f3526dc874e3dc14de633b45b3e2aabfa607f4d3b8896c3d",
+      "epoch": 372753,
+      "slot": 11928096,
+      "executionSlot": 11928095,
+      "signatureAges": [
+        7,
+        92
+      ],
+      "intervals": [
+        [
+          1798871635,
+          1798871636
+        ],
+        [
+          1798871635,
+          1798871637
+        ]
+      ]
+    },
+    {
+      "id": "G",
+      "sha256": "df6f397da6b5c898684ea7df6114d057c511b4670f6b5c7e4ef999d999585f63",
+      "epoch": 372753,
+      "slot": 11928096,
+      "executionSlot": 11928095,
+      "signatureAges": [
+        2,
+        278
+      ],
+      "intervals": [
+        [
+          1798871821,
+          1798871822
+        ],
+        [
+          1798871821,
+          1798871822
+        ]
+      ]
+    },
+    {
+      "id": "H",
+      "sha256": "f4f283575751b92f567dd4dda38170fbfec6bb52f9d46425ba547c182df0f34a",
+      "epoch": 372754,
+      "slot": 11928128,
+      "executionSlot": 11928127,
+      "signatureAges": [
+        11,
+        24
+      ],
+      "intervals": [
+        [
+          1798871939,
+          1798871939
+        ],
+        [
+          1798871939,
+          1798871941
+        ]
+      ]
+    }
+  ]
+}

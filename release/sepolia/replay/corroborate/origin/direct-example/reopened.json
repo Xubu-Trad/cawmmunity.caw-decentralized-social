@@ -1,0 +1,31 @@
+{
+  "scope": "HISTORICAL_ONLY",
+  "originalCheckpointFileRequired": false,
+  "observed": 1798753143,
+  "prior": {
+    "slot": 11894784,
+    "root": "0x73e512af1a4c2d914a122540fedaf45c41a7faf2013407329dcfdeb8e7853e90",
+    "digest": "c13ce29626bcb2227427c0f24a8143f2e373323be88b1ee377563b884546408b"
+  },
+  "rotationCount": 2,
+  "start": {
+    "slot": 11918048,
+    "root": "0x3db86cf3fc6852f2a9290b5f008035d9563db3d4c61ec86cfad2e1b11cb5b263",
+    "hash": "0x01e8597e19014c554f2eba1ffe7eb3c0ff160c56d4b262ee523882d66c337808",
+    "height": 12451262,
+    "stateRoot": "0x981de22eca049dadcf0f22c46383ffa47b27fcc602337e13792904201d5d5b99"
+  },
+  "end": {
+    "slot": 11918112,
+    "root": "0x2709e040ed4339aa4857fc41821a123bab5d692801907ea8ae9e1aa1f37ab70c",
+    "hash": "0x072d35a0e5644711c83f93aeff89ace753ff446fb1a1c660063f6007d9f636d7",
+    "height": 12451322,
+    "stateRoot": "0x623e93ae0ad333b98b232b3c2a12264840565cef4d70ca1220dc7d7d1a03e631"
+  },
+  "historyRows": 4,
+  "externalConfirmations": 0,
+  "initialTrustEstablished": false,
+  "independentCustody": false,
+  "freshResult": false,
+  "releaseEnabled": false
+}

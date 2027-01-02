@@ -3,6 +3,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -123,7 +124,26 @@ func caller(input io.Reader, args []string) (result, error) {
 		return run(input)
 	}
 	bad := errors.New("expected separate anchor")
-	if len(args) != 3 || args[0] != "--held-root" {
+	// Never place the holder's root or slot on the OS command line. The
+	// caller provides a bounded, two-line prefix ahead of the same proofs.
+	if len(args) == 1 && (args[0] == "--stdin-root" || args[0] == "--stdin-span") {
+		const max = (2 << 20) + 80
+		data, err := io.ReadAll(io.LimitReader(input, max+1))
+		if err != nil || len(data) > max {
+			return result{}, bad
+		}
+		parts := bytes.SplitN(data, []byte{'\n'}, 3)
+		if len(parts) != 3 || len(parts[0]) > 10 || len(parts[1]) != 66 || len(parts[2]) == 0 || len(parts[2]) > 2<<20 {
+			return result{}, bad
+		}
+		mode := "--held-root"
+		if args[0] == "--stdin-span" {
+			mode = "--held-span"
+		}
+		args = []string{mode, string(parts[0]), string(parts[1])}
+		input = bytes.NewReader(parts[2])
+	}
+	if len(args) != 3 || (args[0] != "--held-root" && args[0] != "--held-span") {
 		return result{}, bad
 	}
 	n, err := strconv.ParseUint(args[1], 10, 64)
@@ -133,6 +153,20 @@ func caller(input io.Reader, args []string) (result, error) {
 	var root common.Hash
 	if root.UnmarshalText([]byte(args[2])) != nil || root.Hex() != args[2] || root == (common.Hash{}) {
 		return result{}, bad
+	}
+	if args[0] == "--held-span" {
+		// Distinct opt-in historical veto. One-hop callers cannot import a
+		// longer gap, and the old embedded checkpoint mode is unchanged.
+		const limit = 2 << 20
+		b, err := io.ReadAll(io.LimitReader(input, limit+1))
+		if err != nil || len(b) > limit {
+			return result{}, bad
+		}
+		r, err := validate(bytes.NewReader(b), root, n, 4)
+		if err != nil || r.Rotations < 2 || r.Rotations > 4 {
+			return result{}, bad
+		}
+		return r, nil
 	}
 	return validate(input, root, n, 1)
 }

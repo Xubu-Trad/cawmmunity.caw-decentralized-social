@@ -1,0 +1,18 @@
+{
+  "scope": "PUBLIC SOFTWARE TEST ON ONE MACHINE. NO OUTSIDE TRUST.",
+  "chain": 11155111,
+  "source": "37f2ec2b568025833800725b5cd4e48ea8facf2d",
+  "preparation": 1798754720,
+  "olderReceipt": "27c3cd3e6cc80b5e2c3a93ab49a885abe23b8e87d227bef12be4eb32080b32b7",
+  "missingBootstrapPackets": [
+    "69fa3be841abc8d4cc77f31c2b8fa571fbe69a2915d2d25fed82dfb21529c9b6",
+    "d648d8310beb121bb4787ab0bf3a68977971692739b7d8bfee7adb9607c38a6f"
+  ],
+  "slot": 11918368,
+  "returnSlot": 11918432,
+  "referenceMode": "overlap-example",
+  "downloadMode": "held-linked-window",
+  "exclusiveCutoff": "2026-12-31T22:23:21Z",
+  "clockError": 15,
+  "policy": "Live prior-file-absent path. Omit every earlier response, bootstrap and report except the small 31 December public selection. Recover from the two generic public packets. Compare the selected observation with finality from that earlier committee. Require the fixed later point, both JavaScript and Go execution proof checks, all four history pairs, both parent links and completion before the original cutoff. No retries for inconsistent evidence. No participant involvement, no private inputs, no signature, no custody claim."
+}

@@ -1,0 +1,87 @@
+{
+  "original": {
+    "outcome": "REFUSED",
+    "reason": "wrong finalized execution",
+    "expectedSlot": 11912735,
+    "observedSlot": 11912734
+  },
+  "lateSupplement": {
+    "schema": "caw/sepolia/common-window/1",
+    "chain": 11155111,
+    "scope": "HISTORICAL_ONLY",
+    "method": "public-example",
+    "changes": [
+      {
+        "from": 1452,
+        "to": 1453,
+        "slot": 11894784,
+        "root": "0x73e512af1a4c2d914a122540fedaf45c41a7faf2013407329dcfdeb8e7853e90",
+        "keys": "60fd34faff2946ff325caef76f3732a161bdded5c3785495d295df8334a6c68c"
+      },
+      {
+        "from": 1453,
+        "to": 1454,
+        "slot": 11902976,
+        "root": "0xc910a0f9d1d44dd452a805e27c02374fbca68ac45313c25e8159af858cf450c3",
+        "keys": "ab70ebca1064bae456ac38163d913888ce42c63f540400a4cac231d4d10cce21"
+      }
+    ],
+    "end": {
+      "slot": 11912736,
+      "root": "0x9694d095c59aa74db83a5a828c744594c81b786371c2856dd937a2e6ae3aff34",
+      "hash": "0x510c0f0182f5efb7393afac0e39a28f744e072a63243a6cb5f38e46c9e352f08",
+      "height": 12446611,
+      "stateRoot": "0xfa17e9a14dfe2a6d8d75ed7aff7ac80c9086d1fc8d7f6ed93197d48e2e0b1a68"
+    },
+    "anchors": [
+      {
+        "slot": 11912704,
+        "root": "0x9178ebcd8505a4cc19a74ff605a805a59df1493eeeb81f17e3c7d3d7921aacc1"
+      },
+      {
+        "slot": 11912672,
+        "root": "0x22ea1e6ba93da07e4d1c8ffe3210f2736ceeacfd2b813ad103da6b989a72e58b"
+      },
+      {
+        "slot": 11912640,
+        "root": "0xcb62735d641c066be390329b89cc96c68a9c4507cd83fff433be173caf294558"
+      },
+      {
+        "slot": 11912608,
+        "root": "0xee9c2d2a69d4d7774d35e5404698a6904811bc76fa20567a6a4e8cdbf666e845"
+      }
+    ],
+    "previous": {
+      "previousSlot": 11912734,
+      "previousRoot": "0x8cd588edc59fde50df5681b21a4544a3b34a5636a7cb64a992cb4909d99b6b88",
+      "parentOfPrevious": "0xb447f23064dfe7b028df0b381068624bfc91ece1ef9b825b5db4ef40e5f36d3a"
+    },
+    "expiresExclusive": 1798688217,
+    "checkedAt": null,
+    "signatures": [
+      11912801,
+      11912801
+    ],
+    "votes": [
+      407,
+      407
+    ],
+    "readerPaths": 2,
+    "verifiedEarlierRoots": 4,
+    "externalConfirmations": 0,
+    "sourceIndependenceEstablished": false,
+    "initialTrustEstablished": false,
+    "timestampAuthenticated": false,
+    "independentCustody": false,
+    "completeBlockHistory": false,
+    "signingEnabled": false,
+    "publicTransactions": false,
+    "releaseEnabled": false,
+    "priorChanges": 7,
+    "totalChanges": 9,
+    "digests": [
+      "d77d925d1803b69adf985d4eeac27273bd0e2a0211560ebe6a9e67e0a7df5928",
+      "d2fb055e883109593063071280066a5ab8a5cd7a92c9e4adccbe70f18c3b93fc"
+    ]
+  }
+}
