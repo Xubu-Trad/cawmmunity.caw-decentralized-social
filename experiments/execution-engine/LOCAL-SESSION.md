@@ -1,6 +1,6 @@
 # Prepare a new unsigned trial without a builder archive
 
-**Draft for review · 27 December 2026. No collection date.** [Volunteer or object in #103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) · [Recovery review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116) · [Already have an ordinary archive?](../../release/sepolia/replay/block-range/logbook/STORED-SOURCE.md)
+**Draft for review · 27 December 2026. No collection date.** [Shared hold in #103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) · [Recovery review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116) · [Already have an ordinary archive?](../../release/sepolia/replay/block-range/logbook/STORED-SOURCE.md)
 
 The proposed source [did not hold the required history](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103#issuecomment-8114656069). The [previous local Geth source is gone](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8113853071). The 28 and 29 December windows [remain on hold](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8119715669). Collection never began, so there were no balances or disagreements to compare.
 
@@ -20,6 +20,18 @@ This is useful for testing who can keep and recover ordinary responses during lo
 The builder must be absent from the four real roles. A human observer must establish distinct control, authenticated channels, independent clock bounds and what actually went offline. Shared hosts, hypervisors, dependencies, routes and private channels belong in the limitations. No reply or availability offer counts as participation.
 
 ## One-person check on an isolated test guest
+
+**Priority 1 independent recovery remains on hold.** This optional check uses a fictional history on one machine. No registration, network contact or report is needed.
+
+**Before downloading or preparing anything**, use the unprivileged account you plan to use on the disposable Linux guest. Run just this command.
+
+~~~bash
+unshare -rn true
+~~~
+
+**Stop on any error.** A refusal can be a normal security policy on a fresh system. Leave the security settings in place. Skip the check or use a disposable guest where it already works. Do not use elevated privileges to get past a refusal. Do not share the terminal output.
+
+A successful exit tests only the first prerequisite. [The return script](local-return-check.sh) also requires a single-user ID mapping and creates further isolated environments. Network isolation by itself is insufficient for that script. A later failure remains a stop. The [Ubuntu report](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/116#issuecomment-8306691896) records a refusal on the original settings and a separate one-boot run with changed settings. Neither establishes independent custody.
 
 Use an unprivileged Linux account with Node 24.20.0, pnpm 11.25.0, Go 1.27.5, Bash, iproute2, coreutils and working unprivileged namespaces. Use the existing [pinned source inputs](../../release/sepolia/replay/geth/sourcecheck/README.md#one-person-setup). Set HELPER to the absolute, clean path of this proposed revision. Follow the first preparation block there to create ROOT, READER, VERIFIER, MOD and CHECK. Confirm all roles and versions before going offline. Keep this work away from personal accounts, existing nodes and any VPS. Do not upload any records.
 
