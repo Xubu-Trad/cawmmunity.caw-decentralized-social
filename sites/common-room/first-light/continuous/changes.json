@@ -1,0 +1,110 @@
+{
+  "i-social.js": [
+    [
+      "      const {body,photos}=draft(), count=[...body].length;\n      root.querySelector('#count').textContent=count+' / 420';\n      send.disabled=busy || preparing || count>420 || (!body.trim() && !photos.length);",
+      "      const {body,photos,ticket}=draft();\n      const field=root.querySelector('#ink');\n      const ready=window.cawThread?window.cawThread.sync(field,send.closest('.note-actions'),send,syncComposer,body,ticket,busy||preparing):[...body].length<=420;\n      send.disabled=busy || preparing || !ready || (!body.trim() && !photos.length);"
+    ],
+    [
+      "        deskTools.toolbar(pen,mediaByID);",
+      "        // HTML parsing drops a leading newline in a textarea. Restore the exact draft.\n        pen.value=draft().body;\n        deskTools.toolbar(pen,mediaByID);"
+    ],
+    [
+      "        if ((!body.trim() && !photos.length) || [...body].length>420) return message('error.message');\n        data = {action,body,photos:photos.map(({kind,data,alt})=>({kind,data,alt})),board:state.focus?.board || board || 'feed',parent:state.focus?.id || null,ticket};",
+      "        const field=root.querySelector('#ink');\n        if (field.value!==body || (!body.trim() && !photos.length)) return message('error.message');\n        const parts=[...body].length>420?window.cawThread?.parts(field,body,ticket):null;\n        if ([...body].length>420 && (!parts || parts.join('')!==body)) {\n          syncComposer();\n          return;\n        }\n        data = {...(parts?{action:'publishThread',parts,approved:true}:{action,body}),\n          photos:photos.map(({kind,data,alt})=>({kind,data,alt})),board:state.focus?.board || board || 'feed',parent:state.focus?.id || null,ticket};"
+    ],
+    [
+      "    if (text==='Profile media budget exceeded.')",
+      "    if (text==='Review the thread again before publishing.') return 'error.message';\n    if (text==='Profile media budget exceeded.')"
+    ],
+    [
+      "          if (!source.querySelector('.folio-origin') && ([...whole].length>=218 || whole.split('\\n').length>=7)) {",
+      "          const long=[...whole].length>420;\n          if (long)row.classList.add('caw-long-post');\n          if ((!source.querySelector('.folio-origin')||long) && ([...whole].length>=218 || whole.split('\\n').length>=7)) {"
+    ],
+    [
+      "            more.setAttribute('aria-expanded','false');\n            source.classList.add('ink-fold');",
+      "            const continuous=long && focus?.id===Number(row.dataset.note);\n            more.setAttribute('aria-expanded',String(continuous));\n            if (continuous)bind(more,'watch.hide');\n            else source.classList.add('ink-fold');"
+    ],
+    [
+      "  if(body.length>840)return refs;",
+      "  if(body.length>10080)return refs;"
+    ]
+  ],
+  "i-veil.js": [
+    [
+      "      action.disabled = !input.value.trim() || [...input.value].length>420;",
+      "      action.disabled = !input.value.trim() || [...input.value].length>(dm?420:window.cawThread?.capacity||420);"
+    ],
+    [
+      "      limit.textContent = count(size)+' / '+count(420);",
+      "      if(!dm&&window.cawThread){\n        window.cawThread.sync(input,row,null,null,input.value,null,false);\n        return;\n      }\n      limit.textContent = count(size)+' / '+count(420);"
+    ],
+    [
+      "    input.addEventListener('input',change);\n    change();",
+      "    input.addEventListener('input',change);"
+    ],
+    [
+      "    form.append(caption,input,row,ask,box);",
+      "    form.append(caption,input,row,ask,box);\n    change();"
+    ]
+  ],
+  "room.js": [
+    [
+      "  if(typeof text!=='string'||!text.trim()||text.length>1800||!source.matches('p.note-copy'))return;",
+      "  if(typeof text!=='string'||!text.trim()||text.length>10080||!source.matches('p.note-copy'))return;"
+    ],
+    [
+      "       values.join('').length>4800 || rows.some(r=>!source.contains(r.node)))return false;",
+      "       values.join('').length>19200 || rows.some(r=>!source.contains(r.node)))return false;"
+    ],
+    [
+      "        if(!clean(next)||/[\\r\\n\\u0000]/u.test(next)||(total+=next.length)>4800)return choice(t('notReady'),from);",
+      "        if(!clean(next)||/[\\r\\n\\u0000]/u.test(next)||(total+=next.length)>19200)return choice(t('notReady'),from);"
+    ],
+    [
+      "           lines.some(s=>/[\\0\\r\\n]/.test(s))||lines.join('').length>4800)",
+      "           lines.some(s=>/[\\0\\r\\n]/.test(s))||lines.join('').length>19200)"
+    ],
+    [
+      "const clean=s=>typeof s==='string'&&s.trim()&&s.length<=4800;",
+      "const clean=s=>typeof s==='string'&&s.trim()&&s.length<=19200;"
+    ]
+  ],
+  "flock-api.mjs": [
+    [
+      "    if (size>72000 && (action!=='publish' || !data.photos?.length)) return fail('File is too large.',413);",
+      "    if (size>72000 && (!['publish','publishThread'].includes(action) || !data.photos?.length)) return fail('File is too large.',413);"
+    ],
+    [
+      "      const note=await first('SELECT id,body,board,parent,stamp,photos,photo_labels FROM notes WHERE author=? AND id>? AND removed=0 ORDER BY id LIMIT 1',viewer,data.after);",
+      "      const note=await first('SELECT id,body,board,parent,stamp,photos,photo_labels,thread_sizes FROM notes WHERE author=? AND id>? AND removed=0 ORDER BY id LIMIT 1',viewer,data.after);"
+    ],
+    [
+      "        note.photo_labels=JSON.parse(note.photo_labels);",
+      "        note.photo_labels=JSON.parse(note.photo_labels);\n        if(note.thread_sizes!==null)note.partSizes=JSON.parse(note.thread_sizes);\n        delete note.thread_sizes;"
+    ],
+    [
+      "        sql(\"UPDATE notes SET removed=1,body='',photos='[]',photo_labels='[]',request='removed-'||id,stamp=0,board='',parent=NULL WHERE author=?\",viewer)",
+      "        sql(\"UPDATE notes SET removed=1,body='',thread_sizes=NULL,photos='[]',photo_labels='[]',request='removed-'||id,stamp=0,board='',parent=NULL WHERE author=?\",viewer)"
+    ],
+    [
+      "    if (action === 'publish') {\n      const {body,parent,board,ticket,photos=[]} = data;\n      if (!Array.isArray(photos) || photos.length>4) return fail('Media budget exceeded.');\n      if (typeof body !== 'string' || (!body.trim() && !photos.length) || [...body].length>420 || /[\\u0000\\ud800-\\udfff]/u.test(body) ||\n          !boards.has(board) || typeof ticket !== 'string' || !/^[a-f0-9-]{36}$/.test(ticket)) return fail('Add an image or write up to 420 characters in a valid board.');",
+      "    if (action === 'publish' || action === 'publishThread') {\n      const {parent,board,ticket,photos=[]} = data;\n      if (!Array.isArray(photos) || photos.length>4) return fail('Media budget exceeded.');\n      const joined=action==='publishThread';\n      const thread=joined && data.approved===true && !Object.hasOwn(data,'body')\n        ? makeSegments().validate(data.parts) : null;\n      if(joined?!thread:Object.hasOwn(data,'parts')||Object.hasOwn(data,'approved'))\n        return fail('Review the thread again before publishing.');\n      const body=joined?thread.body:data.body;\n      if (typeof body !== 'string' || (!body.trim() && !photos.length) || (!joined && [...body].length>420) || /[\\u0000\\ud800-\\udfff]/u.test(body) ||\n          !boards.has(board) || typeof ticket !== 'string' || !/^[a-f0-9-]{36}$/.test(ticket)) return fail('Add an image or write up to 420 characters in a valid board.');\n      // Only the server joins reviewed parts. One ID, one ticket and one SQL\n      // admission, even for a long reply. Earlier readers see plain text.\n      const saved=joined?body:body.trim();\n      const sizes=joined?JSON.stringify(thread.sizes):null;\n      const weight=joined?thread.sizes.length:1;"
+    ],
+    [
+      "      const result=await run('INSERT OR IGNORE INTO notes(author,body,board,parent,stamp,request,photos,photo_labels) SELECT ?,?,?,?,?,?,?,? '+\n        'WHERE EXISTS(SELECT 1 FROM hunters WHERE id=? AND principal=?) '+\n        'AND (SELECT count(*) FROM notes WHERE author=? AND stamp>?) < 12 '+\n        'AND (? IS NULL OR '+conversation+')'+(added?' AND '+occupied+'<=?':''),\n        viewer,body.trim(),board,parent,now,ticket,encoded,descriptions,viewer,principal,viewer,now-60000,\n        parent,parent,board,...(added?[viewer,available]:[]));",
+      "      const result=await run('INSERT OR IGNORE INTO notes(author,body,board,parent,stamp,request,photos,photo_labels,thread_sizes) SELECT ?,?,?,?,?,?,?,?,? '+\n        'WHERE EXISTS(SELECT 1 FROM hunters WHERE id=? AND principal=?) '+\n        'AND (SELECT COALESCE(sum(COALESCE(json_array_length(thread_sizes),1)),0) FROM notes WHERE author=? AND stamp>?) + ? <= 12 '+\n        'AND (? IS NULL OR '+conversation+')'+(added?' AND '+occupied+'<=?':''),\n        viewer,saved,board,parent,now,ticket,encoded,descriptions,sizes,viewer,principal,viewer,now-60000,weight,\n        parent,parent,board,...(added?[viewer,available]:[]));"
+    ],
+    [
+      "      const prior=await first('SELECT removed=0 AND body=? AND board=? AND parent IS ? AND photos=? AND photo_labels=? AS same '+\n        'FROM notes WHERE author=? AND request=?',body.trim(),board,parent,encoded,descriptions,viewer,ticket);",
+      "      const prior=await first('SELECT removed=0 AND body=? AND board=? AND parent IS ? AND photos=? AND photo_labels=? AND thread_sizes IS ? AS same '+\n        'FROM notes WHERE author=? AND request=?',saved,board,parent,encoded,descriptions,sizes,viewer,ticket);"
+    ],
+    [
+      "        sql(\"UPDATE notes SET body='',photos='[]',photo_labels='[]',removed=1 WHERE id=? AND author=? AND removed=0 \"+",
+      "        // Forget the split positions while retaining only the rate cost.\n        sql(\"UPDATE notes SET body='',thread_sizes=CASE WHEN thread_sizes IS NOT NULL THEN (SELECT json_group_array(0) FROM json_each(notes.thread_sizes)) END,\"+\n          \"photos='[]',photo_labels='[]',removed=1 WHERE id=? AND author=? AND removed=0 \"+"
+    ],
+    [
+      "    if (request.method === 'GET' && url.searchParams.has('presence'))\n      return reply({signedIn:!!user,viewer});",
+      "    if (request.method === 'GET' && url.searchParams.has('presence')) {\n      // Read-only deployment check. Exercise the new column and the same\n      // validator on fixed text without fetching a note or testing an account.\n      if(intent==='public' && url.search==='?presence=1&parts=1'){\n        await first('SELECT thread_sizes FROM notes WHERE 0');\n        if(makeSegments().validate(['a'.repeat(420),'日']))headers['X-CAW-Parts']='420x12';\n      }\n      return reply({signedIn:!!user,viewer});\n    }"
+    ]
+  ]
+}
