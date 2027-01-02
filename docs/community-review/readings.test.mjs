@@ -134,6 +134,28 @@ test('four outside observations add context without adopting a fee or an archive
   }
 });
 
+test('the January review preserves prior objections without accepting custody, origin or a release',()=>{
+  const prior={count:71,head:'b06390514d849ab84e1d22144209e195f658c8eeb958551c0ccd7c036fd84dae'};
+  const revision={count:72,head:'638eb96587c7e6fefffc97fe82091ac4317b578a43a37daa89eb192670cf87b2'};
+  const note=readings.events[71];
+  assert.equal(note.id,8271634188);
+  assert.equal(note.earlier,8257669144);
+  assert.deepEqual(note.rows,['12','14']);
+  for(const previous of [prior,revision]){
+    const r=inventory({previous});
+    assert.equal(r.questions,14);
+    assert.equal(r.conflictsOpen,16);
+    for(const flag of ['sourceIdentityAuthenticated','operatorIndependenceProved',
+      'trialAgreement','permanentAgreement','releaseAuthorized'])assert.equal(r[flag],false);
+  }
+  for(const change of [d=>d.events.splice(71,1),d=>d.events[71].earlier=null,
+    d=>d.events[71].note='All 32 positions were occupied.']){
+    const data=structuredClone(readings);
+    change(data);
+    assert.throws(()=>inventory({data,previous:revision}));
+  }
+});
+
 test('reviewing a match, an interrupted save or a translation never certifies completion or adopts a rule',()=>{
   const before={count:63,head:'65c5de7bb4819ebd9707514694a469d94d33f57ac75283fdb1513871bc76340f'};
   const current={count:71,head:'b06390514d849ab84e1d22144209e195f658c8eeb958551c0ccd7c036fd84dae'};

@@ -1,10 +1,27 @@
 # What counts as 420?
 
-**Row 09 · C-004 · both decisions open · 26 December 2026**
+**Row 09 · C-004 · open · 2 January 2027 UTC · Priority 1 independent recovery remains on hold / not yet independently witnessed.**
 
 Two people can type the same visible word and authorize different bytes. The question is how to count a post **and** how to return the exact original after a transfer. A reader should never silently fix up a recovered post to make it pass a newer rule.
 
 [Line 32](../../sources/primary/manifesto-pinned.md#L32) sets 420 for public and person-to-person messages. [Line 138](../../sources/primary/manifesto-pinned.md#L138) retains a placeholder. [Lines 145–150](../../sources/primary/manifesto-pinned.md#L145-L150) discuss frontend URL handling. They do not define a counting unit, an exact link weight or a trusted URL service. [Recovered R2](../../sources/primary/r2-message.txt) provides no counting algorithm. Keep this choice with [the public review round](README.md), including any objections. The maximum for a username is a separate question.
+
+## One story in two languages
+
+A short post can fit in one language and take several posts in another. This concern matters even when both interfaces implement the same counter. No private text, post IDs or contributor details were used.
+
+The [sixth local test](character-review.test.mjs) uses two fictional tellings of a library by a river. It joins six lines with five LF separators, with no normalization. Run `node --test character-review.test.mjs` in this directory on Node 24.
+
+| Fixture | UTF-8 bytes | Unicode scalars | Visible clusters by ICU | Trial scalar rule | If limited to 420 bytes |
+| --- | ---: | ---: | ---: | --- | --- |
+| Japanese | 701 | 237 | 237 | Fits | Too large |
+| English | 865 | 865 | 865 | Too long | Too large |
+
+The English rendering would need at least three separately submitted posts under the trial scalar cap. One possible split gives 306, 275 and 284 scalars, counting the original line breaks exactly once. These lengths apply to this example alone. A byte-only rule would also exclude the Japanese original.
+
+In the disposable model, one Japanese post was followed by a transfer and two reactions. On reopening, the original writer and new controller were distinct. Comparing the rendering to the earlier bytes required a fresh review. All three alternative histories were rejected against the earlier retained digest. No translator was invoked by this test. The six local checks passed under Node 24.22.3.
+
+**Open choice.** Keep translated text in the reader and recover the submitted bytes. A longer display should never silently split, post, charge, change the writer or replace the authorized message. If someone wants to publish a translation as their own thread, should the composer preview the parts, attribution and full cost before any separate action? Also consider how a reader can correct a translation without endorsing it as the author's words. The example decides none of the 420 counting, fee or reply rules.
 
 ## Compare the readings
 

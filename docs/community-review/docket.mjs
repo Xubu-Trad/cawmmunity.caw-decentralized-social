@@ -15,7 +15,9 @@ const exact=(obj,list)=>assert.deepEqual(Object.keys(obj).sort(),list.split(' ')
 const round='9de0f40c10143465d45448921d918582e30676ac2fcd156484b70f0effafeef8';
 const earlier={"count":33,"head":"9c1eeb3bc659f6d488e7b3dc64929de1ce9dee88f72a15781f1a3f5fc490d804"};
 const december26={"count":43,"head":"953fd3a70b2fb5c49b9f9dae0797193072cddd55392858f6cc770cfa320322f4"};
-const current={"count":54,"head":"15002f301e71c805c6a03658adac9a70f90a1b5eeee91ccf5ebfa24f2eeba514"};
+const prior54={"count":54,"head":"15002f301e71c805c6a03658adac9a70f90a1b5eeee91ccf5ebfa24f2eeba514"};
+const december31={"count":71,"head":"b06390514d849ab84e1d22144209e195f658c8eeb958551c0ccd7c036fd84dae"};
+const current={"count":72,"head":"638eb96587c7e6fefffc97fe82091ac4317b578a43a37daa89eb192670cf87b2"};
 const scopes=['process','trial','permanent'];
 export const start=()=>({count:0,head:entryKey(['public-record/1',round])});
 
@@ -25,8 +27,11 @@ export const start=()=>({count:0,head:entryKey(['public-record/1',round])});
 export function docket(entries=[],records=[],previous=start()){
   inventory({previous:earlier});
   inventory({previous:december26});
+  inventory({previous:prior54});
+  inventory({previous:december31});
   const proposal=checked(),context=inventory({previous:current});
   assert.equal(proposal.round,round);
+  assert.equal(context.count,current.count);
   assert.equal(context.head,current.head);
   exact(previous,'count head');
   const pin=h=>typeof h==='string'&&/^[a-f0-9]{64}$/.test(h)&&!/^0+$/.test(h);

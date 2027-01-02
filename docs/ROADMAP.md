@@ -1,12 +1,14 @@
 # Community.CAW roadmap
 
-**31 December 2026 UTC · Hosted alpha public · Funded accounts local · Public protocol release blocked**
+**2 January 2027 UTC · Hosted alpha public · Funded accounts local · Public protocol release blocked**
 
 Can another person recover a funded name and its history if the first builder disappears? That is the first test. We judge each feature by what the user can still do without the original interface, database, relay or developer.
 
 ## Current priorities
 
-**31 December 2026 UTC. Independent recovery remains unproven.** The next protocol milestone is a witnessed return from two archives held before the builder goes offline. Keep participant details, schedules and individual confirmations private. Use #103 for the shared hold or any agreed change in procedure, and #116 for technical objections. Website checks are recorded separately below.
+**Priority 1 · Independent recovery is on hold / not yet independently witnessed.** The next protocol milestone is a witnessed return from two archives held before the builder goes offline. Keep participant details, schedules and individual confirmations private. Use #103 for the shared hold or any agreed change in procedure, and #116 for technical objections.
+
+**2 January · Work that needs no handoff.** The [one-name example](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/05a6e4114f2a8b6fdf185510de2722a2534ecab0/release/sepolia/replay/block-range/logbook/return-lab/ONE-NAME.md) checks a disposable public sample without a meeting. A separate [local ledger comparison](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/8cb394d71f2d35a1a743cdb8a318a1f398ea972f/integration/local-console/registration/lifecycle/COMPARE-LESSON.md) reproduced five snapshots through two transfers. The [starting point check](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/0385deab6361b9b1fccf95e318cf6a35c2b4dc62/release/sepolia/replay/corroborate/origin/RETAINED-START.md) inspects two retained observations before opening an archive. Origin and custody remain unconfirmed. The [results and failed attempts](community-review/JANUARY-CHECKS.md) are one operator’s work. [All 14 decisions](community-review/README.md#living-decision-map) remain open. Public websites remain at Reading 17.4.19.
 
 ### 1. Recover a funded name with the builder offline
 

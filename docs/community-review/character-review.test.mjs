@@ -86,3 +86,49 @@ test('public demonstration, exact author and later recipient after transfer',()=
   }
   assert.throws(()=>readPractice(writePractice('é').encoded,writePractice('e\u0301').retained),/retained/);
 });
+
+test('09 a local translation is neither a replacement post nor three extra charges',()=>{
+  // Original fictional examples. No Journal text or translator is accessed.
+  const lines=[
+    ["川向こうの小さな図書館は、何年も前に建てた人が町を去った後も、毎朝八時に開く。",
+     "Every morning at eight, the little library across the river opens its doors. The person who built it left town many years ago."],
+    ["帳簿は川の両側に一冊ずつある。橋の修理で川を渡れない日も、本の貸し出しや返却の記録は両岸で読める。",
+     "There is a ledger on each side of the river. Even on days when the bridge is closed for repairs, people on either bank can still look up which books went out and which came back."],
+    ["先月、嵐で屋根の一部が飛び、古い記録の箱が一つ雨にぬれた。",
+     "Last month a storm tore away part of the roof. Rain came through the opening and soaked a box that held some of the older records."],
+    ["水が引くと、両岸の人は互いの記録を見る前に、それぞれの帳簿から分かったことを書き出した。",
+     "When the water went down, the people on each bank wrote down what they could learn from their own ledger before looking at anyone else's notes."],
+    ["借りた本の順番は同じだったが、最後の一冊を返した日が、片方の帳簿では読めなかった。",
+     "Both ledgers showed the books had been borrowed in the same order. In one of them, though, the date on which the last book came back was unreadable."],
+    ["空欄を埋めずに理由を記し、翌朝もいつも通り八時に扉を開けた。",
+     "They left the space blank and made a note of why they could not fill it in. The following morning, as usual, the doors opened at eight."]
+  ];
+  const jp=lines.map(r=>r[0]).join('\n'),en=lines.map(r=>r[1]).join('\n');
+  const widths=text=>{
+    const {bytes,scalars,clusters,provisional,utf8Alternative}=measure(text);
+    return [bytes,scalars,clusters,provisional,utf8Alternative];
+  };
+  assert.deepEqual(widths(jp),[701,237,237,true,false]);
+  assert.deepEqual(widths(en),[865,865,865,false,false]);
+  const original=writePractice(jp);
+  const returned=readPractice(original.encoded,original.retained);
+  assert.equal(returned.writer,'device-mist');
+  assert.equal(returned.holder,'device-heir');
+  assert.equal(returned.textSHA256,measure(jp).sha256);
+  const foreign=compareText(jp,Buffer.from(en));
+  assert.equal(foreign.same,false);
+  assert.equal(foreign.repeatReview,true);
+
+  // Asking a reader to show another language is not publishing it. These
+  // would be different, separately authored messages in isolated histories.
+  const parts=[0,2,4].map((i,j)=>lines.slice(i,i+2).map(r=>r[1]).join('\n')+(j<2?'\n':''));
+  assert.equal(parts.join(''),en);
+  assert.deepEqual(parts.map(p=>measure(p).scalars),[306,275,284]);
+  assert.equal(Math.ceil(measure(en).scalars/420),parts.length);
+  for(const p of parts){
+    const other=writePractice(p);
+    assert.throws(()=>readPractice(other.encoded,original.retained),/retained/);
+  }
+  assert.deepEqual(readPractice(original.encoded,original.retained),returned);
+  assert.equal(JSON.parse(original.encoded).events.filter(e=>e.intent.kind==='caw').length,1);
+});

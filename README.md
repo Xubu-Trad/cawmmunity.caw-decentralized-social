@@ -37,9 +37,11 @@ The destination is a system others can reproduce and operate without Xubu's acco
 
 ## Where the build stands
 
-**31 December 2026 UTC · Reading 17.4.19 live · Funded accounts local · Public Sepolia blocked**
+**2 January 2027 UTC · Reading 17.4.19 live · Funded accounts local · Public Sepolia blocked**
 
-**The next release gate is independent recovery.** Can two holders restore the same funded trial name and its history when the original builder and source are offline? **No witnessed result yet.**
+**Priority 1 · Independent recovery is on hold / not yet independently witnessed.** Can two holders restore the same funded trial name and its history when the original builder and source are offline? That remains the first release gate.
+
+**Try the reader privately.** [One fictional name, three holders](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/05a6e4114f2a8b6fdf185510de2722a2534ecab0/release/sepolia/replay/block-range/logbook/return-lab/ONE-NAME.md) runs offline with Node 24. No sign-up, names, meeting or upload. Compare the original writer, the holder when a fee arrived and the final owner. The example supplies its own records and references. [What passed and what failed](docs/community-review/JANUARY-CHECKS.md) covers the separate local receipt, checkpoint and decision checks. All 14 decisions remain open.
 
 **[Current recovery notice · #103](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103) — on hold.** No meeting, transfer of files, restart or outage is scheduled. Keep existing copies as they are. Two independent archive holders each need complete ordinary responses and historical proofs before any outage. We still need confirmation of those copies, an outside reference, a private verification route and an independent witness. If you already hold disposable trial records, [check their coverage offline](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/d41d2e45282447b8243b7864f6cde68ff22af8af/release/sepolia/replay/block-range/logbook/STORED-SOURCE.md). The name and its hash stay on the reader.
 
