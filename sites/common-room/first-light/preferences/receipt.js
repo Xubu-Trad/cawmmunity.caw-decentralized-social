@@ -1,15 +1,17 @@
 // Use directional isolation for movement even when surrounding labels read RTL.
 const handle=name=>document.documentElement.dir==='rtl'?'\u2066@'+name+'\u2069':'@'+name;
 const change=(from,to)=>'\u2066'+from+' → '+to+'\u2069';
-function payment(item,view){
+const ordinal=n=>ui.language==='ja'?'第'+n+'期':String(n);
+const periodText=n=>ui.language==='ja'?ordinal(n):captionFor('period')+'\u00a0'+n;
+function payment(item,view,example){
   const next=view.accounts.find(x=>x.name===item.recipient);
   const block=el('section','coin-attribution');
-  const period=(owner,n)=>who(owner)+' · '+captionFor('period')+'\u00a0'+n;
+  const period=(owner,n)=>who(owner)+' · '+periodText(n);
   block.append(el('h5','',t('edition.split')+(item.postId?' · #'+item.postId:'')));
   if(item.writer)block.append(row(t('term.author'),period(item.writer,item.writerPeriod)));
   block.append(row(t('edition.personal'),handle(item.recipient)+' · '+amount(item.direct)),
     row(captionFor('paid'),period(item.recipientOwner,item.recipientPeriod)),
-    row(t('currentOwner'),period(next.owner,next.epoch)));
+    row(example?captionFor('endHolder'):t('currentOwner'),period(next.owner,next.epoch)));
   return block;
 }
 function handoff(item,before){
@@ -27,4 +29,4 @@ function handoff(item,before){
   line(t('globe.earningsStake'),item.earnedStake,before?.rewards);
   return block;
 }
-function showReceipt(item,view=state,before=null){
+function showReceipt(item,view=state,before=null,example=false){

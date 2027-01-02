@@ -24,8 +24,8 @@ export const wallet=js=>patch(js,[
   if(item.pool)s.append(row(t('globe.nameOwn'),handle(item.name)+' · '+who(item.actor)));
   else s.append(row(t('globe.walletOwn'),who(item.actor)));`],
   ["  to(note,grid,trail,actionsBar,about);",
-   "  to(note,button(t('link.watch')+' · '+t('globe.example'),()=>tour(),'tour','coin-demo'),grid,trail,actionsBar,about);"],
-  ['function showReceipt(item){',bundle({period:0,paid:1,pending:2})+'\n'+source('receipt.js')],
+   "  to(note,button(captionFor('seeExample'),()=>tour(),'tour','coin-demo'),grid,trail,actionsBar,about);"],
+  ['function showReceipt(item){',bundle({period:0,paid:1,pending:2,endHolder:7,move:8,seeExample:9})+'\n'+source('receipt.js')],
   ["label(item.kind)+' · @'+item.name);","label(item.kind)+' · '+handle(item.name));"],
   ["label(item.kind)+' · @'+item.name+","label(item.kind)+' · '+handle(item.name)+"],
   ["label('publish')+' · @'+selected","label('publish')+' · '+handle(selected)"],
@@ -33,10 +33,10 @@ export const wallet=js=>patch(js,[
   ["who(actor):'@'+selected","who(actor):handle(selected)"],
   ["a=>'@'+a.name","a=>handle(a.name)"],
   ['  if(item.kind===\'transfer\')s.append(row(t(\'transferTo\'),who(item.owner)));',
-   `  if(item.kind==='transfer')s.append(row(t('transferTo'),change(who(item.actor),who(item.owner))),
-    row(captionFor('period'),change(item.epoch,item.period)));`],
+   `  if(item.kind==='transfer')s.append(row(captionFor('move'),change(who(item.actor),who(item.owner))),
+    row(captionFor('period'),change(ordinal(item.epoch),ordinal(item.period))));`],
   ["  if(item.recipient)s.append(row(t('fees.creators'),'@'+item.recipient));",
-   "  if(item.recipient)s.append(payment(item,view));"],
+   "  if(item.recipient)s.append(payment(item,view,example));"],
   ["if(item.pool)s.append(row(t('fees.creators'),amount(item.direct)),row(t('fees.stakers'),amount(item.pool)));",
    `if(item.pool)s.append(row(t('fees.stakers'),amount(item.pool)));`],
   ["s.append(row(who(item.actor),amount(item.wallet)),row(t('globe.creditLine'),amount(item.credit)));",
@@ -44,7 +44,7 @@ export const wallet=js=>patch(js,[
   if(item.kind==='transfer')s.append(handoff(item,before));
   else if(!item.pool)s.append(row(handle(item.name)+' · '+t('globe.creditLine'),amount(item.credit)));`],
   ["row(t('currentOwner'),who(account.owner)),row(t('available'),amount(account.credit))",
-   "row(t('currentOwner'),who(account.owner)),row(captionFor('period'),account.epoch),row(t('available'),amount(account.credit)),row(captionFor('pending'),amount(account.pending))"],
+   "row(t('currentOwner'),who(account.owner)),row(captionFor('period'),ordinal(account.epoch)),row(t('available'),amount(account.credit)),row(captionFor('pending'),amount(account.pending))"],
   ["safety.textContent=t('fake');","safety.textContent=t('fake')+' '+t('globe.off');"],
   ["  s.append(row(t('cost'),amount(item.total)));",
    `  s.append(row(t('cost'),amount(item.total)));

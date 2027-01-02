@@ -152,3 +152,22 @@ test('all 29 language controls round-trip without mixing directions',()=>{
   assert.equal(saved.set('fa','en','auto'),true);
   assert.equal(saved.get('en','fa'),'original');
 });
+
+test('original text, holder movement and example-end labels have their own meanings',()=>{
+  for(const row of Object.values(labels))assert.equal(row.length,10);
+  assert.deepEqual(labels.ja.slice(6),['原文のまま','この例の最後の所有者','所有者の移動','計算例を見る']);
+  const wallet=scripts.get('wallet.js'),room=scripts.get('room.js');
+  assert(room.includes("new Option(captionFor('original'),'original')"));
+  assert(wallet.includes("example?captionFor('endHolder'):t('currentOwner')"));
+  assert(wallet.includes('showReceipt(event,final,prior,true)'));
+  assert(wallet.includes("captionFor('move'),change(who(item.actor),who(item.owner))"));
+  const helper=source('receipt.js').split('const ordinal=')[1].split('function payment')[0];
+  const display=compileFunction('const ordinal='+helper+';return {ordinal,periodText}',['ui','captionFor']);
+  for(const language of codes){
+    const {ordinal,periodText}=display({language},()=>labels[language][0]);
+    for(let i=1;i<4;i++){
+      assert.equal(ordinal(i),language==='ja'?'第'+i+'期':String(i));
+      assert.equal(periodText(i),language==='ja'?'第'+i+'期':labels[language][0]+'\u00a0'+i);
+    }
+  }
+});

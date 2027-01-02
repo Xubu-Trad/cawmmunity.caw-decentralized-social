@@ -26,9 +26,9 @@ function translationPreferences(){
     const describe=el('small','rule-status');describe.setAttribute('role','status');
     const hint=el('small','rule-scope');
     function show(){
-      const label=automatic?t('automatic'):t('theme.original');
+      const label=automatic?t('automatic'):captionFor('original');
       mode.replaceChildren(new Option(t('watch.default')+' · '+label,'default'),
-        new Option(t('automatic'),'auto'),new Option(t('theme.original'),'original'));
+        new Option(t('automatic'),'auto'),new Option(captionFor('original'),'original'));
       mode.value=prefs.get(from.value,to);
       hint.textContent=saved?t('localOnly'):captionFor('tab');
       describe.replaceChildren();labelPair(describe,from.value,to,false);

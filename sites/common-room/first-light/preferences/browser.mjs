@@ -118,18 +118,49 @@ async function exercise(origin,locale,width,height,kind){
     await L(guest).waitFor();
     assert.equal(await p.evaluate(()=>localStorage.getItem('caw.translate.v1')),'off');
     if(kind==='wallet'){
+      step('translation labels');
+      await L('#gate .choose-language').click();
+      if(!await L('#rule-source').isVisible())await L('.source-rules > summary').click();
+      const choices=await p.locator('#rule-mode option').allTextContents();
+      assert.equal(choices.length,3);
+      assert.equal(choices[2],labels[locale][6]);
+      if(locale==='ja'){
+        assert.equal(choices[2],'原文のまま');
+        assert.notEqual(choices[0],'標準 · 標準');
+        await snap('labels');
+      }
+      await p.keyboard.press('Escape');await L('#language-sheet').waitFor({state:'hidden'});
       step('walkthrough');
       await p.evaluate(()=>{location.hash='wallet'});
       await L('#trial[open]').waitFor();
       const before=await L('.coin-log summary').textContent();
+      assert.equal(await L('[data-do=tour]').textContent(),labels[locale][9]);
       await L('[data-do=tour]').click();
       for(const i of [0,1,2,3,4]){
         if(i)await L('[data-do=step-'+i+']').click();
         assert.equal(await L('[aria-current=step]').getAttribute('data-do'),'step-'+i);
         await fit('#trial');await fit(card);
+        const receiptText=await L(card+' .coin-receipt').textContent();
+        if(i===1||i===3)assert(receiptText.includes(labels[locale][8]));
+        if(locale==='ja'){
+          assert.doesNotMatch(await L(card).textContent(),/所有期間\s*[123]/u);
+          if(i===0||i===2){
+            assert(receiptText.includes('この例の最後の所有者'));
+            assert.match(receiptText,/第3期/);
+          }
+          if(i===1||i===3){
+            assert(receiptText.includes('所有者の移動'));
+            assert.match(receiptText,/第[12]期 → 第[23]期/);
+            await snap('transfer-'+i);
+          }
+        }
         if(i===2){
           const rows=await p.locator('.coin-attribution bdi').allTextContents();
           assert.equal(rows.length,4);
+          assert(receiptText.includes(labels[locale][7]));
+          if(locale==='ja'){
+            assert(rows[0].includes('第1期')&&rows[2].includes('第2期')&&rows[3].includes('第3期'));
+          }
           if(locale==='en'){
             assert.match(rows[0],/Wallet A.*period\s1/);assert.match(rows[1],/@lark.*2,000 tCAW/);
             assert.match(rows[2],/Wallet B.*period\s2/);assert.match(rows[3],/Wallet C.*period\s3/);

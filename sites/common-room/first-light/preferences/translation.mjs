@@ -17,7 +17,7 @@ let automatic=requested==='on'||(requested===null&&names.some(([id])=>id===read(
     ["const reply=window.cawPhrases[target][entry.index];",
      "const reply=window.cawPhrases[target]?.[entry.index];if(!reply)return null;"],
     ["const englishPhrase=phrasebook();",[
-      'const englishPhrase=phrasebook();',bundle({rules:3,tab:4,likely:5}),
+      'const englishPhrase=phrasebook();',bundle({rules:3,tab:4,likely:5,original:6}),
       choices.toString(),source('picker.js')
     ].join('\n')],
     ['function translate(source,manualFrom,download=false,once=false,output,installed=false){',

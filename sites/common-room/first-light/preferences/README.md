@@ -36,7 +36,11 @@ The application uses the existing short phrases, on-device APIs and optional pin
 
 **A discussion.** On My activity the badges describe why a row is in the feed using existing author, reply and reaction fields. In a board discussion the short links lead to Boards, Latest and, for a signed-in visitor, My activity. Sign-in help separates account selection from support instructions. Login, access checks, query scope and database bindings are unchanged. The test sign-in below is fictional. It does not diagnose a live provider's account chooser.
 
-**A practice payment.** Open the practice wallet and choose the example beside the balance. No account is necessary. Step through the like, first transfer, reCAW, second transfer and follow. The example has its own action list. Closing returns to the previous practice history. The preview and history for your own simulated actions show what the name carries. The amount from each social charge leaves the acting name. Personal wallet balances stay separate.
+**A practice payment.** Open the practice wallet and choose **View example** (計算例を見る). No account is necessary. Step through the like, first transfer, reCAW, second transfer and follow. The example has its own action list. Closing returns to the previous practice history. The preview and history for your own simulated actions show what the name carries. The amount from each social charge leaves the acting name. Personal wallet balances stay separate.
+
+**Reading the labels.** In the example, the account above the receipt shows who held the name at that step. The final line of the payment breakdown looks ahead to the last holder in this example. In your own practice history that line still shows the current holder. The arrow reads from the earlier holder to the later one. Japanese uses 第1期, 第2期 and 第3期 to mark each period of ownership. Each change starts a new period.
+
+**Language settings.** The third option, **Keep original** (原文のまま), always leaves the source text visible for the selected pair. Default follows the general translation setting. Neither setting changes the original post.
 
 | Moment for the fictional name | Holder | Available including pending | Staked | Direct to date | Stake earnings to date | Pending within available |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |

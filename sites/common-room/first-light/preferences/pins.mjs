@@ -10,7 +10,7 @@ import {files,update} from './patch.mjs';
 const pins={
   'room.js':{
     released:[46956,"5574dfc70a3b793ca53e69ff19f96bc7b4c4760d6739b0fed86aa3d402a54637"],
-    preview:[57575,"8463fa63f76929513160fd9a5e71e1d020e00e7772e28e2333227983b7f6b519"]
+    preview:[58634,"58c3c66a890d243127c7a0f8f386c642e7fcb9ebbd722e979c5d28c7b8713bec"]
   },
   'practice.js':{
     released:[9942,"75c7177080806f3c82858f39d0b684853062760e248d9298d4ecc78908e7f03e"],
@@ -18,7 +18,7 @@ const pins={
   },
   'wallet.js':{
     released:[14001,"2230fb2d4ebde94e43d216f74f97d1269260bcf5e774c5adb5d48a66ea779c19"],
-    preview:[23580,"4f0a9bc62ad358c3449b86a5a54bf682d6d76e87ecaf57d3e3ec4d2e5f3c1abb"]
+    preview:[27239,"31d45f5cb3b2a5410e9f798325283a86bd9c1522772b0884691bfeb557380a99"]
   },
   'i-social.js':{
     released:[272125,"d1cbaf44a23d496b62480c7dd7e68f4796f631ff61b3bd46e36419167c145e57"],

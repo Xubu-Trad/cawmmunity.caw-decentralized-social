@@ -10,7 +10,7 @@ function tour(step=0){
   const title=el('h3','',t('globe.example')+' · '+handle('lark'));
   title.tabIndex=-1;
   const nav=el('div','coin-actions coin-stops');nav.setAttribute('role','group');
-  nav.setAttribute('aria-label',t('link.watch'));
+  nav.setAttribute('aria-label',captionFor('seeExample'));
   stops.forEach((pos,i)=>{
     const e=final.journal[pos-1];
     const b=button((i+1)+' · '+label(e.kind)+(e.kind==='transfer'?' → '+who(e.owner):''),
@@ -25,7 +25,7 @@ function tour(step=0){
   if(event.kind!=='transfer'){
     const profile=el('section','coin-account');
     profile.append(el('h4','',handle('lark')+' · #'+event.pos),
-      row(t('term.owner'),who(held.owner)+' · '+captionFor('period')+' '+held.epoch),
+      row(t('term.owner'),who(held.owner)+' · '+periodText(held.epoch)),
       row(t('available'),change(amount(prior.credit),amount(held.credit))),
       row(t('staked'),amount(held.stake)),
       row(captionFor('pending'),amount(held.pending)),
@@ -33,6 +33,6 @@ function tour(step=0){
       row(t('globe.earningsStake'),amount(held.rewards)));
     s.append(profile);
   }
-  s.append(showReceipt(event,final,prior),el('p','coin-help',t('globe.whatText')),buttonBar(back));
+  s.append(showReceipt(event,final,prior,true),el('p','coin-help',t('globe.whatText')),buttonBar(back));
   to(s);title.focus();
 }
