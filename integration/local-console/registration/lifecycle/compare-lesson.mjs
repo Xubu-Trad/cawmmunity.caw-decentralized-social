@@ -9,6 +9,7 @@ import {createInterface} from 'node:readline';
 import {AbiCoder,Contract,Interface,JsonRpcProvider,ZeroHash,getAddress,id,keccak256,parseEther,toBeHex} from 'ethers';
 import solc from 'solc';
 import {compilePortalLedger} from './compile.mjs';
+import {waitLocalReceipt} from './local-receipt.mjs';
 import {timeline} from '../../../../release/sepolia/replay/block-range/logbook/return-lab/account-timeline.mjs';
 import {sample,unpack,pins,hold} from '../../../../release/sepolia/replay/block-range/logbook/return-lab/one-name.mjs';
 
@@ -66,7 +67,7 @@ try{
   const token=new Contract(asset,['function balanceOf(address) view returns(uint256)','function approve(address,uint256) returns(bool)'],provider);
   async function mine(from,to,data){
     const tx=await rpc('eth_sendTransaction',[{from,...(to?{to}:{}),data,gas:'0x989680'}]);
-    const r=await rpc('eth_getTransactionReceipt',[tx]);
+    const r=await waitLocalReceipt(rpc,tx);
     assert.equal(r.transactionHash,tx);
     assert.equal(r.status,'0x1');
     assert.equal(getAddress(r.from),from);

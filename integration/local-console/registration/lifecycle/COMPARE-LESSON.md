@@ -14,6 +14,7 @@ npm ci --ignore-scripts --no-audit --no-fund
 # Disconnect external interfaces before executing the tests.
 node test-payment-evidence.mjs
 node test-funded-actions.mjs
+node --test lifecycle/local-receipt.test.mjs
 node lifecycle/compare-lesson.mjs
 ~~~
 
@@ -36,3 +37,17 @@ The historical sink and the two 6 billion test-unit registration quotes for four
 After those comparisons a separate withdrawal attempt exceeds credit by **one base unit**. It must fail. The last holder can withdraw 75,900, unstake 100 and then withdraw that 100. Earnings history remains visible but cannot be withdrawn again. Six stale owner or target requests and a wrong fee must also fail.
 
 Require a clean exit, the hold notice, every row, five selected actions, two transfers, six stale checks, the two amount refusals and the final withdrawal of 76,000 total. A failed command or missing output is incomplete. A complete run is one operator's local cross-check. All 14 decisions remain open.
+
+## If the transaction receipt is missing
+
+[The R-01 and S-01 review](https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/pull/137#issuecomment-8301317039) reported two failures at `8cb394d71f`. An initial traced run and the first of three fresh untraced runs returned no receipt on the first lookup. Two subsequent runs finished. Preserve both failures. That sample cannot establish a failure rate or the exact cause.
+
+Only this disposable lesson uses [the bounded reader](local-receipt.mjs). It sends each action once. It repeats only the receipt lookup for that same hash, only on a null reply. It stops at 40 reads or five seconds, whichever comes first, with 50 ms between attempts. A stalled lookup also has a deadline. A transport failure, malformed answer, failed status, wrong hash or unexpected sender stops the example. No retry through another provider. No sender, hash, account or endpoint is needed in a report.
+
+If you see **INCOMPLETE**, keep the first result private. A missing receipt cannot tell you whether the local action happened. Stop that disposable run. Do not replay a transaction. Check the local tool versions, isolation and that Anvil starts, then use a fresh example if you wish. No one needs to identify themselves or send a log.
+
+### 2 January 2027 UTC · Local evidence
+
+**Priority 1 independent recovery remains on hold.** A single operator ran the six [scripted checks](local-receipt.test.mjs), including two delayed null replies, a permanent absence and a stalled read. Three fixed, fresh Linux loopback runs then each passed both preceding checks and the complete comparison. Captured output matched across those three runs. The delayed branch is exercised deterministically by the tests. No claim is made about whether it was needed in the three ordinary runs.
+
+The six stale requests, wrong fee and one-unit excess are simulated calls. They are not eight mined reverts. The five snapshots, payment splits, two changes of holder and withdrawals remain subject to the same assertions. R-01 separately reported 135 fictional field comparisons with no differences. This does not authenticate live users or supersede the original failed runs. No contract or release rule changed.
