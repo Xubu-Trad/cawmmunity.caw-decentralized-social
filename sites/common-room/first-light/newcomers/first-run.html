@@ -1,0 +1,45 @@
+<section id="quickstart">
+          <h2>Quickstart</h2>
+          <p>Want to read or reply? <a href="https://cawmmunity.tech/#journal">Open the public Journal</a>. Anyone can read it. Sign in only to take part. Everything you publish there is public.</p>
+          <p>Want to change the code? Start with the browser demo below. The demo keeps sample activity on your device. You can try it without a wallet, an account or a blockchain node.</p>
+          <div class="trail-lab">
+            <h3>1 · Open the demo folder</h3>
+            <p>Use Node.js 24.20.0. <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/archive/d42ece9e26c0e17ff4953194ad45f9a35e60af0c.zip">Download the demo ZIP</a> from GitHub. Extract it and open a terminal in the folder containing <code>server.mjs</code>. Check the <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/tree/d42ece9e26c0e17ff4953194ad45f9a35e60af0c">source at d42ece9e26</a> before you run it.</p>
+            <details>
+              <summary>Prefer Git? Start in a new folder</summary>
+              <pre><code>git clone --single-branch --branch main https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social.git caw-demo
+cd caw-demo
+git checkout --detach d42ece9e26c0e17ff4953194ad45f9a35e60af0c
+git rev-parse HEAD</code></pre>
+              <p>The last line should match the full revision above. Stop on any error or mismatch.</p>
+            </details>
+            <h3>2 · Start on this computer</h3>
+            <p>You can disconnect after downloading the example. Run each line separately. The first should print <code>v24.20.0</code>. No package install is needed.</p>
+            <pre><code>node --version
+node server.mjs</code></pre>
+            <p>Leave the terminal open. In a browser on the same computer, open <code>http://127.0.0.1:4173/</code>. If it fails, check that the terminal shows this address. If the port is already in use, stop and identify the other program first.</p>
+            <h3>3 · Inspect a practice post</h3>
+            <p>In <strong>Commons</strong>, type a few made-up words, then select <strong>Review CAW</strong>. Expect a simulated total of <strong>5,000 CAW</strong>. Choose <strong>Cancel</strong>. Nothing goes to the public Journal. Stop the server in the terminal with <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
+          </div>
+          <details>
+            <summary>Optional · Build the browser demo</summary>
+            <p>After stopping the server, from the same demo folder run <code>node scripts/build.mjs</code>. Expect 23 files in <code>dist/</code>, including <code>SHA256SUMS.txt</code>. This is the local demo only.</p>
+          </details>
+          <p><a href="#one-name">Try a fictional name offline</a> · <a href="#verify">Check a sample file</a> · <a href="#review">Share a finding safely</a></p>
+        </section>
+
+        <section id="one-name">
+          <h2>One name, three holders</h2>
+          <p><strong>Priority 1 · Independent recovery is on hold.</strong> We still need a witnessed check from two archives held separately before the builder goes offline, plus an independently obtained reference. No collection or outage is scheduled. <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/issues/103">Read the current notice</a>.</p>
+          <p>This optional solo exercise uses fictional data from one source. See who wrote the post, which name received credit, who held it at the time and who holds it at the end. No meeting, sign-up or report is needed.</p>
+          <ol>
+            <li>Use a <strong>different folder</strong>. Read the <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/60d2b10dd7174b0657cc4a19d89bda7f4aa01c12/release/sepolia/replay/block-range/logbook/return-lab/ONE-NAME.md">exercise instructions</a> and extract the <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/archive/60d2b10dd7174b0657cc4a19d89bda7f4aa01c12.zip">exercise ZIP</a> at <code>60d2b10dd7</code>.</li>
+            <li>Disconnect. In the extracted folder containing <code>release/</code>, use Node.js 24.20.0 and the exact command below. Do not enter a name, change any files or install packages.</li>
+          </ol>
+          <pre><code>node --permission --allow-fs-read=. release/sepolia/replay/block-range/logbook/return-lab/one-name.mjs</code></pre>
+          <p>Expect 17 blocks, 24 receipts, 2 names and 3 posts. Check for a successful exit and the final line <code>END / FICTIONAL CHECK ONLY / ON HOLD</code>. If anything differs, keep the first result private and stop. Matching output alone cannot establish who held the records.</p>
+          <p>Read the line for blocks 14 to 15. In this one example the name gained 4,000 fictional units. It received 2,000 directly and 2,000 through the reward pool. Both are already in the new credit of 45,900. <a href="https://github.com/Xubu-Trad/cawmmunity.caw-decentralized-social/blob/60d2b10dd7174b0657cc4a19d89bda7f4aa01c12/release/sepolia/replay/block-range/logbook/return-lab/ONE-NAME.md#who-got-the-4000">See how the numbers add up</a>.</p>
+          <details><summary>How do I check the exit code?</summary>
+            <p>Immediately after running the command, type <code>echo $?</code> in bash or zsh, <code>$LASTEXITCODE</code> in PowerShell or <code>echo %ERRORLEVEL%</code> in Command Prompt. Expect <code>0</code>. A file left on disk can survive an interrupted run.</p>
+          </details>
+        </section>
