@@ -1,0 +1,91 @@
+/* Native disclosure. The banner, theme, and held reading preferences stay in charge. */
+#main .fl-start .trail {
+  --guide-ink:var(--snow,#f5f5eb);
+  --guide-accent:var(--pearl,var(--snow,#f5f5eb));
+  --guide-edge:var(--rim,var(--seam,#537361));
+  grid-column:1/-1;
+  color:var(--guide-ink);
+  inline-size:100%; max-inline-size:100%; min-inline-size:0;
+  margin-block:1.05rem 0; padding:0;
+  border:1px solid var(--guide-edge); border-radius:.55rem;
+  background:linear-gradient(103deg,var(--tint,#80dca40c),transparent 68%);
+  overflow-wrap:anywhere; scroll-margin-top:7rem;
+}
+#main .fl-start .trail summary {
+  display:flex; align-items:center; gap:.74rem; inline-size:100%; box-sizing:border-box;
+  padding:.7rem 1rem; min-block-size:48px; line-height:1.38;
+  font-size:1rem; font-weight:600; color:var(--guide-accent); cursor:pointer;
+  list-style:none; text-transform:none; letter-spacing:normal; text-align:start;
+}
+#main .trail summary svg{flex:0 0 auto}
+#main .trail summary::marker{content:''}
+#main .trail summary::-webkit-details-marker{display:none}
+#main .fl-start .trail summary::after {
+  content:''; position:static; flex:none; margin-inline-start:auto;
+  inline-size:.6rem; block-size:.6rem; background:none;
+  border:solid currentColor; border-width:0 1.5px 1.5px 0;
+  transform:translateY(-.16rem) rotate(45deg);
+}
+#main .fl-start .trail[open] summary::after{transform:translateY(.16rem) rotate(225deg)}
+#main .fl-start .trail ol{
+  list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  padding:0; margin:0; gap:0; border-block-start:1px solid var(--guide-edge);
+}
+#main .fl-start .trail ol li{
+  display:flex; gap:.7rem; align-items:flex-start; min-inline-size:0;
+  margin:0; padding:.62rem 1.12rem 1.2rem; background:none; border:0;
+}
+#main .fl-start .trail li+li{border-inline-start:1px solid var(--guide-edge)}
+#main .fl-start .trail li>bdi{
+  color:var(--guide-accent); font:500 .82rem/1.4 ui-monospace,monospace;
+  padding-block-start:.85rem; font-variant-numeric:tabular-nums;
+  flex:0 0 auto; white-space:nowrap; overflow-wrap:normal;
+}
+#main .fl-start .trail li>div{min-inline-size:0}
+#main .fl-start .trail li a{
+  display:inline-flex; align-items:center; flex-wrap:wrap; gap:.12rem .38rem;
+  font-weight:650; min-block-size:46px; color:var(--guide-accent);
+  line-height:1.35; padding-block:.38rem; text-underline-offset:.24em;
+}
+#main .trail-en{
+  font:600 .75rem/1.4 ui-monospace,monospace; padding:0 .3em;
+  border:1px solid currentColor; border-radius:.25em;
+}
+[dir=rtl] #main .trail-arrow{transform:scaleX(-1)}
+#main .fl-start .trail p{font-size:1rem; line-height:1.55; margin:0; color:var(--guide-ink); text-align:start}
+#main .fl-start .trail p.trail-limit{
+  max-inline-size:100%; border-block-start:1px solid var(--guide-edge);
+  padding:.8rem 1.1rem; font-size:.95rem;
+}
+#main .trail :is(a,summary):focus-visible, [data-trail-guide] #main :is(summary,a):focus-visible{
+  outline:2px solid currentColor; outline-offset:3px; border-radius:.24rem;
+}
+#main .trail :is(a,summary):hover{text-decoration:underline; text-underline-offset:.21em}
+html[data-reading] #main .fl-start .trail{
+  --guide-ink:var(--quiet-ink); --guide-accent:var(--quiet-ink); --guide-edge:currentColor;
+  background:var(--quiet-card); font-family:var(--quiet-type);
+}
+[data-trail-guide] #main :is(section,dd,li,.receipt,.trail-lab,.observer,article,pre){min-width:0; overflow-wrap:anywhere}
+[data-trail-guide] #main :is(section,div[id],dt[id]){scroll-margin-top:6.25rem}
+[data-trail-guide] #main :is(pre,code){white-space:pre-wrap; word-break:normal; overflow-wrap:anywhere; max-width:100%; direction:ltr}
+[data-trail-guide] #main pre {line-height:1.55; text-transform:none; letter-spacing:normal}
+[data-trail-guide] #main details summary {cursor:pointer; min-block-size:44px; padding-block:.5rem}
+[data-trail-guide] #main .trail-lab {
+  padding:clamp(.95rem,2vw,1.5rem); margin-block:1.35rem;
+  border:1px solid #398465; border-radius:.66rem;
+  background:linear-gradient(130deg,#1431287d,transparent 86%);
+}
+[data-trail-guide] #main .trail-lab h3{font:600 1.17rem/1.4 var(--serif,Georgia,serif);color:#acf4ca;margin-block:1.5rem .45rem}
+[data-trail-guide] #main .trail-lab h3:first-child{margin-top:0}
+[data-trail-guide] #main .trail-lab p{margin-block:.55rem}
+[data-trail-guide] #main .trail-lab p:last-child{margin-bottom:0}
+[data-trail-guide] #main #one-name li{margin-block:.75rem; color:var(--copy)}
+[data-trail-guide] #main #one-name ol{padding-inline-start:1.35rem}
+[data-trail-guide] #main #one-name li::marker{color:#acf4ca}
+[data-trail-guide] .trail-stamp{margin-block:1rem; font:500 .88rem/1.6 ui-monospace,monospace; overflow-wrap:anywhere}
+@media(max-width:58rem){
+  #main .fl-start .trail ol{grid-template-columns:minmax(0,1fr)}
+  #main .fl-start .trail li+li{border-inline-start:0; border-block-start:1px solid var(--guide-edge)}
+  #main .fl-start .trail ol li{padding:.48rem .9rem 1rem}
+  [data-trail-guide] #main :is(section,div[id],dt[id]){scroll-margin-top:1rem}
+}

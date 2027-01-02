@@ -1,0 +1,27 @@
+{
+  "codes": {
+    "public/decisions.html": "b0770faddaeacba5521c5d4c0875b635fbaabb148e4b0b0af1bc1d362f589853",
+    "public/index.html": "90c910cfa170e83ef4da01ef4806c23ab64a3160ffc82d95bd927e55d2488a05",
+    "public/ledger.html": "b440a023b9604a9357f05eb8d57e061dc26ade5ed761499be89548dcb04c16ab",
+    "public/questions.html": "96c4ac94f584d19012fec93c81a52001789379cc8f313a6c088b3580aac7b6ab",
+    "public/reference.html": "6070069da539e704a99be532f073ebe945185fcaca89dca3a9dbc4f1c3146d15",
+    "public/tech.html": "27d2978ac4a1ea9f6d7c82958783f3c631dee58f0452de7fa13700f26131b3db",
+    "public/technical.html": "7b3fddb1a1bc9d166aed5fcea3d7e52c1109d68930409f0bc457ce78f1c73d9e",
+    "build-worker.mjs": "a4c1e6727f4d8419f6f391ce7ac7698ce4e5fcba55c8b6acceb59c82e76b54bf",
+    "public/reading.js": "eb89b40d34a64c24ca2b74b09c5d94507086237632f36e5726395692c8d8063f",
+    "public/edition.js": "bdf9af2061d71f73b48cfed2514cf4032ed4a70627dba91f22d46c0d1f29678a"
+  },
+  "tech": {
+    "public/codes.html": "5eb5b39b7b41457ddc9b4bcae56e060b2ee510277dc39a518629447cc1855668",
+    "public/decisions.html": "4bd0fa26fcf91b336dd2a240f920f6aa77d2f8ff444f97fc9af08907de48a978",
+    "public/index.html": "632bf312ec4ff146a9c33c072f0491a9e9209229f10ed40c35980a4e9572815f",
+    "public/ledger.html": "b440a023b9604a9357f05eb8d57e061dc26ade5ed761499be89548dcb04c16ab",
+    "public/questions.html": "96c4ac94f584d19012fec93c81a52001789379cc8f313a6c088b3580aac7b6ab",
+    "public/reference.html": "91ad8b5c1737e513137b26307049599f6f83c932af2d92cea2f63a4a68c97bb2",
+    "public/technical.html": "615b335c96fa77afe9fca1dc9550c0110392ca6c41154588ccee3423dddecaf1",
+    "build-worker.mjs": "ffa4a5f2416625e651b3444250f664b7a272b4ee36ed8b44f4d0241711dd34e7",
+    "flock-api.mjs": "74046f50342e906e87391c3a727a674aac18179dbe1968b0d671fdb37e2ac327",
+    "public/reading.js": "eb89b40d34a64c24ca2b74b09c5d94507086237632f36e5726395692c8d8063f",
+    "public/edition.js": "bdf9af2061d71f73b48cfed2514cf4032ed4a70627dba91f22d46c0d1f29678a"
+  }
+}
